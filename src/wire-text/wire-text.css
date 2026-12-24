@@ -1,0 +1,21 @@
+@layer wirework {
+  .ww-wire-text {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    font-size: clamp(56px, 12vw, 150px);
+    font-weight: 850;
+    line-height: 1.05;
+  }
+  .ww-wire-text-box,
+  .ww-wire-text-box > canvas {
+    display: block;
+  }
+  .ww-wire-text-box {
+    width: 100%;
+    overflow: hidden;
+  }
+  .ww-wire-text-box > canvas {
+    font: inherit;
+  }
+}
