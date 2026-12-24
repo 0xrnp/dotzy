@@ -1,0 +1,36 @@
+import { useState } from 'react'
+import type { Demo } from '../../site/demo'
+import { Select } from '.'
+
+const regions = [
+  { value: 'mumbai', label: 'Mumbai' },
+  { value: 'singapore', label: 'Singapore' },
+  { value: 'frankfurt', label: 'Frankfurt' },
+  { value: 'virginia', label: 'Virginia', disabled: true },
+]
+const zones = Array.from({ length: 30 }, (_, i) => ({ value: `z${i}`, label: `Zone ${i + 1}` }))
+
+function SelectDemo() {
+  const [region, setRegion] = useState('mumbai')
+  return (
+    <>
+      <Select label="Region" options={regions} value={region} onValueChange={setRegion} />
+      <Select label="Zone, a long list" options={zones} />
+      <Select
+        label="Plan"
+        options={[{ value: 'long', label: 'A plan with a name much too long for this field' }]}
+        defaultValue="long"
+      />
+      <Select label="Replica" options={[]} emptyText="No replicas yet" />
+      <Select label="Locked" options={regions} defaultValue="mumbai" disabled />
+    </>
+  )
+}
+
+export default {
+  title: 'Select',
+  order: 24,
+  note: 'A field with a list. Its wire lights while the list is open.',
+  code: '<Select label="Region" options={regions} value={region} onValueChange={setRegion} />',
+  Demo: SelectDemo,
+} satisfies Demo
