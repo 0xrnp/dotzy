@@ -1,0 +1,99 @@
+@layer dotwork {
+  .dw-post-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    width: 100%;
+    min-width: 0;
+    container: dw-post-nav / inline-size;
+  }
+  .dw-post-nav-ways {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px 40px;
+  }
+  .dw-post-nav-way {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--dw-ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .dw-post-nav-name {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+  }
+  .dw-post-nav-title {
+    margin: 2px 0 8px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  /* At the bottom, so that both wires are on one line whatever the titles are. */
+  .dw-post-nav-wire.dw-wire {
+    height: 10px;
+    margin-top: auto;
+  }
+  .dw-post-nav-next {
+    text-align: end;
+  }
+  .dw-post-nav-next > .dw-post-nav-name {
+    flex-direction: row-reverse;
+  }
+  /* A wire runs left to right, and this one leads back. */
+  .dw-post-nav-previous > .dw-post-nav-wire {
+    scale: -1 1;
+  }
+  .dw-post-nav-way:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 6px;
+  }
+  .dw-post-nav-way > .dw-post-nav-name > .dw-icon {
+    transition: translate var(--dw-move-settle);
+  }
+  .dw-post-nav-previous:hover > .dw-post-nav-name > .dw-icon {
+    translate: -4px;
+  }
+  .dw-post-nav-next:hover > .dw-post-nav-name > .dw-icon {
+    translate: 4px;
+  }
+  .dw-post-nav-way:dir(rtl) > .dw-post-nav-name > .dw-icon,
+  .dw-post-nav-next:dir(rtl) > .dw-post-nav-wire {
+    scale: -1 1;
+  }
+  .dw-post-nav-previous:dir(rtl) > .dw-post-nav-wire {
+    scale: 1 1;
+  }
+  .dw-post-nav-previous:dir(rtl):hover > .dw-post-nav-name > .dw-icon {
+    translate: 4px;
+  }
+  .dw-post-nav-next:dir(rtl):hover > .dw-post-nav-name > .dw-icon {
+    translate: -4px;
+  }
+  .dw-post-nav-related {
+    margin: 0 0 4px;
+    font-size: 1.125em;
+    font-weight: var(--dw-weight-strong);
+    line-height: 1.5;
+  }
+  .dw-post-nav .dw-list-title {
+    font-weight: inherit;
+  }
+  .dw-post-nav-time {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+  }
+  @container dw-post-nav (width >= 34rem) {
+    .dw-post-nav-ways {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* On its own side, also when it is the only one. */
+    .dw-post-nav-next {
+      grid-column: 2;
+    }
+  }
+}
