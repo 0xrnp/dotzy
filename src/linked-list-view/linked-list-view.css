@@ -1,0 +1,34 @@
+@layer wirework {
+  .ww-list-null {
+    display: block;
+    padding: 0 5px;
+    color: var(--ww-quiet);
+    font-family: var(--ww-font-code);
+    font-size: 0.875em;
+    line-height: 1.3;
+  }
+  .ww-list-pointer {
+    position: relative;
+    display: block;
+    height: 22px;
+    padding: 4px 4px 0;
+    color: var(--ww-accent);
+    font-family: var(--ww-font-code);
+    font-weight: var(--ww-weight-strong);
+    line-height: 18px;
+  }
+  .ww-list-pointer:not([data-nothing])::before {
+    position: absolute;
+    top: -2px;
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 7px;
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    content: "";
+  }
+  .ww-list-pointer[data-nothing] {
+    color: var(--ww-quiet);
+    font-weight: inherit;
+  }
+}
