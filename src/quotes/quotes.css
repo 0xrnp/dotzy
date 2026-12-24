@@ -1,0 +1,107 @@
+@layer dotwork {
+  /* `:where`, so that the space `Prose` gives a figure wins. */
+  :where(.dw-quote, .dw-quotes-one) {
+    min-width: 0;
+    margin: 0;
+  }
+  :is(.dw-quote, .dw-quotes-one) > blockquote {
+    position: relative;
+    margin: 0;
+    border: 0;
+    color: var(--dw-ink);
+    font-family: var(--dw-font-prose);
+    font-variation-settings: var(--dw-font-prose-settings);
+    line-height: 1.55;
+    overflow-wrap: break-word;
+  }
+  /* An upright wire of two strands, there without scripts. */
+  :is(.dw-quote, .dw-quotes-one) > blockquote::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 8px;
+    background: var(--dw-faint);
+    mask: var(--dw-fill);
+  }
+  :is(.dw-quote, .dw-quotes-one) > blockquote > :first-child {
+    margin-top: 0;
+  }
+  :is(.dw-quote, .dw-quotes-one) > blockquote > :last-child {
+    margin-bottom: 0;
+  }
+  :is(.dw-quote, .dw-quotes-one) > figcaption {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+  }
+  .dw-quotes-person > a {
+    padding-block: 2px;
+  }
+  :is(.dw-quote, .dw-quotes-one) > figcaption a {
+    color: inherit;
+    text-decoration: underline 1px;
+    text-underline-offset: 4px;
+  }
+  :is(.dw-quote, .dw-quotes-one) > figcaption a:hover {
+    text-decoration-thickness: 2px;
+  }
+  :is(.dw-quote, .dw-quotes-one) > figcaption a:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 2px;
+  }
+
+  .dw-quote > blockquote {
+    padding: 2px 0;
+    padding-inline-start: 24px;
+    font-size: 1.25em;
+    text-wrap: pretty;
+  }
+  .dw-quote > figcaption {
+    margin-top: 10px;
+    padding-inline-start: 24px;
+  }
+
+  .dw-quotes {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    columns: 18rem;
+    column-gap: 48px;
+  }
+  .dw-quotes > li {
+    margin: 0;
+    padding-bottom: 40px;
+    break-inside: avoid;
+  }
+  /* The wire comes down in the middle of the picture of the one who said it. */
+  .dw-quotes-one > blockquote {
+    padding: 0 0 14px;
+    padding-inline-start: 56px;
+  }
+  .dw-quotes-one > blockquote::before {
+    inset-block-end: 4px;
+    inset-inline-start: 16px;
+  }
+  .dw-quotes-one > figcaption {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .dw-quotes-person {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .dw-quotes-name {
+    color: var(--dw-ink);
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-quotes-empty {
+    margin: 0;
+    color: var(--dw-quiet);
+  }
+}
