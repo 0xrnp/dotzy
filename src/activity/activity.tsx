@@ -1,0 +1,313 @@
+import {
+  type ComponentPropsWithoutRef,
+  type CSSProperties,
+  type KeyboardEvent,
+  memo,
+  type PointerEvent,
+  type ReactNode,
+  useId,
+  useMemo,
+  useState,
+} from 'react'
+import { useLive } from '../article/use-live'
+import { useWidth } from '../chart/use-plot'
+import { toIsoDay } from '../date-picker/dates'
+import { type ActivityDay, type ActivityTotals, lastDay, readYear, toDate, type Year } from './year'
+import './activity.css'
+
+export interface ActivityLabels {
+  month: string
+  total: string
+  active: string
+  busiest: string
+  less: string
+  more: string
+}
+
+export interface ActivityProps
+  extends Omit<ComponentPropsWithoutRef<'figure'>, 'children' | 'className'> {
+  className?: string | undefined
+  /** Says what is counted. */
+  label: ReactNode
+  /** Days without anything may be left out. Two entries for one day are added up. */
+  data: readonly ActivityDay[]
+  /** The last day shown. Today when left out. */
+  end?: string | undefined
+  /** The visitor's own language when left out. */
+  locale?: string | undefined
+  countText?: ((count: number) => string) | undefined
+  /** The year in words, under the label. */
+  totalText?: ((totals: ActivityTotals) => string) | undefined
+  /** Said while no day is being pointed at. */
+  busiestText?: ((day: string, count: string) => string) | undefined
+  labels?: Partial<ActivityLabels> | undefined
+}
+
+const LABELS: ActivityLabels = {
+  month: 'Month',
+  total: 'Total',
+  active: 'Active days',
+  busiest: 'Busiest day',
+  less: 'less',
+  more: 'more',
+}
+/** Pixels from one day to the next. */
+const SMALLEST = 11
+const LARGEST = 22
+/** Room for the names of the weekdays. */
+const SIDE = 40
+
+/** Where a day stands, when the weeks run on in rows of `perRow`. */
+const place = (index: number, lead: number, perRow: number) => {
+  const week = Math.floor((index + lead) / 7)
+  return { row: Math.floor(week / perRow), column: week % perRow, day: (index + lead) % 7 }
+}
+
+/** Every day. It stays as it is while the pointer moves over it. */
+const Days = memo(function Days({ year, perRow }: { year: Year; perRow: number }) {
+  return year.cells.map(({ date, level }, i) => {
+    const { row, column, day } = place(i, year.lead, perRow)
+    return (
+      <span
+        key={date}
+        className="ww-activity-day"
+        data-level={level}
+        style={{ '--ww-row': row, '--ww-column': column, '--ww-day': day } as CSSProperties}
+      />
+    )
+  })
+})
+
+export function Activity({
+  className,
+  label,
+  data,
+  end,
+  locale,
+  countText = (count) => `${count.toLocaleString('en')} ${count === 1 ? 'time' : 'times'}`,
+  totalText = ({ count, active, longest }) =>
+    count === 0
+      ? 'Nothing in the last year.'
+      : `${countText(count)} on ${active} ${active === 1 ? 'day' : 'days'} in the last year. The longest run was ${longest} ${longest === 1 ? 'day' : 'days'}.`,
+  busiestText = (day, count) => `Busiest: ${day}, ${count}`,
+  labels,
+  ...rest
+}: ActivityProps) {
+  const id = useId()
+  const live = useLive()
+  const [box, width] = useWidth<HTMLDivElement>()
+  const [picked, setPicked] = useState<number | null>(null)
+  const words = { ...LABELS, ...labels }
+
+  // A server knows neither the visitor's day nor their language, so it ends with the data.
+  const until = end ?? (live ? toIsoDay(new Date()) : (lastDay(data) ?? '1970-12-31'))
+  const language = locale ?? (live ? navigator.language : 'en-GB')
+  const year = useMemo(() => readYear(data, until, language), [data, until, language])
+  const { cells, lead, weeks, months, totals } = year
+
+  const write = useMemo(() => {
+    const format = (options: Intl.DateTimeFormatOptions) =>
+      new Intl.DateTimeFormat(language, { ...options, timeZone: 'UTC' })
+    return {
+      day: format({ weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }),
+      weekday: format({ weekday: 'short' }),
+      month: format({ month: 'short' }),
+      longMonth: format({ month: 'long', year: 'numeric' }),
+    }
+  }, [language])
+
+  // Rather than days too small to see, a narrow page gets half a year under the other.
+  const rows = width === 0 ? 1 : Math.max(1, Math.ceil((weeks * SMALLEST) / (width - SIDE)))
+  const perRow = Math.ceil(weeks / rows)
+  const size =
+    width === 0 ? 14 : Math.min(LARGEST, Math.max(6, Math.floor((width - SIDE) / perRow)))
+
+  const last = cells.length - 1
+  const at = picked === null ? null : Math.min(picked, last)
+  const spot = at === null ? null : place(at, lead, perRow)
+  const read = (day: ActivityDay) =>
+    `${write.day.format(toDate(day.date))}: ${countText(day.count)}`
+  const shown = cells[at ?? last]
+
+  const point = (event: PointerEvent) => {
+    const edge = event.currentTarget.getBoundingClientRect()
+    const column = Math.floor((event.clientX - edge.left) / size)
+    const down = event.clientY - edge.top
+    const rowHeight = edge.height / rows
+    const row = Math.min(rows - 1, Math.floor(down / rowHeight))
+    // The names of the months are above the days.
+    const day = Math.floor((down - row * rowHeight - (rowHeight - size * 7)) / size)
+    const index = (row * perRow + column) * 7 + day - lead
+    const inside = column >= 0 && column < perRow && day >= 0 && day < 7
+    setPicked(inside && index >= 0 && index <= last ? index : null)
+  }
+  // The input would take the arrows as one day each, in both directions.
+  const keys = (event: KeyboardEvent) => {
+    const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 }[event.key]
+    if (step === undefined) return
+    event.preventDefault()
+    const next = (at ?? last) + step
+    if (next >= 0 && next <= last) setPicked(next)
+  }
+
+  /** The names of months, where there is room for one. */
+  const names: { key: string; row: number; column: number; text: string }[] = []
+  let index = 0
+  for (const month of months) {
+    const { row, column } = place(index, lead, perRow)
+    index += month.days.length
+    const before = names.at(-1)
+    if (before?.row === row && column - before.column < 3) names.pop()
+    if (column > perRow - 2) continue
+    names.push({ key: month.key, row, column, text: write.month.format(month.first) })
+  }
+
+  // Monday, Wednesday and Friday, wherever the week begins.
+  const weekdays = cells.slice(0, 7).flatMap(({ date }, i) => {
+    if (toDate(date).getUTCDay() % 2 === 0) return []
+    const text = write.weekday.format(toDate(date))
+    return Array.from({ length: rows }, (_, row) => ({ row, day: (i + lead) % 7, text }))
+  })
+
+  return (
+    <figure
+      {...rest}
+      className={className ? `ww-activity ${className}` : 'ww-activity'}
+      aria-labelledby={`${id}-label`}
+    >
+      <figcaption>
+        <span id={`${id}-label`} className="ww-activity-label">
+          {label}
+        </span>
+        <span className="ww-activity-total">{totalText(totals)}</span>
+      </figcaption>
+
+      <div ref={box} className="ww-activity-box">
+        <div
+          className="ww-activity-year"
+          style={
+            {
+              '--ww-size': `${size}px`,
+              '--ww-columns': perRow,
+              '--ww-rows': rows,
+              '--ww-side': `${SIDE}px`,
+            } as CSSProperties
+          }
+        >
+          <span className="ww-activity-names" aria-hidden="true">
+            {weekdays.map(({ row, day, text }) => (
+              <span
+                key={`${row} ${day}`}
+                className="ww-activity-weekday"
+                style={{ '--ww-row': row, '--ww-day': day } as CSSProperties}
+              >
+                {text}
+              </span>
+            ))}
+            {names.map(({ key, row, column, text }) => (
+              <span
+                key={key}
+                className="ww-activity-month"
+                style={{ '--ww-row': row, '--ww-column': column } as CSSProperties}
+              >
+                {text}
+              </span>
+            ))}
+          </span>
+          {/* A label, because a press anywhere in it is a press on the input. */}
+          <label
+            className="ww-activity-days"
+            onPointerMove={point}
+            onPointerDown={point}
+            onPointerLeave={(event) => {
+              const input = event.currentTarget.querySelector('input')
+              if (document.activeElement !== input) setPicked(null)
+            }}
+            // The default would take focus away again.
+            onMouseDown={(event) => {
+              event.preventDefault()
+              event.currentTarget.querySelector('input')?.focus({ preventScroll: true })
+            }}
+          >
+            <input
+              type="range"
+              className="ww-activity-input"
+              min={0}
+              max={last}
+              step={1}
+              value={at ?? last}
+              aria-labelledby={`${id}-label`}
+              aria-valuetext={shown ? read(shown) : undefined}
+              onChange={(event) => setPicked(event.currentTarget.valueAsNumber)}
+              onKeyDown={keys}
+              onFocus={() => setPicked((now) => now ?? last)}
+              onBlur={() => setPicked(null)}
+            />
+            <span aria-hidden="true">
+              <Days year={year} perRow={perRow} />
+              {spot ? (
+                <span
+                  className="ww-activity-cursor"
+                  style={
+                    {
+                      '--ww-row': spot.row,
+                      '--ww-column': spot.column,
+                      '--ww-day': spot.day,
+                    } as CSSProperties
+                  }
+                />
+              ) : null}
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div className="ww-activity-foot" aria-hidden="true">
+        <span className="ww-activity-reading">
+          {at !== null && shown
+            ? read(shown)
+            : totals.busiest
+              ? busiestText(
+                  write.day.format(toDate(totals.busiest.date)),
+                  countText(totals.busiest.count),
+                )
+              : null}
+        </span>
+        <span className="ww-activity-scale">
+          {words.less}
+          {[0, 1, 2, 3, 4].map((level) => (
+            <span key={level} className="ww-activity-day" data-level={level} />
+          ))}
+          {words.more}
+        </span>
+      </div>
+
+      <div className="ww-hidden">
+        <table>
+          <caption>{label}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{words.month}</th>
+              <th scope="col">{words.total}</th>
+              <th scope="col">{words.active}</th>
+              <th scope="col">{words.busiest}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {months.map(({ key, first, days }) => {
+              const best = days.reduce((a, b) => (b.count > a.count ? b : a))
+              return (
+                <tr key={key}>
+                  <th scope="row">{write.longMonth.format(first)}</th>
+                  <td>{countText(days.reduce((sum, day) => sum + day.count, 0))}</td>
+                  <td>{days.filter((day) => day.count > 0).length}</td>
+                  <td>{best.count > 0 ? read(best) : ''}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  )
+}

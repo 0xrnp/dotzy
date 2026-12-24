@@ -1,4 +1,5 @@
 export * from './accordion'
+export * from './activity'
 export * from './agent-run'
 export * from './array-view'
 export * from './article'
