@@ -1,0 +1,32 @@
+@layer wirework {
+  .ww-sentence {
+    overflow-wrap: break-word;
+  }
+  /* Copying the sentence must not copy it twice. */
+  .ww-sentence-said {
+    user-select: none;
+  }
+  /* `top`, not `transform`, so the words stay inline and wrap as ordinary text. */
+  .ww-sentence-new {
+    position: relative;
+    animation: ww-sentence-rise 0.35s var(--ww-ease, ease-out) backwards;
+  }
+  @keyframes ww-sentence-rise {
+    from {
+      top: 0.35em;
+      opacity: 0;
+    }
+    to {
+      top: 0;
+      opacity: 1;
+    }
+  }
+  [data-ww-motion="off"] .ww-sentence-new {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ww-sentence-new {
+      animation: none;
+    }
+  }
+}
