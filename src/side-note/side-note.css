@@ -2,44 +2,41 @@
   .dw-aside {
     counter-increment: dw-aside;
   }
-  .dw-aside-toggle,
-  .dw-aside-ref {
+  .dw-aside-mark {
+    position: relative;
+    padding: 0 2px;
     color: var(--dw-accent);
     font-size: 0.75em;
     font-weight: var(--dw-weight-strong);
     vertical-align: super;
     line-height: 0;
   }
-  .dw-aside-toggle::before,
   .dw-aside-ref::before,
   .dw-aside-note::before {
     content: "[" counter(dw-aside, lower-alpha) "]";
   }
-  .dw-aside-toggle {
-    position: relative;
-    padding: 0 2px;
-    border: 0;
-    background: none;
-    font-family: inherit;
-    cursor: pointer;
+  /* The mark is text with a word joiner before it, so it stays on the line of its word. */
+  .dw-aside-ref::before {
+    content: "\2060[" counter(dw-aside, lower-alpha) "]";
   }
-  /* A target of at least 24px that takes no room in the line. */
-  .dw-aside-toggle::after {
-    content: "";
+  /* Over the mark, because a line may always break before a button. At least 24px to press. */
+  .dw-aside-toggle {
     position: absolute;
     inset: 50% auto auto 50%;
     width: 26px;
     height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
     transform: translate(-50%, -50%);
-  }
-  .dw-aside-toggle[aria-expanded="true"] {
-    text-decoration: underline;
+    cursor: pointer;
   }
   .dw-aside-toggle:focus-visible {
     outline: 2px solid var(--dw-accent);
+    outline-offset: -2px;
   }
-  .dw-aside-ref {
-    display: none;
+  .dw-aside[data-open] .dw-aside-ref {
+    text-decoration: underline;
   }
   .dw-aside-note {
     display: block;
@@ -64,17 +61,13 @@
   .dw-aside[data-live]:not([data-open]) > .dw-aside-note {
     display: none;
   }
-  /* Without scripts there is no button, so the mark is plain and the note shows. */
-  .dw-aside:not([data-live]) > .dw-aside-ref {
-    display: inline;
-  }
 
   @container dw-notes (width >= 60rem) {
-    .dw-aside > .dw-aside-toggle {
+    .dw-aside-toggle {
       display: none;
     }
-    .dw-aside > .dw-aside-ref {
-      display: inline;
+    .dw-aside[data-open] .dw-aside-ref {
+      text-decoration: none;
     }
     .dw-aside > .dw-aside-note,
     .dw-aside[data-live]:not([data-open]) > .dw-aside-note {
@@ -91,11 +84,11 @@
 
   /* Paper cannot be pressed, so every note is printed. */
   @media print {
-    .dw-aside > .dw-aside-toggle {
+    .dw-aside-toggle {
       display: none;
     }
-    .dw-aside > .dw-aside-ref {
-      display: inline;
+    .dw-aside[data-open] .dw-aside-ref {
+      text-decoration: none;
     }
     .dw-aside > .dw-aside-note,
     .dw-aside[data-live]:not([data-open]) > .dw-aside-note {

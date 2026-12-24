@@ -34,20 +34,22 @@ export function SideNote({
       data-live={live || undefined}
       data-open={open || undefined}
     >
-      {live ? (
-        <button
-          type="button"
-          className="dw-aside-toggle"
-          aria-expanded={open}
-          aria-controls={id}
-          aria-label={label}
-          onClick={() => {
-            setOwn(!open)
-            onOpenChange?.(!open)
-          }}
-        />
-      ) : null}
-      <span className="dw-aside-ref" aria-hidden="true" />
+      <span className="dw-aside-mark">
+        <span className="dw-aside-ref" aria-hidden="true" />
+        {live ? (
+          <button
+            type="button"
+            className="dw-aside-toggle"
+            aria-expanded={open}
+            aria-controls={id}
+            aria-label={label}
+            onClick={() => {
+              setOwn(!open)
+              onOpenChange?.(!open)
+            }}
+          />
+        ) : null}
+      </span>
       <span id={id} className="dw-aside-note" role="note" aria-label={label}>
         {children}
       </span>
