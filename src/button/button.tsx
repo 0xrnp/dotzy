@@ -14,6 +14,8 @@ export interface ButtonTask {
 export interface ButtonProps extends Omit<ComponentProps<typeof BaseButton>, 'className'> {
   className?: string | undefined
   variant?: 'solid' | 'quiet' | undefined
+  /** `small` is for tight places, such as the head of a code block or a table row. */
+  size?: 'medium' | 'small' | undefined
   /** Work to do on press. The button stays busy until it settles, and ignores more presses. */
   run?: ((task: ButtonTask) => Promise<unknown>) | undefined
   busyLabel?: ReactNode
@@ -38,6 +40,7 @@ export function Button({
   children,
   className,
   variant = 'solid',
+  size = 'medium',
   run,
   busyLabel = children,
   doneLabel = 'Done',
@@ -102,6 +105,7 @@ export function Button({
         {...rest}
         className={className ? `ww-button ${className}` : 'ww-button'}
         data-variant={variant}
+        data-size={size}
         data-phase={phase}
         aria-busy={phase === 'busy' || undefined}
         disabled={disabled || phase === 'busy'}

@@ -86,6 +86,6 @@ describe('CodeBlock', () => {
     render(<CodeBlock code="a" />)
     vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('not allowed'))
     await user.click(screen.getByRole('button', { name: 'Copy' }))
-    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Could not copy'))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Not copied'))
   })
 })

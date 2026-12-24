@@ -142,7 +142,7 @@ const Message = memo(function Message({
           <span>{stateLabel}</span>
           {retryLabel ? (
             <Passing>
-              <Button variant="quiet" onClick={() => onRetry(message.id)}>
+              <Button variant="quiet" size="small" onClick={() => onRetry(message.id)}>
                 {retryLabel}
               </Button>
             </Passing>

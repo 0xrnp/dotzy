@@ -10,13 +10,12 @@
     gap: 16px;
     align-items: center;
     justify-content: space-between;
-    padding: 2px 16px;
+    padding: 6px 8px 6px 16px;
     border-bottom: 1px solid var(--ww-line);
     color: var(--ww-quiet);
   }
   .ww-snippet-head > .ww-button {
     flex: none;
-    margin: 0 0 4px;
   }
   .ww-snippet-name {
     min-width: 0;

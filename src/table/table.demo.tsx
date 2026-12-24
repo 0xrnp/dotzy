@@ -73,7 +73,7 @@ function TableDemo() {
       key: 'restart',
       header: <span className="ww-hidden">actions</span>,
       cell: (s) => (
-        <Button variant="quiet" run={() => restart(s.name)} busyLabel="restarting">
+        <Button variant="quiet" size="small" run={() => restart(s.name)} busyLabel="restarting">
           restart<span className="ww-hidden"> {s.name}</span>
         </Button>
       ),

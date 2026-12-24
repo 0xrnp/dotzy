@@ -162,6 +162,7 @@ export function Terminal({
         </span>
         <Button
           variant="quiet"
+          size="small"
           run={() => navigator.clipboard.writeText(source.map(plain).join('\n'))}
           doneLabel={words.copied}
           failedLabel={words.copyFailed}

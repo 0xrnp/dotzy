@@ -86,4 +86,9 @@
   .ww-button:not([data-phase="idle"]) .ww-button-wire {
     opacity: 1;
   }
+  .ww-button[data-size="small"] {
+    min-height: 28px;
+    padding: 0 10px;
+    font-size: 0.87em;
+  }
 }

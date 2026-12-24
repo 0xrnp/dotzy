@@ -1,5 +1,6 @@
 import { type ComponentPropsWithoutRef, type CSSProperties, Fragment, useId } from 'react'
 import { Button } from '../button'
+import { highlightCode } from '../highlight'
 import type { SyntaxKind } from '../look/syntax'
 import { useOverflows } from '../table/table'
 import './code-block.css'
@@ -17,7 +18,10 @@ export interface CodeBlockProps
   /** Shown when there is no `filename`, and set as a `language-` class on the code. */
   language?: string | undefined
   filename?: string | undefined
-  /** Splits the code into tokens. Their texts, joined, must be the code again. */
+  /**
+   * Splits the code into tokens. Their texts, joined, must be the code again. Without it, the
+   * `language` is coloured by `highlightCode`.
+   */
   highlight?: ((code: string) => readonly CodeToken[]) | undefined
   lineNumbers?: boolean | undefined
   /** Counts from 1. */
@@ -83,12 +87,16 @@ export function CodeBlock({
   diff = false,
   copyLabel = 'Copy',
   copiedLabel = 'Copied',
-  copyFailedLabel = 'Could not copy',
+  copyFailedLabel = 'Not copied',
   ...rest
 }: CodeBlockProps) {
   const name = useId()
   const [box, scrolls] = useOverflows<HTMLPreElement>()
-  const { lines, last, result } = read(code, diff, highlight)
+  const { lines, last, result } = read(
+    code,
+    diff,
+    highlight ?? (language ? (text) => highlightCode(text, language) : undefined),
+  )
   const title = filename ?? language
 
   return (
@@ -99,6 +107,7 @@ export function CodeBlock({
         </span>
         <Button
           variant="quiet"
+          size="small"
           doneLabel={copiedLabel}
           failedLabel={copyFailedLabel}
           run={() => navigator.clipboard.writeText(result)}
