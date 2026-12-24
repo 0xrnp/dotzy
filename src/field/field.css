@@ -1,0 +1,72 @@
+@layer wirework {
+  .ww-field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+  .ww-field-head {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .ww-field-label {
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-field-required,
+  .ww-field-description {
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+  }
+  /* The wire under it is the focus mark. */
+  .ww-field-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--ww-control);
+    padding: 6px 3px;
+    border: 0;
+    outline: none;
+    background: none;
+    color: var(--ww-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+  }
+  textarea.ww-field-input {
+    resize: vertical;
+  }
+  .ww-field-input::placeholder {
+    color: var(--ww-faint);
+  }
+  .ww-field-input:disabled {
+    color: var(--ww-quiet);
+    cursor: not-allowed;
+  }
+  .ww-field > .ww-field-wire {
+    height: 14px;
+  }
+  .ww-field[data-disabled] .ww-field-wire {
+    opacity: 0.45;
+  }
+  .ww-field-messages {
+    display: grid;
+    min-height: 1.55em;
+    overflow-wrap: anywhere;
+  }
+  .ww-field-messages > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  .ww-field-description[data-replaced] {
+    visibility: hidden;
+  }
+  .ww-field-error {
+    color: var(--ww-strain);
+    font-size: 0.875em;
+  }
+  @media (forced-colors: active) {
+    .ww-field-input:focus-visible {
+      outline: 2px solid;
+    }
+  }
+}
