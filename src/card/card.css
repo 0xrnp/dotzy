@@ -1,0 +1,47 @@
+@layer wirework {
+  .ww-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: var(--ww-pad);
+    border: 1px solid var(--ww-line);
+    border-radius: var(--ww-radius);
+    overflow-wrap: anywhere;
+    list-style: none;
+  }
+  .ww-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px 16px;
+  }
+  .ww-card-heading {
+    flex: 1 1 12em;
+    min-width: 0;
+  }
+  .ww-card-title {
+    margin: 0;
+    font-size: 1.0625em;
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-card-description {
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+  }
+  .ww-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ww-line);
+  }
+  .ww-card-action > .ww-button,
+  .ww-card-footer > .ww-button {
+    margin-bottom: 0;
+  }
+}

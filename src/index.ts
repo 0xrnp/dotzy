@@ -1,6 +1,7 @@
 export * from './avatar'
 export * from './button'
 export * from './callout'
+export * from './card'
 export * from './command'
 export * from './date-picker'
 export * from './dialog'
