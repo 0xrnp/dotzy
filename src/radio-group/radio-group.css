@@ -1,0 +1,58 @@
+@layer wirework {
+  .ww-radio-group {
+    width: 100%;
+    min-width: 0;
+  }
+  .ww-choices[data-direction="row"] {
+    flex-flow: row wrap;
+    column-gap: 24px;
+  }
+  .ww-choices[data-direction="row"] > .ww-field-head {
+    flex-basis: 100%;
+  }
+  .ww-choices[data-rows] > .ww-radio-item {
+    border-bottom: 1px solid var(--ww-line);
+  }
+  .ww-choices[data-rows] .ww-choice {
+    padding-block: 10px;
+  }
+  .ww-radio {
+    box-sizing: border-box;
+    display: grid;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: calc((1lh - 18px) / 2);
+    padding: 3px;
+    border: 1.5px solid var(--ww-ink);
+    border-radius: 50%;
+    outline: 0;
+  }
+  .ww-radio:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: 2px;
+  }
+  .ww-radio[data-invalid] {
+    border-color: var(--ww-strain);
+  }
+  .ww-radio[data-disabled] {
+    border-color: var(--ww-faint);
+    color: var(--ww-faint);
+  }
+  .ww-radio-mark {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transition: transform var(--ww-move-pop);
+  }
+  .ww-radio-mark[data-starting-style] {
+    transform: scale(0.4);
+  }
+  @media (forced-colors: active) {
+    .ww-radio-mark {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
+}
