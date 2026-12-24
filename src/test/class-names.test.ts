@@ -8,7 +8,7 @@ const folders = readdirSync('src', { withFileTypes: true })
       .filter((file) => /\.tsx?$/.test(file) && !/\.(test|demo)\./.test(file))
       .map((file) => readFileSync(`src/${name}/${file}`, 'utf8'))
       .join('\n')
-    const classes = new Set(code.match(/\bww-[a-z0-9-]*[a-z0-9]/g))
+    const classes = new Set(code.match(/(?<![\w-])ww-[a-z0-9-]*[a-z0-9]/g))
     return { name, code, classes, uses: (other: string) => code.includes(`'../${other}`) }
   })
 

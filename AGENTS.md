@@ -27,12 +27,14 @@ Read `src/button/` before writing a component: it is the pattern to copy.
 2. A wire shows something that moves or is connected: progress, loading, a live
    state, a link between two things. It is never an underline, a border or a
    decoration. Anything you type or choose in sits in a `ww-box`. Draw wires with
-   `<Wire>`, never on a canvas of your own, and never check which look or theme
+   `<Wire>`, or `Diagram` from `src/picture/` for wires between nodes, never on a
+   canvas of your own, and never check which look or theme
    is active.
 3. Wires are hidden from assistive technology. The same state must be in text or
    ARIA as well.
 4. Colours, font, radius and control height come from `--ww-*` variables. No raw
-   colours. `--ww-hot` and `--ww-strain` mean damage, never decoration.
+   colours. `--ww-hot` and `--ww-strain` mean damage, an error or a wrong answer,
+   never decoration.
 5. Movement uses the named presets in `src/look/tokens.css`: `--ww-move-snap`,
    `settle`, `reflow`, `glide`, `pop`. They are 0s when motion is off, so add no
    reduced-motion rule for transitions. Filled areas use the `ww-fill` class.
