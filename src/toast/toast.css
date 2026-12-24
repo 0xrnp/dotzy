@@ -1,0 +1,106 @@
+@layer wirework {
+  .ww-toasts {
+    position: fixed;
+    right: 12px;
+    bottom: 2px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column-reverse;
+    width: min(380px, calc(100vw - 24px));
+    max-height: calc(100dvh - 4px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .ww-toasts:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: -2px;
+  }
+  /* A one row grid, so a toast can grow from nothing and fold away without a fixed height. */
+  .ww-toast {
+    flex: none;
+    display: grid;
+    grid-template-rows: 1fr;
+    outline: none;
+    transition:
+      grid-template-rows 0.3s var(--ww-ease),
+      opacity 0.25s,
+      translate 0.3s var(--ww-ease);
+  }
+  .ww-toast[data-starting-style],
+  .ww-toast[data-ending-style] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    translate: 0 12px;
+  }
+  .ww-toast[data-limited] {
+    display: none;
+  }
+  .ww-toast-clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .ww-toast-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    margin: 0 0 10px;
+    padding: 12px 16px 6px;
+    border: 1px solid var(--ww-line);
+    border-radius: var(--ww-radius);
+    background: var(--ww-raised);
+    color: var(--ww-ink);
+    overflow-wrap: anywhere;
+  }
+  .ww-toast:focus-visible .ww-toast-card {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: -3px;
+  }
+  .ww-toast-title {
+    margin: 0;
+    font-size: 1em;
+    font-weight: var(--ww-weight-strong);
+    line-height: 1.4;
+  }
+  .ww-toast[data-signal="failed"] .ww-toast-title,
+  .ww-toast[data-signal="down"] .ww-toast-title {
+    color: var(--ww-hot);
+  }
+  .ww-toast-description {
+    margin: 4px 0 0;
+    color: var(--ww-quiet);
+    line-height: 1.45;
+  }
+  .ww-toast-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 16px;
+  }
+  .ww-toast-button {
+    min-width: 24px;
+    min-height: 28px;
+    padding: 0 2px;
+    border: 0;
+    border-radius: var(--ww-radius);
+    background: none;
+    color: var(--ww-quiet);
+    font: inherit;
+    cursor: pointer;
+  }
+  .ww-toast-action {
+    color: var(--ww-ink);
+    font-weight: var(--ww-weight-strong);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ww-toast-button:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: 1px;
+  }
+  .ww-toast-wire {
+    height: 14px;
+  }
+  [data-ww-motion="off"] .ww-toast {
+    transition: none;
+  }
+}
