@@ -128,7 +128,12 @@ export default function Portfolio() {
           <Experience roles={roles} />
         </Section>
       </main>
-      <SiteFooter links={[{ label: 'wren@tallow.example', href: 'mailto:wren@tallow.example' }]}>
+      <SiteFooter
+        links={[
+          { label: 'wren@tallow.example', href: 'mailto:wren@tallow.example' },
+          { label: 'all components', href: '#components' },
+        ]}
+      >
         <p>
           Wren Tallow is made up, and so are the projects, the places and the numbers. The page is
           made of Dotwork and nothing else.
