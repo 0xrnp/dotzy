@@ -32,7 +32,7 @@ const JOIN = { strands: 1, taper: false, swell: 0, glow: 0, sparks: 0 } as const
 
 function Join() {
   return (
-    <span className="ww-breadcrumb-join" aria-hidden="true">
+    <span className="dw-breadcrumb-join" aria-hidden="true">
       <Wire signal="done" options={JOIN} />
     </span>
   )
@@ -91,31 +91,31 @@ export function Breadcrumb({
       {...rest}
       ref={nav}
       aria-label={label}
-      className={className ? `ww-breadcrumb ${className}` : 'ww-breadcrumb'}
+      className={className ? `dw-breadcrumb ${className}` : 'dw-breadcrumb'}
     >
-      <ol className="ww-breadcrumb-list">
+      <ol className="dw-breadcrumb-list">
         {shown.map((item, i) => {
           const current = item === items.at(-1)
           return [
             i === 1 && hidden.length > 0 ? (
-              <li key="more" className="ww-breadcrumb-more">
+              <li key="more" className="dw-breadcrumb-more">
                 <Join />
                 <Base.Root>
-                  <Base.Trigger className="ww-breadcrumb-button" aria-label={moreLabel}>
+                  <Base.Trigger className="dw-breadcrumb-button" aria-label={moreLabel}>
                     <Icon name="more" />
                   </Base.Trigger>
                   <Base.Portal container={portal}>
                     <Base.Positioner
-                      className="ww-menu-positioner"
+                      className="dw-menu-positioner"
                       align="start"
                       sideOffset={6}
                       collisionPadding={8}
                     >
-                      <Base.Popup className="ww-menu">
+                      <Base.Popup className="dw-menu">
                         {hidden.map((page) => (
                           <Base.LinkItem
                             key={page.href}
-                            className="ww-menu-item ww-breadcrumb-option"
+                            className="dw-menu-item dw-breadcrumb-option"
                             label={page.label}
                             href={page.href}
                             closeOnClick
@@ -134,7 +134,7 @@ export function Breadcrumb({
               {i > 0 ? <Join /> : null}
               {renderLink({
                 href: item.href,
-                className: 'ww-breadcrumb-link',
+                className: 'dw-breadcrumb-link',
                 title: item.label,
                 'aria-current': current ? 'page' : undefined,
                 children: item.label,
@@ -144,13 +144,13 @@ export function Breadcrumb({
         })}
       </ol>
       {/* Every part at its full width, never seen, to work out what fits. */}
-      <div className="ww-breadcrumb-ruler" aria-hidden="true">
-        <ol className="ww-breadcrumb-list" ref={ruler}>
+      <div className="dw-breadcrumb-ruler" aria-hidden="true">
+        <ol className="dw-breadcrumb-list" ref={ruler}>
           {items.map((item, i) => (
             <li key={item.href}>
-              {i > 0 ? <span className="ww-breadcrumb-join" /> : null}
+              {i > 0 ? <span className="dw-breadcrumb-join" /> : null}
               <span
-                className="ww-breadcrumb-link"
+                className="dw-breadcrumb-link"
                 data-current={i === items.length - 1 || undefined}
               >
                 {item.label}
@@ -158,8 +158,8 @@ export function Breadcrumb({
             </li>
           ))}
           <li>
-            <span className="ww-breadcrumb-join" />
-            <span className="ww-breadcrumb-button">
+            <span className="dw-breadcrumb-join" />
+            <span className="dw-breadcrumb-button">
               <Icon name="more" />
             </span>
           </li>

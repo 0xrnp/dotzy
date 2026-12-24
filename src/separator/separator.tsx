@@ -21,7 +21,7 @@ export function Separator({
       {...(label ? { 'aria-labelledby': id } : {})}
       {...rest}
       orientation={orientation}
-      className={className ? `ww-separator ${className}` : 'ww-separator'}
+      className={className ? `dw-separator ${className}` : 'dw-separator'}
     >
       {label ? <span id={id}>{label}</span> : null}
     </Base>

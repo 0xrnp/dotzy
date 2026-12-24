@@ -66,7 +66,7 @@ export function ContextMenu({
         role="group"
         tabIndex={disabled ? -1 : 0}
         {...rest}
-        className={className ? `ww-context-area ${className}` : 'ww-context-area'}
+        className={className ? `dw-context-area ${className}` : 'dw-context-area'}
         onKeyDown={(event) => {
           onKeyDown?.(event)
           if (!event.defaultPrevented) openByKey(event)
@@ -75,8 +75,8 @@ export function ContextMenu({
         {children}
       </Base.Trigger>
       <Base.Portal container={portal}>
-        <Base.Positioner className="ww-menu-positioner" collisionPadding={8}>
-          <Base.Popup className="ww-menu" finalFocus={() => origin.current ?? true}>
+        <Base.Positioner className="dw-menu-positioner" collisionPadding={8}>
+          <Base.Popup className="dw-menu" finalFocus={() => origin.current ?? true}>
             {menuItems(items, emptyText, portal)}
           </Base.Popup>
         </Base.Positioner>

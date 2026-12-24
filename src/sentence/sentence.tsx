@@ -64,13 +64,13 @@ export function Sentence({ children, as: Element = 'p', className, ...rest }: Se
   if (written.source !== children) setWritten(rewrite(written, children))
 
   return (
-    <Element {...rest} className={className ? `ww-sentence ${className}` : 'ww-sentence'}>
+    <Element {...rest} className={className ? `dw-sentence ${className}` : 'dw-sentence'}>
       <span aria-hidden="true">
         {written.words.map((word, i) => (
           <span key={word.id}>
             {i > 0 ? ' ' : null}
             <span
-              className={word.arrival === null ? undefined : 'ww-sentence-new'}
+              className={word.arrival === null ? undefined : 'dw-sentence-new'}
               style={
                 word.arrival === null
                   ? undefined
@@ -83,7 +83,7 @@ export function Sentence({ children, as: Element = 'p', className, ...rest }: Se
         ))}
       </span>
       {/* One whole sentence for screen readers, instead of a word at a time. */}
-      <span className="ww-hidden ww-sentence-said" aria-live="polite" aria-atomic="true">
+      <span className="dw-hidden dw-sentence-said" aria-live="polite" aria-atomic="true">
         {children}
       </span>
     </Element>

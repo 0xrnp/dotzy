@@ -1,51 +1,51 @@
-@layer wirework {
-  .ww-otp {
+@layer dotwork {
+  .dw-otp {
     display: flex;
     flex-direction: column;
     width: 100%;
     min-width: 0;
   }
-  .ww-otp-body {
+  .dw-otp-body {
     width: fit-content;
     max-width: 100%;
   }
-  .ww-otp-boxes {
+  .dw-otp-boxes {
     display: flex;
     gap: 6px;
     padding-top: 4px;
   }
-  .ww-otp-box {
+  .dw-otp-box {
     box-sizing: border-box;
     flex: 0 1 44px;
     width: 44px;
     min-width: 24px;
-    height: var(--ww-control);
+    height: var(--dw-control);
     padding: 0;
-    border: 1px solid var(--ww-edge);
-    border-radius: var(--ww-radius);
+    border: 1px solid var(--dw-edge);
+    border-radius: var(--dw-radius);
     background: none;
-    color: var(--ww-ink);
+    color: var(--dw-ink);
     font: inherit;
     font-size: 1.25em;
     font-variation-settings: inherit;
     text-align: center;
   }
-  .ww-otp-box:focus {
-    border-color: var(--ww-ink);
-    outline: 2px solid var(--ww-accent);
+  .dw-otp-box:focus {
+    border-color: var(--dw-ink);
+    outline: 2px solid var(--dw-accent);
     outline-offset: 0;
   }
-  .ww-otp-box[data-invalid] {
-    border-color: var(--ww-strain);
+  .dw-otp-box[data-invalid] {
+    border-color: var(--dw-strain);
   }
-  .ww-otp-box:disabled {
-    color: var(--ww-quiet);
+  .dw-otp-box:disabled {
+    color: var(--dw-quiet);
     cursor: not-allowed;
   }
-  .ww-otp-body > .ww-otp-wire {
+  .dw-otp-body > .dw-otp-wire {
     height: 16px;
   }
-  .ww-otp[data-disabled] .ww-otp-wire {
+  .dw-otp[data-disabled] .dw-otp-wire {
     opacity: 0.45;
   }
 }

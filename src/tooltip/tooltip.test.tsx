@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Button } from '../button'
 import { Dialog } from '../dialog'
-import { Wirework } from '../look/provider'
+import { Dotwork } from '../look/provider'
 import { Menu } from '../menu'
 import { Popover } from '../popover'
 import { Tooltip } from '.'
@@ -11,16 +11,16 @@ import { Tooltip } from '.'
 describe('Tooltip', () => {
   it('shows on keyboard focus of a Button, inside the theme, and Escape hides it', async () => {
     render(
-      <Wirework>
+      <Dotwork>
         <Tooltip content="Sends it to everyone">
           <Button>publish</Button>
         </Tooltip>
-      </Wirework>,
+      </Dotwork>,
     )
     expect(screen.queryByText('Sends it to everyone')).toBeNull()
     await userEvent.tab()
     const hint = await screen.findByText('Sends it to everyone')
-    expect(hint.closest('[data-ww-portal]')).not.toBeNull()
+    expect(hint.closest('[data-dw-portal]')).not.toBeNull()
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByText('Sends it to everyone')).toBeNull())
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'publish' }))
@@ -28,11 +28,11 @@ describe('Tooltip', () => {
 
   it('shows on hover', async () => {
     render(
-      <Wirework>
+      <Dotwork>
         <Tooltip content="hint" delay={0}>
           <Button>publish</Button>
         </Tooltip>
-      </Wirework>,
+      </Dotwork>,
     )
     await userEvent.hover(screen.getByRole('button'))
     await screen.findByText('hint')
@@ -50,9 +50,9 @@ describe('Tooltip inside a popup trigger', () => {
   it('keeps hint, menu, ARIA, Escape and focus working on one button', async () => {
     const onSelect = vi.fn()
     render(
-      <Wirework>
+      <Dotwork>
         <Menu trigger={tipped} items={[{ label: 'Restart', onSelect }]} />
-      </Wirework>,
+      </Dotwork>,
     )
     const button = screen.getByRole('button', { name: 'Actions' })
     expect(button.getAttribute('aria-haspopup')).toBe('menu')
@@ -80,7 +80,7 @@ describe('Tooltip inside a popup trigger', () => {
 
   it('shows on hover and gives way to the menu on click', async () => {
     render(
-      <Wirework>
+      <Dotwork>
         <Menu
           trigger={
             <Tooltip content="What you can do" delay={0}>
@@ -89,7 +89,7 @@ describe('Tooltip inside a popup trigger', () => {
           }
           items={[]}
         />
-      </Wirework>,
+      </Dotwork>,
     )
     const button = screen.getByRole('button', { name: 'Actions' })
     await userEvent.hover(button)
@@ -103,7 +103,7 @@ describe('Tooltip inside a popup trigger', () => {
     ['Dialog', <Dialog key="d" trigger={tipped} title="Settings" />],
     ['Popover', <Popover key="p" trigger={tipped} title="Settings" />],
   ])('opens a %s by keyboard and gets focus back', async (_, popup) => {
-    render(<Wirework>{popup}</Wirework>)
+    render(<Dotwork>{popup}</Dotwork>)
     const button = screen.getByRole('button', { name: 'Actions' })
     await userEvent.tab()
     await userEvent.keyboard('{Enter}')

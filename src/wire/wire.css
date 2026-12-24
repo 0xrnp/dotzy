@@ -1,5 +1,5 @@
-@layer wirework {
-  .ww-wire {
+@layer dotwork {
+  .dw-wire {
     display: block;
     /* The canvas follows the width of its container, so it must not also set it. */
     contain: inline-size;
@@ -7,7 +7,7 @@
     height: 28px;
     pointer-events: none;
   }
-  .ww-wire > canvas {
+  .dw-wire > canvas {
     display: block;
     width: 100%;
     height: 100%;

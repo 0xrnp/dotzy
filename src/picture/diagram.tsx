@@ -83,34 +83,34 @@ export function Diagram({
     <Scroller label={label} box={view}>
       <div
         ref={sheet}
-        className="ww-diagram"
+        className="dw-diagram"
         aria-hidden={spoken ? undefined : true}
         data-over={spoken || undefined}
       >
-        <span className="ww-diagram-wires" aria-hidden="true">
+        <span className="dw-diagram-wires" aria-hidden="true">
           <canvas ref={canvas} />
         </span>
-        {empty && nodes.length === 0 ? <span className="ww-diagram-empty">{empty}</span> : null}
+        {empty && nodes.length === 0 ? <span className="dw-diagram-empty">{empty}</span> : null}
         {links.map(({ key, look, arrow, label }) => (
           <Fragment key={key}>
             {arrow ? (
               <span
                 aria-hidden="true"
-                className="ww-diagram-head"
+                className="dw-diagram-head"
                 data-head={key}
                 data-signal={look.after ?? look.signal}
                 data-past={look.past || undefined}
               />
             ) : null}
             {label === undefined ? null : (
-              <span className="ww-diagram-label" data-label={key}>
+              <span className="dw-diagram-label" data-label={key}>
                 {label}
               </span>
             )}
           </Fragment>
         ))}
         {nodes.map(({ id, content }) => (
-          <div key={id} className="ww-diagram-node" data-node={id}>
+          <div key={id} className="dw-diagram-node" data-node={id}>
             {content}
           </div>
         ))}

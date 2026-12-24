@@ -43,7 +43,7 @@ const MODE_LABELS: Record<Mode, string> = { light: 'Light', dark: 'Dark', system
 /** Dots in the colours that tell one theme from another. */
 function Sample() {
   return (
-    <span className="ww-theme-sample" aria-hidden="true">
+    <span className="dw-theme-sample" aria-hidden="true">
       <span />
       <span />
       <span />
@@ -85,7 +85,7 @@ export function ThemePicker({
 
   return (
     <Popover
-      className="ww-theme-popup"
+      className="dw-theme-popup"
       aria-label={label}
       align="end"
       open={draft !== null}
@@ -97,16 +97,16 @@ export function ThemePicker({
         <button
           {...rest}
           type="button"
-          className={className ? `ww-theme-button ${className}` : 'ww-theme-button'}
+          className={className ? `dw-theme-button ${className}` : 'dw-theme-button'}
         >
           <Sample />
           {label}
-          <Wire className="ww-theme-wire" signal={draft ? 'done' : 'idle'} />
+          <Wire className="dw-theme-wire" signal={draft ? 'done' : 'idle'} />
         </button>
       }
     >
       <RadioGroup
-        className="ww-theme-list"
+        className="dw-theme-list"
         aria-label={label}
         value={theme}
         onValueChange={(next: string) => show({ theme: next, mode })}
@@ -121,12 +121,12 @@ export function ThemePicker({
             value={option.value}
             nativeButton
             render={<button type="button" />}
-            className="ww-theme-option"
-            data-ww-theme={option.value}
-            data-ww-mode={mode}
+            className="dw-theme-option"
+            data-dw-theme={option.value}
+            data-dw-mode={mode}
           >
-            <span className="ww-theme-name">{option.label}</span>
-            <Radio.Indicator className="ww-theme-mark" aria-hidden="true">
+            <span className="dw-theme-name">{option.label}</span>
+            <Radio.Indicator className="dw-theme-mark" aria-hidden="true">
               <Icon name="check" />
             </Radio.Indicator>
             <Sample />
@@ -134,7 +134,7 @@ export function ThemePicker({
         ))}
       </RadioGroup>
       <SegmentedControl
-        className="ww-theme-mode"
+        className="dw-theme-mode"
         label={modeLabel}
         options={(['light', 'dark', 'system'] satisfies Mode[]).map((value) => ({
           value,

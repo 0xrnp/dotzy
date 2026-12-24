@@ -104,7 +104,7 @@ export function Button({
     <>
       <BaseButton
         {...rest}
-        className={className ? `ww-button ${className}` : 'ww-button'}
+        className={className ? `dw-button ${className}` : 'dw-button'}
         data-variant={variant}
         data-size={size}
         data-phase={phase}
@@ -117,19 +117,19 @@ export function Button({
         }}
       >
         {labels.map(([name, label]) => (
-          <span key={name} className="ww-button-label" aria-hidden={name !== phase || undefined}>
+          <span key={name} className="dw-button-label" aria-hidden={name !== phase || undefined}>
             {label}
           </span>
         ))}
         <Wire
-          className="ww-button-wire"
+          className="dw-button-wire"
           signal={SIGNALS[phase]}
           value={phase === 'busy' || phase === 'failed' ? progress : undefined}
           options={WIRE}
         />
       </BaseButton>
       {run ? (
-        <span role="status" className="ww-hidden">
+        <span role="status" className="dw-hidden">
           {phase === 'done' ? doneLabel : phase === 'failed' ? failedLabel : null}
         </span>
       ) : null}

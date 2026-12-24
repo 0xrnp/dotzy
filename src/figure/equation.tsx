@@ -31,23 +31,23 @@ export function Equation({
   return (
     <div
       {...rest}
-      className={className ? `ww-equation ${className}` : 'ww-equation'}
+      className={className ? `dw-equation ${className}` : 'dw-equation'}
       style={
         given === undefined
           ? style
-          : ({ counterSet: `ww-equation ${given}`, ...style } as CSSProperties)
+          : ({ counterSet: `dw-equation ${given}`, ...style } as CSSProperties)
       }
       data-numbered={number !== false || undefined}
     >
-      <div ref={box} className="ww-equation-scroll" {...(scrolls ? { tabIndex: 0 } : {})}>
+      <div ref={box} className="dw-equation-scroll" {...(scrolls ? { tabIndex: 0 } : {})}>
         {/* One picture with one reading, so it is not spelled out symbol by symbol as well. */}
-        <div role="img" aria-label={text} className="ww-equation-math">
+        <div role="img" aria-label={text} className="dw-equation-math">
           {children}
         </div>
       </div>
       {number === false ? null : (
-        <span className="ww-equation-number" data-counted={given === undefined || undefined}>
-          <span className="ww-hidden">{label} </span>
+        <span className="dw-equation-number" data-counted={given === undefined || undefined}>
+          <span className="dw-hidden">{label} </span>
           {given === undefined ? null : `(${given})`}
         </span>
       )}

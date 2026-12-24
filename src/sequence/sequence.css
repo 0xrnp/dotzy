@@ -1,68 +1,68 @@
-@layer wirework {
-  .ww-diagram-node:has(> .ww-sequence-life) {
+@layer dotwork {
+  .dw-diagram-node:has(> .dw-sequence-life) {
     height: 100%;
   }
-  .ww-sequence-life {
+  .dw-sequence-life {
     display: block;
     height: calc(100% - 24px);
     margin-top: 24px;
-    border-left: 2px dotted var(--ww-line);
+    border-left: 2px dotted var(--dw-line);
   }
-  .ww-sequence-actor {
-    font-weight: var(--ww-weight-strong);
+  .dw-sequence-actor {
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-sequence-text {
+  .dw-sequence-text {
     display: block;
     max-width: 24ch;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     line-height: 1.35;
     text-align: center;
     text-wrap: balance;
     transition:
-      opacity var(--ww-move-settle),
-      color var(--ww-move-settle);
+      opacity var(--dw-move-settle),
+      color var(--dw-move-settle);
   }
-  .ww-sequence-text[data-when="now"] {
-    color: var(--ww-ink);
+  .dw-sequence-text[data-when="now"] {
+    color: var(--dw-ink);
   }
-  .ww-sequence-text[data-when="later"] {
+  .dw-sequence-text[data-when="later"] {
     visibility: hidden;
     opacity: 0;
   }
-  .ww-sequence-text[data-bad],
-  .ww-sequence-text[data-mark="wrong"] {
-    color: var(--ww-hot);
+  .dw-sequence-text[data-bad],
+  .dw-sequence-text[data-mark="wrong"] {
+    color: var(--dw-hot);
   }
   /* The colour alone would say nothing to many people. */
-  .ww-sequence-text[data-bad]::after {
+  .dw-sequence-text[data-bad]::after {
     content: " ✕";
   }
-  .ww-sequence-text[data-kind="note"] {
+  .dw-sequence-text[data-kind="note"] {
     max-width: 22ch;
     min-height: 0;
     padding: 3px 9px;
     white-space: normal;
-    background: var(--ww-ground);
+    background: var(--dw-ground);
   }
-  .ww-sequence-text[data-kind="wait"] {
+  .dw-sequence-text[data-kind="wait"] {
     display: flex;
     gap: 9px;
     align-items: center;
     min-height: 58px;
     text-align: start;
   }
-  .ww-sequence-text[data-side="left"] {
+  .dw-sequence-text[data-side="left"] {
     flex-direction: row-reverse;
     text-align: end;
   }
-  .ww-sequence-text[data-kind="wait"] > :last-child {
+  .dw-sequence-text[data-kind="wait"] > :last-child {
     padding: 0 3px;
-    background: var(--ww-ground);
+    background: var(--dw-ground);
   }
-  .ww-sequence-bar {
+  .dw-sequence-bar {
     flex: none;
     align-self: stretch;
     width: 12px;
-    border-radius: min(var(--ww-radius), 6px);
+    border-radius: min(var(--dw-radius), 6px);
   }
 }

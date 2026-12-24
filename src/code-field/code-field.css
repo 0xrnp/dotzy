@@ -1,110 +1,110 @@
-@layer wirework {
-  .ww-code {
+@layer dotwork {
+  .dw-code {
     width: 100%;
   }
-  .ww-code-label {
+  .dw-code-label {
     display: block;
-    font-weight: var(--ww-weight-strong);
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-code .ww-code-description {
+  .dw-code .dw-code-description {
     margin: 2px 0 0;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-size: 0.875em;
   }
-  .ww-code-box {
+  .dw-code-box {
     position: relative;
     margin-top: 8px;
     padding-bottom: 8px;
   }
   /* This box scrolls, not the text area, so text and copy can only move together. */
-  .ww-code-view {
+  .dw-code-view {
     box-sizing: border-box;
     min-height: calc(1lh + 26px);
     overflow: auto;
-    border: 1px solid var(--ww-line);
-    border-radius: var(--ww-radius);
+    border: 1px solid var(--dw-line);
+    border-radius: var(--dw-radius);
     line-height: 1.65;
     /* Keeps some text in view on both sides of the caret. */
     scroll-padding: 12px 5ch;
     resize: vertical;
     scrollbar-width: thin;
-    scrollbar-color: var(--ww-line) transparent;
+    scrollbar-color: var(--dw-line) transparent;
   }
-  .ww-code-view:focus-within {
-    border-color: var(--ww-ink);
+  .dw-code-view:focus-within {
+    border-color: var(--dw-ink);
   }
-  .ww-code-sheet {
+  .dw-code-sheet {
     position: relative;
     display: grid;
     width: max-content;
     min-width: 100%;
     min-height: 100%;
-    font-family: var(--ww-font-code, ui-monospace, Menlo, Consolas, monospace);
-    font-variation-settings: var(--ww-font-settings);
+    font-family: var(--dw-font-code, ui-monospace, Menlo, Consolas, monospace);
+    font-variation-settings: var(--dw-font-settings);
     /* Kerning across two pieces would differ from kerning inside one text. */
     font-kerning: none;
     font-variant-ligatures: none;
     tab-size: 2;
   }
-  .ww-code-input,
-  .ww-code-copy {
+  .dw-code-input,
+  .dw-code-copy {
     grid-area: 1 / 1;
   }
-  .ww-code-input {
+  .dw-code-input {
     width: 100%;
     height: 100%;
     overflow: hidden;
     outline: 0;
     background: none;
     color: transparent;
-    caret-color: var(--ww-ink);
+    caret-color: var(--dw-ink);
     resize: none;
   }
-  .ww-code-input::selection {
-    background: color-mix(in srgb, var(--ww-ink) 20%, var(--ww-ground));
+  .dw-code-input::selection {
+    background: color-mix(in srgb, var(--dw-ink) 20%, var(--dw-ground));
     color: transparent;
   }
-  .ww-code-copy {
+  .dw-code-copy {
     position: relative;
     pointer-events: none;
   }
-  .ww-code-copy [data-kind="quiet"] {
-    color: var(--ww-quiet);
+  .dw-code-copy [data-kind="quiet"] {
+    color: var(--dw-quiet);
   }
   /* A bold weight could be wider than the real text, a stroke never is. */
-  .ww-code-copy [data-kind="strong"] {
+  .dw-code-copy [data-kind="strong"] {
     -webkit-text-stroke: 0.6px currentColor;
   }
-  .ww-code-mark {
+  .dw-code-mark {
     position: absolute;
     left: 0;
     width: 100%;
     height: 1lh;
-    box-shadow: inset 3px 0 var(--ww-strain);
-    background: color-mix(in srgb, var(--ww-strain) 18%, transparent);
+    box-shadow: inset 3px 0 var(--dw-strain);
+    background: color-mix(in srgb, var(--dw-strain) 18%, transparent);
     pointer-events: none;
   }
-  .ww-code-wire {
+  .dw-code-wire {
     position: absolute;
     bottom: 0;
     left: 0;
     height: 16px;
   }
-  .ww-code-status {
+  .dw-code-status {
     min-height: 1.6em;
   }
-  .ww-code-error {
-    color: var(--ww-strain);
+  .dw-code-error {
+    color: var(--dw-strain);
     font-size: 0.875em;
   }
-  .ww-code[data-disabled] :is(.ww-code-label, .ww-code-copy) {
-    color: var(--ww-quiet);
+  .dw-code[data-disabled] :is(.dw-code-label, .dw-code-copy) {
+    color: var(--dw-quiet);
   }
-  .ww-code[data-disabled] .ww-code-input {
+  .dw-code[data-disabled] .dw-code-input {
     cursor: not-allowed;
   }
   @media (forced-colors: active) {
-    .ww-code-view:focus-within {
+    .dw-code-view:focus-within {
       outline: 2px solid;
     }
   }

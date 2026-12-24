@@ -1,5 +1,5 @@
 import type { Demo } from '../../site/demo'
-import { useLook, Wirework } from '../look/provider'
+import { Dotwork, useLook } from '../look/provider'
 import { WireGraph } from '../wire-graph'
 import { ThemePicker, useSavedTheme } from '.'
 
@@ -7,10 +7,10 @@ function ThemePickerDemo() {
   const { look, motion } = useLook()
   const saved = useSavedTheme({
     defaults: { theme: 'petrol', mode: 'dark' },
-    storageKey: 'wirework-demo-theme',
+    storageKey: 'dotwork-demo-theme',
   })
   return (
-    <Wirework
+    <Dotwork
       {...saved.provider}
       look={look}
       motion={motion}
@@ -29,7 +29,7 @@ function ThemePickerDemo() {
           { from: 'escape', to: 'theme', needs: 'any', signal: 'strained' },
         ]}
       />
-    </Wirework>
+    </Dotwork>
   )
 }
 
@@ -38,6 +38,6 @@ export default {
   order: 130,
   note: 'Arrow keys show each theme as you move. Escape goes back, anything else keeps it. The choice is still there after a reload and in other tabs.',
   code: `const saved = useSavedTheme({ defaults: { theme: 'petrol' } })
-<Wirework {...saved.provider}><ThemePicker {...saved.picker} /></Wirework>`,
+<Dotwork {...saved.provider}><ThemePicker {...saved.picker} /></Dotwork>`,
   Demo: ThemePickerDemo,
 } satisfies Demo

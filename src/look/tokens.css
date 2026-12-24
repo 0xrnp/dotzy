@@ -1,126 +1,126 @@
 /* One layer for everything, so an app's own CSS always wins. */
-@layer wirework {
-  :where(:root, [data-ww-look="wire"]) {
+@layer dotwork {
+  :where(:root, [data-dw-look="dot"]) {
     /* The shape of filled areas: bars, meters, placeholders. */
-    --ww-fill: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 4px 4px;
+    --dw-fill: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 4px 4px;
     /* What stands in a chosen box that is drawn by CSS alone. */
-    --ww-mark: var(--ww-fill);
-    --ww-font: Recursive, ui-monospace, Menlo, monospace;
-    --ww-font-settings: "MONO" 1, "CASL" 0.45, "CRSV" 1;
+    --dw-mark: var(--dw-fill);
+    --dw-font: Recursive, ui-monospace, Menlo, monospace;
+    --dw-font-settings: "MONO" 1, "CASL" 0.45, "CRSV" 1;
     /* For reading more than a line or two, and for code. */
-    --ww-font-prose: Recursive, ui-sans-serif, system-ui, sans-serif;
-    --ww-font-prose-settings: "MONO" 0, "CASL" 0.3, "CRSV" 0.5;
-    --ww-font-code: Recursive, ui-monospace, Menlo, monospace;
-    --ww-font-size: 16px;
-    --ww-weight-strong: 650;
-    --ww-radius: 0px;
-    --ww-control: 46px;
-    --ww-pad: 20px;
-    --ww-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dw-font-prose: Recursive, ui-sans-serif, system-ui, sans-serif;
+    --dw-font-prose-settings: "MONO" 0, "CASL" 0.3, "CRSV" 0.5;
+    --dw-font-code: Recursive, ui-monospace, Menlo, monospace;
+    --dw-font-size: 16px;
+    --dw-weight-strong: 650;
+    --dw-radius: 0px;
+    --dw-control: 46px;
+    --dw-pad: 20px;
+    --dw-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  :where([data-ww-look="line"]) {
-    --ww-fill: none;
-    --ww-mark:
+  :where([data-dw-look="line"]) {
+    --dw-fill: none;
+    --dw-mark:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.75'%3E%3Cpath d='m1.75 6.25 3 3 5.5-6.5'/%3E%3C/svg%3E")
       center / contain no-repeat;
-    --ww-font: ui-sans-serif, system-ui, sans-serif;
-    --ww-font-settings: normal;
-    --ww-font-prose: ui-sans-serif, system-ui, sans-serif;
-    --ww-font-prose-settings: normal;
-    --ww-font-code: ui-monospace, Menlo, monospace;
-    --ww-font-size: 15px;
-    --ww-weight-strong: 600;
-    --ww-radius: 8px;
-    --ww-control: 40px;
-    --ww-pad: 16px;
-    --ww-ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+    --dw-font: ui-sans-serif, system-ui, sans-serif;
+    --dw-font-settings: normal;
+    --dw-font-prose: ui-sans-serif, system-ui, sans-serif;
+    --dw-font-prose-settings: normal;
+    --dw-font-code: ui-monospace, Menlo, monospace;
+    --dw-font-size: 15px;
+    --dw-weight-strong: 600;
+    --dw-radius: 8px;
+    --dw-control: 40px;
+    --dw-pad: 16px;
+    --dw-ease: cubic-bezier(0.3, 0.7, 0.2, 1);
   }
 
   /*
-   * Movement, named by what it is for. Use as `transition: transform var(--ww-move-settle)`.
+   * Movement, named by what it is for. Use as `transition: transform var(--dw-move-settle)`.
    * They become 0s when motion is off, so a component needs no rule of its own for that.
    */
-  :where(:root, [data-ww-motion]) {
+  :where(:root, [data-dw-motion]) {
     /* A small control answering a press. */
-    --ww-move-snap: 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dw-move-snap: 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
     /* The usual change of state. */
-    --ww-move-settle: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dw-move-settle: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     /* Things making room for each other. */
-    --ww-move-reflow: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dw-move-reflow: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     /* A large surface crossing the screen. */
-    --ww-move-glide: 0.3s cubic-bezier(0.3, 0.7, 0.1, 1);
+    --dw-move-glide: 0.3s cubic-bezier(0.3, 0.7, 0.1, 1);
     /* A confirmation with a little life in it. */
-    --ww-move-pop: 0.28s cubic-bezier(0.34, 1.45, 0.64, 1);
+    --dw-move-pop: 0.28s cubic-bezier(0.34, 1.45, 0.64, 1);
     /* How long a change takes to pass over a group, one part after another. */
-    --ww-move-wave: 0.12s;
+    --dw-move-wave: 0.12s;
   }
-  :where([data-ww-motion="off"]) {
-    --ww-move-snap: 0s;
-    --ww-move-settle: 0s;
-    --ww-move-reflow: 0s;
-    --ww-move-glide: 0s;
-    --ww-move-pop: 0s;
-    --ww-move-wave: 0s;
+  :where([data-dw-motion="off"]) {
+    --dw-move-snap: 0s;
+    --dw-move-settle: 0s;
+    --dw-move-reflow: 0s;
+    --dw-move-glide: 0s;
+    --dw-move-pop: 0s;
+    --dw-move-wave: 0s;
   }
   @media (prefers-reduced-motion: reduce) {
-    :where(:root, [data-ww-motion]) {
-      --ww-move-snap: 0s;
-      --ww-move-settle: 0s;
-      --ww-move-reflow: 0s;
-      --ww-move-glide: 0s;
-      --ww-move-pop: 0s;
-      --ww-move-wave: 0s;
+    :where(:root, [data-dw-motion]) {
+      --dw-move-snap: 0s;
+      --dw-move-settle: 0s;
+      --dw-move-reflow: 0s;
+      --dw-move-glide: 0s;
+      --dw-move-pop: 0s;
+      --dw-move-wave: 0s;
     }
   }
 
   /* The colours that tell lines and bars apart. */
   /* For a sign that a style sheet adds by itself. Everything else uses `Icon`. */
   :where(:root) {
-    --ww-sign-check:
+    --dw-sign-check:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.75'%3E%3Cpath d='m1.5 6.5 3 3 6-7'/%3E%3C/svg%3E")
       center / contain no-repeat;
-    --ww-sign-cross:
+    --dw-sign-cross:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.75'%3E%3Cpath d='m2 2 8 8M10 2l-8 8'/%3E%3C/svg%3E")
       center / contain no-repeat;
   }
 
-  :where(:root, [data-ww-theme]) {
+  :where(:root, [data-dw-theme]) {
     /* The edge of what floats over the page or can be pressed. Stronger than `line`. */
-    --ww-edge: color-mix(in srgb, var(--ww-faint) 72%, var(--ww-ground));
-    --ww-series-1: var(--ww-accent);
-    --ww-series-2: var(--ww-function);
-    --ww-series-3: var(--ww-string);
-    --ww-series-4: var(--ww-type);
-    --ww-series-5: var(--ww-number);
+    --dw-edge: color-mix(in srgb, var(--dw-faint) 72%, var(--dw-ground));
+    --dw-series-1: var(--dw-accent);
+    --dw-series-2: var(--dw-function);
+    --dw-series-3: var(--dw-string);
+    --dw-series-4: var(--dw-type);
+    --dw-series-5: var(--dw-number);
   }
 
   /* Code, in the theme's own colours. */
-  .ww-syntax [data-kind="keyword"] {
-    color: var(--ww-keyword);
+  .dw-syntax [data-kind="keyword"] {
+    color: var(--dw-keyword);
   }
-  .ww-syntax [data-kind="string"] {
-    color: var(--ww-string);
+  .dw-syntax [data-kind="string"] {
+    color: var(--dw-string);
   }
-  .ww-syntax [data-kind="function"] {
-    color: var(--ww-function);
+  .dw-syntax [data-kind="function"] {
+    color: var(--dw-function);
   }
-  .ww-syntax [data-kind="number"] {
-    color: var(--ww-number);
+  .dw-syntax [data-kind="number"] {
+    color: var(--dw-number);
   }
-  .ww-syntax [data-kind="type"] {
-    color: var(--ww-type);
+  .dw-syntax [data-kind="type"] {
+    color: var(--dw-type);
   }
-  .ww-syntax :is([data-kind="comment"], [data-kind="punctuation"]) {
-    color: var(--ww-comment);
+  .dw-syntax :is([data-kind="comment"], [data-kind="punctuation"]) {
+    color: var(--dw-comment);
   }
 
   /* An area filled the way the look fills: dots or solid. Set its colour with `color`. */
-  .ww-fill {
+  .dw-fill {
     background: currentColor;
-    mask: var(--ww-fill);
+    mask: var(--dw-fill);
   }
 
-  .ww-icon {
+  .dw-icon {
     flex: none;
     width: 20px;
     height: 20px;
@@ -130,7 +130,7 @@
   }
 
   /* A box or a circle to choose with. Empty, or filled with dots. */
-  .ww-pick {
+  .dw-pick {
     box-sizing: border-box;
     display: grid;
     flex: none;
@@ -138,51 +138,51 @@
     height: 18px;
     padding: 0;
     border: 1.5px solid;
-    border-radius: min(var(--ww-radius), 4px);
+    border-radius: min(var(--dw-radius), 4px);
   }
-  .ww-pick[data-round] {
+  .dw-pick[data-round] {
     border-radius: 50%;
   }
 
   /* The dots in a box or a circle. They have the size of a wire's strand and stand on its grid. */
-  .ww-dots {
+  .dw-dots {
     display: block;
     width: 15px;
     height: 15px;
     fill: currentColor;
     overflow: visible;
   }
-  .ww-dots > * {
+  .dw-dots > * {
     scale: 0;
     transform-box: fill-box;
     transform-origin: center;
-    transition: scale var(--ww-move-pop) calc(var(--ww-at, 0) * var(--ww-move-wave));
+    transition: scale var(--dw-move-pop) calc(var(--dw-at, 0) * var(--dw-move-wave));
   }
-  .ww-dots > .ww-dots-plain,
-  :where([data-ww-look="line"]) .ww-dots > * {
+  .dw-dots > .dw-dots-plain,
+  :where([data-dw-look="line"]) .dw-dots > * {
     display: none;
   }
-  :where([data-ww-look="line"]) .ww-dots > .ww-dots-plain {
+  :where([data-dw-look="line"]) .dw-dots > .dw-dots-plain {
     display: inline;
   }
-  .ww-dots > path {
+  .dw-dots > path {
     fill: none;
     stroke: currentColor;
     stroke-width: 1.75;
   }
-  [data-checked] > .ww-dots > :not([data-dash]),
-  [data-indeterminate] > .ww-dots > :is([data-middle], [data-dash]) {
+  [data-checked] > .dw-dots > :not([data-dash]),
+  [data-indeterminate] > .dw-dots > :is([data-middle], [data-dash]) {
     scale: 1;
   }
 
-  :where([data-ww-look]) {
-    background: var(--ww-ground);
-    color: var(--ww-ink);
-    font-family: var(--ww-font);
-    font-size: var(--ww-font-size);
-    font-variation-settings: var(--ww-font-settings);
+  :where([data-dw-look]) {
+    background: var(--dw-ground);
+    color: var(--dw-ink);
+    font-family: var(--dw-font);
+    font-size: var(--dw-font-size);
+    font-variation-settings: var(--dw-font-settings);
   }
-  .ww-hidden {
+  .dw-hidden {
     position: absolute;
     width: 1px;
     height: 1px;

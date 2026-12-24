@@ -1,53 +1,53 @@
-@layer wirework {
-  .ww-timeline {
+@layer dotwork {
+  .dw-timeline {
     width: 100%;
     min-width: 0;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .ww-timeline > li {
+  .dw-timeline > li {
     display: grid;
     grid-template-columns: 24px minmax(0, 1fr);
     gap: 12px;
   }
-  .ww-timeline-rail {
+  .dw-timeline-rail {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
-  .ww-timeline-node {
+  .dw-timeline-node {
     flex: none;
     box-sizing: border-box;
     width: 12px;
     height: 12px;
     margin: 6px 0;
-    border: 2px solid var(--ww-accent);
-    border-radius: var(--ww-radius);
-    background: var(--ww-accent);
+    border: 2px solid var(--dw-accent);
+    border-radius: var(--dw-radius);
+    background: var(--dw-accent);
   }
-  [data-ahead] > .ww-timeline-rail > .ww-timeline-node {
-    border-color: var(--ww-faint);
+  [data-ahead] > .dw-timeline-rail > .dw-timeline-node {
+    border-color: var(--dw-faint);
     background: none;
   }
-  :is([data-signal="busy"], [data-signal="live"]) > .ww-timeline-rail > .ww-timeline-node {
-    border-color: var(--ww-accent);
+  :is([data-signal="busy"], [data-signal="live"]) > .dw-timeline-rail > .dw-timeline-node {
+    border-color: var(--dw-accent);
     background: none;
   }
-  [data-signal="strained"] > .ww-timeline-rail > .ww-timeline-node {
-    border-color: var(--ww-strain);
-    background: var(--ww-strain);
+  [data-signal="strained"] > .dw-timeline-rail > .dw-timeline-node {
+    border-color: var(--dw-strain);
+    background: var(--dw-strain);
   }
-  :is([data-signal="failed"], [data-signal="down"]) > .ww-timeline-rail > .ww-timeline-node {
-    border-color: var(--ww-hot);
-    background: var(--ww-hot);
+  :is([data-signal="failed"], [data-signal="down"]) > .dw-timeline-rail > .dw-timeline-node {
+    border-color: var(--dw-hot);
+    background: var(--dw-hot);
   }
-  [data-signal="open"] > .ww-timeline-rail > .ww-timeline-node {
-    border-color: var(--ww-faint);
+  [data-signal="open"] > .dw-timeline-rail > .dw-timeline-node {
+    border-color: var(--dw-faint);
     border-style: dotted;
     background: none;
   }
-  .ww-timeline-link {
+  .dw-timeline-link {
     position: relative;
     flex: 1;
     width: 24px;
@@ -55,7 +55,7 @@
     container-type: size;
   }
   /* A wire is drawn left to right, so it is turned to run down, or up when the newest is first. */
-  .ww-timeline-link > .ww-wire {
+  .dw-timeline-link > .dw-wire {
     position: absolute;
     top: 0;
     left: 0;
@@ -64,42 +64,42 @@
     transform-origin: 0 0;
     transform: translateX(24px) rotate(90deg);
   }
-  [data-newest-first] .ww-timeline-link > .ww-wire {
+  [data-newest-first] .dw-timeline-link > .dw-wire {
     transform: translateY(100cqh) rotate(-90deg);
   }
 
-  .ww-timeline-text {
+  .dw-timeline-text {
     min-width: 0;
     padding-bottom: 28px;
     overflow-wrap: anywhere;
   }
-  .ww-timeline > li:last-child > .ww-timeline-text {
+  .dw-timeline > li:last-child > .dw-timeline-text {
     padding-bottom: 0;
   }
-  .ww-timeline-title {
-    font-weight: var(--ww-weight-strong);
+  .dw-timeline-title {
+    font-weight: var(--dw-weight-strong);
   }
-  [data-ahead] .ww-timeline-title {
-    color: var(--ww-quiet);
+  [data-ahead] .dw-timeline-title {
+    color: var(--dw-quiet);
   }
-  .ww-timeline-when {
+  .dw-timeline-when {
     display: flex;
     flex-wrap: wrap;
     gap: 0 16px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-size: 0.875em;
   }
-  [data-signal="strained"] .ww-timeline-word {
-    color: var(--ww-strain);
+  [data-signal="strained"] .dw-timeline-word {
+    color: var(--dw-strain);
   }
-  :is([data-signal="failed"], [data-signal="down"]) .ww-timeline-word {
-    color: var(--ww-hot);
+  :is([data-signal="failed"], [data-signal="down"]) .dw-timeline-word {
+    color: var(--dw-hot);
   }
-  .ww-timeline-content {
+  .dw-timeline-content {
     margin-top: 6px;
   }
-  .ww-timeline-empty {
+  .dw-timeline-empty {
     margin: 0;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
   }
 }

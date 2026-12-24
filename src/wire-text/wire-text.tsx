@@ -71,9 +71,9 @@ export function WireText({
   }, [children, name])
 
   return (
-    <Element {...rest} className={className ? `ww-wire-text ${className}` : 'ww-wire-text'}>
-      <span className="ww-hidden">{children}</span>
-      <span ref={box} className="ww-wire-text-box" aria-hidden="true">
+    <Element {...rest} className={className ? `dw-wire-text ${className}` : 'dw-wire-text'}>
+      <span className="dw-hidden">{children}</span>
+      <span ref={box} className="dw-wire-text-box" aria-hidden="true">
         <canvas
           ref={canvas}
           onPointerMove={(event) => {

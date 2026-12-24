@@ -1,21 +1,21 @@
-@layer wirework {
-  .ww-source-list li::marker {
+@layer dotwork {
+  .dw-source-list li::marker {
     content: "[" counter(list-item) "]  ";
   }
-  .ww-source-note {
+  .dw-source-note {
     display: block;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
   }
-  .ww-source-list cite a {
+  .dw-source-list cite a {
     color: inherit;
     text-underline-offset: 3px;
   }
-  .ww-source-preview {
+  .dw-source-preview {
     margin: 0 0 4px;
-    font-weight: var(--ww-weight-strong);
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-source-preview-by {
+  .dw-source-preview-by {
     margin: 0;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
   }
 }

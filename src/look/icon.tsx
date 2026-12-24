@@ -27,7 +27,7 @@ export type IconName = keyof typeof PATHS
 
 /** For the eye only. The button or the text around it must say the same in words. */
 export const Icon = ({ name }: { name: IconName }) => (
-  <svg className="ww-icon" viewBox="0 0 24 24" aria-hidden="true">
+  <svg className="dw-icon" viewBox="0 0 24 24" aria-hidden="true">
     <path d={PATHS[name]} />
   </svg>
 )

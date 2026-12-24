@@ -1,12 +1,12 @@
-@layer wirework {
+@layer dotwork {
   /* A long touch would otherwise select the label or open a callout. */
-  .ww-hold-button {
+  .dw-hold-button {
     touch-action: manipulation;
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
   }
-  .ww-button.ww-hold-button[data-variant="quiet"][data-phase="failed"] {
-    color: var(--ww-hot);
+  .dw-button.dw-hold-button[data-variant="quiet"][data-phase="failed"] {
+    color: var(--dw-hot);
   }
 }

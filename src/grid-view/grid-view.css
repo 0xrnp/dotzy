@@ -1,69 +1,69 @@
-@layer wirework {
-  .ww-grid {
+@layer dotwork {
+  .dw-grid {
     width: max-content;
     margin: 0;
     border-collapse: separate;
     border-spacing: 5px;
   }
   /* Arrows need to be seen between the cells. */
-  .ww-grid[data-roomy] {
+  .dw-grid[data-roomy] {
     border-spacing: 18px;
   }
-  .ww-grid :is(th, td) {
+  .dw-grid :is(th, td) {
     padding: 0;
     border: 0;
     vertical-align: middle;
   }
-  .ww-grid th {
+  .dw-grid th {
     padding: 0 4px;
-    color: var(--ww-quiet);
-    font-weight: var(--ww-weight-strong);
+    color: var(--dw-quiet);
+    font-weight: var(--dw-weight-strong);
     line-height: 1.3;
     text-align: center;
     white-space: nowrap;
   }
-  .ww-grid th[scope="row"] {
+  .dw-grid th[scope="row"] {
     text-align: end;
   }
-  .ww-grid-value {
+  .dw-grid-value {
     position: relative;
     min-height: 1lh;
   }
-  .ww-grid-cell:not([data-heat], [data-wall]) {
-    min-height: var(--ww-control);
-    border: 1px solid var(--ww-line);
+  .dw-grid-cell:not([data-heat], [data-wall]) {
+    min-height: var(--dw-control);
+    border: 1px solid var(--dw-line);
   }
   /* A dot holds the place of what is not known yet. */
-  .ww-grid-cell:not([data-heat], [data-wall]) > .ww-grid-value:empty::before {
-    color: var(--ww-faint);
+  .dw-grid-cell:not([data-heat], [data-wall]) > .dw-grid-value:empty::before {
+    color: var(--dw-faint);
     content: "·" / "";
   }
-  .ww-grid-heat {
+  .dw-grid-heat {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    color: var(--ww-accent);
-    transition: opacity var(--ww-move-settle);
+    color: var(--dw-accent);
+    transition: opacity var(--dw-move-settle);
   }
   /* The number stands on its own ground, or it could not be read on a full colour. */
-  .ww-grid-cell[data-heat] > .ww-grid-value:not(:empty) {
+  .dw-grid-cell[data-heat] > .dw-grid-value:not(:empty) {
     padding: 0 5px;
-    border-radius: min(var(--ww-radius), 5px);
-    background: var(--ww-ground);
-    color: var(--ww-ink);
+    border-radius: min(var(--dw-radius), 5px);
+    background: var(--dw-ground);
+    color: var(--dw-ink);
   }
-  .ww-grid-cell[data-heat] {
-    background: var(--ww-ground);
-    box-shadow: inset 0 0 0 1px var(--ww-line);
+  .dw-grid-cell[data-heat] {
+    background: var(--dw-ground);
+    box-shadow: inset 0 0 0 1px var(--dw-line);
   }
-  .ww-grid-cell[data-heat][data-mark="active"] {
-    box-shadow: 0 0 0 2px var(--ww-ink);
+  .dw-grid-cell[data-heat][data-mark="active"] {
+    box-shadow: 0 0 0 2px var(--dw-ink);
   }
-  .ww-grid-cell[data-heat][data-mark="muted"] {
-    box-shadow: inset 0 0 0 1px var(--ww-faint);
+  .dw-grid-cell[data-heat][data-mark="muted"] {
+    box-shadow: inset 0 0 0 1px var(--dw-faint);
   }
-  .ww-grid-cell[data-wall] {
+  .dw-grid-cell[data-wall] {
     background:
-      repeating-linear-gradient(45deg, var(--ww-faint) 0 2px, transparent 2px 7px), var(--ww-ground);
+      repeating-linear-gradient(45deg, var(--dw-faint) 0 2px, transparent 2px 7px), var(--dw-ground);
   }
 }

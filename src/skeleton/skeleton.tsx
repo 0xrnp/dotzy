@@ -17,11 +17,11 @@ export function Skeleton({ lines = 1, width, height, className, style, ...rest }
     <div
       {...rest}
       aria-hidden="true"
-      className={className ? `ww-skeleton ${className}` : 'ww-skeleton'}
+      className={className ? `dw-skeleton ${className}` : 'dw-skeleton'}
       style={{ width, ...style }}
     >
       {Array.from({ length: lines }, (_, i) => `line ${i}`).map((key) => (
-        <span key={key} className="ww-skeleton-bar ww-fill" style={{ height }} />
+        <span key={key} className="dw-skeleton-bar dw-fill" style={{ height }} />
       ))}
     </div>
   )

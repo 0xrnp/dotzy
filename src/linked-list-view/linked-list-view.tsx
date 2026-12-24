@@ -129,7 +129,7 @@ export function LinkedListView({
     ...frame.nodes.map((node) => ({
       id: idOf(node),
       content: (
-        <span className="ww-picture-box" data-mark={marks.get(idOf(node))}>
+        <span className="dw-picture-box" data-mark={marks.get(idOf(node))}>
           {node.value}
         </span>
       ),
@@ -137,13 +137,13 @@ export function LinkedListView({
     ...row.items.flatMap((item) =>
       WAYS.filter((way) => item[way] === null).map((way) => ({
         id: nullKey(item.id, way),
-        content: <span className="ww-list-null">{nullLabel}</span>,
+        content: <span className="dw-list-null">{nullLabel}</span>,
       })),
     ),
     ...row.pointers.map(([name, id]) => ({
       id: pointerKey(name),
       content: (
-        <span className="ww-list-pointer" data-nothing={id === null || undefined}>
+        <span className="dw-list-pointer" data-nothing={id === null || undefined}>
           {name}
           {id === null ? ` = ${nullLabel}` : null}
         </span>

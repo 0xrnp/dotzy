@@ -201,7 +201,7 @@ export function PromptInput({
   return (
     <fieldset
       ref={root}
-      className={className ? `ww-prompt ${className}` : 'ww-prompt'}
+      className={className ? `dw-prompt ${className}` : 'dw-prompt'}
       data-disabled={disabled || undefined}
       onDragEnter={dragOver}
       onDragOver={dragOver}
@@ -217,12 +217,12 @@ export function PromptInput({
       }}
     >
       {attachments.length > 0 ? (
-        <ul className="ww-prompt-files">
+        <ul className="dw-prompt-files">
           {attachments.map(({ id: key, name, state: upload = 'done', progress }) => (
             <li key={key} data-state={upload}>
-              <span className="ww-prompt-file-name">{name}</span>
+              <span className="dw-prompt-file-name">{name}</span>
               {upload === 'done' ? null : (
-                <span className="ww-prompt-file-state">
+                <span className="dw-prompt-file-state">
                   {upload === 'uploading' ? words.uploading : words.attachmentFailed}
                 </span>
               )}
@@ -239,7 +239,7 @@ export function PromptInput({
                 </button>
               ) : null}
               <Wire
-                className="ww-prompt-file-wire"
+                className="dw-prompt-file-wire"
                 signal={UPLOADS[upload]}
                 value={upload === 'done' ? undefined : progress}
                 options={SMALL_WIRE}
@@ -249,13 +249,13 @@ export function PromptInput({
         </ul>
       ) : null}
       {/* A hidden copy of the text gives the box its height. */}
-      <div className="ww-prompt-grow" data-value={value}>
+      <div className="dw-prompt-grow" data-value={value}>
         <textarea
           enterKeyHint="send"
           {...rest}
           ref={ref}
           rows={1}
-          className="ww-prompt-text"
+          className="dw-prompt-text"
           aria-label={label}
           aria-describedby={`${id}note`}
           aria-invalid={excess > 0 || undefined}
@@ -293,9 +293,9 @@ export function PromptInput({
           }}
         />
       </div>
-      <Wire className="ww-prompt-wire" signal={signal} options={WIRE} />
-      <div className="ww-prompt-bar">
-        <div className="ww-prompt-actions">
+      <Wire className="dw-prompt-wire" signal={signal} options={WIRE} />
+      <div className="dw-prompt-bar">
+        <div className="dw-prompt-actions">
           {onAttach ? (
             <>
               <Button variant="quiet" disabled={disabled} onClick={() => chooser.current?.click()}>
@@ -317,8 +317,8 @@ export function PromptInput({
           ) : null}
           {actions}
         </div>
-        <div className="ww-prompt-end">
-          <span id={`${id}note`} className="ww-prompt-note" data-over={excess > 0 || undefined}>
+        <div className="dw-prompt-end">
+          <span id={`${id}note`} className="dw-prompt-note" data-over={excess > 0 || undefined}>
             {over
               ? words.drop
               : excess > 0
@@ -328,7 +328,7 @@ export function PromptInput({
                   : null}
           </span>
           <Button
-            className="ww-prompt-send"
+            className="dw-prompt-send"
             disabled={streaming ? !onStop : !ready}
             onClick={() => {
               if (streaming) onStop?.()
@@ -341,7 +341,7 @@ export function PromptInput({
           </Button>
         </div>
       </div>
-      <div role="status" className="ww-prompt-failed">
+      <div role="status" className="dw-prompt-failed">
         {phase === 'failed' ? words.notSent : null}
       </div>
     </fieldset>

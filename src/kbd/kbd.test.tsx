@@ -6,7 +6,7 @@ import { Kbd } from '.'
 const on = (agent: string) => vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(agent)
 const shown = (root: HTMLElement) =>
   [...root.querySelectorAll('[aria-hidden]')].map((e) => e.textContent)
-const spoken = (root: HTMLElement) => root.querySelector('.ww-hidden')?.textContent
+const spoken = (root: HTMLElement) => root.querySelector('.dw-hidden')?.textContent
 
 afterEach(() => vi.restoreAllMocks())
 

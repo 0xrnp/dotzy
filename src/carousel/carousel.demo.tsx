@@ -20,7 +20,7 @@ const items: CarouselItem[] = changes.map(([title, description]) => ({
     </Card>
   ),
 }))
-const several = { '--ww-carousel-item': '260px' } as CSSProperties
+const several = { '--dw-carousel-item': '260px' } as CSSProperties
 
 function CarouselDemo() {
   return (

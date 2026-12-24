@@ -64,7 +64,7 @@ export function Wire({ signal = 'idle', value, rate = 0, options, className, ...
       {...rest}
       aria-hidden="true"
       data-signal={signal}
-      className={className ? `ww-wire ${className}` : 'ww-wire'}
+      className={className ? `dw-wire ${className}` : 'dw-wire'}
     >
       <canvas ref={canvas} />
     </span>

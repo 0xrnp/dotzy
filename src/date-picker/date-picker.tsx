@@ -42,26 +42,26 @@ export interface DatePickerProps
 const WIRE = { taper: false, swell: 0.4, sag: 4, gap: 7 } as const
 
 const CLASSES = {
-  root: 'ww-date-calendar',
-  months: 'ww-date-months',
-  month: 'ww-date-month',
-  month_caption: 'ww-date-caption',
-  caption_label: 'ww-date-title',
-  button_previous: 'ww-date-previous',
-  button_next: 'ww-date-next',
-  month_grid: 'ww-date-grid',
-  weekdays: 'ww-date-weekdays',
-  weekday: 'ww-date-weekday',
-  weeks: 'ww-date-weeks',
-  week: 'ww-date-week',
-  day: 'ww-date-day',
-  day_button: 'ww-date-button',
-  today: 'ww-date-today',
-  selected: 'ww-date-selected',
-  disabled: 'ww-date-disabled',
-  hidden: 'ww-date-hidden',
-  outside: 'ww-date-outside',
-  focused: 'ww-date-focused',
+  root: 'dw-date-calendar',
+  months: 'dw-date-months',
+  month: 'dw-date-month',
+  month_caption: 'dw-date-caption',
+  caption_label: 'dw-date-title',
+  button_previous: 'dw-date-previous',
+  button_next: 'dw-date-next',
+  month_grid: 'dw-date-grid',
+  weekdays: 'dw-date-weekdays',
+  weekday: 'dw-date-weekday',
+  weeks: 'dw-date-weeks',
+  week: 'dw-date-week',
+  day: 'dw-date-day',
+  day_button: 'dw-date-button',
+  today: 'dw-date-today',
+  selected: 'dw-date-selected',
+  disabled: 'dw-date-disabled',
+  hidden: 'dw-date-hidden',
+  outside: 'dw-date-outside',
+  focused: 'dw-date-focused',
 }
 
 const PARTS = {
@@ -124,15 +124,15 @@ export function DatePicker({
 
   return (
     <Field.Root
-      className={className ? `ww-date ${className}` : 'ww-date'}
+      className={className ? `dw-date ${className}` : 'dw-date'}
       disabled={disabled}
       invalid={Boolean(message)}
     >
-      <label className="ww-field-label ww-date-label" id={labelId} htmlFor={id}>
+      <label className="dw-field-label dw-date-label" id={labelId} htmlFor={id}>
         {label}
       </label>
       <Popover.Root open={open} onOpenChange={(next) => setOpen(next)}>
-        <div className="ww-date-field">
+        <div className="dw-date-field">
           <Popover.Trigger
             {...rest}
             ref={trigger}
@@ -141,7 +141,7 @@ export function DatePicker({
             aria-labelledby={`${labelId} ${valueId}`}
             // The field knows its own controls only, and this one is a popover's button.
             aria-describedby={joined(describedBy, (description || message) && messagesId)}
-            className="ww-date-trigger"
+            className="dw-date-trigger"
           >
             <span id={valueId} data-empty={value ? undefined : true}>
               {value ? intl.medium(value) : placeholder}
@@ -150,7 +150,7 @@ export function DatePicker({
           {clearable && value && !disabled ? (
             <button
               type="button"
-              className="ww-date-clear"
+              className="dw-date-clear"
               aria-labelledby={`${valueId}clear ${labelId}`}
               onClick={() => {
                 setValue(null)
@@ -161,20 +161,20 @@ export function DatePicker({
             </button>
           ) : null}
           <Wire
-            className="ww-date-wire"
+            className="dw-date-wire"
             signal={message ? 'strained' : open ? 'done' : 'idle'}
             value={message && open ? 1 : undefined}
             options={WIRE}
           />
         </div>
         <Popover.Portal container={portal}>
-          <Popover.Positioner className="ww-date-positioner" sideOffset={6} align="start">
+          <Popover.Positioner className="dw-date-positioner" sideOffset={6} align="start">
             <Popover.Popup
               ref={popup}
-              className="ww-date-popup"
+              className="dw-date-popup"
               aria-labelledby={labelId}
               initialFocus={() =>
-                popup.current?.querySelector<HTMLElement>('.ww-date-button[tabindex="0"]') ?? true
+                popup.current?.querySelector<HTMLElement>('.dw-date-button[tabindex="0"]') ?? true
               }
             >
               <DayPicker

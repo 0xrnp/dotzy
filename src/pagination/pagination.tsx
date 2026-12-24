@@ -50,11 +50,11 @@ export function Pagination({
     const inside = (
       <>
         {content}
-        {here ? <Wire className="ww-pagination-wire" signal="done" options={WIRE} /> : null}
+        {here ? <Wire className="dw-pagination-wire" signal="done" options={WIRE} /> : null}
       </>
     )
     const shared = {
-      className: 'ww-pagination-page',
+      className: 'dw-pagination-page',
       'aria-label': name,
       'aria-current': here ? ('page' as const) : undefined,
     }
@@ -89,7 +89,7 @@ export function Pagination({
     <nav
       {...rest}
       aria-label={label}
-      className={className ? `ww-pagination ${className}` : 'ww-pagination'}
+      className={className ? `dw-pagination ${className}` : 'dw-pagination'}
     >
       <ul>
         <li key="previous">
@@ -99,7 +99,7 @@ export function Pagination({
           typeof slot === 'number' ? (
             <li key={slot}>{control(slot, pageLabel(slot), slot)}</li>
           ) : (
-            <li key={slot} className="ww-pagination-gap" aria-hidden="true">
+            <li key={slot} className="dw-pagination-gap" aria-hidden="true">
               …
             </li>
           ),

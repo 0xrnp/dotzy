@@ -6,7 +6,7 @@ describe('Status', () => {
   it('says the state in words and hides the wire', () => {
     const { container } = render(<Status signal="down">down</Status>)
     expect(screen.getByText('down')).toBeDefined()
-    expect(container.querySelector('.ww-wire')?.getAttribute('aria-hidden')).toBe('true')
+    expect(container.querySelector('.dw-wire')?.getAttribute('aria-hidden')).toBe('true')
   })
 })
 

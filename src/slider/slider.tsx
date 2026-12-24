@@ -41,26 +41,26 @@ export function Slider({
       max={max}
       defaultValue={defaultValue}
       {...(typeof format === 'object' ? { format } : {})}
-      className={className ? `ww-slider ${className}` : 'ww-slider'}
+      className={className ? `dw-slider ${className}` : 'dw-slider'}
     >
-      <div className="ww-slider-head">
+      <div className="dw-slider-head">
         <BaseSlider.Label>{label}</BaseSlider.Label>
-        <BaseSlider.Value className="ww-slider-value">
+        <BaseSlider.Value className="dw-slider-value">
           {([formatted = ''], [value = min]) => read(formatted, value)}
         </BaseSlider.Value>
       </div>
       <BaseSlider.Control
-        className="ww-slider-control"
+        className="dw-slider-control"
         render={(props, { values: [value = min] }) => (
           <div {...props}>
-            <BaseSlider.Track className="ww-slider-track">
+            <BaseSlider.Track className="dw-slider-track">
               <Wire
-                className="ww-slider-wire"
+                className="dw-slider-wire"
                 value={max > min ? (value - min) / (max - min) : 0}
                 rate={AT_ONCE}
                 options={WIRE}
               />
-              <BaseSlider.Thumb className="ww-slider-thumb" getAriaValueText={read} />
+              <BaseSlider.Thumb className="dw-slider-thumb" getAriaValueText={read} />
             </BaseSlider.Track>
           </div>
         )}

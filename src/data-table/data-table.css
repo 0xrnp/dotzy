@@ -1,31 +1,31 @@
-@layer wirework {
-  .ww-data-table {
+@layer dotwork {
+  .dw-data-table {
     container-type: inline-size;
     width: 100%;
     min-width: 0;
   }
-  .ww-data-table-tools {
+  .dw-data-table-tools {
     display: flex;
     gap: 24px;
     align-items: end;
     justify-content: space-between;
   }
-  .ww-data-table-tools > .ww-field {
+  .dw-data-table-tools > .dw-field {
     max-width: 320px;
   }
   /* A search has no messages to leave room for. */
-  .ww-data-table-tools .ww-field-messages {
+  .dw-data-table-tools .dw-field-messages {
     display: none;
   }
   /* Puts the two wires on one line. */
-  .ww-data-table-tools > .ww-button {
+  .dw-data-table-tools > .dw-button {
     margin: 0 0 4px auto;
   }
-  .ww-data-table-columns {
+  .dw-data-table-columns {
     display: grid;
     min-width: 160px;
   }
-  .ww-data-table-choice {
+  .dw-data-table-choice {
     display: flex;
     gap: 10px;
     align-items: center;
@@ -33,45 +33,45 @@
     cursor: pointer;
   }
 
-  .ww-data-table-bar {
+  .dw-data-table-bar {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 0 24px;
     align-items: center;
     margin-block: 4px 8px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-variant-numeric: tabular-nums;
   }
-  .ww-data-table-bulk {
+  .dw-data-table-bulk {
     display: flex;
     gap: 24px;
     align-items: center;
-    height: calc(var(--ww-control) + 6px);
+    height: calc(var(--dw-control) + 6px);
     /* One line at any width, or choosing a row would move the table. */
     overflow-x: auto;
     transition:
-      opacity var(--ww-move-snap),
-      visibility var(--ww-move-snap);
+      opacity var(--dw-move-snap),
+      visibility var(--dw-move-snap);
   }
-  .ww-data-table-bulk[inert] {
+  .dw-data-table-bulk[inert] {
     visibility: hidden;
     opacity: 0;
   }
-  .ww-data-table-bulk > .ww-button {
+  .dw-data-table-bulk > .dw-button {
     flex: none;
     margin: 0;
   }
-  .ww-data-table-bulk > .ww-button:focus-visible {
+  .dw-data-table-bulk > .dw-button:focus-visible {
     outline-offset: -2px;
   }
 
   @container (max-width: 640px) {
-    .ww-data-table-bar {
+    .dw-data-table-bar {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  .ww-data-table-check {
+  .dw-data-table-check {
     position: relative;
     flex: none;
     display: block;
@@ -80,52 +80,52 @@
     margin: 0;
     appearance: none;
     cursor: pointer;
-    color: var(--ww-ink);
+    color: var(--dw-ink);
   }
-  .ww-data-table-check::before {
+  .dw-data-table-check::before {
     content: "";
     position: absolute;
     inset: 3px;
-    border: 1.5px solid var(--ww-ink);
-    border-radius: min(4px, var(--ww-radius));
+    border: 1.5px solid var(--dw-ink);
+    border-radius: min(4px, var(--dw-radius));
   }
   /* The same dots as in a Checkbox. Drawn by the native one itself, because a table has many. */
-  .ww-data-table-check:is(:checked, :indeterminate)::after {
+  .dw-data-table-check:is(:checked, :indeterminate)::after {
     position: absolute;
     inset: 6px;
     background: currentColor;
-    mask: var(--ww-mark);
+    mask: var(--dw-mark);
     content: "";
   }
-  .ww-data-table-check:indeterminate::after {
+  .dw-data-table-check:indeterminate::after {
     inset-block: 10px;
-    mask: var(--ww-fill);
+    mask: var(--dw-fill);
   }
-  .ww-data-table-check:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-data-table-check:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: 1px;
   }
-  .ww-data-table-check:disabled {
+  .dw-data-table-check:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
 
-  .ww-data-table .ww-table {
+  .dw-data-table .dw-table {
     /* The heading, the caption and the busy line take about two and a half rows more. */
-    min-height: calc(var(--ww-data-table-rows) * (var(--ww-control) + 1px) + 2 * var(--ww-control));
+    min-height: calc(var(--dw-data-table-rows) * (var(--dw-control) + 1px) + 2 * var(--dw-control));
   }
-  .ww-data-table :is(th, td):has(> .ww-data-table-check) {
+  .dw-data-table :is(th, td):has(> .dw-data-table-check) {
     width: 40px;
   }
-  .ww-data-table tbody tr:has(> td > .ww-data-table-check:checked) {
-    background: var(--ww-raised);
+  .dw-data-table tbody tr:has(> td > .dw-data-table-check:checked) {
+    background: var(--dw-raised);
   }
-  .ww-data-table-more {
+  .dw-data-table-more {
     min-width: 36px;
     min-height: 32px;
     padding: 0;
     border: 0;
-    border-radius: var(--ww-radius);
+    border-radius: var(--dw-radius);
     background: none;
     color: inherit;
     font: inherit;
@@ -133,51 +133,51 @@
     display: grid;
     place-items: center;
   }
-  :is(.ww-data-table-more, .ww-data-table-pages > button):hover {
-    background: var(--ww-line);
+  :is(.dw-data-table-more, .dw-data-table-pages > button):hover {
+    background: var(--dw-line);
   }
-  :is(.ww-data-table-more, .ww-data-table-pages > button):focus-visible {
-    outline: 2px solid var(--ww-accent);
+  :is(.dw-data-table-more, .dw-data-table-pages > button):focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -2px;
   }
 
-  .ww-data-table-pages {
+  .dw-data-table-pages {
     display: flex;
     gap: 4px;
     align-items: center;
     justify-content: flex-end;
     margin-top: 8px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-variant-numeric: tabular-nums;
   }
-  .ww-data-table-pages > span {
+  .dw-data-table-pages > span {
     margin-right: 12px;
   }
-  .ww-data-table-pages > button {
+  .dw-data-table-pages > button {
     min-width: 40px;
     min-height: 40px;
     border: 0;
-    border-radius: var(--ww-radius);
+    border-radius: var(--dw-radius);
     background: none;
-    color: var(--ww-ink);
+    color: var(--dw-ink);
     font: inherit;
     cursor: pointer;
     display: grid;
     place-items: center;
   }
-  .ww-data-table-pages > button[aria-disabled] {
-    color: var(--ww-faint);
+  .dw-data-table-pages > button[aria-disabled] {
+    color: var(--dw-faint);
     cursor: not-allowed;
   }
-  .ww-data-table-pages > button[aria-disabled]:hover {
+  .dw-data-table-pages > button[aria-disabled]:hover {
     background: none;
   }
   @media (forced-colors: active) {
-    .ww-data-table-check {
+    .dw-data-table-check {
       appearance: auto;
     }
-    .ww-data-table-check:is(*)::before,
-    .ww-data-table-check:is(*)::after {
+    .dw-data-table-check:is(*)::before,
+    .dw-data-table-check:is(*)::after {
       content: none;
     }
   }

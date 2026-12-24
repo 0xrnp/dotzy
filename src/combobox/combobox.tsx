@@ -132,7 +132,7 @@ export function Combobox(props: ComboboxProps) {
 
   const input = (
     <Base.Input
-      className="ww-combobox-input"
+      className="dw-combobox-input"
       placeholder={chosen.length > 0 && multiple ? '' : placeholder}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
@@ -142,7 +142,7 @@ export function Combobox(props: ComboboxProps) {
   return (
     <Field.Root
       ref={ref}
-      className={className ? `ww-combobox ${className}` : 'ww-combobox'}
+      className={className ? `dw-combobox ${className}` : 'dw-combobox'}
       name={name}
       disabled={disabled}
       invalid={Boolean(message)}
@@ -174,16 +174,16 @@ export function Combobox(props: ComboboxProps) {
         required={required}
       >
         <Head required={required} requiredLabel={requiredLabel}>
-          <Field.Label className="ww-field-label">{label}</Field.Label>
+          <Field.Label className="dw-field-label">{label}</Field.Label>
         </Head>
-        <Base.InputGroup className="ww-combobox-group">
+        <Base.InputGroup className="dw-combobox-group">
           {multiple ? (
-            <Base.Chips className="ww-combobox-chips">
+            <Base.Chips className="dw-combobox-chips">
               {chosen.map((value) => (
-                <Base.Chip key={value} className="ww-combobox-chip" aria-label={labelOf(value)}>
-                  <span className="ww-combobox-chip-text">{labelOf(value)}</span>
+                <Base.Chip key={value} className="dw-combobox-chip" aria-label={labelOf(value)}>
+                  <span className="dw-combobox-chip-text">{labelOf(value)}</span>
                   <Base.ChipRemove
-                    className="ww-combobox-button"
+                    className="dw-combobox-button"
                     aria-label={removeLabel(labelOf(value))}
                   >
                     <Icon name="close" />
@@ -196,40 +196,40 @@ export function Combobox(props: ComboboxProps) {
             input
           )}
           {!multiple && chosen.length > 0 && !disabled ? (
-            <Base.Clear className="ww-combobox-button" aria-label={clearLabel}>
+            <Base.Clear className="dw-combobox-button" aria-label={clearLabel}>
               <Icon name="close" />
             </Base.Clear>
           ) : null}
-          <Base.Trigger className="ww-combobox-button" aria-label={openLabel}>
+          <Base.Trigger className="dw-combobox-button" aria-label={openLabel}>
             <Icon name="down" />
           </Base.Trigger>
         </Base.InputGroup>
         <Wire
-          className="ww-combobox-wire"
+          className="dw-combobox-wire"
           signal={message ? 'strained' : loading ? 'busy' : open || focused ? 'done' : 'idle'}
           value={message && (open || focused) ? 1 : undefined}
           options={WIRE}
         />
         <Base.Portal container={portal}>
           {/* Offset past the wire, which says that options are loading. */}
-          <Base.Positioner className="ww-combobox-positioner" sideOffset={16} collisionPadding={8}>
-            <Base.Popup className="ww-combobox-popup" aria-busy={loading || undefined}>
+          <Base.Positioner className="dw-combobox-positioner" sideOffset={16} collisionPadding={8}>
+            <Base.Popup className="dw-combobox-popup" aria-busy={loading || undefined}>
               <Base.Status>
-                {loading ? <div className="ww-combobox-note">{loadingText}</div> : null}
+                {loading ? <div className="dw-combobox-note">{loadingText}</div> : null}
               </Base.Status>
               <Base.Empty>
-                {loading ? null : <div className="ww-combobox-note">{emptyText}</div>}
+                {loading ? null : <div className="dw-combobox-note">{emptyText}</div>}
               </Base.Empty>
-              <Base.List className="ww-combobox-list">
+              <Base.List className="dw-combobox-list">
                 {(value: string) => (
                   <Base.Item
                     key={value}
                     value={value}
                     disabled={byValue.get(value)?.disabled ?? false}
-                    className="ww-combobox-item"
+                    className="dw-combobox-item"
                   >
                     <span>{value === fresh ? addLabel(value) : labelOf(value)}</span>
-                    <Base.ItemIndicator className="ww-combobox-mark">
+                    <Base.ItemIndicator className="dw-combobox-mark">
                       <Icon name="check" />
                     </Base.ItemIndicator>
                   </Base.Item>

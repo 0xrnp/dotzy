@@ -36,14 +36,14 @@ export function Popover({
       <Base.Trigger render={trigger} />
       <Base.Portal container={portal}>
         <Base.Positioner
-          className="ww-popover-positioner"
+          className="dw-popover-positioner"
           side={side}
           align={align}
           sideOffset={8}
           collisionPadding={8}
         >
-          <Base.Popup {...rest} className={className ? `ww-popover ${className}` : 'ww-popover'}>
-            {title ? <Base.Title className="ww-popover-title">{title}</Base.Title> : null}
+          <Base.Popup {...rest} className={className ? `dw-popover ${className}` : 'dw-popover'}>
+            {title ? <Base.Title className="dw-popover-title">{title}</Base.Title> : null}
             {children}
           </Base.Popup>
         </Base.Positioner>

@@ -19,7 +19,7 @@ const ROUND: readonly Spot[] = [
  */
 export function Dots({ round = false }: { round?: boolean }) {
   return (
-    <svg className="ww-dots" viewBox="0 0 15 15" aria-hidden="true">
+    <svg className="dw-dots" viewBox="0 0 15 15" aria-hidden="true">
       {(round ? ROUND : SQUARE).map(([x, y]) => (
         <circle
           key={`${x} ${y}`}
@@ -27,15 +27,15 @@ export function Dots({ round = false }: { round?: boolean }) {
           cy={y}
           r="1.15"
           data-middle={Math.abs(y - 7.5) < 0.1 || undefined}
-          style={{ '--ww-at': ((x + y - 7) / 16).toFixed(2) } as CSSProperties}
+          style={{ '--dw-at': ((x + y - 7) / 16).toFixed(2) } as CSSProperties}
         />
       ))}
       {round ? (
-        <circle className="ww-dots-plain" cx="7.5" cy="7.5" r="3.75" />
+        <circle className="dw-dots-plain" cx="7.5" cy="7.5" r="3.75" />
       ) : (
-        <path className="ww-dots-plain" d="m3.25 7.75 3 3 5.5-6.5" />
+        <path className="dw-dots-plain" d="m3.25 7.75 3 3 5.5-6.5" />
       )}
-      <path className="ww-dots-plain" data-dash="" d="M4 7.5h7" />
+      <path className="dw-dots-plain" data-dash="" d="M4 7.5h7" />
     </svg>
   )
 }
@@ -43,7 +43,7 @@ export function Dots({ round = false }: { round?: boolean }) {
 /** A choice that is drawn only. A real one is a `Checkbox` or a `RadioGroup`. */
 export const Mark = ({ chosen }: { chosen: boolean | 'some' }) => (
   <span
-    className="ww-pick"
+    className="dw-pick"
     data-round=""
     data-checked={chosen === true || undefined}
     data-indeterminate={chosen === 'some' || undefined}

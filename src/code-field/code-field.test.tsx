@@ -62,12 +62,12 @@ describe('CodeField', () => {
     expect(
       screen.getByRole('textbox', { description: 'One a line Line 2: write "a needs b"' }),
     ).toBe(field)
-    expect(container.querySelector('.ww-code-mark')).toBeTruthy()
+    expect(container.querySelector('.dw-code-mark')).toBeTruthy()
 
     rerender(<CodeField label="System" description="One a line" />)
     expect(field.getAttribute('aria-invalid')).toBeNull()
     expect(screen.getByRole('status').textContent).toBe('')
-    expect(container.querySelector('.ww-code-mark')).toBeNull()
+    expect(container.querySelector('.dw-code-mark')).toBeNull()
   })
 
   it('keeps its label and messages when it is given an id and a description', () => {

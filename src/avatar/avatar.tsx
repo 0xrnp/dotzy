@@ -47,16 +47,16 @@ export function Avatar({
       role="img"
       aria-label={presence ? `${name}, ${presence}` : name}
       {...rest}
-      className={className ? `ww-avatar ${className}` : 'ww-avatar'}
+      className={className ? `dw-avatar ${className}` : 'dw-avatar'}
       style={{ width: size, fontSize: size * 0.38, ...style }}
     >
-      <span className="ww-avatar-face" style={{ height: size }}>
-        {src ? <Base.Image className="ww-avatar-image" src={src} alt="" /> : null}
-        <Base.Fallback className="ww-avatar-initials" aria-hidden="true">
+      <span className="dw-avatar-face" style={{ height: size }}>
+        {src ? <Base.Image className="dw-avatar-image" src={src} alt="" /> : null}
+        <Base.Fallback className="dw-avatar-initials" aria-hidden="true">
           {initials(name)}
         </Base.Fallback>
       </span>
-      {signal ? <Wire className="ww-avatar-wire" signal={signal} options={WIRE} /> : null}
+      {signal ? <Wire className="dw-avatar-wire" signal={signal} options={WIRE} /> : null}
     </Base.Root>
   )
 }

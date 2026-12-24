@@ -28,12 +28,12 @@ export function Empty({
 }: EmptyProps) {
   const Heading = `h${headingLevel}` as const
   return (
-    <div {...rest} className={className ? `ww-empty ${className}` : 'ww-empty'}>
-      <Wire className="ww-empty-wire" signal={connected ? 'done' : 'open'} options={WIRE} />
-      <Heading className="ww-empty-title">{title}</Heading>
-      {children ? <div className="ww-empty-body">{children}</div> : null}
-      {action ? <div className="ww-empty-action">{action}</div> : null}
-      <span role="status" className="ww-hidden">
+    <div {...rest} className={className ? `dw-empty ${className}` : 'dw-empty'}>
+      <Wire className="dw-empty-wire" signal={connected ? 'done' : 'open'} options={WIRE} />
+      <Heading className="dw-empty-title">{title}</Heading>
+      {children ? <div className="dw-empty-body">{children}</div> : null}
+      {action ? <div className="dw-empty-action">{action}</div> : null}
+      <span role="status" className="dw-hidden">
         {connected ? connectedLabel : null}
       </span>
     </div>

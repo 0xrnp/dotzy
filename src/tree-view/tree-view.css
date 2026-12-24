@@ -1,46 +1,46 @@
-@layer wirework {
+@layer dotwork {
   /* A node of a trie. Its letter stands on the link above it. */
-  .ww-tree-joint {
+  .dw-tree-joint {
     position: relative;
     display: block;
     box-sizing: border-box;
     width: 12px;
     height: 12px;
-    border: 2px solid var(--ww-faint);
+    border: 2px solid var(--dw-faint);
     border-radius: 50%;
-    background: var(--ww-ground);
+    background: var(--dw-ground);
     transition:
-      background-color var(--ww-move-settle),
-      border-color var(--ww-move-settle),
-      box-shadow var(--ww-move-settle);
+      background-color var(--dw-move-settle),
+      border-color var(--dw-move-settle),
+      box-shadow var(--dw-move-settle);
   }
   /* A full dot: here a word ends. */
-  .ww-tree-joint[data-end] {
-    border-color: var(--ww-ink);
-    background: var(--ww-ink);
+  .dw-tree-joint[data-end] {
+    border-color: var(--dw-ink);
+    background: var(--dw-ink);
   }
-  .ww-tree-joint:is([data-path], [data-mark="active"]) {
-    border-color: var(--ww-accent);
+  .dw-tree-joint:is([data-path], [data-mark="active"]) {
+    border-color: var(--dw-accent);
   }
-  .ww-tree-joint[data-end]:is([data-path], [data-mark="active"]) {
-    background: var(--ww-accent);
+  .dw-tree-joint[data-end]:is([data-path], [data-mark="active"]) {
+    background: var(--dw-accent);
   }
-  .ww-tree-joint[data-mark="active"] {
+  .dw-tree-joint[data-mark="active"] {
     box-shadow:
-      0 0 0 3px var(--ww-ground),
-      0 0 0 5px var(--ww-accent);
+      0 0 0 3px var(--dw-ground),
+      0 0 0 5px var(--dw-accent);
   }
-  .ww-tree-joint[data-mark="muted"] {
+  .dw-tree-joint[data-mark="muted"] {
     border-style: dotted;
   }
-  .ww-tree-joint[data-mark="done"] {
-    border-color: var(--ww-quiet);
+  .dw-tree-joint[data-mark="done"] {
+    border-color: var(--dw-quiet);
   }
-  .ww-tree-joint[data-mark="wrong"] {
-    border-color: var(--ww-hot);
-    color: var(--ww-hot);
+  .dw-tree-joint[data-mark="wrong"] {
+    border-color: var(--dw-hot);
+    color: var(--dw-hot);
   }
-  .ww-tree-joint[data-mark="wrong"]::after {
+  .dw-tree-joint[data-mark="wrong"]::after {
     position: absolute;
     top: 50%;
     left: calc(100% + 6px);

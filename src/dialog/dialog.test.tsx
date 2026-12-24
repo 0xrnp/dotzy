@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { Button } from '../button'
-import { Wirework } from '../look/provider'
+import { Dotwork } from '../look/provider'
 import { Dialog } from '.'
 
 const open = () => userEvent.click(screen.getByRole('button', { name: 'open' }))
@@ -12,13 +12,13 @@ const gone = () => waitFor(() => expect(screen.queryByRole('dialog')).toBeNull()
 function Controlled() {
   const [shown, setShown] = useState(false)
   return (
-    <Wirework>
+    <Dotwork>
       <button type="button" onClick={() => setShown(true)}>
         open
       </button>
       <output>{String(shown)}</output>
       <Dialog title="Held" open={shown} onOpenChange={setShown} />
-    </Wirework>
+    </Dotwork>
   )
 }
 
@@ -31,20 +31,20 @@ describe('Dialog', () => {
 
   it('moves focus in, keeps it in, and returns it to a Button trigger on Escape', async () => {
     render(
-      <Wirework>
+      <Dotwork>
         <Dialog
           trigger={<Button run={async () => {}}>open</Button>}
           title="Sure?"
           description="It cannot be undone."
           footer={<Button>yes</Button>}
         />
-      </Wirework>,
+      </Dotwork>,
     )
     const trigger = screen.getByRole('button', { name: 'open' })
     trigger.focus()
     await userEvent.keyboard('{Enter}')
     const dialog = await screen.findByRole('dialog', { name: 'Sure?' })
-    expect(dialog.closest('[data-ww-portal]')).not.toBeNull()
+    expect(dialog.closest('[data-dw-portal]')).not.toBeNull()
     await waitFor(() => expect(document.activeElement?.textContent).toBe('yes'))
     for (let i = 0; i < 3; i++) {
       await userEvent.tab()
@@ -58,7 +58,7 @@ describe('Dialog', () => {
   it('stays open on Escape and outside presses when it is not dismissible', async () => {
     const onOpenChange = vi.fn()
     render(
-      <Wirework>
+      <Dotwork>
         <Dialog
           trigger={<Button>open</Button>}
           title="Sure?"
@@ -66,7 +66,7 @@ describe('Dialog', () => {
           onOpenChange={onOpenChange}
           footer={(close) => <Button onClick={close}>accept</Button>}
         />
-      </Wirework>,
+      </Dotwork>,
     )
     await open()
     await screen.findByRole('dialog')
@@ -84,7 +84,7 @@ describe('Dialog', () => {
   it('closes after a Button task succeeds and stays open when it fails', async () => {
     const save = vi.fn().mockRejectedValueOnce(new Error('no')).mockResolvedValueOnce(undefined)
     render(
-      <Wirework>
+      <Dotwork>
         <Dialog
           trigger={<Button>open</Button>}
           title="Save?"
@@ -101,7 +101,7 @@ describe('Dialog', () => {
             </Button>
           )}
         />
-      </Wirework>,
+      </Dotwork>,
     )
     await open()
     await userEvent.click(await screen.findByRole('button', { name: 'save' }))

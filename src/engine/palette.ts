@@ -10,16 +10,16 @@ export interface Palette {
 }
 
 const VARIABLES: Record<Tone, string> = {
-  ink: '--ww-ink',
-  accent: '--ww-accent',
-  good: '--ww-good',
-  series2: '--ww-function',
-  series3: '--ww-string',
-  series4: '--ww-type',
-  series5: '--ww-number',
-  hot: '--ww-hot',
-  strain: '--ww-strain',
-  ground: '--ww-ground',
+  ink: '--dw-ink',
+  accent: '--dw-accent',
+  good: '--dw-good',
+  series2: '--dw-function',
+  series3: '--dw-string',
+  series4: '--dw-type',
+  series5: '--dw-number',
+  hot: '--dw-hot',
+  strain: '--dw-strain',
+  ground: '--dw-ground',
 }
 const FALLBACK: Record<Tone, Rgb> = {
   ink: [244, 240, 234],

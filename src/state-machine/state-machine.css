@@ -1,17 +1,17 @@
-@layer wirework {
-  .ww-machine-state {
+@layer dotwork {
+  .dw-machine-state {
     padding: 4px 11px;
   }
-  .ww-machine-event {
+  .dw-machine-event {
     display: block;
     text-align: center;
-    transition: color var(--ww-move-settle);
+    transition: color var(--dw-move-settle);
   }
-  .ww-machine-event[data-taken] {
-    color: var(--ww-ink);
-    font-weight: var(--ww-weight-strong);
+  .dw-machine-event[data-taken] {
+    color: var(--dw-ink);
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-machine-buttons {
+  .dw-machine-buttons {
     gap: 8px 28px;
     display: flex;
     flex-wrap: wrap;

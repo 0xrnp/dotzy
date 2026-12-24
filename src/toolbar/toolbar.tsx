@@ -16,7 +16,7 @@ export function Toolbar({ label, className, ...rest }: ToolbarProps) {
     <Base.Root
       {...rest}
       aria-label={label}
-      className={className ? `ww-toolbar ${className}` : 'ww-toolbar'}
+      className={className ? `dw-toolbar ${className}` : 'dw-toolbar'}
     />
   )
 }
@@ -32,7 +32,7 @@ export function ToolbarGroup({ label, className, ...rest }: ToolbarGroupProps) {
     <Base.Group
       {...rest}
       aria-label={label}
-      className={className ? `ww-toolbar-group ${className}` : 'ww-toolbar-group'}
+      className={className ? `dw-toolbar-group ${className}` : 'dw-toolbar-group'}
     />
   )
 }
@@ -45,7 +45,7 @@ export function ToolbarButton({ className, ...rest }: ToolbarButtonProps) {
   return (
     <Base.Button
       {...rest}
-      className={className ? `ww-toolbar-item ${className}` : 'ww-toolbar-item'}
+      className={className ? `dw-toolbar-item ${className}` : 'dw-toolbar-item'}
     />
   )
 }
@@ -87,7 +87,7 @@ export function ToolbarToggle({
       }
     >
       {children}
-      <Wire className="ww-toolbar-wire" signal={on ? 'done' : 'idle'} options={WIRE} />
+      <Wire className="dw-toolbar-wire" signal={on ? 'done' : 'idle'} options={WIRE} />
     </ToolbarButton>
   )
 }
@@ -114,11 +114,11 @@ export function ToolbarLink({
       {...rest}
       href={href}
       aria-current={current ? 'page' : undefined}
-      className={className ? `ww-toolbar-item ${className}` : 'ww-toolbar-item'}
+      className={className ? `dw-toolbar-item ${className}` : 'dw-toolbar-item'}
       render={(props) => renderLink({ ...props, href })}
     >
       {children}
-      {current ? <Wire className="ww-toolbar-wire" signal="done" options={WIRE} /> : null}
+      {current ? <Wire className="dw-toolbar-wire" signal="done" options={WIRE} /> : null}
     </Base.Link>
   )
 }

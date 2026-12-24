@@ -1,8 +1,8 @@
 {
-  "name": "wirework",
+  "name": "dotwork",
   "version": "0.0.0",
   "private": true,
-  "description": "React components whose states are drawn as wires. Bring your own look.",
+  "description": "React components drawn with dots. Every state is a wire you can read.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [

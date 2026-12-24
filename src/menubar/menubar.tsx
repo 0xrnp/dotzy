@@ -35,7 +35,7 @@ export function Menubar({
       {...rest}
       aria-label={label}
       disabled={disabled}
-      className={className ? `ww-menubar ${className}` : 'ww-menubar'}
+      className={className ? `dw-menubar ${className}` : 'dw-menubar'}
     >
       {menus.map((menu) => (
         <Menu
@@ -49,12 +49,12 @@ export function Menubar({
           trigger={
             <button
               type="button"
-              className="ww-menubar-trigger"
+              className="dw-menubar-trigger"
               disabled={disabled || menu.disabled}
             >
               {menu.label}
               <Wire
-                className="ww-menubar-wire"
+                className="dw-menubar-wire"
                 signal={open === menu.label ? 'done' : 'idle'}
                 options={WIRE}
               />

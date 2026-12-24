@@ -190,16 +190,16 @@ const blocks = Object.entries(palettes).map(([name, { light, dark }]) => {
       l.notes[key] && `light was ${l.notes[key]}`,
       d.notes[key] && `dark was ${d.notes[key]}`,
     ].filter(Boolean)
-    return `    --ww-${key}: light-dark(${l.fixed[key]}, ${d.fixed[key]});${was.length ? ` /* ${was.join(', ')} */` : ''}`
+    return `    --dw-${key}: light-dark(${l.fixed[key]}, ${d.fixed[key]});${was.length ? ` /* ${was.join(', ')} */` : ''}`
   })
-  const selector = name === 'ink' ? ':root, [data-ww-theme="ink"]' : `[data-ww-theme="${name}"]`
+  const selector = name === 'ink' ? ':root, [data-dw-theme="ink"]' : `[data-dw-theme="${name}"]`
   return `  :where(${selector}) {\n${lines.join('\n')}\n  }`
 })
 
 const properties = keys
   .map(
     (key) =>
-      `@property --ww-${key} {\n  syntax: "<color>";\n  inherits: true;\n  initial-value: ${palettes.ink.dark[key]};\n}`,
+      `@property --dw-${key} {\n  syntax: "<color>";\n  inherits: true;\n  initial-value: ${palettes.ink.dark[key]};\n}`,
   )
   .join('\n')
 
@@ -210,14 +210,14 @@ writeFileSync(
 /* Typed, so \`light-dark()\` and \`var()\` are resolved before a canvas reads them. */
 ${properties}
 
-@layer wirework {
-  :where([data-ww-mode="light"]) {
+@layer dotwork {
+  :where([data-dw-mode="light"]) {
     color-scheme: light;
   }
-  :where([data-ww-mode="dark"]) {
+  :where([data-dw-mode="dark"]) {
     color-scheme: dark;
   }
-  :where([data-ww-mode="system"]) {
+  :where([data-dw-mode="system"]) {
     color-scheme: light dark;
   }
 

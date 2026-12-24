@@ -72,7 +72,7 @@ function TableDemo() {
     { key: 'region', header: 'region', sortBy: (s) => s.region },
     {
       key: 'restart',
-      header: <span className="ww-hidden">actions</span>,
+      header: <span className="dw-hidden">actions</span>,
       cell: (s) => (
         <Button
           variant="quiet"
@@ -82,7 +82,7 @@ function TableDemo() {
           doneLabel="restarted"
           failedLabel="failed"
         >
-          restart<span className="ww-hidden"> {s.name}</span>
+          restart<span className="dw-hidden"> {s.name}</span>
         </Button>
       ),
     },

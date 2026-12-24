@@ -123,10 +123,10 @@ export function PostList({
   const Title = headingLevel === 2 ? 'h3' : headingLevel === 3 ? 'h4' : 'h5'
 
   return (
-    <div {...rest} className={className ? `ww-posts ${className}` : 'ww-posts'}>
+    <div {...rest} className={className ? `dw-posts ${className}` : 'dw-posts'}>
       {/* Without scripts these would do nothing. The posts are plain links and stay. */}
       {scripted && posts.length > 0 && (searchable || tags.length > 1) ? (
-        <div className="ww-posts-tools">
+        <div className="dw-posts-tools">
           {searchable ? (
             <Field type="search" label={searchLabel} value={query} onValueChange={setQuery} />
           ) : null}
@@ -141,40 +141,40 @@ export function PostList({
           ) : null}
         </div>
       ) : null}
-      <span role="status" className="ww-hidden">
+      <span role="status" className="dw-hidden">
         {query.trim() || chosen ? countText(found.length) : null}
       </span>
 
       {groupByYear(found).map(({ year, posts }) => (
-        <section key={year} className="ww-posts-year" aria-labelledby={`${id}-${year}`}>
-          <Year id={`${id}-${year}`} className="ww-posts-heading">
+        <section key={year} className="dw-posts-year" aria-labelledby={`${id}-${year}`}>
+          <Year id={`${id}-${year}`} className="dw-posts-heading">
             {year ?? undatedLabel}
           </Year>
           <ul>
             {posts.map((post) => (
-              <li key={post.href} className="ww-post">
-                <time className="ww-post-date" dateTime={year === null ? undefined : post.date}>
+              <li key={post.href} className="dw-post">
+                <time className="dw-post-date" dateTime={year === null ? undefined : post.date}>
                   {formatDate(post.date)}
                 </time>
-                <div className="ww-post-text">
-                  <Title className="ww-post-title">
+                <div className="dw-post-text">
+                  <Title className="dw-post-title">
                     {renderLink({
                       href: post.href,
-                      className: 'ww-post-link',
+                      className: 'dw-post-link',
                       children: post.title,
                     })}
                   </Title>
-                  {post.summary ? <p className="ww-post-summary">{post.summary}</p> : null}
+                  {post.summary ? <p className="dw-post-summary">{post.summary}</p> : null}
                   {post.series ? (
-                    <p className="ww-post-series">{seriesLabel(post.series)}</p>
+                    <p className="dw-post-series">{seriesLabel(post.series)}</p>
                   ) : null}
                 </div>
-                <p className="ww-post-about">
+                <p className="dw-post-about">
                   {post.tags?.map((one) => (
                     <span key={one}>{one}</span>
                   ))}
                   {post.readingTime === undefined ? null : (
-                    <span className="ww-post-time">{readingTimeLabel(post.readingTime)}</span>
+                    <span className="dw-post-time">{readingTimeLabel(post.readingTime)}</span>
                   )}
                 </p>
               </li>
@@ -182,9 +182,9 @@ export function PostList({
           </ul>
         </section>
       ))}
-      {posts.length === 0 ? <p className="ww-posts-empty">{emptyText}</p> : null}
+      {posts.length === 0 ? <p className="dw-posts-empty">{emptyText}</p> : null}
       {posts.length > 0 && found.length === 0 ? (
-        <div className="ww-posts-empty">
+        <div className="dw-posts-empty">
           <p>{noMatchText}</p>
           <Button
             variant="quiet"

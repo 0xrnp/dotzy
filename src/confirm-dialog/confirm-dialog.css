@@ -1,6 +1,6 @@
-@layer wirework {
-  .ww-confirm[data-danger] .ww-confirm-action:not([data-disabled]) {
-    background: var(--ww-hot);
-    color: var(--ww-ground);
+@layer dotwork {
+  .dw-confirm[data-danger] .dw-confirm-action:not([data-disabled]) {
+    background: var(--dw-hot);
+    color: var(--dw-ground);
   }
 }

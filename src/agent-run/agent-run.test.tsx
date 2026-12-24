@@ -19,7 +19,7 @@ const many = (count: number, rest: Partial<AgentStep> = {}) =>
   )
 
 const lines = () =>
-  [...document.querySelectorAll('.ww-run-row')].map((row) => row.textContent?.replace(/\s+/g, ' '))
+  [...document.querySelectorAll('.dw-run-row')].map((row) => row.textContent?.replace(/\s+/g, ' '))
 
 describe('AgentRun', () => {
   it('is a tree of named lists that says the kind and state of every step', () => {
@@ -180,7 +180,7 @@ describe('AgentRun', () => {
           steps={[step('a', { state: 'running', startedAt: 1_000_000 - 2_400 })]}
         />,
       )
-      const time = () => document.querySelector('.ww-run-time')?.textContent
+      const time = () => document.querySelector('.dw-run-time')?.textContent
       expect(time()).toBe(', 2 s')
       act(() => vi.advanceTimersByTime(599))
       expect(time()).toBe(', 2 s')
@@ -203,7 +203,7 @@ describe('AgentRun', () => {
   })
 
   it('tells of failures and of the end, and of nothing else', () => {
-    const news = () => document.querySelector('.ww-run > [role="status"]')?.textContent
+    const news = () => document.querySelector('.dw-run > [role="status"]')?.textContent
     const view = (steps: AgentStep[]) => <AgentRun label="Fix it" steps={steps} />
     const { rerender } = render(view([step('a', { state: 'running' })]))
     rerender(view([step('a'), step('b', { state: 'running' })]))

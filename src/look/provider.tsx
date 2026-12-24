@@ -8,7 +8,7 @@ import {
   useSyncExternalStore,
 } from 'react'
 import type { Motion } from '../engine/wire'
-import { type Look, wireLook } from './look'
+import { dotLook, type Look } from './look'
 import { type Mode, type Theme, themeStyle } from './theme'
 import './themes.css'
 import './tokens.css'
@@ -26,7 +26,7 @@ interface LookContext {
 }
 
 const Context = createContext<LookContext>({
-  look: wireLook,
+  look: dotLook,
   motion: 'calm',
   revision: '',
   portal: undefined,
@@ -48,7 +48,7 @@ function useMedia(query: string) {
   )
 }
 
-export interface WireworkProps extends ComponentPropsWithoutRef<'div'> {
+export interface DotworkProps extends ComponentPropsWithoutRef<'div'> {
   look?: Look
   theme?: Theme
   /** Light, dark, or whatever the visitor's system says. */
@@ -57,15 +57,15 @@ export interface WireworkProps extends ComponentPropsWithoutRef<'div'> {
   motion?: Motion
 }
 
-export function Wirework({
-  look = wireLook,
+export function Dotwork({
+  look = dotLook,
   theme = 'ink',
   mode = 'system',
   motion = 'calm',
   style,
   children,
   ...rest
-}: WireworkProps) {
+}: DotworkProps) {
   const [portal, setPortal] = useState<HTMLElement | null>(null)
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const systemIsDark = useMedia('(prefers-color-scheme: dark)')
@@ -80,14 +80,14 @@ export function Wirework({
     <Context value={value}>
       <div
         {...rest}
-        data-ww-look={look.name}
-        data-ww-theme={themeName}
-        data-ww-mode={mode}
-        data-ww-motion={value.motion}
+        data-dw-look={look.name}
+        data-dw-theme={themeName}
+        data-dw-mode={mode}
+        data-dw-motion={value.motion}
         style={{ ...themeStyle(theme), ...style }}
       >
         {children}
-        <div ref={setPortal} data-ww-portal="" />
+        <div ref={setPortal} data-dw-portal="" />
       </div>
     </Context>
   )

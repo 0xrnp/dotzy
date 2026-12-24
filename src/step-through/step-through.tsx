@@ -95,9 +95,9 @@ interface DetailsProps {
 function Details({ step, values, valuesLabel, changedLabel, outputLabel }: DetailsProps) {
   return (
     <>
-      <p className="ww-walk-text">{step.text}</p>
+      <p className="dw-walk-text">{step.text}</p>
       {values.length > 0 ? (
-        <table className="ww-walk-values">
+        <table className="dw-walk-values">
           <caption>{valuesLabel}</caption>
           <tbody>
             {values.map(({ name, value, changed }) => (
@@ -105,7 +105,7 @@ function Details({ step, values, valuesLabel, changedLabel, outputLabel }: Detai
                 <th scope="row">{name}</th>
                 <td>
                   <code>{value}</code>
-                  {changed ? <span className="ww-walk-changed">{changedLabel}</span> : null}
+                  {changed ? <span className="dw-walk-changed">{changedLabel}</span> : null}
                 </td>
               </tr>
             ))}
@@ -113,7 +113,7 @@ function Details({ step, values, valuesLabel, changedLabel, outputLabel }: Detai
         </table>
       ) : null}
       {step.output === undefined ? null : (
-        <div className="ww-walk-output">
+        <div className="dw-walk-output">
           <span>{outputLabel}</span>
           <pre>{step.output}</pre>
         </div>
@@ -192,15 +192,15 @@ export function StepThrough({
   return (
     <section
       {...rest}
-      className={className ? `ww-walk ${className}` : 'ww-walk'}
+      className={className ? `dw-walk ${className}` : 'dw-walk'}
       aria-label={label}
       data-live={live || undefined}
       // It takes focus, so the arrow keys work before any button was pressed.
       tabIndex={live ? 0 : undefined}
       onKeyDown={keys}
     >
-      <div className="ww-walk-stage">
-        <div ref={source} className="ww-walk-code">
+      <div className="dw-walk-stage">
+        <div ref={source} className="dw-walk-code">
           <CodeBlock
             code={code}
             language={language}
@@ -212,8 +212,8 @@ export function StepThrough({
         </div>
         {live && step ? (
           <>
-            <div className="ww-walk-nav">
-              <Wire className="ww-walk-wire" value={(at + 1) / steps.length} options={WIRE} />
+            <div className="dw-walk-nav">
+              <Wire className="dw-walk-wire" value={(at + 1) / steps.length} options={WIRE} />
               <Button
                 variant="quiet"
                 size="small"
@@ -223,7 +223,7 @@ export function StepThrough({
               >
                 {previousLabel}
               </Button>
-              <span className="ww-walk-count">{stepLabel(at + 1, steps.length)}</span>
+              <span className="dw-walk-count">{stepLabel(at + 1, steps.length)}</span>
               <Button
                 variant="quiet"
                 size="small"
@@ -234,24 +234,24 @@ export function StepThrough({
                 {nextLabel}
               </Button>
             </div>
-            <div className="ww-walk-note" aria-live="polite" aria-atomic="true">
-              <span className="ww-hidden">{stepLabel(at + 1, steps.length)}. </span>
-              <p className="ww-walk-title">{step.title}</p>
-              <p className="ww-walk-lines">{linesLabel(step.lines)}</p>
+            <div className="dw-walk-note" aria-live="polite" aria-atomic="true">
+              <span className="dw-hidden">{stepLabel(at + 1, steps.length)}. </span>
+              <p className="dw-walk-title">{step.title}</p>
+              <p className="dw-walk-lines">{linesLabel(step.lines)}</p>
               <Details step={step} values={read[at]?.rows ?? []} {...details} />
             </div>
           </>
         ) : null}
       </div>
-      {steps.length === 0 ? <p className="ww-walk-empty">{emptyText}</p> : null}
+      {steps.length === 0 ? <p className="dw-walk-empty">{emptyText}</p> : null}
       {steps.length > 0 ? (
-        <div className="ww-walk-all">
-          <p className="ww-walk-title">{allStepsLabel}</p>
+        <div className="dw-walk-all">
+          <p className="dw-walk-title">{allStepsLabel}</p>
           <ol>
             {steps.map((each, i) => (
               <li key={read[i]?.key}>
-                <p className="ww-walk-title">{each.title}</p>
-                <p className="ww-walk-lines">{linesLabel(each.lines)}</p>
+                <p className="dw-walk-title">{each.title}</p>
+                <p className="dw-walk-lines">{linesLabel(each.lines)}</p>
                 <Details step={each} values={read[i]?.rows ?? []} {...details} />
               </li>
             ))}

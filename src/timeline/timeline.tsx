@@ -120,12 +120,12 @@ export function Timeline({
     return Number.NEGATIVE_INFINITY
   }
 
-  if (items.length === 0) return <p className="ww-timeline-empty">{emptyText}</p>
+  if (items.length === 0) return <p className="dw-timeline-empty">{emptyText}</p>
   return (
     <ol
       {...rest}
       aria-label={label}
-      className={className ? `ww-timeline ${className}` : 'ww-timeline'}
+      className={className ? `dw-timeline ${className}` : 'dw-timeline'}
       data-newest-first={newestFirst || undefined}
     >
       {read.map(({ item, time }, i) => {
@@ -140,10 +140,10 @@ export function Timeline({
         const signal = read[early]?.item.signal
         return (
           <li key={item.id} data-signal={item.signal} data-ahead={ahead || undefined}>
-            <span className="ww-timeline-rail" aria-hidden="true">
-              <span className="ww-timeline-node" />
+            <span className="dw-timeline-rail" aria-hidden="true">
+              <span className="dw-timeline-node" />
               {i < read.length - 1 ? (
-                <span className="ww-timeline-link">
+                <span className="dw-timeline-link">
                   <Wire
                     signal={signal ?? 'idle'}
                     value={signal ? undefined : share}
@@ -152,16 +152,16 @@ export function Timeline({
                 </span>
               ) : null}
             </span>
-            <div className="ww-timeline-text">
-              <div className="ww-timeline-title">{item.title}</div>
-              <div className="ww-timeline-when">
+            <div className="dw-timeline-text">
+              <div className="dw-timeline-title">{item.title}</div>
+              <div className="dw-timeline-when">
                 {time ? (
                   <time dateTime={time.machine}>{format(time.at, time.wholeDay)}</time>
                 ) : null}
-                {word ? <span className="ww-timeline-word">{word}</span> : null}
+                {word ? <span className="dw-timeline-word">{word}</span> : null}
                 {ahead && !word ? <span>{upcomingLabel}</span> : null}
               </div>
-              {item.content ? <div className="ww-timeline-content">{item.content}</div> : null}
+              {item.content ? <div className="dw-timeline-content">{item.content}</div> : null}
             </div>
           </li>
         )

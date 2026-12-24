@@ -16,8 +16,8 @@ const contrast = (a: string, b: string) => {
 }
 
 function colors(theme: string, side: 'light' | 'dark') {
-  const block = css.split(`[data-ww-theme="${theme}"]) {`)[1]?.split('}')[0] ?? ''
-  const found = [...block.matchAll(/--ww-(\w+): light-dark\((#\w{6}), (#\w{6})\)/g)]
+  const block = css.split(`[data-dw-theme="${theme}"]) {`)[1]?.split('}')[0] ?? ''
+  const found = [...block.matchAll(/--dw-(\w+): light-dark\((#\w{6}), (#\w{6})\)/g)]
   return new Map(
     found.map(([, key = '', light = '', dark = '']) => [key, side === 'light' ? light : dark]),
   )

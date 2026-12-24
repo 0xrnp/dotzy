@@ -1,5 +1,5 @@
-@layer wirework {
-  .ww-conversation {
+@layer dotwork {
+  .dw-conversation {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -8,11 +8,11 @@
     height: 100%;
     min-height: 0;
   }
-  .ww-conversation-scroll {
+  .dw-conversation-scroll {
     flex: 1;
     min-height: 0;
   }
-  .ww-conversation-list {
+  .dw-conversation-list {
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -20,41 +20,41 @@
     padding: 12px 12px 20px 4px;
     list-style: none;
   }
-  .ww-message {
+  .dw-message {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     min-width: 0;
   }
-  .ww-message-content {
+  .dw-message-content {
     max-width: 68ch;
     min-width: 0;
-    font-family: var(--ww-font-prose);
-    font-variation-settings: var(--ww-font-prose-settings);
+    font-family: var(--dw-font-prose);
+    font-variation-settings: var(--dw-font-prose-settings);
     line-height: 1.6;
     overflow-wrap: anywhere;
   }
-  .ww-message-content[data-plain] {
+  .dw-message-content[data-plain] {
     white-space: pre-wrap;
   }
-  .ww-message[data-role="user"] {
+  .dw-message[data-role="user"] {
     align-items: flex-end;
   }
-  .ww-message[data-role="user"] > .ww-message-content {
+  .dw-message[data-role="user"] > .dw-message-content {
     max-width: min(56ch, 85%);
     padding: 8px 14px;
-    border-radius: var(--ww-radius);
-    background: var(--ww-raised);
+    border-radius: var(--dw-radius);
+    background: var(--dw-raised);
   }
-  .ww-message[data-role="system"] {
+  .dw-message[data-role="system"] {
     align-items: center;
   }
-  .ww-message[data-role="system"] > .ww-message-content {
-    color: var(--ww-quiet);
+  .dw-message[data-role="system"] > .dw-message-content {
+    color: var(--dw-quiet);
     font-size: 0.875em;
     text-align: center;
   }
-  .ww-message-state {
+  .dw-message-state {
     display: flex;
     flex-wrap: wrap;
     gap: 0 12px;
@@ -62,44 +62,44 @@
     width: 100%;
     max-width: 68ch;
     min-height: 32px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-size: 0.875em;
   }
-  .ww-message[data-state="failed"] .ww-message-state > span:not(.ww-wire) {
-    color: var(--ww-hot);
+  .dw-message[data-state="failed"] .dw-message-state > span:not(.dw-wire) {
+    color: var(--dw-hot);
   }
-  .ww-message-state > .ww-message-wire {
+  .dw-message-state > .dw-message-wire {
     flex: none;
     width: min(180px, 40%);
     height: 20px;
   }
-  .ww-message-state .ww-button,
-  .ww-conversation-older > .ww-button {
+  .dw-message-state .dw-button,
+  .dw-conversation-older > .dw-button {
     min-height: 32px;
     margin-bottom: 0;
     padding-bottom: 4px;
   }
-  .ww-message-actions {
+  .dw-message-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0 16px;
     margin-top: 4px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-size: 0.875em;
   }
-  .ww-message-actions > .ww-button {
+  .dw-message-actions > .dw-button {
     min-height: 32px;
     margin-bottom: 0;
   }
-  .ww-conversation-older {
+  .dw-conversation-older {
     display: flex;
     justify-content: center;
     padding: 8px;
     font-size: 0.875em;
   }
-  .ww-conversation-empty {
+  .dw-conversation-empty {
     padding: 32px 4px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     text-align: center;
   }
 }

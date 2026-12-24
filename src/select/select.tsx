@@ -61,7 +61,7 @@ export function Select<V extends string = string>({
 
   return (
     <Field.Root
-      className={className ? `ww-select ${className}` : 'ww-select'}
+      className={className ? `dw-select ${className}` : 'dw-select'}
       disabled={disabled}
       invalid={Boolean(message)}
     >
@@ -78,15 +78,15 @@ export function Select<V extends string = string>({
         name={name}
       >
         <Head required={required} requiredLabel={requiredLabel}>
-          <Base.Label className="ww-field-label">{label}</Base.Label>
+          <Base.Label className="dw-field-label">{label}</Base.Label>
         </Head>
-        <Base.Trigger {...rest} className="ww-select-trigger">
-          <Base.Value className="ww-select-value" placeholder={placeholder} />
-          <Base.Icon className="ww-select-icon" aria-hidden="true">
+        <Base.Trigger {...rest} className="dw-select-trigger">
+          <Base.Value className="dw-select-value" placeholder={placeholder} />
+          <Base.Icon className="dw-select-icon" aria-hidden="true">
             <Icon name="down" />
           </Base.Icon>
           <Wire
-            className="ww-select-wire"
+            className="dw-select-wire"
             signal={message ? 'strained' : open ? 'done' : 'idle'}
             value={message && open ? 1 : undefined}
             options={WIRE}
@@ -94,24 +94,24 @@ export function Select<V extends string = string>({
         </Base.Trigger>
         <Base.Portal container={portal}>
           <Base.Positioner
-            className="ww-select-positioner"
+            className="dw-select-positioner"
             alignItemWithTrigger={false}
             sideOffset={6}
             collisionPadding={8}
           >
-            <Base.Popup className="ww-select-popup">
-              {options.length === 0 ? <div className="ww-select-empty">{emptyText}</div> : null}
-              <Base.List className="ww-select-list">
+            <Base.Popup className="dw-select-popup">
+              {options.length === 0 ? <div className="dw-select-empty">{emptyText}</div> : null}
+              <Base.List className="dw-select-list">
                 {options.map((option) => (
                   <Base.Item
                     key={option.value}
                     value={option.value}
                     label={option.label}
                     disabled={option.disabled ?? false}
-                    className="ww-select-item"
+                    className="dw-select-item"
                   >
                     <Base.ItemText>{option.label}</Base.ItemText>
-                    <Base.ItemIndicator className="ww-select-mark">
+                    <Base.ItemIndicator className="dw-select-mark">
                       <Icon name="check" />
                     </Base.ItemIndicator>
                   </Base.Item>

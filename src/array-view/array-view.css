@@ -1,111 +1,111 @@
-@layer wirework {
+@layer dotwork {
   /* Room for an item that passes over the others. */
-  .ww-array {
+  .dw-array {
     position: relative;
     padding-top: 8px;
   }
-  .ww-array-cells {
+  .dw-array-cells {
     box-sizing: border-box;
   }
-  .ww-array-cells,
-  .ww-array-ranges,
-  .ww-array-indexes,
-  .ww-array-pointers {
+  .dw-array-cells,
+  .dw-array-ranges,
+  .dw-array-indexes,
+  .dw-array-pointers {
     position: relative;
   }
-  .ww-array-cell {
+  .dw-array-cell {
     position: absolute;
     top: 0;
     left: 0;
-    transition: transform var(--ww-move-reflow);
+    transition: transform var(--dw-move-reflow);
   }
-  .ww-array-cell > .ww-picture-box {
-    height: var(--ww-control);
+  .dw-array-cell > .dw-picture-box {
+    height: var(--dw-control);
     min-width: 100%;
-    border: 1px solid var(--ww-edge);
+    border: 1px solid var(--dw-edge);
   }
-  .ww-array-value {
+  .dw-array-value {
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .ww-array-cell[data-change="in"] {
-    animation: ww-array-in var(--ww-move-reflow) backwards;
+  .dw-array-cell[data-change="in"] {
+    animation: dw-array-in var(--dw-move-reflow) backwards;
   }
-  .ww-array-cell[data-change="out"] {
-    animation: ww-array-out var(--ww-move-settle) forwards;
+  .dw-array-cell[data-change="out"] {
+    animation: dw-array-out var(--dw-move-settle) forwards;
   }
-  .ww-array-empty {
+  .dw-array-empty {
     position: relative;
     display: grid;
     place-items: center;
     width: 100%;
-    height: var(--ww-control);
-    color: var(--ww-quiet);
+    height: var(--dw-control);
+    color: var(--dw-quiet);
   }
 
-  .ww-array-range {
+  .dw-array-range {
     position: absolute;
     display: grid;
     align-content: end;
     height: 34px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-size: 0.875em;
     line-height: 20px;
     white-space: nowrap;
     transition:
-      left var(--ww-move-reflow),
-      width var(--ww-move-reflow);
+      left var(--dw-move-reflow),
+      width var(--dw-move-reflow);
   }
   /* A bracket over the items that belong to the range. */
-  .ww-array-range::after {
+  .dw-array-range::after {
     height: 7px;
     margin-top: 3px;
-    border: 1px solid var(--ww-accent);
+    border: 1px solid var(--dw-accent);
     border-bottom: 0;
     border-radius: 3px 3px 0 0;
     content: "";
   }
-  .ww-array-range[data-mark="muted"]::after {
-    border-color: var(--ww-quiet);
+  .dw-array-range[data-mark="muted"]::after {
+    border-color: var(--dw-quiet);
     border-style: dashed;
   }
-  .ww-array-range[data-mark="wrong"] {
-    color: var(--ww-hot);
+  .dw-array-range[data-mark="wrong"] {
+    color: var(--dw-hot);
   }
-  .ww-array-range[data-mark="wrong"]::after {
-    border-color: var(--ww-hot);
+  .dw-array-range[data-mark="wrong"]::after {
+    border-color: var(--dw-hot);
   }
 
-  .ww-array-indexes {
+  .dw-array-indexes {
     height: 22px;
     margin-top: 2px;
   }
-  .ww-array-indexes > span {
+  .dw-array-indexes > span {
     position: absolute;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-variant-numeric: tabular-nums;
     text-align: center;
   }
-  .ww-array-pointer {
+  .dw-array-pointer {
     position: absolute;
     top: 0;
     left: 0;
-    color: var(--ww-accent);
-    font-family: var(--ww-font-code);
-    font-weight: var(--ww-weight-strong);
+    color: var(--dw-accent);
+    font-family: var(--dw-font-code);
+    font-weight: var(--dw-weight-strong);
     line-height: 1.3;
     text-align: center;
-    transition: transform var(--ww-move-reflow);
+    transition: transform var(--dw-move-reflow);
   }
-  .ww-array-pointers {
+  .dw-array-pointers {
     margin-top: 2px;
   }
-  .ww-array-pointer > span {
+  .dw-array-pointer > span {
     display: inline-block;
     padding-top: 8px;
   }
-  .ww-array-pointer[data-first]::before {
+  .dw-array-pointer[data-first]::before {
     position: absolute;
     top: 0;
     left: calc(50% - 5px);
@@ -117,78 +117,78 @@
   }
 
   /* A stack is a box without a lid, a queue is a pipe that is open at both ends. */
-  .ww-array[data-kind="stack"] {
+  .dw-array[data-kind="stack"] {
     display: flex;
     gap: 10px;
     width: max-content;
     min-width: 11em;
     padding: 8px 0 0 8px;
   }
-  .ww-array[data-kind="stack"] > .ww-array-cells {
-    border: solid var(--ww-line);
+  .dw-array[data-kind="stack"] > .dw-array-cells {
+    border: solid var(--dw-line);
     border-width: 0 1px 1px;
-    border-radius: 0 0 var(--ww-radius) var(--ww-radius);
+    border-radius: 0 0 var(--dw-radius) var(--dw-radius);
   }
-  .ww-array[data-kind="stack"] .ww-array-cell {
+  .dw-array[data-kind="stack"] .dw-array-cell {
     top: 6px;
     left: 8px;
   }
-  .ww-array[data-kind="stack"] .ww-array-empty {
+  .dw-array[data-kind="stack"] .dw-array-empty {
     position: absolute;
     bottom: 4px;
   }
-  .ww-array[data-kind="stack"] .ww-array-pointer {
+  .dw-array[data-kind="stack"] .dw-array-pointer {
     top: 6px;
     padding-left: 13px;
-    line-height: var(--ww-control);
+    line-height: var(--dw-control);
   }
-  .ww-array[data-kind="stack"] .ww-array-pointer > span {
+  .dw-array[data-kind="stack"] .dw-array-pointer > span {
     padding: 0;
   }
-  .ww-array[data-kind="stack"] .ww-array-pointer[data-first]::before {
+  .dw-array[data-kind="stack"] .dw-array-pointer[data-first]::before {
     top: calc(50% - 5px);
     left: 0;
     width: 7px;
     height: 10px;
     clip-path: polygon(0 50%, 100% 0, 100% 100%);
   }
-  .ww-array[data-kind="queue"] > .ww-array-cells {
-    border: solid var(--ww-line);
+  .dw-array[data-kind="queue"] > .dw-array-cells {
+    border: solid var(--dw-line);
     border-width: 1px 0;
   }
-  .ww-array[data-kind="queue"] :is(.ww-array-cell, .ww-array-empty) {
+  .dw-array[data-kind="queue"] :is(.dw-array-cell, .dw-array-empty) {
     top: 7px;
   }
-  .ww-array[data-kind="queue"] > .ww-array-pointers {
+  .dw-array[data-kind="queue"] > .dw-array-pointers {
     margin-top: 6px;
   }
 
-  @keyframes ww-array-in {
+  @keyframes dw-array-in {
     from {
       opacity: 0;
       translate: 24px 0;
     }
   }
-  @keyframes ww-array-out {
+  @keyframes dw-array-out {
     to {
       opacity: 0;
       translate: -24px 0;
       visibility: hidden;
     }
   }
-  .ww-array[data-kind="stack"] .ww-array-cell[data-change] {
-    animation-name: ww-array-push;
+  .dw-array[data-kind="stack"] .dw-array-cell[data-change] {
+    animation-name: dw-array-push;
   }
-  .ww-array[data-kind="stack"] .ww-array-cell[data-change="out"] {
-    animation-name: ww-array-pop;
+  .dw-array[data-kind="stack"] .dw-array-cell[data-change="out"] {
+    animation-name: dw-array-pop;
   }
-  @keyframes ww-array-push {
+  @keyframes dw-array-push {
     from {
       opacity: 0;
       translate: 0 -24px;
     }
   }
-  @keyframes ww-array-pop {
+  @keyframes dw-array-pop {
     to {
       opacity: 0;
       translate: 0 -24px;

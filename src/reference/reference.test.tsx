@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { Wirework } from '../look/provider'
+import { Dotwork } from '../look/provider'
 import { Cite, References } from '.'
 
 const sources = [
@@ -13,12 +13,12 @@ const target = (link: Element) => document.getElementById(link.getAttribute('hre
 describe('References', () => {
   it('numbers from the data and links both ways', async () => {
     render(
-      <Wirework>
+      <Dotwork>
         <References sources={sources}>
           <Cite id="b" />
           <Cite id="a" />
         </References>
-      </Wirework>,
+      </Dotwork>,
     )
     const second = screen.getByRole('link', { name: 'Reference 2: Second' })
     expect(second.textContent).toBe('[2]')
@@ -32,15 +32,15 @@ describe('References', () => {
 
   it('previews the source on focus', async () => {
     render(
-      <Wirework>
+      <Dotwork>
         <References sources={sources}>
           <Cite id="a" />
         </References>
-      </Wirework>,
+      </Dotwork>,
     )
     await userEvent.tab()
     await waitFor(() =>
-      expect(document.querySelector('[data-ww-portal]')?.textContent).toContain('A, B (2025)'),
+      expect(document.querySelector('[data-dw-portal]')?.textContent).toContain('A, B (2025)'),
     )
   })
 

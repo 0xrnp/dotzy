@@ -1,11 +1,11 @@
-@layer wirework {
-  .ww-context-area:focus-visible {
-    outline: 2px solid var(--ww-accent);
+@layer dotwork {
+  .dw-context-area:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: 4px;
   }
   /* A long touch opens the menu, so it must not select the text under the finger. */
   @media (pointer: coarse) {
-    .ww-context-area {
+    .dw-context-area {
       -webkit-user-select: none;
       user-select: none;
     }

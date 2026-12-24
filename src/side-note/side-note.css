@@ -1,21 +1,21 @@
-@layer wirework {
-  .ww-aside {
-    counter-increment: ww-aside;
+@layer dotwork {
+  .dw-aside {
+    counter-increment: dw-aside;
   }
-  .ww-aside-toggle,
-  .ww-aside-ref {
-    color: var(--ww-accent);
+  .dw-aside-toggle,
+  .dw-aside-ref {
+    color: var(--dw-accent);
     font-size: 0.75em;
-    font-weight: var(--ww-weight-strong);
+    font-weight: var(--dw-weight-strong);
     vertical-align: super;
     line-height: 0;
   }
-  .ww-aside-toggle::before,
-  .ww-aside-ref::before,
-  .ww-aside-note::before {
-    content: "[" counter(ww-aside, lower-alpha) "]";
+  .dw-aside-toggle::before,
+  .dw-aside-ref::before,
+  .dw-aside-note::before {
+    content: "[" counter(dw-aside, lower-alpha) "]";
   }
-  .ww-aside-toggle {
+  .dw-aside-toggle {
     position: relative;
     padding: 0 2px;
     border: 0;
@@ -24,7 +24,7 @@
     cursor: pointer;
   }
   /* A target of at least 24px that takes no room in the line. */
-  .ww-aside-toggle::after {
+  .dw-aside-toggle::after {
     content: "";
     position: absolute;
     inset: 50% auto auto 50%;
@@ -32,23 +32,23 @@
     height: 24px;
     transform: translate(-50%, -50%);
   }
-  .ww-aside-toggle[aria-expanded="true"] {
+  .dw-aside-toggle[aria-expanded="true"] {
     text-decoration: underline;
   }
-  .ww-aside-toggle:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-aside-toggle:focus-visible {
+    outline: 2px solid var(--dw-accent);
   }
-  .ww-aside-ref {
+  .dw-aside-ref {
     display: none;
   }
-  .ww-aside-note {
+  .dw-aside-note {
     display: block;
     margin-block: 8px;
     padding: 8px 12px;
-    border: 1px solid var(--ww-line);
-    border-radius: var(--ww-radius);
-    background: var(--ww-raised);
-    color: var(--ww-quiet);
+    border: 1px solid var(--dw-line);
+    border-radius: var(--dw-radius);
+    background: var(--dw-raised);
+    color: var(--dw-quiet);
     font-size: 0.875em;
     font-style: normal;
     font-weight: normal;
@@ -57,32 +57,32 @@
     text-indent: 0;
     overflow-wrap: anywhere;
   }
-  .ww-aside-note::before {
+  .dw-aside-note::before {
     margin-inline-end: 6px;
-    color: var(--ww-accent);
+    color: var(--dw-accent);
   }
-  .ww-aside[data-live]:not([data-open]) > .ww-aside-note {
+  .dw-aside[data-live]:not([data-open]) > .dw-aside-note {
     display: none;
   }
   /* Without scripts there is no button, so the mark is plain and the note shows. */
-  .ww-aside:not([data-live]) > .ww-aside-ref {
+  .dw-aside:not([data-live]) > .dw-aside-ref {
     display: inline;
   }
 
-  @container ww-notes (width >= 60rem) {
-    .ww-aside > .ww-aside-toggle {
+  @container dw-notes (width >= 60rem) {
+    .dw-aside > .dw-aside-toggle {
       display: none;
     }
-    .ww-aside > .ww-aside-ref {
+    .dw-aside > .dw-aside-ref {
       display: inline;
     }
-    .ww-aside > .ww-aside-note,
-    .ww-aside[data-live]:not([data-open]) > .ww-aside-note {
+    .dw-aside > .dw-aside-note,
+    .dw-aside[data-live]:not([data-open]) > .dw-aside-note {
       display: block;
       float: right;
       clear: right;
-      width: var(--ww-notes-width, 14rem);
-      margin: 4px calc(-1 * (var(--ww-notes-width, 14rem) + var(--ww-notes-gap, 2rem))) 12px 0;
+      width: var(--dw-notes-width, 14rem);
+      margin: 4px calc(-1 * (var(--dw-notes-width, 14rem) + var(--dw-notes-gap, 2rem))) 12px 0;
       padding: 0;
       border: 0;
       background: none;
@@ -91,14 +91,14 @@
 
   /* Paper cannot be pressed, so every note is printed. */
   @media print {
-    .ww-aside > .ww-aside-toggle {
+    .dw-aside > .dw-aside-toggle {
       display: none;
     }
-    .ww-aside > .ww-aside-ref {
+    .dw-aside > .dw-aside-ref {
       display: inline;
     }
-    .ww-aside > .ww-aside-note,
-    .ww-aside[data-live]:not([data-open]) > .ww-aside-note {
+    .dw-aside > .dw-aside-note,
+    .dw-aside[data-live]:not([data-open]) > .dw-aside-note {
       display: block;
     }
   }

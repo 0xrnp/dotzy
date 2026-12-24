@@ -39,7 +39,7 @@ describe('Hero', () => {
   it('shows the name as plain text before scripts run', () => {
     const html = renderToStaticMarkup(<Hero name="wren tallow" headingLevel={2} />)
     expect(html).toContain('>wren tallow</h2>')
-    expect(html).not.toContain('ww-hidden')
+    expect(html).not.toContain('dw-hidden')
     expect(html).not.toContain('<canvas')
   })
 })

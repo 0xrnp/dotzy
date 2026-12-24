@@ -1,51 +1,51 @@
-@layer wirework {
-  .ww-chart {
+@layer dotwork {
+  .dw-chart {
     width: 100%;
     min-width: 0;
     margin: 0;
   }
-  .ww-chart > figcaption {
-    color: var(--ww-quiet);
+  .dw-chart > figcaption {
+    color: var(--dw-quiet);
   }
-  .ww-chart-legend,
-  .ww-chart-ends {
+  .dw-chart-legend,
+  .dw-chart-ends {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .ww-chart-legend {
+  .dw-chart-legend {
     display: flex;
     flex-wrap: wrap;
     gap: 2px 20px;
     margin-top: 4px;
   }
-  .ww-chart-legend li {
+  .dw-chart-legend li {
     display: flex;
     gap: 8px;
     align-items: center;
     min-width: 0;
   }
-  .ww-chart-swatch {
+  .dw-chart-swatch {
     flex: none;
     width: 58px;
     height: 14px;
   }
-  .ww-chart-mark.ww-chart-swatch {
+  .dw-chart-mark.dw-chart-swatch {
     width: 16px;
   }
-  .ww-chart-word {
-    color: var(--ww-quiet);
+  .dw-chart-word {
+    color: var(--dw-quiet);
     font-size: 0.875em;
   }
-  .ww-chart-word:is([data-signal="failed"], [data-signal="down"]) {
-    color: var(--ww-hot);
+  .dw-chart-word:is([data-signal="failed"], [data-signal="down"]) {
+    color: var(--dw-hot);
   }
-  .ww-chart-word[data-signal="strained"] {
-    color: var(--ww-strain);
+  .dw-chart-word[data-signal="strained"] {
+    color: var(--dw-strain);
   }
 
   /* The browser sizes the columns to their labels, so nothing is measured by hand. */
-  .ww-chart-body {
+  .dw-chart-body {
     direction: ltr;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -54,50 +54,50 @@
     font-size: 0.8125em;
     font-variant-numeric: tabular-nums;
   }
-  .ww-chart[data-ends] .ww-chart-body {
+  .dw-chart[data-ends] .dw-chart-body {
     grid-template-columns: auto minmax(0, 1fr) auto;
     padding-right: 0;
   }
-  .ww-chart-y {
+  .dw-chart-y {
     display: grid;
     justify-items: end;
     align-content: start;
     min-width: 10px;
     padding-right: 12px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
   }
-  .ww-chart-y > span,
-  .ww-chart-ends > li {
+  .dw-chart-y > span,
+  .dw-chart-ends > li {
     position: relative;
     grid-area: 1 / 1;
     height: 0;
     line-height: 0;
     white-space: nowrap;
-    transition: top var(--ww-move-reflow);
+    transition: top var(--dw-move-reflow);
   }
-  .ww-chart-plot {
+  .dw-chart-plot {
     position: relative;
   }
-  .ww-chart-plot > .ww-chart-lines {
+  .dw-chart-plot > .dw-chart-lines {
     position: absolute;
     pointer-events: none;
   }
-  .ww-chart-lines > canvas {
+  .dw-chart-lines > canvas {
     display: block;
     width: 100%;
     height: 100%;
   }
-  .ww-chart-rule {
+  .dw-chart-rule {
     position: absolute;
     inset-inline: 0;
     height: 1px;
-    background: var(--ww-line);
-    transition: top var(--ww-move-reflow);
+    background: var(--dw-line);
+    transition: top var(--dw-move-reflow);
   }
-  .ww-chart-rule[data-zero] {
-    background: var(--ww-faint);
+  .dw-chart-rule[data-zero] {
+    background: var(--dw-faint);
   }
-  .ww-chart-ends {
+  .dw-chart-ends {
     display: grid;
     align-content: start;
     max-width: 200px;
@@ -105,126 +105,126 @@
     margin-left: 42px;
     font-size: 1.1em;
   }
-  .ww-chart-ends > li {
+  .dw-chart-ends > li {
     display: flex;
     gap: 8px;
     align-items: center;
     min-width: 0;
     line-height: 20px;
   }
-  .ww-chart-name {
+  .dw-chart-name {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .ww-chart-x {
+  .dw-chart-x {
     position: relative;
     grid-column: 2;
     height: 1.6em;
     margin-top: 10px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
   }
-  .ww-chart-x > span {
+  .dw-chart-x > span {
     position: absolute;
     white-space: nowrap;
     transform: translateX(-50%);
-    transition: left var(--ww-move-reflow);
+    transition: left var(--dw-move-reflow);
   }
 
-  .ww-chart [data-mark="1"] {
-    --ww-chart-tone: var(--ww-series-2);
+  .dw-chart [data-mark="1"] {
+    --dw-chart-tone: var(--dw-series-2);
   }
-  .ww-chart [data-mark="2"] {
-    --ww-chart-tone: var(--ww-series-3);
+  .dw-chart [data-mark="2"] {
+    --dw-chart-tone: var(--dw-series-3);
   }
-  .ww-chart [data-mark="3"] {
-    --ww-chart-tone: var(--ww-series-4);
+  .dw-chart [data-mark="3"] {
+    --dw-chart-tone: var(--dw-series-4);
   }
-  .ww-chart [data-mark="4"] {
-    --ww-chart-tone: var(--ww-series-5);
+  .dw-chart [data-mark="4"] {
+    --dw-chart-tone: var(--dw-series-5);
   }
-  .ww-chart-area {
+  .dw-chart-area {
     position: absolute;
     inset: 0;
     /* Nothing, until the lines are placed and cut it to their shape. */
     clip-path: inset(100%);
-    color: var(--ww-chart-tone, var(--ww-series-1));
+    color: var(--dw-chart-tone, var(--dw-series-1));
     opacity: 0.22;
   }
-  .ww-chart-bar {
+  .dw-chart-bar {
     position: absolute;
     /* A value of zero is a sliver. A missing one is nothing. */
     min-height: 2px;
     padding-inline: 1px;
     transition:
-      left var(--ww-move-reflow),
-      width var(--ww-move-reflow),
-      top var(--ww-move-reflow),
-      height var(--ww-move-reflow);
+      left var(--dw-move-reflow),
+      width var(--dw-move-reflow),
+      top var(--dw-move-reflow),
+      height var(--dw-move-reflow);
   }
-  .ww-chart-mark {
+  .dw-chart-mark {
     display: block;
     height: 100%;
     background: currentColor;
-    color: var(--ww-chart-tone, var(--ww-series-1));
+    color: var(--dw-chart-tone, var(--dw-series-1));
   }
-  .ww-chart-bar > .ww-chart-mark {
-    border-radius: min(4px, var(--ww-radius)) min(4px, var(--ww-radius)) 0 0;
+  .dw-chart-bar > .dw-chart-mark {
+    border-radius: min(4px, var(--dw-radius)) min(4px, var(--dw-radius)) 0 0;
   }
-  .ww-chart-bar[data-below] > .ww-chart-mark {
-    border-radius: 0 0 min(4px, var(--ww-radius)) min(4px, var(--ww-radius));
+  .dw-chart-bar[data-below] > .dw-chart-mark {
+    border-radius: 0 0 min(4px, var(--dw-radius)) min(4px, var(--dw-radius));
   }
-  .ww-chart-mark[data-mark="0"] {
-    mask: var(--ww-fill);
+  .dw-chart-mark[data-mark="0"] {
+    mask: var(--dw-fill);
   }
-  .ww-chart-mark[data-mark="1"] {
+  .dw-chart-mark[data-mark="1"] {
     background: none;
     box-shadow: inset 0 0 0 1.5px currentColor;
   }
-  .ww-chart-mark[data-mark="2"] {
+  .dw-chart-mark[data-mark="2"] {
     mask: repeating-linear-gradient(135deg, #000 0 2px, transparent 2px 6px);
   }
-  .ww-chart-mark[data-mark="3"] {
+  .dw-chart-mark[data-mark="3"] {
     opacity: 0.4;
   }
-  .ww-chart-mark[data-mark="4"] {
+  .dw-chart-mark[data-mark="4"] {
     mask: repeating-linear-gradient(0deg, #000 0 2px, transparent 2px 5px);
   }
-  :is(.ww-chart-mark, .ww-chart-area):is([data-signal="failed"], [data-signal="down"]) {
-    color: var(--ww-hot);
+  :is(.dw-chart-mark, .dw-chart-area):is([data-signal="failed"], [data-signal="down"]) {
+    color: var(--dw-hot);
   }
-  :is(.ww-chart-mark, .ww-chart-area)[data-signal="strained"] {
-    color: var(--ww-strain);
+  :is(.dw-chart-mark, .dw-chart-area)[data-signal="strained"] {
+    color: var(--dw-strain);
   }
 
-  .ww-chart-limit {
+  .dw-chart-limit {
     position: absolute;
     inset-inline: 0;
-    border-top: 1px dashed var(--ww-quiet);
-    color: var(--ww-quiet);
-    transition: top var(--ww-move-reflow);
+    border-top: 1px dashed var(--dw-quiet);
+    color: var(--dw-quiet);
+    transition: top var(--dw-move-reflow);
   }
-  .ww-chart-limit[data-signal="strained"] {
-    border-color: var(--ww-strain);
-    color: var(--ww-strain);
+  .dw-chart-limit[data-signal="strained"] {
+    border-color: var(--dw-strain);
+    color: var(--dw-strain);
   }
-  .ww-chart-limit[data-signal="failed"] {
-    border-color: var(--ww-hot);
-    color: var(--ww-hot);
+  .dw-chart-limit[data-signal="failed"] {
+    border-color: var(--dw-hot);
+    color: var(--dw-hot);
   }
-  .ww-chart-limit > span {
+  .dw-chart-limit > span {
     position: absolute;
     bottom: 3px;
     left: 0;
     line-height: 1.3;
   }
 
-  .ww-chart-inspect {
+  .dw-chart-inspect {
     position: absolute;
     inset: 0;
     touch-action: pan-y;
   }
-  .ww-chart-input {
+  .dw-chart-input {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -234,49 +234,49 @@
     background: none;
     pointer-events: none;
   }
-  .ww-chart-input:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-chart-input:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: 6px;
   }
-  .ww-chart-input::-webkit-slider-thumb {
+  .dw-chart-input::-webkit-slider-thumb {
     appearance: none;
     width: 0;
     height: 0;
   }
-  .ww-chart-input::-moz-range-thumb {
+  .dw-chart-input::-moz-range-thumb {
     width: 0;
     height: 0;
     border: 0;
   }
-  .ww-chart-cursor {
+  .dw-chart-cursor {
     position: absolute;
     inset-block: 0;
     width: 1px;
-    background: var(--ww-faint);
+    background: var(--dw-faint);
     pointer-events: none;
   }
-  .ww-chart-cursor[data-band] {
-    background: var(--ww-ink);
+  .dw-chart-cursor[data-band] {
+    background: var(--dw-ink);
     opacity: 0.08;
   }
-  .ww-chart-node {
+  .dw-chart-node {
     position: absolute;
     width: 9px;
     height: 9px;
-    border: 2px solid var(--ww-ground);
-    border-radius: var(--ww-radius);
-    background: var(--ww-chart-tone, var(--ww-series-1));
+    border: 2px solid var(--dw-ground);
+    border-radius: var(--dw-radius);
+    background: var(--dw-chart-tone, var(--dw-series-1));
     box-sizing: content-box;
     transform: translate(-50%, -50%);
     pointer-events: none;
   }
-  .ww-chart-node:is([data-signal="failed"], [data-signal="down"]) {
-    background: var(--ww-hot);
+  .dw-chart-node:is([data-signal="failed"], [data-signal="down"]) {
+    background: var(--dw-hot);
   }
-  .ww-chart-node[data-signal="strained"] {
-    background: var(--ww-strain);
+  .dw-chart-node[data-signal="strained"] {
+    background: var(--dw-strain);
   }
-  .ww-chart-readout {
+  .dw-chart-readout {
     position: absolute;
     top: 0;
     z-index: 1;
@@ -286,51 +286,51 @@
     max-width: min(280px, 60%);
     margin-inline: 14px;
     padding: 8px 12px;
-    border: 1px solid var(--ww-line);
-    border-radius: var(--ww-radius);
-    background: var(--ww-raised);
-    color: var(--ww-ink);
+    border: 1px solid var(--dw-line);
+    border-radius: var(--dw-radius);
+    background: var(--dw-raised);
+    color: var(--dw-ink);
     font-size: 1.05em;
     line-height: 1.5;
     pointer-events: none;
   }
-  .ww-chart-readout-x {
-    color: var(--ww-quiet);
+  .dw-chart-readout-x {
+    color: var(--dw-quiet);
   }
-  .ww-chart-readout-row {
+  .dw-chart-readout-row {
     display: flex;
     gap: 16px;
     justify-content: space-between;
     overflow-wrap: anywhere;
   }
-  .ww-chart-readout-row > :last-child {
+  .dw-chart-readout-row > :last-child {
     flex: none;
-    font-weight: var(--ww-weight-strong);
+    font-weight: var(--dw-weight-strong);
   }
 
-  .ww-chart-busy {
+  .dw-chart-busy {
     position: absolute;
     bottom: -14px;
   }
-  .ww-chart-empty {
+  .dw-chart-empty {
     display: grid;
     align-content: center;
     justify-items: center;
     height: 100%;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-size: 1.23em;
     text-align: center;
   }
-  .ww-chart-empty > .ww-wire {
+  .dw-chart-empty > .dw-wire {
     width: min(260px, 100%);
     height: 44px;
   }
   /* Up to thousands of cells, so they must not take part in the page's layout. */
-  .ww-chart-data {
+  .dw-chart-data {
     contain: strict;
   }
 
-  .ww-sparkline {
+  .dw-sparkline {
     display: inline-block;
     width: 100%;
     min-width: 72px;
@@ -338,16 +338,16 @@
     height: 28px;
     vertical-align: middle;
   }
-  .ww-sparkline > canvas {
+  .dw-sparkline > canvas {
     display: block;
     width: 100%;
     height: 100%;
   }
   @media (forced-colors: active) {
-    .ww-chart-mark,
-    .ww-chart-area,
-    .ww-chart-node,
-    .ww-chart-cursor {
+    .dw-chart-mark,
+    .dw-chart-area,
+    .dw-chart-node,
+    .dw-chart-cursor {
       forced-color-adjust: none;
     }
   }

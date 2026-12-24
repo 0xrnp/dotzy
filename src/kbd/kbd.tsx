@@ -56,10 +56,10 @@ export function Kbd({ keys, labels, spokenLabels, className, ...rest }: KbdProps
     }
   })
   return (
-    <kbd {...rest} className={className ? `ww-kbd ${className}` : 'ww-kbd'}>
-      <span className="ww-hidden">{parts.map((part) => part.spoken).join(' ')}</span>
+    <kbd {...rest} className={className ? `dw-kbd ${className}` : 'dw-kbd'}>
+      <span className="dw-hidden">{parts.map((part) => part.spoken).join(' ')}</span>
       {parts.map((part) => (
-        <span key={part.name} className="ww-kbd-key" aria-hidden="true">
+        <span key={part.name} className="dw-kbd-key" aria-hidden="true">
           {part.shown}
         </span>
       ))}

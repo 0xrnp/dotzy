@@ -63,15 +63,15 @@ export function Article({
   return (
     <article
       {...rest}
-      className={className ? `ww-article ${className}` : 'ww-article'}
+      className={className ? `dw-article ${className}` : 'dw-article'}
       data-contents={contents || undefined}
     >
-      <div className="ww-article-grid">
-        <header className="ww-article-head">
-          <Title className="ww-article-title">{title}</Title>
-          {summary ? <p className="ww-article-summary">{summary}</p> : null}
+      <div className="dw-article-grid">
+        <header className="dw-article-head">
+          <Title className="dw-article-title">{title}</Title>
+          {summary ? <p className="dw-article-summary">{summary}</p> : null}
           {date || updated || readingTime !== undefined ? (
-            <p className="ww-article-meta">
+            <p className="dw-article-meta">
               {date ? <time dateTime={date}>{formatDate(date)}</time> : null}
               {updated ? (
                 <span>
@@ -82,7 +82,7 @@ export function Article({
             </p>
           ) : null}
           {tags.length > 0 ? (
-            <ul className="ww-article-tags" aria-label={tagsLabel}>
+            <ul className="dw-article-tags" aria-label={tagsLabel}>
               {tags.map((tag) => (
                 <li key={tag}>{tag}</li>
               ))}
@@ -90,11 +90,11 @@ export function Article({
           ) : null}
         </header>
         {contents ? (
-          <div className="ww-article-contents">
+          <div className="dw-article-contents">
             <Contents contentId={contentId} headings={headings} label={contentsLabel} />
           </div>
         ) : null}
-        <Prose id={contentId} className="ww-article-body">
+        <Prose id={contentId} className="dw-article-body">
           {children}
         </Prose>
       </div>

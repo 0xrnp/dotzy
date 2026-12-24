@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { Wirework } from '../look/provider'
+import { Dotwork } from '../look/provider'
 import type { MenuItem } from '../menu'
 import { ContextMenu } from '.'
 
@@ -9,11 +9,11 @@ const gone = () => waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
 
 function setup(items: readonly MenuItem[]) {
   render(
-    <Wirework>
+    <Dotwork>
       <ContextMenu items={items} aria-label="service">
         search
       </ContextMenu>
-    </Wirework>,
+    </Dotwork>,
   )
   return screen.getByRole('group', { name: 'service' })
 }
@@ -31,7 +31,7 @@ describe('ContextMenu', () => {
     await userEvent.tab()
     expect(document.activeElement).toBe(area)
     await userEvent.keyboard(keys)
-    expect((await screen.findByRole('menu')).closest('[data-ww-portal]')).not.toBeNull()
+    expect((await screen.findByRole('menu')).closest('[data-dw-portal]')).not.toBeNull()
     await userEvent.keyboard('{ArrowDown}')
     await waitFor(() =>
       expect(document.activeElement).toBe(screen.getByRole('menuitem', { name: 'Restart' })),

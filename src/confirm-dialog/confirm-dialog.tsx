@@ -71,7 +71,7 @@ export function ConfirmDialog({
     if (!signal.aborted) actions.current?.close()
   }
   const confirmProps = {
-    className: 'ww-confirm-action',
+    className: 'dw-confirm-action',
     busyLabel,
     failedLabel,
     onRunError: onConfirmError,
@@ -93,23 +93,23 @@ export function ConfirmDialog({
     >
       {trigger ? <Base.Trigger render={trigger} /> : null}
       <Base.Portal container={portal}>
-        <Base.Backdrop className="ww-dialog-backdrop" />
+        <Base.Backdrop className="dw-dialog-backdrop" />
         <Base.Popup
           initialFocus={
-            danger ? cancel : () => footer.current?.querySelector<HTMLElement>('.ww-confirm-action')
+            danger ? cancel : () => footer.current?.querySelector<HTMLElement>('.dw-confirm-action')
           }
           {...rest}
-          className={className ? `ww-dialog ww-confirm ${className}` : 'ww-dialog ww-confirm'}
+          className={className ? `dw-dialog dw-confirm ${className}` : 'dw-dialog dw-confirm'}
           data-danger={danger || undefined}
         >
-          <Base.Title className="ww-dialog-title">{title}</Base.Title>
-          <div className="ww-dialog-body">
+          <Base.Title className="dw-dialog-title">{title}</Base.Title>
+          <div className="dw-dialog-body">
             {description ? (
-              <Base.Description className="ww-dialog-description">{description}</Base.Description>
+              <Base.Description className="dw-dialog-description">{description}</Base.Description>
             ) : null}
             {children}
           </div>
-          <div className="ww-dialog-footer" ref={footer}>
+          <div className="dw-dialog-footer" ref={footer}>
             <Base.Close ref={cancel} render={<Button variant="quiet" />}>
               {cancelLabel}
             </Base.Close>

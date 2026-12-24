@@ -68,20 +68,20 @@ export function Field({
   return (
     <BaseField.Root
       ref={root}
-      className={className ? `ww-field ${className}` : 'ww-field'}
+      className={className ? `dw-field ${className}` : 'dw-field'}
       name={name}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Head required={required} requiredLabel={requiredLabel}>
-        <BaseField.Label className="ww-field-label">{label}</BaseField.Label>
+        <BaseField.Label className="dw-field-label">{label}</BaseField.Label>
       </Head>
       <BaseField.Control
         {...rest}
         {...(multiline ? { render: <textarea rows={rows} /> } : {})}
         {...(value === undefined ? { defaultValue } : { value })}
         required={required}
-        className="ww-field-input"
+        className="dw-field-input"
         onValueChange={(next, details) => {
           onValueChange?.(next, details)
           if (!details.isCanceled) setTyped(next)
@@ -97,7 +97,7 @@ export function Field({
         }}
       />
       <Wire
-        className="ww-field-wire"
+        className="dw-field-wire"
         signal={message ? 'strained' : focused ? 'done' : 'idle'}
         value={message && focused ? 1 : undefined}
         options={WIRE}

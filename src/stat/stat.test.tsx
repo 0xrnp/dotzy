@@ -13,9 +13,9 @@ function read(element: Element) {
 function seen(element: Element) {
   return [...(element.querySelector('[aria-hidden]')?.children ?? [])]
     .map((part) => {
-      const strip = part.querySelector<HTMLElement>('.ww-roll-strip')
+      const strip = part.querySelector<HTMLElement>('.dw-roll-strip')
       if (!strip) return part.textContent
-      return strip.children[Number(strip.style.getPropertyValue('--ww-digit'))]?.textContent
+      return strip.children[Number(strip.style.getPropertyValue('--dw-digit'))]?.textContent
     })
     .join('')
 }
@@ -34,9 +34,9 @@ describe('RollingNumber', () => {
 
   it('keeps each place when the length changes', () => {
     const { container, rerender } = render(<RollingNumber value={999} locale="en-US" />)
-    const units = [...container.querySelectorAll('.ww-roll-place')].at(-1)
+    const units = [...container.querySelectorAll('.dw-roll-place')].at(-1)
     rerender(<RollingNumber value={1000} locale="en-US" />)
-    expect([...container.querySelectorAll('.ww-roll-place')].at(-1)).toBe(units)
+    expect([...container.querySelectorAll('.dw-roll-place')].at(-1)).toBe(units)
     expect(seen(container)).toBe('1,000')
   })
 })

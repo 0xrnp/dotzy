@@ -1,5 +1,5 @@
-@layer wirework {
-  .ww-empty {
+@layer dotwork {
+  .dw-empty {
     position: relative;
     display: grid;
     justify-items: center;
@@ -9,20 +9,20 @@
     text-align: center;
     overflow-wrap: anywhere;
   }
-  .ww-empty > .ww-empty-wire {
+  .dw-empty > .dw-empty-wire {
     width: min(260px, 100%);
     height: 44px;
   }
-  .ww-empty-title {
+  .dw-empty-title {
     margin: 0;
     font-size: 1.125em;
-    font-weight: var(--ww-weight-strong);
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-empty-body {
+  .dw-empty-body {
     max-width: 44ch;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
   }
-  .ww-empty-action {
+  .dw-empty-action {
     margin-top: 8px;
   }
 }

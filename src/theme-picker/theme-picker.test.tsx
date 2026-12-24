@@ -3,26 +3,26 @@ import userEvent from '@testing-library/user-event'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Wirework } from '../look/provider'
+import { Dotwork } from '../look/provider'
 import { savedThemeScript, ThemePicker, type ThemePickerProps, useSavedTheme } from '.'
 
-const KEY = 'wirework-theme'
+const KEY = 'dotwork-theme'
 const DEFAULTS = { theme: 'petrol', mode: 'dark' } as const
 
 function Site({ storageKey, script }: { storageKey?: string; script?: string }) {
   const saved = useSavedTheme({ defaults: DEFAULTS, storageKey })
   return (
-    <Wirework {...saved.provider} data-testid="site">
+    <Dotwork {...saved.provider} data-testid="site">
       {script ? <script>{script}</script> : null}
       <ThemePicker {...saved.picker} />
       <button type="button" onClick={() => saved.save({ mode: 'light' })}>
         lights on
       </button>
-    </Wirework>
+    </Dotwork>
   )
 }
 const site = () => screen.getByTestId('site').dataset
-const shown = () => `${site().wwTheme} ${site().wwMode}`
+const shown = () => `${site().dwTheme} ${site().dwMode}`
 const stored = (key = KEY) => JSON.parse(localStorage.getItem(key) ?? 'null')
 const open = () => userEvent.click(screen.getByRole('button', { name: 'Theme' }))
 const closed = () => waitFor(() => expect(screen.queryByRole('radio', { name: 'Nord' })).toBeNull())
@@ -82,7 +82,7 @@ describe('ThemePicker', () => {
     )
     await userEvent.click(screen.getByRole('button', { name: 'Farben' }))
     const mine = screen.getByRole('radio', { name: 'Meins' })
-    expect(mine.dataset).toMatchObject({ wwTheme: 'my-own', wwMode: 'system' })
+    expect(mine.dataset).toMatchObject({ dwTheme: 'my-own', dwMode: 'system' })
     expect(screen.queryByRole('radio', { name: 'Nord' })).toBeNull()
     await userEvent.click(mine)
     await userEvent.click(document.body)
@@ -138,20 +138,20 @@ describe('savedThemeScript', () => {
 
   it('puts the saved choice on the page, and leaves the page alone without one', () => {
     const root = document.documentElement
-    root.dataset.wwTheme = 'petrol'
+    root.dataset.dwTheme = 'petrol'
     run(savedThemeScript())
-    expect(root.dataset.wwTheme).toBe('petrol')
+    expect(root.dataset.dwTheme).toBe('petrol')
     localStorage.setItem(KEY, '{"theme":"nord","mode":"midnight"}')
     run(savedThemeScript())
-    expect(root.dataset.wwTheme).toBe('nord')
-    expect(root.dataset.wwMode).toBeUndefined()
+    expect(root.dataset.dwTheme).toBe('nord')
+    expect(root.dataset.dwMode).toBeUndefined()
     localStorage.setItem('mine', '{"mode":"light"}')
     run(savedThemeScript({ storageKey: 'mine' }))
-    expect(root.dataset.wwMode).toBe('light')
+    expect(root.dataset.dwMode).toBe('light')
     localStorage.setItem(KEY, '{broken')
     expect(() => run(savedThemeScript())).not.toThrow()
-    delete root.dataset.wwTheme
-    delete root.dataset.wwMode
+    delete root.dataset.dwTheme
+    delete root.dataset.dwMode
   })
 
   it('cannot be ended early by a key', () => {
@@ -160,8 +160,8 @@ describe('savedThemeScript', () => {
     expect(code).not.toContain('<')
     localStorage.setItem(key, '{"theme":"iris"}')
     run(code)
-    expect(document.documentElement.dataset.wwTheme).toBe('iris')
-    delete document.documentElement.dataset.wwTheme
+    expect(document.documentElement.dataset.dwTheme).toBe('iris')
+    delete document.documentElement.dataset.dwTheme
   })
 
   it('lets React take over a corrected page without a complaint', async () => {

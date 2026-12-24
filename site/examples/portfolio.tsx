@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Button, lineLook, WireGraph, Wirework, wireLook } from '../../src'
+import { Button, Dotwork, dotLook, lineLook, WireGraph } from '../../src'
 import { Activity } from '../../src/activity'
 import { Experience } from '../../src/experience'
 import { Hero } from '../../src/hero'
@@ -63,16 +63,16 @@ function Opening() {
 
 export default function Portfolio() {
   const saved = useSavedTheme({
-    storageKey: 'wirework-example-portfolio',
+    storageKey: 'dotwork-example-portfolio',
     defaults: {
       theme: asked.get('theme') ?? 'petrol',
       mode: mode === 'light' || mode === 'dark' ? mode : 'system',
     },
   })
   return (
-    <Wirework
+    <Dotwork
       {...saved.provider}
-      look={asked.get('look') === 'line' ? lineLook : wireLook}
+      look={asked.get('look') === 'line' ? lineLook : dotLook}
       motion={motion === 'off' || motion === 'lively' ? motion : 'calm'}
       className="folio"
     >
@@ -131,9 +131,9 @@ export default function Portfolio() {
       <SiteFooter links={[{ label: 'wren@tallow.example', href: 'mailto:wren@tallow.example' }]}>
         <p>
           Wren Tallow is made up, and so are the projects, the places and the numbers. The page is
-          made of Wirework and nothing else.
+          made of Dotwork and nothing else.
         </p>
       </SiteFooter>
-    </Wirework>
+    </Dotwork>
   )
 }

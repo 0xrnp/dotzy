@@ -54,7 +54,7 @@ function CodeWalk({ frames }: { frames: readonly CodeFrame[] }) {
   if (!frame) return null
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 40px' }}>
-      <ol style={{ margin: 0, paddingLeft: '2em', fontFamily: 'var(--ww-font-code)' }}>
+      <ol style={{ margin: 0, paddingLeft: '2em', fontFamily: 'var(--dw-font-code)' }}>
         {code.map((text, i) => (
           <li
             key={text}
@@ -62,15 +62,15 @@ function CodeWalk({ frames }: { frames: readonly CodeFrame[] }) {
             style={{
               padding: '1px 10px',
               whiteSpace: 'pre',
-              color: i === frame.line ? 'var(--ww-ink)' : 'var(--ww-quiet)',
-              boxShadow: i === frame.line ? 'inset 3px 0 var(--ww-accent)' : 'none',
+              color: i === frame.line ? 'var(--dw-ink)' : 'var(--dw-quiet)',
+              boxShadow: i === frame.line ? 'inset 3px 0 var(--dw-accent)' : 'none',
             }}
           >
             {text}
           </li>
         ))}
       </ol>
-      <p style={{ margin: 0, fontFamily: 'var(--ww-font-code)' }}>
+      <p style={{ margin: 0, fontFamily: 'var(--dw-font-code)' }}>
         a = {frame.a}
         <br />b = {frame.b}
       </p>

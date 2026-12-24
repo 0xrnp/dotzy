@@ -100,9 +100,9 @@ export function CodeBlock({
   const title = filename ?? language
 
   return (
-    <div className={className ? `ww-snippet ${className}` : 'ww-snippet'}>
-      <div className="ww-snippet-head">
-        <span id={name} className="ww-snippet-name">
+    <div className={className ? `dw-snippet ${className}` : 'dw-snippet'}>
+      <div className="dw-snippet-head">
+        <span id={name} className="dw-snippet-name">
           {title}
         </span>
         <Button
@@ -124,8 +124,8 @@ export function CodeBlock({
         {...(scrolls && title ? { role: 'region', 'aria-labelledby': name } : {})}
       >
         <code
-          className={language ? `ww-syntax language-${language}` : 'ww-syntax'}
-          style={{ '--ww-snippet-digits': String(last).length } as CSSProperties}
+          className={language ? `dw-syntax language-${language}` : 'dw-syntax'}
+          style={{ '--dw-snippet-digits': String(last).length } as CSSProperties}
         >
           {lines.map(({ key, number, change, pieces }, i) => {
             const marked = number !== undefined && highlightLines.includes(number)
@@ -133,7 +133,7 @@ export function CodeBlock({
             return (
               <Fragment key={key}>
                 <Line
-                  className="ww-snippet-line"
+                  className="dw-snippet-line"
                   data-marked={marked || undefined}
                   // CSS draws both from here, so that they are never part of a selection.
                   data-number={lineNumbers ? (number ?? '') : undefined}

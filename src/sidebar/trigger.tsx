@@ -26,7 +26,7 @@ export function SidebarTrigger({
       aria-label={label}
       {...rest}
       handle={handle.dialog}
-      className={className ? `ww-sidebar-button ${className}` : 'ww-sidebar-button'}
+      className={className ? `dw-sidebar-button ${className}` : 'dw-sidebar-button'}
     >
       {children}
     </Base.Trigger>

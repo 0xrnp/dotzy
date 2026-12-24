@@ -33,26 +33,26 @@ export function List({
   return (
     <ul
       {...rest}
-      className={className ? `ww-list ${className}` : 'ww-list'}
+      className={className ? `dw-list ${className}` : 'dw-list'}
       data-dividers={dividers || undefined}
     >
-      {items.length === 0 ? <li className="ww-list-empty">{emptyText}</li> : null}
+      {items.length === 0 ? <li className="dw-list-empty">{emptyText}</li> : null}
       {items.map(({ id, title, description, leading, trailing, href, onPress }) => (
-        <li key={id} className="ww-list-row">
-          {leading ? <div className="ww-list-leading">{leading}</div> : null}
-          <div className="ww-list-text">
+        <li key={id} className="dw-list-row">
+          {leading ? <div className="dw-list-leading">{leading}</div> : null}
+          <div className="dw-list-text">
             {href !== undefined ? (
-              renderLink({ href, className: 'ww-list-title ww-list-press', children: title })
+              renderLink({ href, className: 'dw-list-title dw-list-press', children: title })
             ) : onPress ? (
-              <button type="button" className="ww-list-title ww-list-press" onClick={onPress}>
+              <button type="button" className="dw-list-title dw-list-press" onClick={onPress}>
                 {title}
               </button>
             ) : (
-              <div className="ww-list-title">{title}</div>
+              <div className="dw-list-title">{title}</div>
             )}
-            {description ? <div className="ww-list-description">{description}</div> : null}
+            {description ? <div className="dw-list-description">{description}</div> : null}
           </div>
-          {trailing ? <div className="ww-list-trailing">{trailing}</div> : null}
+          {trailing ? <div className="dw-list-trailing">{trailing}</div> : null}
         </li>
       ))}
     </ul>

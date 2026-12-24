@@ -1,44 +1,44 @@
-@layer wirework {
-  .ww-status {
+@layer dotwork {
+  .dw-status {
     display: inline-flex;
     align-items: center;
     gap: 8px;
   }
   /* The word gives the line it stands on, not the wire before it. */
-  .ww-status::before {
+  .dw-status::before {
     align-self: baseline;
     width: 0;
     margin-right: -8px;
     content: "\200b";
   }
-  .ww-status > .ww-status-wire {
+  .dw-status > .dw-status-wire {
     flex: none;
     width: 44px;
     height: 18px;
   }
-  .ww-badge {
+  .dw-badge {
     display: inline-block;
     max-width: 100%;
     padding: 0 8px;
-    border: 1px solid var(--ww-line);
-    border-radius: var(--ww-radius);
+    border: 1px solid var(--dw-line);
+    border-radius: var(--dw-radius);
     font-size: 0.8125em;
     line-height: 1.6;
     overflow-wrap: anywhere;
   }
-  .ww-badge[data-tone="strong"] {
-    border-color: var(--ww-ink);
-    background: var(--ww-accent);
-    color: var(--ww-ground);
-    font-weight: var(--ww-weight-strong);
+  .dw-badge[data-tone="strong"] {
+    border-color: var(--dw-ink);
+    background: var(--dw-accent);
+    color: var(--dw-ground);
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-badge[data-tone="strain"] {
-    border-color: var(--ww-strain);
-    color: var(--ww-strain);
+  .dw-badge[data-tone="strain"] {
+    border-color: var(--dw-strain);
+    color: var(--dw-strain);
   }
-  .ww-badge[data-tone="hot"] {
-    border-color: var(--ww-hot);
-    color: var(--ww-hot);
-    font-weight: var(--ww-weight-strong);
+  .dw-badge[data-tone="hot"] {
+    border-color: var(--dw-hot);
+    color: var(--dw-hot);
+    font-weight: var(--dw-weight-strong);
   }
 }

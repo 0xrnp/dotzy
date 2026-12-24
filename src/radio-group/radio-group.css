@@ -1,35 +1,35 @@
-@layer wirework {
-  .ww-radio-group {
+@layer dotwork {
+  .dw-radio-group {
     width: 100%;
     min-width: 0;
   }
-  .ww-choices[data-direction="row"] {
+  .dw-choices[data-direction="row"] {
     flex-flow: row wrap;
     column-gap: 24px;
   }
-  .ww-choices[data-direction="row"] > .ww-field-head {
+  .dw-choices[data-direction="row"] > .dw-field-head {
     flex-basis: 100%;
   }
-  .ww-choices[data-rows] > .ww-radio-item {
-    border-bottom: 1px solid var(--ww-line);
+  .dw-choices[data-rows] > .dw-radio-item {
+    border-bottom: 1px solid var(--dw-line);
   }
-  .ww-choices[data-rows] .ww-choice {
+  .dw-choices[data-rows] .dw-choice {
     padding-block: 10px;
   }
-  .ww-radio {
+  .dw-radio {
     margin-top: calc((1lh - 18px) / 2);
     outline: 0;
-    border-color: var(--ww-ink);
+    border-color: var(--dw-ink);
   }
-  .ww-radio:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-radio:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: 2px;
   }
-  .ww-radio[data-invalid] {
-    border-color: var(--ww-strain);
+  .dw-radio[data-invalid] {
+    border-color: var(--dw-strain);
   }
-  .ww-radio[data-disabled] {
-    border-color: var(--ww-faint);
-    color: var(--ww-faint);
+  .dw-radio[data-disabled] {
+    border-color: var(--dw-faint);
+    color: var(--dw-faint);
   }
 }

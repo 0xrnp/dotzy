@@ -45,7 +45,7 @@ export function useFollow<Content extends HTMLElement>({
   latest.current = { aim, motion }
 
   const box = useCallback(
-    () => content.current?.closest<HTMLElement>('.ww-scroll-viewport') ?? null,
+    () => content.current?.closest<HTMLElement>('.dw-scroll-viewport') ?? null,
     [],
   )
 
@@ -147,7 +147,7 @@ export function Passing(props: ComponentPropsWithoutRef<'div'>) {
     // React cleans up before it takes the element off the page, so the focus is still in it.
     return () => {
       if (!element?.contains(document.activeElement)) return
-      element.closest<HTMLElement>('.ww-scroll-viewport')?.focus({ preventScroll: true })
+      element.closest<HTMLElement>('.dw-scroll-viewport')?.focus({ preventScroll: true })
     }
   }, [])
   return <div {...props} ref={box} />
@@ -163,7 +163,7 @@ export interface JumpButtonProps {
 export function JumpButton({ shown, children, onClick }: JumpButtonProps) {
   if (!shown) return null
   return (
-    <button type="button" className="ww-jump" onClick={onClick}>
+    <button type="button" className="dw-jump" onClick={onClick}>
       {children}
       <Icon name="arrow-down" />
     </button>

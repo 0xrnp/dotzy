@@ -48,7 +48,7 @@ export function Definition({
           }}
         >
           <Base.Trigger
-            className={className ? `ww-term ${className}` : 'ww-term'}
+            className={className ? `dw-term ${className}` : 'dw-term'}
             openOnHover
             delay={250}
             closeDelay={150}
@@ -66,18 +66,18 @@ export function Definition({
             {children}
           </Base.Trigger>
           <Base.Portal container={portal}>
-            <Base.Positioner className="ww-term-positioner" sideOffset={6} collisionPadding={8}>
-              <Base.Popup className="ww-term-popup" initialFocus={false} finalFocus={false}>
+            <Base.Positioner className="dw-term-positioner" sideOffset={6} collisionPadding={8}>
+              <Base.Popup className="dw-term-popup" initialFocus={false} finalFocus={false}>
                 {meaning}
               </Base.Popup>
             </Base.Positioner>
           </Base.Portal>
         </Base.Root>
       ) : (
-        <span className={className ? `ww-term ${className}` : 'ww-term'}>{children}</span>
+        <span className={className ? `dw-term ${className}` : 'dw-term'}>{children}</span>
       )}
       {/* Describes the button. On paper and without scripts it is read after the term. */}
-      <span id={id} className="ww-term-inline" data-live={live || undefined}>
+      <span id={id} className="dw-term-inline" data-live={live || undefined}>
         {' '}
         ({meaning})
       </span>

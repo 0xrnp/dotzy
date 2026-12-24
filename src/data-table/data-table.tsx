@@ -97,12 +97,12 @@ function Check({ mixed = false, children, ...rest }: CheckProps) {
         if (element) element.indeterminate = mixed
       }}
       type="checkbox"
-      className="ww-data-table-check"
+      className="dw-data-table-check"
     />
   )
   if (!children) return input
   return (
-    <label htmlFor={id} className="ww-data-table-choice">
+    <label htmlFor={id} className="dw-data-table-choice">
       {input}
       {children}
     </label>
@@ -229,7 +229,7 @@ export function DataTable<Row>({
   // The bar goes away with the last chosen row. Focus in it would be lost to the page.
   useLayoutEffect(() => {
     if (count > 0 || !bulk.current?.contains(document.activeElement)) return
-    root.current?.querySelector<HTMLElement>('thead .ww-data-table-check')?.focus()
+    root.current?.querySelector<HTMLElement>('thead .dw-data-table-check')?.focus()
   }, [count])
 
   const naming = columns.find((column) => !column.control)
@@ -241,7 +241,7 @@ export function DataTable<Row>({
     ...(selectable
       ? [
           {
-            key: 'ww-data-table-select',
+            key: 'dw-data-table-select',
             control: true,
             header: (
               <Check
@@ -266,10 +266,10 @@ export function DataTable<Row>({
     ...(rowActions
       ? [
           {
-            key: 'ww-data-table-actions',
+            key: 'dw-data-table-actions',
             control: true,
             align: 'end' as const,
-            header: <span className="ww-hidden">{text.actions}</span>,
+            header: <span className="dw-hidden">{text.actions}</span>,
             cell: (row: Row) => (
               <Menu
                 align="end"
@@ -277,7 +277,7 @@ export function DataTable<Row>({
                 trigger={
                   <button
                     type="button"
-                    className="ww-data-table-more"
+                    className="dw-data-table-more"
                     aria-label={text.rowActions(nameOf(row))}
                   >
                     <Icon name="more" />
@@ -294,12 +294,12 @@ export function DataTable<Row>({
   return (
     <div
       ref={root}
-      className={className ? `ww-data-table ${className}` : 'ww-data-table'}
+      className={className ? `dw-data-table ${className}` : 'dw-data-table'}
       // Keeps the pages the same height, so the buttons under them do not move on the last one.
-      style={{ '--ww-data-table-rows': pages > 1 ? pageSize : 0 } as CSSProperties}
+      style={{ '--dw-data-table-rows': pages > 1 ? pageSize : 0 } as CSSProperties}
     >
       {searchable || hideable ? (
-        <div className="ww-data-table-tools">
+        <div className="dw-data-table-tools">
           {searchable ? (
             <Field type="search" label={text.search} value={search} onValueChange={find} />
           ) : null}
@@ -309,7 +309,7 @@ export function DataTable<Row>({
               title={text.columns}
               trigger={<Button variant="quiet">{text.columns}</Button>}
             >
-              <div className="ww-data-table-columns">
+              <div className="dw-data-table-columns">
                 {columns
                   .filter((column) => column !== naming && column.hideable !== false)
                   .map((column) => (
@@ -333,13 +333,13 @@ export function DataTable<Row>({
       ) : null}
 
       {showsBar ? (
-        <div className="ww-data-table-bar">
+        <div className="dw-data-table-bar">
           <span role="status">
             {count > 0 ? text.selected(count, count - onPage) : text.rows(total, search !== '')}
           </span>
           {selectable ? (
             // Always takes its place, so the table does not move when a row is chosen.
-            <div ref={bulk} className="ww-data-table-bulk" inert={count === 0}>
+            <div ref={bulk} className="dw-data-table-bulk" inert={count === 0}>
               {wholePage && selected !== 'all' && total > count ? (
                 <Button
                   variant="quiet"
@@ -393,7 +393,7 @@ export function DataTable<Row>({
       />
 
       {askedSize !== undefined && total > 0 ? (
-        <nav className="ww-data-table-pages" aria-label={text.pages}>
+        <nav className="dw-data-table-pages" aria-label={text.pages}>
           <span role="status">
             {text.range(start + 1, Math.min(total, start + pageSize), total)}
           </span>

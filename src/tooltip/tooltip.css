@@ -1,32 +1,32 @@
-@layer wirework {
-  .ww-tooltip-positioner {
+@layer dotwork {
+  .dw-tooltip-positioner {
     z-index: 50;
   }
-  .ww-tooltip {
+  .dw-tooltip {
     max-width: min(260px, var(--available-width));
     padding: 5px 10px;
-    border-radius: var(--ww-radius);
-    background: var(--ww-accent);
-    color: var(--ww-ground);
+    border-radius: var(--dw-radius);
+    background: var(--dw-accent);
+    color: var(--dw-ground);
     font-size: 0.875em;
     line-height: 1.4;
     overflow-wrap: anywhere;
     transform-origin: var(--transform-origin);
     transition:
-      opacity 0.12s var(--ww-ease),
-      transform 0.16s var(--ww-ease);
+      opacity 0.12s var(--dw-ease),
+      transform 0.16s var(--dw-ease);
   }
-  .ww-tooltip[data-starting-style],
-  .ww-tooltip[data-ending-style] {
+  .dw-tooltip[data-starting-style],
+  .dw-tooltip[data-ending-style] {
     opacity: 0;
     transform: scale(0.96);
   }
-  .ww-tooltip[data-instant],
-  [data-ww-motion="off"] .ww-tooltip {
+  .dw-tooltip[data-instant],
+  [data-dw-motion="off"] .dw-tooltip {
     transition: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .ww-tooltip {
+    .dw-tooltip {
       transition: none;
     }
   }

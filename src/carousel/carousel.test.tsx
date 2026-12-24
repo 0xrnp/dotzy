@@ -7,7 +7,7 @@ const items = ['one', 'two', 'three', 'four'].map(
   (id): CarouselItem => ({ id, content: <input aria-label={id} /> }),
 )
 const view = () => screen.getByRole('group', { name: 'News' })
-const position = () => document.querySelector('.ww-carousel-position')?.textContent
+const position = () => document.querySelector('.dw-carousel-position')?.textContent
 const button = (name: string) => screen.getByRole('button', { name })
 
 describe('Carousel', () => {
@@ -18,7 +18,7 @@ describe('Carousel', () => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
       this: HTMLElement,
     ) {
-      const box = document.querySelector('.ww-carousel-view')
+      const box = document.querySelector('.dw-carousel-view')
       const at = this === box ? 0 : [...(this.parentElement?.children ?? [])].indexOf(this) * 100
       return new DOMRect(this === box ? 0 : at - (box?.scrollLeft ?? 0), 0, 100, 50)
     })

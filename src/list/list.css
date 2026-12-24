@@ -1,38 +1,38 @@
-@layer wirework {
-  .ww-list {
+@layer dotwork {
+  .dw-list {
     width: 100%;
     min-width: 0;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .ww-list[data-dividers] > * + * {
-    border-top: 1px solid var(--ww-line);
+  .dw-list[data-dividers] > * + * {
+    border-top: 1px solid var(--dw-line);
   }
-  .ww-list-row {
+  .dw-list-row {
     position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: var(--ww-control);
+    min-height: var(--dw-control);
     padding: 8px 4px;
   }
-  .ww-list-row:has(.ww-list-press:hover) {
-    background: var(--ww-raised);
+  .dw-list-row:has(.dw-list-press:hover) {
+    background: var(--dw-raised);
   }
-  .ww-list-leading {
+  .dw-list-leading {
     flex: none;
   }
-  .ww-list-text {
+  .dw-list-text {
     flex: 1;
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .ww-list-title {
+  .dw-list-title {
     display: block;
-    font-weight: var(--ww-weight-strong);
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-list-press {
+  .dw-list-press {
     min-height: 24px;
     padding: 0;
     border: 0;
@@ -40,39 +40,39 @@
     color: inherit;
     font: inherit;
     font-variation-settings: inherit;
-    font-weight: var(--ww-weight-strong);
+    font-weight: var(--dw-weight-strong);
     text-align: start;
     text-decoration: none;
     cursor: pointer;
   }
   /* The whole row is the target of its title. */
-  .ww-list-press::after {
+  .dw-list-press::after {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: var(--ww-radius);
+    border-radius: var(--dw-radius);
   }
-  .ww-list-press:focus-visible {
+  .dw-list-press:focus-visible {
     outline: none;
   }
-  .ww-list-press:focus-visible::after {
-    outline: 2px solid var(--ww-accent);
+  .dw-list-press:focus-visible::after {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -2px;
   }
-  .ww-list-description,
-  .ww-list-empty {
-    color: var(--ww-quiet);
+  .dw-list-description,
+  .dw-list-empty {
+    color: var(--dw-quiet);
     font-size: 0.875em;
   }
-  .ww-list-empty {
+  .dw-list-empty {
     padding: 16px 4px;
   }
-  .ww-list-trailing {
+  .dw-list-trailing {
     position: relative;
     flex: none;
     max-width: 45%;
   }
-  .ww-list-trailing > .ww-button {
+  .dw-list-trailing > .dw-button {
     margin-bottom: 0;
   }
 }

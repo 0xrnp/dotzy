@@ -42,14 +42,14 @@ export function HoverCard({
   return (
     <Base.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       <Base.Trigger
-        className="ww-hover-card-link"
+        className="dw-hover-card-link"
         delay={delay}
         closeDelay={closeDelay}
         render={trigger}
       />
       <Base.Portal container={portal}>
         <Base.Positioner
-          className="ww-hover-card-positioner"
+          className="dw-hover-card-positioner"
           side={side}
           align={align}
           sideOffset={8}
@@ -57,7 +57,7 @@ export function HoverCard({
         >
           <Base.Popup
             {...rest}
-            className={className ? `ww-hover-card ${className}` : 'ww-hover-card'}
+            className={className ? `dw-hover-card ${className}` : 'dw-hover-card'}
           >
             {children}
           </Base.Popup>

@@ -70,25 +70,25 @@ export function NavigationMenu({
       {...rest}
       aria-label={label}
       orientation={orientation}
-      className={className ? `ww-nav ${className}` : 'ww-nav'}
+      className={className ? `dw-nav ${className}` : 'dw-nav'}
       value={open}
       onValueChange={(next: string | null, details) => {
         onValueChange?.(next, details)
         if (!details.isCanceled) setKept(next)
       }}
     >
-      <Base.List className="ww-nav-list">
+      <Base.List className="dw-nav-list">
         {items.map((entry) => {
           if (!entry.links) {
             return (
               <Base.Item key={entry.label}>
                 {link(
                   entry,
-                  'ww-nav-top',
+                  'dw-nav-top',
                   <>
                     {entry.label}
                     <Wire
-                      className="ww-nav-wire"
+                      className="dw-nav-wire"
                       signal={entry.href === current ? 'done' : 'idle'}
                       options={WIRE}
                     />
@@ -100,28 +100,28 @@ export function NavigationMenu({
           const holds = entry.links.some((item) => item.href === current)
           return (
             <Base.Item key={entry.label} value={entry.label}>
-              <Base.Trigger className="ww-nav-top" aria-current={holds ? 'true' : undefined}>
+              <Base.Trigger className="dw-nav-top" aria-current={holds ? 'true' : undefined}>
                 {entry.label}
-                <Base.Icon className="ww-nav-icon">
+                <Base.Icon className="dw-nav-icon">
                   <Icon name="down" />
                 </Base.Icon>
                 <Wire
-                  className="ww-nav-wire"
+                  className="dw-nav-wire"
                   signal={holds || open === entry.label ? 'done' : 'idle'}
                   options={WIRE}
                 />
               </Base.Trigger>
-              <Base.Content className="ww-nav-content">
+              <Base.Content className="dw-nav-content">
                 <ul>
                   {entry.links.map((item) => (
                     <li key={item.href}>
                       {link(
                         item,
-                        'ww-nav-card',
+                        'dw-nav-card',
                         <>
-                          <span className="ww-nav-card-title">{item.label}</span>
+                          <span className="dw-nav-card-title">{item.label}</span>
                           {item.description ? (
-                            <span className="ww-nav-card-text">{item.description}</span>
+                            <span className="dw-nav-card-text">{item.description}</span>
                           ) : null}
                         </>,
                       )}
@@ -135,13 +135,13 @@ export function NavigationMenu({
       </Base.List>
       <Base.Portal container={portal}>
         <Base.Positioner
-          className="ww-nav-positioner"
+          className="dw-nav-positioner"
           sideOffset={8}
           collisionPadding={8}
           collisionAvoidance={{ side: 'none' }}
         >
-          <Base.Popup className="ww-nav-popup">
-            <Base.Viewport className="ww-nav-viewport" />
+          <Base.Popup className="dw-nav-popup">
+            <Base.Viewport className="dw-nav-viewport" />
           </Base.Popup>
         </Base.Positioner>
       </Base.Portal>

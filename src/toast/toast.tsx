@@ -146,29 +146,29 @@ function Stack({
       <Toast.Viewport
         {...rest}
         aria-label={label}
-        className={className ? `ww-toasts ${className}` : 'ww-toasts'}
+        className={className ? `dw-toasts ${className}` : 'dw-toasts'}
       >
         {toasts.map((toast) => {
           const { signal = 'idle', duration = 0 } = toast.data ?? {}
           const spoken = labels[signal]
           return (
-            <Toast.Root key={toast.id} toast={toast} className="ww-toast" data-signal={signal}>
-              <div className="ww-toast-clip">
+            <Toast.Root key={toast.id} toast={toast} className="dw-toast" data-signal={signal}>
+              <div className="dw-toast-clip">
                 <Toast.Content
-                  className="ww-toast-card"
+                  className="dw-toast-card"
                   render={(props, state) => (
                     <div {...props}>
-                      <div className="ww-toast-text">
-                        <Toast.Title className="ww-toast-title">
-                          {spoken ? <span className="ww-hidden">{spoken}: </span> : null}
+                      <div className="dw-toast-text">
+                        <Toast.Title className="dw-toast-title">
+                          {spoken ? <span className="dw-hidden">{spoken}: </span> : null}
                           {toast.title}
                         </Toast.Title>
-                        <Toast.Description className="ww-toast-description" />
+                        <Toast.Description className="dw-toast-description" />
                       </div>
-                      <div className="ww-toast-actions">
-                        <Toast.Action className="ww-toast-button ww-toast-action" />
+                      <div className="dw-toast-actions">
+                        <Toast.Action className="dw-toast-button dw-toast-action" />
                         {/* Base UI hides this from screen readers until the stack is hovered. */}
-                        <Toast.Close className="ww-toast-button" aria-hidden={false}>
+                        <Toast.Close className="dw-toast-button" aria-hidden={false}>
                           {closeLabel}
                         </Toast.Close>
                       </div>
@@ -226,7 +226,7 @@ function Countdown({ signal, duration, paused, stopped, onEnd }: CountdownProps)
 
   return (
     <Wire
-      className="ww-toast-wire"
+      className="dw-toast-wire"
       signal={timed && signal !== 'strained' ? 'idle' : signal}
       value={timed ? shown / duration : undefined}
       options={WIRE}

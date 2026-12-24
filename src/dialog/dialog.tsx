@@ -66,25 +66,25 @@ export function Dialog({
     >
       {trigger ? <Base.Trigger render={trigger} /> : null}
       <Base.Portal container={portal}>
-        <Base.Backdrop className="ww-dialog-backdrop" />
-        <Base.Popup {...rest} className={className ? `ww-dialog ${className}` : 'ww-dialog'}>
-          <Base.Title className="ww-dialog-title" data-closable={dismissible || undefined}>
+        <Base.Backdrop className="dw-dialog-backdrop" />
+        <Base.Popup {...rest} className={className ? `dw-dialog ${className}` : 'dw-dialog'}>
+          <Base.Title className="dw-dialog-title" data-closable={dismissible || undefined}>
             {title}
           </Base.Title>
-          <div className="ww-dialog-body" ref={reachScroll}>
+          <div className="dw-dialog-body" ref={reachScroll}>
             {description ? (
-              <Base.Description className="ww-dialog-description">{description}</Base.Description>
+              <Base.Description className="dw-dialog-description">{description}</Base.Description>
             ) : null}
             {children}
           </div>
           {footer ? (
-            <div className="ww-dialog-footer">
+            <div className="dw-dialog-footer">
               {typeof footer === 'function' ? footer(close) : footer}
             </div>
           ) : null}
           {/* Last in the DOM, so focus starts on the content and not on this. */}
           {dismissible ? (
-            <Base.Close className="ww-dialog-close" aria-label={closeLabel}>
+            <Base.Close className="dw-dialog-close" aria-label={closeLabel}>
               <Icon name="close" />
             </Base.Close>
           ) : null}

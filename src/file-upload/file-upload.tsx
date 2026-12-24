@@ -187,11 +187,11 @@ export function FileUpload({
 
   return (
     <Field.Root
-      className={className ? `ww-upload ${className}` : 'ww-upload'}
+      className={className ? `dw-upload ${className}` : 'dw-upload'}
       disabled={disabled}
       invalid={Boolean(message)}
     >
-      <span className="ww-field-label" id={`${id}label`}>
+      <span className="dw-field-label" id={`${id}label`}>
         {label}
       </span>
       <button
@@ -199,7 +199,7 @@ export function FileUpload({
         ref={drop}
         type="button"
         disabled={disabled}
-        className="ww-upload-drop"
+        className="dw-upload-drop"
         data-over={over || undefined}
         aria-labelledby={`${id}label ${id}choose`}
         aria-describedby={joined(describedBy, (description || message) && `${id}messages`)}
@@ -219,10 +219,10 @@ export function FileUpload({
           receive([...event.dataTransfer.files])
         }}
       >
-        <span className="ww-upload-choose" id={`${id}choose`}>
+        <span className="dw-upload-choose" id={`${id}choose`}>
           {text.choose}
         </span>
-        <span className="ww-upload-hint">{text.drop}</span>
+        <span className="dw-upload-hint">{text.drop}</span>
       </button>
       <div id={`${id}messages`}>
         <Messages description={description} message={message} />
@@ -242,7 +242,7 @@ export function FileUpload({
         }}
       />
       {entries.length ? (
-        <ul className="ww-upload-list" ref={list} aria-labelledby={`${id}label`}>
+        <ul className="dw-upload-list" ref={list} aria-labelledby={`${id}label`}>
           {entries.map((entry, index) => {
             const { status, progress, file } = entry
             const [head, tail] = splitName(file.name)
@@ -250,26 +250,26 @@ export function FileUpload({
             const retriable = status === 'failed' || status === 'cancelled'
             const action = running ? text.cancel : retriable ? text.retry : text.remove
             return (
-              <li key={entry.id} className="ww-upload-row" data-status={status}>
-                <span className="ww-upload-name" title={file.name}>
-                  <span aria-hidden="true" className="ww-upload-head">
+              <li key={entry.id} className="dw-upload-row" data-status={status}>
+                <span className="dw-upload-name" title={file.name}>
+                  <span aria-hidden="true" className="dw-upload-head">
                     {head}
                   </span>
-                  <span aria-hidden="true" className="ww-upload-tail">
+                  <span aria-hidden="true" className="dw-upload-tail">
                     {tail}
                   </span>
-                  <span className="ww-hidden">{file.name}</span>
+                  <span className="dw-hidden">{file.name}</span>
                 </span>
-                <span className="ww-upload-meta">
+                <span className="dw-upload-meta">
                   <span>{formatSize(file.size)}</span>
-                  <span className="ww-upload-state">
+                  <span className="dw-upload-state">
                     {text[status]}
                     {status === 'uploading' && progress !== undefined
                       ? `, ${Math.round(Math.min(1, Math.max(0, progress)) * 100)}%`
                       : null}
                   </span>
                 </span>
-                <span className="ww-upload-actions">
+                <span className="dw-upload-actions">
                   {/* One button through every state, so focus stays on it. */}
                   <button
                     type="button"
@@ -293,7 +293,7 @@ export function FileUpload({
                   ) : null}
                 </span>
                 <Wire
-                  className="ww-upload-wire"
+                  className="dw-upload-wire"
                   signal={SIGNALS[status]}
                   value={status === 'uploading' || status === 'failed' ? progress : undefined}
                   options={WIRE}
@@ -304,12 +304,12 @@ export function FileUpload({
         </ul>
       ) : null}
       {refused.length ? (
-        <div className="ww-upload-refused">
+        <div className="dw-upload-refused">
           <span>{text.refused}</span>
           <ul>
             {refused.map((file) => (
               <li key={file.id}>
-                <span className="ww-upload-refused-name">{file.name}</span>: {file.reason}
+                <span className="dw-upload-refused-name">{file.name}</span>: {file.reason}
               </li>
             ))}
           </ul>
@@ -324,7 +324,7 @@ export function FileUpload({
           </button>
         </div>
       ) : null}
-      <span role="status" className="ww-hidden">
+      <span role="status" className="dw-hidden">
         {announcement}
       </span>
     </Field.Root>

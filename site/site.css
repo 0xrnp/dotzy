@@ -23,7 +23,7 @@ body {
 .site main > section > p {
   max-width: 64ch;
   margin: 4px 0 0;
-  color: var(--ww-quiet);
+  color: var(--dw-quiet);
 }
 .controls {
   display: flex;
@@ -48,7 +48,7 @@ body {
   flex-direction: column;
   min-width: 0;
   padding-top: 16px;
-  border-top: 1px solid var(--ww-line);
+  border-top: 1px solid var(--dw-line);
 }
 .site main > section[data-wide] {
   grid-column: 1 / -1;
@@ -69,7 +69,7 @@ body {
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: var(--ww-quiet);
+  color: var(--dw-quiet);
   font-size: 14px;
 }
 @media (max-width: 800px) {

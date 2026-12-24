@@ -37,7 +37,7 @@ export function Sparkline({ values, label, signal = 'idle', className, ...rest }
       {...rest}
       role="img"
       aria-label={label}
-      className={className ? `ww-sparkline ${className}` : 'ww-sparkline'}
+      className={className ? `dw-sparkline ${className}` : 'dw-sparkline'}
     >
       <canvas ref={canvas} />
     </span>

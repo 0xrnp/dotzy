@@ -41,12 +41,12 @@ export function Tooltip({
       <Base.Trigger {...rest} delay={delay} render={children} />
       <Base.Portal container={portal}>
         <Base.Positioner
-          className="ww-tooltip-positioner"
+          className="dw-tooltip-positioner"
           side={side}
           sideOffset={8}
           collisionPadding={8}
         >
-          <Base.Popup className={className ? `ww-tooltip ${className}` : 'ww-tooltip'}>
+          <Base.Popup className={className ? `dw-tooltip ${className}` : 'dw-tooltip'}>
             {content}
           </Base.Popup>
         </Base.Positioner>

@@ -49,17 +49,17 @@ export function Progress({
   return (
     <Base.Root
       {...rest}
-      className={className ? `ww-progress ${className}` : 'ww-progress'}
+      className={className ? `dw-progress ${className}` : 'dw-progress'}
       data-signal={shown}
       value={value ?? null}
       max={1}
       getAriaValueText={(formatted) => words(formatted || null)}
     >
-      <Base.Label className="ww-progress-label">{label}</Base.Label>
-      <span className="ww-progress-value" aria-hidden="true">
+      <Base.Label className="dw-progress-label">{label}</Base.Label>
+      <span className="dw-progress-value" aria-hidden="true">
         <Base.Value>{(formatted, raw) => words(raw === null ? null : formatted)}</Base.Value>
       </span>
-      <Base.Track className="ww-progress-track">
+      <Base.Track className="dw-progress-track">
         <Wire signal={shown} value={value} options={WIRE} />
       </Base.Track>
     </Base.Root>

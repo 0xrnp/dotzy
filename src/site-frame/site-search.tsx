@@ -75,7 +75,7 @@ export function SiteSearch({
       <button
         {...rest}
         type="button"
-        className={className ? `ww-site-find ${className}` : 'ww-site-find'}
+        className={className ? `dw-site-find ${className}` : 'dw-site-find'}
         onClick={(event) => {
           onClick?.(event)
           if (!event.defaultPrevented) setOpen(true)
@@ -83,7 +83,7 @@ export function SiteSearch({
       >
         {label}
         {hotkey ? <Kbd keys={hotkey} /> : null}
-        <Wire className="ww-site-wire" signal={open ? 'done' : 'idle'} />
+        <Wire className="dw-site-wire" signal={open ? 'done' : 'idle'} />
       </button>
       <Command
         items={items}

@@ -189,7 +189,7 @@ export function HoldButton({
     <>
       <BaseButton
         {...rest}
-        className={className ? `ww-button ww-hold-button ${className}` : 'ww-button ww-hold-button'}
+        className={className ? `dw-button dw-hold-button ${className}` : 'dw-button dw-hold-button'}
         data-variant={variant}
         data-phase={phase}
         aria-busy={phase === 'busy' || undefined}
@@ -245,19 +245,19 @@ export function HoldButton({
         }}
       >
         {labels.map(([name, label]) => (
-          <span key={name} className="ww-button-label" aria-hidden={name !== phase || undefined}>
+          <span key={name} className="dw-button-label" aria-hidden={name !== phase || undefined}>
             {label}
           </span>
         ))}
         <Wire
-          className="ww-button-wire"
+          className="dw-button-wire"
           signal={signal}
           value={signal === 'down' ? filled : undefined}
           rate={still ? 0 : holding ? 1000 / duration : filled === 0 ? BACK_RATE : 0}
           options={WIRE}
         />
       </BaseButton>
-      <span role="status" className="ww-hidden">
+      <span role="status" className="dw-hidden">
         {phase === 'asking'
           ? againLabel
           : phase === 'done'

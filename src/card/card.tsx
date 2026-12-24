@@ -30,23 +30,23 @@ export function Card({
     <Element
       {...(named ? { 'aria-labelledby': id } : {})}
       {...rest}
-      className={className ? `ww-card ${className}` : 'ww-card'}
+      className={className ? `dw-card ${className}` : 'dw-card'}
     >
       {title || description || action ? (
-        <div className="ww-card-head">
-          <div className="ww-card-heading">
+        <div className="dw-card-head">
+          <div className="dw-card-heading">
             {title ? (
-              <Heading id={id} className="ww-card-title">
+              <Heading id={id} className="dw-card-title">
                 {title}
               </Heading>
             ) : null}
-            {description ? <div className="ww-card-description">{description}</div> : null}
+            {description ? <div className="dw-card-description">{description}</div> : null}
           </div>
-          {action ? <div className="ww-card-action">{action}</div> : null}
+          {action ? <div className="dw-card-action">{action}</div> : null}
         </div>
       ) : null}
       {children ? <div>{children}</div> : null}
-      {footer ? <div className="ww-card-footer">{footer}</div> : null}
+      {footer ? <div className="dw-card-footer">{footer}</div> : null}
     </Element>
   )
 }

@@ -57,20 +57,20 @@ export function Quiz({
   return (
     <section
       {...rest}
-      className={className ? `ww-quiz ${className}` : 'ww-quiz'}
+      className={className ? `dw-quiz ${className}` : 'dw-quiz'}
       aria-labelledby={questionId}
     >
-      <div id={questionId} className="ww-quiz-question">
+      <div id={questionId} className="dw-quiz-question">
         {question}
       </div>
-      {options.length === 0 ? <p className="ww-quiz-empty">{emptyText}</p> : null}
-      <ul className="ww-quiz-options">
+      {options.length === 0 ? <p className="dw-quiz-empty">{emptyText}</p> : null}
+      <ul className="dw-quiz-options">
         {options.map((option) => (
           <li key={option.id}>
             {live ? (
               <button
                 type="button"
-                className="ww-quiz-option"
+                className="dw-quiz-option"
                 aria-pressed={option.id === chosen}
                 data-right={option.correct || undefined}
                 onClick={() => {
@@ -79,9 +79,9 @@ export function Quiz({
                 }}
               >
                 <Mark chosen={option.id === chosen} />
-                <span className="ww-quiz-label">{option.label}</span>
+                <span className="dw-quiz-label">{option.label}</span>
                 {option.id === chosen ? (
-                  <span className="ww-quiz-verdict">
+                  <span className="dw-quiz-verdict">
                     {option.correct ? rightLabel : wrongLabel}
                   </span>
                 ) : null}
@@ -97,11 +97,11 @@ export function Quiz({
       </ul>
       {live ? (
         <>
-          <div role="status" className="ww-quiz-status">
+          <div role="status" className="dw-quiz-status">
             {picked ? <p>{answer(picked)}</p> : null}
           </div>
           {options.length > 0 ? (
-            <div className="ww-quiz-key">
+            <div className="dw-quiz-key">
               <p>{answersLabel}</p>
               <ol>
                 {options.map((option) => (

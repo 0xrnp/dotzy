@@ -1,116 +1,116 @@
-@layer wirework {
-  .ww-activity {
+@layer dotwork {
+  .dw-activity {
     direction: ltr;
     width: 100%;
     min-width: 0;
     margin: 0;
   }
-  .ww-activity-label {
+  .dw-activity-label {
     display: block;
-    font-weight: var(--ww-weight-strong);
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-activity-total {
+  .dw-activity-total {
     display: block;
     margin-top: 2px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
   }
-  .ww-activity-box {
+  .dw-activity-box {
     width: 100%;
     margin-top: 16px;
     overflow: auto hidden;
   }
-  .ww-activity-year {
-    --ww-head: 26px;
-    --ww-block: calc(var(--ww-head) + var(--ww-size) * 7);
+  .dw-activity-year {
+    --dw-head: 26px;
+    --dw-block: calc(var(--dw-head) + var(--dw-size) * 7);
     position: relative;
-    width: calc(var(--ww-side) + var(--ww-size) * var(--ww-columns));
-    height: calc(var(--ww-block) * var(--ww-rows));
+    width: calc(var(--dw-side) + var(--dw-size) * var(--dw-columns));
+    height: calc(var(--dw-block) * var(--dw-rows));
   }
-  .ww-activity-names {
-    color: var(--ww-quiet);
+  .dw-activity-names {
+    color: var(--dw-quiet);
     font-size: 12px;
     line-height: 1;
     white-space: nowrap;
   }
-  .ww-activity-weekday,
-  .ww-activity-month {
+  .dw-activity-weekday,
+  .dw-activity-month {
     position: absolute;
   }
-  .ww-activity-weekday {
+  .dw-activity-weekday {
     top: calc(
-      var(--ww-row) *
-      var(--ww-block) +
-      var(--ww-head) +
-      (var(--ww-day) + 0.5) *
-      var(--ww-size) -
+      var(--dw-row) *
+      var(--dw-block) +
+      var(--dw-head) +
+      (var(--dw-day) + 0.5) *
+      var(--dw-size) -
       6px
     );
     left: 0;
   }
-  .ww-activity-month {
-    top: calc(var(--ww-row) * var(--ww-block) + 8px);
-    left: calc(var(--ww-side) + var(--ww-column) * var(--ww-size) + 1px);
+  .dw-activity-month {
+    top: calc(var(--dw-row) * var(--dw-block) + 8px);
+    left: calc(var(--dw-side) + var(--dw-column) * var(--dw-size) + 1px);
   }
-  .ww-activity-days {
+  .dw-activity-days {
     position: absolute;
-    inset: 0 0 0 var(--ww-side);
+    inset: 0 0 0 var(--dw-side);
     display: block;
     touch-action: pan-y;
     cursor: crosshair;
   }
-  .ww-activity-day {
+  .dw-activity-day {
     display: grid;
     place-items: center;
-    width: var(--ww-size);
-    height: var(--ww-size);
+    width: var(--dw-size);
+    height: var(--dw-size);
   }
-  .ww-activity-days .ww-activity-day,
-  .ww-activity-cursor {
+  .dw-activity-days .dw-activity-day,
+  .dw-activity-cursor {
     position: absolute;
-    top: calc(var(--ww-row) * var(--ww-block) + var(--ww-head) + var(--ww-day) * var(--ww-size));
-    left: calc(var(--ww-column) * var(--ww-size));
+    top: calc(var(--dw-row) * var(--dw-block) + var(--dw-head) + var(--dw-day) * var(--dw-size));
+    left: calc(var(--dw-column) * var(--dw-size));
   }
   /* More is larger as well as brighter, so colour is never the only thing to go by. */
-  .ww-activity-day::before {
+  .dw-activity-day::before {
     content: "";
-    width: var(--ww-share);
-    height: var(--ww-share);
-    border-radius: min(var(--ww-radius), 2px);
-    background: color-mix(in srgb, var(--ww-accent) var(--ww-strength), var(--ww-ground));
+    width: var(--dw-share);
+    height: var(--dw-share);
+    border-radius: min(var(--dw-radius), 2px);
+    background: color-mix(in srgb, var(--dw-accent) var(--dw-strength), var(--dw-ground));
   }
-  .ww-activity-day[data-level="0"] {
-    --ww-share: 2px;
-    --ww-strength: 0%;
+  .dw-activity-day[data-level="0"] {
+    --dw-share: 2px;
+    --dw-strength: 0%;
   }
-  .ww-activity-day[data-level="0"]::before {
-    background: var(--ww-faint);
+  .dw-activity-day[data-level="0"]::before {
+    background: var(--dw-faint);
   }
-  .ww-activity-day[data-level="1"] {
-    --ww-share: 26%;
-    --ww-strength: 70%;
+  .dw-activity-day[data-level="1"] {
+    --dw-share: 26%;
+    --dw-strength: 70%;
   }
-  .ww-activity-day[data-level="2"] {
-    --ww-share: 42%;
-    --ww-strength: 80%;
+  .dw-activity-day[data-level="2"] {
+    --dw-share: 42%;
+    --dw-strength: 80%;
   }
-  .ww-activity-day[data-level="3"] {
-    --ww-share: 58%;
-    --ww-strength: 90%;
+  .dw-activity-day[data-level="3"] {
+    --dw-share: 58%;
+    --dw-strength: 90%;
   }
-  .ww-activity-day[data-level="4"] {
-    --ww-share: 74%;
-    --ww-strength: 100%;
+  .dw-activity-day[data-level="4"] {
+    --dw-share: 74%;
+    --dw-strength: 100%;
   }
-  .ww-activity-cursor {
+  .dw-activity-cursor {
     box-sizing: border-box;
-    width: calc(var(--ww-size) + 2px);
-    height: calc(var(--ww-size) + 2px);
+    width: calc(var(--dw-size) + 2px);
+    height: calc(var(--dw-size) + 2px);
     margin: -1px;
-    border: 2px solid var(--ww-ink);
-    border-radius: min(var(--ww-radius), 4px);
+    border: 2px solid var(--dw-ink);
+    border-radius: min(var(--dw-radius), 4px);
     pointer-events: none;
   }
-  .ww-activity-input {
+  .dw-activity-input {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -120,52 +120,52 @@
     background: none;
     pointer-events: none;
   }
-  .ww-activity-input:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-activity-input:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -2px;
-    border-radius: min(var(--ww-radius), 4px);
+    border-radius: min(var(--dw-radius), 4px);
   }
-  .ww-activity-input::-webkit-slider-thumb {
+  .dw-activity-input::-webkit-slider-thumb {
     appearance: none;
     width: 0;
     height: 0;
   }
-  .ww-activity-input::-moz-range-thumb {
+  .dw-activity-input::-moz-range-thumb {
     width: 0;
     height: 0;
     border: 0;
   }
-  .ww-activity-foot {
-    --ww-size: 14px;
+  .dw-activity-foot {
+    --dw-size: 14px;
     display: flex;
     flex-wrap: wrap;
     gap: 4px 24px;
     justify-content: space-between;
     margin-top: 12px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
-  .ww-activity-reading {
+  .dw-activity-reading {
     min-height: 1.5em;
   }
-  .ww-activity-scale {
+  .dw-activity-scale {
     display: flex;
     align-items: center;
   }
-  .ww-activity-scale > :first-of-type {
+  .dw-activity-scale > :first-of-type {
     margin-left: 8px;
   }
-  .ww-activity-scale > :last-of-type {
+  .dw-activity-scale > :last-of-type {
     margin-right: 8px;
   }
   @media print {
-    .ww-activity-day::before {
+    .dw-activity-day::before {
       print-color-adjust: exact;
     }
   }
   @media (forced-colors: active) {
-    .ww-activity-day::before {
+    .dw-activity-day::before {
       forced-color-adjust: none;
     }
   }

@@ -90,22 +90,22 @@ export function SiteHeader({
     <header
       {...rest}
       ref={header}
-      className={className ? `ww-site-header ${className}` : 'ww-site-header'}
+      className={className ? `dw-site-header ${className}` : 'dw-site-header'}
       data-live={live || undefined}
       data-open={open || undefined}
     >
       <a
-        className="ww-site-skip"
+        className="dw-site-skip"
         href={`#${contentId}`}
         onClick={(event) => skipTo(event, contentId)}
       >
         {skipLabel}
       </a>
-      <div className="ww-site-bar">
+      <div className="dw-site-bar">
         {name
           ? renderLink({
               href: homeHref,
-              className: 'ww-site-name',
+              className: 'dw-site-name',
               'aria-current': current === homeHref ? 'page' : undefined,
               children: name,
             })
@@ -117,7 +117,7 @@ export function SiteHeader({
               <button
                 ref={button}
                 type="button"
-                className="ww-site-menu"
+                className="dw-site-menu"
                 aria-expanded={open}
                 aria-controls={id}
                 onClick={() => setOpen(!open)}
@@ -126,22 +126,22 @@ export function SiteHeader({
                 <Icon name={open ? 'minus' : 'plus'} />
               </button>
             ) : null}
-            <div id={id} className="ww-site-panel">
+            <div id={id} className="dw-site-panel">
               {links.length > 0 ? (
                 <nav aria-label={linksLabel}>
-                  <ul className="ww-site-links">
+                  <ul className="dw-site-links">
                     {links.map(({ href, label }) => (
                       <li key={href}>
                         {renderLink({
                           href,
-                          className: 'ww-site-link',
+                          className: 'dw-site-link',
                           'aria-current': href === current ? 'page' : undefined,
                           onClick: () => setOpen(false),
                           children: (
                             <>
                               {label}
                               {href === current ? (
-                                <Wire className="ww-site-wire" signal="done" />
+                                <Wire className="dw-site-wire" signal="done" />
                               ) : null}
                             </>
                           ),
@@ -151,11 +151,11 @@ export function SiteHeader({
                   </ul>
                 </nav>
               ) : null}
-              {theme ? <div className="ww-site-theme">{theme}</div> : null}
+              {theme ? <div className="dw-site-theme">{theme}</div> : null}
             </div>
           </>
         ) : null}
-        {search ? <div className="ww-site-search">{search}</div> : null}
+        {search ? <div className="dw-site-search">{search}</div> : null}
       </div>
     </header>
   )

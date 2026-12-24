@@ -1,17 +1,17 @@
-@layer wirework {
-  .ww-sentence {
+@layer dotwork {
+  .dw-sentence {
     overflow-wrap: break-word;
   }
   /* Copying the sentence must not copy it twice. */
-  .ww-sentence-said {
+  .dw-sentence-said {
     user-select: none;
   }
   /* `top`, not `transform`, so the words stay inline and wrap as ordinary text. */
-  .ww-sentence-new {
+  .dw-sentence-new {
     position: relative;
-    animation: ww-sentence-rise 0.35s var(--ww-ease, ease-out) backwards;
+    animation: dw-sentence-rise 0.35s var(--dw-ease, ease-out) backwards;
   }
-  @keyframes ww-sentence-rise {
+  @keyframes dw-sentence-rise {
     from {
       top: 0.35em;
       opacity: 0;
@@ -21,11 +21,11 @@
       opacity: 1;
     }
   }
-  [data-ww-motion="off"] .ww-sentence-new {
+  [data-dw-motion="off"] .dw-sentence-new {
     animation: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .ww-sentence-new {
+    .dw-sentence-new {
       animation: none;
     }
   }

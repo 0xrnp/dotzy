@@ -1,37 +1,37 @@
-@layer wirework {
-  .ww-tags {
+@layer dotwork {
+  .dw-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0 24px;
     min-width: 0;
     padding-bottom: 2px;
   }
-  .ww-tag {
+  .dw-tag {
     min-height: 38px;
     margin: 0;
     padding: 0 0 6px;
     border: 0;
     background: none;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font: inherit;
     font-size: 0.9375em;
     font-variation-settings: inherit;
     overflow-wrap: anywhere;
     cursor: pointer;
-    transition: color var(--ww-move-snap);
+    transition: color var(--dw-move-snap);
     position: relative;
   }
-  .ww-tag:is(:hover, [data-pressed]) {
-    color: var(--ww-ink);
+  .dw-tag:is(:hover, [data-pressed]) {
+    color: var(--dw-ink);
   }
-  .ww-tag[data-pressed] {
-    font-weight: var(--ww-weight-strong);
+  .dw-tag[data-pressed] {
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-tag:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-tag:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: 4px;
   }
-  .ww-tag > .ww-tag-wire {
+  .dw-tag > .dw-tag-wire {
     position: absolute;
     bottom: 0;
     left: 0;

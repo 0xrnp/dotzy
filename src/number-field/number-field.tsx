@@ -43,13 +43,13 @@ export function NumberField({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `ww-field ww-number ${className}` : 'ww-field ww-number'}
+      className={className ? `dw-field dw-number ${className}` : 'dw-field dw-number'}
       name={name}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Head required={required} requiredLabel={requiredLabel}>
-        <Field.Label className="ww-field-label">{label}</Field.Label>
+        <Field.Label className="dw-field-label">{label}</Field.Label>
       </Head>
       <Base.Root
         {...rest}
@@ -60,23 +60,23 @@ export function NumberField({
           if (!details.isCanceled) setHeld(next)
         }}
       >
-        <Base.Group className="ww-number-group">
-          <Base.Decrement className="ww-number-step" aria-label={decrementLabel}>
+        <Base.Group className="dw-number-group">
+          <Base.Decrement className="dw-number-step" aria-label={decrementLabel}>
             <Icon name="minus" />
           </Base.Decrement>
           <Base.Input
-            className="ww-field-input ww-number-input"
+            className="dw-field-input dw-number-input"
             placeholder={placeholder}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
           />
-          <Base.Increment className="ww-number-step" aria-label={incrementLabel}>
+          <Base.Increment className="dw-number-step" aria-label={incrementLabel}>
             <Icon name="plus" />
           </Base.Increment>
         </Base.Group>
       </Base.Root>
       <Wire
-        className="ww-field-wire"
+        className="dw-field-wire"
         signal={message ? 'strained' : focused ? 'done' : 'idle'}
         value={message && focused ? 1 : undefined}
         options={WIRE}

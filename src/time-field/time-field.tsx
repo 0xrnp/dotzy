@@ -121,13 +121,13 @@ export function TimeField({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `ww-field ww-time ${className}` : 'ww-field ww-time'}
+      className={className ? `dw-field dw-time ${className}` : 'dw-field dw-time'}
       name={name}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Head required={required} requiredLabel={requiredLabel}>
-        <Field.Label id={labelId} className="ww-field-label">
+        <Field.Label id={labelId} className="dw-field-label">
           {label}
         </Field.Label>
       </Head>
@@ -139,12 +139,12 @@ export function TimeField({
           setOpen(next)
         }}
       >
-        <div ref={group} className="ww-time-group">
+        <div ref={group} className="dw-time-group">
           {/* The browser's own time input shows 12 or 24 hours as the visitor has it. */}
           <Field.Control
             {...rest}
             type="time"
-            className="ww-field-input ww-time-input"
+            className="dw-field-input dw-time-input"
             value={time ?? ''}
             min={min}
             max={max}
@@ -176,7 +176,7 @@ export function TimeField({
           />
           <Popover.Trigger
             id={openId}
-            className="ww-time-open"
+            className="dw-time-open"
             aria-label={openLabel}
             aria-labelledby={`${openId} ${labelId}`}
             disabled={disabled || readOnly}
@@ -187,7 +187,7 @@ export function TimeField({
         <Popover.Portal container={portal}>
           {/* Offset past the wire, which stays lit while this is open. */}
           <Popover.Positioner
-            className="ww-time-positioner"
+            className="dw-time-positioner"
             anchor={group}
             align="end"
             sideOffset={16}
@@ -195,7 +195,7 @@ export function TimeField({
           >
             <Popover.Popup
               ref={popup}
-              className="ww-time-popup"
+              className="dw-time-popup"
               aria-labelledby={`${openId} ${labelId}`}
               initialFocus={() =>
                 popup.current?.querySelector<HTMLElement>('input:checked') ??
@@ -227,7 +227,7 @@ export function TimeField({
         </Popover.Portal>
       </Popover.Root>
       <Wire
-        className="ww-field-wire"
+        className="dw-field-wire"
         signal={message ? 'strained' : focused || open ? 'done' : 'idle'}
         value={message && (focused || open) ? 1 : undefined}
         options={WIRE}

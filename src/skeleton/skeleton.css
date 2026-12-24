@@ -1,18 +1,18 @@
-@layer wirework {
-  .ww-skeleton {
+@layer dotwork {
+  .dw-skeleton {
     display: grid;
     gap: 0.6em;
     width: 100%;
     max-width: 100%;
   }
-  .ww-skeleton-bar {
+  .dw-skeleton-bar {
     display: block;
     height: 0.9em;
-    border-radius: var(--ww-radius);
-    color: color-mix(in srgb, var(--ww-ink) 18%, transparent);
+    border-radius: var(--dw-radius);
+    color: color-mix(in srgb, var(--dw-ink) 18%, transparent);
   }
   /* A last line that stops short reads as text. */
-  .ww-skeleton-bar:last-child:not(:first-child) {
+  .dw-skeleton-bar:last-child:not(:first-child) {
     width: 60%;
   }
 }

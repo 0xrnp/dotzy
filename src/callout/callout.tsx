@@ -47,17 +47,17 @@ export function Callout({
     <div
       {...(announce ? { role: failure ? 'alert' : 'status' } : {})}
       {...rest}
-      className={className ? `ww-callout ${className}` : 'ww-callout'}
+      className={className ? `dw-callout ${className}` : 'dw-callout'}
       data-signal={signal}
     >
-      <Wire className="ww-callout-wire" signal={signal} options={WIRE} />
-      <div className="ww-callout-title">
-        {spoken ? <span className="ww-hidden">{spoken}: </span> : null}
+      <Wire className="dw-callout-wire" signal={signal} options={WIRE} />
+      <div className="dw-callout-title">
+        {spoken ? <span className="dw-hidden">{spoken}: </span> : null}
         {title}
       </div>
-      {children ? <div className="ww-callout-body">{children}</div> : null}
+      {children ? <div className="dw-callout-body">{children}</div> : null}
       {action || onDismiss ? (
-        <div className="ww-callout-actions">
+        <div className="dw-callout-actions">
           {action}
           {onDismiss ? (
             <Button variant="quiet" onClick={onDismiss}>

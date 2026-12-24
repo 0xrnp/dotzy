@@ -17,16 +17,16 @@ export function Switch({ children, className, id, ...rest }: SwitchProps) {
   const ownId = useId()
   const inputId = id ?? ownId
   return (
-    <div className={className ? `ww-switch ${className}` : 'ww-switch'}>
+    <div className={className ? `dw-switch ${className}` : 'dw-switch'}>
       <BaseSwitch.Root
         {...rest}
         id={inputId}
-        className="ww-switch-control"
+        className="dw-switch-control"
         nativeButton
         render={(props, { checked }) => (
           <button {...props} type="button">
             <Wire
-              className="ww-switch-wire"
+              className="dw-switch-wire"
               signal={checked ? 'live' : 'open'}
               value={checked ? 1 : 0}
               options={WIRE}

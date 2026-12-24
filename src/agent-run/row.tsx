@@ -29,7 +29,7 @@ export const Links = memo(function Links({ links }: { links: string }) {
     const down = (key: string, shown: Signal, short: number) => (
       <Wire
         key={key}
-        className="ww-run-wire"
+        className="dw-run-wire"
         signal={shown}
         options={WIRE}
         style={{
@@ -49,7 +49,7 @@ export const Links = memo(function Links({ links }: { links: string }) {
       to < from ? down(`${id} down`, 'done', TURN) : null,
       <Wire
         key={id}
-        className="ww-run-wire"
+        className="dw-run-wire"
         signal={signal}
         options={WIRE}
         style={{
@@ -84,12 +84,12 @@ function Approval({ step, labels, onDecision }: ApprovalProps) {
   }
 
   return (
-    <Passing className="ww-run-ask">
-      <span className="ww-run-ask-label">{labels.approvalNeeded}</span>
+    <Passing className="dw-run-ask">
+      <span className="dw-run-ask-label">{labels.approvalNeeded}</span>
       <strong>{step.title}</strong>
-      {step.detail ? <div className="ww-run-detail">{step.detail}</div> : null}
+      {step.detail ? <div className="dw-run-detail">{step.detail}</div> : null}
       {onDecision ? (
-        <div className="ww-run-ask-buttons">
+        <div className="dw-run-ask-buttons">
           <Button
             run={decide('approve')}
             // Only the other one, because a disabled button loses the focus.
@@ -162,7 +162,7 @@ export const Row = memo(function Row({
         {summary.failed > 0 ? (
           <>
             {', '}
-            <span className="ww-run-word">{labels.failures(summary.failed)}</span>
+            <span className="dw-run-word">{labels.failures(summary.failed)}</span>
           </>
         ) : null}
         {summary.from !== undefined && summary.to !== undefined
@@ -181,10 +181,10 @@ export const Row = memo(function Row({
     const quiet = !said && (state === 'done' || state === 'running')
     words = (
       <span>
-        <span className="ww-hidden">{labels.kinds[step.kind]}: </span>
-        <span className="ww-run-title">{step.title}</span>
-        <span className="ww-hidden">, </span>
-        <span className={quiet ? 'ww-hidden' : 'ww-run-word'}>{word}</span>
+        <span className="dw-hidden">{labels.kinds[step.kind]}: </span>
+        <span className="dw-run-title">{step.title}</span>
+        <span className="dw-hidden">, </span>
+        <span className={quiet ? 'dw-hidden' : 'dw-run-word'}>{word}</span>
       </span>
     )
     if (startedAt !== undefined) {
@@ -193,20 +193,20 @@ export const Row = memo(function Row({
     }
   }
 
-  const style = { '--ww-run-lanes': lanes, '--ww-run-indent': indent } as CSSProperties
+  const style = { '--dw-run-lanes': lanes, '--dw-run-indent': indent } as CSSProperties
   return (
     <div
-      className="ww-run-row"
+      className="dw-run-row"
       style={style}
       data-kind={step?.kind ?? 'fold'}
       data-state={step?.state ?? 'done'}
       data-now={pending ? 'approval' : now || undefined}
     >
-      <span className="ww-run-rail" aria-hidden="true">
+      <span className="dw-run-rail" aria-hidden="true">
         <Links links={links} />
       </span>
       <span
-        className="ww-run-node"
+        className="dw-run-node"
         aria-hidden="true"
         style={{ left: middle(lane), top: NODE_AT }}
       />
@@ -214,33 +214,33 @@ export const Row = memo(function Row({
         <Approval step={step} labels={labels} onDecision={onDecision} />
       ) : (
         <>
-          <div className="ww-run-line">
+          <div className="dw-run-line">
             {openable ? (
               <button
                 type="button"
-                className="ww-run-toggle"
+                className="dw-run-toggle"
                 aria-expanded={open}
                 aria-controls={open && hasDetail ? detailId : undefined}
                 onClick={() => onToggle(rowKey, !open)}
               >
                 {words}
-                <span className="ww-run-mark" aria-hidden="true" />
+                <span className="dw-run-mark" aria-hidden="true" />
               </button>
             ) : (
-              <div className="ww-run-words">{words}</div>
+              <div className="dw-run-words">{words}</div>
             )}
             {time === null ? null : (
               <>
-                <span className="ww-run-leader" aria-hidden="true" />
-                <span className="ww-run-time">
-                  <span className="ww-hidden">, </span>
+                <span className="dw-run-leader" aria-hidden="true" />
+                <span className="dw-run-time">
+                  <span className="dw-hidden">, </span>
                   {time}
                 </span>
               </>
             )}
           </div>
           {open && hasDetail ? (
-            <div id={detailId} className="ww-run-detail">
+            <div id={detailId} className="dw-run-detail">
               {step?.detail}
             </div>
           ) : null}

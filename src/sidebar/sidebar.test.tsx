@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { plainLink } from '../link/link'
-import { Wirework } from '../look/provider'
+import { Dotwork } from '../look/provider'
 import {
   createSidebarHandle,
   Sidebar,
@@ -64,9 +64,9 @@ describe('Sidebar', () => {
   it('collapses, keeps the names, and tells the app', async () => {
     const onCollapsedChange = vi.fn()
     render(
-      <Wirework>
+      <Dotwork>
         <Sidebar items={items} current="/services/checkout" onCollapsedChange={onCollapsedChange} />
-      </Wirework>,
+      </Dotwork>,
     )
     await userEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }))
     expect(onCollapsedChange).toHaveBeenCalledWith(true)
@@ -75,7 +75,7 @@ describe('Sidebar', () => {
     expect(link('Services').getAttribute('aria-current')).toBe('true')
     link('Services').focus()
     await userEvent.tab({ shift: true })
-    await waitFor(() => expect(document.querySelector('.ww-tooltip')?.textContent).toBe('Inbox'))
+    await waitFor(() => expect(document.querySelector('.dw-tooltip')?.textContent).toBe('Inbox'))
     expect(
       screen.getByRole('button', { name: 'Expand sidebar' }).getAttribute('aria-expanded'),
     ).toBe('false')
@@ -91,10 +91,10 @@ describe('Sidebar', () => {
     narrow('(max-width: 767px)')
     const handle = createSidebarHandle()
     render(
-      <Wirework>
+      <Dotwork>
         <SidebarTrigger handle={handle} />
         <Sidebar handle={handle} items={items} renderLink={stay} />
-      </Wirework>,
+      </Dotwork>,
     )
     expect(screen.queryByRole('navigation')).toBeNull()
     const trigger = screen.getByRole('button', { name: 'Open menu' })

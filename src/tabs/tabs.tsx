@@ -57,30 +57,30 @@ export function Tabs({
   return (
     <BaseTabs.Root
       {...rest}
-      className={className ? `ww-tabs ${className}` : 'ww-tabs'}
+      className={className ? `dw-tabs ${className}` : 'dw-tabs'}
       value={current}
       onValueChange={(next: string, details) => {
         onValueChange?.(next, details)
         if (!details.isCanceled) setPicked(next)
       }}
     >
-      <BaseTabs.List ref={list} className="ww-tabs-list" aria-label={label}>
+      <BaseTabs.List ref={list} className="dw-tabs-list" aria-label={label}>
         {items.map((item) => (
           <BaseTabs.Tab
             key={item.value}
-            className="ww-tabs-tab"
+            className="dw-tabs-tab"
             value={item.value}
             disabled={item.disabled ?? false}
           >
             {item.label}
           </BaseTabs.Tab>
         ))}
-        <BaseTabs.Indicator className="ww-tabs-indicator">
-          <Wire className="ww-tabs-wire" signal="done" />
+        <BaseTabs.Indicator className="dw-tabs-indicator">
+          <Wire className="dw-tabs-wire" signal="done" />
         </BaseTabs.Indicator>
       </BaseTabs.List>
       {items.map((item) => (
-        <BaseTabs.Panel key={item.value} className="ww-tabs-panel" value={item.value}>
+        <BaseTabs.Panel key={item.value} className="dw-tabs-panel" value={item.value}>
           {item.content}
         </BaseTabs.Panel>
       ))}

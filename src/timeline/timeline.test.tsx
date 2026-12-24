@@ -13,7 +13,7 @@ const ahead = () =>
   screen
     .getAllByRole('listitem')
     .filter((item) => item.hasAttribute('data-ahead'))
-    .map((item) => item.querySelector('.ww-timeline-title')?.textContent)
+    .map((item) => item.querySelector('.dw-timeline-title')?.textContent)
 
 afterEach(() => vi.useRealTimers())
 

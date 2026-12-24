@@ -1,10 +1,10 @@
-@layer wirework {
-  .ww-breadcrumb {
+@layer dotwork {
+  .dw-breadcrumb {
     position: relative;
     width: 100%;
     min-width: 0;
   }
-  .ww-breadcrumb-list {
+  .dw-breadcrumb-list {
     display: flex;
     align-items: center;
     /* The names have room for their focus ring. The first still starts at the edge. */
@@ -13,53 +13,53 @@
     list-style: none;
     white-space: nowrap;
   }
-  .ww-breadcrumb-list > li {
+  .dw-breadcrumb-list > li {
     display: flex;
     align-items: center;
     min-width: 0;
   }
   /* When nothing more can fold, the current page gives way first, and the first keeps a share. */
-  .ww-breadcrumb-list > li:not(:last-child) {
+  .dw-breadcrumb-list > li:not(:last-child) {
     flex: none;
   }
-  .ww-breadcrumb-list > li:first-child:not(:last-child) {
+  .dw-breadcrumb-list > li:first-child:not(:last-child) {
     max-width: 40%;
   }
-  .ww-breadcrumb-join {
+  .dw-breadcrumb-join {
     flex: none;
     width: 20px;
     height: 16px;
     margin-inline: 3px;
   }
-  .ww-breadcrumb-join > .ww-wire {
+  .dw-breadcrumb-join > .dw-wire {
     height: 100%;
   }
-  .ww-breadcrumb-link,
-  .ww-breadcrumb-button {
+  .dw-breadcrumb-link,
+  .dw-breadcrumb-button {
     min-width: 24px;
     min-height: 32px;
     padding: 0 4px;
-    border-radius: var(--ww-radius);
-    color: var(--ww-quiet);
+    border-radius: var(--dw-radius);
+    color: var(--dw-quiet);
     line-height: 32px;
   }
   /* What is left when nothing more can fold: long names are cut, not wrapped. */
-  .ww-breadcrumb-link {
+  .dw-breadcrumb-link {
     display: block;
     overflow: hidden;
     text-overflow: ellipsis;
     text-decoration: none;
   }
-  .ww-breadcrumb-link:hover {
-    color: var(--ww-ink);
+  .dw-breadcrumb-link:hover {
+    color: var(--dw-ink);
     text-decoration: underline;
   }
-  .ww-breadcrumb-link[aria-current],
-  .ww-breadcrumb-link[data-current] {
-    color: var(--ww-ink);
-    font-weight: var(--ww-weight-strong);
+  .dw-breadcrumb-link[aria-current],
+  .dw-breadcrumb-link[data-current] {
+    color: var(--dw-ink);
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-breadcrumb-button {
+  .dw-breadcrumb-button {
     border: 0;
     background: none;
     font: inherit;
@@ -68,36 +68,36 @@
     place-items: center;
   }
   /* In a box of its own, or it would be dots between dots. */
-  .ww-breadcrumb-button > .ww-icon {
+  .dw-breadcrumb-button > .dw-icon {
     width: 26px;
-    border: 1px solid var(--ww-edge);
-    border-radius: min(var(--ww-radius), 5px);
+    border: 1px solid var(--dw-edge);
+    border-radius: min(var(--dw-radius), 5px);
   }
-  .ww-breadcrumb-button:hover,
-  .ww-breadcrumb-button[data-popup-open] {
-    background: var(--ww-line);
-    color: var(--ww-ink);
+  .dw-breadcrumb-button:hover,
+  .dw-breadcrumb-button[data-popup-open] {
+    background: var(--dw-line);
+    color: var(--dw-ink);
   }
-  .ww-breadcrumb-link:focus-visible,
-  .ww-breadcrumb-button:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-breadcrumb-link:focus-visible,
+  .dw-breadcrumb-button:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -2px;
   }
-  .ww-breadcrumb-option {
+  .dw-breadcrumb-option {
     justify-content: flex-start;
     text-decoration: none;
   }
-  a.ww-breadcrumb-option:not([data-highlighted]) {
+  a.dw-breadcrumb-option:not([data-highlighted]) {
     color: inherit;
   }
-  .ww-breadcrumb-ruler {
+  .dw-breadcrumb-ruler {
     position: absolute;
     width: 0;
     height: 0;
     overflow: hidden;
     visibility: hidden;
   }
-  .ww-breadcrumb-ruler > ol {
+  .dw-breadcrumb-ruler > ol {
     width: max-content;
   }
 }

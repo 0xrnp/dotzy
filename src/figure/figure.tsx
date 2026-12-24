@@ -41,18 +41,18 @@ export function Figure({
   return (
     <figure
       {...rest}
-      className={className ? `ww-fig ${className}` : 'ww-fig'}
+      className={className ? `dw-fig ${className}` : 'dw-fig'}
       data-width={width}
       style={
         number === undefined
           ? style
-          : ({ counterSet: `ww-figure ${number}`, ...style } as CSSProperties)
+          : ({ counterSet: `dw-figure ${number}`, ...style } as CSSProperties)
       }
       data-numbered={number !== undefined || undefined}
     >
-      <div className="ww-fig-content">{children}</div>
+      <div className="dw-fig-content">{children}</div>
       <figcaption>
-        <span className="ww-fig-name" data-counted={number === undefined || undefined}>
+        <span className="dw-fig-name" data-counted={number === undefined || undefined}>
           {name}
         </span>
         {'. '}
@@ -60,7 +60,7 @@ export function Figure({
       </figcaption>
       {zoom && live ? (
         <Dialog
-          className="ww-fig-zoom"
+          className="dw-fig-zoom"
           title={name}
           closeLabel={closeLabel}
           trigger={
@@ -69,7 +69,7 @@ export function Figure({
             </Button>
           }
         >
-          <div className="ww-fig-large">{children}</div>
+          <div className="dw-fig-large">{children}</div>
           <p>{caption}</p>
         </Dialog>
       ) : null}

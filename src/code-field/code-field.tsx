@@ -111,21 +111,21 @@ export function CodeField({
   return (
     <Field.Root
       ref={root}
-      className={className ? `ww-code ${className}` : 'ww-code'}
+      className={className ? `dw-code ${className}` : 'dw-code'}
       style={style}
       disabled={disabled}
       invalid={error !== undefined}
     >
-      <Field.Label className="ww-code-label">{label}</Field.Label>
+      <Field.Label className="dw-code-label">{label}</Field.Label>
       {description ? (
-        <Field.Description className="ww-code-description">{description}</Field.Description>
+        <Field.Description className="dw-code-description">{description}</Field.Description>
       ) : null}
-      <div className="ww-code-box">
-        <div className="ww-code-view" style={{ height: `calc(${rows} * 1lh + 26px)` }}>
-          <div className="ww-code-sheet">
+      <div className="dw-code-box">
+        <div className="dw-code-view" style={{ height: `calc(${rows} * 1lh + 26px)` }}>
+          <div className="dw-code-sheet">
             {error?.line ? (
               <div
-                className="ww-code-mark"
+                className="dw-code-mark"
                 style={{ top: `calc(12px + ${Math.min(lines, error.line) - 1} * 1lh)` }}
               />
             ) : null}
@@ -148,12 +148,12 @@ export function CodeField({
                   autoCorrect="off"
                   {...rest}
                   rows={1}
-                  className="ww-code-input"
+                  className="dw-code-input"
                   style={TYPE}
                 />
               }
             />
-            <div className="ww-code-copy ww-syntax" style={COPY} aria-hidden="true">
+            <div className="dw-code-copy dw-syntax" style={COPY} aria-hidden="true">
               {split(text, highlight).map(({ text, kind, start }) => (
                 <span key={start} data-kind={kind}>
                   {text}
@@ -165,15 +165,15 @@ export function CodeField({
           </div>
         </div>
         <Wire
-          className="ww-code-wire"
+          className="dw-code-wire"
           signal={error ? 'strained' : focused ? 'done' : 'idle'}
           value={error && focused ? 1 : undefined}
           options={WIRE}
         />
       </div>
-      <div role="status" className="ww-code-status">
+      <div role="status" className="dw-code-status">
         {error ? (
-          <Field.Error match className="ww-code-error">
+          <Field.Error match className="dw-code-error">
             {error.line ? lineLabel(error.line) : null}
             {error.message}
           </Field.Error>

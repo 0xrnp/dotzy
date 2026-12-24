@@ -1,8 +1,8 @@
-@layer wirework {
-  .ww-pagination {
+@layer dotwork {
+  .dw-pagination {
     max-width: 100%;
   }
-  .ww-pagination > ul {
+  .dw-pagination > ul {
     display: flex;
     flex-wrap: wrap;
     gap: 2px;
@@ -11,49 +11,49 @@
     list-style: none;
     font-variant-numeric: tabular-nums;
   }
-  .ww-pagination-page,
-  .ww-pagination-gap {
+  .dw-pagination-page,
+  .dw-pagination-gap {
     display: grid;
     place-items: center;
     min-width: 32px;
-    min-height: var(--ww-control);
+    min-height: var(--dw-control);
     padding: 0 6px;
   }
-  .ww-pagination-gap {
-    color: var(--ww-quiet);
+  .dw-pagination-gap {
+    color: var(--dw-quiet);
   }
-  .ww-pagination-page {
+  .dw-pagination-page {
     position: relative;
     border: 0;
-    border-radius: var(--ww-radius);
+    border-radius: var(--dw-radius);
     background: none;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font: inherit;
     font-variation-settings: inherit;
     text-decoration: none;
     cursor: pointer;
     transition:
-      color var(--ww-move-snap),
-      background-color var(--ww-move-snap);
+      color var(--dw-move-snap),
+      background-color var(--dw-move-snap);
   }
-  .ww-pagination-page:hover {
-    background: var(--ww-line);
-    color: var(--ww-ink);
+  .dw-pagination-page:hover {
+    background: var(--dw-line);
+    color: var(--dw-ink);
   }
-  .ww-pagination-page[aria-current] {
-    color: var(--ww-ink);
-    font-weight: var(--ww-weight-strong);
+  .dw-pagination-page[aria-current] {
+    color: var(--dw-ink);
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-pagination-page[aria-disabled] {
+  .dw-pagination-page[aria-disabled] {
     background: none;
-    color: var(--ww-faint);
+    color: var(--dw-faint);
     cursor: not-allowed;
   }
-  .ww-pagination-page:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-pagination-page:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -2px;
   }
-  .ww-pagination-wire.ww-wire {
+  .dw-pagination-wire.dw-wire {
     position: absolute;
     bottom: 1px;
     left: 2px;

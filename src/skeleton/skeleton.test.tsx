@@ -6,6 +6,6 @@ describe('Skeleton', () => {
   it('draws its lines and stays out of the accessibility tree', () => {
     const { container } = render(<Skeleton lines={3} />)
     expect(container.firstElementChild?.getAttribute('aria-hidden')).toBe('true')
-    expect(container.querySelectorAll('.ww-skeleton-bar')).toHaveLength(3)
+    expect(container.querySelectorAll('.dw-skeleton-bar')).toHaveLength(3)
   })
 })

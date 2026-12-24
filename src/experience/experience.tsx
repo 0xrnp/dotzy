@@ -76,10 +76,10 @@ export function Experience({
   }
   const spans = roles.map((role) => ({ role, span: spanOf(role) }))
 
-  if (roles.length === 0) return <p className="ww-experience-empty">{emptyText}</p>
+  if (roles.length === 0) return <p className="dw-experience-empty">{emptyText}</p>
   const Heading = `h${headingLevel}` as const
   return (
-    <ol {...rest} className={className ? `ww-experience ${className}` : 'ww-experience'}>
+    <ol {...rest} className={className ? `dw-experience ${className}` : 'dw-experience'}>
       {spans.map(({ role, span }) => {
         const counted = span && (role.end || today !== null)
         const others = spans.flatMap((other) => {
@@ -94,9 +94,9 @@ export function Experience({
           return role.end || other.role.end || today !== null ? [{ role: other.role, months }] : []
         })
         return (
-          <li key={`${role.org} ${role.title} ${role.start}`} className="ww-role">
-            <div className="ww-role-when">
-              <span className="ww-role-dates">
+          <li key={`${role.org} ${role.title} ${role.start}`} className="dw-role">
+            <div className="dw-role-when">
+              <span className="dw-role-dates">
                 <time dateTime={role.start}>{formatMonth(role.start)}</time>
                 {' to '}
                 {role.end ? (
@@ -106,45 +106,45 @@ export function Experience({
                 )}
               </span>
               {counted ? (
-                <span className="ww-role-length">{durationText(span.to - span.from)}</span>
+                <span className="dw-role-length">{durationText(span.to - span.from)}</span>
               ) : null}
               {/* The same scale in every row, so that roles at the same time are one above the other. */}
               {span ? (
-                <span className="ww-role-track" aria-hidden="true">
+                <span className="dw-role-track" aria-hidden="true">
                   <span
-                    className="ww-fill"
+                    className="dw-fill"
                     style={
                       {
-                        '--ww-from': (span.from - first) / whole,
-                        '--ww-share': (span.to - span.from) / whole,
+                        '--dw-from': (span.from - first) / whole,
+                        '--dw-share': (span.to - span.from) / whole,
                       } as CSSProperties
                     }
                   />
                 </span>
               ) : null}
             </div>
-            <div className="ww-role-text">
-              <Heading className="ww-role-title">{role.title}</Heading>
-              <p className="ww-role-org">
+            <div className="dw-role-text">
+              <Heading className="dw-role-title">{role.title}</Heading>
+              <p className="dw-role-org">
                 {role.orgHref ? <a href={role.orgHref}>{role.org}</a> : role.org}
                 {role.place ? <span>{role.place}</span> : null}
               </p>
               {others.map(({ role: other, months }) => (
-                <p key={`${other.org} ${other.title}`} className="ww-role-overlap">
+                <p key={`${other.org} ${other.title}`} className="dw-role-overlap">
                   {overlapText(other, durationText(months))}
                 </p>
               ))}
-              {role.summary ? <p className="ww-role-summary">{role.summary}</p> : null}
+              {role.summary ? <p className="dw-role-summary">{role.summary}</p> : null}
               {role.did?.length ? (
-                <ul className="ww-role-did">
+                <ul className="dw-role-did">
                   {role.did.map((one) => (
                     <li key={one}>{one}</li>
                   ))}
                 </ul>
               ) : null}
               {role.outcome ? (
-                <p className="ww-role-outcome">
-                  <span className="ww-hidden">{outcomeLabel} </span>
+                <p className="dw-role-outcome">
+                  <span className="dw-hidden">{outcomeLabel} </span>
                   {role.outcome}
                 </p>
               ) : null}

@@ -8,7 +8,7 @@ export function Caption({ children }: { children: string }) {
     const key = at
     at += text.length + 1
     return i % 2 === 1 ? (
-      <code key={key} className="ww-picture-code">
+      <code key={key} className="dw-picture-code">
         {text}
       </code>
     ) : (

@@ -23,7 +23,7 @@ export interface CarouselProps
   className?: string | undefined
   /** Names the carousel. */
   label: string
-  /** One fills the view. Set `--ww-carousel-item` to a width to show several. */
+  /** One fills the view. Set `--dw-carousel-item` to a width to show several. */
   items: readonly CarouselItem[]
   previousLabel?: string | undefined
   nextLabel?: string | undefined
@@ -129,30 +129,30 @@ export function Carousel({
       aria-roledescription="carousel"
       {...rest}
       aria-label={label}
-      className={className ? `ww-carousel ${className}` : 'ww-carousel'}
+      className={className ? `dw-carousel ${className}` : 'dw-carousel'}
     >
       {count === 0 ? (
-        <p className="ww-carousel-empty">{empty}</p>
+        <p className="dw-carousel-empty">{empty}</p>
       ) : (
         <>
           <ScrollArea.Root>
             <ScrollArea.Viewport
               ref={view}
-              className="ww-carousel-view"
+              className="dw-carousel-view"
               role="group"
               aria-label={label}
               onKeyDown={onKeyDown}
             >
-              <ul ref={list} className="ww-carousel-items">
+              <ul ref={list} className="dw-carousel-items">
                 {items.map(({ id, content }) => (
                   <li key={id}>{content}</li>
                 ))}
               </ul>
             </ScrollArea.Viewport>
           </ScrollArea.Root>
-          <div className="ww-carousel-bar">
+          <div className="dw-carousel-bar">
             <Button
-              className="ww-carousel-button"
+              className="dw-carousel-button"
               aria-label={previousLabel}
               disabled={first === 0}
               focusableWhenDisabled
@@ -161,7 +161,7 @@ export function Carousel({
               <Icon name="arrow-left" />
             </Button>
             <Button
-              className="ww-carousel-button"
+              className="dw-carousel-button"
               aria-label={nextLabel}
               disabled={last === count - 1}
               focusableWhenDisabled
@@ -169,8 +169,8 @@ export function Carousel({
             >
               <Icon name="arrow-right" />
             </Button>
-            <Wire className="ww-carousel-wire" value={(last + 1) / count} options={WIRE} />
-            <span className="ww-carousel-position" aria-live="polite">
+            <Wire className="dw-carousel-wire" value={(last + 1) / count} options={WIRE} />
+            <span className="dw-carousel-position" aria-live="polite">
               {position(first + 1, last + 1, count)}
             </span>
           </div>

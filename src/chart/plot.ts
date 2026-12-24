@@ -57,7 +57,7 @@ interface Moving {
   lead: Wire | null
 }
 
-/** The same time as `--ww-move-reflow`, which moves the axis and the labels. */
+/** The same time as `--dw-move-reflow`, which moves the axis and the labels. */
 const MOVE_SECONDS = 0.35
 /** Longest that all the strands together may be, in pixels, which bounds the cost of a frame. */
 const MOST_INK = 150_000
@@ -86,7 +86,7 @@ const same = (a: Dots, b: Dots) =>
 
 const mix = (from: Dots, to: Dots, t: number): Dots => {
   if (t === 1) return to
-  // Within 3% of the curve of `--ww-move-reflow`, so labels and lines move as one.
+  // Within 3% of the curve of `--dw-move-reflow`, so labels and lines move as one.
   const k = 1 - (1 - t) ** 5
   return to.map((b, i) => {
     const a = from[i]

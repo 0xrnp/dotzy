@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import {
+  Dotwork,
+  dotLook,
   lineLook,
   type Mode,
   type Motion,
@@ -7,8 +9,6 @@ import {
   Select,
   type ThemeName,
   themeNames,
-  Wirework,
-  wireLook,
 } from '../src'
 import type { Demo } from './demo'
 import './site.css'
@@ -17,11 +17,11 @@ const demos = Object.values(
   import.meta.glob<Demo>('../src/*/*.demo.tsx', { eager: true, import: 'default' }),
 ).sort((a, b) => a.order - b.order)
 
-const looks = { wire: wireLook, line: lineLook }
+const looks = { dot: dotLook, line: lineLook }
 type LookName = keyof typeof looks
 
 const choices = {
-  look: ['wire', 'line'] as LookName[],
+  look: ['dot', 'line'] as LookName[],
   theme: [...themeNames] as ThemeName[],
   mode: ['dark', 'light', 'system'] as Mode[],
   motion: ['calm', 'lively', 'off'] as Motion[],
@@ -65,9 +65,9 @@ function Gallery() {
   const [mode, setMode] = useChoice('mode')
   const [motion, setMotion] = useChoice('motion')
   return (
-    <Wirework look={looks[look]} theme={theme} mode={mode} motion={motion} className="site">
+    <Dotwork look={looks[look]} theme={theme} mode={mode} motion={motion} className="site">
       <header>
-        <h1>wirework</h1>
+        <h1>dotwork</h1>
         <p>React components whose states are drawn as wires. Swap the look, keep the behaviour.</p>
         <div className="controls">
           <SegmentedControl
@@ -108,6 +108,6 @@ function Gallery() {
           </section>
         ))}
       </main>
-    </Wirework>
+    </Dotwork>
   )
 }

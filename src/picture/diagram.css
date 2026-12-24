@@ -1,73 +1,73 @@
-@layer wirework {
-  .ww-diagram {
+@layer dotwork {
+  .dw-diagram {
     position: relative;
   }
-  .ww-diagram-wires {
+  .dw-diagram-wires {
     position: absolute;
     top: 0;
     left: 0;
     pointer-events: none;
   }
-  .ww-diagram-wires > canvas {
+  .dw-diagram-wires > canvas {
     display: block;
   }
   /* Before scripts run the nodes stand in a row, not on a pile. */
-  .ww-diagram:not([data-placed]) {
+  .dw-diagram:not([data-placed]) {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
   }
-  .ww-diagram[data-over] > :is(.ww-diagram-wires, .ww-diagram-head) {
+  .dw-diagram[data-over] > :is(.dw-diagram-wires, .dw-diagram-head) {
     z-index: 1;
   }
-  .ww-diagram-empty {
+  .dw-diagram-empty {
     position: absolute;
     top: 8px;
     width: 100%;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     text-align: center;
   }
-  .ww-diagram-label,
-  .ww-diagram-head {
+  .dw-diagram-label,
+  .dw-diagram-head {
     position: absolute;
     top: 0;
     left: 0;
   }
-  .ww-diagram-node {
+  .dw-diagram-node {
     width: max-content;
-    animation: ww-diagram-in var(--ww-move-settle) backwards;
+    animation: dw-diagram-in var(--dw-move-settle) backwards;
   }
-  .ww-diagram[data-placed] > .ww-diagram-node {
+  .dw-diagram[data-placed] > .dw-diagram-node {
     position: absolute;
     top: 0;
     left: 0;
   }
-  .ww-diagram-label {
+  .dw-diagram-label {
     padding: 0 5px;
-    background: var(--ww-ground);
-    color: var(--ww-quiet);
+    background: var(--dw-ground);
+    color: var(--dw-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
     line-height: 1.3;
     white-space: nowrap;
-    animation: ww-diagram-in var(--ww-move-settle) backwards;
+    animation: dw-diagram-in var(--dw-move-settle) backwards;
   }
   /* The point of the triangle is where the wire ends. */
-  .ww-diagram-head {
+  .dw-diagram-head {
     width: 10px;
     height: 10px;
-    background: color-mix(in srgb, var(--ww-ink) 60%, var(--ww-ground));
+    background: color-mix(in srgb, var(--dw-ink) 60%, var(--dw-ground));
     clip-path: polygon(0 0, 100% 50%, 0 100%);
     transform-origin: 0 0;
-    transition: background-color var(--ww-move-settle);
+    transition: background-color var(--dw-move-settle);
   }
-  .ww-diagram-head[data-signal="done"]:not([data-past]) {
-    background: var(--ww-accent);
+  .dw-diagram-head[data-signal="done"]:not([data-past]) {
+    background: var(--dw-accent);
   }
-  .ww-diagram-head[data-signal="failed"] {
-    background: var(--ww-hot);
+  .dw-diagram-head[data-signal="failed"] {
+    background: var(--dw-hot);
   }
-  @keyframes ww-diagram-in {
+  @keyframes dw-diagram-in {
     from {
       opacity: 0;
     }

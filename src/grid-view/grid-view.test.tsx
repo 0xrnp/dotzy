@@ -32,7 +32,7 @@ describe('GridView', () => {
 
   it('fills cells between the smallest and the largest number, or between two given ends', () => {
     const heat = () =>
-      [...document.querySelectorAll<HTMLElement>('.ww-grid-heat')].map((one) => one.style.opacity)
+      [...document.querySelectorAll<HTMLElement>('.dw-grid-heat')].map((one) => one.style.opacity)
     const frames = [{ caption: '', values: [[2, 4, 6, null, '#']] }]
     const { rerender } = render(<GridView label="Map" frames={frames} heat />)
     expect(heat()).toEqual(['0', '0.5', '1', '0', '0'])

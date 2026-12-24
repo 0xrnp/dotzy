@@ -1,5 +1,5 @@
-@layer wirework {
-  .ww-terminal {
+@layer dotwork {
+  .dw-terminal {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -7,46 +7,46 @@
     min-width: 0;
     max-height: 100%;
     padding: 8px 6px 8px 14px;
-    border-radius: var(--ww-radius);
-    background: var(--ww-raised);
+    border-radius: var(--dw-radius);
+    background: var(--dw-raised);
     white-space: normal;
   }
-  .ww-terminal-head {
+  .dw-terminal-head {
     display: flex;
     flex-wrap: wrap;
     gap: 0 16px;
     align-items: center;
     padding-right: 8px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-size: 0.875em;
   }
-  .ww-terminal-label {
+  .dw-terminal-label {
     flex: 1;
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .ww-terminal-head > [role="status"] {
+  .dw-terminal-head > [role="status"] {
     display: flex;
   }
-  .ww-terminal-head > .ww-button {
+  .dw-terminal-head > .dw-button {
     min-height: 32px;
     margin-bottom: 0;
     justify-items: end;
   }
-  .ww-terminal-scroll {
+  .dw-terminal-scroll {
     flex: 0 1 auto;
     min-height: 0;
   }
   /*
    * Red and yellow already mean damage and strain. The other colours only say "look here", so they
-   * are the ink itself against text that is a little fainter. Set --ww-ansi-green and its like to
+   * are the ink itself against text that is a little fainter. Set --dw-ansi-green and its like to
    * have more of them.
    */
-  .ww-terminal-lines {
+  .dw-terminal-lines {
     margin: 0;
     padding: 6px 8px 6px 0;
-    color: color-mix(in oklab, var(--ww-ink) 76%, var(--ww-ground));
-    font-family: var(--ww-font-code);
+    color: color-mix(in oklab, var(--dw-ink) 76%, var(--dw-ground));
+    font-family: var(--dw-font-code);
     font-size: 0.8125em;
     font-variation-settings:
       "MONO" 1,
@@ -57,71 +57,71 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
-  .ww-terminal-block {
+  .dw-terminal-block {
     display: block;
   }
-  .ww-terminal-line {
+  .dw-terminal-line {
     display: block;
     min-height: 1.55em;
   }
-  .ww-terminal-earlier {
+  .dw-terminal-earlier {
     display: block;
     padding-bottom: 6px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-style: italic;
   }
-  .ww-terminal [data-ansi~="bold"] {
-    color: var(--ww-ink);
-    font-weight: var(--ww-weight-strong);
+  .dw-terminal [data-ansi~="bold"] {
+    color: var(--dw-ink);
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-terminal [data-ansi~="dim"] {
-    color: var(--ww-quiet);
+  .dw-terminal [data-ansi~="dim"] {
+    color: var(--dw-quiet);
   }
-  .ww-terminal [data-ansi~="italic"] {
+  .dw-terminal [data-ansi~="italic"] {
     font-style: italic;
   }
-  .ww-terminal [data-ansi~="underline"] {
+  .dw-terminal [data-ansi~="underline"] {
     text-decoration: underline;
   }
-  .ww-terminal [data-ansi~="strike"] {
+  .dw-terminal [data-ansi~="strike"] {
     text-decoration: line-through;
   }
-  .ww-terminal [data-color="black"] {
-    color: var(--ww-ansi-black, var(--ww-quiet));
+  .dw-terminal [data-color="black"] {
+    color: var(--dw-ansi-black, var(--dw-quiet));
   }
-  .ww-terminal [data-color="gray"] {
-    color: var(--ww-ansi-gray, var(--ww-quiet));
+  .dw-terminal [data-color="gray"] {
+    color: var(--dw-ansi-gray, var(--dw-quiet));
   }
-  .ww-terminal [data-color="white"] {
-    color: var(--ww-ansi-white, var(--ww-ink));
+  .dw-terminal [data-color="white"] {
+    color: var(--dw-ansi-white, var(--dw-ink));
   }
-  .ww-terminal [data-color="red"] {
-    color: var(--ww-ansi-red, var(--ww-hot));
+  .dw-terminal [data-color="red"] {
+    color: var(--dw-ansi-red, var(--dw-hot));
   }
-  .ww-terminal [data-color="yellow"] {
-    color: var(--ww-ansi-yellow, var(--ww-strain));
+  .dw-terminal [data-color="yellow"] {
+    color: var(--dw-ansi-yellow, var(--dw-strain));
   }
-  .ww-terminal [data-color="green"] {
-    color: var(--ww-ansi-green, var(--ww-ink));
+  .dw-terminal [data-color="green"] {
+    color: var(--dw-ansi-green, var(--dw-ink));
   }
-  .ww-terminal [data-color="blue"] {
-    color: var(--ww-ansi-blue, var(--ww-ink));
+  .dw-terminal [data-color="blue"] {
+    color: var(--dw-ansi-blue, var(--dw-ink));
   }
-  .ww-terminal [data-color="magenta"] {
-    color: var(--ww-ansi-magenta, var(--ww-ink));
+  .dw-terminal [data-color="magenta"] {
+    color: var(--dw-ansi-magenta, var(--dw-ink));
   }
-  .ww-terminal [data-color="cyan"] {
-    color: var(--ww-ansi-cyan, var(--ww-ink));
+  .dw-terminal [data-color="cyan"] {
+    color: var(--dw-ansi-cyan, var(--dw-ink));
   }
   /* Text on a colour takes the ground's, whatever it asked for, so that it can be read. */
-  .ww-terminal :is([data-background], [data-ansi~="inverse"]) {
-    background: var(--ww-accent);
-    color: var(--ww-ground);
+  .dw-terminal :is([data-background], [data-ansi~="inverse"]) {
+    background: var(--dw-accent);
+    color: var(--dw-ground);
   }
-  .ww-terminal [data-background="red"] {
-    background: var(--ww-ansi-red, var(--ww-hot));
+  .dw-terminal [data-background="red"] {
+    background: var(--dw-ansi-red, var(--dw-hot));
   }
-  .ww-terminal [data-background="yellow"] {
-    background: var(--ww-ansi-yellow, var(--ww-strain));
+  .dw-terminal [data-background="yellow"] {
+    background: var(--dw-ansi-yellow, var(--dw-strain));
   }
 }

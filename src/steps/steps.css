@@ -1,9 +1,9 @@
-@layer wirework {
-  .ww-steps {
+@layer dotwork {
+  .dw-steps {
     width: 100%;
     min-width: 0;
   }
-  .ww-steps > ol {
+  .dw-steps > ol {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
@@ -11,101 +11,101 @@
     padding: 0;
     list-style: none;
   }
-  .ww-steps li {
+  .dw-steps li {
     display: grid;
     grid-template-rows: 22px auto;
     align-content: start;
     gap: 6px;
     min-width: 0;
   }
-  .ww-steps-rail {
+  .dw-steps-rail {
     display: flex;
     align-items: center;
     gap: 2px;
   }
-  .ww-steps-node {
+  .dw-steps-node {
     flex: none;
     box-sizing: border-box;
     width: 10px;
     height: 10px;
     margin: 0 6px;
-    border: 2px solid var(--ww-faint);
-    border-radius: var(--ww-radius);
+    border: 2px solid var(--dw-faint);
+    border-radius: var(--dw-radius);
   }
-  .ww-steps li[data-state="done"] .ww-steps-node {
-    border-color: var(--ww-ink);
-    background: var(--ww-accent);
+  .dw-steps li[data-state="done"] .dw-steps-node {
+    border-color: var(--dw-ink);
+    background: var(--dw-accent);
   }
-  .ww-steps li[data-state="running"] .ww-steps-node {
-    border-color: var(--ww-ink);
+  .dw-steps li[data-state="running"] .dw-steps-node {
+    border-color: var(--dw-ink);
   }
-  .ww-steps li[data-state="failed"] .ww-steps-node {
-    border-color: var(--ww-hot);
-    background: var(--ww-hot);
+  .dw-steps li[data-state="failed"] .dw-steps-node {
+    border-color: var(--dw-hot);
+    background: var(--dw-hot);
   }
-  .ww-steps li[data-state="skipped"] .ww-steps-node {
+  .dw-steps li[data-state="skipped"] .dw-steps-node {
     border-style: dotted;
   }
-  .ww-steps-link {
+  .dw-steps-link {
     position: relative;
     flex: 1;
     align-self: stretch;
     container-type: size;
   }
-  .ww-steps-link > .ww-wire {
+  .dw-steps-link > .dw-wire {
     position: absolute;
     top: 0;
     left: 0;
     height: 22px;
   }
-  .ww-steps-text {
+  .dw-steps-text {
     display: grid;
     align-content: start;
     gap: 2px;
     padding: 0 12px 0 6px;
     overflow-wrap: anywhere;
   }
-  .ww-steps-label {
-    font-weight: var(--ww-weight-strong);
+  .dw-steps-label {
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-steps li[data-state="waiting"] .ww-steps-label,
-  .ww-steps li[data-state="skipped"] .ww-steps-label {
-    color: var(--ww-quiet);
+  .dw-steps li[data-state="waiting"] .dw-steps-label,
+  .dw-steps li[data-state="skipped"] .dw-steps-label {
+    color: var(--dw-quiet);
   }
-  .ww-steps-state,
-  .ww-steps-note {
-    color: var(--ww-quiet);
+  .dw-steps-state,
+  .dw-steps-note {
+    color: var(--dw-quiet);
     font-size: 0.875em;
   }
-  .ww-steps li[data-state="failed"] .ww-steps-state {
-    color: var(--ww-hot);
+  .dw-steps li[data-state="failed"] .dw-steps-state {
+    color: var(--dw-hot);
   }
 
-  .ww-steps > ol[data-direction="vertical"] {
+  .dw-steps > ol[data-direction="vertical"] {
     grid-auto-flow: row;
     grid-auto-columns: auto;
   }
-  .ww-steps ol[data-direction="vertical"] li {
+  .dw-steps ol[data-direction="vertical"] li {
     grid-template-rows: auto;
     grid-template-columns: 22px minmax(0, 1fr);
   }
-  .ww-steps ol[data-direction="vertical"] .ww-steps-rail {
+  .dw-steps ol[data-direction="vertical"] .dw-steps-rail {
     flex-direction: column;
   }
-  .ww-steps ol[data-direction="vertical"] .ww-steps-node {
+  .dw-steps ol[data-direction="vertical"] .dw-steps-node {
     margin: 5px 0 3px;
   }
-  .ww-steps ol[data-direction="vertical"] .ww-steps-link {
+  .dw-steps ol[data-direction="vertical"] .dw-steps-link {
     width: 22px;
     min-height: 22px;
   }
   /* A wire is drawn left to right, so a vertical one is turned. */
-  .ww-steps ol[data-direction="vertical"] .ww-steps-link > .ww-wire {
+  .dw-steps ol[data-direction="vertical"] .dw-steps-link > .dw-wire {
     width: 100cqh;
     transform-origin: 0 0;
     transform: translateX(22px) rotate(90deg);
   }
-  .ww-steps ol[data-direction="vertical"] .ww-steps-text {
+  .dw-steps ol[data-direction="vertical"] .dw-steps-text {
     padding: 0 0 14px 4px;
   }
 }

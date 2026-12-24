@@ -1,5 +1,5 @@
-@layer wirework {
-  .ww-upload {
+@layer dotwork {
+  .dw-upload {
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -7,102 +7,102 @@
     min-width: 0;
   }
   /* Takes no room until there is something to say. */
-  .ww-upload .ww-field-messages:not(:has(.ww-field-description, .ww-field-error)) {
+  .dw-upload .dw-field-messages:not(:has(.dw-field-description, .dw-field-error)) {
     min-height: 0;
     margin-top: 0;
   }
-  .ww-upload-drop {
+  .dw-upload-drop {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     min-height: 92px;
-    padding: 12px var(--ww-pad);
-    border: 2px dotted var(--ww-edge);
-    border-radius: var(--ww-radius);
+    padding: 12px var(--dw-pad);
+    border: 2px dotted var(--dw-edge);
+    border-radius: var(--dw-radius);
     background: none;
-    color: var(--ww-ink);
+    color: var(--dw-ink);
     font: inherit;
     font-variation-settings: inherit;
     cursor: pointer;
     margin-top: 6px;
     margin-bottom: 5px;
   }
-  [data-invalid] > .ww-upload-drop {
-    border-color: var(--ww-hot);
+  [data-invalid] > .dw-upload-drop {
+    border-color: var(--dw-hot);
   }
-  .ww-upload-drop[data-over] {
+  .dw-upload-drop[data-over] {
     border-style: solid;
-    border-color: var(--ww-ink);
-    background: var(--ww-raised);
+    border-color: var(--dw-ink);
+    background: var(--dw-raised);
   }
-  .ww-upload-drop:disabled {
+  .dw-upload-drop:disabled {
     cursor: not-allowed;
-    border-color: var(--ww-line);
-    color: var(--ww-faint);
+    border-color: var(--dw-line);
+    color: var(--dw-faint);
   }
-  .ww-upload-choose {
-    font-weight: var(--ww-weight-strong);
+  .dw-upload-choose {
+    font-weight: var(--dw-weight-strong);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  .ww-upload-hint {
-    color: var(--ww-quiet);
+  .dw-upload-hint {
+    color: var(--dw-quiet);
     font-size: 0.85em;
   }
-  .ww-upload-drop:disabled .ww-upload-hint {
-    color: var(--ww-faint);
+  .dw-upload-drop:disabled .dw-upload-hint {
+    color: var(--dw-faint);
   }
-  .ww-upload-list {
+  .dw-upload-list {
     margin: 10px 0 0;
     padding: 0;
     list-style: none;
   }
-  .ww-upload-row {
+  .dw-upload-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 12px;
     align-items: center;
     padding-block: 6px;
   }
-  .ww-upload-name {
+  .dw-upload-name {
     display: flex;
     min-width: 0;
     white-space: pre;
   }
-  .ww-upload-head {
+  .dw-upload-head {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .ww-upload-tail {
+  .dw-upload-tail {
     flex: none;
   }
-  .ww-upload-meta {
+  .dw-upload-meta {
     display: flex;
     flex-wrap: wrap;
     grid-column: 1;
     column-gap: 12px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-size: 0.85em;
     font-variant-numeric: tabular-nums;
   }
-  .ww-upload-row[data-status="failed"] .ww-upload-state {
-    color: var(--ww-hot);
+  .dw-upload-row[data-status="failed"] .dw-upload-state {
+    color: var(--dw-hot);
   }
-  .ww-upload-actions {
+  .dw-upload-actions {
     display: flex;
     grid-column: 2;
     grid-row: 1 / span 2;
     gap: 4px;
   }
-  .ww-upload-actions button,
-  .ww-upload-refused button {
+  .dw-upload-actions button,
+  .dw-upload-refused button {
     min-width: 24px;
     min-height: 32px;
     padding: 0 4px;
     border: 0;
     background: none;
-    color: var(--ww-ink);
+    color: var(--dw-ink);
     font: inherit;
     font-variation-settings: inherit;
     font-size: 0.85em;
@@ -110,34 +110,34 @@
     text-underline-offset: 3px;
     cursor: pointer;
   }
-  .ww-upload-drop:focus-visible,
-  .ww-upload-actions button:focus-visible,
-  .ww-upload-refused button:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-upload-drop:focus-visible,
+  .dw-upload-actions button:focus-visible,
+  .dw-upload-refused button:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: 2px;
   }
-  .ww-upload-wire {
+  .dw-upload-wire {
     grid-column: 1 / -1;
     height: 14px;
   }
-  .ww-upload-refused {
+  .dw-upload-refused {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
     padding-left: 10px;
-    border-left: 2px solid var(--ww-hot);
+    border-left: 2px solid var(--dw-hot);
     overflow-wrap: anywhere;
     margin-top: 10px;
   }
-  .ww-upload-refused ul {
+  .dw-upload-refused ul {
     margin: 0;
     padding: 0;
     list-style: none;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-size: 0.85em;
   }
-  .ww-upload-refused-name {
-    color: var(--ww-ink);
+  .dw-upload-refused-name {
+    color: var(--dw-ink);
   }
 }

@@ -1,103 +1,103 @@
-@layer wirework {
-  .ww-table {
+@layer dotwork {
+  .dw-table {
     width: 100%;
     min-width: 0;
   }
-  .ww-table-scroll {
+  .dw-table-scroll {
     position: relative;
     overflow-x: auto;
   }
-  .ww-table-scroll:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-table-scroll:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -2px;
   }
-  .ww-table table {
+  .dw-table table {
     width: 100%;
     border-collapse: collapse;
     text-align: start;
   }
-  .ww-table caption {
+  .dw-table caption {
     text-align: start;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     padding: 0;
   }
-  .ww-table caption > span {
+  .dw-table caption > span {
     position: sticky;
     left: 0;
   }
-  .ww-table th,
-  .ww-table td {
-    height: var(--ww-control);
-    padding: 4px var(--ww-pad) 4px 4px;
+  .dw-table th,
+  .dw-table td {
+    height: var(--dw-control);
+    padding: 4px var(--dw-pad) 4px 4px;
     text-align: start;
     vertical-align: middle;
-    border-bottom: 1px solid var(--ww-line);
+    border-bottom: 1px solid var(--dw-line);
   }
-  .ww-table [data-align="end"] {
+  .dw-table [data-align="end"] {
     text-align: end;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .ww-table thead th {
-    color: var(--ww-quiet);
-    font-weight: var(--ww-weight-strong);
+  .dw-table thead th {
+    color: var(--dw-quiet);
+    font-weight: var(--dw-weight-strong);
     white-space: nowrap;
     border-bottom: 0;
   }
-  .ww-table tbody th {
-    font-weight: var(--ww-weight-strong);
+  .dw-table tbody th {
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-table thead button {
+  .dw-table thead button {
     min-height: 32px;
     padding: 0;
     border: 0;
-    border-radius: var(--ww-radius);
+    border-radius: var(--dw-radius);
     background: none;
     color: inherit;
     font: inherit;
     cursor: pointer;
   }
-  .ww-table thead button:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-table thead button:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: 2px;
   }
-  .ww-table th[aria-sort] button {
-    color: var(--ww-ink);
+  .dw-table th[aria-sort] button {
+    color: var(--dw-ink);
   }
-  .ww-table-arrow {
+  .dw-table-arrow {
     display: inline-block;
     width: 20px;
     height: 20px;
     margin-block: -4px;
     vertical-align: middle;
   }
-  .ww-table-busy {
+  .dw-table-busy {
     height: 10px;
-    border-bottom: 1px solid var(--ww-line);
+    border-bottom: 1px solid var(--dw-line);
   }
-  .ww-table-busy .ww-wire {
+  .dw-table-busy .dw-wire {
     height: 9px;
   }
-  .ww-table-placeholder {
+  .dw-table-placeholder {
     display: grid;
-    gap: var(--ww-control);
+    gap: var(--dw-control);
     width: 100%;
     padding: 6px 0;
   }
-  .ww-table-bar {
+  .dw-table-bar {
     width: 40%;
     height: 2px;
-    background: var(--ww-line);
+    background: var(--dw-line);
   }
-  .ww-table table[aria-busy] tbody {
-    color: var(--ww-quiet);
+  .dw-table table[aria-busy] tbody {
+    color: var(--dw-quiet);
   }
-  .ww-table .ww-table-note {
+  .dw-table .dw-table-note {
     padding: 20px 4px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
   }
   /* Stays in view while the table is scrolled sideways. */
-  .ww-table-note > div {
+  .dw-table-note > div {
     position: sticky;
     left: 4px;
     display: grid;
@@ -105,14 +105,14 @@
     gap: 8px;
     max-width: min(32em, calc(100vw - 80px));
   }
-  .ww-table-note strong {
-    color: var(--ww-hot);
-    font-weight: var(--ww-weight-strong);
+  .dw-table-note strong {
+    color: var(--dw-hot);
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-table-note p {
+  .dw-table-note p {
     margin: 4px 0 0;
   }
-  .ww-table-broken {
+  .dw-table-broken {
     max-width: 220px;
   }
 }

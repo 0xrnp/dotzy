@@ -16,7 +16,7 @@ export interface SavedThemeOptions {
 
 export interface SavedTheme extends ThemeChoice {
   save: (choice: Partial<ThemeChoice>) => void
-  /** Spread onto `<Wirework>`. */
+  /** Spread onto `<Dotwork>`. */
   provider: ThemeChoice & { suppressHydrationWarning: true }
   /** Spread onto `<ThemePicker>`. */
   picker: {
@@ -26,7 +26,7 @@ export interface SavedTheme extends ThemeChoice {
   }
 }
 
-const STORAGE_KEY = 'wirework-theme'
+const STORAGE_KEY = 'dotwork-theme'
 const MODES: readonly string[] = ['light', 'dark', 'system'] satisfies Mode[]
 const isMode = (value: unknown): value is Mode => typeof value === 'string' && MODES.includes(value)
 
@@ -90,9 +90,9 @@ function parse(text: string | null): Partial<ThemeChoice> {
  *
  * ```tsx
  * const saved = useSavedTheme({ defaults: { theme: 'petrol' } })
- * <Wirework {...saved.provider}>
+ * <Dotwork {...saved.provider}>
  *   <ThemePicker {...saved.picker} />
- * </Wirework>
+ * </Dotwork>
  * ```
  *
  * A server cannot know the choice, so its HTML has the defaults. `savedThemeScript` corrects that
@@ -141,10 +141,10 @@ export function useSavedTheme({
  * export function Site({ children }: { children: React.ReactNode }) {
  *   const saved = useSavedTheme({ defaults: { theme: 'petrol' } })
  *   return (
- *     <Wirework {...saved.provider}>
+ *     <Dotwork {...saved.provider}>
  *       <script>{savedThemeScript()}</script>
  *       {children}
- *     </Wirework>
+ *     </Dotwork>
  *   )
  * }
  * ```
@@ -154,7 +154,7 @@ export function useSavedTheme({
  * `async` or a module, because those run too late.
  *
  * ```html
- * <html data-ww-look="wire" data-ww-theme="petrol" data-ww-mode="system">
+ * <html data-dw-look="dot" data-dw-theme="petrol" data-dw-mode="system">
  *   <head><script>…the text…</script></head>
  * ```
  *
@@ -165,5 +165,5 @@ export function savedThemeScript({
 }: Pick<SavedThemeOptions, 'storageKey'> = {}): string {
   // `</script>` inside a script ends it, wherever it stands.
   const key = JSON.stringify(storageKey).replaceAll('<', '\\u003c')
-  return `(function(){try{var c=JSON.parse(localStorage.getItem(${key}))||{},s=document.currentScript,e=s&&s.closest("[data-ww-look]")||document.documentElement;if(typeof c.theme=="string")e.setAttribute("data-ww-theme",c.theme);if(/^(${MODES.join('|')})$/.test(c.mode))e.setAttribute("data-ww-mode",c.mode)}catch(_){}})()`
+  return `(function(){try{var c=JSON.parse(localStorage.getItem(${key}))||{},s=document.currentScript,e=s&&s.closest("[data-dw-look]")||document.documentElement;if(typeof c.theme=="string")e.setAttribute("data-dw-theme",c.theme);if(/^(${MODES.join('|')})$/.test(c.mode))e.setAttribute("data-dw-mode",c.mode)}catch(_){}})()`
 }

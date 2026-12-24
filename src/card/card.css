@@ -1,47 +1,47 @@
-@layer wirework {
-  .ww-card {
+@layer dotwork {
+  .dw-card {
     display: flex;
     flex-direction: column;
     gap: 12px;
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
-    padding: var(--ww-pad);
-    border: 1px solid var(--ww-line);
-    border-radius: var(--ww-radius);
+    padding: var(--dw-pad);
+    border: 1px solid var(--dw-line);
+    border-radius: var(--dw-radius);
     overflow-wrap: anywhere;
     list-style: none;
   }
-  .ww-card-head {
+  .dw-card-head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
     gap: 8px 16px;
   }
-  .ww-card-heading {
+  .dw-card-heading {
     flex: 1 1 12em;
     min-width: 0;
   }
-  .ww-card-title {
+  .dw-card-title {
     margin: 0;
     font-size: 1.0625em;
-    font-weight: var(--ww-weight-strong);
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-card-description {
-    color: var(--ww-quiet);
+  .dw-card-description {
+    color: var(--dw-quiet);
     font-size: 0.875em;
   }
-  .ww-card-footer {
+  .dw-card-footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 16px;
     padding-top: 12px;
-    border-top: 1px solid var(--ww-line);
+    border-top: 1px solid var(--dw-line);
   }
-  .ww-card-action > .ww-button,
-  .ww-card-footer > .ww-button {
+  .dw-card-action > .dw-button,
+  .dw-card-footer > .dw-button {
     margin-bottom: 0;
   }
 }

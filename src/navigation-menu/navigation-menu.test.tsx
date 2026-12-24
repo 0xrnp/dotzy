@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { plainLink } from '../link/link'
-import { Wirework } from '../look/provider'
+import { Dotwork } from '../look/provider'
 import { NavigationMenu, type NavigationMenuEntry, type NavigationMenuProps } from '.'
 
 const items: NavigationMenuEntry[] = [
@@ -22,9 +22,9 @@ const renderLink: NonNullable<NavigationMenuProps['renderLink']> = (props) =>
 
 const setup = (props: Partial<NavigationMenuProps> = {}) =>
   render(
-    <Wirework>
+    <Dotwork>
       <NavigationMenu items={items} renderLink={renderLink} {...props} />
-    </Wirework>,
+    </Dotwork>,
   )
 
 describe('NavigationMenu', () => {

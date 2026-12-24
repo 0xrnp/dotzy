@@ -1,32 +1,32 @@
-@layer wirework {
-  .ww-separator {
+@layer dotwork {
+  .dw-separator {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-size: 0.875em;
   }
-  .ww-separator::before,
-  .ww-separator::after {
+  .dw-separator::before,
+  .dw-separator::after {
     content: "";
     flex: 1;
-    border-top: 1px solid var(--ww-line);
+    border-top: 1px solid var(--dw-line);
   }
-  .ww-separator[data-orientation="horizontal"] {
+  .dw-separator[data-orientation="horizontal"] {
     width: 100%;
   }
-  .ww-separator[data-orientation="vertical"] {
+  .dw-separator[data-orientation="vertical"] {
     flex-direction: column;
     align-self: stretch;
     min-height: 1.5em;
   }
-  .ww-separator[data-orientation="vertical"]::before,
-  .ww-separator[data-orientation="vertical"]::after {
+  .dw-separator[data-orientation="vertical"]::before,
+  .dw-separator[data-orientation="vertical"]::after {
     border-top: 0;
-    border-inline-start: 1px solid var(--ww-line);
+    border-inline-start: 1px solid var(--dw-line);
   }
   /* Without a label there is nothing to leave room for. */
-  .ww-separator:empty {
+  .dw-separator:empty {
     gap: 0;
   }
 }

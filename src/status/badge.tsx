@@ -8,6 +8,6 @@ export interface BadgeProps extends ComponentPropsWithoutRef<'span'> {
 
 export function Badge({ tone = 'plain', className, ...rest }: BadgeProps) {
   return (
-    <span {...rest} className={className ? `ww-badge ${className}` : 'ww-badge'} data-tone={tone} />
+    <span {...rest} className={className ? `dw-badge ${className}` : 'dw-badge'} data-tone={tone} />
   )
 }

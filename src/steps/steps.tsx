@@ -60,7 +60,7 @@ export function Steps({
   const shown = narrow ? 'vertical' : direction
 
   return (
-    <div ref={box} className={className ? `ww-steps ${className}` : 'ww-steps'}>
+    <div ref={box} className={className ? `dw-steps ${className}` : 'dw-steps'}>
       <ol {...rest} aria-label={label} data-direction={shown}>
         {items.map((step, i) => (
           <li
@@ -68,19 +68,19 @@ export function Steps({
             data-state={step.state}
             aria-current={step.state === 'running' ? 'step' : undefined}
           >
-            <span className="ww-steps-rail" aria-hidden="true">
-              <span className="ww-steps-node" />
+            <span className="dw-steps-rail" aria-hidden="true">
+              <span className="dw-steps-node" />
               {i < items.length - 1 ? (
-                <span className="ww-steps-link">
+                <span className="dw-steps-link">
                   <Wire signal={SIGNALS[step.state]} options={WIRE} />
                 </span>
               ) : null}
             </span>
-            <span className="ww-steps-text">
-              <span className="ww-steps-label">{step.label}</span>
-              <span className="ww-hidden">: </span>
-              <span className="ww-steps-state">{stateLabels?.[step.state] ?? step.state}</span>
-              {step.note ? <span className="ww-steps-note">{step.note}</span> : null}
+            <span className="dw-steps-text">
+              <span className="dw-steps-label">{step.label}</span>
+              <span className="dw-hidden">: </span>
+              <span className="dw-steps-state">{stateLabels?.[step.state] ?? step.state}</span>
+              {step.note ? <span className="dw-steps-note">{step.note}</span> : null}
             </span>
           </li>
         ))}

@@ -64,7 +64,7 @@ function CodeBlockDemo() {
         diff
         lineNumbers
       />
-      <CodeBlock language="sh" code="pnpm add wirework" />
+      <CodeBlock language="sh" code="pnpm add dotwork" />
     </div>
   )
 }

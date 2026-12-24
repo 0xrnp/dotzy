@@ -1,5 +1,5 @@
-@layer wirework {
-  .ww-picture {
+@layer dotwork {
+  .dw-picture {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
@@ -8,48 +8,48 @@
     margin: 0;
     direction: ltr;
   }
-  .ww-picture > figcaption {
+  .dw-picture > figcaption {
     max-width: 68ch;
     line-height: 1.55;
   }
-  .ww-picture-code {
+  .dw-picture-code {
     padding: 0 4px;
-    border-radius: min(var(--ww-radius), 4px);
-    background: var(--ww-raised);
-    font-family: var(--ww-font-code);
+    border-radius: min(var(--dw-radius), 4px);
+    background: var(--dw-raised);
+    font-family: var(--dw-font-code);
     font-size: 0.94em;
   }
   /* Room on every side, or the box would cut off badges and focus rings. */
-  .ww-picture-scroll {
+  .dw-picture-scroll {
     position: relative;
     overflow: auto hidden;
     margin: -8px;
     padding: 8px;
     scrollbar-width: thin;
-    scrollbar-color: var(--ww-line) transparent;
+    scrollbar-color: var(--dw-line) transparent;
   }
-  .ww-picture-scroll:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-picture-scroll:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -2px;
   }
-  .ww-picture-legend {
+  .dw-picture-legend {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 22px;
     margin: 0;
     padding: 0;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font-size: 0.875em;
     list-style: none;
   }
-  .ww-picture-legend > li {
+  .dw-picture-legend > li {
     display: flex;
     gap: 10px;
     align-items: center;
   }
 
   /* A bare name, as in a WireGraph. Only what a step is about gets a filled shape. */
-  .ww-picture-box {
+  .dw-picture-box {
     position: relative;
     display: grid;
     align-content: center;
@@ -58,74 +58,74 @@
     min-width: 30px;
     min-height: 30px;
     padding: 0 9px;
-    border-radius: min(var(--ww-radius), 6px);
-    color: var(--ww-ink);
+    border-radius: min(var(--dw-radius), 6px);
+    color: var(--dw-ink);
     font-variant-numeric: tabular-nums;
     line-height: 1.25;
     white-space: nowrap;
     transition:
-      background-color var(--ww-move-settle),
-      color var(--ww-move-settle);
+      background-color var(--dw-move-settle),
+      color var(--dw-move-settle);
   }
-  .ww-picture-box > small {
-    color: var(--ww-quiet);
+  .dw-picture-box > small {
+    color: var(--dw-quiet);
     font-size: 0.8em;
-    transition: color var(--ww-move-settle);
+    transition: color var(--dw-move-settle);
   }
-  .ww-picture-box[data-mark="active"] {
-    background: var(--ww-accent);
-    color: var(--ww-ground);
-    font-weight: var(--ww-weight-strong);
+  .dw-picture-box[data-mark="active"] {
+    background: var(--dw-accent);
+    color: var(--dw-ground);
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-picture-box[data-mark="active"] > small {
+  .dw-picture-box[data-mark="active"] > small {
     color: inherit;
   }
-  .ww-picture-box:is([data-mark="done"], [data-mark="muted"]) {
-    color: var(--ww-quiet);
+  .dw-picture-box:is([data-mark="done"], [data-mark="muted"]) {
+    color: var(--dw-quiet);
   }
-  .ww-picture-box[data-mark="muted"] {
+  .dw-picture-box[data-mark="muted"] {
     font-weight: 400;
   }
-  .ww-picture-box[data-mark="wrong"] {
-    color: var(--ww-hot);
-    font-weight: var(--ww-weight-strong);
+  .dw-picture-box[data-mark="wrong"] {
+    color: var(--dw-hot);
+    font-weight: var(--dw-weight-strong);
   }
   /* A sign beside the name, because a colour alone says nothing to many people. */
-  .ww-picture-box:is([data-mark="done"], [data-mark="wrong"])::after {
+  .dw-picture-box:is([data-mark="done"], [data-mark="wrong"])::after {
     position: absolute;
     top: 2px;
     right: 1px;
     width: 10px;
     height: 10px;
     background: currentColor;
-    mask: var(--ww-sign-check);
+    mask: var(--dw-sign-check);
     content: "";
   }
-  .ww-picture-box[data-mark="wrong"]::after {
-    mask: var(--ww-sign-cross);
+  .dw-picture-box[data-mark="wrong"]::after {
+    mask: var(--dw-sign-cross);
   }
-  .ww-picture-box[data-mark="waiting"]::before {
+  .dw-picture-box[data-mark="waiting"]::before {
     position: absolute;
     inset: auto 9px 2px;
-    border-bottom: 2px dotted var(--ww-accent);
+    border-bottom: 2px dotted var(--dw-accent);
     content: "";
   }
 
-  .ww-picture-legend .ww-picture-box {
+  .dw-picture-legend .dw-picture-box {
     min-width: 18px;
     min-height: 18px;
     padding: 0;
   }
-  .ww-picture-legend .ww-picture-box::after {
+  .dw-picture-legend .dw-picture-box::after {
     position: static;
     width: 12px;
     height: 12px;
   }
-  .ww-picture-legend .ww-picture-box[data-mark="waiting"]::before {
+  .dw-picture-legend .dw-picture-box[data-mark="waiting"]::before {
     inset: auto 0 5px;
   }
   @media (forced-colors: active) {
-    .ww-picture-box:is([data-mark="done"], [data-mark="wrong"])::after {
+    .dw-picture-box:is([data-mark="done"], [data-mark="wrong"])::after {
       forced-color-adjust: none;
       background: CanvasText;
     }

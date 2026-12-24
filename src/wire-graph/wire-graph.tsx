@@ -194,7 +194,7 @@ export function WireGraph({
       {...rest}
       ref={view}
       aria-label={label}
-      className={className ? `ww-graph ${className}` : 'ww-graph'}
+      className={className ? `dw-graph ${className}` : 'dw-graph'}
     >
       <span aria-hidden="true">
         <canvas ref={canvas} />
@@ -207,10 +207,10 @@ export function WireGraph({
           const current = node.id === selected || undefined
           const inside = (
             <>
-              <span className="ww-graph-label" data-label={node.label}>
+              <span className="dw-graph-label" data-label={node.label}>
                 {node.label}
               </span>
-              {note ? <span className="ww-graph-note"> {note}</span> : null}
+              {note ? <span className="dw-graph-note"> {note}</span> : null}
             </>
           )
           return (
@@ -226,7 +226,7 @@ export function WireGraph({
             >
               {onNodePress ? (
                 <BaseButton
-                  className="ww-graph-name"
+                  className="dw-graph-name"
                   disabled={node.disabled ?? false}
                   aria-current={current}
                   aria-describedby={`${id}-${i}`}
@@ -241,11 +241,11 @@ export function WireGraph({
                   {inside}
                 </BaseButton>
               ) : (
-                <span className="ww-graph-name" aria-current={current}>
+                <span className="dw-graph-name" aria-current={current}>
                   {inside}
                 </span>
               )}
-              <span id={`${id}-${i}`} className="ww-hidden" hidden={Boolean(onNodePress)}>
+              <span id={`${id}-${i}`} className="dw-hidden" hidden={Boolean(onNodePress)}>
                 {text}
               </span>
             </li>

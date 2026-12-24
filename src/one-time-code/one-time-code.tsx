@@ -48,18 +48,18 @@ export function OneTimeCode({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `ww-otp ${className}` : 'ww-otp'}
+      className={className ? `dw-otp ${className}` : 'dw-otp'}
       name={name}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Head required={required} requiredLabel={requiredLabel}>
-        <Field.Label className="ww-field-label">{label}</Field.Label>
+        <Field.Label className="dw-field-label">{label}</Field.Label>
       </Head>
-      <div className="ww-otp-body">
+      <div className="dw-otp-body">
         <Base.Root
           {...rest}
-          className="ww-otp-boxes"
+          className="dw-otp-boxes"
           length={length}
           value={code}
           required={required}
@@ -72,13 +72,13 @@ export function OneTimeCode({
           {positions.map((position) => (
             <Base.Input
               key={position}
-              className="ww-otp-box"
+              className="dw-otp-box"
               {...(position > 1 ? { 'aria-label': characterLabel(position, length) } : {})}
             />
           ))}
         </Base.Root>
         <Wire
-          className="ww-otp-wire"
+          className="dw-otp-wire"
           signal={message ? 'strained' : 'idle'}
           value={Math.min(1, code.length / length)}
           options={WIRE}

@@ -65,7 +65,7 @@ describe('parseAnsi', () => {
 })
 
 describe('Terminal', () => {
-  const shown = () => [...document.querySelectorAll('.ww-terminal-line')].map((l) => l.textContent)
+  const shown = () => [...document.querySelectorAll('.dw-terminal-line')].map((l) => l.textContent)
 
   it('shows output as text, with its state in words', () => {
     render(<Terminal label="build" text={'<b>one</b>\ntwo\n'} state="failed" />)
@@ -88,9 +88,9 @@ describe('Terminal', () => {
   it('leaves the lines it has alone when more arrive', () => {
     const lines = [`${E}[31mred`, 'still red']
     const { rerender } = render(<Terminal label="build" lines={lines} />)
-    const first = document.querySelector('.ww-terminal-line')
+    const first = document.querySelector('.dw-terminal-line')
     rerender(<Terminal label="build" lines={[...lines, `${E}[0mplain`]} />)
-    expect(document.querySelector('.ww-terminal-line')).toBe(first)
+    expect(document.querySelector('.dw-terminal-line')).toBe(first)
     expect(screen.getByText('still red').dataset.color).toBe('red')
     expect(screen.getByText('plain').dataset.color).toBeUndefined()
   })

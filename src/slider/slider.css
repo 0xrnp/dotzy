@@ -1,66 +1,66 @@
-@layer wirework {
-  .ww-slider {
+@layer dotwork {
+  .dw-slider {
     width: 100%;
   }
-  .ww-slider-head {
+  .dw-slider-head {
     display: flex;
     gap: 16px;
     justify-content: space-between;
     align-items: baseline;
   }
-  .ww-slider-value {
+  .dw-slider-value {
     font-variant-numeric: tabular-nums;
-    font-weight: var(--ww-weight-strong);
+    font-weight: var(--dw-weight-strong);
     text-align: right;
   }
   /* Half a thumb each side, so the thumb stays inside at both ends. */
-  .ww-slider-control {
+  .dw-slider-control {
     display: flex;
     align-items: center;
-    height: var(--ww-control);
+    height: var(--dw-control);
     margin-inline: 12px;
     cursor: pointer;
     touch-action: none;
     user-select: none;
   }
-  .ww-slider-track {
+  .dw-slider-track {
     width: 100%;
     height: 24px;
   }
-  .ww-slider-track > .ww-slider-wire {
+  .dw-slider-track > .dw-slider-wire {
     position: absolute;
     left: 0;
     width: 100%;
     height: 100%;
   }
-  .ww-slider-thumb {
+  .dw-slider-thumb {
     display: grid;
     place-items: center;
     width: 24px;
     height: 24px;
-    border-radius: var(--ww-radius);
+    border-radius: var(--dw-radius);
   }
-  .ww-slider-thumb::before {
+  .dw-slider-thumb::before {
     content: "";
     width: 12px;
     height: 18px;
-    border-radius: var(--ww-radius);
-    background: var(--ww-accent);
+    border-radius: var(--dw-radius);
+    background: var(--dw-accent);
   }
-  .ww-slider-thumb:has(:focus-visible) {
-    outline: 2px solid var(--ww-accent);
+  .dw-slider-thumb:has(:focus-visible) {
+    outline: 2px solid var(--dw-accent);
     outline-offset: 2px;
   }
-  .ww-slider[data-disabled] {
-    color: var(--ww-quiet);
+  .dw-slider[data-disabled] {
+    color: var(--dw-quiet);
   }
-  .ww-slider[data-disabled] .ww-slider-control {
+  .dw-slider[data-disabled] .dw-slider-control {
     cursor: not-allowed;
   }
-  .ww-slider[data-disabled] .ww-slider-wire {
+  .dw-slider[data-disabled] .dw-slider-wire {
     opacity: 0.45;
   }
-  .ww-slider[data-disabled] .ww-slider-thumb::before {
-    background: var(--ww-faint);
+  .dw-slider[data-disabled] .dw-slider-thumb::before {
+    background: var(--dw-faint);
   }
 }

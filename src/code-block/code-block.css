@@ -1,49 +1,49 @@
-@layer wirework {
-  .ww-snippet {
+@layer dotwork {
+  .dw-snippet {
     width: 100%;
     min-width: 0;
-    border: 1px solid var(--ww-line);
-    border-radius: var(--ww-radius);
+    border: 1px solid var(--dw-line);
+    border-radius: var(--dw-radius);
   }
-  .ww-snippet-head {
+  .dw-snippet-head {
     display: flex;
     gap: 16px;
     align-items: center;
     justify-content: space-between;
     padding: 6px 8px 6px 16px;
-    border-bottom: 1px solid var(--ww-line);
-    color: var(--ww-quiet);
+    border-bottom: 1px solid var(--dw-line);
+    color: var(--dw-quiet);
   }
-  .ww-snippet-head > .ww-button {
+  .dw-snippet-head > .dw-button {
     flex: none;
     justify-items: end;
   }
-  .ww-snippet-name {
+  .dw-snippet-name {
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .ww-snippet pre {
+  .dw-snippet pre {
     overflow-x: auto;
     margin: 0;
     padding: 12px 0;
-    color: var(--ww-ink);
-    font-family: var(--ww-font-code);
+    color: var(--dw-ink);
+    font-family: var(--dw-font-code);
     font-size: 0.9em;
     line-height: 1.65;
     tab-size: 2;
   }
-  .ww-snippet pre:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-snippet pre:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -2px;
   }
-  .ww-snippet code {
+  .dw-snippet code {
     display: block;
     width: max-content;
     min-width: 100%;
     font: inherit;
   }
   /* As wide as the longest line, so a mark reaches the end when the code is scrolled. */
-  .ww-snippet-line {
+  .dw-snippet-line {
     display: inline-block;
     box-sizing: border-box;
     width: 100%;
@@ -53,45 +53,45 @@
     color: inherit;
     text-decoration: none;
   }
-  .ww-snippet-line[data-sign]::before,
-  .ww-snippet-line[data-number]::before {
+  .dw-snippet-line[data-sign]::before,
+  .dw-snippet-line[data-number]::before {
     display: inline-block;
     margin-right: 2ch;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     text-align: end;
     white-space: pre;
   }
-  .ww-snippet-line[data-number]::before {
+  .dw-snippet-line[data-number]::before {
     content: attr(data-number);
-    min-width: calc(var(--ww-snippet-digits) * 1ch);
+    min-width: calc(var(--dw-snippet-digits) * 1ch);
   }
-  .ww-snippet-line[data-sign]::before {
+  .dw-snippet-line[data-sign]::before {
     content: attr(data-sign);
     margin-right: 1ch;
   }
-  .ww-snippet-line[data-number][data-sign]::before {
+  .dw-snippet-line[data-number][data-sign]::before {
     content: attr(data-number) "  " attr(data-sign);
-    min-width: calc((var(--ww-snippet-digits) + 3) * 1ch);
+    min-width: calc((var(--dw-snippet-digits) + 3) * 1ch);
   }
-  .ww-snippet-line[data-marked] {
-    border-color: var(--ww-accent);
-    background: var(--ww-raised);
+  .dw-snippet-line[data-marked] {
+    border-color: var(--dw-accent);
+    background: var(--dw-raised);
   }
-  ins.ww-snippet-line {
-    background: color-mix(in srgb, var(--ww-good) 14%, transparent);
+  ins.dw-snippet-line {
+    background: color-mix(in srgb, var(--dw-good) 14%, transparent);
   }
-  ins.ww-snippet-line::before {
-    color: var(--ww-good);
+  ins.dw-snippet-line::before {
+    color: var(--dw-good);
     font-weight: 700;
   }
   /* Taken out, so it steps back. It is not damage, so it is not in the colour of it. */
-  del.ww-snippet-line,
-  del.ww-snippet-line [data-kind] {
-    color: var(--ww-quiet);
+  del.dw-snippet-line,
+  del.dw-snippet-line [data-kind] {
+    color: var(--dw-quiet);
     font-weight: inherit;
   }
 
-  .ww-snippet [data-kind="comment"] {
+  .dw-snippet [data-kind="comment"] {
     font-style: italic;
   }
 }

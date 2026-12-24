@@ -35,7 +35,7 @@ export function Toggle({
       <Base
         {...rest}
         ref={ref}
-        className={className ? `ww-toggle ${className}` : 'ww-toggle'}
+        className={className ? `dw-toggle ${className}` : 'dw-toggle'}
         pressed={on}
         disabled={disabled}
         onPressedChange={(next, details) => {
@@ -44,7 +44,7 @@ export function Toggle({
         }}
       >
         {children}
-        <Wire className="ww-toggle-wire" value={on ? 1 : 0} options={WIRE} />
+        <Wire className="dw-toggle-wire" value={on ? 1 : 0} options={WIRE} />
       </Base>
       {name && on && !disabled ? <input type="hidden" name={name} value={value} /> : null}
     </>
@@ -94,13 +94,13 @@ export function SegmentedControl<V extends string = string>({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `ww-segmented ${className}` : 'ww-segmented'}
+      className={className ? `dw-segmented ${className}` : 'dw-segmented'}
       name={name}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Fieldset.Root
-        className="ww-segmented-group"
+        className="dw-segmented-group"
         render={
           <RadioGroup<V | null>
             {...rest}
@@ -113,18 +113,18 @@ export function SegmentedControl<V extends string = string>({
         }
       >
         <Head>
-          <Fieldset.Legend className="ww-field-label">{label}</Fieldset.Legend>
+          <Fieldset.Legend className="dw-field-label">{label}</Fieldset.Legend>
         </Head>
         <div
-          className="ww-segmented-track"
+          className="dw-segmented-track"
           style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
         >
           {options.map((option) => (
-            <Field.Item key={option.value} className="ww-segmented-item">
+            <Field.Item key={option.value} className="dw-segmented-item">
               <Radio.Root
                 value={option.value}
                 disabled={option.disabled ?? false}
-                className="ww-segmented-option"
+                className="dw-segmented-option"
                 aria-labelledby={undefined}
                 nativeButton
                 render={<button type="button" />}
@@ -135,7 +135,7 @@ export function SegmentedControl<V extends string = string>({
           ))}
           {index < 0 ? null : (
             <span
-              className="ww-segmented-indicator"
+              className="dw-segmented-indicator"
               style={{ width: `${share}%`, insetInlineStart: `${index * share}%` }}
             >
               <Wire signal="done" options={WIRE} />

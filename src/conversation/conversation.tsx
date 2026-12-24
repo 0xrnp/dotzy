@@ -127,18 +127,18 @@ const Message = memo(function Message({
   const { role, content, state = 'done', actions } = message
   return (
     <li
-      className="ww-message"
+      className="dw-message"
       data-role={role}
       data-state={state}
       aria-busy={state === 'streaming' || undefined}
     >
-      <span className="ww-hidden">{who}: </span>
-      <div className="ww-message-content" data-plain={renderContent ? undefined : ''}>
+      <span className="dw-hidden">{who}: </span>
+      <div className="dw-message-content" data-plain={renderContent ? undefined : ''}>
         {renderContent ? renderContent(message) : content}
       </div>
       {state === 'done' ? null : (
-        <div className="ww-message-state">
-          <Wire className="ww-message-wire" signal={SIGNALS[state]} options={WIRE} />
+        <div className="dw-message-state">
+          <Wire className="dw-message-wire" signal={SIGNALS[state]} options={WIRE} />
           <span>{stateLabel}</span>
           {retryLabel ? (
             <Passing>
@@ -149,7 +149,7 @@ const Message = memo(function Message({
           ) : null}
         </div>
       )}
-      {actions ? <div className="ww-message-actions">{actions}</div> : null}
+      {actions ? <div className="dw-message-actions">{actions}</div> : null}
     </li>
   )
 }, sameProps)
@@ -269,10 +269,10 @@ export function Conversation({
   const tryAgain = useCallback((id: string) => retry.current?.(id), [])
 
   return (
-    <div {...rest} className={className ? `ww-conversation ${className}` : 'ww-conversation'}>
-      <ScrollArea label={label} className="ww-conversation-scroll">
+    <div {...rest} className={className ? `dw-conversation ${className}` : 'dw-conversation'}>
+      <ScrollArea label={label} className="dw-conversation-scroll">
         {onLoadOlder ? (
-          <Passing className="ww-conversation-older">
+          <Passing className="dw-conversation-older">
             <Button
               variant="quiet"
               run={onLoadOlder}
@@ -285,7 +285,7 @@ export function Conversation({
             </Button>
           </Passing>
         ) : null}
-        <ol ref={list} className="ww-conversation-list">
+        <ol ref={list} className="dw-conversation-list">
           {messages.map((message) => {
             const { state = 'done' } = message
             return (
@@ -301,7 +301,7 @@ export function Conversation({
             )
           })}
         </ol>
-        {messages.length === 0 ? <div className="ww-conversation-empty">{empty}</div> : null}
+        {messages.length === 0 ? <div className="dw-conversation-empty">{empty}</div> : null}
       </ScrollArea>
       <JumpButton
         shown={away}
@@ -313,7 +313,7 @@ export function Conversation({
       >
         {words.jump(unseen)}
       </JumpButton>
-      <div className="ww-hidden" aria-live="polite" aria-relevant="additions">
+      <div className="dw-hidden" aria-live="polite" aria-relevant="additions">
         {said.map(({ id, text }) => (
           <p key={id}>{text}</p>
         ))}

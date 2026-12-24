@@ -80,7 +80,7 @@ const Bars = memo(function Bars({ model, height }: { model: ChartModel; height: 
       return (
         <div
           key={`${series.key} ${model.keys[i]}`}
-          className="ww-chart-bar"
+          className="dw-chart-bar"
           data-below={y > zero || undefined}
           style={{
             left: `${(point[0] + each * (k - model.columns.length / 2)) * 100}%`,
@@ -89,7 +89,7 @@ const Bars = memo(function Bars({ model, height }: { model: ChartModel; height: 
             height: Math.abs(y - zero),
           }}
         >
-          <div className="ww-chart-mark" data-mark={markOf(k)} data-signal={series.signal} />
+          <div className="dw-chart-mark" data-mark={markOf(k)} data-signal={series.signal} />
         </div>
       )
     }),
@@ -160,7 +160,7 @@ function Swatch({ index, signal }: { index: number; signal: Signal }) {
   )
   usePlot(canvas, frame, { pad: 3, weight: WEIGHT })
   return (
-    <span className="ww-chart-swatch ww-chart-lines" aria-hidden="true">
+    <span className="dw-chart-swatch dw-chart-lines" aria-hidden="true">
       <canvas ref={canvas} />
     </span>
   )
@@ -279,13 +279,13 @@ export function Chart<Row extends object>({
     const word = wordOf(one)
     return (
       <>
-        <span className="ww-chart-name" title={one.label}>
+        <span className="dw-chart-name" title={one.label}>
           {one.label}
         </span>
         {word ? (
           <>
-            <span className="ww-hidden">: </span>
-            <span className="ww-chart-word" data-signal={one.signal}>
+            <span className="dw-hidden">: </span>
+            <span className="dw-chart-word" data-signal={one.signal}>
               {word}
             </span>
           </>
@@ -298,19 +298,19 @@ export function Chart<Row extends object>({
     <figure
       {...rest}
       ref={root}
-      className={className ? `ww-chart ${className}` : 'ww-chart'}
+      className={className ? `dw-chart ${className}` : 'dw-chart'}
       aria-labelledby={caption}
       aria-busy={loading || undefined}
       data-ends={ends || undefined}
     >
       <figcaption id={caption}>{label}</figcaption>
       {named && !ends && (!model.empty || waiting) ? (
-        <ul className="ww-chart-legend">
+        <ul className="dw-chart-legend">
           {model.columns.map((column, i) => (
             <li key={column.series.key}>
               {bars ? (
                 <span
-                  className="ww-chart-mark ww-chart-swatch"
+                  className="dw-chart-mark dw-chart-swatch"
                   data-mark={markOf(i)}
                   data-signal={column.series.signal}
                 />
@@ -323,8 +323,8 @@ export function Chart<Row extends object>({
         </ul>
       ) : null}
 
-      <div className="ww-chart-body">
-        <div className="ww-chart-y" aria-hidden="true">
+      <div className="dw-chart-body">
+        <div className="dw-chart-y" aria-hidden="true">
           {model.empty
             ? null
             : model.y.ticks.map((tick) => (
@@ -333,13 +333,13 @@ export function Chart<Row extends object>({
                 </span>
               ))}
         </div>
-        <div ref={plotBox} className="ww-chart-plot" style={{ height }}>
+        <div ref={plotBox} className="dw-chart-plot" style={{ height }}>
           {model.empty
             ? null
             : model.y.ticks.map((tick) => (
                 <div
                   key={tick}
-                  className="ww-chart-rule"
+                  className="dw-chart-rule"
                   data-zero={tick === 0 || undefined}
                   style={{ top: model.toY(tick) * height }}
                 />
@@ -352,7 +352,7 @@ export function Chart<Row extends object>({
                     if (element) areas.current.set(one.key, element)
                     else areas.current.delete(one.key)
                   }}
-                  className="ww-chart-area ww-fill"
+                  className="dw-chart-area dw-fill"
                   data-mark={markOf(i)}
                   data-signal={one.signal}
                 />
@@ -360,7 +360,7 @@ export function Chart<Row extends object>({
             : null}
           {bars && !model.empty ? <Bars model={model} height={height} /> : null}
           <span
-            className="ww-chart-lines"
+            className="dw-chart-lines"
             aria-hidden="true"
             style={{ inset: -PAD, right: -PAD - leadRoom }}
           >
@@ -371,7 +371,7 @@ export function Chart<Row extends object>({
             : thresholds?.map((limit) => (
                 <div
                   key={`${limit.label} ${limit.value}`}
-                  className="ww-chart-limit"
+                  className="dw-chart-limit"
                   data-signal={limit.signal}
                   style={{ top: model.toY(limit.value) * height }}
                 >
@@ -380,10 +380,10 @@ export function Chart<Row extends object>({
                   </span>
                 </div>
               ))}
-          {bars && loading ? <Wire className="ww-chart-busy" signal="busy" options={BUSY} /> : null}
+          {bars && loading ? <Wire className="dw-chart-busy" signal="busy" options={BUSY} /> : null}
           {model.empty ? (
             loading ? null : (
-              <div className="ww-chart-empty">
+              <div className="dw-chart-empty">
                 <Wire signal="open" options={OFF} />
                 {emptyText}
               </div>
@@ -401,7 +401,7 @@ export function Chart<Row extends object>({
           )}
         </div>
         {ends ? (
-          <ul className="ww-chart-ends">
+          <ul className="dw-chart-ends">
             {model.columns.map((column, i) => (
               <li key={column.series.key} style={{ top: labelYs[i] }}>
                 {name(column)}
@@ -409,7 +409,7 @@ export function Chart<Row extends object>({
             ))}
           </ul>
         ) : null}
-        <div className="ww-chart-x" aria-hidden="true">
+        <div className="dw-chart-x" aria-hidden="true">
           {ticksX.map(({ key, at, label: text }) => (
             <span key={key} style={{ left: `${at * 100}%` }}>
               {text}
@@ -418,7 +418,7 @@ export function Chart<Row extends object>({
         </div>
       </div>
 
-      <div className="ww-hidden ww-chart-data">
+      <div className="dw-hidden dw-chart-data">
         {tableModel && !tableModel.empty ? (
           <Data
             model={tableModel}
@@ -430,7 +430,7 @@ export function Chart<Row extends object>({
           />
         ) : null}
       </div>
-      <span role="status" className="ww-hidden">
+      <span role="status" className="dw-hidden">
         {loading ? loadingText : null}
       </span>
     </figure>

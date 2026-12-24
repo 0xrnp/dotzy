@@ -1,17 +1,17 @@
-@layer wirework {
-  .ww-scroll {
+@layer dotwork {
+  .dw-scroll {
     position: relative;
     display: flex;
     flex-direction: column;
     width: 100%;
     min-width: 0;
   }
-  .ww-scroll:has(> .ww-scroll-viewport:focus-visible) {
-    outline: 2px solid var(--ww-accent);
+  .dw-scroll:has(> .dw-scroll-viewport:focus-visible) {
+    outline: 2px solid var(--dw-accent);
     outline-offset: 2px;
   }
   /* Each edge fades only as far as there is more beyond it. */
-  .ww-scroll-viewport {
+  .dw-scroll-viewport {
     flex: 1;
     min-height: 0;
     outline: none;
@@ -32,31 +32,31 @@
       );
     mask-composite: intersect;
   }
-  .ww-scroll-bar {
+  .dw-scroll-bar {
     display: flex;
     touch-action: none;
   }
-  .ww-scroll-bar[data-orientation="vertical"] {
+  .dw-scroll-bar[data-orientation="vertical"] {
     justify-content: center;
     width: 8px;
   }
-  .ww-scroll-bar[data-orientation="horizontal"] {
+  .dw-scroll-bar[data-orientation="horizontal"] {
     flex-direction: column;
     justify-content: center;
     height: 8px;
   }
-  .ww-scroll-thumb {
-    border-radius: var(--ww-radius);
-    background: var(--ww-faint);
+  .dw-scroll-thumb {
+    border-radius: var(--dw-radius);
+    background: var(--dw-faint);
   }
-  .ww-scroll-bar[data-orientation="vertical"] > .ww-scroll-thumb {
+  .dw-scroll-bar[data-orientation="vertical"] > .dw-scroll-thumb {
     width: 3px;
   }
-  .ww-scroll-bar[data-orientation="horizontal"] > .ww-scroll-thumb {
+  .dw-scroll-bar[data-orientation="horizontal"] > .dw-scroll-thumb {
     height: 3px;
   }
   @media (forced-colors: active) {
-    .ww-scroll-thumb {
+    .dw-scroll-thumb {
       background: CanvasText;
     }
   }

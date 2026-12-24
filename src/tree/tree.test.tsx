@@ -130,7 +130,7 @@ describe('Tree', () => {
   it('opens by its arrow without selecting', async () => {
     const onSelect = vi.fn()
     render(tree({ onSelect }))
-    const arrow = item('Fruit').querySelector('.ww-tree-toggle')
+    const arrow = item('Fruit').querySelector('.dw-tree-toggle')
     if (arrow) await userEvent.click(arrow)
     expect(names()).toContain('Apple')
     expect(onSelect).not.toHaveBeenCalled()

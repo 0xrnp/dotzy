@@ -73,34 +73,34 @@ export function Drawer({
     >
       {trigger ? <Base.Trigger render={trigger} /> : null}
       <Base.Portal container={portal}>
-        <Base.Backdrop className="ww-drawer-backdrop" />
-        <Base.Viewport className="ww-drawer-viewport" data-side={side}>
+        <Base.Backdrop className="dw-drawer-backdrop" />
+        <Base.Viewport className="dw-drawer-viewport" data-side={side}>
           <Base.Popup
             {...rest}
-            className={className ? `ww-drawer ${className}` : 'ww-drawer'}
+            className={className ? `dw-drawer ${className}` : 'dw-drawer'}
             data-side={side}
           >
             {side === 'bottom' && dismissible ? (
-              <span className="ww-drawer-grip" aria-hidden="true" />
+              <span className="dw-drawer-grip" aria-hidden="true" />
             ) : null}
-            <Base.Title className="ww-drawer-title" data-closable={dismissible || undefined}>
+            <Base.Title className="dw-drawer-title" data-closable={dismissible || undefined}>
               {title}
             </Base.Title>
             {/* Content lets a mouse select text without starting a swipe. */}
-            <Base.Content className="ww-drawer-body" ref={reachScroll}>
+            <Base.Content className="dw-drawer-body" ref={reachScroll}>
               {description ? (
-                <Base.Description className="ww-drawer-description">{description}</Base.Description>
+                <Base.Description className="dw-drawer-description">{description}</Base.Description>
               ) : null}
               {children}
             </Base.Content>
             {footer ? (
-              <div className="ww-drawer-footer">
+              <div className="dw-drawer-footer">
                 {typeof footer === 'function' ? footer(close) : footer}
               </div>
             ) : null}
             {/* Last in the DOM, so focus starts on the content and not on this. */}
             {dismissible ? (
-              <Base.Close className="ww-drawer-close" aria-label={closeLabel}>
+              <Base.Close className="dw-drawer-close" aria-label={closeLabel}>
                 <Icon name="close" />
               </Base.Close>
             ) : null}

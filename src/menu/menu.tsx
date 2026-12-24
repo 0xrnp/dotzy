@@ -64,13 +64,13 @@ export function Menu({
       <Base.Trigger render={trigger} />
       <Base.Portal container={portal}>
         <Base.Positioner
-          className="ww-menu-positioner"
+          className="dw-menu-positioner"
           side={side}
           align={align}
           sideOffset={8}
           collisionPadding={8}
         >
-          <Base.Popup {...rest} className={className ? `ww-menu ${className}` : 'ww-menu'}>
+          <Base.Popup {...rest} className={className ? `dw-menu ${className}` : 'dw-menu'}>
             {menuItems(items, emptyText, portal)}
           </Base.Popup>
         </Base.Positioner>

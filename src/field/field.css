@@ -1,71 +1,71 @@
-@layer wirework {
-  .ww-field {
+@layer dotwork {
+  .dw-field {
     display: flex;
     flex-direction: column;
     width: 100%;
     min-width: 0;
   }
-  .ww-field-head {
+  .dw-field-head {
     display: flex;
     gap: 12px;
     justify-content: space-between;
     align-items: baseline;
   }
-  .ww-field-label {
-    font-weight: var(--ww-weight-strong);
+  .dw-field-label {
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-field-required,
-  .ww-field-description {
-    color: var(--ww-quiet);
+  .dw-field-required,
+  .dw-field-description {
+    color: var(--dw-quiet);
     font-size: 0.875em;
   }
   /* The wire under it is the focus mark. */
-  .ww-field-input {
+  .dw-field-input {
     box-sizing: border-box;
     width: 100%;
-    min-height: var(--ww-control);
+    min-height: var(--dw-control);
     padding: 6px 0;
     border: 0;
     outline: none;
     background: none;
-    color: var(--ww-ink);
+    color: var(--dw-ink);
     font: inherit;
     font-variation-settings: inherit;
   }
-  textarea.ww-field-input {
+  textarea.dw-field-input {
     resize: vertical;
   }
-  .ww-field-input::placeholder {
-    color: var(--ww-faint);
+  .dw-field-input::placeholder {
+    color: var(--dw-faint);
   }
-  .ww-field-input:disabled {
-    color: var(--ww-quiet);
+  .dw-field-input:disabled {
+    color: var(--dw-quiet);
     cursor: not-allowed;
   }
-  .ww-field > .ww-field-wire {
+  .dw-field > .dw-field-wire {
     height: 14px;
   }
-  .ww-field[data-disabled] .ww-field-wire {
+  .dw-field[data-disabled] .dw-field-wire {
     opacity: 0.45;
   }
-  .ww-field-messages {
+  .dw-field-messages {
     display: grid;
     min-height: 1.55em;
     overflow-wrap: anywhere;
   }
-  .ww-field-messages > * {
+  .dw-field-messages > * {
     grid-area: 1 / 1;
     min-width: 0;
   }
-  .ww-field-description[data-replaced] {
+  .dw-field-description[data-replaced] {
     visibility: hidden;
   }
-  .ww-field-error {
-    color: var(--ww-strain);
+  .dw-field-error {
+    color: var(--dw-strain);
     font-size: 0.875em;
   }
   @media (forced-colors: active) {
-    .ww-field-input:focus-visible {
+    .dw-field-input:focus-visible {
       outline: 2px solid;
     }
   }

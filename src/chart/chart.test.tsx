@@ -137,7 +137,7 @@ describe('Chart', () => {
     const { container } = render(
       chart({ kind: 'bar', data: [{ day: new Date(2026, 4, 1), hits: 0, misses: null }] }),
     )
-    expect(container.querySelectorAll('.ww-chart-bar')).toHaveLength(1)
+    expect(container.querySelectorAll('.dw-chart-bar')).toHaveLength(1)
   })
 
   it('names a threshold and its value', () => {

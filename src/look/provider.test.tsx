@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { useLook, Wirework } from './provider'
+import { Dotwork, useLook } from './provider'
 
 const Probe = () => {
   const { look, motion, portal } = useLook()
@@ -9,35 +9,35 @@ const Probe = () => {
 
 afterEach(() => vi.restoreAllMocks())
 
-describe('Wirework', () => {
+describe('Dotwork', () => {
   it('gives components a look, calm motion and a portal inside the theme', () => {
     render(
-      <Wirework>
+      <Dotwork>
         <Probe />
-      </Wirework>,
+      </Dotwork>,
     )
-    expect(screen.getByRole('status').textContent).toBe('wire calm portal')
+    expect(screen.getByRole('status').textContent).toBe('dot calm portal')
   })
 
   it('turns custom colours into variables', () => {
-    render(<Wirework data-testid="root" theme={{ hot: 'oklch(0.6 0.2 30)' }} />)
+    render(<Dotwork data-testid="root" theme={{ hot: 'oklch(0.6 0.2 30)' }} />)
     const root = screen.getByTestId('root')
-    expect(root.style.getPropertyValue('--ww-hot')).toBe('oklch(0.6 0.2 30)')
-    expect(root.dataset.wwTheme).toBe('ink')
+    expect(root.style.getPropertyValue('--dw-hot')).toBe('oklch(0.6 0.2 30)')
+    expect(root.dataset.dwTheme).toBe('ink')
   })
 
   it('says which side of the theme to use, and follows the system by default', () => {
     render(
       <>
-        <Wirework data-testid="own" theme="catppuccin" />
-        <Wirework data-testid="light" theme="nord" mode="light" />
+        <Dotwork data-testid="own" theme="catppuccin" />
+        <Dotwork data-testid="light" theme="nord" mode="light" />
       </>,
     )
     expect(screen.getByTestId('own').dataset).toMatchObject({
-      wwTheme: 'catppuccin',
-      wwMode: 'system',
+      dwTheme: 'catppuccin',
+      dwMode: 'system',
     })
-    expect(screen.getByTestId('light').dataset.wwMode).toBe('light')
+    expect(screen.getByTestId('light').dataset.dwMode).toBe('light')
   })
 
   it('lets reduced motion win over the motion prop', () => {
@@ -46,9 +46,9 @@ describe('Wirework', () => {
       Object.assign(real(q), { matches: true }),
     )
     render(
-      <Wirework motion="lively">
+      <Dotwork motion="lively">
         <Probe />
-      </Wirework>,
+      </Dotwork>,
     )
     expect(screen.getByRole('status').textContent).toContain('off')
   })

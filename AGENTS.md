@@ -1,4 +1,4 @@
-# Wirework
+# Dotwork
 
 React component library. One behaviour per component, many looks.
 Read `src/button/` before writing a component: it is the pattern to copy.
@@ -39,15 +39,15 @@ control after one complaint about a dropdown, and had to be taken back.
    and never check which look or theme is active.
 3. Wires are hidden from assistive technology. The same state must be in text or
    ARIA as well.
-4. Colours, font, radius and control height come from `--ww-*` variables. No raw
-   colours. `--ww-hot` and `--ww-strain` mean damage, an error or a wrong answer,
+4. Colours, font, radius and control height come from `--dw-*` variables. No raw
+   colours. `--dw-hot` and `--dw-strain` mean damage, an error or a wrong answer,
    never decoration.
-5. Movement uses the named presets in `src/look/tokens.css`: `--ww-move-snap`,
+5. Movement uses the named presets in `src/look/tokens.css`: `--dw-move-snap`,
    `settle`, `reflow`, `glide`, `pop`. They are 0s when motion is off, so add no
-   reduced-motion rule for transitions. Filled areas use the `ww-fill` class.
+   reduced-motion rule for transitions. Filled areas use the `dw-fill` class.
    Signs are `<Icon>` from `src/look/icon.tsx` and chosen marks are `<Dots>` from
-   `src/look/dots.tsx`, never typed characters. What floats has a `--ww-edge` border.
-6. All CSS goes in `@layer wirework`, with class names starting `ww-`.
+   `src/look/dots.tsx`, never typed characters. What floats has a `--dw-edge` border.
+6. All CSS goes in `@layer dotwork`, with class names starting `dw-`.
 7. Popups render into `useLook().portal`, or they lose the look and theme.
 8. Accept `className` and pass other props through. Show focus. Targets are at
    least 24px. Text contrast is at least 4.5:1.

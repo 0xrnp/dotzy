@@ -1,5 +1,5 @@
-@layer wirework {
-  .ww-prompt {
+@layer dotwork {
+  .dw-prompt {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -8,27 +8,27 @@
     padding: 0;
     border: 0;
   }
-  .ww-prompt-grow {
+  .dw-prompt-grow {
     display: grid;
     max-height: 40vh;
     line-height: 1.5;
   }
-  .ww-prompt-grow::after {
+  .dw-prompt-grow::after {
     /* The space gives a last empty line its height. */
     content: attr(data-value) " ";
     visibility: hidden;
     overflow: hidden;
   }
-  .ww-prompt-grow::after,
-  .ww-prompt-text {
+  .dw-prompt-grow::after,
+  .dw-prompt-text {
     grid-area: 1 / 1;
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
-    min-height: var(--ww-control);
+    min-height: var(--dw-control);
     max-height: 40vh;
     margin: 0;
-    padding: calc((var(--ww-control) - 1.5em) / 2) 0;
+    padding: calc((var(--dw-control) - 1.5em) / 2) 0;
     border: 0;
     font: inherit;
     font-variation-settings: inherit;
@@ -36,31 +36,31 @@
     overflow-wrap: anywhere;
   }
   /* The wire under it is the focus mark. */
-  .ww-prompt-text {
+  .dw-prompt-text {
     height: 100%;
     outline: none;
     background: none;
-    color: var(--ww-ink);
+    color: var(--dw-ink);
     resize: none;
     scrollbar-width: thin;
   }
-  .ww-prompt-text::placeholder {
-    color: var(--ww-quiet);
+  .dw-prompt-text::placeholder {
+    color: var(--dw-quiet);
   }
-  .ww-prompt-text:read-only {
-    color: var(--ww-quiet);
+  .dw-prompt-text:read-only {
+    color: var(--dw-quiet);
   }
-  .ww-prompt-text:disabled {
-    color: var(--ww-quiet);
+  .dw-prompt-text:disabled {
+    color: var(--dw-quiet);
     cursor: not-allowed;
   }
-  .ww-prompt > .ww-prompt-wire {
+  .dw-prompt > .dw-prompt-wire {
     height: 16px;
   }
-  .ww-prompt[data-disabled] > .ww-prompt-wire {
+  .dw-prompt[data-disabled] > .dw-prompt-wire {
     opacity: 0.45;
   }
-  .ww-prompt-bar {
+  .dw-prompt-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 16px;
@@ -68,33 +68,33 @@
     align-items: center;
     margin-top: 6px;
   }
-  .ww-prompt-actions,
-  .ww-prompt-end {
+  .dw-prompt-actions,
+  .dw-prompt-end {
     display: flex;
     flex-wrap: wrap;
     gap: 0 16px;
     align-items: center;
     min-width: 0;
   }
-  .ww-prompt-end {
+  .dw-prompt-end {
     margin-left: auto;
   }
-  .ww-prompt-send {
+  .dw-prompt-send {
     min-width: 92px;
   }
-  .ww-prompt-note {
-    color: var(--ww-quiet);
+  .dw-prompt-note {
+    color: var(--dw-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
-  .ww-prompt-note[data-over] {
-    color: var(--ww-strain);
+  .dw-prompt-note[data-over] {
+    color: var(--dw-strain);
   }
-  .ww-prompt-failed {
-    color: var(--ww-hot);
+  .dw-prompt-failed {
+    color: var(--dw-hot);
     font-size: 0.875em;
   }
-  .ww-prompt-files {
+  .dw-prompt-files {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 16px;
@@ -103,7 +103,7 @@
     list-style: none;
     font-size: 0.875em;
   }
-  .ww-prompt-files > li {
+  .dw-prompt-files > li {
     display: grid;
     grid-template-columns: minmax(0, auto) auto auto;
     column-gap: 8px;
@@ -111,23 +111,23 @@
     min-width: 0;
     max-width: 100%;
   }
-  .ww-prompt-file-name {
+  .dw-prompt-file-name {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .ww-prompt-file-state {
-    color: var(--ww-quiet);
+  .dw-prompt-file-state {
+    color: var(--dw-quiet);
   }
-  .ww-prompt-files > [data-state="failed"] > .ww-prompt-file-state {
-    color: var(--ww-hot);
+  .dw-prompt-files > [data-state="failed"] > .dw-prompt-file-state {
+    color: var(--dw-hot);
   }
-  .ww-prompt-files button {
+  .dw-prompt-files button {
     min-width: 28px;
     min-height: 28px;
     padding: 0;
     border: 0;
-    border-radius: var(--ww-radius);
+    border-radius: var(--dw-radius);
     background: none;
     color: inherit;
     font: inherit;
@@ -135,11 +135,11 @@
     display: grid;
     place-items: center;
   }
-  .ww-prompt-files button:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-prompt-files button:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -2px;
   }
-  .ww-prompt-files > li > .ww-prompt-file-wire {
+  .dw-prompt-files > li > .dw-prompt-file-wire {
     grid-column: 1 / -1;
     /* Takes the width of the row without having a say in it. */
     width: 0;
@@ -147,7 +147,7 @@
     height: 10px;
   }
   @media (forced-colors: active) {
-    .ww-prompt-text:focus-visible {
+    .dw-prompt-text:focus-visible {
       outline: 2px solid;
     }
   }

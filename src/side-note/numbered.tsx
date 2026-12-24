@@ -92,7 +92,7 @@ export function NumberedList<Item extends { id: string }>({
               {places.map((key, place) => (
                 <a
                   key={key}
-                  className="ww-back"
+                  className="dw-back"
                   href={`#${anchorId(list.prefix, item.id, place)}`}
                   aria-label={backLabel(i + 1, place + 1)}
                 >

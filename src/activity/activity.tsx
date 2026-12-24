@@ -70,9 +70,9 @@ const Days = memo(function Days({ year, perRow }: { year: Year; perRow: number }
     return (
       <span
         key={date}
-        className="ww-activity-day"
+        className="dw-activity-day"
         data-level={level}
-        style={{ '--ww-row': row, '--ww-column': column, '--ww-day': day } as CSSProperties}
+        style={{ '--dw-row': row, '--dw-column': column, '--dw-day': day } as CSSProperties}
       />
     )
   })
@@ -172,34 +172,34 @@ export function Activity({
   return (
     <figure
       {...rest}
-      className={className ? `ww-activity ${className}` : 'ww-activity'}
+      className={className ? `dw-activity ${className}` : 'dw-activity'}
       aria-labelledby={`${id}-label`}
     >
       <figcaption>
-        <span id={`${id}-label`} className="ww-activity-label">
+        <span id={`${id}-label`} className="dw-activity-label">
           {label}
         </span>
-        <span className="ww-activity-total">{totalText(totals)}</span>
+        <span className="dw-activity-total">{totalText(totals)}</span>
       </figcaption>
 
-      <div ref={box} className="ww-activity-box">
+      <div ref={box} className="dw-activity-box">
         <div
-          className="ww-activity-year"
+          className="dw-activity-year"
           style={
             {
-              '--ww-size': `${size}px`,
-              '--ww-columns': perRow,
-              '--ww-rows': rows,
-              '--ww-side': `${SIDE}px`,
+              '--dw-size': `${size}px`,
+              '--dw-columns': perRow,
+              '--dw-rows': rows,
+              '--dw-side': `${SIDE}px`,
             } as CSSProperties
           }
         >
-          <span className="ww-activity-names" aria-hidden="true">
+          <span className="dw-activity-names" aria-hidden="true">
             {weekdays.map(({ row, day, text }) => (
               <span
                 key={`${row} ${day}`}
-                className="ww-activity-weekday"
-                style={{ '--ww-row': row, '--ww-day': day } as CSSProperties}
+                className="dw-activity-weekday"
+                style={{ '--dw-row': row, '--dw-day': day } as CSSProperties}
               >
                 {text}
               </span>
@@ -207,8 +207,8 @@ export function Activity({
             {names.map(({ key, row, column, text }) => (
               <span
                 key={key}
-                className="ww-activity-month"
-                style={{ '--ww-row': row, '--ww-column': column } as CSSProperties}
+                className="dw-activity-month"
+                style={{ '--dw-row': row, '--dw-column': column } as CSSProperties}
               >
                 {text}
               </span>
@@ -216,7 +216,7 @@ export function Activity({
           </span>
           {/* A label, because a press anywhere in it is a press on the input. */}
           <label
-            className="ww-activity-days"
+            className="dw-activity-days"
             onPointerMove={point}
             onPointerDown={point}
             onPointerLeave={(event) => {
@@ -231,7 +231,7 @@ export function Activity({
           >
             <input
               type="range"
-              className="ww-activity-input"
+              className="dw-activity-input"
               min={0}
               max={last}
               step={1}
@@ -247,12 +247,12 @@ export function Activity({
               <Days year={year} perRow={perRow} />
               {spot ? (
                 <span
-                  className="ww-activity-cursor"
+                  className="dw-activity-cursor"
                   style={
                     {
-                      '--ww-row': spot.row,
-                      '--ww-column': spot.column,
-                      '--ww-day': spot.day,
+                      '--dw-row': spot.row,
+                      '--dw-column': spot.column,
+                      '--dw-day': spot.day,
                     } as CSSProperties
                   }
                 />
@@ -262,8 +262,8 @@ export function Activity({
         </div>
       </div>
 
-      <div className="ww-activity-foot" aria-hidden="true">
-        <span className="ww-activity-reading">
+      <div className="dw-activity-foot" aria-hidden="true">
+        <span className="dw-activity-reading">
           {at !== null && shown
             ? read(shown)
             : totals.busiest
@@ -273,16 +273,16 @@ export function Activity({
                 )
               : null}
         </span>
-        <span className="ww-activity-scale">
+        <span className="dw-activity-scale">
           {words.less}
           {[0, 1, 2, 3, 4].map((level) => (
-            <span key={level} className="ww-activity-day" data-level={level} />
+            <span key={level} className="dw-activity-day" data-level={level} />
           ))}
           {words.more}
         </span>
       </div>
 
-      <div className="ww-hidden">
+      <div className="dw-hidden">
         <table>
           <caption>{label}</caption>
           <thead>

@@ -1,79 +1,79 @@
-@layer wirework {
-  .ww-drawer-backdrop {
+@layer dotwork {
+  .dw-drawer-backdrop {
     position: fixed;
     inset: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--ww-ground) 78%, transparent);
+    background: color-mix(in srgb, var(--dw-ground) 78%, transparent);
     opacity: calc(1 - var(--drawer-swipe-progress, 0));
-    transition: opacity var(--ww-move-glide);
+    transition: opacity var(--dw-move-glide);
   }
-  .ww-drawer-viewport {
+  .dw-drawer-viewport {
     position: fixed;
     inset: 0;
     z-index: 50;
     display: flex;
   }
-  .ww-drawer-viewport[data-side="right"] {
+  .dw-drawer-viewport[data-side="right"] {
     justify-content: flex-end;
   }
-  .ww-drawer-viewport[data-side="top"] {
+  .dw-drawer-viewport[data-side="top"] {
     flex-direction: column;
     justify-content: flex-start;
   }
-  .ww-drawer-viewport[data-side="bottom"] {
+  .dw-drawer-viewport[data-side="bottom"] {
     flex-direction: column;
     justify-content: flex-end;
   }
-  .ww-drawer {
+  .dw-drawer {
     position: relative;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    border: 0 solid var(--ww-line);
-    background: var(--ww-raised);
-    color: var(--ww-ink);
+    border: 0 solid var(--dw-line);
+    background: var(--dw-raised);
+    color: var(--dw-ink);
     overflow-wrap: anywhere;
     outline: 0;
     transform: translate(var(--drawer-swipe-movement-x, 0px), var(--drawer-swipe-movement-y, 0px));
-    transition: transform var(--ww-move-glide);
+    transition: transform var(--dw-move-glide);
   }
-  .ww-drawer[data-side="left"],
-  .ww-drawer[data-side="right"] {
+  .dw-drawer[data-side="left"],
+  .dw-drawer[data-side="right"] {
     width: min(420px, 100% - 40px);
     height: 100%;
   }
-  .ww-drawer[data-side="left"] {
+  .dw-drawer[data-side="left"] {
     border-right-width: 1px;
-    border-radius: 0 var(--ww-radius) var(--ww-radius) 0;
+    border-radius: 0 var(--dw-radius) var(--dw-radius) 0;
   }
-  .ww-drawer[data-side="right"] {
+  .dw-drawer[data-side="right"] {
     border-left-width: 1px;
-    border-radius: var(--ww-radius) 0 0 var(--ww-radius);
+    border-radius: var(--dw-radius) 0 0 var(--dw-radius);
   }
-  .ww-drawer[data-side="top"],
-  .ww-drawer[data-side="bottom"] {
+  .dw-drawer[data-side="top"],
+  .dw-drawer[data-side="bottom"] {
     width: 100%;
     max-height: calc(100dvh - 48px);
   }
-  .ww-drawer[data-side="top"] {
+  .dw-drawer[data-side="top"] {
     border-bottom-width: 1px;
-    border-radius: 0 0 var(--ww-radius) var(--ww-radius);
+    border-radius: 0 0 var(--dw-radius) var(--dw-radius);
   }
-  .ww-drawer[data-side="bottom"] {
+  .dw-drawer[data-side="bottom"] {
     padding-bottom: env(safe-area-inset-bottom, 0px);
     border-top-width: 1px;
-    border-radius: var(--ww-radius) var(--ww-radius) 0 0;
+    border-radius: var(--dw-radius) var(--dw-radius) 0 0;
   }
-  .ww-drawer:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-drawer:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -4px;
   }
-  .ww-drawer[data-swiping] {
+  .dw-drawer[data-swiping] {
     user-select: none;
     transition: none;
   }
-  .ww-drawer[data-starting-style],
-  .ww-drawer[data-ending-style] {
+  .dw-drawer[data-starting-style],
+  .dw-drawer[data-ending-style] {
     &[data-side="left"] {
       transform: translateX(-100%);
     }
@@ -87,54 +87,54 @@
       transform: translateY(100%);
     }
   }
-  .ww-drawer-backdrop[data-starting-style],
-  .ww-drawer-backdrop[data-ending-style] {
+  .dw-drawer-backdrop[data-starting-style],
+  .dw-drawer-backdrop[data-ending-style] {
     opacity: 0;
   }
-  .ww-drawer-grip {
+  .dw-drawer-grip {
     align-self: center;
     flex: none;
     width: 40px;
     height: 4px;
     margin-top: 8px;
-    border-radius: var(--ww-radius);
-    background: var(--ww-line);
+    border-radius: var(--dw-radius);
+    background: var(--dw-line);
   }
-  .ww-drawer-title {
+  .dw-drawer-title {
     margin: 0;
     padding: 20px 24px 8px;
     font-size: 1.2em;
-    font-weight: var(--ww-weight-strong);
+    font-weight: var(--dw-weight-strong);
     line-height: 1.3;
   }
-  .ww-drawer-title[data-closable] {
+  .dw-drawer-title[data-closable] {
     padding-right: 56px;
   }
   /* The only part that gives way. The padding keeps focus outlines from being cut off. */
-  .ww-drawer-body {
+  .dw-drawer-body {
     flex: 1 1 auto;
     min-height: 0;
     padding: 6px 24px 14px;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  .ww-drawer-body:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-drawer-body:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -2px;
   }
-  .ww-drawer-description {
+  .dw-drawer-description {
     margin: 0 0 12px;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
   }
-  .ww-drawer-footer {
+  .dw-drawer-footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 4px 20px;
     padding: 14px 24px 4px;
-    border-top: 1px solid var(--ww-line);
+    border-top: 1px solid var(--dw-line);
   }
-  .ww-drawer-close {
+  .dw-drawer-close {
     position: absolute;
     top: 14px;
     right: 14px;
@@ -144,16 +144,16 @@
     height: 32px;
     padding: 0;
     border: 0;
-    border-radius: var(--ww-radius);
+    border-radius: var(--dw-radius);
     background: none;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font: inherit;
     cursor: pointer;
   }
-  .ww-drawer-close:hover {
-    color: var(--ww-ink);
+  .dw-drawer-close:hover {
+    color: var(--dw-ink);
   }
-  .ww-drawer-close:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-drawer-close:focus-visible {
+    outline: 2px solid var(--dw-accent);
   }
 }

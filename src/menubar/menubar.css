@@ -1,40 +1,40 @@
-@layer wirework {
-  .ww-menubar {
+@layer dotwork {
+  .dw-menubar {
     display: flex;
     flex-wrap: wrap;
     max-width: 100%;
   }
-  .ww-menubar-trigger {
+  .dw-menubar-trigger {
     position: relative;
     min-width: 32px;
-    min-height: var(--ww-control);
+    min-height: var(--dw-control);
     padding: 0 12px 6px;
     border: 0;
-    border-radius: var(--ww-radius);
+    border-radius: var(--dw-radius);
     background: none;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font: inherit;
     font-variation-settings: inherit;
     cursor: pointer;
     user-select: none;
   }
-  .ww-menubar-trigger:hover,
-  .ww-menubar-trigger[data-popup-open] {
-    color: var(--ww-ink);
+  .dw-menubar-trigger:hover,
+  .dw-menubar-trigger[data-popup-open] {
+    color: var(--dw-ink);
   }
-  .ww-menubar-trigger[data-popup-open] {
-    background: var(--ww-line);
+  .dw-menubar-trigger[data-popup-open] {
+    background: var(--dw-line);
   }
-  .ww-menubar-trigger:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-menubar-trigger:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -2px;
   }
-  .ww-menubar-trigger[data-disabled],
-  .ww-menubar-trigger:disabled {
-    color: var(--ww-faint);
+  .dw-menubar-trigger[data-disabled],
+  .dw-menubar-trigger:disabled {
+    color: var(--dw-faint);
     cursor: not-allowed;
   }
-  .ww-menubar-wire.ww-wire {
+  .dw-menubar-wire.dw-wire {
     position: absolute;
     bottom: 0;
     left: 0;

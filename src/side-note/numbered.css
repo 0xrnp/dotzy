@@ -1,24 +1,24 @@
-@layer wirework {
-  .ww-mark {
+@layer dotwork {
+  .dw-mark {
     line-height: 0;
     font-size: 0.75em;
     vertical-align: super;
   }
-  .ww-mark a {
+  .dw-mark a {
     display: inline-block;
     min-width: 1em;
     padding-inline: 1px;
-    color: var(--ww-accent);
+    color: var(--dw-accent);
     line-height: 1.6;
     text-align: center;
     text-decoration: none;
     position: relative;
   }
-  .ww-mark a:hover {
+  .dw-mark a:hover {
     text-decoration: underline;
   }
   /* A target of at least 24px that takes no room in the line. */
-  .ww-mark a::after {
+  .dw-mark a::after {
     content: "";
     position: absolute;
     inset: 50% auto auto 50%;
@@ -26,46 +26,46 @@
     height: 24px;
     transform: translate(-50%, -50%);
   }
-  .ww-back {
+  .dw-back {
     display: inline-block;
     min-width: 24px;
     min-height: 24px;
-    color: var(--ww-accent);
+    color: var(--dw-accent);
     text-align: center;
     text-decoration: none;
   }
-  .ww-mark a:focus-visible,
-  .ww-back:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-mark a:focus-visible,
+  .dw-back:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: 1px;
   }
-  .ww-mark-missing {
-    color: var(--ww-strain);
+  .dw-mark-missing {
+    color: var(--dw-strain);
   }
-  .ww-notes-list {
+  .dw-notes-list {
     margin-top: 2.5em;
     padding-top: 0.5em;
-    border-top: 1px solid var(--ww-line);
-    font-family: var(--ww-font-prose, var(--ww-font));
-    font-variation-settings: var(--ww-font-prose-settings, normal);
+    border-top: 1px solid var(--dw-line);
+    font-family: var(--dw-font-prose, var(--dw-font));
+    font-variation-settings: var(--dw-font-prose-settings, normal);
     font-size: 0.875em;
     overflow-wrap: anywhere;
   }
-  .ww-notes-list ol {
+  .dw-notes-list ol {
     padding-inline-start: 2em;
   }
-  .ww-notes-list li {
+  .dw-notes-list li {
     margin-block: 0.5em;
     scroll-margin-top: 16px;
   }
-  .ww-notes-list li:target {
-    border-radius: var(--ww-radius);
-    background: var(--ww-raised);
-    outline: 1px solid var(--ww-accent);
+  .dw-notes-list li:target {
+    border-radius: var(--dw-radius);
+    background: var(--dw-raised);
+    outline: 1px solid var(--dw-accent);
     outline-offset: 4px;
   }
   @media print {
-    .ww-back {
+    .dw-back {
       display: none;
     }
   }

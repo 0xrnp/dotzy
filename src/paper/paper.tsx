@@ -87,30 +87,30 @@ export function PaperBreakdown({
     .join(' · ')
 
   return (
-    <section {...rest} className={className ? `ww-paper ${className}` : 'ww-paper'}>
-      {notice ? <p className="ww-paper-notice">{notice}</p> : null}
-      <Title className="ww-paper-title">{url ? <a href={url}>{title}</a> : title}</Title>
-      {by ? <p className="ww-paper-by">{by}</p> : null}
+    <section {...rest} className={className ? `dw-paper ${className}` : 'dw-paper'}>
+      {notice ? <p className="dw-paper-notice">{notice}</p> : null}
+      <Title className="dw-paper-title">{url ? <a href={url}>{title}</a> : title}</Title>
+      {by ? <p className="dw-paper-by">{by}</p> : null}
       {inOneSentence ? (
-        <div className="ww-paper-mine">
+        <div className="dw-paper-mine">
           <Part>{words.inOneSentence}</Part>
           <p>{inOneSentence}</p>
         </div>
       ) : null}
       <Part>{words.claims}</Part>
-      {claims.length === 0 ? <p className="ww-paper-by">{words.empty}</p> : null}
-      <ol className="ww-paper-claims">
+      {claims.length === 0 ? <p className="dw-paper-by">{words.empty}</p> : null}
+      <ol className="dw-paper-claims">
         {claims.map((each) => (
           <li key={each.claim}>
-            <dl className="ww-paper-theirs">
+            <dl className="dw-paper-theirs">
               <dt>{words.claim}</dt>
-              <dd className="ww-paper-claim">{each.claim}</dd>
+              <dd className="dw-paper-claim">{each.claim}</dd>
               <dt>{words.evidence}</dt>
               <dd>{each.evidence}</dd>
             </dl>
-            <dl className="ww-paper-mine" data-confidence={each.confidence}>
+            <dl className="dw-paper-mine" data-confidence={each.confidence}>
               <dt>{words.confidence}</dt>
-              <dd className="ww-paper-confidence">{words[each.confidence]}</dd>
+              <dd className="dw-paper-confidence">{words[each.confidence]}</dd>
               {each.myNote ? (
                 <>
                   <dt>{words.note}</dt>
@@ -128,7 +128,7 @@ export function PaperBreakdown({
         ] as const
       ).map(([heading, lines]) =>
         lines.length > 0 ? (
-          <div key={heading} className="ww-paper-mine">
+          <div key={heading} className="dw-paper-mine">
             <Part>{heading}</Part>
             <ul>
               {lines.map((line) => (

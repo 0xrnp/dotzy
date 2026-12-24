@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Demo } from '../../site/demo'
 import { ContextMenu } from '.'
 
-const box = { padding: '28px 20px', border: '1px dashed var(--ww-line)', width: '100%' }
+const box = { padding: '28px 20px', border: '1px dashed var(--dw-line)', width: '100%' }
 
 function ContextMenuDemo() {
   const [last, setLast] = useState('nothing yet')

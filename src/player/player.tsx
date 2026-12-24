@@ -115,23 +115,23 @@ function Controls({
   }
 
   return (
-    <div {...rest} ref={ref} className={className ? `ww-player ${className}` : 'ww-player'}>
+    <div {...rest} ref={ref} className={className ? `dw-player ${className}` : 'dw-player'}>
       <StepContext value={step}>
         {typeof children === 'function' ? children(step) : children}
       </StepContext>
-      <div className="ww-player-words">
-        <p role="status" className="ww-player-caption">
+      <div className="dw-player-words">
+        <p role="status" className="dw-player-caption">
           <Caption>{caption}</Caption>
         </p>
         {/* Holds the height of the longest text, so the controls stay under the pointer. */}
-        <p className="ww-player-caption" aria-hidden="true" data-room="">
+        <p className="dw-player-caption" aria-hidden="true" data-room="">
           <Caption>{longest}</Caption>
         </p>
       </div>
-      <fieldset className="ww-player-controls" aria-label={label} onKeyDown={onKeyDown}>
-        <div className="ww-player-buttons">
+      <fieldset className="dw-player-controls" aria-label={label} onKeyDown={onKeyDown}>
+        <div className="dw-player-buttons">
           <Button
-            className="ww-player-button"
+            className="dw-player-button"
             aria-label={words.back}
             disabled={step === 0}
             focusableWhenDisabled
@@ -140,7 +140,7 @@ function Controls({
             <Shape name="back" />
           </Button>
           <Button
-            className="ww-player-button"
+            className="dw-player-button"
             data-main=""
             aria-label={playing ? words.pause : words.play}
             disabled={length < 2}
@@ -150,7 +150,7 @@ function Controls({
             <Shape name={playing ? 'pause' : 'play'} />
           </Button>
           <Button
-            className="ww-player-button"
+            className="dw-player-button"
             aria-label={words.next}
             disabled={step >= last}
             focusableWhenDisabled
@@ -160,31 +160,31 @@ function Controls({
           </Button>
         </div>
         <Slider.Root<number>
-          className="ww-player-bar"
+          className="dw-player-bar"
           min={0}
           max={Math.max(1, last)}
           value={step}
           disabled={length < 2}
           onValueChange={player.goTo}
         >
-          <Slider.Label className="ww-hidden">{words.step}</Slider.Label>
-          <Slider.Control className="ww-player-control">
-            <Slider.Track className="ww-player-track">
+          <Slider.Label className="dw-hidden">{words.step}</Slider.Label>
+          <Slider.Control className="dw-player-control">
+            <Slider.Track className="dw-player-track">
               <Wire
-                className="ww-player-wire"
+                className="dw-player-wire"
                 value={last > 0 ? step / last : 0}
                 rate={AT_ONCE}
                 options={WIRE}
               />
-              <Slider.Thumb className="ww-player-thumb" getAriaValueText={() => place} />
+              <Slider.Thumb className="dw-player-thumb" getAriaValueText={() => place} />
             </Slider.Track>
           </Slider.Control>
-          <span className="ww-player-place" aria-hidden="true">
+          <span className="dw-player-place" aria-hidden="true">
             {place}
           </span>
         </Slider.Root>
         <Button
-          className="ww-player-button"
+          className="dw-player-button"
           data-text=""
           aria-label={`${words.speed} ${speed}×`}
           onClick={() => player.setSpeed(SPEEDS.find((one) => one > speed) ?? SPEEDS[0] ?? 1)}

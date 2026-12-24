@@ -67,12 +67,12 @@ export function Command({
   return (
     <Dialog.Root open={open} onOpenChange={(next) => setOpen(next)}>
       <Dialog.Portal container={portal}>
-        <Dialog.Backdrop className="ww-command-backdrop" />
+        <Dialog.Backdrop className="dw-command-backdrop" />
         <Dialog.Popup
           initialFocus={input}
           aria-label={label}
           {...rest}
-          className={className ? `ww-command ${className}` : 'ww-command'}
+          className={className ? `dw-command ${className}` : 'dw-command'}
         >
           <Menu
             items={items}
@@ -86,7 +86,7 @@ export function Command({
               void item.onSelect()
             }}
           />
-          <Dialog.Close className="ww-command-close">{closeLabel}</Dialog.Close>
+          <Dialog.Close className="dw-command-close">{closeLabel}</Dialog.Close>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
@@ -125,27 +125,27 @@ function Menu({ items, input, label, placeholder, emptyText, resultsText, onRun 
     >
       <Autocomplete.Input
         ref={input}
-        className="ww-command-input"
+        className="dw-command-input"
         aria-label={label}
         placeholder={placeholder}
       />
       <Wire
-        className="ww-command-wire"
+        className="dw-command-wire"
         signal={count ? 'idle' : 'open'}
         value={count ? 1 : undefined}
         options={WIRE}
       />
-      <Autocomplete.Status className="ww-hidden">
+      <Autocomplete.Status className="dw-hidden">
         {count ? resultsText(count) : null}
       </Autocomplete.Status>
       <Autocomplete.Empty>
-        {count ? null : <div className="ww-command-empty">{emptyText}</div>}
+        {count ? null : <div className="dw-command-empty">{emptyText}</div>}
       </Autocomplete.Empty>
-      <Autocomplete.List className="ww-command-list">
+      <Autocomplete.List className="dw-command-list">
         {(group: CommandGroup) => (
-          <Autocomplete.Group key={group.value} items={group.items} className="ww-command-group">
+          <Autocomplete.Group key={group.value} items={group.items} className="dw-command-group">
             {group.value ? (
-              <Autocomplete.GroupLabel className="ww-command-heading">
+              <Autocomplete.GroupLabel className="dw-command-heading">
                 {group.value}
               </Autocomplete.GroupLabel>
             ) : null}
@@ -155,11 +155,11 @@ function Menu({ items, input, label, placeholder, emptyText, resultsText, onRun 
                   key={item.id}
                   value={item}
                   disabled={item.disabled ?? false}
-                  className="ww-command-item"
+                  className="dw-command-item"
                   onClick={() => onRun(item)}
                 >
-                  <span className="ww-command-label">{item.label}</span>
-                  {item.shortcut ? <kbd className="ww-command-key">{item.shortcut}</kbd> : null}
+                  <span className="dw-command-label">{item.label}</span>
+                  {item.shortcut ? <kbd className="dw-command-key">{item.shortcut}</kbd> : null}
                 </Autocomplete.Item>
               )}
             </Autocomplete.Collection>

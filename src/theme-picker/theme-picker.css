@@ -1,61 +1,61 @@
-@layer wirework {
-  .ww-theme-button {
+@layer dotwork {
+  .dw-theme-button {
     display: inline-flex;
     gap: 10px;
     align-items: center;
-    min-height: var(--ww-control);
+    min-height: var(--dw-control);
     margin: 0;
     padding: 0;
     border: 0;
     background: none;
-    color: var(--ww-ink);
+    color: var(--dw-ink);
     font: inherit;
     font-variation-settings: inherit;
     white-space: nowrap;
     cursor: pointer;
     position: relative;
   }
-  .ww-theme-button:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-theme-button:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: 4px;
   }
 
-  .ww-theme-button > .ww-theme-wire {
+  .dw-theme-button > .dw-theme-wire {
     position: absolute;
     bottom: 0;
     left: 0;
     height: 10px;
   }
 
-  .ww-theme-sample {
+  .dw-theme-sample {
     display: flex;
     flex: none;
     gap: 4px;
   }
-  .ww-theme-sample > span {
+  .dw-theme-sample > span {
     width: 8px;
     height: 8px;
-    border-radius: min(var(--ww-radius), 2px);
-    background: var(--ww-accent);
+    border-radius: min(var(--dw-radius), 2px);
+    background: var(--dw-accent);
   }
-  .ww-theme-sample > :nth-child(2) {
-    background: var(--ww-string);
+  .dw-theme-sample > :nth-child(2) {
+    background: var(--dw-string);
   }
-  .ww-theme-sample > :nth-child(3) {
-    background: var(--ww-type);
+  .dw-theme-sample > :nth-child(3) {
+    background: var(--dw-type);
   }
 
-  .ww-popover.ww-theme-popup {
+  .dw-popover.dw-theme-popup {
     width: 264px;
     padding: 0;
   }
   /* One strip, like the card of a paint maker. */
-  .ww-theme-list {
+  .dw-theme-list {
     display: grid;
-    border-radius: max(0px, var(--ww-radius) - 1px) max(0px, var(--ww-radius) - 1px) 0 0;
+    border-radius: max(0px, var(--dw-radius) - 1px) max(0px, var(--dw-radius) - 1px) 0 0;
     overflow: hidden;
   }
-  .ww-theme-option {
+  .dw-theme-option {
     display: flex;
     gap: 10px;
     align-items: center;
@@ -63,37 +63,37 @@
     margin: 0;
     padding: 0 14px;
     border: 0;
-    background: var(--ww-ground);
-    color: var(--ww-ink);
+    background: var(--dw-ground);
+    color: var(--dw-ink);
     font: inherit;
     font-variation-settings: inherit;
     text-align: start;
     cursor: pointer;
   }
-  .ww-theme-option[data-checked] {
-    font-weight: var(--ww-weight-strong);
+  .dw-theme-option[data-checked] {
+    font-weight: var(--dw-weight-strong);
   }
-  .ww-theme-option:hover {
-    background: var(--ww-raised);
+  .dw-theme-option:hover {
+    background: var(--dw-raised);
   }
-  .ww-theme-option:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-theme-option:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -3px;
   }
-  .ww-theme-option > .ww-theme-sample {
+  .dw-theme-option > .dw-theme-sample {
     margin-inline-start: auto;
   }
-  .ww-theme-mode {
+  .dw-theme-mode {
     padding: 12px 14px 14px;
-    border-top: 1px solid var(--ww-line);
+    border-top: 1px solid var(--dw-line);
   }
   /* Nothing can go wrong here, so there is no room for a message. */
-  .ww-theme-mode .ww-field-messages {
+  .dw-theme-mode .dw-field-messages {
     display: none;
   }
   @media (forced-colors: active) {
-    .ww-theme-option,
-    .ww-theme-sample > span {
+    .dw-theme-option,
+    .dw-theme-sample > span {
       forced-color-adjust: none;
     }
   }

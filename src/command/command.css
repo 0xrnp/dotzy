@@ -1,11 +1,11 @@
-@layer wirework {
-  .ww-command-backdrop {
+@layer dotwork {
+  .dw-command-backdrop {
     position: fixed;
     inset: 0;
     z-index: 40;
-    background: color-mix(in srgb, var(--ww-ground) 72%, transparent);
+    background: color-mix(in srgb, var(--dw-ground) 72%, transparent);
   }
-  .ww-command {
+  .dw-command {
     position: fixed;
     top: 12vh;
     left: 50%;
@@ -15,24 +15,24 @@
     width: min(560px, calc(100vw - 24px));
     max-height: min(520px, 76vh);
     translate: -50% 0;
-    border: 1px solid var(--ww-edge);
-    border-radius: var(--ww-radius);
-    background: var(--ww-raised);
-    color: var(--ww-ink);
+    border: 1px solid var(--dw-edge);
+    border-radius: var(--dw-radius);
+    background: var(--dw-raised);
+    color: var(--dw-ink);
     transition:
       opacity 0.18s,
-      transform 0.25s var(--ww-ease);
+      transform 0.25s var(--dw-ease);
   }
-  .ww-command[data-starting-style],
-  .ww-command[data-ending-style] {
+  .dw-command[data-starting-style],
+  .dw-command[data-ending-style] {
     opacity: 0;
     transform: translateY(8px);
   }
-  .ww-command-input {
+  .dw-command-input {
     flex: none;
     min-width: 0;
-    height: calc(var(--ww-control) + 8px);
-    padding: 0 var(--ww-pad);
+    height: calc(var(--dw-control) + 8px);
+    padding: 0 var(--dw-pad);
     border: 0;
     outline: 0;
     background: none;
@@ -40,19 +40,19 @@
     font: inherit;
     font-variation-settings: inherit;
   }
-  .ww-command-input::placeholder {
-    color: var(--ww-quiet);
+  .dw-command-input::placeholder {
+    color: var(--dw-quiet);
   }
-  .ww-command-wire {
+  .dw-command-wire {
     flex: none;
     height: 14px;
     margin-top: -8px;
     opacity: 0.5;
   }
-  .ww-command-input:focus-visible ~ .ww-command-wire {
+  .dw-command-input:focus-visible ~ .dw-command-wire {
     opacity: 1;
   }
-  .ww-command-list {
+  .dw-command-list {
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -60,73 +60,73 @@
     scroll-padding-block: 32px 6px;
     outline: 0;
   }
-  .ww-command-list[data-empty] {
+  .dw-command-list[data-empty] {
     padding: 0;
   }
-  .ww-command-empty {
-    padding: 14px var(--ww-pad);
-    color: var(--ww-quiet);
+  .dw-command-empty {
+    padding: 14px var(--dw-pad);
+    color: var(--dw-quiet);
   }
-  .ww-command-heading {
-    padding: 10px calc(var(--ww-pad) - 6px) 4px;
-    color: var(--ww-quiet);
+  .dw-command-heading {
+    padding: 10px calc(var(--dw-pad) - 6px) 4px;
+    color: var(--dw-quiet);
     font-size: 0.85em;
   }
-  .ww-command-item {
+  .dw-command-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    min-height: var(--ww-control);
-    padding: 6px calc(var(--ww-pad) - 6px);
-    border-radius: var(--ww-radius);
+    min-height: var(--dw-control);
+    padding: 6px calc(var(--dw-pad) - 6px);
+    border-radius: var(--dw-radius);
     cursor: pointer;
     user-select: none;
   }
-  .ww-command-item[data-highlighted] {
-    background: var(--ww-accent);
-    color: var(--ww-ground);
+  .dw-command-item[data-highlighted] {
+    background: var(--dw-accent);
+    color: var(--dw-ground);
   }
-  .ww-command-item[data-disabled] {
+  .dw-command-item[data-disabled] {
     cursor: not-allowed;
-    color: var(--ww-faint);
+    color: var(--dw-faint);
   }
-  .ww-command-item[data-highlighted][data-disabled] {
-    background: var(--ww-line);
-    color: var(--ww-quiet);
+  .dw-command-item[data-highlighted][data-disabled] {
+    background: var(--dw-line);
+    color: var(--dw-quiet);
   }
-  .ww-command-label {
+  .dw-command-label {
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .ww-command-key {
+  .dw-command-key {
     flex: none;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font: inherit;
     font-size: 0.85em;
   }
-  .ww-command-item[data-highlighted] .ww-command-key {
+  .dw-command-item[data-highlighted] .dw-command-key {
     color: inherit;
   }
-  .ww-command-close {
+  .dw-command-close {
     flex: none;
     align-self: flex-end;
     min-height: 32px;
-    padding: 0 var(--ww-pad);
+    padding: 0 var(--dw-pad);
     border: 0;
     background: none;
-    color: var(--ww-quiet);
+    color: var(--dw-quiet);
     font: inherit;
     font-variation-settings: inherit;
     font-size: 0.85em;
     cursor: pointer;
   }
-  .ww-command-close:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-command-close:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: -4px;
   }
   @media (prefers-reduced-motion: reduce) {
-    .ww-command {
+    .dw-command {
       transition: none;
     }
   }

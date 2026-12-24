@@ -10,7 +10,7 @@ const options = [
 ]
 const radio = (name: string) => screen.getByRole('radio', { name })
 const chosen = (name: string) => radio(name).getAttribute('aria-checked') === 'true'
-const indicator = () => document.querySelector<HTMLElement>('.ww-segmented-indicator')
+const indicator = () => document.querySelector<HTMLElement>('.dw-segmented-indicator')
 
 function setup(children: React.ReactNode) {
   const submit = vi.fn()

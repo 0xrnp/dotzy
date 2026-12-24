@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Wirework } from '../look/provider'
+import { Dotwork } from '../look/provider'
 import { WireGraph, type WireGraphHandle, type WireGraphLink, type WireGraphNode } from '.'
 
 const nodes: WireGraphNode[] = [
@@ -130,9 +130,9 @@ describe('WireGraph', () => {
     const more = [...nodes, { id: 'disk', label: 'Disk' }]
     const deeper = [...links, { from: 'disk', to: 'db' }]
     const graph = (motion: 'off' | 'calm', all: boolean) => (
-      <Wirework motion={motion}>
+      <Dotwork motion={motion}>
         <WireGraph label="Shop" nodes={all ? more : nodes} links={all ? deeper : links} />
-      </Wirework>
+      </Dotwork>
     )
     const { rerender } = render(graph('off', false))
     const start = place()

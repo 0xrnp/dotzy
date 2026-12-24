@@ -13,7 +13,7 @@ export interface SideNoteProps {
 }
 
 /**
- * A note in the margin when a container named `ww-notes` is wide enough, as in `Article`.
+ * A note in the margin when a container named `dw-notes` is wide enough, as in `Article`.
  * Otherwise a mark that opens it in place. Spans only, because it lives inside a paragraph.
  */
 export function SideNote({
@@ -30,14 +30,14 @@ export function SideNote({
   const id = useId()
   return (
     <span
-      className={className ? `ww-aside ${className}` : 'ww-aside'}
+      className={className ? `dw-aside ${className}` : 'dw-aside'}
       data-live={live || undefined}
       data-open={open || undefined}
     >
       {live ? (
         <button
           type="button"
-          className="ww-aside-toggle"
+          className="dw-aside-toggle"
           aria-expanded={open}
           aria-controls={id}
           aria-label={label}
@@ -47,8 +47,8 @@ export function SideNote({
           }}
         />
       ) : null}
-      <span className="ww-aside-ref" aria-hidden="true" />
-      <span id={id} className="ww-aside-note" role="note" aria-label={label}>
+      <span className="dw-aside-ref" aria-hidden="true" />
+      <span id={id} className="dw-aside-note" role="note" aria-label={label}>
         {children}
       </span>
     </span>

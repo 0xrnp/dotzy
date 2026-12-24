@@ -1,47 +1,47 @@
-@layer wirework {
-  .ww-hover-card-link {
+@layer dotwork {
+  .dw-hover-card-link {
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .ww-hover-card-link:focus-visible {
-    outline: 2px solid var(--ww-accent);
+  .dw-hover-card-link:focus-visible {
+    outline: 2px solid var(--dw-accent);
     outline-offset: 3px;
   }
-  .ww-hover-card-positioner {
+  .dw-hover-card-positioner {
     z-index: 50;
   }
-  .ww-hover-card {
+  .dw-hover-card {
     box-sizing: border-box;
     width: max-content;
     max-width: min(300px, var(--available-width));
     max-height: var(--available-height);
     overflow-y: auto;
     padding: 12px 16px;
-    border: 1px solid var(--ww-edge);
-    border-radius: var(--ww-radius);
-    background: var(--ww-raised);
-    color: var(--ww-ink);
+    border: 1px solid var(--dw-edge);
+    border-radius: var(--dw-radius);
+    background: var(--dw-raised);
+    color: var(--dw-ink);
     font-size: 0.9em;
     line-height: 1.5;
     overflow-wrap: anywhere;
     transform-origin: var(--transform-origin);
     transition:
-      opacity var(--ww-move-snap),
-      transform var(--ww-move-settle);
+      opacity var(--dw-move-snap),
+      transform var(--dw-move-settle);
   }
-  .ww-hover-card > :first-child {
+  .dw-hover-card > :first-child {
     margin-top: 0;
   }
-  .ww-hover-card > :last-child {
+  .dw-hover-card > :last-child {
     margin-bottom: 0;
   }
-  .ww-hover-card[data-starting-style],
-  .ww-hover-card[data-ending-style] {
+  .dw-hover-card[data-starting-style],
+  .dw-hover-card[data-ending-style] {
     opacity: 0;
     transform: scale(0.96);
   }
-  .ww-hover-card[data-instant] {
+  .dw-hover-card[data-instant] {
     transition: none;
   }
 }
