@@ -1,5 +1,5 @@
 import { type ReactNode, useId, useState } from 'react'
-import { useLive } from '../article/use-live'
+import { useLive } from '../look/use-live'
 import './side-note.css'
 
 export interface SideNoteProps {

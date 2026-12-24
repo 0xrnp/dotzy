@@ -85,8 +85,8 @@ describe('Timeline', () => {
         items={[{ id: 'a', title: 'Cut', time: Date.UTC(2026, 10, 2, 9) }]}
       />,
     )
-    expect(html).toContain('Nov 2, 2026')
-    expect(html).toMatch(/9:00\sAM/)
+    expect(html).toContain('2 Nov 2026')
+    expect(html).toContain('09:00')
   })
 
   it('says when there is nothing', () => {

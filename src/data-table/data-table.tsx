@@ -11,11 +11,12 @@ import {
 import { Button } from '../button'
 import { Field } from '../field'
 import { Icon } from '../look/icon'
+import { useLocale } from '../look/locale'
 import { Menu, type MenuItem } from '../menu'
 import { Popover } from '../popover'
 import { Table, type TableColumn, type TableProps, type TableSort } from '../table'
 import { cellContent, sortRows } from '../table/table'
-import { type DataTableLabels, defaultLabels } from './labels'
+import { type DataTableLabels, labelsIn } from './labels'
 import './data-table.css'
 
 export type RowKey = string | number
@@ -146,7 +147,8 @@ export function DataTable<Row>({
   emptyText,
   ...rest
 }: DataTableProps<Row>) {
-  const text: DataTableLabels = { ...defaultLabels, ...labels }
+  const locale = useLocale()
+  const text: DataTableLabels = { ...labelsIn(locale), ...labels }
   const [ownSelected, setOwnSelected] = useState(defaultSelected)
   const [ownHidden, setOwnHidden] = useState(defaultHiddenColumns)
   const [ownPage, setOwnPage] = useState(defaultPage)
@@ -173,8 +175,8 @@ export function DataTable<Row>({
           return words.every((word) => all.includes(word))
         })
       : rows
-    return sortRows(found, columns, sort)
-  }, [byServer, rows, columns, search, sort])
+    return sortRows(found, columns, sort, locale)
+  }, [byServer, rows, columns, search, sort, locale])
 
   const total = rowCount ?? matching.length
   const pageSize = askedSize ?? Math.max(1, total)

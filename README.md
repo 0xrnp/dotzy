@@ -27,6 +27,7 @@ import 'dotwork/styles.css'
 | One component       | `className` or `style`. Library CSS sits in a layer, so yours wins                |
 | Shape and type      | Set `--dw-radius`, `--dw-font` and the others from `src/look/tokens.css`          |
 | Amount of movement  | `motion="lively"` (default), `"calm"` or `"off"`                                  |
+| Dates and numbers   | `locale="en-IN"`. Left out, everyone sees them as their own browser writes them   |
 
 What works keeps flowing. In `calm` only loading moves, and in `off` nothing does.
 The visitor's reduced-motion setting always wins. The drawing engine has no

@@ -31,12 +31,12 @@ export interface Clock {
   time: (at: number) => string
 }
 
-/** `halves` is 12 hours with AM and PM. Undefined leaves it to the language of the browser. */
-export function clockOf(halves: boolean | undefined): Clock {
+/** `halves` is 12 hours with AM and PM. Undefined leaves it to the language. */
+export function clockOf(halves: boolean | undefined, locale: string | undefined): Clock {
   const options = { hour: 'numeric', timeZone: 'UTC', hour12: halves } as const
-  const hour = new Intl.DateTimeFormat(undefined, options)
-  const time = new Intl.DateTimeFormat(undefined, { ...options, minute: '2-digit' })
-  const minute = new Intl.NumberFormat(undefined, { minimumIntegerDigits: 2 })
+  const hour = new Intl.DateTimeFormat(locale, options)
+  const time = new Intl.DateTimeFormat(locale, { ...options, minute: '2-digit' })
+  const minute = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 })
   const part = (at: number, type: Intl.DateTimeFormatPartTypes) =>
     hour.formatToParts(at * 60_000).find((one) => one.type === type)?.value
   return {

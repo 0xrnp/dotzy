@@ -1,4 +1,5 @@
 import { type ComponentPropsWithoutRef, type ReactNode, useId } from 'react'
+import { useDotwork } from '../look/provider'
 import { Prose } from '../prose'
 import { Contents, type Heading } from './contents'
 import './article.css'
@@ -27,11 +28,11 @@ export interface ArticleProps
   formatDate?: ((date: string) => string) | undefined
 }
 
-/** The same on every machine, so server and browser agree. */
-function defaultDate(date: string) {
+/** In the language of the page and not of the visitor, because the text is in it as well. */
+function dateIn(locale: string, date: string) {
   const at = new Date(date)
   if (Number.isNaN(at.getTime())) return date
-  return new Intl.DateTimeFormat('en-GB', {
+  return new Intl.DateTimeFormat(locale, {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -55,9 +56,11 @@ export function Article({
   updatedLabel = 'Updated',
   readingTimeLabel = (minutes) => `${minutes} min read`,
   tagsLabel = 'Tags',
-  formatDate = defaultDate,
+  formatDate,
   ...rest
 }: ArticleProps) {
+  const { locale = 'en-GB' } = useDotwork()
+  const write = formatDate ?? ((at: string) => dateIn(locale, at))
   const contentId = useId()
   const Title = `h${headingLevel}` as const
   return (
@@ -72,10 +75,10 @@ export function Article({
           {summary ? <p className="dw-article-summary">{summary}</p> : null}
           {date || updated || readingTime !== undefined ? (
             <p className="dw-article-meta">
-              {date ? <time dateTime={date}>{formatDate(date)}</time> : null}
+              {date ? <time dateTime={date}>{write(date)}</time> : null}
               {updated ? (
                 <span>
-                  {updatedLabel} <time dateTime={updated}>{formatDate(updated)}</time>
+                  {updatedLabel} <time dateTime={updated}>{write(updated)}</time>
                 </span>
               ) : null}
               {readingTime === undefined ? null : <span>{readingTimeLabel(readingTime)}</span>}

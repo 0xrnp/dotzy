@@ -14,7 +14,7 @@ export function isAccepted(file: File, accept: string | undefined): boolean {
   })
 }
 
-export function formatSize(bytes: number): string {
+export function formatSize(bytes: number, locale: string | undefined): string {
   const units = ['byte', 'kilobyte', 'megabyte', 'gigabyte'] as const
   let size = bytes
   let unit = 0
@@ -22,7 +22,7 @@ export function formatSize(bytes: number): string {
     size /= 1000
     unit++
   }
-  return new Intl.NumberFormat(undefined, {
+  return new Intl.NumberFormat(locale, {
     style: 'unit',
     unit: units[unit],
     unitDisplay: unit === 0 ? 'long' : 'short',

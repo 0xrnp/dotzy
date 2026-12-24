@@ -1,6 +1,6 @@
 import { type ComponentPropsWithoutRef, type ReactNode, useState } from 'react'
-import { useLive } from '../article/use-live'
 import { plainLink, type RenderLink } from '../link/link'
+import { useLive } from '../look/use-live'
 import { countTags, TagFilter } from './tag-filter'
 import './project.css'
 

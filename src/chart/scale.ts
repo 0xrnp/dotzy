@@ -120,15 +120,18 @@ export function dateTicks(min: number, max: number, count: number): { at: Date; 
 }
 
 /** A tick that starts a larger unit says so: midnight shows the day, January shows the year. */
-export function dateLabel(at: Date, unit: Unit): string {
+export function dateLabel(at: Date, unit: Unit, locale?: string): string {
   const shown = unit >= 3 && isMidnight(at) ? 2 : unit === 1 && at.getMonth() === 0 ? 0 : unit
-  return new Intl.DateTimeFormat(undefined, FORMATS[shown]).format(at)
+  return new Intl.DateTimeFormat(locale, FORMATS[shown]).format(at)
 }
 
 /** The whole date, with the time only when some value has one. */
-export function dateFormat(values: readonly number[]): (value: Date) => string {
+export function dateFormat(
+  values: readonly number[],
+  locale: string | undefined,
+): (value: Date) => string {
   const days = values.every((value) => isMidnight(new Date(value)))
-  const format = new Intl.DateTimeFormat(undefined, {
+  const format = new Intl.DateTimeFormat(locale, {
     dateStyle: 'medium',
     ...(days ? {} : { timeStyle: 'short' }),
   })

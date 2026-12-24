@@ -5,10 +5,10 @@ import {
   useRef,
   useState,
 } from 'react'
-import { useLive } from '../article/use-live'
 import { Button } from '../button'
 import { CodeBlock, type CodeBlockProps } from '../code-block'
 import { highlightCode } from '../highlight'
+import { useLive } from '../look/use-live'
 import { Wire } from '../wire'
 import './step-through.css'
 

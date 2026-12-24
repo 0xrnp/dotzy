@@ -48,6 +48,7 @@ export interface ChartModel {
   toY: (value: number) => number
   formatX: (value: ChartX) => string
   formatNumber: (value: number) => string
+  locale: string | undefined
   empty: boolean
 }
 
@@ -63,6 +64,7 @@ export function readChart(
   series: readonly ChartSeries[],
   thresholds: readonly ChartThreshold[],
   kind: ChartKind,
+  locale?: string,
 ): ChartModel {
   const rows = data.flatMap((row): { row: object; value: ChartX; x: number }[] => {
     const value = field(row, xKey)
@@ -123,10 +125,10 @@ export function readChart(
   const toY = (value: number) => (y.max - value) / (y.max - y.min)
 
   // Two more places than the axis needs, because a value is read more closely than a tick.
-  const number = new Intl.NumberFormat(undefined, {
+  const number = new Intl.NumberFormat(locale, {
     maximumFractionDigits: decimals(y.ticks) + 2,
   })
-  const date = dateFormat(values.some((v) => v instanceof Date) ? xs : [])
+  const date = dateFormat(values.some((v) => v instanceof Date) ? xs : [], locale)
 
   return {
     values,
@@ -146,9 +148,10 @@ export function readChart(
       value instanceof Date
         ? date(value)
         : typeof value === 'number'
-          ? value.toLocaleString(undefined, { useGrouping: false })
+          ? value.toLocaleString(locale, { useGrouping: false })
           : value,
     formatNumber: (value) => number.format(value),
+    locale,
     empty,
   }
 }
@@ -178,7 +181,8 @@ export function xTicks(
       at: places[i] ?? 0,
       value,
       label:
-        format?.(value) ?? (value instanceof Date ? dateLabel(value, unit) : model.formatX(value)),
+        format?.(value) ??
+        (value instanceof Date ? dateLabel(value, unit, model.locale) : model.formatX(value)),
     }))
     const widest = Math.max(...all.map(({ label }) => label.length)) * CHARACTER + BETWEEN
     const closest = width / Math.max(1, values.length - (kind === 'bar' ? 0 : 1))
@@ -192,7 +196,7 @@ export function xTicks(
           key: String(at.getTime()),
           at: place(at.getTime()),
           value: at,
-          label: format?.(at) ?? dateLabel(at, unit),
+          label: format?.(at) ?? dateLabel(at, unit, model.locale),
         }))
       : numberTicks(min, max, count).map((value) => ({
           key: String(value),

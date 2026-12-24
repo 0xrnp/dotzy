@@ -2,13 +2,14 @@ import { Progress as Base } from '@base-ui/react/progress'
 import type { ComponentProps, ReactNode } from 'react'
 import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
+import { useLocale } from '../look/locale'
 import { Wire } from '../wire'
 import './progress.css'
 
 export interface ProgressProps
   extends Omit<
     ComponentProps<typeof Base.Root>,
-    'className' | 'children' | 'value' | 'min' | 'max' | 'format' | 'getAriaValueText'
+    'className' | 'children' | 'value' | 'min' | 'max' | 'format' | 'getAriaValueText' | 'locale'
   > {
   className?: string | undefined
   label: ReactNode
@@ -22,6 +23,8 @@ export interface ProgressProps
   doneLabel?: string | undefined
   failedLabel?: string | undefined
   strainedLabel?: string | undefined
+  /** How the number is written, such as `en-IN`. The page's own `locale` if left out. */
+  locale?: string | undefined
 }
 
 const WIRE = { taper: false, swell: 0.6, sag: 6, gap: 7, every: 60 } as const
@@ -35,6 +38,7 @@ export function Progress({
   doneLabel = 'Done',
   failedLabel = 'Failed',
   strainedLabel = 'Slow',
+  locale,
   className,
   ...rest
 }: ProgressProps) {
@@ -57,6 +61,7 @@ export function Progress({
       data-signal={shown}
       value={value ?? null}
       max={1}
+      locale={useLocale(locale)}
       getAriaValueText={(formatted) => words(formatted || null)}
     >
       <Base.Label className="dw-progress-label">{label}</Base.Label>

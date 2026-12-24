@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react'
-import { useLive } from '../article/use-live'
 import { Button } from '../button'
 import { Dialog } from '../dialog'
+import { useLive } from '../look/use-live'
 import './figure.css'
 
 export interface FigureProps

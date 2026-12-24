@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react'
-import { useLive } from '../article/use-live'
 import { useWidth } from '../chart/use-plot'
 import type { Signal } from '../engine/signal'
+import { useLive } from '../look/use-live'
 import { WireText } from '../wire-text'
 import { fitName } from './fit-name'
 import './hero.css'

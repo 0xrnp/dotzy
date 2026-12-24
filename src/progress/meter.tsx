@@ -1,9 +1,13 @@
 import { Meter as Base } from '@base-ui/react/meter'
 import type { ComponentProps, ReactNode } from 'react'
+import { useLocale } from '../look/locale'
 import './progress.css'
 
 export interface MeterProps
-  extends Omit<ComponentProps<typeof Base.Root>, 'className' | 'children' | 'getAriaValueText'> {
+  extends Omit<
+    ComponentProps<typeof Base.Root>,
+    'className' | 'children' | 'getAriaValueText' | 'locale'
+  > {
   className?: string | undefined
   label: ReactNode
   /** Above this the reading is shown as strain. */
@@ -12,6 +16,8 @@ export interface MeterProps
   failAbove?: number | undefined
   warnLabel?: string | undefined
   failLabel?: string | undefined
+  /** How the number is written, such as `en-IN`. The page's own `locale` if left out. */
+  locale?: string | undefined
 }
 
 export function Meter({
@@ -21,6 +27,7 @@ export function Meter({
   failAbove,
   warnLabel = 'High',
   failLabel = 'Too high',
+  locale,
   className,
   ...rest
 }: MeterProps) {
@@ -39,6 +46,7 @@ export function Meter({
       className={className ? `dw-meter ${className}` : 'dw-meter'}
       data-level={level}
       value={value}
+      locale={useLocale(locale)}
       getAriaValueText={words}
     >
       <Base.Label className="dw-progress-label">{label}</Base.Label>

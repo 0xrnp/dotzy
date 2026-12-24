@@ -1,5 +1,6 @@
 import { Slider as BaseSlider } from '@base-ui/react/slider'
 import type { ComponentProps, ReactNode } from 'react'
+import { useLocale } from '../look/locale'
 import { Wire } from '../wire'
 import './slider.css'
 
@@ -8,7 +9,7 @@ type RootProps = ComponentProps<typeof BaseSlider.Root<number>>
 export interface SliderProps
   extends Omit<
     RootProps,
-    'className' | 'children' | 'format' | 'value' | 'defaultValue' | 'onValueChange'
+    'className' | 'children' | 'format' | 'locale' | 'value' | 'defaultValue' | 'onValueChange'
   > {
   className?: string | undefined
   label: ReactNode
@@ -17,6 +18,8 @@ export interface SliderProps
   onValueChange?: RootProps['onValueChange']
   /** How the value reads, on screen and to assistive technology. */
   format?: Intl.NumberFormatOptions | ((value: number) => string) | undefined
+  /** How the number is written, such as `en-IN`. The page's own `locale` if left out. */
+  locale?: string | undefined
 }
 
 // No running head, and a rate high enough to arrive within one frame.
@@ -27,6 +30,7 @@ export function Slider({
   label,
   className,
   format,
+  locale,
   min = 0,
   max = 100,
   defaultValue = min,
@@ -40,6 +44,7 @@ export function Slider({
       min={min}
       max={max}
       defaultValue={defaultValue}
+      locale={useLocale(locale)}
       {...(typeof format === 'object' ? { format } : {})}
       className={className ? `dw-slider ${className}` : 'dw-slider'}
     >

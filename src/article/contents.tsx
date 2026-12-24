@@ -1,6 +1,6 @@
 import { type ComponentPropsWithoutRef, useEffect, useId, useState } from 'react'
 import { Icon } from '../look/icon'
-import { useLive } from './use-live'
+import { useLive } from '../look/use-live'
 import './contents.css'
 
 export interface Heading {

@@ -1,6 +1,6 @@
 import { type ComponentPropsWithoutRef, type ReactNode, useId, useState } from 'react'
-import { useLive } from '../article/use-live'
 import { Mark } from '../look/dots'
+import { useLive } from '../look/use-live'
 import './quiz.css'
 
 export interface QuizOption {

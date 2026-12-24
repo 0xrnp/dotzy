@@ -40,7 +40,7 @@ const columns: DataTableColumn<Job>[] = [
     header: 'took',
     align: 'end',
     sortBy: (job) => job.took,
-    cell: (job) => `${job.took.toLocaleString()} ms`,
+    cell: (job) => `${job.took.toLocaleString('en')} ms`,
   },
   { key: 'region', header: 'region', sortBy: (job) => job.region },
   { key: 'tries', header: 'tries', align: 'end', sortBy: (job) => job.tries },

@@ -23,29 +23,30 @@ export interface DataTableLabels {
   next: string
 }
 
-const number = (n: number) => n.toLocaleString()
-const rows = (n: number) => `${number(n)} ${n === 1 ? 'row' : 'rows'}`
-
-export const defaultLabels: DataTableLabels = {
-  search: 'Search',
-  clearSearch: 'Clear search',
-  noMatch: (search) => `Nothing matches “${search}”`,
-  rows: (count, searching) => (searching ? `${rows(count)} found` : rows(count)),
-  columns: 'Columns',
-  selectRow: (row) => `Select ${row}`,
-  selectPage: (count, paged) =>
-    paged ? `Select the ${rows(count)} on this page` : `Select all ${rows(count)}`,
-  selectAll: (count, searching) =>
-    searching ? `Select all ${number(count)} found` : `Select all ${number(count)}`,
-  selected: (count, elsewhere) =>
-    elsewhere > 0
-      ? `${number(count)} selected, ${number(elsewhere)} not on this page`
-      : `${number(count)} selected`,
-  clearSelection: 'Clear',
-  actions: 'Actions',
-  rowActions: (row) => `Actions for ${row}`,
-  pages: 'Pages',
-  range: (from, to, total) => `${number(from)} to ${number(to)} of ${number(total)}`,
-  previous: 'Previous page',
-  next: 'Next page',
+export function labelsIn(locale: string | undefined): DataTableLabels {
+  const number = (n: number) => n.toLocaleString(locale)
+  const rows = (n: number) => `${number(n)} ${n === 1 ? 'row' : 'rows'}`
+  return {
+    search: 'Search',
+    clearSearch: 'Clear search',
+    noMatch: (search) => `Nothing matches “${search}”`,
+    rows: (count, searching) => (searching ? `${rows(count)} found` : rows(count)),
+    columns: 'Columns',
+    selectRow: (row) => `Select ${row}`,
+    selectPage: (count, paged) =>
+      paged ? `Select the ${rows(count)} on this page` : `Select all ${rows(count)}`,
+    selectAll: (count, searching) =>
+      searching ? `Select all ${number(count)} found` : `Select all ${number(count)}`,
+    selected: (count, elsewhere) =>
+      elsewhere > 0
+        ? `${number(count)} selected, ${number(elsewhere)} not on this page`
+        : `${number(count)} selected`,
+    clearSelection: 'Clear',
+    actions: 'Actions',
+    rowActions: (row) => `Actions for ${row}`,
+    pages: 'Pages',
+    range: (from, to, total) => `${number(from)} to ${number(to)} of ${number(total)}`,
+    previous: 'Previous page',
+    next: 'Next page',
+  }
 }

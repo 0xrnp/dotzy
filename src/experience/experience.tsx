@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react'
-import { useLive } from '../article/use-live'
+import { useDotwork } from '../look/provider'
+import { useLive } from '../look/use-live'
 import { describeMonths, monthOf, readMonth, type Span, shared } from './months'
 import './experience.css'
 
@@ -38,12 +39,18 @@ export interface ExperienceProps
   emptyText?: ReactNode
 }
 
-/** Written the same way everywhere, so that server and browser agree. */
-const MONTH = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' })
-function defaultMonth(date: string) {
-  const month = readMonth(date)
-  if (month === null || /^\d{4}$/.test(date)) return date
-  return MONTH.format(Date.UTC(Math.floor(month / 12), month % 12))
+/** In the language of the page and not of the visitor, because the text is in it as well. */
+function monthIn(locale: string): (date: string) => string {
+  const format = new Intl.DateTimeFormat(locale, {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+  return (date) => {
+    const month = readMonth(date)
+    if (month === null || /^\d{4}$/.test(date)) return date
+    return format.format(Date.UTC(Math.floor(month / 12), month % 12))
+  }
 }
 
 export function Experience({
@@ -53,13 +60,15 @@ export function Experience({
   headingLevel = 3,
   presentLabel = 'now',
   outcomeLabel = 'What came of it:',
-  formatMonth = defaultMonth,
+  formatMonth,
   durationText = describeMonths,
   overlapText = (other, duration) => `Alongside ${other.title}, ${other.org}, for ${duration}.`,
   emptyText = 'No roles yet',
   ...rest
 }: ExperienceProps) {
   const live = useLive()
+  const { locale = 'en-GB' } = useDotwork()
+  const write = formatMonth ?? monthIn(locale)
   // A page may be made months before it is read, so the server leaves out what depends on today.
   const today = now ? monthOf(now) : live ? monthOf(new Date()) : null
   const known = roles
@@ -97,10 +106,10 @@ export function Experience({
           <li key={`${role.org} ${role.title} ${role.start}`} className="dw-role">
             <div className="dw-role-when">
               <span className="dw-role-dates">
-                <time dateTime={role.start}>{formatMonth(role.start)}</time>
+                <time dateTime={role.start}>{write(role.start)}</time>
                 {' to '}
                 {role.end ? (
-                  <time dateTime={role.end}>{formatMonth(role.end)}</time>
+                  <time dateTime={role.end}>{write(role.end)}</time>
                 ) : (
                   <span>{presentLabel}</span>
                 )}

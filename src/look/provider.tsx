@@ -14,6 +14,8 @@ import './tokens.css'
 
 interface DotworkContext {
   motion: Motion
+  /** As the page asked for. Use `useLocale` to write something. */
+  locale: string | undefined
   /** Changes when the variables may have changed, so canvases read them again. */
   revision: string
   /**
@@ -23,7 +25,12 @@ interface DotworkContext {
   portal: HTMLElement | null | undefined
 }
 
-const Context = createContext<DotworkContext>({ motion: 'lively', revision: '', portal: undefined })
+const Context = createContext<DotworkContext>({
+  motion: 'lively',
+  locale: undefined,
+  revision: '',
+  portal: undefined,
+})
 
 function useMedia(query: string) {
   const watch = useCallback(
@@ -57,6 +64,11 @@ export interface DotworkProps extends ComponentPropsWithoutRef<'div'> {
    * reduced-motion setting always wins.
    */
   motion?: Motion
+  /**
+   * How numbers and dates are written, such as `en-IN`. Left out, everyone sees them as their own
+   * browser writes them.
+   */
+  locale?: string | undefined
 }
 
 export function Dotwork({
@@ -64,6 +76,7 @@ export function Dotwork({
   colors = NOTHING,
   mode = 'system',
   motion = 'lively',
+  locale,
   style,
   children,
   ...rest
@@ -74,8 +87,8 @@ export function Dotwork({
   const side = mode === 'system' ? (systemIsDark ? 'dark' : 'light') : mode
   const revision = `${side}/${theme}/${JSON.stringify(colors)}`
   const value = useMemo<DotworkContext>(
-    () => ({ motion: reduced ? 'off' : motion, revision, portal }),
-    [motion, reduced, revision, portal],
+    () => ({ motion: reduced ? 'off' : motion, locale, revision, portal }),
+    [motion, reduced, locale, revision, portal],
   )
   return (
     <Context value={value}>

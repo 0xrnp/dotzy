@@ -8,6 +8,7 @@ import {
 } from 'react'
 import { Button } from '../button'
 import { Icon } from '../look/icon'
+import { useLocale } from '../look/locale'
 import { Wire } from '../wire'
 import './table.css'
 
@@ -51,7 +52,6 @@ export interface TableProps<Row>
   retryLabel?: ReactNode
 }
 
-const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
 const BUSY = { strands: 1, taper: false, every: 60 } as const
 const BROKEN = { taper: false, sag: 6 } as const
 
@@ -62,10 +62,12 @@ export function sortRows<Row>(
   rows: readonly Row[],
   columns: readonly TableColumn<Row>[],
   sort: TableSort | null,
+  locale: string | undefined,
 ) {
   const by = columns.find((column) => column.key === sort?.key)?.sortBy
   if (!sort || !by) return rows
   const sign = sort.direction === 'ascending' ? 1 : -1
+  const collator = new Intl.Collator(locale, { numeric: true, sensitivity: 'base' })
   return [...rows].sort((a, b) => {
     const x = by(a)
     const y = by(b)
@@ -118,6 +120,7 @@ export function Table<Row>({
   retryLabel = 'Try again',
   ...rest
 }: TableProps<Row>) {
+  const locale = useLocale()
   const [own, setOwn] = useState<TableSort | null>(defaultSort)
   const sort = controlled === undefined ? own : controlled
   const [box, scrolls] = useOverflows()
@@ -220,7 +223,7 @@ export function Table<Row>({
                         <span className="dw-table-bar" />
                       </span>,
                     )
-                  : (presorted ? rows : sortRows(rows, columns, sort)).map((row) => (
+                  : (presorted ? rows : sortRows(rows, columns, sort, locale)).map((row) => (
                       <tr key={rowKey(row)}>
                         {columns.map((column, i) => {
                           const Cell = i === naming ? 'th' : 'td'

@@ -4,6 +4,7 @@ import { DayPicker, type Matcher } from '@daypicker/react'
 import { type ComponentProps, type ReactNode, useId, useMemo, useRef, useState } from 'react'
 import { joined, Messages } from '../field/parts'
 import { Icon } from '../look/icon'
+import { useLocale } from '../look/locale'
 import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
 import { intlFor, toIsoDay, toLocalDay } from './dates'
@@ -103,7 +104,8 @@ export function DatePicker({
     onValueChange?.(next)
   }
   const [open, setOpen] = useState(false)
-  const intl = useMemo(() => intlFor(locale), [locale])
+  const language = useLocale(locale)
+  const intl = useMemo(() => intlFor(language), [language])
 
   const { portal } = useDotwork()
 

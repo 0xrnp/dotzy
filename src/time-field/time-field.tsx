@@ -3,6 +3,7 @@ import { Popover } from '@base-ui/react/popover'
 import { type ComponentProps, type ReactNode, useId, useMemo, useRef, useState } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
 import { Icon } from '../look/icon'
+import { useLocale } from '../look/locale'
 import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
 import { clockOf, showsHalves } from './clock'
@@ -88,7 +89,8 @@ export function TimeField({
   const { portal } = useDotwork()
   const group = useRef<HTMLDivElement>(null)
   const [halves, setHalves] = useState<boolean>()
-  const clock = useMemo(() => clockOf(halves), [halves])
+  const locale = useLocale()
+  const clock = useMemo(() => clockOf(halves, locale), [halves, locale])
   const show = (limit: string) => clock.time(minutesOf(limit))
   const lookAtClock = () => {
     const input = group.current?.querySelector('input')

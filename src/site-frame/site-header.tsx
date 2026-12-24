@@ -7,9 +7,9 @@ import {
   useRef,
   useState,
 } from 'react'
-import { useLive } from '../article/use-live'
 import { plainLink, type RenderLink } from '../link/link'
 import { Icon } from '../look/icon'
+import { useLive } from '../look/use-live'
 import { Wire } from '../wire'
 import './site-frame.css'
 

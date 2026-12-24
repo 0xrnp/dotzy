@@ -9,9 +9,10 @@ import {
   useMemo,
   useState,
 } from 'react'
-import { useLive } from '../article/use-live'
 import { useWidth } from '../chart/use-plot'
 import { toIsoDay } from '../date-picker/dates'
+import { useLocale } from '../look/locale'
+import { useLive } from '../look/use-live'
 import { type ActivityDay, type ActivityTotals, lastDay, readYear, toDate, type Year } from './year'
 import './activity.css'
 
@@ -84,11 +85,8 @@ export function Activity({
   data,
   end,
   locale,
-  countText = (count) => `${count.toLocaleString('en')} ${count === 1 ? 'time' : 'times'}`,
-  totalText = ({ count, active, longest }) =>
-    count === 0
-      ? 'Nothing in the last year.'
-      : `${countText(count)} on ${active} ${active === 1 ? 'day' : 'days'} in the last year. The longest run was ${longest} ${longest === 1 ? 'day' : 'days'}.`,
+  countText,
+  totalText,
   busiestText = (day, count) => `Busiest: ${day}, ${count}`,
   labels,
   ...rest
@@ -99,9 +97,18 @@ export function Activity({
   const [picked, setPicked] = useState<number | null>(null)
   const words = { ...LABELS, ...labels }
 
-  // A server knows neither the visitor's day nor their language, so it ends with the data.
+  // A server does not know the visitor's day, so it ends with the data.
   const until = end ?? (live ? toIsoDay(new Date()) : (lastDay(data) ?? '1970-12-31'))
-  const language = locale ?? (live ? navigator.language : 'en-GB')
+  const language = useLocale(locale) ?? navigator.language
+  const counted =
+    countText ??
+    ((count: number) => `${count.toLocaleString(language)} ${count === 1 ? 'time' : 'times'}`)
+  const summed =
+    totalText ??
+    (({ count, active, longest }: ActivityTotals) =>
+      count === 0
+        ? 'Nothing in the last year.'
+        : `${counted(count)} on ${active} ${active === 1 ? 'day' : 'days'} in the last year. The longest run was ${longest} ${longest === 1 ? 'day' : 'days'}.`)
   const year = useMemo(() => readYear(data, until, language), [data, until, language])
   const { cells, lead, weeks, months, totals } = year
 
@@ -125,8 +132,7 @@ export function Activity({
   const last = cells.length - 1
   const at = picked === null ? null : Math.min(picked, last)
   const spot = at === null ? null : place(at, lead, perRow)
-  const read = (day: ActivityDay) =>
-    `${write.day.format(toDate(day.date))}: ${countText(day.count)}`
+  const read = (day: ActivityDay) => `${write.day.format(toDate(day.date))}: ${counted(day.count)}`
   const shown = cells[at ?? last]
 
   const point = (event: PointerEvent) => {
@@ -179,7 +185,7 @@ export function Activity({
         <span id={`${id}-label`} className="dw-activity-label">
           {label}
         </span>
-        <span className="dw-activity-total">{totalText(totals)}</span>
+        <span className="dw-activity-total">{summed(totals)}</span>
       </figcaption>
 
       <div ref={box} className="dw-activity-box">
@@ -269,7 +275,7 @@ export function Activity({
             : totals.busiest
               ? busiestText(
                   write.day.format(toDate(totals.busiest.date)),
-                  countText(totals.busiest.count),
+                  counted(totals.busiest.count),
                 )
               : null}
         </span>
@@ -299,7 +305,7 @@ export function Activity({
               return (
                 <tr key={key}>
                   <th scope="row">{write.longMonth.format(first)}</th>
-                  <td>{countText(days.reduce((sum, day) => sum + day.count, 0))}</td>
+                  <td>{counted(days.reduce((sum, day) => sum + day.count, 0))}</td>
                   <td>{days.filter((day) => day.count > 0).length}</td>
                   <td>{best.count > 0 ? read(best) : ''}</td>
                 </tr>

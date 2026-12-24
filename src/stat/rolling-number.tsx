@@ -1,15 +1,16 @@
 import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react'
+import { useLocale } from '../look/locale'
 import './stat.css'
 
 export interface RollingNumberProps extends Omit<ComponentPropsWithoutRef<'span'>, 'children'> {
   value: number
   format?: Intl.NumberFormatOptions | undefined
-  locale?: Intl.LocalesArgument | undefined
+  locale?: string | undefined
 }
 
 /** Digits roll to a new value one place at a time. It is read as one whole number. */
 export function RollingNumber({ value, format, locale, className, ...rest }: RollingNumberProps) {
-  const formatter = new Intl.NumberFormat(locale, format)
+  const formatter = new Intl.NumberFormat(useLocale(locale), format)
   const text = formatter.format(value)
   const { numberingSystem } = formatter.resolvedOptions()
   const plain = new Intl.NumberFormat(`en-u-nu-${numberingSystem}`)

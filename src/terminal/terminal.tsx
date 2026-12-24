@@ -1,6 +1,7 @@
 import { type ComponentPropsWithoutRef, memo, useMemo, useRef, useState } from 'react'
 import { Button } from '../button'
 import type { Signal } from '../engine/signal'
+import { useLocale } from '../look/locale'
 import { ScrollArea } from '../scroll-area'
 import { JumpButton, useFollow } from '../scroll-area/follow'
 import { Status } from '../status'
@@ -17,7 +18,7 @@ export interface TerminalLabels extends Record<TerminalState, string> {
   jump: (lines: number) => string
 }
 
-const LABELS: TerminalLabels = {
+const labelsIn = (locale: string | undefined): TerminalLabels => ({
   running: 'running',
   done: 'done',
   failed: 'failed',
@@ -25,12 +26,12 @@ const LABELS: TerminalLabels = {
   copy: 'Copy',
   copied: 'Copied',
   copyFailed: 'Not copied',
-  earlier: (lines) => `${lines.toLocaleString()} earlier lines are not shown`,
+  earlier: (lines) => `${lines.toLocaleString(locale)} earlier lines are not shown`,
   jump: (lines) =>
     lines === 0
       ? 'Back to the end'
-      : `${lines.toLocaleString()} new ${lines === 1 ? 'line' : 'lines'}`,
-}
+      : `${lines.toLocaleString(locale)} new ${lines === 1 ? 'line' : 'lines'}`,
+})
 
 type Source = { lines: readonly string[]; text?: undefined } | { text: string; lines?: undefined }
 
@@ -144,7 +145,7 @@ export function Terminal({
   labels,
   ...rest
 }: TerminalProps) {
-  const words = { ...LABELS, ...labels }
+  const words = { ...labelsIn(useLocale()), ...labels }
   const source = useMemo(() => lines ?? text?.replace(/\n$/, '').split('\n') ?? [], [lines, text])
   const blocks = useBlocks(source, limit)
   const { content, box, following, away, follow } = useFollow<HTMLPreElement>()

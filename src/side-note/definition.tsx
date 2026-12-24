@@ -1,7 +1,7 @@
 import { Popover as Base } from '@base-ui/react/popover'
 import { type ReactNode, useId, useRef, useState } from 'react'
-import { useLive } from '../article/use-live'
 import { useDotwork } from '../look/provider'
+import { useLive } from '../look/use-live'
 import './definition.css'
 
 export interface DefinitionProps {

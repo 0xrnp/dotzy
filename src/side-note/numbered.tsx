@@ -8,8 +8,8 @@ import {
   useMemo,
   useState,
 } from 'react'
-import { useLive } from '../article/use-live'
 import { Icon } from '../look/icon'
+import { useLive } from '../look/use-live'
 
 /** Numbers shared by the marks in a text and the list at its end. Footnotes and references. */
 export interface Numbered<Item extends { id: string }> {

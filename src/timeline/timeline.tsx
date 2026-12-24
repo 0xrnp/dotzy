@@ -4,11 +4,12 @@ import {
   type ReactNode,
   useEffect,
   useState,
-  useSyncExternalStore,
 } from 'react'
 import { cssColor } from '../engine/palette'
 import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
+import { useLocale } from '../look/locale'
+import { useLive } from '../look/use-live'
 import { Wire } from '../wire'
 import './timeline.css'
 
@@ -62,15 +63,6 @@ function readTime(time: TimelineItem['time']) {
   return { at, wholeDay: day !== null, machine: day ? day[0] : at.toISOString() }
 }
 
-const never = () => () => {}
-/** False on the server and in the first render, where the visitor's language and zone are unknown. */
-const useVisitor = () =>
-  useSyncExternalStore(
-    never,
-    () => true,
-    () => false,
-  )
-
 /** The time now, renewed when `next` arrives. */
 function useNow(fixed: number | undefined, times: readonly number[]) {
   const [now, setNow] = useState(() => fixed ?? Date.now())
@@ -100,7 +92,8 @@ export function Timeline({
   emptyText = 'Nothing has happened yet',
   ...rest
 }: TimelineProps) {
-  const visitor = useVisitor()
+  const locale = useLocale()
+  const live = useLive()
   const read = items.map((item) => ({ item, time: readTime(item.time) }))
   const times = read.flatMap(({ time }) => (time ? [time.at.getTime()] : []))
   const now = useNow(fixed?.valueOf(), times)
@@ -109,10 +102,11 @@ export function Timeline({
   const format =
     formatTime ??
     ((time: Date, wholeDay: boolean) =>
-      new Intl.DateTimeFormat(visitor ? undefined : 'en', {
+      new Intl.DateTimeFormat(locale, {
         dateStyle: 'medium',
         ...(wholeDay ? {} : { timeStyle: 'short' }),
-        ...(visitor || wholeDay ? {} : { timeZone: 'UTC' }),
+        // The zone of a server would be wrong for almost everyone.
+        ...(live || wholeDay ? {} : { timeZone: 'UTC' }),
       }).format(time))
 
   /** When an item without a time happened: with the one before it. */

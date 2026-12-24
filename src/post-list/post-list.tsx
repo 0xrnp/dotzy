@@ -1,8 +1,9 @@
 import { type ComponentPropsWithoutRef, type ReactNode, useId, useState } from 'react'
-import { useLive } from '../article/use-live'
 import { Button } from '../button'
 import { Field } from '../field'
 import { plainLink, type RenderLink } from '../link/link'
+import { useDotwork } from '../look/provider'
+import { useLive } from '../look/use-live'
 import { countTags, TagFilter } from '../project/tag-filter'
 import './post-list.css'
 
@@ -49,10 +50,12 @@ export interface PostListProps
   countText?: ((count: number) => string) | undefined
 }
 
-/** Written the same way everywhere, so that server and browser agree. */
-const DAY = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' })
 const timeOf = (date: string) => new Date(date).getTime()
-const defaultDate = (date: string) => (Number.isNaN(timeOf(date)) ? date : DAY.format(timeOf(date)))
+/** In the language of the page and not of the visitor, because the titles are in it as well. */
+function dayIn(locale: string): (date: string) => string {
+  const day = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', timeZone: 'UTC' })
+  return (date) => (Number.isNaN(timeOf(date)) ? date : day.format(timeOf(date)))
+}
 
 // Only the Latin, Greek and Cyrillic accents. Marks in scripts such as Devanagari are letters.
 const fold = (text: string) =>
@@ -100,7 +103,7 @@ export function PostList({
   allLabel = 'All',
   readingTimeLabel = (minutes) => `${minutes} min`,
   seriesLabel = ({ name, part, of }) => `${name}, part ${part}${of ? ` of ${of}` : ''}`,
-  formatDate = defaultDate,
+  formatDate,
   undatedLabel = 'No date',
   emptyText = 'Nothing written yet',
   noMatchText = 'No post has all of that in it.',
@@ -109,6 +112,8 @@ export function PostList({
   ...rest
 }: PostListProps) {
   const scripted = useLive()
+  const { locale = 'en-GB' } = useDotwork()
+  const write = formatDate ?? dayIn(locale)
   const id = useId()
   const [query, setQuery] = useState('')
   const [own, setOwn] = useState(defaultTag)
@@ -154,7 +159,7 @@ export function PostList({
             {posts.map((post) => (
               <li key={post.href} className="dw-post">
                 <time className="dw-post-date" dateTime={year === null ? undefined : post.date}>
-                  {formatDate(post.date)}
+                  {write(post.date)}
                 </time>
                 <div className="dw-post-text">
                   <Title className="dw-post-title">

@@ -56,7 +56,10 @@ control after one complaint about a dropdown, and had to be taken back.
    stands in for content that is loading. Trouble that is not work, such as an
    error under a field, gets `still: true` in its wire options. In calm motion
    only loading moves.
-10. What shows the state of work takes `color`, a `Tone`, and passes it to its
+10. It renders on a server: no `window`, time or random number while rendering.
+    Numbers and dates are written with `useLocale` from `src/look/locale.ts`, and
+    `useLive` says when scripts run. `src/test/server.test.tsx` checks every demo.
+11. What shows the state of work takes `color`, a `Tone`, and passes it to its
     wires. Damage keeps the colour of damage.
 
 ## Tests

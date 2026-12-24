@@ -10,6 +10,7 @@ import {
 } from 'react'
 import type { Signal } from '../engine/signal'
 import { joined, Messages } from '../field/parts'
+import { useLocale } from '../look/locale'
 import { Wire } from '../wire'
 import { formatSize, isAccepted, splitName } from './files'
 import { type Upload, type UploadEntry, type UploadStatus, useQueue } from './use-queue'
@@ -138,6 +139,7 @@ export function FileUpload({
     changed.current?.(latest.current)
   }, [summary])
 
+  const locale = useLocale()
   const receive = (files: File[]) => {
     if (disabled || !files.length) return
     const limit = multiple ? (maxFiles ?? Number.POSITIVE_INFINITY) : 1
@@ -148,7 +150,7 @@ export function FileUpload({
       const reason = !isAccepted(file, accept)
         ? text.wrongType
         : maxSize !== undefined && file.size > maxSize
-          ? text.tooLarge(formatSize(maxSize))
+          ? text.tooLarge(formatSize(maxSize, locale))
           : taken.length >= room
             ? text.tooMany(limit)
             : undefined
@@ -261,7 +263,7 @@ export function FileUpload({
                   <span className="dw-hidden">{file.name}</span>
                 </span>
                 <span className="dw-upload-meta">
-                  <span>{formatSize(file.size)}</span>
+                  <span>{formatSize(file.size, locale)}</span>
                   <span className="dw-upload-state">
                     {text[status]}
                     {status === 'uploading' && progress !== undefined

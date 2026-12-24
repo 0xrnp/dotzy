@@ -9,6 +9,8 @@ import {
 } from 'react'
 import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
+import { useLocale } from '../look/locale'
+import { useLive } from '../look/use-live'
 import { Wire } from '../wire'
 import { Inspector } from './inspector'
 import { colorOf, markOf, SIGNAL_LABELS, styleOf, toneOf } from './marks'
@@ -198,6 +200,9 @@ export function Chart<Row extends object>({
   const canvas = useRef<HTMLCanvasElement>(null)
   const areas = useRef(new Map<string, HTMLElement>())
 
+  const locale = useLocale()
+  const live = useLive()
+
   // These lists are usually written inline, so they are compared by what is in them.
   const seriesKey = JSON.stringify(series)
   const thresholdsKey = JSON.stringify(thresholds ?? [])
@@ -209,8 +214,9 @@ export function Chart<Row extends object>({
         JSON.parse(seriesKey) as ChartSeries[],
         JSON.parse(thresholdsKey) as ChartThreshold[],
         kind,
+        locale,
       ),
-    [data, x, seriesKey, thresholdsKey, kind],
+    [data, x, seriesKey, thresholdsKey, kind, locale],
   )
   // A thousand rows take a few frames to build, so the table waits until the lines have moved.
   const tableModel = useLater(model, 500)
@@ -401,7 +407,7 @@ export function Chart<Row extends object>({
                 {emptyText}
               </div>
             )
-          ) : (
+          ) : live ? (
             <Inspector
               model={model}
               labelledBy={caption}
@@ -411,7 +417,7 @@ export function Chart<Row extends object>({
               bars={bars}
               onInspect={light}
             />
-          )}
+          ) : null}
         </div>
         {ends ? (
           <ul className="dw-chart-ends">
