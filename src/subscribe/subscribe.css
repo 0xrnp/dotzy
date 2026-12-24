@@ -1,0 +1,66 @@
+@layer dotwork {
+  .dw-subscribe {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    max-width: 38rem;
+    container: dw-subscribe / inline-size;
+  }
+  .dw-subscribe-ask,
+  .dw-subscribe-done {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  .dw-subscribe-ask {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px 24px;
+    align-items: start;
+    justify-items: start;
+    transition: opacity var(--dw-move-settle);
+  }
+  .dw-subscribe-ask[inert] {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .dw-subscribe-done {
+    align-self: start;
+    outline: none;
+    overflow-wrap: anywhere;
+  }
+  .dw-subscribe-done > p {
+    margin: 0;
+    padding-block: 12px 10px;
+    text-wrap: pretty;
+  }
+  .dw-subscribe-done > .dw-wire {
+    height: 16px;
+  }
+  .dw-subscribe-done:not(:has(> p)) {
+    visibility: hidden;
+  }
+  .dw-subscribe-consent {
+    color: var(--dw-quiet);
+    font-family: var(--dw-font-prose);
+    font-size: 0.875em;
+    font-variation-settings: var(--dw-font-prose-settings);
+    line-height: 1.5;
+  }
+  .dw-subscribe-consent a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+  @container dw-subscribe (width >= 28rem) {
+    .dw-subscribe-ask {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    /* Beside the field itself, under the line of its label. */
+    .dw-subscribe-ask > .dw-button {
+      margin-top: 1lh;
+    }
+    .dw-subscribe-consent {
+      grid-column: 1 / -1;
+    }
+  }
+}
