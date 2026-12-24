@@ -1,0 +1,73 @@
+/* One layer for everything, so an app's own CSS always wins. */
+@layer wirework {
+  :where(:root, [data-ww-theme="night"]) {
+    color-scheme: dark;
+    --ww-ground: #0c0b0c;
+    --ww-raised: #171516;
+    --ww-ink: #f4f0ea;
+    --ww-quiet: #a8a29a;
+    --ww-faint: #7a746e;
+    --ww-line: #2a2728;
+    --ww-hot: #ff4b3e;
+    --ww-strain: #ffb59e;
+  }
+  :where([data-ww-theme="paper"]) {
+    color-scheme: light;
+    --ww-ground: #fcfcfa;
+    --ww-raised: #f0f0ed;
+    --ww-ink: #171415;
+    --ww-quiet: #5d5855;
+    --ww-faint: #85807c;
+    --ww-line: #dad8d3;
+    --ww-hot: #d0241a;
+    --ww-strain: #a34a08;
+  }
+  :where([data-ww-theme="petrol"]) {
+    color-scheme: dark;
+    --ww-ground: #0b1a1d;
+    --ww-raised: #12292d;
+    --ww-ink: #eaf2ee;
+    --ww-quiet: #8ea7a6;
+    --ww-faint: #6b8988;
+    --ww-line: #24403f;
+    --ww-hot: #ff6581;
+    --ww-strain: #ffd069;
+  }
+
+  :where(:root, [data-ww-look="wire"]) {
+    --ww-font: Recursive, ui-monospace, Menlo, monospace;
+    --ww-font-settings: "MONO" 1, "CASL" 0.45, "CRSV" 1;
+    --ww-font-size: 16px;
+    --ww-weight-strong: 650;
+    --ww-radius: 0px;
+    --ww-control: 46px;
+    --ww-pad: 20px;
+    --ww-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  :where([data-ww-look="line"]) {
+    --ww-font: ui-sans-serif, system-ui, sans-serif;
+    --ww-font-settings: normal;
+    --ww-font-size: 15px;
+    --ww-weight-strong: 600;
+    --ww-radius: 8px;
+    --ww-control: 40px;
+    --ww-pad: 16px;
+    --ww-ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  :where([data-ww-look]) {
+    background: var(--ww-ground);
+    color: var(--ww-ink);
+    font-family: var(--ww-font);
+    font-size: var(--ww-font-size);
+    font-variation-settings: var(--ww-font-settings);
+  }
+  .ww-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
