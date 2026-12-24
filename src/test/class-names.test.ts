@@ -4,34 +4,25 @@ import { expect, it } from 'vitest'
 const folders = readdirSync('src', { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && !['engine', 'look', 'test'].includes(entry.name))
   .map(({ name }) => {
-    const files = readdirSync(`src/${name}`).filter((file) => !/\.(test|demo)\./.test(file))
-    const text = (end: string) =>
-      files
-        .filter((file) => file.endsWith(end))
-        .map((file) => readFileSync(`src/${name}/${file}`, 'utf8'))
-        .join('\n')
-    return {
-      name,
-      classes: new Set([...text('.css').matchAll(/\.(ww-[a-z0-9-]+)/g)].map(([, found]) => found)),
-      code: text('.tsx') + text('.ts'),
-    }
+    const code = readdirSync(`src/${name}`)
+      .filter((file) => /\.tsx?$/.test(file) && !/\.(test|demo)\./.test(file))
+      .map((file) => readFileSync(`src/${name}/${file}`, 'utf8'))
+      .join('\n')
+    const classes = new Set(code.match(/\bww-[a-z0-9-]*[a-z0-9]/g))
+    return { name, code, classes, uses: (other: string) => code.includes(`'../${other}`) }
   })
 
-it('has no class name that two unrelated components style', () => {
+/** Shared by all, from `src/look/tokens.css`. */
+const COMMON = new Set(['ww-hidden', 'ww-fill', 'ww-syntax'])
+
+it('has no class name that two unrelated components give out', () => {
   const clashes = folders.flatMap((one, i) =>
     folders.slice(i + 1).flatMap((other) => {
-      // Styling a component you build on is fine.
-      const related =
-        one.code.includes(`'../${other.name}`) || other.code.includes(`'../${one.name}`)
-      if (related) return []
-      // So is styling a third one that both build on, such as Field.
-      const shared = folders.filter(
-        ({ name }) => one.code.includes(`'../${name}`) && other.code.includes(`'../${name}`),
-      )
+      if (one.uses(other.name) || other.uses(one.name)) return []
+      const shared = folders.filter(({ name }) => one.uses(name) && other.uses(name))
       return [...one.classes]
-        .filter(
-          (name) => other.classes.has(name) && !shared.some(({ classes }) => classes.has(name)),
-        )
+        .filter((name) => other.classes.has(name) && !COMMON.has(name))
+        .filter((name) => !shared.some(({ classes }) => classes.has(name)))
         .map((name) => `${name}: ${one.name} and ${other.name}`)
     }),
   )
