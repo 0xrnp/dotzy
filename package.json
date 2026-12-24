@@ -16,16 +16,18 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./engine": {
-      "types": "./dist/engine/index.d.ts",
-      "default": "./dist/engine/index.js"
-    },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./base.css": "./dist/base.css",
+    "./*.css": "./dist/css/*.css",
+    "./*": {
+      "types": "./dist/*/index.d.ts",
+      "default": "./dist/*/index.js"
+    }
   },
   "scripts": {
     "dev": "vite site",
     "themes": "node scripts/themes.mjs",
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/types.mjs",
     "build:site": "vite build site",
     "lint": "biome check .",
     "format": "biome check --write .",

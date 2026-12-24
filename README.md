@@ -17,6 +17,10 @@ import 'dotwork/styles.css'
 </Dotwork>
 ```
 
+An app only gets the components it uses. For styles there is `dotwork/styles.css`
+with everything, or `dotwork/base.css` and one file for each component, such as
+`dotwork/button.css`.
+
 ## Make it yours
 
 | You want to change  | Do this                                                                           |
