@@ -30,11 +30,14 @@ Read `src/button/` before writing a component: it is the pattern to copy.
    ARIA as well.
 4. Colours, font, radius and control height come from `--ww-*` variables. No raw
    colours. `--ww-hot` and `--ww-strain` mean damage, never decoration.
-5. All CSS goes in `@layer wirework`, with class names starting `ww-`.
-6. Popups render into `useLook().portal`, or they lose the look and theme.
-7. Accept `className` and pass other props through. Show focus. Targets are at
+5. Movement uses the named presets in `src/look/tokens.css`: `--ww-move-snap`,
+   `settle`, `reflow`, `glide`, `pop`. They are 0s when motion is off, so add no
+   reduced-motion rule for transitions. Filled areas use the `ww-fill` class.
+6. All CSS goes in `@layer wirework`, with class names starting `ww-`.
+7. Popups render into `useLook().portal`, or they lose the look and theme.
+8. Accept `className` and pass other props through. Show focus. Targets are at
    least 24px. Text contrast is at least 4.5:1.
-8. Nothing loops in calm motion except loading.
+9. Nothing loops in calm motion except loading.
 
 ## Tests
 

@@ -35,6 +35,8 @@
   }
 
   :where(:root, [data-ww-look="wire"]) {
+    /* The shape of filled areas: bars, meters, placeholders. */
+    --ww-fill: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 4px 4px;
     --ww-font: Recursive, ui-monospace, Menlo, monospace;
     --ww-font-settings: "MONO" 1, "CASL" 0.45, "CRSV" 1;
     --ww-font-size: 16px;
@@ -45,6 +47,7 @@
     --ww-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   :where([data-ww-look="line"]) {
+    --ww-fill: none;
     --ww-font: ui-sans-serif, system-ui, sans-serif;
     --ww-font-settings: normal;
     --ww-font-size: 15px;
@@ -53,6 +56,45 @@
     --ww-control: 40px;
     --ww-pad: 16px;
     --ww-ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  /*
+   * Movement, named by what it is for. Use as `transition: transform var(--ww-move-settle)`.
+   * They become 0s when motion is off, so a component needs no rule of its own for that.
+   */
+  :where(:root, [data-ww-motion]) {
+    /* A small control answering a press. */
+    --ww-move-snap: 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* The usual change of state. */
+    --ww-move-settle: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* Things making room for each other. */
+    --ww-move-reflow: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* A large surface crossing the screen. */
+    --ww-move-glide: 0.3s cubic-bezier(0.3, 0.7, 0.1, 1);
+    /* A confirmation with a little life in it. */
+    --ww-move-pop: 0.28s cubic-bezier(0.34, 1.45, 0.64, 1);
+  }
+  :where([data-ww-motion="off"]) {
+    --ww-move-snap: 0s;
+    --ww-move-settle: 0s;
+    --ww-move-reflow: 0s;
+    --ww-move-glide: 0s;
+    --ww-move-pop: 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(:root, [data-ww-motion]) {
+      --ww-move-snap: 0s;
+      --ww-move-settle: 0s;
+      --ww-move-reflow: 0s;
+      --ww-move-glide: 0s;
+      --ww-move-pop: 0s;
+    }
+  }
+
+  /* An area filled the way the look fills: dots or solid. Set its colour with `color`. */
+  .ww-fill {
+    background: currentColor;
+    mask: var(--ww-fill);
   }
 
   :where([data-ww-look]) {
