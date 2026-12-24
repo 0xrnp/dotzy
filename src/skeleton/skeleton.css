@@ -6,13 +6,50 @@
     max-width: 100%;
   }
   .dw-skeleton-bar {
+    position: relative;
     display: block;
     height: 0.9em;
-    border-radius: var(--dw-radius);
-    color: color-mix(in srgb, var(--dw-ink) 18%, transparent);
+  }
+  .dw-skeleton-bar::before {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--dw-ink) 18%, transparent);
+    mask: var(--dw-fill);
+    content: "";
+  }
+  /*
+   * A wave passes through the dots. They swell and light up where it is, on the same grid. It starts
+   * at the edge of the window, so it crosses several placeholders as one.
+   */
+  .dw-skeleton-bar::after {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--dw-ink) 62%, transparent);
+    mask:
+      linear-gradient(105deg, transparent 28%, #000 50%, transparent 60%) var(--dw-skeleton-x, 0px)
+      0 / 640px 100%,
+      var(--dw-fill-lit);
+    mask-composite: intersect;
+    animation: dw-skeleton-wave 2.1s linear infinite;
+    content: "";
   }
   /* A last line that stops short reads as text. */
   .dw-skeleton-bar:last-child:not(:first-child) {
     width: 60%;
+  }
+  [data-dw-motion="off"] .dw-skeleton-bar::after {
+    content: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dw-skeleton-bar::after {
+      content: none;
+    }
+  }
+  @keyframes dw-skeleton-wave {
+    to {
+      mask-position:
+        calc(var(--dw-skeleton-x, 0px) + 640px) 0,
+        0 0;
+    }
   }
 }

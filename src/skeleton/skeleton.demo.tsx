@@ -16,7 +16,7 @@ function SkeletonDemo() {
 export default {
   title: 'Skeleton',
   order: 74,
-  note: 'The shape of what is coming. It holds still.',
+  note: 'The shape of what is coming. A wave passes through the dots while you wait.',
   code: '<div aria-busy="true"><Skeleton lines={3} /></div>',
   Demo: SkeletonDemo,
 } satisfies Demo
