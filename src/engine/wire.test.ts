@@ -1,0 +1,90 @@
+import { describe, expect, it } from 'vitest'
+import { curve, makeTrack, spotAt } from './geometry'
+import { type Motion, Wire } from './wire'
+
+const run = (wire: Wire, seconds: number, motion: Motion = 'calm') => {
+  let moving = true
+  for (let t = 0; t < seconds; t += 1 / 60) moving = wire.step(1 / 60, motion)
+  return moving
+}
+
+describe('Wire', () => {
+  it('stops asking for frames once a calm wire has settled', () => {
+    const wire = new Wire()
+    wire.show('live')
+    expect(wire.step(1 / 60, 'calm')).toBe(true)
+    expect(run(wire, 2)).toBe(false)
+    expect(wire.value.flow).toBe(1)
+  })
+
+  it('keeps moving while loading, even in calm motion', () => {
+    const wire = new Wire()
+    wire.show('busy')
+    expect(run(wire, 5)).toBe(true)
+  })
+
+  it('jumps to the result when motion is off', () => {
+    const wire = new Wire()
+    wire.show('failed', 0.6)
+    expect(wire.step(1 / 60, 'off')).toBe(false)
+    expect(wire.value).toMatchObject({ lit: 0.6, snap: 1 })
+  })
+
+  it('runs at a fixed rate without passing its target', () => {
+    const wire = new Wire()
+    wire.rate = 0.5
+    wire.show('busy', 0.75)
+    run(wire, 1)
+    expect(wire.value.lit).toBeCloseTo(0.5, 1)
+    run(wire, 3)
+    expect(wire.value.lit).toBe(0.75)
+  })
+
+  it('tells a failure that stopped here from one that went through', () => {
+    const broken = new Wire()
+    broken.show('failed')
+    broken.jump()
+    expect(broken.value).toMatchObject({ lit: 0.5, snap: 1 })
+    const passed = new Wire()
+    passed.show('down')
+    passed.jump()
+    expect(passed.value).toMatchObject({ lit: 1, snap: 0 })
+    expect([broken.tone, passed.tone]).toEqual(['hot', 'hot'])
+  })
+
+  it('dims in place when it returns to idle, then resets', () => {
+    const wire = new Wire()
+    wire.show('done')
+    run(wire, 2)
+    wire.show('idle')
+    wire.step(1 / 60, 'calm')
+    expect(wire.value.lit).toBe(1)
+    expect(run(wire, 2)).toBe(false)
+    expect(wire.value).toEqual({ lit: 0, flow: 0, snap: 0, weave: 0, bright: 1 })
+  })
+
+  it('lights again when work restarts while it is dimming', () => {
+    const wire = new Wire()
+    wire.show('done')
+    run(wire, 2)
+    wire.show('idle')
+    run(wire, 0.1)
+    wire.show('done')
+    run(wire, 2)
+    expect(wire.value).toMatchObject({ lit: 1, bright: 1 })
+  })
+})
+
+describe('tracks', () => {
+  it('spaces points evenly, so half the length is the middle', () => {
+    const track = makeTrack(curve([0, 0], [100, 60]))
+    const spot = spotAt(track, track.length / 2, { x: 0, y: 0, nx: 0, ny: 0 })
+    expect(spot.x).toBeCloseTo(50, 0)
+    expect(spot.y).toBeCloseTo(30, 0)
+  })
+
+  it('survives a path with no length', () => {
+    const spot = spotAt(makeTrack([[4, 5]]), 10, { x: 0, y: 0, nx: 0, ny: 0 })
+    expect(spot).toMatchObject({ x: 4, y: 5 })
+  })
+})

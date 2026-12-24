@@ -1,0 +1,122 @@
+import { makeTrack, type Track } from './geometry'
+import type { Painter } from './painters/shared'
+import { type Palette, readPalette } from './palette'
+import type { Motion, Wire } from './wire'
+
+export interface BoardOptions {
+  wires: readonly Wire[]
+  painter: Painter
+  motion: Motion
+  /** One track per wire, for a canvas of this size. Defaults to a straight line. */
+  tracks?: ((width: number, height: number) => readonly Track[]) | undefined
+}
+
+const awake = new Set<Board>()
+let request = 0
+let last = 0
+
+/** One loop for every board. It stops by itself when nothing is moving. */
+function frame(now: number): void {
+  const dt = Math.min(0.1, Math.max(0, (now - last) / 1000))
+  last = now
+  for (const board of awake) if (!board.step(dt)) awake.delete(board)
+  request = awake.size > 0 ? requestAnimationFrame(frame) : 0
+}
+
+/** Binds wires to a canvas and redraws it only when something changes. */
+export class Board {
+  readonly #canvas: HTMLCanvasElement
+  readonly #ctx: CanvasRenderingContext2D | null
+  readonly #resize: ResizeObserver
+  readonly #visibility: IntersectionObserver
+  #options: BoardOptions
+  #palette: Palette | null = null
+  #paletteKey = ''
+  #visible = true
+
+  constructor(canvas: HTMLCanvasElement, options: BoardOptions) {
+    this.#canvas = canvas
+    this.#ctx = canvas.getContext('2d')
+    this.#options = options
+    this.#resize = new ResizeObserver(() => this.layout())
+    this.#visibility = new IntersectionObserver(
+      (entries) => {
+        this.#visible = entries.at(-1)?.isIntersecting ?? true
+        this.wake()
+      },
+      { rootMargin: '60px' },
+    )
+    this.#resize.observe(canvas)
+    this.#visibility.observe(canvas)
+    this.layout()
+  }
+
+  update(options: Partial<BoardOptions>): void {
+    this.#options = { ...this.#options, ...options }
+    this.layout()
+  }
+
+  /** Reads the colours again when `key` differs from the last one, for example after a theme change. */
+  refresh(key: string): void {
+    if (key === this.#paletteKey) return
+    this.#paletteKey = key
+    this.#palette = null
+    this.wake()
+  }
+
+  layout(): void {
+    const { clientWidth: width, clientHeight: height } = this.#canvas
+    if (width === 0 || height === 0) return
+    const scale = Math.min(2, devicePixelRatio || 1)
+    this.#canvas.width = Math.round(width * scale)
+    this.#canvas.height = Math.round(height * scale)
+    const tracks = this.#options.tracks?.(width, height)
+    this.#options.wires.forEach((wire, i) => {
+      wire.track =
+        tracks?.[i] ??
+        makeTrack([
+          [3, height / 2],
+          [width - 3, height / 2],
+        ])
+    })
+    // Resizing clears the canvas, so draw now instead of showing an empty frame.
+    this.#paint()
+    this.wake()
+  }
+
+  wake(): void {
+    awake.add(this)
+    if (request === 0) {
+      last = performance.now()
+      request = requestAnimationFrame(frame)
+    }
+  }
+
+  /** Returns true while more frames are needed. */
+  step(dt: number): boolean {
+    const motion = this.#visible ? this.#options.motion : 'off'
+    let moving = false
+    for (const wire of this.#options.wires) moving = wire.step(dt, motion) || moving
+    this.#paint()
+    return moving
+  }
+
+  destroy(): void {
+    awake.delete(this)
+    this.#resize.disconnect()
+    this.#visibility.disconnect()
+  }
+
+  #paint(): void {
+    const ctx = this.#ctx
+    const { width, height, clientWidth } = this.#canvas
+    if (!ctx || clientWidth === 0) return
+    this.#palette ??= readPalette(this.#canvas)
+    const scale = width / clientWidth
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.clearRect(0, 0, width, height)
+    ctx.setTransform(scale, 0, 0, scale, 0, 0)
+    for (const wire of this.#options.wires) this.#options.painter(ctx, wire, this.#palette)
+    ctx.globalAlpha = 1
+  }
+}

@@ -1,0 +1,177 @@
+import type { Track } from './geometry'
+import { readSignal, type Signal } from './signal'
+
+/** `calm` moves only on change or while loading. `off` jumps straight to the result. */
+export type Motion = 'lively' | 'calm' | 'off'
+export type Tone = 'ink' | 'hot' | 'strain' | 'ground'
+
+export interface WireLevels {
+  /** Share of the wire that is lit, from the start. */
+  lit: number
+  /** Traffic running along the unlit part. */
+  flow: number
+  /** 1 when the wire is broken at `options.breakAt`. */
+  snap: number
+  /** How far the strands have come apart. */
+  weave: number
+  /** Strength of the lit part. */
+  bright: number
+}
+
+export interface WireOptions {
+  /** 3 means the far end needs it, 2 means one of several, 1 means optional. */
+  strands: 1 | 2 | 3
+  /** Thickness of the drawn mark, in CSS pixels. */
+  weight: number
+  /** Where the wire breaks, from 0 to 1. */
+  breakAt: number
+  /** How far a broken end drops. */
+  sag: number
+  /** Half the width of the gap in a broken wire. */
+  gap: number
+  /** Fades both ends, for wires that join two names. */
+  taper: boolean
+  /** How much the strands spread in the middle. */
+  swell: number
+  /** Distance between two marks of traffic. */
+  every: number
+  /** Radius of the light around a running head. 0 hides the head. */
+  glow: number
+  /** Reach of the sparks when it breaks. 0 hides them. */
+  sparks: number
+  /** Colour of the unlit wire. */
+  base: Tone
+}
+
+export const defaultWireOptions: WireOptions = {
+  strands: 2,
+  weight: 1.75,
+  breakAt: 0.5,
+  sag: 8,
+  gap: 7,
+  taper: false,
+  swell: 0.7,
+  every: 80,
+  glow: 16,
+  sparks: 0.5,
+  base: 'ink',
+}
+
+/** After this many seconds a broken wire has stopped swinging. */
+export const SETTLED = 1.6
+
+const TRAFFIC_SPEED = 72
+const NEAR = 0.004
+const REST: WireLevels = { lit: 0, flow: 0, snap: 0, weave: 0, bright: 1 }
+
+export class Wire {
+  readonly options: WireOptions
+  readonly value: WireLevels = { ...REST }
+  readonly target: WireLevels = { ...REST }
+  track: Track | null = null
+  tone: Tone = 'ink'
+  /** Lit share per second. 0 eases instead. */
+  rate = 0
+  /** Keeps traffic moving in calm motion. Use for loading only. */
+  essential = false
+  /** Strength of the running head. */
+  head = 0
+  /** Position of the traffic, as a share of the wire. */
+  phase = 0
+  /** Seconds since the wire broke. */
+  age = SETTLED
+  /** Runs only while the wire may move, so a still wire stays still. */
+  clock = 0
+  /** The lit part is going out, and the wire returns to idle after it. */
+  #fading = false
+
+  constructor(options: Partial<WireOptions> = {}) {
+    this.options = { ...defaultWireOptions, ...options }
+  }
+
+  /** Draws a component's signal. */
+  show(signal: Signal, value?: number): void {
+    const { levels, tone, essential } = readSignal(signal, value)
+    this.essential = essential
+    if (signal === 'idle' && levels.lit === 0) {
+      this.#rest()
+      return
+    }
+    this.tone = tone
+    if (signal === 'failed') this.options.breakAt = Math.min(0.7, Math.max(0.3, levels.lit))
+    this.set(levels)
+  }
+
+  set(next: Partial<WireLevels>): void {
+    this.#fading = false
+    if (next.snap && this.target.snap === 0) this.age = 0
+    Object.assign(this.target, next)
+  }
+
+  /** Goes to a state without showing the change. */
+  jump(next: Partial<WireLevels> = {}): void {
+    if (this.#fading) this.#finishFade()
+    Object.assign(this.target, next)
+    Object.assign(this.value, this.target)
+    this.head = 0
+    this.age = SETTLED
+  }
+
+  /** The lit part dims where it is, because running backwards would look like undoing. */
+  #rest(): void {
+    Object.assign(this.target, { flow: 0, snap: 0, weave: 0, lit: this.value.lit, bright: 0 })
+    this.#fading = true
+  }
+
+  #finishFade(): void {
+    this.#fading = false
+    this.tone = 'ink'
+    Object.assign(this.target, { lit: 0, bright: 1 })
+    Object.assign(this.value, { lit: 0, bright: 1 })
+  }
+
+  /** Advances by `dt` seconds. Returns true while more frames are needed. */
+  step(dt: number, motion: Motion): boolean {
+    const { value, target } = this
+    if (motion === 'off') {
+      this.jump()
+      return false
+    }
+
+    let moving = false
+    const ease = 1 - Math.exp(-dt * 9)
+    for (const key of ['flow', 'snap', 'weave', 'bright'] as const) {
+      const gap = target[key] - value[key]
+      if (Math.abs(gap) < NEAR) value[key] = target[key]
+      else {
+        value[key] += gap * ease
+        moving = true
+      }
+    }
+
+    if (this.#fading && value.bright === 0) this.#finishFade()
+
+    const left = target.lit - value.lit
+    const running = Math.abs(left) > NEAR
+    if (!running) value.lit = target.lit
+    else if (this.rate > 0) value.lit += Math.sign(left) * Math.min(Math.abs(left), this.rate * dt)
+    else value.lit += left * (1 - Math.exp(-dt * 7))
+
+    this.head += ((running ? 1 : 0) - this.head) * (1 - Math.exp(-dt * (running ? 20 : 8)))
+    if (!running && this.head < 0.01) this.head = 0
+
+    if (target.snap > 0 && this.age < SETTLED) {
+      this.age += dt
+      moving = true
+    }
+
+    const mayLoop = motion === 'lively' || this.essential
+    const looping = mayLoop && (value.flow > NEAR || value.weave > NEAR)
+    if (looping) {
+      this.clock += dt
+      const pace = 1 - value.weave * (0.6 + 0.3 * Math.sin(this.clock * 3.8))
+      this.phase = (this.phase + (pace * TRAFFIC_SPEED * dt) / (this.track?.length || 1)) % 1
+    }
+    return moving || running || this.head > 0 || looping
+  }
+}

@@ -1,0 +1,8 @@
+export { Board, type BoardOptions } from './board'
+export { curve, makeTrack, type Point, type Spot, spotAt, type Track } from './geometry'
+export { line } from './painters/line'
+export type { Painter } from './painters/shared'
+export { stipple } from './painters/stipple'
+export type { Palette } from './palette'
+export { type Reading, readSignal, type Signal } from './signal'
+export { type Motion, type Tone, Wire, type WireLevels, type WireOptions } from './wire'
