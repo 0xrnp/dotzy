@@ -1,0 +1,105 @@
+@layer wirework {
+  .ww-timeline {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ww-timeline > li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .ww-timeline-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .ww-timeline-node {
+    flex: none;
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+    margin: 6px 0;
+    border: 2px solid var(--ww-accent);
+    border-radius: var(--ww-radius);
+    background: var(--ww-accent);
+  }
+  [data-ahead] > .ww-timeline-rail > .ww-timeline-node {
+    border-color: var(--ww-faint);
+    background: none;
+  }
+  :is([data-signal="busy"], [data-signal="live"]) > .ww-timeline-rail > .ww-timeline-node {
+    border-color: var(--ww-accent);
+    background: none;
+  }
+  [data-signal="strained"] > .ww-timeline-rail > .ww-timeline-node {
+    border-color: var(--ww-strain);
+    background: var(--ww-strain);
+  }
+  :is([data-signal="failed"], [data-signal="down"]) > .ww-timeline-rail > .ww-timeline-node {
+    border-color: var(--ww-hot);
+    background: var(--ww-hot);
+  }
+  [data-signal="open"] > .ww-timeline-rail > .ww-timeline-node {
+    border-color: var(--ww-faint);
+    border-style: dotted;
+    background: none;
+  }
+  .ww-timeline-link {
+    position: relative;
+    flex: 1;
+    width: 24px;
+    min-height: 24px;
+    container-type: size;
+  }
+  /* A wire is drawn left to right, so it is turned to run down, or up when the newest is first. */
+  .ww-timeline-link > .ww-wire {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100cqh;
+    height: 24px;
+    transform-origin: 0 0;
+    transform: translateX(24px) rotate(90deg);
+  }
+  [data-newest-first] .ww-timeline-link > .ww-wire {
+    transform: translateY(100cqh) rotate(-90deg);
+  }
+
+  .ww-timeline-text {
+    min-width: 0;
+    padding-bottom: 28px;
+    overflow-wrap: anywhere;
+  }
+  .ww-timeline > li:last-child > .ww-timeline-text {
+    padding-bottom: 0;
+  }
+  .ww-timeline-title {
+    font-weight: var(--ww-weight-strong);
+  }
+  [data-ahead] .ww-timeline-title {
+    color: var(--ww-quiet);
+  }
+  .ww-timeline-when {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+  }
+  [data-signal="strained"] .ww-timeline-word {
+    color: var(--ww-strain);
+  }
+  :is([data-signal="failed"], [data-signal="down"]) .ww-timeline-word {
+    color: var(--ww-hot);
+  }
+  .ww-timeline-content {
+    margin-top: 6px;
+  }
+  .ww-timeline-empty {
+    margin: 0;
+    color: var(--ww-quiet);
+  }
+}
