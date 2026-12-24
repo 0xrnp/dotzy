@@ -1,0 +1,166 @@
+@layer wirework {
+  .ww-experience {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    container: ww-experience / inline-size;
+  }
+  .ww-role {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px 28px;
+  }
+  .ww-role + .ww-role {
+    margin-top: 48px;
+  }
+  .ww-role-when {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    align-content: start;
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.7;
+  }
+  .ww-role-dates {
+    color: var(--ww-ink);
+  }
+  .ww-role-track {
+    position: relative;
+    flex: 0 0 100%;
+    height: 8px;
+    margin-top: 8px;
+  }
+  /* The years before and after, as faint as a wire at rest. */
+  .ww-role-track::before {
+    content: "";
+    position: absolute;
+    inset: 3px 0 auto;
+    border-top: 1px dotted var(--ww-faint);
+  }
+  .ww-role-track > span {
+    position: absolute;
+    inset-block: 0;
+    left: calc(var(--ww-from) * 100%);
+    width: calc(var(--ww-share) * 100%);
+    min-width: 8px;
+    border-radius: min(var(--ww-radius), 3px);
+    color: var(--ww-accent);
+  }
+  .ww-role-text {
+    min-width: 0;
+    max-width: 40rem;
+    overflow-wrap: break-word;
+  }
+  .ww-role-title {
+    margin: 0;
+    font-size: 1.0625em;
+    font-weight: inherit;
+    line-height: 1.5;
+  }
+  .ww-role-org {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    margin: 0;
+    color: var(--ww-quiet);
+  }
+  .ww-role-org > a {
+    color: inherit;
+    text-decoration: underline 1px;
+    text-underline-offset: 4px;
+  }
+  .ww-role-org > a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .ww-role-org > a:focus-visible {
+    outline: 2px solid var(--ww-accent);
+    outline-offset: 2px;
+  }
+  .ww-role-overlap {
+    margin: 2px 0 0;
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+  }
+  .ww-role-summary,
+  .ww-role-did,
+  .ww-role-outcome {
+    margin: 10px 0 0;
+    font-family: var(--ww-font-prose, var(--ww-font));
+    font-variation-settings: var(--ww-font-prose-settings, normal);
+    line-height: 1.6;
+  }
+  .ww-role-did {
+    display: grid;
+    gap: 4px;
+    padding-inline-start: 1.1em;
+    list-style: disc;
+  }
+  /* What was done steps back, so that what came of it stands out. */
+  .ww-role-summary,
+  .ww-role-did {
+    color: var(--ww-quiet);
+  }
+  .ww-experience-empty {
+    margin: 0;
+    color: var(--ww-quiet);
+  }
+  @container ww-experience (width >= 44rem) {
+    .ww-role {
+      grid-template-columns: 12rem minmax(0, 1fr);
+    }
+    .ww-role-when {
+      flex-direction: column;
+      flex-wrap: nowrap;
+    }
+    .ww-role-track {
+      flex: none;
+      width: 100%;
+    }
+  }
+
+  @media print {
+    /* Paper is white, whatever the theme is, and the text of a dark one is not dark. */
+    .ww-experience {
+      --ww-ink: CanvasText;
+      --ww-quiet: CanvasText;
+      --ww-accent: CanvasText;
+      --ww-line: GrayText;
+      color: CanvasText;
+      color-scheme: light;
+      font-size: 10.5pt;
+    }
+    .ww-role {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      break-inside: avoid;
+    }
+    .ww-role + .ww-role {
+      margin-top: 14pt;
+    }
+    .ww-role-text {
+      max-width: none;
+    }
+    /* There is no second colour on paper to tell a name from the rest. */
+    .ww-role-title {
+      font-weight: var(--ww-weight-strong);
+    }
+    /* Browsers leave backgrounds out, but not borders. */
+    .ww-role-track > span {
+      box-sizing: border-box;
+      height: 0;
+      margin-top: 2px;
+      border-top: 3px solid var(--ww-accent);
+      background: none;
+      mask: none;
+    }
+    .ww-role-summary,
+    .ww-role-did,
+    .ww-role-outcome {
+      margin-top: 4pt;
+      line-height: 1.4;
+    }
+  }
+}
