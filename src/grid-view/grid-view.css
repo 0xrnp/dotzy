@@ -29,6 +29,11 @@
     position: relative;
     min-height: 1lh;
   }
+  /* A dot holds the place of what is not known yet. */
+  .ww-grid-cell:not([data-heat], [data-wall]) > .ww-grid-value:empty::before {
+    color: var(--ww-faint);
+    content: "·" / "";
+  }
   .ww-grid-heat {
     position: absolute;
     inset: 0;
@@ -44,18 +49,16 @@
     color: var(--ww-ink);
   }
   .ww-grid-cell[data-heat] {
-    border-color: var(--ww-line);
     background: var(--ww-ground);
+    box-shadow: inset 0 0 0 1px var(--ww-line);
   }
   .ww-grid-cell[data-heat][data-mark="active"] {
-    border-color: var(--ww-ink);
-    box-shadow: 0 0 0 1px var(--ww-ink);
+    box-shadow: 0 0 0 2px var(--ww-ink);
   }
   .ww-grid-cell[data-heat][data-mark="muted"] {
-    border-color: var(--ww-faint);
+    box-shadow: inset 0 0 0 1px var(--ww-faint);
   }
   .ww-grid-cell[data-wall] {
-    border-color: var(--ww-faint);
     background:
       repeating-linear-gradient(45deg, var(--ww-faint) 0 2px, transparent 2px 7px), var(--ww-ground);
   }

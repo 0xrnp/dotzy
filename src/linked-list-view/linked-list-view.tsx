@@ -119,7 +119,7 @@ export function LinkedListView({
           key: wireKey(item.id, way),
           from: item.id,
           to: to ?? nullKey(item.id, way),
-          look: linkLook(linkMarks.get(pairOf(item.id, to))),
+          look: linkLook(linkMarks.get(pairOf(item.id, to)), true),
           arrow: true,
         },
       ]

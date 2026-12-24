@@ -1,5 +1,5 @@
 import { makeTrack, type Point, spotAt } from '../engine/geometry'
-import { beside, leave, type Size } from '../picture/geometry'
+import { bend, leave, type Size } from '../picture/geometry'
 import type { Plan, Sizes } from '../picture/stage'
 import { arrange, linkKey, place } from '../wire-graph/layout'
 
@@ -18,13 +18,15 @@ export interface Join {
 /** Room around the picture for badges and the light of a wire. */
 const EDGE = 12
 /** Shortest piece of a wire that still shows what it does, beside the weight on it. */
-const WIRE = 26
+const WIRE = 44
 /** Smallest space between two nodes without a link. */
 const APART = 12
 /** The two closest nodes do not get further apart than this, however much room there is. */
-const FAR = 150
+const FAR = 190
 /** Space between a node and the end of its wire. */
 const AWAY = 4
+/** How far a wire bows out, as a share of its length and at most. */
+const BOW = { share: 0.2, most: 44 }
 
 /**
  * Weights stand a little before the middle, because two links often cross in their middles.
@@ -96,16 +98,26 @@ export function arrangeFree(
     ]),
   )
 
+  const centre: Point = [width / 2, EDGE + tall / 2 + (down * scale) / 2]
   const taken = new Set(joins.map(({ from, to }) => linkKey({ from, to })))
   const paths = new Map<string, Point[]>()
   for (const { key, from, to } of joins) {
     const a = nodes.get(from)
     const b = nodes.get(to)
     if (!a || !b) continue
-    const start = leave(a, sizes.node(from), b, AWAY)
-    const end = leave(b, sizes.node(to), a, AWAY)
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]]
+    const far = Math.hypot(dx, dy) || 1
+    const [x, y] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+    const [nx, ny] = [dy / far, -dx / far]
+    // Away from the middle of the picture. Two that lead to each other bow to their own sides.
     const answered = directed && taken.has(linkKey({ from: to, to: from }))
-    paths.set(key, answered ? beside(start, end, 7) : [start, end])
+    const out = answered || (x - centre[0]) * nx + (y - centre[1]) * ny >= 0 ? 1 : -1
+    const bow = Math.min(BOW.most, far * BOW.share) * out
+    const top: Point = [x + nx * bow, y + ny * bow]
+    paths.set(
+      key,
+      bend(leave(a, sizes.node(from), top, AWAY), top, leave(b, sizes.node(to), top, AWAY)),
+    )
   }
   const height = down * scale + tall + 2 * EDGE
   return { width, height, nodes, paths, labels: labelsOf(paths) }

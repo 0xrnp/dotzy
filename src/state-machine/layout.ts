@@ -11,14 +11,16 @@ export interface Move {
 const EDGE = 12
 const AWAY = 4
 /** Shortest piece of a wire that stays visible on both sides of a label that stands on it. */
-const WIRE = 22
+const WIRE = 40
 /** How far the wires of two states that lead to each other bend apart. */
-const BEND = 34
+const BEND = 52
 /** Height of a wire that comes back to its own state. */
-const LOOP = 34
+const LOOP = 44
 /** The circle is this much wider than high. */
-const FLAT = 1.6
+const FLAT = 2
 const RADII = { from: 64, to: 480, step: 8 }
+/** The circle is at least this high when there is room, so the wires can show their curves. */
+const ROOMY = 120
 /** How much further out a wire at the side of a column may go, to pass the labels there. */
 const PUSHES = [0, 20, 40, 60]
 /** Widths count in steps this large, so a counter in a state does not move all the others. */
@@ -37,7 +39,8 @@ const overlap = (a: Point, one: Size, b: Point, other: Size, gap: number) =>
 const DOT: Size = { width: 0, height: 0 }
 
 /**
- * States on a circle, clockwise from the top left. It is as small as its labels allow. In a narrow
+ * States on a circle, clockwise from the top left. It is as small as its labels allow, but
+ * not cramped when there is room. In a narrow
  * box they stand in a column, and only when that does not fit either the picture gets too wide.
  */
 export function arrangeMachine(
@@ -179,7 +182,9 @@ export function arrangeMachine(
       { length: (RADII.to - RADII.from) / RADII.step },
       (_, i) => RADII.from + i * RADII.step,
     )
-    const round = sizesOf.map((ry) => () => draw(circle(ry * FLAT, ry)))
+    const roomy = sizesOf.filter((ry) => ry >= ROOMY)
+    const smaller = sizesOf.filter((ry) => ry < ROOMY).toReversed()
+    const round = [...roomy, ...smaller].map((ry) => () => draw(circle(ry * FLAT, ry)))
     const upright = PUSHES.flatMap((push) => sizesOf.map((gap) => () => draw(column(gap), push)))
     const inside = (drawing: Drawing) => {
       const { left, right } = reach(drawing)
@@ -189,8 +194,9 @@ export function arrangeMachine(
       const drawing = make()
       if (inside(drawing) && fits(drawing)) return drawing
     }
-    for (const make of round) {
-      const drawing = make()
+    // Nothing fits, so the box scrolls, and then as little as possible.
+    for (const ry of sizesOf) {
+      const drawing = draw(circle(ry * FLAT, ry))
       if (fits(drawing)) return drawing
     }
     return draw(circle(RADII.to * FLAT, RADII.to))

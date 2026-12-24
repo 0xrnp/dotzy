@@ -4,44 +4,40 @@
     position: relative;
     display: block;
     box-sizing: border-box;
-    width: 18px;
-    height: 18px;
-    border: 1px solid var(--ww-edge);
-    border-radius: min(50%, calc(var(--ww-radius) * 2));
-    background: var(--ww-raised);
-    color: var(--ww-quiet);
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--ww-faint);
+    border-radius: 50%;
+    background: var(--ww-ground);
     transition:
       background-color var(--ww-move-settle),
       border-color var(--ww-move-settle),
-      color var(--ww-move-settle);
+      box-shadow var(--ww-move-settle);
   }
-  /* A square in the square: here a word ends. */
-  .ww-tree-joint[data-end]::before {
-    position: absolute;
-    inset: 3px;
-    border-radius: inherit;
-    background: currentColor;
-    content: "";
+  /* A full dot: here a word ends. */
+  .ww-tree-joint[data-end] {
+    border-color: var(--ww-ink);
+    background: var(--ww-ink);
   }
   .ww-tree-joint:is([data-path], [data-mark="active"]) {
     border-color: var(--ww-accent);
-    box-shadow: 0 0 0 1px var(--ww-accent);
-    color: var(--ww-accent);
+  }
+  .ww-tree-joint[data-end]:is([data-path], [data-mark="active"]) {
+    background: var(--ww-accent);
   }
   .ww-tree-joint[data-mark="active"] {
-    box-shadow: 0 0 0 3px var(--ww-accent);
+    box-shadow:
+      0 0 0 3px var(--ww-ground),
+      0 0 0 5px var(--ww-accent);
   }
   .ww-tree-joint[data-mark="muted"] {
-    border-style: dashed;
+    border-style: dotted;
   }
   .ww-tree-joint[data-mark="done"] {
-    border-color: var(--ww-ink);
-    background: var(--ww-ink);
-    color: var(--ww-ground);
+    border-color: var(--ww-quiet);
   }
   .ww-tree-joint[data-mark="wrong"] {
     border-color: var(--ww-hot);
-    box-shadow: 0 0 0 1px var(--ww-hot);
     color: var(--ww-hot);
   }
   .ww-tree-joint[data-mark="wrong"]::after {

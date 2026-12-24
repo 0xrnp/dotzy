@@ -48,40 +48,31 @@
     align-items: center;
   }
 
+  /* A bare name, as in a WireGraph. Only what a step is about gets a filled shape. */
   .ww-picture-box {
     position: relative;
     display: grid;
     align-content: center;
     justify-items: center;
     box-sizing: border-box;
-    min-width: var(--ww-control);
-    min-height: var(--ww-control);
+    min-width: 30px;
+    min-height: 30px;
     padding: 0 9px;
-    border: 1px solid var(--ww-edge);
-    border-radius: var(--ww-radius);
-    background: var(--ww-raised);
+    border-radius: min(var(--ww-radius), 6px);
     color: var(--ww-ink);
     font-variant-numeric: tabular-nums;
     line-height: 1.25;
     white-space: nowrap;
     transition:
       background-color var(--ww-move-settle),
-      border-color var(--ww-move-settle),
       color var(--ww-move-settle);
-  }
-  .ww-picture-legend .ww-picture-box {
-    min-width: 18px;
-    min-height: 18px;
-    padding: 0;
-    border-radius: min(var(--ww-radius), 5px);
   }
   .ww-picture-box > small {
     color: var(--ww-quiet);
-    font-size: 0.78em;
+    font-size: 0.8em;
     transition: color var(--ww-move-settle);
   }
   .ww-picture-box[data-mark="active"] {
-    border-color: var(--ww-accent);
     background: var(--ww-accent);
     color: var(--ww-ground);
     font-weight: var(--ww-weight-strong);
@@ -89,44 +80,49 @@
   .ww-picture-box[data-mark="active"] > small {
     color: inherit;
   }
-  .ww-picture-box[data-mark="waiting"] {
-    border-color: var(--ww-accent);
-  }
-  .ww-picture-box[data-mark="muted"] {
-    border-style: dashed;
-    background: none;
+  .ww-picture-box:is([data-mark="done"], [data-mark="muted"]) {
     color: var(--ww-quiet);
   }
+  .ww-picture-box[data-mark="muted"] {
+    font-weight: 400;
+  }
   .ww-picture-box[data-mark="wrong"] {
-    border-color: var(--ww-hot);
     color: var(--ww-hot);
     font-weight: var(--ww-weight-strong);
   }
-  /* A sign on the corner, because a colour alone says nothing to many people. */
-  .ww-picture-box:is([data-mark="done"], [data-mark="wrong"], [data-mark="waiting"])::after {
+  /* A sign beside the name, because a colour alone says nothing to many people. */
+  .ww-picture-box:is([data-mark="done"], [data-mark="wrong"])::after {
     position: absolute;
-    top: -8px;
-    right: -8px;
-    box-sizing: border-box;
-    width: 16px;
-    height: 16px;
-    border: 1px solid;
-    border-radius: 50%;
-    background: var(--ww-ground);
-    color: var(--ww-quiet);
-    font-size: 10px;
+    top: 1px;
+    right: -3px;
+    font-size: 11px;
     font-weight: 700;
-    line-height: 14px;
-    text-align: center;
+    line-height: 1;
     content: "✓" / "";
   }
   .ww-picture-box[data-mark="wrong"]::after {
-    color: var(--ww-hot);
     content: "✕" / "";
   }
-  .ww-picture-box[data-mark="waiting"]::after {
-    color: var(--ww-accent);
-    line-height: 9px;
-    content: "…" / "";
+  .ww-picture-box[data-mark="waiting"]::before {
+    position: absolute;
+    inset: auto 9px 2px;
+    border-bottom: 2px dotted var(--ww-accent);
+    content: "";
+  }
+
+  .ww-picture-legend .ww-picture-box {
+    min-width: 18px;
+    min-height: 18px;
+    padding: 0;
+  }
+  .ww-picture-legend .ww-picture-box::after {
+    position: static;
+    font-size: 13px;
+  }
+  .ww-picture-legend .ww-picture-box[data-mark="muted"]::after {
+    content: "0" / "";
+  }
+  .ww-picture-legend .ww-picture-box[data-mark="waiting"]::before {
+    inset: auto 0 5px;
   }
 }

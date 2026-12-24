@@ -99,7 +99,7 @@ function SequenceDemo() {
   const [loss, setLoss] = useState<Loss>('the answer')
   const frames = paymentFrames(loss)
   return (
-    <div style={{ display: 'grid', gap: 28, width: '100%', maxWidth: 820 }}>
+    <div style={{ display: 'grid', gap: 28, width: '100%', maxWidth: 1000 }}>
       <SegmentedControl
         label="what the network loses"
         options={losses.map((value) => ({ value, label: value }))}

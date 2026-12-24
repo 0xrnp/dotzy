@@ -23,12 +23,12 @@ const GAP = 40
 /** Between the text of a message and the two lifelines. */
 const BESIDE = 20
 /** Between two things that happen. */
-const PAUSE = 20
+const PAUSE = 26
 const LOOP = { width: 34, height: 24 }
 /** Half the width of the bar that shows waiting. */
 export const BAR = 6
 /** Two actors do not get further apart than this, however much room there is. */
-const FAR = 320
+const FAR = 420
 
 /** Actors side by side, and what happens between them from top to bottom. */
 export function arrangeSequence(

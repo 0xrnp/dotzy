@@ -78,7 +78,8 @@ describe('layout', () => {
           expect(clear).toBe(true)
         }
       })
-      for (const [a, b] of paths.values()) {
+      for (const path of paths.values()) {
+        const [a, b] = [path[0], path.at(-1)]
         if (!a || !b) throw new Error('no line')
         expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeGreaterThan(18)
       }

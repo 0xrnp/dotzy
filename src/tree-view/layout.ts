@@ -1,4 +1,5 @@
 import type { Point } from '../engine/geometry'
+import { curveDown } from '../picture/geometry'
 import type { Plan, Sizes } from '../picture/stage'
 
 /** One node of a tree, flat. Parents come before their children, and children from left to right. */
@@ -11,9 +12,9 @@ export interface Twig {
 
 /** Space between two neighbours, also when they have different parents. */
 export const TIGHT = 14
-export const LOOSE = 34
+export const LOOSE = 56
 /** Space between the bottom of a level and the top of the next one. */
-const DROP = 38
+const DROP = 54
 /** Height of a level that has no nodes yet. */
 const MISSING = 18
 /** Room for badges, and for the light of a wire. */
@@ -111,9 +112,10 @@ export function arrangeTree(
     if (!above || parent === null) continue
     const from: Point = [above[0], above[1] + sizes.node(parent).height / 2 + 1]
     const to: Point = [x, y - sizes.node(id).height / 2 - 1]
-    paths.set(id, [from, to])
+    const path = curveDown(from, to)
+    paths.set(id, path)
     // Nearer to the child, where the links of neighbours are furthest apart.
-    labels.set(id, [from[0] + (to[0] - from[0]) * 0.55, from[1] + (to[1] - from[1]) * 0.55])
+    labels.set(id, path[Math.round(path.length * 0.58)] ?? to)
   }
   return { width, height: height - DROP + EDGE, nodes, paths, labels }
 }

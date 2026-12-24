@@ -129,7 +129,7 @@ export function GraphView({
     return {
       key,
       ...ends,
-      look: linkLook(mark),
+      look: linkLook(mark, directed),
       arrow: directed,
       ...(weight === undefined ? {} : { label: weight }),
     }

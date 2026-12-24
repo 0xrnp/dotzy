@@ -13,14 +13,16 @@ const GROW = 0.45
 const RUN = 0.45
 /** Room that stays visible beside the part a step is about. */
 const MARGIN = 24
+/** The same as in a `WireGraph`, so every picture of connected things looks like one family. */
 const WIRE: Partial<WireOptions> = {
   weight: 1.25,
-  swell: 0.6,
-  sag: 9,
-  gap: 7,
-  every: 90,
-  glow: 18,
-  sparks: 0.8,
+  taper: true,
+  swell: 1.9,
+  sag: 13,
+  gap: 9,
+  every: 100,
+  glow: 22,
+  sparks: 1,
 }
 
 export interface Sizes {

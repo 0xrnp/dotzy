@@ -1,6 +1,6 @@
 @layer wirework {
   .ww-machine-state {
-    padding: 4px var(--ww-pad);
+    padding: 4px 11px;
   }
   .ww-machine-event {
     display: block;

@@ -24,10 +24,10 @@ export const pointerKey = (name: string) => `pointer ${name}`
 
 const EDGE = 12
 /** Space between two nodes. */
-const GAP = 52
-const WIDE_GAP = 84
+const GAP = 60
+const WIDE_GAP = 130
 /** Between a node and the word null beside or above it. */
-const STUB = 34
+const STUB = 46
 /** From the row down to a node that is not in it. */
 const DROP = 104
 /** Between the two wires of neighbours that point at each other. */

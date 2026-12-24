@@ -171,7 +171,10 @@ export function StateMachine({
             key,
             from: shared[0]?.from ?? '',
             to: shared[0]?.to ?? '',
-            look: { ...linkLook(lit ? 'active' : undefined), ...(lit ? { turn: run.turn } : {}) },
+            look: {
+              ...linkLook(lit ? 'active' : undefined, true),
+              ...(lit ? { turn: run.turn } : {}),
+            },
             arrow: true,
             label: shared.map((one) => (
               <span

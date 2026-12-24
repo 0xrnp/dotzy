@@ -54,17 +54,18 @@ export interface LinkLook {
   turn?: number | undefined
 }
 
-export function linkLook(mark: GraphMark | undefined): LinkLook {
+/** `oneWay` puts light on a wire at rest, which shows where it leads. */
+export function linkLook(mark: GraphMark | undefined, oneWay = false): LinkLook {
   switch (mark) {
     case 'active':
       return { signal: 'done', strands: 3 }
     case 'done':
-      return { signal: 'done', strands: 2, past: true }
+      return { signal: 'done', strands: 3, past: true }
     case 'wrong':
-      return { signal: 'failed', strands: 2 }
+      return { signal: 'failed', strands: 3 }
     case 'muted':
       return { signal: 'idle', strands: 1 }
     default:
-      return { signal: 'idle', strands: 2 }
+      return { signal: oneWay ? 'live' : 'idle', strands: 3 }
   }
 }

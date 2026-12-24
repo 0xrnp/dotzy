@@ -21,6 +21,7 @@
   }
   .ww-array-cell > .ww-picture-box {
     height: var(--ww-control);
+    min-width: 100%;
   }
   .ww-array-value {
     max-width: 100%;
@@ -123,7 +124,7 @@
     padding: 8px 0 0 8px;
   }
   .ww-array[data-kind="stack"] > .ww-array-cells {
-    border: solid var(--ww-edge);
+    border: solid var(--ww-line);
     border-width: 0 1px 1px;
     border-radius: 0 0 var(--ww-radius) var(--ww-radius);
   }
@@ -151,7 +152,7 @@
     clip-path: polygon(0 50%, 100% 0, 100% 100%);
   }
   .ww-array[data-kind="queue"] > .ww-array-cells {
-    border: solid var(--ww-edge);
+    border: solid var(--ww-line);
     border-width: 1px 0;
   }
   .ww-array[data-kind="queue"] :is(.ww-array-cell, .ww-array-empty) {

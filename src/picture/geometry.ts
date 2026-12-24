@@ -1,4 +1,4 @@
-import type { Point } from '../engine/geometry'
+import { curve, type Point } from '../engine/geometry'
 
 export interface Size {
   width: number
@@ -32,6 +32,10 @@ export function bend([ax, ay]: Point, [mx, my]: Point, [bx, by]: Point, steps = 
     return [s * s * ax + 2 * s * t * mx + t * t * bx, s * s * ay + 2 * s * t * my + t * t * by]
   })
 }
+
+/** An S-curve that leaves and arrives vertically. */
+export const curveDown = ([ax, ay]: Point, [bx, by]: Point): Point[] =>
+  curve([ay, ax], [by, bx]).map(([y, x]): Point => [x, y])
 
 /** Moves a line sideways, to its left as it runs. A line that runs back then stays clear of it. */
 export function beside([ax, ay]: Point, [bx, by]: Point, apart: number): [Point, Point] {
