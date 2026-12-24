@@ -1,4 +1,5 @@
 import { makeTrack, type Track } from './geometry'
+import { forget, wake } from './loop'
 import type { Painter } from './painters/shared'
 import { stipple } from './painters/stipple'
 import { type Palette, readPalette } from './palette'
@@ -16,18 +17,6 @@ export interface BoardOptions {
    * Returns true while it needs more frames.
    */
   onStep?: ((dt: number, motion: Motion) => boolean) | undefined
-}
-
-const awake = new Set<Board>()
-let request = 0
-let last = 0
-
-/** One loop for every board. It stops by itself when nothing is moving. */
-function frame(now: number): void {
-  const dt = Math.min(0.1, Math.max(0, (now - last) / 1000))
-  last = now
-  for (const board of awake) if (!board.step(dt)) awake.delete(board)
-  request = awake.size > 0 ? requestAnimationFrame(frame) : 0
 }
 
 /** Binds wires to a canvas and redraws it only when something changes. */
@@ -94,11 +83,7 @@ export class Board {
   }
 
   wake(): void {
-    awake.add(this)
-    if (request === 0) {
-      last = performance.now()
-      request = requestAnimationFrame(frame)
-    }
+    wake(this)
   }
 
   /** Returns true while more frames are needed. */
@@ -117,7 +102,7 @@ export class Board {
   }
 
   destroy(): void {
-    awake.delete(this)
+    forget(this)
     this.#resize.disconnect()
     this.#visibility.disconnect()
   }
