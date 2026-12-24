@@ -1,0 +1,185 @@
+@layer dotwork {
+  /*
+   * Each picture is as wide as its shape makes it at the height of a row, and what is left of the
+   * row is shared out in the same proportion. So all in one row end up equally high.
+   */
+  .dw-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    container-type: inline-size;
+  }
+  .dw-gallery > li {
+    --dw-gallery-width: calc(var(--dw-gallery-shape) * min(var(--dw-gallery-row), 38cqi));
+    flex: var(--dw-gallery-shape) 1 var(--dw-gallery-width);
+    min-width: 0;
+    max-width: calc(var(--dw-gallery-width) * 1.6);
+  }
+  /* Takes what is left of the last row, which would otherwise be a few very large pictures. */
+  .dw-gallery::after {
+    content: "";
+    flex: 9999 1 0;
+  }
+  .dw-gallery-open,
+  .dw-gallery-large {
+    position: relative;
+    display: block;
+    aspect-ratio: var(--dw-gallery-shape);
+  }
+  .dw-gallery-open {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    cursor: zoom-in;
+  }
+  .dw-gallery-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--dw-line);
+    transition: border-color var(--dw-move-snap);
+  }
+  .dw-gallery-open:hover::after {
+    border-color: var(--dw-ink);
+  }
+  .dw-gallery-open:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 2px;
+  }
+  :is(.dw-gallery-open, .dw-gallery-large) > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    overflow: hidden;
+  }
+  .dw-gallery-wait.dw-skeleton {
+    position: absolute;
+    inset: 0;
+    grid-template-rows: 100%;
+  }
+  .dw-gallery-empty {
+    margin: 0;
+    color: var(--dw-quiet);
+  }
+
+  .dw-dialog.dw-gallery-dialog {
+    width: calc(100% - 32px);
+    height: calc(100dvh - 32px);
+  }
+  .dw-gallery-dialog > .dw-dialog-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+  }
+  .dw-gallery-view {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* The first picture is at 0 in every script. */
+    direction: ltr;
+  }
+  .dw-gallery-view > li {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .dw-gallery-slide {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    margin: 0;
+  }
+  .dw-gallery-room {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    min-height: 0;
+    container-type: size;
+  }
+  /* As large as fits, before the file is there to say so. */
+  .dw-gallery-large {
+    width: min(100cqw, 100cqh * var(--dw-gallery-shape));
+  }
+  .dw-gallery-slide > figcaption {
+    max-width: 68ch;
+    /* Its words still run the way they are written. */
+    unicode-bidi: plaintext;
+    margin-inline: auto;
+    color: var(--dw-quiet);
+    font-family: var(--dw-font-prose);
+    font-variation-settings: var(--dw-font-prose-settings);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .dw-gallery-bar {
+    direction: ltr;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .dw-gallery-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--dw-control);
+    height: var(--dw-control);
+    padding: 0;
+    border: 0;
+    border-radius: var(--dw-radius);
+    background: none;
+    color: var(--dw-ink);
+    cursor: pointer;
+  }
+  .dw-gallery-button:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: -2px;
+  }
+  .dw-gallery-button[data-disabled] {
+    color: var(--dw-faint);
+    cursor: not-allowed;
+  }
+  .dw-gallery-bar > .dw-gallery-wire {
+    flex: 1;
+    min-width: 0;
+    height: 20px;
+    margin-inline: 8px;
+  }
+  .dw-gallery-position {
+    unicode-bidi: plaintext;
+    color: var(--dw-quiet);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  /* A phone has no room to give away around a picture. */
+  @media (max-width: 640px) {
+    .dw-dialog.dw-gallery-dialog {
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      max-height: none;
+      border: 0;
+    }
+    .dw-gallery-dialog > .dw-dialog-body {
+      padding-inline: 0;
+    }
+    .dw-gallery-dialog :is(.dw-gallery-bar, .dw-gallery-slide > figcaption) {
+      padding-inline: 16px;
+    }
+  }
+}
