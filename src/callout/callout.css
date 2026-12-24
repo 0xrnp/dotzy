@@ -1,0 +1,27 @@
+@layer wirework {
+  .ww-callout {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ww-callout > .ww-callout-wire {
+    height: 16px;
+    margin-bottom: 4px;
+  }
+  .ww-callout-title {
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-callout-body {
+    color: var(--ww-quiet);
+  }
+  .ww-callout-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 20px;
+    margin-top: 6px;
+  }
+  .ww-callout-actions > .ww-button {
+    margin-bottom: 0;
+  }
+}
