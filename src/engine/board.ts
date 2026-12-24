@@ -94,11 +94,16 @@ export class Board {
 
   /** Returns true while more frames are needed. */
   step(dt: number): boolean {
-    const motion = this.#visible ? this.#options.motion : 'off'
+    const { wires, motion } = this.#options
     let moving = false
-    for (const wire of this.#options.wires) moving = wire.step(dt, motion) || moving
-    this.#paint()
-    return moving
+    for (const wire of wires) {
+      // Out of sight, a wire skips to its result. One with a rate is measuring something, such as
+      // time left, so it keeps going.
+      moving = wire.step(dt, this.#visible || wire.rate > 0 ? motion : 'off') || moving
+    }
+    if (this.#visible) this.#paint()
+    // A loop nobody sees is a waste, and `wake` starts it again.
+    return moving && (this.#visible || wires.some((wire) => wire.rate > 0 && wire.running))
   }
 
   destroy(): void {

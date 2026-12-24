@@ -1,0 +1,133 @@
+@layer wirework {
+  .ww-command-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--ww-ground) 72%, transparent);
+  }
+  .ww-command {
+    position: fixed;
+    top: 12vh;
+    left: 50%;
+    z-index: 41;
+    display: flex;
+    flex-direction: column;
+    width: min(560px, calc(100vw - 24px));
+    max-height: min(520px, 76vh);
+    translate: -50% 0;
+    border: 1px solid var(--ww-line);
+    border-radius: var(--ww-radius);
+    background: var(--ww-raised);
+    color: var(--ww-ink);
+    transition:
+      opacity 0.18s,
+      transform 0.25s var(--ww-ease);
+  }
+  .ww-command[data-starting-style],
+  .ww-command[data-ending-style] {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .ww-command-input {
+    flex: none;
+    min-width: 0;
+    height: calc(var(--ww-control) + 8px);
+    padding: 0 var(--ww-pad);
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-variation-settings: inherit;
+  }
+  .ww-command-input::placeholder {
+    color: var(--ww-quiet);
+  }
+  .ww-command-wire {
+    flex: none;
+    height: 14px;
+    margin-top: -8px;
+    opacity: 0.5;
+  }
+  .ww-command-input:focus-visible ~ .ww-command-wire {
+    opacity: 1;
+  }
+  .ww-command-list {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 6px 6px;
+    scroll-padding-block: 32px 6px;
+    outline: 0;
+  }
+  .ww-command-list[data-empty] {
+    padding: 0;
+  }
+  .ww-command-empty {
+    padding: 14px var(--ww-pad);
+    color: var(--ww-quiet);
+  }
+  .ww-command-heading {
+    padding: 10px calc(var(--ww-pad) - 6px) 4px;
+    color: var(--ww-quiet);
+    font-size: 0.85em;
+  }
+  .ww-command-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: var(--ww-control);
+    padding: 6px calc(var(--ww-pad) - 6px);
+    border-radius: var(--ww-radius);
+    cursor: pointer;
+    user-select: none;
+  }
+  .ww-command-item[data-highlighted] {
+    background: var(--ww-ink);
+    color: var(--ww-ground);
+  }
+  .ww-command-item[data-disabled] {
+    cursor: not-allowed;
+    color: var(--ww-faint);
+  }
+  .ww-command-item[data-highlighted][data-disabled] {
+    background: var(--ww-line);
+    color: var(--ww-quiet);
+  }
+  .ww-command-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ww-command-key {
+    flex: none;
+    color: var(--ww-quiet);
+    font: inherit;
+    font-size: 0.85em;
+  }
+  .ww-command-item[data-highlighted] .ww-command-key {
+    color: inherit;
+  }
+  .ww-command-close {
+    flex: none;
+    align-self: flex-end;
+    min-height: 32px;
+    padding: 0 var(--ww-pad);
+    border: 0;
+    background: none;
+    color: var(--ww-quiet);
+    font: inherit;
+    font-variation-settings: inherit;
+    font-size: 0.85em;
+    cursor: pointer;
+  }
+  .ww-command-close:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: -4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ww-command {
+      transition: none;
+    }
+  }
+}

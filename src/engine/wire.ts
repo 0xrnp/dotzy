@@ -82,8 +82,9 @@ export class Wire {
   age = SETTLED
   /** Runs only while the wire may move, so a still wire stays still. */
   clock = 0
-  /** The lit part is going out, and the wire returns to idle after it. */
+  /** The lit part is going out. Its tone stays until it has. */
   #fading = false
+  #toneAfter: Tone = 'ink'
 
   constructor(options: Partial<WireOptions> = {}) {
     this.options = { ...defaultWireOptions, ...options }
@@ -93,9 +94,12 @@ export class Wire {
   show(signal: Signal, value?: number): void {
     const { levels, tone, essential } = readSignal(signal, value)
     this.essential = essential
-    // Only a wire with nothing to say rests. A value of 0 is a reading, so it is drawn at once.
-    if (signal === 'idle' && value === undefined) {
-      this.#rest()
+    // With no reading of its own, the lit part dims where it is, because running backwards
+    // would look like undoing. A value of 0 is a reading, so it is drawn at once.
+    if (value === undefined && levels.lit === 0 && this.value.lit > 0) {
+      this.set({ ...levels, lit: this.value.lit, bright: 0 })
+      this.#toneAfter = tone
+      this.#fading = true
       return
     }
     this.tone = tone
@@ -118,17 +122,16 @@ export class Wire {
     this.age = SETTLED
   }
 
-  /** The lit part dims where it is, because running backwards would look like undoing. */
-  #rest(): void {
-    Object.assign(this.target, { flow: 0, snap: 0, weave: 0, lit: this.value.lit, bright: 0 })
-    this.#fading = true
-  }
-
   #finishFade(): void {
     this.#fading = false
-    this.tone = 'ink'
+    this.tone = this.#toneAfter
     Object.assign(this.target, { lit: 0, bright: 1 })
     Object.assign(this.value, { lit: 0, bright: 1 })
+  }
+
+  /** The lit part has not reached its target. */
+  get running(): boolean {
+    return Math.abs(this.target.lit - this.value.lit) > NEAR
   }
 
   /** Advances by `dt` seconds. Returns true while more frames are needed. */
@@ -153,7 +156,7 @@ export class Wire {
     if (this.#fading && value.bright === 0) this.#finishFade()
 
     const left = target.lit - value.lit
-    const running = Math.abs(left) > NEAR
+    const running = this.running
     if (!running) value.lit = target.lit
     else if (this.rate > 0) value.lit += Math.sign(left) * Math.min(Math.abs(left), this.rate * dt)
     else value.lit += left * (1 - Math.exp(-dt * 7))

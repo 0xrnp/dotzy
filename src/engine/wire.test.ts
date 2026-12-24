@@ -63,6 +63,19 @@ describe('Wire', () => {
     expect(wire.value).toEqual({ lit: 0, flow: 0, snap: 0, weave: 0, bright: 1 })
   })
 
+  it('dims the lit part when the new signal has no reading, instead of running it back', () => {
+    const wire = new Wire()
+    wire.show('failed')
+    run(wire, 2)
+    wire.show('live')
+    wire.step(1 / 60, 'calm')
+    expect(wire.value.lit).toBe(0.5)
+    expect(wire.tone).toBe('hot')
+    run(wire, 2)
+    expect(wire.value).toEqual({ lit: 0, flow: 1, snap: 0, weave: 0, bright: 1 })
+    expect(wire.tone).toBe('ink')
+  })
+
   it('goes straight to a value of 0 instead of dimming', () => {
     const wire = new Wire()
     wire.rate = 1e6
