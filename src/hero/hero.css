@@ -1,0 +1,106 @@
+@layer wirework {
+  .ww-hero {
+    width: 100%;
+    min-width: 0;
+    container: ww-hero / inline-size;
+  }
+  /*
+   * As wide as the box on one line, unless that makes small letters. Then as wide as its longest
+   * word. `--ww-hero-letter` is the width of a letter as a share of the font size. For the wires
+   * it is a little low, because they shrink to fit by themselves.
+   */
+  .ww-hero-name {
+    --ww-hero-letter: 0.6;
+  }
+  .ww-hero-plain,
+  .ww-hero-name > .ww-wire-text {
+    font-size: min(
+      240px,
+      max(
+        100cqi /
+        (var(--ww-hero-line) * var(--ww-hero-letter)),
+        min(100cqi / (var(--ww-hero-word) * var(--ww-hero-letter)), 104px)
+      )
+    );
+  }
+  .ww-hero-name > .ww-wire-text {
+    --ww-hero-letter: 0.48;
+  }
+  .ww-hero-plain {
+    margin: 0;
+    color: var(--ww-accent);
+    font-weight: 850;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+  .ww-hero-rest {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px 64px;
+    /* The drawing of the name ends with room for letters that hang below the line. */
+    margin-top: 8px;
+  }
+  .ww-hero-text {
+    min-width: 0;
+    max-width: 38rem;
+  }
+  .ww-hero-text > :first-child {
+    margin-top: 0;
+  }
+  .ww-hero-tagline {
+    margin: 0;
+    font-size: 1.375em;
+    font-weight: var(--ww-weight-strong);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .ww-hero-intro {
+    margin-top: 12px;
+    color: var(--ww-quiet);
+    font-family: var(--ww-font-prose, var(--ww-font));
+    font-size: 1.125em;
+    font-variation-settings: var(--ww-font-prose-settings, normal);
+    line-height: 1.6;
+  }
+  .ww-hero-intro > p {
+    margin: 0 0 0.8em;
+  }
+  .ww-hero-intro > :last-child {
+    margin-bottom: 0;
+  }
+  .ww-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .ww-hero-live {
+    min-width: 0;
+  }
+  @media print {
+    /* Wires keep the colours of the screen, which paper may not show. The text does not. */
+    .ww-hero .ww-wire-text {
+      font-size: 30pt;
+    }
+    .ww-hero .ww-wire-text-box {
+      display: none;
+    }
+    .ww-hero .ww-wire-text > .ww-hidden {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+    .ww-hero-rest {
+      margin-top: 8pt;
+    }
+    .ww-hero-actions {
+      display: none;
+    }
+  }
+  @container ww-hero (width >= 54rem) {
+    .ww-hero-rest[data-live="beside"] {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
+}
