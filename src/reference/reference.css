@@ -1,0 +1,21 @@
+@layer wirework {
+  .ww-source-list li::marker {
+    content: "[" counter(list-item) "]  ";
+  }
+  .ww-source-note {
+    display: block;
+    color: var(--ww-quiet);
+  }
+  .ww-source-list cite a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+  .ww-source-preview {
+    margin: 0 0 4px;
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-source-preview-by {
+    margin: 0;
+    color: var(--ww-quiet);
+  }
+}
