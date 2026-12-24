@@ -12,6 +12,19 @@ const folders = readdirSync(src, { withFileTypes: true })
 const isBase = (id: string) => dirname(id) === resolve(src, 'look')
 
 /**
+ * Files that a page may read while it renders on a server, where everything from a file marked with
+ * `'use client'` is only a reference. They hold no state, and lead to files that do.
+ */
+const ON_A_SERVER = [
+  'avatar/initials',
+  'heading/text',
+  'highlight/highlight',
+  'look/theme',
+  'mdx/mdx',
+  'theme-picker/saved-theme-script',
+]
+
+/**
  * Beside `styles.css` with everything: `base.css`, and one file for each component with its own
  * styles and those of what it is made of.
  */
@@ -54,7 +67,14 @@ export default defineConfig({
     rolldownOptions: {
       external: [/^react($|\/)/, /^react-dom($|\/)/, /^@base-ui\//, /^@daypicker\//],
       // One file for each of ours, so that an app leaves out what it does not use.
-      output: { banner: "'use client'", preserveModules: true, preserveModulesRoot: 'src' },
+      output: {
+        banner: ({ fileName }) => {
+          const name = fileName.replace(/\.js$/, '')
+          return name.endsWith('index') || ON_A_SERVER.includes(name) ? '' : "'use client'"
+        },
+        preserveModules: true,
+        preserveModulesRoot: 'src',
+      },
     },
     minify: false,
   },
