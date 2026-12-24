@@ -1,5 +1,6 @@
 import { Dialog as Base } from '@base-ui/react/dialog'
 import type { ComponentProps, ReactNode } from 'react'
+import { Icon } from '../look/icon'
 import { type SidebarHandle, useNarrow } from './handle'
 import './sidebar.css'
 
@@ -16,7 +17,7 @@ export function SidebarTrigger({
   handle,
   label = 'Open menu',
   className,
-  children = <span aria-hidden="true">☰</span>,
+  children = <Icon name="menu" />,
   ...rest
 }: SidebarTriggerProps) {
   if (!useNarrow(handle.query)) return null

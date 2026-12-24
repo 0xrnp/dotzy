@@ -1,4 +1,5 @@
 import { type ComponentPropsWithoutRef, useEffect, useId, useState } from 'react'
+import { Icon } from '../look/icon'
 import { useLive } from './use-live'
 import './contents.css'
 
@@ -144,6 +145,7 @@ export function Contents({
           onClick={() => setOpen(!open)}
         >
           {label}
+          <Icon name={open ? 'minus' : 'plus'} />
         </button>
       ) : null}
       <div id={listId} className="ww-toc-body">

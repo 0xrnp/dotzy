@@ -19,6 +19,16 @@ Read `src/button/` before writing a component: it is the pattern to copy.
   `package.json`, `src/engine/` and `src/look/` belong to the integrator: report
   a needed change instead of making it.
 
+## The design is settled
+
+The owner chose the dotted look: a wire under each field, button, tab and
+choice, square corners, thin outlines, boxes that fill with dots, and bare names
+in drawings. Refine it, never restyle it.
+
+A complaint about a screen is about one thing on it. Find that thing and change
+only that. If you cannot tell which it is, ask. Commit bce3842 redrew every
+control after one complaint about a dropdown, and had to be taken back.
+
 ## Rules for a component
 
 1. Build behaviour on `@base-ui/react`. Its docs for the installed version are in
@@ -35,6 +45,8 @@ Read `src/button/` before writing a component: it is the pattern to copy.
 5. Movement uses the named presets in `src/look/tokens.css`: `--ww-move-snap`,
    `settle`, `reflow`, `glide`, `pop`. They are 0s when motion is off, so add no
    reduced-motion rule for transitions. Filled areas use the `ww-fill` class.
+   Signs are `<Icon>` from `src/look/icon.tsx` and chosen marks are `<Dots>` from
+   `src/look/dots.tsx`, never typed characters. What floats has a `--ww-edge` border.
 6. All CSS goes in `@layer wirework`, with class names starting `ww-`.
 7. Popups render into `useLook().portal`, or they lose the look and theme.
 8. Accept `className` and pass other props through. Show focus. Targets are at

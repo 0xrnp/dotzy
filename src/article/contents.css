@@ -25,13 +25,8 @@
     font: inherit;
     text-align: start;
     cursor: pointer;
-  }
-  .ww-toc-toggle::after {
-    content: "+";
-    float: right;
-  }
-  .ww-toc-toggle[aria-expanded="true"]::after {
-    content: "−";
+    align-items: center;
+    justify-content: space-between;
   }
   .ww-toc-body ol {
     margin: 0;
@@ -76,7 +71,7 @@
       display: none;
     }
     .ww-toc[data-live] .ww-toc-toggle {
-      display: block;
+      display: flex;
     }
     .ww-toc[data-live] .ww-toc-body {
       display: none;
@@ -92,7 +87,7 @@
       display: none;
     }
     .ww-toc[data-live] .ww-toc-toggle {
-      display: block;
+      display: flex;
     }
     .ww-toc[data-live] .ww-toc-body {
       display: none;

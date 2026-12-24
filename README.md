@@ -1,9 +1,9 @@
 # Wirework
 
-React components for tools, personal sites and explanations. Controls are calm
-and plain. A wire appears where something moves or is connected: it flows when
-things are fine, runs while work is happening, frays under strain and breaks on
-failure.
+React components drawn with dots, for tools, personal sites and explanations. A
+dotted wire runs under everything you can use and between everything that is
+connected. It flows when things are fine, runs while work is happening, frays
+under strain and breaks on failure.
 
 Status: early, and not published yet. [docs/components.md](docs/components.md)
 lists what is ready.
