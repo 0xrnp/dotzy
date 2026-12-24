@@ -52,11 +52,11 @@ export const line: Painter = (ctx, wire, palette) => {
     0,
     length,
     strained ? palette.solid.strain : palette.solid[options.base],
-    0.22 + 0.7 * value.weave,
+    0.5 + 0.45 * value.weave,
     2,
   )
   ctx.setLineDash([])
-  if (lit > 0.5) span(0, lit, palette.solid[wire.tone], 0.22 + 0.78 * value.bright, 2.5)
+  if (lit > 0.5) span(0, lit, palette.solid[wire.tone], 0.5 + 0.5 * value.bright, 2.5)
 
   const traffic = value.flow * (1 - value.snap)
   if (traffic > 0.02) {

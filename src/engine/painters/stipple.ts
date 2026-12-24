@@ -31,7 +31,7 @@ export const stipple: Painter = (ctx, wire, palette) => {
       spotAt(track, p, spot)
       let offset = side(strand) * spread * (1.9 + options.swell * Math.sin((Math.PI * p) / length))
       let drooped = 0
-      let alpha = 0.14 + 0.34 * edge
+      let alpha = 0.18 + 0.38 * edge
       let color = quiet
       let size = weight
       if (lit > 0 && p <= lit) {
