@@ -2,8 +2,6 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   Accordion,
   Dotwork,
-  dotLook,
-  lineLook,
   type Mode,
   type Motion,
   SegmentedControl,
@@ -52,14 +50,10 @@ const groups = [...new Set(pages.map(({ group }) => group))].map((name) => ({
   found: pages.filter(({ group }) => group === name),
 }))
 
-const looks = { dot: dotLook, line: lineLook }
-type LookName = keyof typeof looks
-
 const choices = {
-  look: ['dot', 'line'] as LookName[],
   theme: [...themeNames] as ThemeName[],
   mode: ['dark', 'light', 'system'] as Mode[],
-  motion: ['calm', 'lively', 'off'] as Motion[],
+  motion: ['lively', 'calm', 'off'] as Motion[],
 }
 const options = <T extends string>(values: readonly T[]) =>
   values.map((value) => ({ value, label: value.replace('-', ' ') }))
@@ -111,14 +105,13 @@ export function App() {
 }
 
 function Gallery() {
-  const [look, setLook] = useChoice('look')
   const [theme, setTheme] = useChoice('theme')
   const [mode, setMode] = useChoice('mode')
   const [motion, setMotion] = useChoice('motion')
   // The browser looked for it before there was anything on the page.
   useEffect(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), [])
   return (
-    <Dotwork look={looks[look]} theme={theme} mode={mode} motion={motion} className="site">
+    <Dotwork theme={theme} mode={mode} motion={motion} className="site">
       <header>
         <div className="title">
           <h1>dotwork</h1>
@@ -135,12 +128,6 @@ function Gallery() {
           breaks. Here is <a href="#portfolio">a whole page made of them</a>.
         </p>
         <div className="controls">
-          <SegmentedControl
-            label="look"
-            options={options(choices.look)}
-            value={look}
-            onValueChange={setLook}
-          />
           <Select
             label="theme"
             options={options(choices.theme)}

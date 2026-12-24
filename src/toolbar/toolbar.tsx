@@ -87,7 +87,7 @@ export function ToolbarToggle({
       }
     >
       {children}
-      <Wire className="dw-toolbar-wire" signal={on ? 'done' : 'idle'} options={WIRE} />
+      <Wire className="dw-toolbar-wire" signal={on ? 'lit' : 'idle'} options={WIRE} />
     </ToolbarButton>
   )
 }
@@ -118,7 +118,7 @@ export function ToolbarLink({
       render={(props) => renderLink({ ...props, href })}
     >
       {children}
-      {current ? <Wire className="dw-toolbar-wire" signal="done" options={WIRE} /> : null}
+      {current ? <Wire className="dw-toolbar-wire" signal="lit" options={WIRE} /> : null}
     </Base.Link>
   )
 }

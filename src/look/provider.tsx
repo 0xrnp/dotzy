@@ -8,29 +8,22 @@ import {
   useSyncExternalStore,
 } from 'react'
 import type { Motion } from '../engine/wire'
-import { dotLook, type Look } from './look'
-import { type Mode, type Theme, themeStyle } from './theme'
+import { colorStyle, type Mode, type Theme, type ThemeTokens } from './theme'
 import './themes.css'
 import './tokens.css'
 
-interface LookContext {
-  look: Look
+interface DotworkContext {
   motion: Motion
-  /** Changes when the variables may have changed, so canvases re-read them. */
+  /** Changes when the variables may have changed, so canvases read them again. */
   revision: string
   /**
-   * Where dialogs, menus and toasts render, so they keep the look and theme. `null` until the
-   * provider has mounted, and `undefined` without a provider, which means the page body.
+   * Where dialogs, menus and toasts render, so they keep the theme. `null` until the provider has
+   * mounted, and `undefined` without a provider, which means the page body.
    */
   portal: HTMLElement | null | undefined
 }
 
-const Context = createContext<LookContext>({
-  look: dotLook,
-  motion: 'calm',
-  revision: '',
-  portal: undefined,
-})
+const Context = createContext<DotworkContext>({ motion: 'lively', revision: '', portal: undefined })
 
 function useMedia(query: string) {
   const watch = useCallback(
@@ -48,20 +41,29 @@ function useMedia(query: string) {
   )
 }
 
+const NOTHING: Partial<ThemeTokens> = {}
+
 export interface DotworkProps extends ComponentPropsWithoutRef<'div'> {
-  look?: Look
   theme?: Theme
+  /**
+   * Colours of your own over those of the theme, for example `{ done: 'var(--dw-good)' }` for green
+   * successes.
+   */
+  colors?: Partial<ThemeTokens> | undefined
   /** Light, dark, or whatever the visitor's system says. */
   mode?: Mode
-  /** The visitor's reduced-motion setting always wins over this. */
+  /**
+   * `lively` lets wires that work flow. `calm` moves only on change or while loading. The visitor's
+   * reduced-motion setting always wins.
+   */
   motion?: Motion
 }
 
 export function Dotwork({
-  look = dotLook,
   theme = 'ink',
+  colors = NOTHING,
   mode = 'system',
-  motion = 'calm',
+  motion = 'lively',
   style,
   children,
   ...rest
@@ -70,21 +72,20 @@ export function Dotwork({
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const systemIsDark = useMedia('(prefers-color-scheme: dark)')
   const side = mode === 'system' ? (systemIsDark ? 'dark' : 'light') : mode
-  const themeName = typeof theme === 'string' ? theme : 'ink'
-  const revision = `${look.name}/${side}/${typeof theme === 'string' ? theme : JSON.stringify(theme)}`
-  const value = useMemo<LookContext>(
-    () => ({ look, motion: reduced ? 'off' : motion, revision, portal }),
-    [look, motion, reduced, revision, portal],
+  const revision = `${side}/${theme}/${JSON.stringify(colors)}`
+  const value = useMemo<DotworkContext>(
+    () => ({ motion: reduced ? 'off' : motion, revision, portal }),
+    [motion, reduced, revision, portal],
   )
   return (
     <Context value={value}>
       <div
         {...rest}
-        data-dw-look={look.name}
-        data-dw-theme={themeName}
+        data-dw=""
+        data-dw-theme={theme}
         data-dw-mode={mode}
         data-dw-motion={value.motion}
-        style={{ ...themeStyle(theme), ...style }}
+        style={{ ...colorStyle(colors), ...style }}
       >
         {children}
         <div ref={setPortal} data-dw-portal="" />
@@ -93,4 +94,5 @@ export function Dotwork({
   )
 }
 
-export const useLook = () => useContext(Context)
+/** What a component of your own needs to fit in: movement, and where its popups go. */
+export const useDotwork = () => useContext(Context)

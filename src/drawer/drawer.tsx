@@ -1,7 +1,7 @@
 import { Drawer as Base } from '@base-ui/react/drawer'
 import { type ComponentProps, type ReactElement, type ReactNode, useRef } from 'react'
 import { Icon } from '../look/icon'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import './drawer.css'
 
 export interface DrawerProps
@@ -52,7 +52,7 @@ export function Drawer({
   children,
   ...rest
 }: DrawerProps) {
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   const actions = useRef<Base.Root.Actions>(null)
   const close = () => actions.current?.close()
 

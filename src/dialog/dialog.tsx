@@ -1,7 +1,7 @@
 import { Dialog as Base } from '@base-ui/react/dialog'
 import { type ComponentProps, type ReactElement, type ReactNode, useRef } from 'react'
 import { Icon } from '../look/icon'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import './dialog.css'
 
 export interface DialogProps
@@ -46,7 +46,7 @@ export function Dialog({
   children,
   ...rest
 }: DialogProps) {
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   const actions = useRef<Base.Root.Actions>(null)
   const close = () => actions.current?.close()
 

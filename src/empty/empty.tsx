@@ -29,7 +29,7 @@ export function Empty({
   const Heading = `h${headingLevel}` as const
   return (
     <div {...rest} className={className ? `dw-empty ${className}` : 'dw-empty'}>
-      <Wire className="dw-empty-wire" signal={connected ? 'done' : 'open'} options={WIRE} />
+      <Wire className="dw-empty-wire" signal={connected ? 'lit' : 'open'} options={WIRE} />
       <Heading className="dw-empty-title">{title}</Heading>
       {children ? <div className="dw-empty-body">{children}</div> : null}
       {action ? <div className="dw-empty-action">{action}</div> : null}

@@ -138,7 +138,7 @@ export function SegmentedControl<V extends string = string>({
               className="dw-segmented-indicator"
               style={{ width: `${share}%`, insetInlineStart: `${index * share}%` }}
             >
-              <Wire signal="done" options={WIRE} />
+              <Wire signal="lit" options={WIRE} />
             </span>
           )}
         </div>

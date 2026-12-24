@@ -25,7 +25,7 @@ export interface FieldProps
   requiredLabel?: ReactNode
 }
 
-const WIRE = { sag: 4, every: 70 } as const
+const WIRE = { sag: 4, every: 70, still: true } as const
 
 export function Field({
   label,
@@ -98,7 +98,7 @@ export function Field({
       />
       <Wire
         className="dw-field-wire"
-        signal={message ? 'strained' : focused ? 'done' : 'idle'}
+        signal={message ? 'strained' : focused ? 'lit' : 'idle'}
         value={message && focused ? 1 : undefined}
         options={WIRE}
       />

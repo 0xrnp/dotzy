@@ -140,6 +140,22 @@ describe('Chart', () => {
     expect(container.querySelectorAll('.dw-chart-bar')).toHaveLength(1)
   })
 
+  it('gives a series a colour of its own', () => {
+    const { container } = render(
+      chart({
+        kind: 'bar',
+        series: [
+          { key: 'hits', label: 'hits', color: 'good' },
+          { key: 'misses', label: 'misses' },
+        ],
+      }),
+    )
+    const colors = [
+      ...container.querySelectorAll<HTMLElement>('.dw-chart-legend .dw-chart-mark'),
+    ].map(({ style }) => style.getPropertyValue('--dw-chart-tone'))
+    expect(colors).toEqual(['var(--dw-good)', ''])
+  })
+
   it('names a threshold and its value', () => {
     render(chart({ thresholds: [{ value: 25, label: 'limit', signal: 'failed' }] }))
     expect(screen.getByText('limit 25')).toBeTruthy()

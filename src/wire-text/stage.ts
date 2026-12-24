@@ -1,8 +1,7 @@
 import { Board } from '../engine/board'
 import { makeTrack, type Point } from '../engine/geometry'
-import type { Painter } from '../engine/painters/shared'
 import type { Signal } from '../engine/signal'
-import { type Motion, Wire } from '../engine/wire'
+import { type Motion, type Tone, Wire } from '../engine/wire'
 import { findRuns, type Run } from './runs'
 
 /** Rows across the height of the text. */
@@ -24,6 +23,8 @@ export class TextStage {
   readonly #board: Board
   #strands: Strand[] = []
   #signal: Signal
+  #color: Tone | undefined
+  #written: { lines: readonly string[]; room: number; font: string } | null = null
   #swept = 0
   #right = 0
   #pointer: Point | null = null
@@ -31,29 +32,36 @@ export class TextStage {
   #strength = 0
   #bent = false
 
-  constructor(canvas: HTMLCanvasElement, painter: Painter, motion: Motion, signal: Signal) {
+  constructor(canvas: HTMLCanvasElement, motion: Motion, signal: Signal, color?: Tone) {
     this.#canvas = canvas
     this.#signal = signal
+    this.#color = color
     this.#board = new Board(canvas, {
       wires: [],
-      painter,
       motion,
       tracks: () => this.#tracks(),
       onStep: (dt, now) => this.#step(dt, now),
     })
   }
 
-  look(painter: Painter, motion: Motion): void {
-    this.#board.update({ painter, motion })
+  setMotion(motion: Motion): void {
+    this.#board.update({ motion })
   }
 
   refresh(revision: string): void {
     this.#board.refresh(revision)
+    // A theme may bring a font of its own.
+    const { lines, room, font } = this.#written ?? {}
+    if (lines && room && font !== this.#font()) this.write(lines, room)
   }
 
-  signal(signal: Signal): void {
+  signal(signal: Signal, color: Tone | undefined): void {
     this.#signal = signal
-    for (const { wire, shown } of this.#strands) if (shown) wire.show(signal)
+    this.#color = color
+    for (const { wire, shown } of this.#strands) {
+      wire.color = color
+      if (shown) wire.show(signal)
+    }
     this.#board.wake()
   }
 
@@ -68,6 +76,7 @@ export class TextStage {
     const style = getComputedStyle(this.#canvas)
     const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
     if (!pen || room === 0) return
+    this.#written = { lines, room, font: this.#font() }
     const font = (size: number) => `${style.fontWeight} ${size}px ${style.fontFamily}`
     const asked = Number.parseFloat(style.fontSize)
     pen.font = font(asked)
@@ -95,6 +104,7 @@ export class TextStage {
       shown: false,
       wire: new Wire({ strands: 1, weight, swell: 0, glow: 0, sparks: 0, sag: gap, gap: gap / 2 }),
     }))
+    for (const { wire } of this.#strands) wire.color = this.#color
     this.#swept = 0
     this.#right = width
     this.#canvas.style.width = `${width}px`
@@ -104,6 +114,11 @@ export class TextStage {
 
   destroy(): void {
     this.#board.destroy()
+  }
+
+  #font(): string {
+    const { fontWeight, fontSize, fontFamily } = getComputedStyle(this.#canvas)
+    return `${fontWeight} ${fontSize} ${fontFamily}`
   }
 
   #tracks() {

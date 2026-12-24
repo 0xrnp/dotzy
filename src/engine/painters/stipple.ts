@@ -11,8 +11,8 @@ export const stipple: Painter = (ctx, wire, palette) => {
   const { strands, weight } = options
   const middle = length * options.breakAt
   const lit = value.lit * length
-  const ramp = palette.ramps[wire.tone]
-  const quiet = palette.solid[options.base]
+  const ramp = palette.ramp(wire.light)
+  const quiet = palette.solid(wire.color ?? 'ink')
   const drop = droop(wire)
   const hole = value.snap * options.gap
   const pace = weight > 1.6 ? 3.7 : 3.1
@@ -45,7 +45,7 @@ export const stipple: Painter = (ctx, wire, palette) => {
       if (value.weave > 0.02) {
         offset += 3 * value.weave * Math.sin(p / 14 - wire.clock * 2.6 + strand * 2.1)
         alpha += (0.35 + 0.65 * edge - alpha) * value.weave
-        color = palette.solid.strain
+        color = palette.solid('strain')
       }
       if (value.snap > 0.02) {
         const near = p < middle
@@ -67,12 +67,7 @@ export const stipple: Painter = (ctx, wire, palette) => {
   const traffic = value.flow * (1 - value.snap)
   if (traffic > 0.02) {
     const count = Math.max(1, Math.round(length / options.every))
-    ctx.fillStyle =
-      value.weave > 0.5
-        ? palette.solid.strain
-        : options.base === 'ink'
-          ? palette.solid.accent
-          : quiet
+    ctx.fillStyle = palette.solid(value.weave > 0.5 ? 'strain' : wire.light)
     for (let j = 0; j < count; j++) {
       const p = ((wire.phase + j / count) % 1) * length
       const alpha = traffic * smooth(p / 18) * smooth((length - p) / 18)
@@ -87,7 +82,7 @@ export const stipple: Painter = (ctx, wire, palette) => {
 
   if (wire.head > 0.02 && options.glow > 0 && lit > 1) {
     spotAt(track, lit, spot)
-    const light = palette.glow(wire.tone)
+    const light = palette.glow(wire.light)
     ctx.globalAlpha = 0.42 * wire.head
     const r = options.glow
     if (light) ctx.drawImage(light, spot.x - r, spot.y - r, r * 2, r * 2)

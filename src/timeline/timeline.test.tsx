@@ -93,4 +93,20 @@ describe('Timeline', () => {
     render(<Timeline label="release" items={[]} emptyText="no events" />)
     expect(screen.getByText('no events')).toBeTruthy()
   })
+
+  it('gives one moment a colour of its own', () => {
+    render(
+      <Timeline
+        label="release"
+        items={[
+          { id: 'a', title: 'Cut' },
+          { id: 'b', title: 'Sent', signal: 'done', color: 'good' },
+        ]}
+      />,
+    )
+    const colors = screen
+      .getAllByRole('listitem')
+      .map((item) => item.querySelector('span')?.style.getPropertyValue('--dw-timeline-color'))
+    expect(colors).toEqual(['', 'var(--dw-good)'])
+  })
 })

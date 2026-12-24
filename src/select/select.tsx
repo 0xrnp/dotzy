@@ -3,7 +3,7 @@ import { Select as Base } from '@base-ui/react/select'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { Head, Messages } from '../field/parts'
 import { Icon } from '../look/icon'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
 import './select.css'
 
@@ -36,7 +36,7 @@ export interface SelectProps<V extends string = string>
   className?: string | undefined
 }
 
-const WIRE = { taper: false, swell: 0.4, sag: 4, gap: 6, every: 60 } as const
+const WIRE = { taper: false, swell: 0.4, sag: 4, gap: 6, every: 60, still: true } as const
 
 export function Select<V extends string = string>({
   label,
@@ -55,7 +55,7 @@ export function Select<V extends string = string>({
   className,
   ...rest
 }: SelectProps<V>) {
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   const message = disabled ? undefined : error || undefined
   const [open, setOpen] = useState(false)
 
@@ -87,7 +87,7 @@ export function Select<V extends string = string>({
           </Base.Icon>
           <Wire
             className="dw-select-wire"
-            signal={message ? 'strained' : open ? 'done' : 'idle'}
+            signal={message ? 'strained' : open ? 'lit' : 'idle'}
             value={message && open ? 1 : undefined}
             options={WIRE}
           />

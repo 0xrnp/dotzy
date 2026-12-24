@@ -101,7 +101,7 @@ export function ThemePicker({
         >
           <Sample />
           {label}
-          <Wire className="dw-theme-wire" signal={draft ? 'done' : 'idle'} />
+          <Wire className="dw-theme-wire" signal={draft ? 'lit' : 'idle'} />
         </button>
       }
     >

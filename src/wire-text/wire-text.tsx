@@ -1,6 +1,7 @@
 import { type ComponentPropsWithoutRef, useEffect, useRef } from 'react'
 import type { Signal } from '../engine/signal'
-import { useLook } from '../look/provider'
+import type { Tone } from '../engine/wire'
+import { useDotwork } from '../look/provider'
 import { TextStage } from './stage'
 import './wire-text.css'
 
@@ -10,26 +11,29 @@ export interface WireTextProps extends Omit<ComponentPropsWithoutRef<'h1'>, 'chi
   as?: 'h1' | 'h2' | 'h3' | 'p' | 'span' | 'div' | undefined
   /** Letters are wires, so they can carry traffic, fray or break. */
   signal?: Signal | undefined
+  /** Its own colour: one of the theme, such as `good`, or any CSS colour. */
+  color?: Tone | undefined
 }
 
 /** Large text drawn with wires. Set its size and weight with CSS, as for any text. */
 export function WireText({
   children,
   as: Element = 'h1',
-  signal = 'done',
+  signal = 'lit',
+  color,
   className,
   ...rest
 }: WireTextProps) {
   const box = useRef<HTMLSpanElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const stage = useRef<TextStage | null>(null)
-  const { look, motion, revision } = useLook()
-  const first = useRef({ look, motion, signal })
+  const { motion, revision } = useDotwork()
+  const first = useRef({ motion, signal, color })
 
   useEffect(() => {
     if (!canvas.current) return
-    const { look, motion, signal } = first.current
-    stage.current = new TextStage(canvas.current, look.painter, motion, signal)
+    const { motion, signal, color } = first.current
+    stage.current = new TextStage(canvas.current, motion, signal, color)
     return () => {
       stage.current?.destroy()
       stage.current = null
@@ -37,17 +41,15 @@ export function WireText({
   }, [])
 
   useEffect(() => {
-    stage.current?.look(look.painter, motion)
-  }, [look, motion])
+    stage.current?.setMotion(motion)
+  }, [motion])
   useEffect(() => {
     stage.current?.refresh(revision)
   }, [revision])
   useEffect(() => {
-    stage.current?.signal(signal)
-  }, [signal])
+    stage.current?.signal(signal, color)
+  }, [signal, color])
 
-  // The look changes the font, so its name is a reason to write the text again.
-  const { name } = look
   useEffect(() => {
     const room = box.current
     if (!room) return
@@ -60,7 +62,6 @@ export function WireText({
       write()
     })
     observer.observe(room)
-    room.dataset.look = name
     void document.fonts?.ready.then(() => {
       if (current) write()
     })
@@ -68,7 +69,7 @@ export function WireText({
       current = false
       observer.disconnect()
     }
-  }, [children, name])
+  }, [children])
 
   return (
     <Element {...rest} className={className ? `dw-wire-text ${className}` : 'dw-wire-text'}>

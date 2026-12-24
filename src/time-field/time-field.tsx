@@ -3,7 +3,7 @@ import { Popover } from '@base-ui/react/popover'
 import { type ComponentProps, type ReactNode, useId, useMemo, useRef, useState } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
 import { Icon } from '../look/icon'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
 import { clockOf, showsHalves } from './clock'
 import { Picker } from './picker'
@@ -47,7 +47,7 @@ export interface TimeFieldProps
   minuteLabel?: string | undefined
 }
 
-const WIRE = { sag: 4, every: 70 } as const
+const WIRE = { sag: 4, every: 70, still: true } as const
 
 function words(min: string | undefined, max: string | undefined) {
   if (min && max) return `Choose a time from ${min} to ${max}.`
@@ -85,7 +85,7 @@ export function TimeField({
   // As in `Field`, nothing is said about a time until the field has been left once.
   const [left, setLeft] = useState(false)
   const [open, setOpen] = useState(false)
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   const group = useRef<HTMLDivElement>(null)
   const [halves, setHalves] = useState<boolean>()
   const clock = useMemo(() => clockOf(halves), [halves])
@@ -228,7 +228,7 @@ export function TimeField({
       </Popover.Root>
       <Wire
         className="dw-field-wire"
-        signal={message ? 'strained' : focused || open ? 'done' : 'idle'}
+        signal={message ? 'strained' : focused || open ? 'lit' : 'idle'}
         value={message && (focused || open) ? 1 : undefined}
         options={WIRE}
       />

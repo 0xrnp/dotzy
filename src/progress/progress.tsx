@@ -1,6 +1,7 @@
 import { Progress as Base } from '@base-ui/react/progress'
 import type { ComponentProps, ReactNode } from 'react'
 import type { Signal } from '../engine/signal'
+import type { Tone } from '../engine/wire'
 import { Wire } from '../wire'
 import './progress.css'
 
@@ -15,6 +16,8 @@ export interface ProgressProps
   value?: number | undefined
   /** `failed`, `down` or `strained` when the work is in trouble. */
   signal?: Signal | undefined
+  /** Its own colour: one of the theme, such as `good`, or any CSS colour. */
+  color?: Tone | undefined
   workingLabel?: string | undefined
   doneLabel?: string | undefined
   failedLabel?: string | undefined
@@ -27,6 +30,7 @@ export function Progress({
   label,
   value,
   signal,
+  color,
   workingLabel = 'In progress',
   doneLabel = 'Done',
   failedLabel = 'Failed',
@@ -60,7 +64,7 @@ export function Progress({
         <Base.Value>{(formatted, raw) => words(raw === null ? null : formatted)}</Base.Value>
       </span>
       <Base.Track className="dw-progress-track">
-        <Wire signal={shown} value={value} options={WIRE} />
+        <Wire signal={shown} value={value} color={color} options={WIRE} />
       </Base.Track>
     </Base.Root>
   )

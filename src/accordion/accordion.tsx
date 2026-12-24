@@ -72,7 +72,7 @@ export function Accordion({
           </Base.Panel>
           <Wire
             className="dw-accordion-wire"
-            signal={open.includes(item.value) ? 'done' : 'idle'}
+            signal={open.includes(item.value) ? 'lit' : 'idle'}
             options={WIRE}
           />
         </Base.Item>

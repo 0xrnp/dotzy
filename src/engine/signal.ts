@@ -4,6 +4,7 @@ import type { Tone, WireLevels } from './wire'
  * What a component says about itself. Looks decide how it is drawn.
  *
  * - `idle`: nothing to report
+ * - `lit`: chosen, or has the focus
  * - `live`: connected and healthy
  * - `busy`: working; pass a value when the length is known
  * - `done`: finished
@@ -12,7 +13,8 @@ import type { Tone, WireLevels } from './wire'
  * - `down`: a failure went straight through it
  * - `open`: not connected, on purpose
  */
-export type Signal = 'idle' | 'live' | 'busy' | 'done' | 'strained' | 'failed' | 'down' | 'open'
+export type Signal =
+  'idle' | 'lit' | 'live' | 'busy' | 'done' | 'strained' | 'failed' | 'down' | 'open'
 
 export interface Reading {
   levels: WireLevels
@@ -38,11 +40,13 @@ export function readSignal(signal: Signal, value?: number): Reading {
     case 'idle':
       return reading({ lit: lit ?? 0 })
     case 'live':
-      return reading({ flow: 1, lit: lit ?? 0 })
+      return reading({ flow: 1, lit: lit ?? 0 }, 'live')
     case 'busy':
-      return lit === undefined ? reading({ flow: 1 }, 'accent', true) : reading({ lit })
-    case 'done':
+      return lit === undefined ? reading({ flow: 1 }, 'busy', true) : reading({ lit }, 'busy')
+    case 'lit':
       return reading({ lit: 1 })
+    case 'done':
+      return reading({ lit: 1 }, 'done')
     case 'strained':
       return reading({ weave: 1, flow: 1, lit: lit ?? 0 }, 'strain')
     case 'failed':

@@ -1,5 +1,14 @@
-import { type ComponentPropsWithoutRef, type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  type ComponentPropsWithoutRef,
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+import { cssColor } from '../engine/palette'
 import type { Signal } from '../engine/signal'
+import type { Tone } from '../engine/wire'
 import { Wire } from '../wire'
 import './steps.css'
 
@@ -20,6 +29,8 @@ export interface StepsProps extends Omit<ComponentPropsWithoutRef<'ol'>, 'childr
   /** `horizontal` still turns vertical when the container is too narrow for it. */
   direction?: 'horizontal' | 'vertical' | undefined
   stateLabels?: Partial<Record<StepState, string>> | undefined
+  /** The colour of what runs and is done: one of the theme, such as `good`, or any CSS colour. */
+  color?: Tone | undefined
 }
 
 const SIGNALS: Record<StepState, Signal> = {
@@ -29,6 +40,7 @@ const SIGNALS: Record<StepState, Signal> = {
   failed: 'failed',
   skipped: 'open',
 }
+const isWork = (state: StepState) => state === 'running' || state === 'done'
 /** Narrowest a step can be before the list turns vertical. */
 const STEP_WIDTH = 112
 const WIRE = { taper: false, swell: 0.5, sag: 6, gap: 6, every: 40 } as const
@@ -54,6 +66,8 @@ export function Steps({
   items,
   direction = 'horizontal',
   stateLabels,
+  color,
+  style,
   ...rest
 }: StepsProps) {
   const [box, narrow] = useNarrowerThan(items.length * STEP_WIDTH)
@@ -61,7 +75,12 @@ export function Steps({
 
   return (
     <div ref={box} className={className ? `dw-steps ${className}` : 'dw-steps'}>
-      <ol {...rest} aria-label={label} data-direction={shown}>
+      <ol
+        {...rest}
+        aria-label={label}
+        data-direction={shown}
+        style={color ? ({ '--dw-steps-color': cssColor(color), ...style } as CSSProperties) : style}
+      >
         {items.map((step, i) => (
           <li
             key={step.id}
@@ -72,7 +91,11 @@ export function Steps({
               <span className="dw-steps-node" />
               {i < items.length - 1 ? (
                 <span className="dw-steps-link">
-                  <Wire signal={SIGNALS[step.state]} options={WIRE} />
+                  <Wire
+                    signal={SIGNALS[step.state]}
+                    color={isWork(step.state) ? color : undefined}
+                    options={WIRE}
+                  />
                 </span>
               ) : null}
             </span>

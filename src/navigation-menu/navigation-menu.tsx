@@ -2,7 +2,7 @@ import { NavigationMenu as Base } from '@base-ui/react/navigation-menu'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
 import { Icon } from '../look/icon'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
 import './navigation-menu.css'
 
@@ -49,7 +49,7 @@ export function NavigationMenu({
   className,
   ...rest
 }: NavigationMenuProps) {
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   const [kept, setKept] = useState(defaultValue)
   const open = value === undefined ? kept : value
 
@@ -89,7 +89,7 @@ export function NavigationMenu({
                     {entry.label}
                     <Wire
                       className="dw-nav-wire"
-                      signal={entry.href === current ? 'done' : 'idle'}
+                      signal={entry.href === current ? 'lit' : 'idle'}
                       options={WIRE}
                     />
                   </>,
@@ -107,7 +107,7 @@ export function NavigationMenu({
                 </Base.Icon>
                 <Wire
                   className="dw-nav-wire"
-                  signal={holds || open === entry.label ? 'done' : 'idle'}
+                  signal={holds || open === entry.label ? 'lit' : 'idle'}
                   options={WIRE}
                 />
               </Base.Trigger>

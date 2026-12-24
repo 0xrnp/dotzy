@@ -1,25 +1,24 @@
 import { type RefObject, startTransition, useEffect, useRef, useState } from 'react'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { LinePlot, type PlotFrame, type PlotOptions } from './plot'
 
 type Fixed = Pick<PlotOptions, 'pad' | 'weight'>
 
-/** Keeps a canvas showing `frame` in the current look. Returns the plot, for lighting it. */
+/** Keeps a canvas showing `frame` with the colours around it. Returns the plot, for lighting it. */
 export function usePlot(
   canvas: RefObject<HTMLCanvasElement | null>,
   frame: PlotFrame,
   { pad, weight }: Fixed,
 ): RefObject<LinePlot | null> {
-  const { look, motion, revision } = useLook()
+  const { motion, revision } = useDotwork()
   const plot = useRef<LinePlot | null>(null)
-  const latest = useRef({ frame, look, motion })
-  latest.current = { frame, look, motion }
+  const latest = useRef({ frame, motion })
+  latest.current = { frame, motion }
 
   useEffect(() => {
     if (!canvas.current) return
-    const { frame: first, look: now, motion: speed } = latest.current
-    const options = { pad, weight, painter: now.painter, motion: speed }
-    const made = new LinePlot(canvas.current, options)
+    const { frame: first, motion: speed } = latest.current
+    const made = new LinePlot(canvas.current, { pad, weight, motion: speed })
     made.update(first)
     plot.current = made
     return () => {
@@ -28,7 +27,7 @@ export function usePlot(
     }
   }, [canvas, pad, weight])
 
-  useEffect(() => plot.current?.look(look.painter, motion, revision), [look, motion, revision])
+  useEffect(() => plot.current?.adapt(motion, revision), [motion, revision])
   useEffect(() => plot.current?.update(frame), [frame])
   return plot
 }

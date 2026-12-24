@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { Scroller } from './picture'
 import { type Place, Stage, type StageLink } from './stage'
 import './diagram.css'
@@ -41,13 +41,13 @@ export function Diagram({
   const sheet = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const stage = useRef<Stage | null>(null)
-  const { look, motion, revision } = useLook()
-  const first = useRef({ look, motion })
+  const { motion, revision } = useDotwork()
+  const first = useRef(motion)
 
   useLayoutEffect(() => {
     if (!view.current || !sheet.current || !canvas.current) return
     const parts = { view: view.current, sheet: sheet.current, canvas: canvas.current }
-    const made = new Stage(parts, first.current.look.painter, first.current.motion)
+    const made = new Stage(parts, first.current)
     stage.current = made
     return () => {
       made.destroy()
@@ -56,8 +56,8 @@ export function Diagram({
   }, [])
 
   useLayoutEffect(() => {
-    stage.current?.look(look.painter, motion)
-  }, [look, motion])
+    stage.current?.setMotion(motion)
+  }, [motion])
 
   // After every render, because the stage itself finds out what is different.
   useLayoutEffect(() => {

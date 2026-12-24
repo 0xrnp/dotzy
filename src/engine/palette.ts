@@ -3,13 +3,13 @@ import type { Tone } from './wire'
 type Rgb = readonly [number, number, number]
 
 export interface Palette {
+  solid(tone: Tone): string
   /** Ten steps from the running head's colour to the tone itself. */
-  readonly ramps: Readonly<Record<Tone, readonly string[]>>
-  readonly solid: Readonly<Record<Tone, string>>
+  ramp(tone: Tone): readonly string[]
   glow(tone: Tone): CanvasImageSource | null
 }
 
-const VARIABLES: Record<Tone, string> = {
+const VARIABLES: Readonly<Record<string, string>> = {
   ink: '--dw-ink',
   accent: '--dw-accent',
   good: '--dw-good',
@@ -21,18 +21,20 @@ const VARIABLES: Record<Tone, string> = {
   strain: '--dw-strain',
   ground: '--dw-ground',
 }
-const FALLBACK: Record<Tone, Rgb> = {
-  ink: [244, 240, 234],
-  accent: [244, 240, 234],
+/** The colour of work. They look like `accent` for as long as nobody sets them. */
+const WORK: Readonly<Record<string, string>> = {
+  live: '--dw-live',
+  busy: '--dw-busy',
+  done: '--dw-done',
+}
+/** For a page without the library's styles. */
+const FALLBACK: Readonly<Record<string, Rgb>> = {
   good: [169, 216, 176],
-  series2: [168, 200, 255],
-  series3: [217, 201, 168],
-  series4: [201, 194, 240],
-  series5: [255, 181, 158],
   hot: [255, 75, 62],
   strain: [255, 181, 158],
   ground: [12, 11, 12],
 }
+const INK: Rgb = [244, 240, 234]
 const STEPS = 10
 const css = (c: readonly number[]) => `rgb(${c.map(Math.round).join(' ')})`
 
@@ -55,43 +57,71 @@ function parse(color: string): Rgb | null {
   return [r, g, b]
 }
 
+/** A tone as CSS writes it. */
+export const cssColor = (tone: Tone): string => {
+  const work = WORK[tone]
+  if (work) return `var(${work}, var(--dw-accent))`
+  const variable = VARIABLES[tone]
+  return variable ? `var(${variable})` : tone
+}
+
+/** What the browser makes of a colour at this place, so that `var(--mine)` works in a drawing. */
+function computed(element: Element, color: string): string {
+  const probe = document.createElement('span')
+  probe.style.color = color
+  // Inside a canvas nothing is ever shown.
+  element.append(probe)
+  const found = getComputedStyle(probe).color
+  probe.remove()
+  return found
+}
+
+function remember<T>(make: (tone: Tone) => T): (tone: Tone) => T {
+  const known = new Map<Tone, T>()
+  return (tone) => {
+    const old = known.get(tone)
+    if (old !== undefined) return old
+    const made = make(tone)
+    known.set(tone, made)
+    return made
+  }
+}
+
+/** Reads a colour when it is first needed, and keeps it. */
 export function readPalette(element: Element): Palette {
   const style = getComputedStyle(element)
-  const tones = Object.keys(VARIABLES) as Tone[]
-  const colors = Object.fromEntries(
-    tones.map((t) => [t, parse(style.getPropertyValue(VARIABLES[t]).trim()) ?? FALLBACK[t]]),
-  ) as Record<Tone, Rgb>
-
-  const each = <T>(make: (tone: Tone) => T) =>
-    Object.fromEntries(tones.map((t) => [t, make(t)])) as Record<Tone, T>
-  const sprites = new Map<Tone, HTMLCanvasElement | null>()
-
+  const read = (variable: string) => style.getPropertyValue(variable).trim()
+  const rgb = remember((tone): Rgb => {
+    const work = WORK[tone]
+    if (work) {
+      const own = read(work)
+      return own ? (parse(computed(element, own)) ?? INK) : rgb('accent')
+    }
+    const variable = VARIABLES[tone]
+    return parse(variable ? read(variable) : computed(element, tone)) ?? FALLBACK[tone] ?? INK
+  })
   return {
-    solid: each((t) => css(colors[t])),
-    ramps: each((t) => {
-      const from = t === 'ground' ? colors.ground : colors.ink
+    solid: remember((tone) => css(rgb(tone))),
+    ramp: remember((tone) => {
+      const from = rgb(tone === 'ground' ? 'ground' : 'ink')
+      const to = rgb(tone)
       return Array.from({ length: STEPS }, (_, i) =>
-        css(from.map((v, k) => v + ((colors[t][k] ?? v) - v) * (i / (STEPS - 1)))),
+        css(from.map((v, k) => v + ((to[k] ?? v) - v) * (i / (STEPS - 1)))),
       )
     }),
-    glow(tone) {
-      const known = sprites.get(tone)
-      if (known !== undefined) return known
+    glow: remember((tone) => {
       const canvas = document.createElement('canvas')
       canvas.width = canvas.height = 96
       const ctx = canvas.getContext('2d')
-      if (ctx) {
-        const [r, g, b] = colors[tone]
-        const light = ctx.createRadialGradient(48, 48, 0, 48, 48, 48)
-        light.addColorStop(0, `rgb(${r} ${g} ${b} / 0.8)`)
-        light.addColorStop(0.35, `rgb(${r} ${g} ${b} / 0.25)`)
-        light.addColorStop(1, `rgb(${r} ${g} ${b} / 0)`)
-        ctx.fillStyle = light
-        ctx.fillRect(0, 0, 96, 96)
-      }
-      const sprite = ctx ? canvas : null
-      sprites.set(tone, sprite)
-      return sprite
-    },
+      if (!ctx) return null
+      const [r, g, b] = rgb(tone)
+      const light = ctx.createRadialGradient(48, 48, 0, 48, 48, 48)
+      light.addColorStop(0, `rgb(${r} ${g} ${b} / 0.8)`)
+      light.addColorStop(0.35, `rgb(${r} ${g} ${b} / 0.25)`)
+      light.addColorStop(1, `rgb(${r} ${g} ${b} / 0)`)
+      ctx.fillStyle = light
+      ctx.fillRect(0, 0, 96, 96)
+      return canvas
+    }),
   }
 }

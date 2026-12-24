@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { type Mark, type Marks, readMarks } from '../picture/marks'
 import {
   legendOf,
@@ -152,7 +152,7 @@ export function ArrayView({
   const view = useRef<HTMLDivElement>(null)
   const elements = useRef(new Map<string, HTMLElement>())
   const places = useRef(new Map<string, number>())
-  const { motion } = useLook()
+  const { motion } = useDotwork()
   const upright = kind === 'stack'
 
   const pointersOf = ({ pointers = {}, values }: ArrayFrame): Record<string, number> => {

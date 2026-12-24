@@ -1,21 +1,16 @@
 import type { Demo } from '../../site/demo'
-import { Dotwork, useLook } from '../look/provider'
+import { Dotwork, useDotwork } from '../look/provider'
 import { WireGraph } from '../wire-graph'
 import { ThemePicker, useSavedTheme } from '.'
 
 function ThemePickerDemo() {
-  const { look, motion } = useLook()
+  const { motion } = useDotwork()
   const saved = useSavedTheme({
     defaults: { theme: 'petrol', mode: 'dark' },
     storageKey: 'dotwork-demo-theme',
   })
   return (
-    <Dotwork
-      {...saved.provider}
-      look={look}
-      motion={motion}
-      style={{ width: '100%', padding: '16px 24px 0' }}
-    >
+    <Dotwork {...saved.provider} motion={motion} style={{ width: '100%', padding: '16px 24px 0' }}>
       <ThemePicker {...saved.picker} />
       <WireGraph
         label="A page with colours of its own"

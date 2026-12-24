@@ -4,7 +4,10 @@ import { Badge, Status } from '.'
 function StatusDemo() {
   return (
     <>
-      <Status signal="live">healthy</Status>
+      <Status signal="live">connected</Status>
+      <Status signal="live" color="good">
+        healthy
+      </Status>
       <Status signal="busy">deploying</Status>
       <Status signal="done">deployed</Status>
       <Status signal="strained">slow</Status>
@@ -25,6 +28,6 @@ export default {
   title: 'Status and Badge',
   order: 70,
   note: 'A short wire and the word, for tables and headers. Badge is the small label.',
-  code: '<Status signal="strained">slow</Status>\n<Badge tone="hot">expired</Badge>',
+  code: '<Status signal="live" color="good">healthy</Status>\n<Status signal="strained">slow</Status>\n<Badge tone="hot">expired</Badge>',
   Demo: StatusDemo,
 } satisfies Demo

@@ -1,8 +1,7 @@
 import { Board } from '../engine/board'
 import { makeTrack, type Point, spotAt, type Track } from '../engine/geometry'
-import type { Painter } from '../engine/painters/shared'
 import type { Signal } from '../engine/signal'
-import { type Motion, Wire, type WireOptions } from '../engine/wire'
+import { type Motion, type Tone, Wire, type WireOptions } from '../engine/wire'
 import { type Arrangement, place } from './layout'
 
 /** Seconds a name takes to reach its new place. */
@@ -25,6 +24,7 @@ export interface LinkState {
   signal: Signal
   value: number | undefined
   rate: number
+  color: Tone | undefined
 }
 
 interface Name {
@@ -86,12 +86,11 @@ export class Stage {
   #widths = new Map<string, number>()
   #request = 0
 
-  constructor(parts: StageParts, painter: Painter, motion: Motion) {
+  constructor(parts: StageParts, motion: Motion) {
     this.#parts = parts
     this.#motion = motion
     this.#board = new Board(parts.canvas, {
       wires: [],
-      painter,
       motion,
       tracks: () => [...this.#lines.values()].map(({ wire }) => wire.track ?? NOTHING),
       onStep: (dt, now) => this.#move(dt, now),
@@ -99,9 +98,9 @@ export class Stage {
     this.#room.observe(parts.view)
   }
 
-  look(painter: Painter, motion: Motion): void {
+  setMotion(motion: Motion): void {
     this.#motion = motion
-    this.#board.update({ painter, motion })
+    this.#board.update({ motion })
   }
 
   refresh(revision: string): void {
@@ -157,6 +156,10 @@ export class Stage {
       wire.rate = next.rate
       if (next.strands !== shown?.strands) {
         wire.options.strands = next.strands
+        changed = true
+      }
+      if (next.color !== shown?.color) {
+        wire.color = next.color
         changed = true
       }
       if (next.signal !== shown?.signal || next.value !== shown.value) {

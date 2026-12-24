@@ -1,6 +1,6 @@
 # Dotwork
 
-React component library. One behaviour per component, many looks.
+React component library, drawn with dots.
 Read `src/button/` before writing a component: it is the pattern to copy.
 
 ## Commands
@@ -11,7 +11,7 @@ Read `src/button/` before writing a component: it is the pattern to copy.
 
 ## Layout
 
-- `src/engine/`: drawing, no React. `src/look/`: provider, looks, themes.
+- `src/engine/`: drawing, no React. `src/look/`: provider, themes, tokens.
 - `src/<name>/`: one folder per component with `<name>.tsx`, `<name>.css`,
   `<name>.demo.tsx`, `<name>.test.tsx` and `index.ts`.
 - `site/` finds every demo by itself. Never edit it to add a component.
@@ -36,22 +36,28 @@ control after one complaint about a dropdown, and had to be taken back.
    recall the API. Write your own behaviour only where Base UI has none.
 2. Say state with a `Signal` and draw it with `<Wire>`, or with `Diagram` from
    `src/picture/` for wires between nodes. Never draw on a canvas in a component,
-   and never check which look or theme is active.
+   and never check which theme is active. `lit` is for chosen or focused, `done`
+   for work that is finished: a page can give the two different colours.
 3. Wires are hidden from assistive technology. The same state must be in text or
    ARIA as well.
 4. Colours, font, radius and control height come from `--dw-*` variables. No raw
    colours. `--dw-hot` and `--dw-strain` mean damage, an error or a wrong answer,
    never decoration.
 5. Movement uses the named presets in `src/look/tokens.css`: `--dw-move-snap`,
-   `settle`, `reflow`, `glide`, `pop`. They are 0s when motion is off, so add no
+   `settle`, `reflow`, `glide`, `pop`, `spring`, `burst`. They are 0s when motion is off, so add no
    reduced-motion rule for transitions. Filled areas use the `dw-fill` class.
    Signs are `<Icon>` from `src/look/icon.tsx` and chosen marks are `<Dots>` from
    `src/look/dots.tsx`, never typed characters. What floats has a `--dw-edge` border.
 6. All CSS goes in `@layer dotwork`, with class names starting `dw-`.
-7. Popups render into `useLook().portal`, or they lose the look and theme.
+7. Popups render into `useDotwork().portal`, or they lose the theme.
 8. Accept `className` and pass other props through. Show focus. Targets are at
    least 24px. Text contrast is at least 4.5:1.
-9. Nothing loops in calm motion except loading.
+9. Only work keeps moving: a wire that is `live`, `busy` or `strained`, and what
+   stands in for content that is loading. Trouble that is not work, such as an
+   error under a field, gets `still: true` in its wire options. In calm motion
+   only loading moves.
+10. What shows the state of work takes `color`, a `Tone`, and passes it to its
+    wires. Damage keeps the colour of damage.
 
 ## Tests
 

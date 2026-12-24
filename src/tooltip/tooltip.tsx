@@ -1,6 +1,6 @@
 import { Tooltip as Base } from '@base-ui/react/tooltip'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import './tooltip.css'
 
 /**
@@ -32,7 +32,7 @@ export function Tooltip({
   children,
   ...rest
 }: TooltipProps) {
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   // A trigger around this one passes its ARIA and handlers in here. While its popup is open the
   // hint would only cover it.
   const expanded = rest['aria-expanded'] === true || rest['aria-expanded'] === 'true'

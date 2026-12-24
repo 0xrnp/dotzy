@@ -50,7 +50,7 @@ export function Pagination({
     const inside = (
       <>
         {content}
-        {here ? <Wire className="dw-pagination-wire" signal="done" options={WIRE} /> : null}
+        {here ? <Wire className="dw-pagination-wire" signal="lit" options={WIRE} /> : null}
       </>
     )
     const shared = {

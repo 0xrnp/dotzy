@@ -1,6 +1,6 @@
 import { PreviewCard as Base } from '@base-ui/react/preview-card'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import './hover-card.css'
 
 export interface HoverCardProps
@@ -38,7 +38,7 @@ export function HoverCard({
   className,
   ...rest
 }: HoverCardProps) {
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   return (
     <Base.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       <Base.Trigger

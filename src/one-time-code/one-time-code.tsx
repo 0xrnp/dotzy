@@ -23,7 +23,7 @@ export interface OneTimeCodeProps
   characterLabel?: ((position: number, length: number) => string) | undefined
 }
 
-const WIRE = { sag: 5, every: 50 } as const
+const WIRE = { sag: 5, every: 50, still: true } as const
 
 export function OneTimeCode({
   label,

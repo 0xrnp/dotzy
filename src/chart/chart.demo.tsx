@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Demo } from '../../site/demo'
 import type { Signal } from '../engine'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { RadioGroup } from '../radio-group'
 import { Table } from '../table'
 import { Chart, Sparkline } from '.'
@@ -31,7 +31,7 @@ const traffic = (from: number, count: number, every: number): Traffic[] =>
 const seconds = (value: number) => `${Math.round(value)} ms`
 
 function Live() {
-  const { motion } = useLook()
+  const { motion } = useDotwork()
   const [now, setNow] = useState(0)
   useEffect(() => {
     if (motion !== 'lively') return

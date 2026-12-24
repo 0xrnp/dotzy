@@ -85,7 +85,7 @@
     margin: -5px 0 0 -5px;
     border: 2px solid var(--dw-ink);
     border-radius: var(--dw-radius);
-    background: var(--dw-accent);
+    background: var(--dw-done, var(--dw-accent));
   }
   .dw-run-row[data-state="waiting"] > .dw-run-node {
     border-color: var(--dw-faint);
@@ -230,6 +230,9 @@
     --dw-ink: var(--dw-run-ground);
     --dw-ground: var(--dw-run-ink);
     --dw-accent: var(--dw-run-ground);
+    --dw-live: var(--dw-run-ground);
+    --dw-busy: var(--dw-run-ground);
+    --dw-done: var(--dw-run-ground);
     display: flex;
     flex-direction: column;
     gap: 4px;

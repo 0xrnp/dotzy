@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react'
 import { Icon } from '../look/icon'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
 import './carousel.css'
 
@@ -52,7 +52,7 @@ export function Carousel({
   empty = 'Nothing to show',
   ...rest
 }: CarouselProps) {
-  const { motion } = useLook()
+  const { motion } = useDotwork()
   const view = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLUListElement>(null)
   const [shown, setShown] = useState({ first: 0, last: 0 })

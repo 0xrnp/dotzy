@@ -8,7 +8,7 @@ import {
   useState,
 } from 'react'
 import { Icon } from '../look/icon'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import './follow.css'
 
 /** Where a box should be scrolled to, or null to leave it alone. */
@@ -36,7 +36,7 @@ export function useFollow<Content extends HTMLElement>({
   aim,
 }: FollowOptions = {}) {
   const content = useRef<Content>(null)
-  const { motion } = useLook()
+  const { motion } = useDotwork()
   const [following, setFollowing] = useState(enabled)
   const [scrolls, setScrolls] = useState(false)
   // `heading` is where our own smooth scroll is going, so its events are not taken for the reader's.

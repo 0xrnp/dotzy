@@ -90,16 +90,21 @@
     border-radius: min(4px, var(--dw-radius));
   }
   /* The same dots as in a Checkbox. Drawn by the native one itself, because a table has many. */
-  .dw-data-table-check:is(:checked, :indeterminate)::after {
+  .dw-data-table-check::after {
     position: absolute;
     inset: 6px;
+    scale: 0;
     background: currentColor;
-    mask: var(--dw-mark);
+    mask: var(--dw-fill);
+    transition: scale var(--dw-move-snap);
     content: "";
+  }
+  .dw-data-table-check:is(:checked, :indeterminate)::after {
+    scale: 1;
+    transition: scale var(--dw-move-spring);
   }
   .dw-data-table-check:indeterminate::after {
     inset-block: 10px;
-    mask: var(--dw-fill);
   }
   .dw-data-table-check:focus-visible {
     outline: 2px solid var(--dw-accent);

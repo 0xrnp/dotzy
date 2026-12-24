@@ -53,7 +53,7 @@ const TYPE = {
 } as const
 /** More room at the end for the caret and the next letter, or the text area would scroll inside itself. */
 const COPY = { ...TYPE, paddingInline: '14px calc(14px + 3ch)' } as const
-const WIRE = { taper: false, swell: 0.5, glow: 14 } as const
+const WIRE = { taper: false, swell: 0.5, glow: 14, still: true } as const
 
 /** The pieces to draw, each with the place in the text where it starts. */
 function split(text: string, highlight: CodeFieldProps['highlight']) {
@@ -166,7 +166,7 @@ export function CodeField({
         </div>
         <Wire
           className="dw-code-wire"
-          signal={error ? 'strained' : focused ? 'done' : 'idle'}
+          signal={error ? 'strained' : focused ? 'lit' : 'idle'}
           value={error && focused ? 1 : undefined}
           options={WIRE}
         />

@@ -11,7 +11,7 @@ import {
 } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
 import { Icon } from '../look/icon'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { Tooltip } from '../tooltip'
 import { Wire } from '../wire'
 import { type SidebarHandle, useNarrow } from './handle'
@@ -142,7 +142,7 @@ function Panel({ items, current, renderLink, collapsed, onFollow }: PanelProps) 
           aria-hidden="true"
           style={{ translate: `0 ${mark.top}px`, height: mark.height }}
         >
-          <Wire signal="done" options={MARK} />
+          <Wire signal="lit" options={MARK} />
         </span>
       ) : null}
       {items.map((group) => (
@@ -192,7 +192,7 @@ export function Sidebar({
   className,
   ...rest
 }: SidebarProps) {
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   const narrow = useNarrow(handle?.query)
   const [kept, setKept] = useState(defaultCollapsed)
   const small = collapsed ?? kept

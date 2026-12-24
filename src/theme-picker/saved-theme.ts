@@ -154,7 +154,7 @@ export function useSavedTheme({
  * `async` or a module, because those run too late.
  *
  * ```html
- * <html data-dw-look="dot" data-dw-theme="petrol" data-dw-mode="system">
+ * <html data-dw data-dw-theme="petrol" data-dw-mode="system">
  *   <head><script>…the text…</script></head>
  * ```
  *
@@ -165,5 +165,5 @@ export function savedThemeScript({
 }: Pick<SavedThemeOptions, 'storageKey'> = {}): string {
   // `</script>` inside a script ends it, wherever it stands.
   const key = JSON.stringify(storageKey).replaceAll('<', '\\u003c')
-  return `(function(){try{var c=JSON.parse(localStorage.getItem(${key}))||{},s=document.currentScript,e=s&&s.closest("[data-dw-look]")||document.documentElement;if(typeof c.theme=="string")e.setAttribute("data-dw-theme",c.theme);if(/^(${MODES.join('|')})$/.test(c.mode))e.setAttribute("data-dw-mode",c.mode)}catch(_){}})()`
+  return `(function(){try{var c=JSON.parse(localStorage.getItem(${key}))||{},s=document.currentScript,e=s&&s.closest("[data-dw]")||document.documentElement;if(typeof c.theme=="string")e.setAttribute("data-dw-theme",c.theme);if(/^(${MODES.join('|')})$/.test(c.mode))e.setAttribute("data-dw-mode",c.mode)}catch(_){}})()`
 }

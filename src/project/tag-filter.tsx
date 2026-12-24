@@ -27,7 +27,7 @@ export function TagFilter({ tags, value, onValueChange, label, allLabel }: TagFi
       {[ALL, ...tags].map((tag) => (
         <Toggle key={tag} value={tag} className="dw-tag">
           {tag === ALL ? allLabel : tag}
-          {tag === (value ?? ALL) ? <Wire className="dw-tag-wire" signal="done" /> : null}
+          {tag === (value ?? ALL) ? <Wire className="dw-tag-wire" signal="lit" /> : null}
         </Toggle>
       ))}
     </ToggleGroup>

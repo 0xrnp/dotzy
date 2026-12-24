@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Button, Dotwork, dotLook, lineLook, WireGraph } from '../../src'
+import { Button, Dotwork, WireGraph } from '../../src'
 import { Activity } from '../../src/activity'
 import { Experience } from '../../src/experience'
 import { Hero } from '../../src/hero'
@@ -12,7 +12,7 @@ import { notes, pages, posts, projects, roles, sections } from './portfolio-cont
 import { usePower } from './use-power'
 import './portfolio.css'
 
-/** For looking at the page in every look and theme: `?example=portfolio&look=line&theme=nord`. */
+/** For looking at the page in every theme: `?example=portfolio&theme=nord&mode=light`. */
 const asked = new URLSearchParams(location.search)
 const mode = asked.get('mode')
 const motion = asked.get('motion')
@@ -72,8 +72,7 @@ export default function Portfolio() {
   return (
     <Dotwork
       {...saved.provider}
-      look={asked.get('look') === 'line' ? lineLook : dotLook}
-      motion={motion === 'off' || motion === 'lively' ? motion : 'calm'}
+      motion={motion === 'off' || motion === 'calm' ? motion : 'lively'}
       className="folio"
     >
       <title>Wren Tallow</title>

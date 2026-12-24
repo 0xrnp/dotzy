@@ -166,7 +166,7 @@ export function SplitPane({
       >
         <Wire
           className="dw-split-wire"
-          signal={size === 0 ? 'open' : dragging || focused ? 'done' : 'idle'}
+          signal={size === 0 ? 'open' : dragging || focused ? 'lit' : 'idle'}
           options={WIRE}
         />
       </Separator>

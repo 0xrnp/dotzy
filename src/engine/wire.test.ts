@@ -23,6 +23,44 @@ describe('Wire', () => {
     expect(run(wire, 5)).toBe(true)
   })
 
+  it('lets what works flow for as long as it works', () => {
+    const wire = new Wire()
+    wire.show('live')
+    expect(run(wire, 5, 'lively')).toBe(true)
+    const { phase } = wire
+    wire.step(1 / 60, 'lively')
+    expect(wire.phase).not.toBe(phase)
+    wire.show('done')
+    expect(run(wire, 5, 'lively')).toBe(false)
+  })
+
+  it('rests on trouble that is not work, such as an error under a field', () => {
+    const field = new Wire({ still: true })
+    field.show('strained')
+    expect(run(field, 5, 'lively')).toBe(false)
+    expect(field.value.weave).toBe(1)
+    field.show('busy')
+    expect(run(field, 5, 'lively')).toBe(true)
+  })
+
+  it('keeps a colour of its own until something is wrong', () => {
+    const wire = new Wire()
+    const colors = (['idle', 'live', 'done', 'strained', 'failed', 'down'] as const).map(
+      (signal) => {
+        wire.show(signal)
+        wire.jump()
+        return wire.light
+      },
+    )
+    expect(colors).toEqual(['accent', 'live', 'done', 'strain', 'hot', 'hot'])
+    wire.color = '#3fb950'
+    wire.show('live')
+    wire.jump()
+    expect(wire.light).toBe('#3fb950')
+    wire.show('failed')
+    expect(wire.light).toBe('hot')
+  })
+
   it('jumps to the result when motion is off', () => {
     const wire = new Wire()
     wire.show('failed', 0.6)
@@ -73,7 +111,7 @@ describe('Wire', () => {
     expect(wire.tone).toBe('hot')
     run(wire, 2)
     expect(wire.value).toEqual({ lit: 0, flow: 1, snap: 0, weave: 0, bright: 1 })
-    expect(wire.tone).toBe('accent')
+    expect(wire.tone).toBe('live')
   })
 
   it('goes straight to a value of 0 instead of dimming', () => {

@@ -3,7 +3,7 @@ import { Field } from '@base-ui/react/field'
 import { type ReactNode, useRef, useState } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
 import { Icon } from '../look/icon'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
 import './combobox.css'
 
@@ -59,7 +59,7 @@ export type ComboboxProps = SingleProps | MultipleProps
 
 type Picked = string | readonly string[] | null
 
-const WIRE = { taper: false, swell: 0.4, sag: 4, gap: 6, every: 60 } as const
+const WIRE = { taper: false, swell: 0.4, sag: 4, gap: 6, every: 60, still: true } as const
 
 const listOf = (picked: Picked): readonly string[] =>
   picked === null ? [] : typeof picked === 'string' ? [picked] : picked
@@ -89,7 +89,7 @@ export function Combobox(props: ComboboxProps) {
     requiredLabel,
     multiple = false,
   } = props
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   const [picked, setPicked, ref] = useHeld<Picked>(
     props.value,
     props.defaultValue ?? (props.multiple ? [] : null),
@@ -206,7 +206,7 @@ export function Combobox(props: ComboboxProps) {
         </Base.InputGroup>
         <Wire
           className="dw-combobox-wire"
-          signal={message ? 'strained' : loading ? 'busy' : open || focused ? 'done' : 'idle'}
+          signal={message ? 'strained' : loading ? 'busy' : open || focused ? 'lit' : 'idle'}
           value={message && (open || focused) ? 1 : undefined}
           options={WIRE}
         />

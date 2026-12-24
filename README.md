@@ -9,24 +9,26 @@ Status: early, and not published yet. [docs/components.md](docs/components.md)
 lists what is ready.
 
 ```tsx
-import { Button, Dotwork, dotLook } from 'dotwork'
+import { Button, Dotwork } from 'dotwork'
 import 'dotwork/styles.css'
 
-;<Dotwork look={dotLook} theme="ink">
+;<Dotwork theme="ink">
   <Button run={save}>save changes</Button>
 </Dotwork>
 ```
 
 ## Make it yours
 
-| You want to change   | Do this                                                                          |
-| -------------------- | -------------------------------------------------------------------------------- |
-| Colours              | `theme="catppuccin"` and `mode="light"`, or `theme={{ accent: 'var(--brand)' }}` |
-| One component        | `className` or `style`. Library CSS sits in a layer, so yours wins               |
-| Shape and type       | Set the `--dw-*` variables under your own `[data-dw-look='name']`                |
-| How states are drawn | Pass your own `{ name, painter }` as `look`                                      |
-| Amount of movement   | `motion="calm"` (default), `"lively"` or `"off"`                                 |
+| You want to change  | Do this                                                                           |
+| ------------------- | --------------------------------------------------------------------------------- |
+| Colours             | `theme="catppuccin"`, `mode="light"`, `colors={{ accent: 'var(--brand)' }}`       |
+| Colour of work      | `colors={{ done: 'var(--dw-good)' }}` for green successes. Also `live` and `busy` |
+| One wire or one run | `color="good"`, or any CSS colour, on `Wire`, `WireGraph`, `Status`, `Steps`...   |
+| One component       | `className` or `style`. Library CSS sits in a layer, so yours wins                |
+| Shape and type      | Set `--dw-radius`, `--dw-font` and the others from `src/look/tokens.css`          |
+| Amount of movement  | `motion="lively"` (default), `"calm"` or `"off"`                                  |
 
+What works keeps flowing. In `calm` only loading moves, and in `off` nothing does.
 The visitor's reduced-motion setting always wins. The drawing engine has no
 React in it and is available from `dotwork/engine`.
 

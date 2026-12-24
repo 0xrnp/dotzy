@@ -22,16 +22,24 @@
     width: 12px;
     height: 12px;
     margin: 6px 0;
-    border: 2px solid var(--dw-accent);
+    --dw-timeline-tone: var(--dw-timeline-color, var(--dw-accent));
+    border: 2px solid var(--dw-timeline-tone);
     border-radius: var(--dw-radius);
-    background: var(--dw-accent);
+    background: var(--dw-timeline-tone);
   }
   [data-ahead] > .dw-timeline-rail > .dw-timeline-node {
     border-color: var(--dw-faint);
     background: none;
   }
-  :is([data-signal="busy"], [data-signal="live"]) > .dw-timeline-rail > .dw-timeline-node {
-    border-color: var(--dw-accent);
+  [data-signal="done"] > .dw-timeline-rail > .dw-timeline-node {
+    --dw-timeline-tone: var(--dw-timeline-color, var(--dw-done, var(--dw-accent)));
+  }
+  [data-signal="busy"] > .dw-timeline-rail > .dw-timeline-node {
+    --dw-timeline-tone: var(--dw-timeline-color, var(--dw-busy, var(--dw-accent)));
+    background: none;
+  }
+  [data-signal="live"] > .dw-timeline-rail > .dw-timeline-node {
+    --dw-timeline-tone: var(--dw-timeline-color, var(--dw-live, var(--dw-accent)));
     background: none;
   }
   [data-signal="strained"] > .dw-timeline-rail > .dw-timeline-node {

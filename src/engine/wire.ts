@@ -1,8 +1,12 @@
 import type { Track } from './geometry'
 import { readSignal, type Signal } from './signal'
 
-/** `calm` moves only on change or while loading. `off` jumps straight to the result. */
+/**
+ * `lively` keeps what works in motion. `calm` moves only on change or while loading. `off` jumps
+ * straight to the result.
+ */
 export type Motion = 'lively' | 'calm' | 'off'
+/** A colour of the theme, or any CSS colour, such as `#3fb950` or `var(--mine)`. */
 export type Tone =
   | 'ink'
   | 'accent'
@@ -10,11 +14,16 @@ export type Tone =
   | 'hot'
   | 'strain'
   | 'ground'
+  /** What works, runs and is finished. The same as `accent` until a theme says otherwise. */
+  | 'live'
+  | 'busy'
+  | 'done'
   /** For telling lines apart, as in a chart. The first one is `accent`. */
   | 'series2'
   | 'series3'
   | 'series4'
   | 'series5'
+  | (string & {})
 
 export interface WireLevels {
   /** Share of the wire that is lit, from the start. */
@@ -50,8 +59,8 @@ export interface WireOptions {
   glow: number
   /** Reach of the sparks when it breaks. 0 hides them. */
   sparks: number
-  /** Colour of the unlit wire. */
-  base: Tone
+  /** Never keeps moving. For an error under a field, which is not work that goes on. */
+  still: boolean
 }
 
 export const defaultWireOptions: WireOptions = {
@@ -65,7 +74,7 @@ export const defaultWireOptions: WireOptions = {
   every: 80,
   glow: 16,
   sparks: 0.5,
-  base: 'ink',
+  still: false,
 }
 
 /** After this many seconds a broken wire has stopped swinging. */
@@ -81,6 +90,8 @@ export class Wire {
   readonly target: WireLevels = { ...REST }
   track: Track | null = null
   tone: Tone = 'accent'
+  /** Its own colour while nothing is wrong. Damage keeps the colour of damage. */
+  color: Tone | undefined
   /** Lit share per second. 0 eases instead. */
   rate = 0
   /** Keeps traffic moving in calm motion. Use for loading only. */
@@ -99,6 +110,12 @@ export class Wire {
 
   constructor(options: Partial<WireOptions> = {}) {
     this.options = { ...defaultWireOptions, ...options }
+  }
+
+  /** The colour of its light. */
+  get light(): Tone {
+    const damaged = this.tone === 'hot' || this.tone === 'strain'
+    return damaged ? this.tone : (this.color ?? this.tone)
   }
 
   /** Draws a component's signal. */
@@ -180,7 +197,7 @@ export class Wire {
       moving = true
     }
 
-    const mayLoop = motion === 'lively' || this.essential
+    const mayLoop = this.essential || (motion === 'lively' && !this.options.still)
     const looping = mayLoop && (value.flow > NEAR || value.weave > NEAR)
     if (looping) {
       this.clock += dt

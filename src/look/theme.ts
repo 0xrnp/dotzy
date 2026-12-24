@@ -21,6 +21,10 @@ export interface ThemeTokens {
   strain: string
   /** Added, or better than before. */
   good: string
+  /** What works, what runs and what is finished. The same as `accent` until you set them. */
+  live: string
+  busy: string
+  done: string
   /** Code. */
   keyword: string
   string: string
@@ -50,12 +54,11 @@ export type ThemeName = (typeof themeNames)[number]
 /** `system` follows the visitor's setting, also when it changes. */
 export type Mode = 'light' | 'dark' | 'system'
 
-/** A built-in name, a name your own CSS defines, or colours that override the default. */
-export type Theme = ThemeName | (string & {}) | Partial<ThemeTokens>
+/** A built-in name, or one that your own CSS defines. */
+export type Theme = ThemeName | (string & {})
 
-export function themeStyle(theme: Theme): CSSProperties {
-  if (typeof theme === 'string') return {}
+export function colorStyle(colors: Partial<ThemeTokens>): CSSProperties {
   return Object.fromEntries(
-    Object.entries(theme).map(([token, color]) => [`--dw-${token}`, color]),
+    Object.entries(colors).map(([token, color]) => [`--dw-${token}`, color]),
   ) as CSSProperties
 }

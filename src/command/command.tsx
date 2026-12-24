@@ -1,7 +1,7 @@
 import { Autocomplete } from '@base-ui/react/autocomplete'
 import { Dialog } from '@base-ui/react/dialog'
 import { type ComponentProps, useMemo, useRef, useState } from 'react'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
 import { useHotkey } from './hotkey'
 import { type CommandGroup, type CommandItem, search } from './search'
@@ -61,7 +61,7 @@ export function Command({
     return true
   })
 
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   const input = useRef<HTMLInputElement>(null)
 
   return (

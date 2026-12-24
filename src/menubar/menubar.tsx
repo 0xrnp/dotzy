@@ -55,7 +55,7 @@ export function Menubar({
               {menu.label}
               <Wire
                 className="dw-menubar-wire"
-                signal={open === menu.label ? 'done' : 'idle'}
+                signal={open === menu.label ? 'lit' : 'idle'}
                 options={WIRE}
               />
             </button>

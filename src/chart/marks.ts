@@ -1,4 +1,7 @@
+import type { CSSProperties } from 'react'
+import { cssColor } from '../engine/palette'
 import type { Signal } from '../engine/signal'
+import type { Tone } from '../engine/wire'
 import type { PlotStyle } from './plot'
 
 /**
@@ -6,18 +9,24 @@ import type { PlotStyle } from './plot'
  * The dashes alone are enough, because a look may draw every number of strands the same. After
  * five they repeat.
  */
-const FIRST: PlotStyle = { strands: 3, tone: 'accent' }
+const FIRST: PlotStyle = { strands: 3 }
 const STYLES: readonly PlotStyle[] = [
   FIRST,
-  { strands: 2, tone: 'series2', dash: [24, 9] },
-  { strands: 1, tone: 'series3', dash: [3, 6] },
-  { strands: 2, tone: 'series4', dash: [18, 7, 3, 7] },
-  { strands: 3, tone: 'series5', dash: [8, 8] },
+  { strands: 2, color: 'series2', dash: [24, 9] },
+  { strands: 1, color: 'series3', dash: [3, 6] },
+  { strands: 2, color: 'series4', dash: [18, 7, 3, 7] },
+  { strands: 3, color: 'series5', dash: [8, 8] },
 ]
 
 /** Bars and swatches have as many patterns, by number, in chart.css. */
 export const markOf = (index: number) => index % STYLES.length
-export const styleOf = (index: number) => STYLES[markOf(index)] ?? FIRST
+export function styleOf(index: number, color?: Tone): PlotStyle {
+  const style = STYLES[markOf(index)] ?? FIRST
+  return color ? { ...style, color } : style
+}
+/** The same colour for what CSS draws. */
+export const toneOf = (color: Tone | undefined) =>
+  color ? ({ '--dw-chart-tone': cssColor(color) } as CSSProperties) : undefined
 
 export const SIGNAL_LABELS: Partial<Record<Signal, string>> = {
   live: 'live',

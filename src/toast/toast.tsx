@@ -11,7 +11,7 @@ import {
   useState,
 } from 'react'
 import type { Signal } from '../engine/signal'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
 import './toast.css'
 
@@ -137,7 +137,7 @@ function Stack({
   ...rest
 }: Omit<ToastsProps, 'children' | 'duration' | 'limit'>) {
   const { toasts, close } = Toast.useToastManager<Data>()
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   const windowFocused = useWindowFocused()
   const labels = { ...SIGNAL_LABELS, ...signalLabels }
 
@@ -201,7 +201,7 @@ interface CountdownProps {
 
 /** Owns the time left, and draws the same number it counts. */
 function Countdown({ signal, duration, paused, stopped, onEnd }: CountdownProps) {
-  const { motion } = useLook()
+  const { motion } = useDotwork()
   const timed = duration > 0
   const left = useRef(duration)
   const end = useRef(onEnd)

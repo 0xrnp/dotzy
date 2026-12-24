@@ -21,6 +21,7 @@ export interface AvatarProps
 
 const SIGNAL_LABELS: Record<Signal, string> = {
   idle: 'Idle',
+  lit: 'Selected',
   live: 'Online',
   busy: 'Busy',
   done: 'Done',

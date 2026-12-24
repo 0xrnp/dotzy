@@ -4,7 +4,7 @@ import { DayPicker, type Matcher } from '@daypicker/react'
 import { type ComponentProps, type ReactNode, useId, useMemo, useRef, useState } from 'react'
 import { joined, Messages } from '../field/parts'
 import { Icon } from '../look/icon'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
 import { intlFor, toIsoDay, toLocalDay } from './dates'
 import './date-picker.css'
@@ -39,7 +39,7 @@ export interface DatePickerProps
   selectedLabel?: string | undefined
 }
 
-const WIRE = { taper: false, swell: 0.4, sag: 4, gap: 7 } as const
+const WIRE = { taper: false, swell: 0.4, sag: 4, gap: 7, still: true } as const
 
 const CLASSES = {
   root: 'dw-date-calendar',
@@ -105,7 +105,7 @@ export function DatePicker({
   const [open, setOpen] = useState(false)
   const intl = useMemo(() => intlFor(locale), [locale])
 
-  const { portal } = useLook()
+  const { portal } = useDotwork()
 
   const generated = useId()
   const id = idProp ?? `${generated}trigger`
@@ -162,7 +162,7 @@ export function DatePicker({
           ) : null}
           <Wire
             className="dw-date-wire"
-            signal={message ? 'strained' : open ? 'done' : 'idle'}
+            signal={message ? 'strained' : open ? 'lit' : 'idle'}
             value={message && open ? 1 : undefined}
             options={WIRE}
           />

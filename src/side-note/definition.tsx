@@ -1,7 +1,7 @@
 import { Popover as Base } from '@base-ui/react/popover'
 import { type ReactNode, useId, useRef, useState } from 'react'
 import { useLive } from '../article/use-live'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import './definition.css'
 
 export interface DefinitionProps {
@@ -24,7 +24,7 @@ export function Definition({
   className,
 }: DefinitionProps) {
   const live = useLive()
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   const [own, setOwn] = useState(defaultOpen)
   const open = controlled ?? own
   const id = useId()

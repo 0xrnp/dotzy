@@ -83,7 +83,7 @@ export function SiteSearch({
       >
         {label}
         {hotkey ? <Kbd keys={hotkey} /> : null}
-        <Wire className="dw-site-wire" signal={open ? 'done' : 'idle'} />
+        <Wire className="dw-site-wire" signal={open ? 'lit' : 'idle'} />
       </button>
       <Command
         items={items}

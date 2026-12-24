@@ -1,10 +1,14 @@
 /* One layer for everything, so an app's own CSS always wins. */
 @layer dotwork {
-  :where(:root, [data-dw-look="dot"]) {
-    /* The shape of filled areas: bars, meters, placeholders. */
-    --dw-fill: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 4px 4px;
-    /* What stands in a chosen box that is drawn by CSS alone. */
-    --dw-mark: var(--dw-fill);
+  /*
+   * Set any of these on `:root`, or on one part of a page. `--dw-live`, `--dw-busy` and `--dw-done`
+   * can be set too: the colours of what works, runs and is finished. Without them it is the accent.
+   */
+  :where(:root) {
+    /* The shape of filled areas: bars, meters, placeholders. `round` keeps every dot whole. */
+    --dw-fill: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 4px 4px round;
+    /* The same dots, swollen, for the part that a wave of light passes. */
+    --dw-fill-lit: radial-gradient(circle, #000 1.6px, transparent 2px) 0 0 / 4px 4px round;
     --dw-font: Recursive, ui-monospace, Menlo, monospace;
     --dw-font-settings: "MONO" 1, "CASL" 0.45, "CRSV" 1;
     /* For reading more than a line or two, and for code. */
@@ -17,23 +21,6 @@
     --dw-control: 46px;
     --dw-pad: 20px;
     --dw-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  :where([data-dw-look="line"]) {
-    --dw-fill: none;
-    --dw-mark:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.75'%3E%3Cpath d='m1.75 6.25 3 3 5.5-6.5'/%3E%3C/svg%3E")
-      center / contain no-repeat;
-    --dw-font: ui-sans-serif, system-ui, sans-serif;
-    --dw-font-settings: normal;
-    --dw-font-prose: ui-sans-serif, system-ui, sans-serif;
-    --dw-font-prose-settings: normal;
-    --dw-font-code: ui-monospace, Menlo, monospace;
-    --dw-font-size: 15px;
-    --dw-weight-strong: 600;
-    --dw-radius: 8px;
-    --dw-control: 40px;
-    --dw-pad: 16px;
-    --dw-ease: cubic-bezier(0.3, 0.7, 0.2, 1);
   }
 
   /*
@@ -51,8 +38,12 @@
     --dw-move-glide: 0.3s cubic-bezier(0.3, 0.7, 0.1, 1);
     /* A confirmation with a little life in it. */
     --dw-move-pop: 0.28s cubic-bezier(0.34, 1.45, 0.64, 1);
-    /* How long a change takes to pass over a group, one part after another. */
-    --dw-move-wave: 0.12s;
+    /* A small part that flies to its place, and a little past it. */
+    --dw-move-spring: 0.4s cubic-bezier(0.3, 2, 0.5, 1);
+    /* What leaves and fades. */
+    --dw-move-burst: 0.6s cubic-bezier(0.2, 0.55, 0.45, 1);
+    /* The short wait before a second part follows the first. */
+    --dw-move-beat: 0.05s;
   }
   :where([data-dw-motion="off"]) {
     --dw-move-snap: 0s;
@@ -60,7 +51,9 @@
     --dw-move-reflow: 0s;
     --dw-move-glide: 0s;
     --dw-move-pop: 0s;
-    --dw-move-wave: 0s;
+    --dw-move-spring: 0s;
+    --dw-move-burst: 0s;
+    --dw-move-beat: 0s;
   }
   @media (prefers-reduced-motion: reduce) {
     :where(:root, [data-dw-motion]) {
@@ -69,11 +62,12 @@
       --dw-move-reflow: 0s;
       --dw-move-glide: 0s;
       --dw-move-pop: 0s;
-      --dw-move-wave: 0s;
+      --dw-move-spring: 0s;
+      --dw-move-burst: 0s;
+      --dw-move-beat: 0s;
     }
   }
 
-  /* The colours that tell lines and bars apart. */
   /* For a sign that a style sheet adds by itself. Everything else uses `Icon`. */
   :where(:root) {
     --dw-sign-check:
@@ -87,6 +81,7 @@
   :where(:root, [data-dw-theme]) {
     /* The edge of what floats over the page or can be pressed. Stronger than `line`. */
     --dw-edge: color-mix(in srgb, var(--dw-faint) 72%, var(--dw-ground));
+    /* The colours that tell lines and bars apart. */
     --dw-series-1: var(--dw-accent);
     --dw-series-2: var(--dw-function);
     --dw-series-3: var(--dw-string);
@@ -114,7 +109,7 @@
     color: var(--dw-comment);
   }
 
-  /* An area filled the way the look fills: dots or solid. Set its colour with `color`. */
+  /* An area filled with dots. Set its colour with `color`. */
   .dw-fill {
     background: currentColor;
     mask: var(--dw-fill);
@@ -139,9 +134,14 @@
     padding: 0;
     border: 1.5px solid;
     border-radius: min(var(--dw-radius), 4px);
+    transition: scale var(--dw-move-pop);
   }
   .dw-pick[data-round] {
     border-radius: 50%;
+  }
+
+  .dw-pick:active:not([data-disabled]) {
+    scale: 0.86;
   }
 
   /* The dots in a box or a circle. They have the size of a wire's strand and stand on its grid. */
@@ -153,29 +153,47 @@
     overflow: visible;
   }
   .dw-dots > * {
+    translate: var(--dw-from);
     scale: 0;
     transform-box: fill-box;
     transform-origin: center;
-    transition: scale var(--dw-move-pop) calc(var(--dw-at, 0) * var(--dw-move-wave));
+    transition:
+      translate var(--dw-move-snap),
+      scale var(--dw-move-snap);
   }
-  .dw-dots > .dw-dots-plain,
-  :where([data-dw-look="line"]) .dw-dots > * {
-    display: none;
+  [data-checked] > .dw-dots > *,
+  [data-indeterminate] > .dw-dots > [data-middle] {
+    translate: 0 0;
+    scale: 1;
+    transition:
+      translate var(--dw-move-spring) var(--dw-move-beat),
+      scale var(--dw-move-pop);
   }
-  :where([data-dw-look="line"]) .dw-dots > .dw-dots-plain {
-    display: inline;
-  }
-  .dw-dots > path {
+  /* It waits on the outline. Only a change moves it, so a page that opens with choices is quiet. */
+  .dw-dots > .dw-dots-ring {
+    visibility: hidden;
+    scale: 1;
+    opacity: 1;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.75;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-dasharray: 0 1;
+    transition: none;
   }
-  [data-checked] > .dw-dots > :not([data-dash]),
-  [data-indeterminate] > .dw-dots > :is([data-middle], [data-dash]) {
-    scale: 1;
+  [data-checked] > .dw-dots > .dw-dots-ring {
+    visibility: visible;
+    scale: 1.75;
+    opacity: 0;
+    stroke-width: 1;
+    transition:
+      visibility 0s,
+      scale var(--dw-move-burst),
+      opacity var(--dw-move-burst),
+      stroke-width var(--dw-move-burst);
   }
 
-  :where([data-dw-look]) {
+  :where([data-dw]) {
     background: var(--dw-ground);
     color: var(--dw-ink);
     font-family: var(--dw-font);

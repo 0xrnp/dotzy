@@ -33,11 +33,11 @@
     border-radius: var(--dw-radius);
   }
   .dw-steps li[data-state="done"] .dw-steps-node {
-    border-color: var(--dw-ink);
-    background: var(--dw-accent);
+    border-color: var(--dw-steps-color, var(--dw-done, var(--dw-ink)));
+    background: var(--dw-steps-color, var(--dw-done, var(--dw-accent)));
   }
   .dw-steps li[data-state="running"] .dw-steps-node {
-    border-color: var(--dw-ink);
+    border-color: var(--dw-steps-color, var(--dw-busy, var(--dw-ink)));
   }
   .dw-steps li[data-state="failed"] .dw-steps-node {
     border-color: var(--dw-hot);

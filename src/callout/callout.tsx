@@ -27,7 +27,8 @@ const SIGNAL_LABELS: Partial<Record<Signal, string>> = {
   down: 'Failed',
   open: 'Not connected',
 }
-const WIRE = { taper: false, swell: 0.5, sag: 5, gap: 7, every: 60 } as const
+// Still, because nobody can read beside something that sways.
+const WIRE = { taper: false, swell: 0.5, sag: 5, gap: 7, every: 60, still: true } as const
 
 export function Callout({
   title,

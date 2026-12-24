@@ -1,6 +1,6 @@
 import { ContextMenu as Base } from '@base-ui/react/context-menu'
 import { type ComponentProps, type KeyboardEvent, type ReactNode, useRef } from 'react'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import type { MenuItem } from '../menu'
 import { menuItems } from '../menu/items'
 import '../menu/menu.css'
@@ -31,7 +31,7 @@ export function ContextMenu({
   onKeyDown,
   ...rest
 }: ContextMenuProps) {
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   const origin = useRef<HTMLElement | null>(null)
 
   // Not every platform turns these keys into a `contextmenu` event, so it is sent from here.

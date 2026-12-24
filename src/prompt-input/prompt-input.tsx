@@ -83,7 +83,7 @@ export interface PromptInputProps
   labels?: Partial<PromptInputLabels> | undefined
 }
 
-const WIRE = { taper: false, swell: 0.5, sag: 5, gap: 7, every: 70 } as const
+const WIRE = { taper: false, swell: 0.5, sag: 5, gap: 7, every: 70, still: true } as const
 const SMALL_WIRE = { taper: false, swell: 0.3, sag: 3, gap: 4, every: 30, glow: 8 } as const
 const UPLOADS: Record<NonNullable<PromptAttachment['state']>, Signal> = {
   uploading: 'busy',
@@ -193,7 +193,7 @@ export function PromptInput({
           : over
             ? 'live'
             : focused
-              ? 'done'
+              ? 'lit'
               : 'idle'
 
   const focusText = () => root.current?.querySelector('textarea')?.focus()

@@ -76,7 +76,7 @@ export function Tabs({
           </BaseTabs.Tab>
         ))}
         <BaseTabs.Indicator className="dw-tabs-indicator">
-          <Wire className="dw-tabs-wire" signal="done" />
+          <Wire className="dw-tabs-wire" signal="lit" />
         </BaseTabs.Indicator>
       </BaseTabs.List>
       {items.map((item) => (

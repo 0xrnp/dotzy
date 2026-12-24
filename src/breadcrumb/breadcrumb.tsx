@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
 import { Icon } from '../look/icon'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
 import '../menu/menu.css'
 import './breadcrumb.css'
@@ -33,7 +33,7 @@ const JOIN = { strands: 1, taper: false, swell: 0, glow: 0, sparks: 0 } as const
 function Join() {
   return (
     <span className="dw-breadcrumb-join" aria-hidden="true">
-      <Wire signal="done" options={JOIN} />
+      <Wire signal="lit" options={JOIN} />
     </span>
   )
 }
@@ -81,7 +81,7 @@ export function Breadcrumb({
   className,
   ...rest
 }: BreadcrumbProps) {
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   const { nav, ruler, folded } = useFolded()
   const hidden = items.slice(1, 1 + folded)
   const shown = [...items.slice(0, 1), ...items.slice(1 + folded)]

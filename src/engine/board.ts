@@ -1,11 +1,13 @@
 import { makeTrack, type Track } from './geometry'
 import type { Painter } from './painters/shared'
+import { stipple } from './painters/stipple'
 import { type Palette, readPalette } from './palette'
 import type { Motion, Wire } from './wire'
 
 export interface BoardOptions {
   wires: readonly Wire[]
-  painter: Painter
+  /** Dots, unless you draw it yourself. */
+  painter?: Painter | undefined
   motion: Motion
   /** One track per wire, for a canvas of this size. Defaults to a straight line. */
   tracks?: ((width: number, height: number) => readonly Track[]) | undefined
@@ -129,7 +131,8 @@ export class Board {
     ctx.setTransform(1, 0, 0, 1, 0, 0)
     ctx.clearRect(0, 0, width, height)
     ctx.setTransform(scale, 0, 0, scale, 0, 0)
-    for (const wire of this.#options.wires) this.#options.painter(ctx, wire, this.#palette)
+    const { wires, painter = stipple } = this.#options
+    for (const wire of wires) painter(ctx, wire, this.#palette)
     ctx.globalAlpha = 1
   }
 }

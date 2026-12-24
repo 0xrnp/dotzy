@@ -61,7 +61,7 @@
     transform-origin: 0 0;
     transition: background-color var(--dw-move-settle);
   }
-  .dw-diagram-head[data-signal="done"]:not([data-past]) {
+  .dw-diagram-head[data-signal="lit"]:not([data-past]) {
     background: var(--dw-accent);
   }
   .dw-diagram-head[data-signal="failed"] {

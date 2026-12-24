@@ -1,7 +1,7 @@
 import { Button as BaseButton } from '@base-ui/react/button'
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react'
 import type { Signal } from '../engine/signal'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
 import '../button/button.css'
 import './hold-button.css'
@@ -71,7 +71,7 @@ export function HoldButton({
   onBlur,
   ...rest
 }: HoldButtonProps) {
-  const still = useLook().motion === 'off'
+  const still = useDotwork().motion === 'off'
   const [phase, setPhase] = useState<Phase>('idle')
   const [share, setShare] = useState(0)
   const [touched, setTouched] = useState(false)

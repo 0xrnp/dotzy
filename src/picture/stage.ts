@@ -1,6 +1,5 @@
 import { Board } from '../engine/board'
 import { makeTrack, type Point, spotAt, type Track } from '../engine/geometry'
-import type { Painter } from '../engine/painters/shared'
 import { type Motion, Wire, type WireOptions } from '../engine/wire'
 import { between, type Size, swing } from './geometry'
 import type { LinkLook } from './marks'
@@ -145,12 +144,11 @@ export class Stage {
   #available = 0
   #request = 0
 
-  constructor(parts: StageParts, painter: Painter, motion: Motion) {
+  constructor(parts: StageParts, motion: Motion) {
     this.#parts = parts
     this.#motion = motion
     this.#board = new Board(parts.canvas, {
       wires: [],
-      painter,
       motion,
       tracks: () => [...this.#lines.values()].map(({ wire }) => wire.track ?? NOTHING),
       onStep: (dt, now) => this.#move(dt, now),
@@ -158,9 +156,9 @@ export class Stage {
     this.#room.observe(parts.view)
   }
 
-  look(painter: Painter, motion: Motion): void {
+  setMotion(motion: Motion): void {
     this.#motion = motion
-    this.#board.update({ painter, motion })
+    this.#board.update({ motion })
   }
 
   refresh(revision: string): void {
@@ -273,7 +271,7 @@ export class Stage {
     )
       return
     // The light starts again, also on a wire that is still lit from an earlier step.
-    if (shown && (shown.turn !== look.turn || (shown.past && look.signal === 'done' && !look.past)))
+    if (shown && (shown.turn !== look.turn || (shown.past && look.signal === 'lit' && !look.past)))
       wire.jump({ lit: 0, snap: 0, bright: 1 })
     wire.rate = 1 / RUN
     wire.show(look.signal, look.value)

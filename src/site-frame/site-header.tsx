@@ -141,7 +141,7 @@ export function SiteHeader({
                             <>
                               {label}
                               {href === current ? (
-                                <Wire className="dw-site-wire" signal="done" />
+                                <Wire className="dw-site-wire" signal="lit" />
                               ) : null}
                             </>
                           ),

@@ -1,14 +1,13 @@
 import { Board } from '../engine/board'
 import { curve, type Point, type Track } from '../engine/geometry'
-import type { Painter } from '../engine/painters/shared'
 import type { Signal } from '../engine/signal'
 import { type Motion, type Tone, Wire, type WireOptions } from '../engine/wire'
 import { clip, type Dots, dash, fineTrack, pointAt, runs, shareAt, smooth, thinTo } from './shape'
 
 export interface PlotStyle {
   strands: WireOptions['strands']
-  /** Its colour while nothing is wrong with it. */
-  tone: Tone
+  /** Its own colour. The first line has none, and takes the colour of what it says. */
+  color?: Tone | undefined
   /** Lengths of a dash, the space after it, and so on, in pixels. */
   dash?: readonly number[]
 }
@@ -38,7 +37,6 @@ export interface PlotFrame {
 }
 
 export interface PlotOptions {
-  painter: Painter
   motion: Motion
   /** Room around the plot on the canvas, so that strands and light are not cut off. */
   pad: number
@@ -111,7 +109,6 @@ export class LinePlot {
     this.#options = options
     this.#board = new Board(canvas, {
       wires: this.#wires,
-      painter: options.painter,
       motion: options.motion,
       tracks: (width, height) => {
         this.#size = [width, height]
@@ -121,8 +118,8 @@ export class LinePlot {
     })
   }
 
-  look(painter: Painter, motion: Motion, revision: string): void {
-    this.#board.update({ painter, motion })
+  adapt(motion: Motion, revision: string): void {
+    this.#board.update({ motion })
     this.#board.refresh(revision)
   }
 
@@ -190,19 +187,18 @@ export class LinePlot {
     this.#light = at
     for (const { line, wires, lead } of this.#moving) {
       for (const wire of wires) this.#show(wire, line)
-      lead?.show(line.signal)
+      if (!lead) continue
+      lead.color = line.style.color
+      lead.show(line.signal)
     }
     this.#board.wake()
   }
 
-  #show(wire: Wire, line: PlotLine): void {
-    this.#say(wire, line)
-    if (wire.tone === 'accent') wire.tone = line.style.tone
-  }
-
-  #say(wire: Wire, { signal }: PlotLine): void {
+  #show(wire: Wire, { signal, style }: PlotLine): void {
+    wire.color = style.color
+    wire.options.still = signal === 'strained'
     // A line keeps its shape when it fails, because a drooping line would show values that never
-    // were. The lead to its label is what breaks.
+    // were, and so would one that keeps swaying. The lead to its label is what breaks.
     if (signal === 'failed') wire.show('down')
     else if (signal === 'busy' || !wire.track) wire.show(signal)
     // Fully lit, so that the data stands out. A live one is not, or its traffic could not be seen.
@@ -277,7 +273,6 @@ export class LinePlot {
         swell: 0,
         sag: 0,
         gap: 0,
-        base: style.tone === 'accent' ? 'ink' : style.tone,
         // Every dash would have a light of its own.
         ...(style.dash ? { glow: 0 } : {}),
       }
@@ -301,6 +296,7 @@ export class LinePlot {
       else {
         if (!moving.lead) {
           moving.lead = new Wire({ strands: 1, weight, swell: 0, sag: 6, gap: 4, every: 24 })
+          moving.lead.color = style.color
           moving.lead.show(line.signal)
           moving.lead.jump()
         }

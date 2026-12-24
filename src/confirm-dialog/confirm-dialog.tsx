@@ -2,7 +2,7 @@ import { AlertDialog as Base } from '@base-ui/react/alert-dialog'
 import { type ComponentProps, type ReactElement, type ReactNode, useRef } from 'react'
 import { Button } from '../button'
 import { HoldButton } from '../hold-button'
-import { useLook } from '../look/provider'
+import { useDotwork } from '../look/provider'
 import '../dialog/dialog.css'
 import './confirm-dialog.css'
 
@@ -54,7 +54,7 @@ export function ConfirmDialog({
   children,
   ...rest
 }: ConfirmDialogProps) {
-  const { portal } = useLook()
+  const { portal } = useDotwork()
   const actions = useRef<Base.Root.Actions>(null)
   const cancel = useRef<HTMLButtonElement>(null)
   const footer = useRef<HTMLDivElement>(null)

@@ -28,7 +28,7 @@ export interface PasswordFieldProps
   disabled?: boolean | undefined
 }
 
-const WIRE = { sag: 4, every: 70 } as const
+const WIRE = { sag: 4, every: 70, still: true } as const
 const LEVELS = ['weak', 'fair', 'good', 'strong'] as const
 
 export function PasswordField({
@@ -124,7 +124,7 @@ export function PasswordField({
         className="dw-field-wire"
         // Lit while the field has the focus. Then how far it is lit says how strong the password is,
         // and never not at all.
-        signal={message ? 'strained' : focused && rated === undefined ? 'done' : 'idle'}
+        signal={message ? 'strained' : focused && rated === undefined ? 'lit' : 'idle'}
         value={
           message && focused
             ? 1

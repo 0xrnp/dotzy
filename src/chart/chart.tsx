@@ -8,9 +8,10 @@ import {
   useRef,
 } from 'react'
 import type { Signal } from '../engine/signal'
+import type { Tone } from '../engine/wire'
 import { Wire } from '../wire'
 import { Inspector } from './inspector'
-import { markOf, SIGNAL_LABELS, styleOf } from './marks'
+import { markOf, SIGNAL_LABELS, styleOf, toneOf } from './marks'
 import {
   type ChartKind,
   type ChartModel,
@@ -89,7 +90,12 @@ const Bars = memo(function Bars({ model, height }: { model: ChartModel; height: 
             height: Math.abs(y - zero),
           }}
         >
-          <div className="dw-chart-mark" data-mark={markOf(k)} data-signal={series.signal} />
+          <div
+            className="dw-chart-mark"
+            data-mark={markOf(k)}
+            data-signal={series.signal}
+            style={toneOf(series.color)}
+          />
         </div>
       )
     }),
@@ -138,7 +144,8 @@ const swatchOf = (signal: Signal = 'idle'): Signal =>
   signal === 'strained' || signal === 'failed' || signal === 'down' ? signal : 'idle'
 
 /** A short piece of a line, for the names above a plot. */
-function Swatch({ index, signal }: { index: number; signal: Signal }) {
+function Swatch(props: { index: number; signal: Signal; color: Tone | undefined }) {
+  const { index, signal, color } = props
   const canvas = useRef<HTMLCanvasElement>(null)
   const frame = useMemo<PlotFrame>(
     () => ({
@@ -152,11 +159,11 @@ function Swatch({ index, signal }: { index: number; signal: Signal }) {
             [1, 0.5],
           ],
           signal,
-          style: styleOf(index),
+          style: styleOf(index, color),
         },
       ],
     }),
-    [index, signal],
+    [index, signal, color],
   )
   usePlot(canvas, frame, { pad: 3, weight: WEIGHT })
   return (
@@ -239,7 +246,7 @@ export function Chart<Row extends object>({
             [1, y],
           ],
           signal: 'busy',
-          style: styleOf(i),
+          style: styleOf(i, one.color),
           lead: ends ? labelYs[i] : undefined,
           area: () => areas.current.get(one.key),
         }
@@ -257,7 +264,7 @@ export function Chart<Row extends object>({
           xs: model.xs,
           points,
           signal: loading ? 'busy' : (one.signal ?? 'idle'),
-          style: styleOf(i),
+          style: styleOf(i, one.color),
           lead: ends ? labelYs[i] : undefined,
           area: () => areas.current.get(one.key),
         }),
@@ -313,9 +320,14 @@ export function Chart<Row extends object>({
                   className="dw-chart-mark dw-chart-swatch"
                   data-mark={markOf(i)}
                   data-signal={column.series.signal}
+                  style={toneOf(column.series.color)}
                 />
               ) : (
-                <Swatch index={i} signal={swatchOf(column.series.signal)} />
+                <Swatch
+                  index={i}
+                  signal={swatchOf(column.series.signal)}
+                  color={column.series.color}
+                />
               )}
               {name(column)}
             </li>
@@ -355,6 +367,7 @@ export function Chart<Row extends object>({
                   className="dw-chart-area dw-fill"
                   data-mark={markOf(i)}
                   data-signal={one.signal}
+                  style={toneOf(one.color)}
                 />
               ))
             : null}

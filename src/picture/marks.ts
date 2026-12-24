@@ -58,9 +58,9 @@ export interface LinkLook {
 export function linkLook(mark: GraphMark | undefined, oneWay = false): LinkLook {
   switch (mark) {
     case 'active':
-      return { signal: 'done', strands: 3 }
+      return { signal: 'lit', strands: 3 }
     case 'done':
-      return { signal: 'done', strands: 3, past: true }
+      return { signal: 'lit', strands: 3, past: true }
     case 'wrong':
       return { signal: 'failed', strands: 3 }
     case 'muted':

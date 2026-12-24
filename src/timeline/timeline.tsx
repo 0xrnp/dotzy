@@ -1,11 +1,14 @@
 import {
   type ComponentPropsWithoutRef,
+  type CSSProperties,
   type ReactNode,
   useEffect,
   useState,
   useSyncExternalStore,
 } from 'react'
+import { cssColor } from '../engine/palette'
 import type { Signal } from '../engine/signal'
+import type { Tone } from '../engine/wire'
 import { Wire } from '../wire'
 import './timeline.css'
 
@@ -16,6 +19,8 @@ export interface TimelineItem {
   time?: Date | number | string | undefined
   /** How it went. Without it, what has happened is lit and what has not is not. */
   signal?: Signal | undefined
+  /** Its own colour: one of the theme, such as `good`, or any CSS colour. */
+  color?: Tone | undefined
   content?: ReactNode
 }
 
@@ -137,16 +142,25 @@ export function Timeline({
         const from = whenOf(early)
         const span = whenOf(late) - from
         const share = span > 0 ? Math.min(1, Math.max(0, (now - from) / span)) : from > now ? 0 : 1
-        const signal = read[early]?.item.signal
+        const { signal, color } = read[early]?.item ?? {}
         return (
           <li key={item.id} data-signal={item.signal} data-ahead={ahead || undefined}>
-            <span className="dw-timeline-rail" aria-hidden="true">
+            <span
+              className="dw-timeline-rail"
+              aria-hidden="true"
+              style={
+                item.color
+                  ? ({ '--dw-timeline-color': cssColor(item.color) } as CSSProperties)
+                  : undefined
+              }
+            >
               <span className="dw-timeline-node" />
               {i < read.length - 1 ? (
                 <span className="dw-timeline-link">
                   <Wire
                     signal={signal ?? 'idle'}
                     value={signal ? undefined : share}
+                    color={color}
                     options={WIRE}
                   />
                 </span>

@@ -14,7 +14,7 @@
     container: dw-article dw-notes / inline-size;
   }
   /* For marks and figures that are outside an article. */
-  :where([data-dw-look]) {
+  :where([data-dw]) {
     counter-reset: dw-aside dw-figure dw-equation;
   }
   /* Not on the container itself: what it counts would stay outside its containment. */

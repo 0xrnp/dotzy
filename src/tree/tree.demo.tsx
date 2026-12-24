@@ -18,7 +18,10 @@ const project: TreeItem[] = [
           {
             id: 'src/engine/painters',
             label: 'painters',
-            children: [file('src/engine/painters/line.ts'), file('src/engine/painters/stipple.ts')],
+            children: [
+              file('src/engine/painters/shared.ts'),
+              file('src/engine/painters/stipple.ts'),
+            ],
           },
           file('src/engine/board.ts'),
           file('src/engine/wire.ts'),

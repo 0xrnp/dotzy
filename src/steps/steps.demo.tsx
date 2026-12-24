@@ -42,7 +42,7 @@ function StepsDemo() {
   return (
     <div style={{ width: '100%', minWidth: 0 }}>
       <Sentence style={{ marginBottom: 20 }}>{said}</Sentence>
-      <Steps label="release of version 42" items={items} />
+      <Steps label="release of version 42" items={items} color="good" />
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, marginTop: 16 }}>
         <Button run={release()} disabled={running} busyLabel="releasing" doneLabel="release again">
           release
@@ -65,7 +65,7 @@ export default {
   title: 'Steps',
   order: 33,
   wide: true,
-  note: 'The wire after a step shows what passed on. It turns vertical when there is no room.',
-  code: "<Steps label=\"release\" items={[{ id: 'build', label: 'build', state: 'running' }]} />",
+  note: 'The wire after a step shows what passed on. It turns vertical when there is no room. Green here, because `color` says so.',
+  code: "<Steps label=\"release\" color=\"good\" items={[{ id: 'build', label: 'build', state: 'running' }]} />",
   Demo: StepsDemo,
 } satisfies Demo

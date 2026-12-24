@@ -1,5 +1,6 @@
 import type { Point } from '../engine/geometry'
 import type { Signal } from '../engine/signal'
+import type { Tone } from '../engine/wire'
 import {
   type ChartX,
   dateFormat,
@@ -19,6 +20,8 @@ export interface ChartSeries {
   key: string
   label: string
   signal?: Signal | undefined
+  /** Its own colour: one of the theme, such as `good`, or any CSS colour. */
+  color?: Tone | undefined
 }
 
 export interface ChartThreshold {
