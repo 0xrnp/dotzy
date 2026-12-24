@@ -1,0 +1,129 @@
+@layer wirework {
+  .ww-tree {
+    width: 100%;
+    min-width: 0;
+  }
+  .ww-tree-row {
+    display: flex;
+    min-height: 36px;
+    /* Rows out of sight cost no layout or paint. The browser remembers their real height. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 36px;
+    border-radius: var(--ww-radius);
+    outline: 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .ww-tree-row:hover {
+    background: var(--ww-raised);
+  }
+  .ww-tree-row:focus-visible {
+    outline: 2px solid var(--ww-accent);
+    outline-offset: -2px;
+  }
+  .ww-tree-row[aria-selected="true"] {
+    background: var(--ww-raised);
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-tree-row[aria-disabled] {
+    color: var(--ww-faint);
+    cursor: not-allowed;
+  }
+
+  /*
+   * The joining wires are one strand filled the way the look fills. A <Wire> in every row took
+   * 1.4 seconds to open 2000 of them, so a <Wire> is only where there is something to say.
+   */
+  .ww-tree-rails {
+    display: flex;
+    flex: none;
+  }
+  .ww-tree-rails > span {
+    position: relative;
+    width: 24px;
+  }
+  .ww-tree-rails > span::before,
+  .ww-tree-rails > span::after,
+  .ww-tree-across {
+    position: absolute;
+    left: 11px;
+    width: 2px;
+    background: var(--ww-faint);
+    mask: var(--ww-fill);
+    mask-position: -1px 0;
+  }
+  .ww-tree-rails > span::before {
+    content: "";
+    top: 0;
+    height: 18px;
+  }
+  .ww-tree-rails > span::after {
+    content: "";
+    top: 18px;
+    bottom: 0;
+  }
+  .ww-tree-across {
+    top: 17px;
+    width: 14px;
+    height: 2px;
+    mask-position: 0 -1px;
+  }
+  .ww-tree-rails > [data-up="lit"]::before,
+  .ww-tree-rails > [data-down="lit"]::after,
+  [data-across="lit"] > .ww-tree-across {
+    background: var(--ww-accent);
+  }
+  .ww-tree-rails > [data-up="none"]::before,
+  .ww-tree-rails > [data-down="none"]::after,
+  [data-across="none"] > .ww-tree-across {
+    content: none;
+    display: none;
+  }
+  /* A row without anything to open is joined all the way to its label. */
+  .ww-tree-row:not([aria-expanded]) .ww-tree-across {
+    width: 30px;
+  }
+
+  .ww-tree-toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 36px;
+    font-size: 1.25em;
+    line-height: 1;
+    transition: transform var(--ww-move-snap);
+  }
+  .ww-tree-toggle[data-open="true"] {
+    transform: rotate(90deg);
+  }
+  .ww-tree-label {
+    min-width: 0;
+    padding: 6px 12px 6px 6px;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+  }
+  .ww-tree-wire {
+    flex: none;
+    width: 52px;
+    height: 36px;
+    margin-left: -13px;
+  }
+  .ww-tree-row[data-kind="loading"] {
+    color: var(--ww-quiet);
+    cursor: progress;
+  }
+  .ww-tree-row[data-kind="failed"] {
+    color: var(--ww-hot);
+  }
+  .ww-tree-empty {
+    margin: 0;
+    color: var(--ww-quiet);
+  }
+  @media (forced-colors: active) {
+    .ww-tree-row[aria-selected="true"] {
+      outline: 1px solid;
+      outline-offset: -1px;
+    }
+  }
+}
