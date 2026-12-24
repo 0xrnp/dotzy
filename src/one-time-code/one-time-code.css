@@ -1,0 +1,51 @@
+@layer wirework {
+  .ww-code {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+  .ww-code-body {
+    width: fit-content;
+    max-width: 100%;
+  }
+  .ww-code-boxes {
+    display: flex;
+    gap: 6px;
+    padding-top: 4px;
+  }
+  .ww-code-box {
+    box-sizing: border-box;
+    flex: 0 1 44px;
+    width: 44px;
+    min-width: 24px;
+    height: var(--ww-control);
+    padding: 0;
+    border: 1px solid var(--ww-line);
+    border-radius: var(--ww-radius);
+    background: none;
+    color: var(--ww-ink);
+    font: inherit;
+    font-size: 1.25em;
+    font-variation-settings: inherit;
+    text-align: center;
+  }
+  .ww-code-box:focus {
+    border-color: var(--ww-ink);
+    outline: 2px solid var(--ww-ink);
+    outline-offset: 0;
+  }
+  .ww-code-box[data-invalid] {
+    border-color: var(--ww-strain);
+  }
+  .ww-code-box:disabled {
+    color: var(--ww-quiet);
+    cursor: not-allowed;
+  }
+  .ww-code-body > .ww-code-wire {
+    height: 16px;
+  }
+  .ww-code[data-disabled] .ww-code-wire {
+    opacity: 0.45;
+  }
+}
