@@ -1,0 +1,111 @@
+@layer wirework {
+  .ww-steps {
+    width: 100%;
+    min-width: 0;
+  }
+  .ww-steps > ol {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ww-steps li {
+    display: grid;
+    grid-template-rows: 22px auto;
+    align-content: start;
+    gap: 6px;
+    min-width: 0;
+  }
+  .ww-steps-rail {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .ww-steps-node {
+    flex: none;
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    margin: 0 6px;
+    border: 2px solid var(--ww-faint);
+    border-radius: var(--ww-radius);
+  }
+  [data-state="done"] .ww-steps-node {
+    border-color: var(--ww-ink);
+    background: var(--ww-ink);
+  }
+  [data-state="running"] .ww-steps-node {
+    border-color: var(--ww-ink);
+  }
+  [data-state="failed"] .ww-steps-node {
+    border-color: var(--ww-hot);
+    background: var(--ww-hot);
+  }
+  [data-state="skipped"] .ww-steps-node {
+    border-style: dotted;
+  }
+  .ww-steps-link {
+    position: relative;
+    flex: 1;
+    align-self: stretch;
+    container-type: size;
+  }
+  .ww-steps-link > .ww-wire {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 22px;
+  }
+  .ww-steps-text {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    padding: 0 12px 0 6px;
+    overflow-wrap: anywhere;
+  }
+  .ww-steps-label {
+    font-weight: var(--ww-weight-strong);
+  }
+  [data-state="waiting"] .ww-steps-label,
+  [data-state="skipped"] .ww-steps-label {
+    color: var(--ww-quiet);
+  }
+  .ww-steps-state,
+  .ww-steps-note {
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+  }
+  [data-state="failed"] .ww-steps-state {
+    color: var(--ww-hot);
+  }
+
+  .ww-steps > ol[data-direction="vertical"] {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+  }
+  [data-direction="vertical"] li {
+    grid-template-rows: auto;
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+  [data-direction="vertical"] .ww-steps-rail {
+    flex-direction: column;
+  }
+  [data-direction="vertical"] .ww-steps-node {
+    margin: 5px 0 3px;
+  }
+  [data-direction="vertical"] .ww-steps-link {
+    width: 22px;
+    min-height: 22px;
+  }
+  /* A wire is drawn left to right, so a vertical one is turned. */
+  [data-direction="vertical"] .ww-steps-link > .ww-wire {
+    width: 100cqh;
+    transform-origin: 0 0;
+    transform: translateX(22px) rotate(90deg);
+  }
+  [data-direction="vertical"] .ww-steps-text {
+    padding: 0 0 14px 4px;
+  }
+}
