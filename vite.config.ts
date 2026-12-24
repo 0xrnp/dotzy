@@ -10,7 +10,7 @@ export default defineConfig({
       cssFileName: 'styles',
     },
     rolldownOptions: {
-      external: [/^react($|\/)/, /^react-dom($|\/)/, /^@base-ui\//],
+      external: [/^react($|\/)/, /^react-dom($|\/)/, /^@base-ui\//, /^@daypicker\//],
       output: { banner: "'use client'" },
     },
     minify: false,

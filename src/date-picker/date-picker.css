@@ -1,0 +1,189 @@
+@layer wirework {
+  .ww-date {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: min(260px, 100%);
+    min-width: 0;
+  }
+  .ww-date-label {
+    color: var(--ww-quiet);
+  }
+  .ww-date[data-disabled] .ww-date-label {
+    color: var(--ww-faint);
+  }
+  .ww-date-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .ww-date-trigger {
+    min-width: 0;
+    min-height: var(--ww-control);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ww-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .ww-date-trigger [data-empty] {
+    color: var(--ww-quiet);
+  }
+  .ww-date-trigger:disabled {
+    cursor: not-allowed;
+  }
+  .ww-date-trigger:disabled span {
+    color: var(--ww-faint);
+  }
+  .ww-date-clear {
+    min-width: 24px;
+    min-height: 32px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--ww-quiet);
+    font: inherit;
+    font-variation-settings: inherit;
+    font-size: 0.85em;
+    cursor: pointer;
+  }
+  .ww-date-trigger:focus-visible,
+  .ww-date-clear:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: 2px;
+  }
+  .ww-date-wire {
+    grid-column: 1 / -1;
+    height: 12px;
+    margin-top: -4px;
+  }
+  .ww-date-positioner {
+    z-index: 30;
+    max-width: var(--available-width);
+    max-height: var(--available-height);
+    overflow: auto;
+  }
+  .ww-date-popup {
+    padding: 8px;
+    border: 1px solid var(--ww-line);
+    border-radius: var(--ww-radius);
+    background: var(--ww-raised);
+    color: var(--ww-ink);
+    outline: 0;
+    transition: opacity 0.18s;
+  }
+  .ww-date-popup[data-starting-style],
+  .ww-date-popup[data-ending-style] {
+    opacity: 0;
+  }
+
+  .ww-date-calendar {
+    --ww-date-cell: 36px;
+    width: calc(var(--ww-date-cell) * 7);
+  }
+  .ww-date-month {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+  .ww-date-caption {
+    text-align: center;
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-date-previous,
+  .ww-date-next {
+    display: grid;
+    place-items: center;
+    width: var(--ww-date-cell);
+    height: var(--ww-date-cell);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ww-radius);
+    background: none;
+    color: var(--ww-ink);
+    cursor: pointer;
+  }
+  .ww-date-previous[aria-disabled="true"],
+  .ww-date-next[aria-disabled="true"] {
+    color: var(--ww-faint);
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .ww-date-chevron {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+  .ww-date-grid {
+    grid-column: 1 / -1;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  .ww-date-weekday {
+    height: 28px;
+    padding: 0;
+    color: var(--ww-quiet);
+    font-size: 0.8em;
+    font-weight: normal;
+  }
+  .ww-date-day {
+    width: var(--ww-date-cell);
+    height: var(--ww-date-cell);
+    padding: 1px;
+    text-align: center;
+  }
+  .ww-date-button {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--ww-radius);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-variation-settings: inherit;
+    font-size: 0.9em;
+    cursor: pointer;
+  }
+  .ww-date-button:where(:hover:not(:disabled)) {
+    border-color: var(--ww-faint);
+  }
+  .ww-date-today .ww-date-button {
+    border-color: var(--ww-quiet);
+    font-weight: var(--ww-weight-strong);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ww-date-selected .ww-date-button {
+    background: var(--ww-ink);
+    color: var(--ww-ground);
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-date-disabled .ww-date-button {
+    color: var(--ww-faint);
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+  .ww-date-selected:where(.ww-date-disabled) .ww-date-button {
+    background: var(--ww-line);
+    color: var(--ww-quiet);
+  }
+  .ww-date-hidden {
+    visibility: hidden;
+  }
+  .ww-date-previous:focus-visible,
+  .ww-date-next:focus-visible,
+  .ww-date-button:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: 1px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ww-date-popup {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,210 @@
+import { Popover } from '@base-ui/react/popover'
+import { DayPicker, type Matcher } from '@daypicker/react'
+import { type ComponentProps, type ReactNode, useId, useMemo, useRef, useState } from 'react'
+import { useLook } from '../look/provider'
+import { Wire } from '../wire'
+import { intlFor, toIsoDay, toLocalDay } from './dates'
+import './date-picker.css'
+
+export interface DatePickerProps
+  extends Omit<
+    ComponentProps<'button'>,
+    'className' | 'children' | 'value' | 'defaultValue' | 'name' | 'type'
+  > {
+  label: ReactNode
+  /** A calendar day in local time. The time of day is ignored. */
+  value?: Date | null | undefined
+  defaultValue?: Date | null | undefined
+  /** Gets local midnight of the chosen day, or null when cleared. */
+  onValueChange?: ((value: Date | null) => void) | undefined
+  min?: Date | undefined
+  max?: Date | undefined
+  disabledDates?: readonly Date[] | ((date: Date) => boolean) | undefined
+  /** A language tag such as "en-IN". Defaults to the visitor's. */
+  locale?: string | undefined
+  clearable?: boolean | undefined
+  /** Submits the day as YYYY-MM-DD under this name. */
+  name?: string | undefined
+  className?: string | undefined
+  placeholder?: string | undefined
+  clearLabel?: string | undefined
+  previousMonthLabel?: string | undefined
+  nextMonthLabel?: string | undefined
+  todayLabel?: string | undefined
+  selectedLabel?: string | undefined
+}
+
+const WIRE = { taper: false, swell: 0.4, sag: 4, gap: 7 } as const
+
+const CLASSES = {
+  root: 'ww-date-calendar',
+  months: 'ww-date-months',
+  month: 'ww-date-month',
+  month_caption: 'ww-date-caption',
+  caption_label: 'ww-date-title',
+  button_previous: 'ww-date-previous',
+  button_next: 'ww-date-next',
+  chevron: 'ww-date-chevron',
+  month_grid: 'ww-date-grid',
+  weekdays: 'ww-date-weekdays',
+  weekday: 'ww-date-weekday',
+  weeks: 'ww-date-weeks',
+  week: 'ww-date-week',
+  day: 'ww-date-day',
+  day_button: 'ww-date-button',
+  today: 'ww-date-today',
+  selected: 'ww-date-selected',
+  disabled: 'ww-date-disabled',
+  hidden: 'ww-date-hidden',
+  outside: 'ww-date-outside',
+  focused: 'ww-date-focused',
+}
+
+export function DatePicker({
+  label,
+  value: valueProp,
+  defaultValue = null,
+  onValueChange,
+  min,
+  max,
+  disabledDates,
+  locale,
+  clearable = false,
+  disabled = false,
+  name,
+  form,
+  className,
+  placeholder = 'Pick a date',
+  clearLabel = 'Clear',
+  previousMonthLabel = 'Previous month',
+  nextMonthLabel = 'Next month',
+  todayLabel = 'Today',
+  selectedLabel = 'selected',
+  id: idProp,
+  ...rest
+}: DatePickerProps) {
+  const [valueState, setValueState] = useState(defaultValue)
+  const value = valueProp === undefined ? valueState : valueProp
+  const setValue = (next: Date | null) => {
+    if (valueProp === undefined) setValueState(next)
+    onValueChange?.(next)
+  }
+  const [open, setOpen] = useState(false)
+  const intl = useMemo(() => intlFor(locale), [locale])
+
+  const { portal } = useLook()
+
+  const generated = useId()
+  const id = idProp ?? `${generated}trigger`
+  const labelId = `${generated}label`
+  const valueId = `${generated}value`
+  const trigger = useRef<HTMLButtonElement>(null)
+  const popup = useRef<HTMLDivElement>(null)
+
+  const blocked: Matcher[] = []
+  if (min) blocked.push({ before: min })
+  if (max) blocked.push({ after: max })
+  if (typeof disabledDates === 'function') blocked.push(disabledDates)
+  else if (disabledDates) blocked.push([...disabledDates])
+
+  return (
+    <div
+      className={className ? `ww-date ${className}` : 'ww-date'}
+      data-disabled={disabled || undefined}
+    >
+      <label className="ww-date-label" id={labelId} htmlFor={id}>
+        {label}
+      </label>
+      <Popover.Root open={open} onOpenChange={(next) => setOpen(next)}>
+        <div className="ww-date-field">
+          <Popover.Trigger
+            {...rest}
+            ref={trigger}
+            id={id}
+            disabled={disabled}
+            aria-labelledby={`${labelId} ${valueId}`}
+            className="ww-date-trigger"
+          >
+            <span id={valueId} data-empty={value ? undefined : true}>
+              {value ? intl.medium(value) : placeholder}
+            </span>
+          </Popover.Trigger>
+          {clearable && value && !disabled ? (
+            <button
+              type="button"
+              className="ww-date-clear"
+              aria-labelledby={`${valueId}clear ${labelId}`}
+              onClick={() => {
+                setValue(null)
+                trigger.current?.focus()
+              }}
+            >
+              <span id={`${valueId}clear`}>{clearLabel}</span>
+            </button>
+          ) : null}
+          <Wire className="ww-date-wire" value={open ? 1 : 0} options={WIRE} />
+        </div>
+        <Popover.Portal container={portal}>
+          <Popover.Positioner className="ww-date-positioner" sideOffset={6} align="start">
+            <Popover.Popup
+              ref={popup}
+              className="ww-date-popup"
+              aria-labelledby={labelId}
+              initialFocus={() =>
+                popup.current?.querySelector<HTMLElement>('.ww-date-button[tabindex="0"]') ?? true
+              }
+            >
+              <DayPicker
+                mode="single"
+                required
+                selected={value ?? undefined}
+                onSelect={(date) => {
+                  setValue(toLocalDay(date))
+                  setOpen(false)
+                }}
+                {...(value ? { defaultMonth: value } : null)}
+                {...(min ? { startMonth: min } : null)}
+                {...(max ? { endMonth: max } : null)}
+                disabled={blocked}
+                classNames={CLASSES}
+                navLayout="around"
+                fixedWeeks
+                lang={intl.code}
+                {...(intl.direction ? { dir: intl.direction } : null)}
+                weekStartsOn={intl.weekStartsOn}
+                formatters={{
+                  formatCaption: intl.month,
+                  formatDay: intl.day,
+                  formatWeekdayName: intl.weekday,
+                }}
+                labels={{
+                  labelGrid: intl.month,
+                  labelWeekday: intl.longWeekday,
+                  labelPrevious: () => previousMonthLabel,
+                  labelNext: () => nextMonthLabel,
+                  labelDayButton: (date, modifiers) =>
+                    [
+                      modifiers.today ? todayLabel : null,
+                      intl.full(date),
+                      modifiers.selected ? selectedLabel : null,
+                    ]
+                      .filter(Boolean)
+                      .join(', '),
+                }}
+              />
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
+      </Popover.Root>
+      {name ? (
+        <input
+          type="hidden"
+          name={name}
+          form={form}
+          disabled={disabled}
+          value={value ? toIsoDay(value) : ''}
+        />
+      ) : null}
+    </div>
+  )
+}
