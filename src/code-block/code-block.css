@@ -1,0 +1,97 @@
+@layer wirework {
+  .ww-snippet {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--ww-line);
+    border-radius: var(--ww-radius);
+  }
+  .ww-snippet-head {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 16px;
+    border-bottom: 1px solid var(--ww-line);
+    color: var(--ww-quiet);
+  }
+  .ww-snippet-head > .ww-button {
+    flex: none;
+    margin: 0 0 4px;
+  }
+  .ww-snippet-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ww-snippet pre {
+    overflow-x: auto;
+    margin: 0;
+    padding: 12px 0;
+    color: var(--ww-ink);
+    font-family: var(--ww-font-code);
+    font-size: 0.9em;
+    line-height: 1.65;
+    tab-size: 2;
+  }
+  .ww-snippet pre:focus-visible {
+    outline: 2px solid var(--ww-accent);
+    outline-offset: -2px;
+  }
+  .ww-snippet code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    font: inherit;
+  }
+  /* As wide as the longest line, so a mark reaches the end when the code is scrolled. */
+  .ww-snippet-line {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+    padding-inline: 16px;
+    border-left: 3px solid transparent;
+    background: none;
+    color: inherit;
+    text-decoration: none;
+  }
+  .ww-snippet-line[data-sign]::before,
+  .ww-snippet-line[data-number]::before {
+    display: inline-block;
+    margin-right: 2ch;
+    color: var(--ww-quiet);
+    text-align: end;
+    white-space: pre;
+  }
+  .ww-snippet-line[data-number]::before {
+    content: attr(data-number);
+    min-width: calc(var(--ww-snippet-digits) * 1ch);
+  }
+  .ww-snippet-line[data-sign]::before {
+    content: attr(data-sign);
+    margin-right: 1ch;
+  }
+  .ww-snippet-line[data-number][data-sign]::before {
+    content: attr(data-number) "  " attr(data-sign);
+    min-width: calc((var(--ww-snippet-digits) + 3) * 1ch);
+  }
+  .ww-snippet-line[data-marked] {
+    border-color: var(--ww-accent);
+    background: var(--ww-raised);
+  }
+  ins.ww-snippet-line {
+    background: color-mix(in srgb, var(--ww-good) 14%, transparent);
+  }
+  ins.ww-snippet-line::before {
+    color: var(--ww-good);
+    font-weight: 700;
+  }
+  /* Taken out, so it steps back. It is not damage, so it is not in the colour of it. */
+  del.ww-snippet-line,
+  del.ww-snippet-line [data-kind] {
+    color: var(--ww-quiet);
+    font-weight: inherit;
+  }
+
+  .ww-snippet [data-kind="comment"] {
+    font-style: italic;
+  }
+}
