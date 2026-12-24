@@ -32,18 +32,18 @@
     border: 2px solid var(--ww-faint);
     border-radius: var(--ww-radius);
   }
-  [data-state="done"] .ww-steps-node {
+  .ww-steps li[data-state="done"] .ww-steps-node {
     border-color: var(--ww-ink);
     background: var(--ww-accent);
   }
-  [data-state="running"] .ww-steps-node {
+  .ww-steps li[data-state="running"] .ww-steps-node {
     border-color: var(--ww-ink);
   }
-  [data-state="failed"] .ww-steps-node {
+  .ww-steps li[data-state="failed"] .ww-steps-node {
     border-color: var(--ww-hot);
     background: var(--ww-hot);
   }
-  [data-state="skipped"] .ww-steps-node {
+  .ww-steps li[data-state="skipped"] .ww-steps-node {
     border-style: dotted;
   }
   .ww-steps-link {
@@ -68,8 +68,8 @@
   .ww-steps-label {
     font-weight: var(--ww-weight-strong);
   }
-  [data-state="waiting"] .ww-steps-label,
-  [data-state="skipped"] .ww-steps-label {
+  .ww-steps li[data-state="waiting"] .ww-steps-label,
+  .ww-steps li[data-state="skipped"] .ww-steps-label {
     color: var(--ww-quiet);
   }
   .ww-steps-state,
@@ -77,7 +77,7 @@
     color: var(--ww-quiet);
     font-size: 0.875em;
   }
-  [data-state="failed"] .ww-steps-state {
+  .ww-steps li[data-state="failed"] .ww-steps-state {
     color: var(--ww-hot);
   }
 
@@ -85,27 +85,27 @@
     grid-auto-flow: row;
     grid-auto-columns: auto;
   }
-  [data-direction="vertical"] li {
+  .ww-steps ol[data-direction="vertical"] li {
     grid-template-rows: auto;
     grid-template-columns: 22px minmax(0, 1fr);
   }
-  [data-direction="vertical"] .ww-steps-rail {
+  .ww-steps ol[data-direction="vertical"] .ww-steps-rail {
     flex-direction: column;
   }
-  [data-direction="vertical"] .ww-steps-node {
+  .ww-steps ol[data-direction="vertical"] .ww-steps-node {
     margin: 5px 0 3px;
   }
-  [data-direction="vertical"] .ww-steps-link {
+  .ww-steps ol[data-direction="vertical"] .ww-steps-link {
     width: 22px;
     min-height: 22px;
   }
   /* A wire is drawn left to right, so a vertical one is turned. */
-  [data-direction="vertical"] .ww-steps-link > .ww-wire {
+  .ww-steps ol[data-direction="vertical"] .ww-steps-link > .ww-wire {
     width: 100cqh;
     transform-origin: 0 0;
     transform: translateX(22px) rotate(90deg);
   }
-  [data-direction="vertical"] .ww-steps-text {
+  .ww-steps ol[data-direction="vertical"] .ww-steps-text {
     padding: 0 0 14px 4px;
   }
 }

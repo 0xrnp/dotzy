@@ -19,12 +19,12 @@ body {
   font-size: 30px;
   line-height: 1.2;
 }
-.site section > h2 {
+.site main > section > h2 {
   margin: 0;
   font-size: 19px;
 }
 .site header > p,
-.site section > p {
+.site main > section > p {
   max-width: 64ch;
   margin: 4px 0 0;
   color: var(--ww-quiet);
@@ -70,14 +70,14 @@ body {
   gap: 48px clamp(28px, 6vw, 80px);
   margin-top: 48px;
 }
-.site section {
+.site main > section {
   display: flex;
   flex-direction: column;
   min-width: 0;
   padding-top: 16px;
   border-top: 1px solid var(--ww-line);
 }
-.site section[data-wide] {
+.site main > section[data-wide] {
   grid-column: 1 / -1;
 }
 .demo {
