@@ -9,7 +9,7 @@ body {
   padding: 28px max(4vw, 16px) 80px;
   line-height: 1.55;
 }
-.site header,
+.site > header,
 .site main {
   max-width: 1180px;
   margin: auto;
@@ -23,7 +23,7 @@ body {
   margin: 0;
   font-size: 19px;
 }
-.site header > p,
+.site > header > p,
 .site main > section > p {
   max-width: 64ch;
   margin: 4px 0 0;

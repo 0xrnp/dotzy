@@ -1,5 +1,6 @@
 export * from './accordion'
 export * from './agent-run'
+export * from './article'
 export * from './avatar'
 export * from './breadcrumb'
 export * from './button'

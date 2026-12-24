@@ -1,0 +1,141 @@
+/*
+ * The column, and the room beside it. Side notes and wide figures look for a container named
+ * `ww-notes` and these variables, so an app can give them room in a layout of its own.
+ */
+@layer wirework {
+  .ww-article {
+    --ww-article-measure: 40rem;
+    --ww-notes-width: 15rem;
+    --ww-notes-gap: 2.5rem;
+    --ww-article-toc: 13rem;
+    --ww-article-start: 0px;
+    width: 100%;
+    min-width: 0;
+    container: ww-article ww-notes / inline-size;
+  }
+  /* For marks and figures that are outside an article. */
+  :where([data-ww-look]) {
+    counter-reset: ww-aside ww-figure ww-equation;
+  }
+  /* Not on the container itself: what it counts would stay outside its containment. */
+  .ww-article-grid {
+    counter-reset: ww-aside ww-figure ww-equation;
+    display: grid;
+    grid-template-columns: minmax(0, var(--ww-article-measure));
+    justify-content: center;
+  }
+  .ww-article-head,
+  .ww-article-contents,
+  .ww-article-body {
+    min-width: 0;
+  }
+  .ww-article-head {
+    width: 100%;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ww-line);
+    font-family: var(--ww-font-prose, var(--ww-font));
+    font-variation-settings: var(--ww-font-prose-settings, normal);
+    overflow-wrap: break-word;
+  }
+  .ww-article-title {
+    margin: 0;
+    font-size: 2em;
+    font-weight: var(--ww-weight-strong);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .ww-article-summary {
+    margin: 8px 0 0;
+    color: var(--ww-quiet);
+    font-size: 1.125em;
+    line-height: 1.5;
+  }
+  .ww-article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    margin: 12px 0 0;
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+  }
+  .ww-article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875em;
+  }
+  .ww-article-tags li {
+    padding: 0 8px;
+    border: 1px solid var(--ww-line);
+    border-radius: var(--ww-radius);
+  }
+  .ww-article-contents {
+    margin-bottom: 24px;
+  }
+  .ww-article-grid > .ww-article-body {
+    max-width: none;
+    padding-top: 4px;
+  }
+  .ww-article-body > :where(div, section, figure, details) {
+    margin-block: 1.5em;
+  }
+
+  /* Room for notes beside the column. */
+  @container ww-notes (width >= 60rem) {
+    .ww-article-grid {
+      grid-template-columns: var(--ww-article-measure);
+      /* Centres the column together with its margin. */
+      padding-inline-end: calc(var(--ww-notes-width) + var(--ww-notes-gap));
+      --ww-article-start: max(
+        0px,
+        (100cqi - var(--ww-article-measure) - var(--ww-notes-width) - var(--ww-notes-gap)) /
+        2
+      );
+    }
+  }
+  @container ww-article (width >= 70rem) {
+    .ww-article[data-contents] .ww-article-grid {
+      grid-template-columns: var(--ww-article-toc) var(--ww-article-measure);
+      column-gap: var(--ww-notes-gap);
+      --ww-notes-width: 11rem;
+      --ww-article-start: calc(
+        max(
+          0px,
+          (
+            100cqi -
+            var(--ww-article-toc) -
+            var(--ww-article-measure) -
+            var(--ww-notes-width) -
+            2 *
+            var(--ww-notes-gap)
+          ) /
+          2
+        ) +
+        var(--ww-article-toc) +
+        var(--ww-notes-gap)
+      );
+    }
+    .ww-article[data-contents] :is(.ww-article-head, .ww-article-body) {
+      grid-column: 2;
+    }
+    .ww-article[data-contents] .ww-article-contents {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
+    .ww-article-contents > .ww-toc {
+      position: sticky;
+      top: 16px;
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+    }
+  }
+  @media print {
+    .ww-article-contents {
+      display: none;
+    }
+  }
+}
