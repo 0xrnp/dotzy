@@ -29,7 +29,7 @@
     "build:site": "vite build site",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit --emitDeclarationOnly false",
     "test": "vitest run",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "agent:verify": "pnpm lint && pnpm typecheck && pnpm test"

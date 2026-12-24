@@ -10,6 +10,7 @@ import {
   useRef,
 } from 'react'
 import type { Signal } from '../engine/signal'
+import { inDevelopment } from '../look/dev'
 import { useLook } from '../look/provider'
 import { arrange, linkKey } from './layout'
 import { type LinkState, Stage } from './stage'
@@ -178,7 +179,7 @@ export function WireGraph({
   }, [revision])
 
   useEffect(() => {
-    if (process.env.NODE_ENV === 'production') return
+    if (!inDevelopment()) return
     for (const problem of arrangement.skipped) console.warn(`WireGraph: ${problem}.`)
   }, [arrangement])
 

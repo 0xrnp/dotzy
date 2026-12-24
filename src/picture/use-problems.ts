@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { inDevelopment } from '../look/dev'
 
 /** Names in a list that are not known, each with where it was found. */
 export const unknown = (
@@ -27,10 +28,9 @@ export function useProblems<F>(
   frames: readonly F[],
   find: (frame: F) => readonly string[],
 ): void {
-  const found =
-    process.env.NODE_ENV === 'production'
-      ? []
-      : frames.flatMap((frame, i) => find(frame).map((problem) => `frame ${i}: ${problem}`))
+  const found = inDevelopment()
+    ? frames.flatMap((frame, i) => find(frame).map((problem) => `frame ${i}: ${problem}`))
+    : []
   const problems = JSON.stringify(found)
   useEffect(() => {
     for (const problem of JSON.parse(problems) as string[])
