@@ -1,0 +1,34 @@
+@layer dotwork {
+  .dw-reading {
+    position: fixed;
+    inset: 0 0 auto;
+    /* Over the text, and under the link that skips a header. */
+    z-index: 20;
+    pointer-events: none;
+  }
+  /* The text goes away under it, instead of showing between the dots. */
+  .dw-reading[data-live] {
+    background: var(--dw-ground);
+  }
+  .dw-reading[data-inline] {
+    position: static;
+    width: 100%;
+    min-width: 0;
+  }
+  .dw-reading-wire {
+    display: block;
+    /* The canvas follows the width of its container, so it must not also set it. */
+    contain: inline-size;
+    height: 10px;
+  }
+  .dw-reading-wire > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  @media print {
+    .dw-reading {
+      display: none;
+    }
+  }
+}
