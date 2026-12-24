@@ -13,7 +13,7 @@
     align-items: center;
     gap: 16px;
     width: 100%;
-    min-height: var(--ww-control);
+    min-height: calc(var(--ww-control) + 8px);
     padding: 6px 4px;
     border: 0;
     border-radius: var(--ww-radius);
@@ -77,7 +77,7 @@
     color: var(--ww-quiet);
     overflow-wrap: anywhere;
   }
-  .ww-accordion-wire.ww-wire {
-    height: 10px;
+  .ww-accordion-item {
+    border-bottom: 1px solid var(--ww-line);
   }
 }

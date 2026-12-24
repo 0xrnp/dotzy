@@ -9,7 +9,6 @@ const typed = () =>
   boxes()
     .map((box) => box.value)
     .join('')
-const signal = () => document.querySelector('[data-signal]')?.getAttribute('data-signal')
 
 describe('OneTimeCode', () => {
   it('names every box and offers the code from a message', () => {
@@ -63,11 +62,9 @@ describe('OneTimeCode', () => {
     const { rerender } = render(<OneTimeCode label="Code" value="12" onValueChange={change} />)
     expect(typed()).toBe('12')
     rerender(<OneTimeCode label="Code" value="12" error="Wrong code." />)
-    expect(signal()).toBe('strained')
     expect(first().getAttribute('aria-invalid')).toBe('true')
     expect(screen.getByText('Wrong code.')).toBeTruthy()
     rerender(<OneTimeCode label="Code" value="12" error="Wrong code." disabled />)
-    expect(signal()).toBe('idle')
     expect(boxes().every((box) => box.disabled)).toBe(true)
   })
 })

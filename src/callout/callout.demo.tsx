@@ -32,7 +32,7 @@ function CalloutDemo() {
 export default {
   title: 'Callout',
   order: 72,
-  note: 'A message that sits in the page. The wire on top says how bad it is.',
+  note: 'A message that sits in the page. The wire beside it says how bad it is.',
   code: '<Callout signal="failed" title="Payment did not go through">Nothing was charged.</Callout>',
   Demo: CalloutDemo,
 } satisfies Demo

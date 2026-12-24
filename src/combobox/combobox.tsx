@@ -58,7 +58,7 @@ export type ComboboxProps = SingleProps | MultipleProps
 
 type Picked = string | readonly string[] | null
 
-const WIRE = { taper: false, swell: 0.4, sag: 4, gap: 6, every: 60 } as const
+const WIRE = { strands: 1, swell: 0, glow: 0, every: 60 } as const
 
 const listOf = (picked: Picked): readonly string[] =>
   picked === null ? [] : typeof picked === 'string' ? [picked] : picked
@@ -94,8 +94,6 @@ export function Combobox(props: ComboboxProps) {
     props.defaultValue ?? (props.multiple ? [] : null),
   )
   const [query, setQuery] = useState('')
-  const [open, setOpen] = useState(false)
-  const [focused, setFocused] = useState(false)
   // Labels outlive the options, so a chosen one keeps its name when a new search drops it.
   const [known] = useState(() => new Map<string, string>())
   for (const option of options) known.set(option.value, option.label)
@@ -133,8 +131,6 @@ export function Combobox(props: ComboboxProps) {
     <Base.Input
       className="ww-combobox-input"
       placeholder={chosen.length > 0 && multiple ? '' : placeholder}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
     />
   )
 
@@ -158,12 +154,14 @@ export function Combobox(props: ComboboxProps) {
           if (props.multiple) props.onValueChange?.(listOf(next).slice())
           else props.onValueChange?.(listOf(next)[0] ?? null)
         }}
-        onInputValueChange={(next, { reason }) => {
+        onInputValueChange={(next, details) => {
+          const { reason } = details
+          // The owner may keep the value, so the text waits for them. If they agree, it follows.
+          if (reason === 'clear-press' && props.value !== undefined && !multiple) details.cancel()
           if (reason === 'input-change' || reason === 'input-clear' || reason === 'clear-press') {
             search(next)
           } else if (query !== '') setQuery('')
         }}
-        onOpenChange={setOpen}
         onOpenChangeComplete={(isOpen) => {
           // The next opening starts from an empty search.
           if (!isOpen && sent.current !== '') search('')
@@ -175,7 +173,8 @@ export function Combobox(props: ComboboxProps) {
         <Head required={required} requiredLabel={requiredLabel}>
           <Field.Label className="ww-field-label">{label}</Field.Label>
         </Head>
-        <Base.InputGroup className="ww-combobox-group">
+        <Base.InputGroup className="ww-box ww-combobox-group">
+          {loading ? <Wire className="ww-combobox-wire" signal="busy" options={WIRE} /> : null}
           {multiple ? (
             <Base.Chips className="ww-combobox-chips">
               {chosen.map((value) => (
@@ -203,15 +202,8 @@ export function Combobox(props: ComboboxProps) {
             ▾
           </Base.Trigger>
         </Base.InputGroup>
-        <Wire
-          className="ww-combobox-wire"
-          signal={message ? 'strained' : loading ? 'busy' : open || focused ? 'done' : 'idle'}
-          value={message && (open || focused) ? 1 : undefined}
-          options={WIRE}
-        />
         <Base.Portal container={portal}>
-          {/* Offset past the wire, which says that options are loading. */}
-          <Base.Positioner className="ww-combobox-positioner" sideOffset={16} collisionPadding={8}>
+          <Base.Positioner className="ww-combobox-positioner" sideOffset={6} collisionPadding={8}>
             <Base.Popup className="ww-combobox-popup" aria-busy={loading || undefined}>
               <Base.Status>
                 {loading ? <div className="ww-combobox-note">{loadingText}</div> : null}

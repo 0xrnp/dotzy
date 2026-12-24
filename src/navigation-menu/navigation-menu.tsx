@@ -2,7 +2,6 @@ import { NavigationMenu as Base } from '@base-ui/react/navigation-menu'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
 import { useLook } from '../look/provider'
-import { Wire } from '../wire'
 import './navigation-menu.css'
 
 export interface NavigationMenuLink {
@@ -33,8 +32,6 @@ export interface NavigationMenuProps
     | ((value: string | null, details: Base.Root.ChangeEventDetails) => void)
     | undefined
 }
-
-const WIRE = { taper: false, swell: 0.4, glow: 0 } as const
 
 export function NavigationMenu({
   items,
@@ -79,22 +76,7 @@ export function NavigationMenu({
       <Base.List className="ww-nav-list">
         {items.map((entry) => {
           if (!entry.links) {
-            return (
-              <Base.Item key={entry.label}>
-                {link(
-                  entry,
-                  'ww-nav-top',
-                  <>
-                    {entry.label}
-                    <Wire
-                      className="ww-nav-wire"
-                      signal={entry.href === current ? 'done' : 'idle'}
-                      options={WIRE}
-                    />
-                  </>,
-                )}
-              </Base.Item>
-            )
+            return <Base.Item key={entry.label}>{link(entry, 'ww-nav-top', entry.label)}</Base.Item>
           }
           const holds = entry.links.some((item) => item.href === current)
           return (
@@ -102,11 +84,6 @@ export function NavigationMenu({
               <Base.Trigger className="ww-nav-top" aria-current={holds ? 'true' : undefined}>
                 {entry.label}
                 <Base.Icon className="ww-nav-icon">▾</Base.Icon>
-                <Wire
-                  className="ww-nav-wire"
-                  signal={holds || open === entry.label ? 'done' : 'idle'}
-                  options={WIRE}
-                />
               </Base.Trigger>
               <Base.Content className="ww-nav-content">
                 <ul>

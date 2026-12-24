@@ -60,6 +60,11 @@ function Async({ onQuery }: { onQuery: (query: string) => void }) {
   )
 }
 
+function Owner() {
+  const [value, setValue] = useState<string | null>('bom')
+  return <Combobox label="Region" options={options} value={value} onValueChange={setValue} />
+}
+
 describe('Combobox', () => {
   it('filters as you type, chooses with Enter, submits and resets', async () => {
     const onValueChange = vi.fn()
@@ -147,6 +152,13 @@ describe('Combobox', () => {
     await userEvent.type(input(), 'x')
     expect(screen.getByText('Loading')).toBeTruthy()
     expect(screen.queryByText('No matches')).toBeNull()
+  })
+
+  it('empties its text when the owner agrees to clear it', async () => {
+    render(<Owner />)
+    expect(input().value).toBe('Mumbai')
+    await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    expect(input().value).toBe('')
   })
 
   it('works controlled, shows its error, and cannot open while disabled', async () => {

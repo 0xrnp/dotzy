@@ -12,7 +12,6 @@ import {
 import { plainLink, type RenderLink } from '../link/link'
 import { useLook } from '../look/provider'
 import { Tooltip } from '../tooltip'
-import { Wire } from '../wire'
 import { type SidebarHandle, useNarrow } from './handle'
 import './sidebar.css'
 
@@ -54,9 +53,6 @@ export interface SidebarProps extends Omit<ComponentPropsWithoutRef<'nav'>, 'chi
   expandLabel?: string | undefined
   closeLabel?: string | undefined
 }
-
-const RAIL = { taper: false, swell: 0.4, glow: 0, every: 90 } as const
-const MARK = { taper: false, swell: 0.2, glow: 0, weight: 2.4 } as const
 
 /** Where the lit part of the wire goes, measured from the current link. */
 function useMark() {
@@ -132,17 +128,12 @@ function Panel({ items, current, renderLink, collapsed, onFollow }: PanelProps) 
 
   return (
     <div className="ww-sidebar-list" ref={list}>
-      <span className="ww-sidebar-rail" aria-hidden="true">
-        <Wire signal="idle" options={RAIL} />
-      </span>
       {mark ? (
         <span
-          className="ww-sidebar-rail ww-sidebar-mark"
+          className="ww-sidebar-mark"
           aria-hidden="true"
           style={{ translate: `0 ${mark.top}px`, height: mark.height }}
-        >
-          <Wire signal="done" options={MARK} />
-        </span>
+        />
       ) : null}
       {items.map((group) => (
         <div key={group.label ?? group.items[0]?.href} className="ww-sidebar-group">

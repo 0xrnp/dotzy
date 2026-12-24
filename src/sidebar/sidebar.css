@@ -12,28 +12,18 @@
   }
   .ww-sidebar-list {
     position: relative;
-    padding-left: 14px;
-  }
-  /* The rail holds a wire, which is drawn left to right, so it is turned. */
-  .ww-sidebar-rail {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 12px;
-    container-type: size;
-  }
-  .ww-sidebar-rail > .ww-wire {
-    width: 100cqh;
-    height: 12px;
-    transform-origin: 0 0;
-    transform: translateX(12px) rotate(90deg);
+    padding-left: 10px;
+    box-shadow: inset 1px 0 0 var(--ww-line);
   }
   .ww-sidebar-mark {
-    bottom: auto;
     transition:
       translate var(--ww-move-glide),
       height var(--ww-move-glide);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    background: var(--ww-accent);
   }
   .ww-sidebar-group + .ww-sidebar-group {
     margin-top: 14px;
@@ -66,7 +56,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    min-height: var(--ww-control);
+    min-height: 36px;
     padding: 4px 8px;
     border-radius: var(--ww-radius);
     color: var(--ww-quiet);
@@ -82,6 +72,7 @@
   .ww-sidebar-link[aria-current] {
     color: var(--ww-ink);
     font-weight: var(--ww-weight-strong);
+    background: color-mix(in srgb, var(--ww-accent) 14%, transparent);
   }
   .ww-sidebar-link:focus-visible {
     outline: 2px solid var(--ww-accent);

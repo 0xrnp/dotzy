@@ -3,9 +3,8 @@ import { Fieldset } from '@base-ui/react/fieldset'
 import { Radio } from '@base-ui/react/radio'
 import { RadioGroup } from '@base-ui/react/radio-group'
 import { Toggle as Base } from '@base-ui/react/toggle'
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps, CSSProperties, ReactNode } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
-import { Wire } from '../wire'
 import './toggle.css'
 
 export interface ToggleProps
@@ -15,8 +14,6 @@ export interface ToggleProps
   value?: string | undefined
   name?: string | undefined
 }
-
-const WIRE = { taper: false, swell: 0.4, sag: 3, gap: 6, every: 50 } as const
 
 export function Toggle({
   children,
@@ -44,7 +41,6 @@ export function Toggle({
         }}
       >
         {children}
-        <Wire className="ww-toggle-wire" value={on ? 1 : 0} options={WIRE} />
       </Base>
       {name && on && !disabled ? <input type="hidden" name={name} value={value} /> : null}
     </>
@@ -90,7 +86,6 @@ export function SegmentedControl<V extends string = string>({
   const [chosen, setChosen, ref] = useHeld<V | null>(value, fallback)
   const message = disabled ? undefined : error || undefined
   const index = options.findIndex((option) => option.value === chosen)
-  const share = 100 / Math.max(1, options.length)
   return (
     <Field.Root
       ref={ref}
@@ -136,10 +131,8 @@ export function SegmentedControl<V extends string = string>({
           {index < 0 ? null : (
             <span
               className="ww-segmented-indicator"
-              style={{ width: `${share}%`, insetInlineStart: `${index * share}%` }}
-            >
-              <Wire signal="done" options={WIRE} />
-            </span>
+              style={{ '--ww-at': index, '--ww-of': options.length } as CSSProperties}
+            />
           )}
         </div>
       </Fieldset.Root>

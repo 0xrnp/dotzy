@@ -1,0 +1,52 @@
+@layer wirework {
+  /*
+   * The box around anything you type or choose in. Put it on the element that holds the control
+   * and what sits beside it, such as a clear button. The box shows hover, focus and errors, so the
+   * control inside has no border or outline of its own.
+   */
+  .ww-box {
+    box-sizing: border-box;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--ww-control);
+    padding: 0 12px;
+    border: 1px solid var(--ww-edge);
+    border-radius: var(--ww-radius);
+    background: var(--ww-raised);
+    color: var(--ww-ink);
+    transition:
+      border-color var(--ww-move-snap),
+      box-shadow var(--ww-move-snap);
+  }
+  .ww-box:hover {
+    border-color: var(--ww-quiet);
+  }
+  [data-disabled] > .ww-box,
+  .ww-box[data-disabled] {
+    border-color: var(--ww-line);
+    background: none;
+    color: var(--ww-quiet);
+    cursor: not-allowed;
+  }
+  .ww-box:is(:focus-within, [data-popup-open]) {
+    border-color: var(--ww-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ww-accent) 25%, transparent);
+  }
+  [data-invalid] > .ww-box,
+  .ww-box[data-invalid] {
+    border-color: var(--ww-hot);
+  }
+  [data-invalid] > .ww-box:focus-within {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ww-hot) 25%, transparent);
+  }
+  /* A shadow is not drawn in forced colours, an outline is. */
+  @media (forced-colors: active) {
+    .ww-box:focus-within {
+      outline: 2px solid;
+    }
+  }
+}

@@ -34,7 +34,7 @@ function ToggleDemo() {
 export default {
   title: 'Toggle',
   order: 16,
-  note: 'A toggle stays pressed. In a segmented control one is always chosen and the wire follows.',
+  note: 'A toggle stays pressed. In a segmented control exactly one is chosen.',
   code: '<SegmentedControl label="Range" options={ranges} value={range} onValueChange={setRange} />',
   Demo: ToggleDemo,
 } satisfies Demo

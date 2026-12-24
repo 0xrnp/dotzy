@@ -40,7 +40,7 @@ function ButtonDemo() {
 export default {
   title: 'Button',
   order: 2,
-  note: 'Give it a task and its own wire shows the progress. It cannot be pressed twice.',
+  note: 'Give it a task and a wire under it shows the progress. It cannot be pressed twice.',
   code: '<Button run={save}>save changes</Button>',
   Demo: ButtonDemo,
 } satisfies Demo

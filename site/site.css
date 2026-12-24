@@ -84,14 +84,15 @@ body {
   display: flex;
   flex: 1;
   flex-wrap: wrap;
-  gap: 16px 32px;
-  align-items: center;
-  min-height: 130px;
-  padding-block: 24px;
+  gap: 16px 24px;
+  align-items: start;
+  align-content: start;
+  padding-block: 20px 24px;
 }
-.site pre {
+.site section > pre {
   margin: 0;
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   color: var(--ww-quiet);
   font-size: 14px;
 }

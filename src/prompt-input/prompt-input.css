@@ -5,8 +5,15 @@
     width: 100%;
     min-width: 0;
     margin: 0;
-    padding: 0;
-    border: 0;
+    padding: 4px 12px 10px;
+    border: 1px solid var(--ww-edge);
+    box-sizing: border-box;
+    position: relative;
+    border-radius: calc(var(--ww-radius) + 4px);
+    background: var(--ww-raised);
+    transition:
+      border-color var(--ww-move-snap),
+      box-shadow var(--ww-move-snap);
   }
   .ww-prompt-grow {
     display: grid;
@@ -35,7 +42,7 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
-  /* The wire under it is the focus mark. */
+  /* The box around it shows focus. */
   .ww-prompt-text {
     height: 100%;
     outline: none;
@@ -55,10 +62,10 @@
     cursor: not-allowed;
   }
   .ww-prompt > .ww-prompt-wire {
-    height: 16px;
-  }
-  .ww-prompt[data-disabled] > .ww-prompt-wire {
-    opacity: 0.45;
+    height: 9px;
+    position: absolute;
+    inset: auto 12px -5px;
+    width: auto;
   }
   .ww-prompt-bar {
     display: flex;
@@ -148,5 +155,9 @@
     .ww-prompt-text:focus-visible {
       outline: 2px solid;
     }
+  }
+  .ww-prompt:focus-within {
+    border-color: var(--ww-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ww-accent) 25%, transparent);
   }
 }

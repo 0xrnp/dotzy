@@ -6,9 +6,9 @@
     min-width: 0;
   }
   .ww-combobox-group {
-    display: flex;
-    align-items: center;
     gap: 2px;
+    position: relative;
+    padding-right: 6px;
   }
   .ww-combobox-chips {
     display: flex;
@@ -48,8 +48,8 @@
     flex: 1 1 80px;
     width: 80px;
     min-width: 0;
-    min-height: var(--ww-control);
-    padding: 6px 3px;
+    min-height: calc(var(--ww-control) - 2px);
+    padding: 0;
     border: 0;
     outline: none;
     background: none;
@@ -91,12 +91,6 @@
   .ww-combobox-button[data-disabled] {
     color: var(--ww-faint);
     cursor: not-allowed;
-  }
-  .ww-combobox > .ww-combobox-wire {
-    height: 14px;
-  }
-  .ww-combobox[data-disabled] .ww-combobox-wire {
-    opacity: 0.45;
   }
   .ww-combobox-positioner {
     z-index: 50;
@@ -166,5 +160,11 @@
   .ww-combobox-note {
     padding: 10px 16px;
     color: var(--ww-quiet);
+  }
+  .ww-combobox-group > .ww-combobox-wire {
+    position: absolute;
+    inset: auto 10px 1px;
+    width: auto;
+    height: 8px;
   }
 }

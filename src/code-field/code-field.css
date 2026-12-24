@@ -5,6 +5,7 @@
   .ww-code-label {
     display: block;
     font-weight: var(--ww-weight-strong);
+    font-size: 0.9em;
   }
   .ww-code .ww-code-description {
     margin: 2px 0 0;
@@ -12,16 +13,14 @@
     font-size: 0.875em;
   }
   .ww-code-box {
-    position: relative;
-    margin-top: 8px;
-    padding-bottom: 8px;
+    margin-top: 6px;
   }
   /* This box scrolls, not the text area, so text and copy can only move together. */
   .ww-code-view {
     box-sizing: border-box;
     min-height: calc(1lh + 26px);
     overflow: auto;
-    border: 1px solid var(--ww-line);
+    border: 1px solid var(--ww-edge);
     border-radius: var(--ww-radius);
     line-height: 1.65;
     /* Keeps some text in view on both sides of the caret. */
@@ -29,9 +28,14 @@
     resize: vertical;
     scrollbar-width: thin;
     scrollbar-color: var(--ww-line) transparent;
+    background: var(--ww-raised);
+    transition:
+      border-color var(--ww-move-snap),
+      box-shadow var(--ww-move-snap);
   }
   .ww-code-view:focus-within {
-    border-color: var(--ww-ink);
+    border-color: var(--ww-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ww-accent) 25%, transparent);
   }
   .ww-code-sheet {
     position: relative;
@@ -80,21 +84,15 @@
     left: 0;
     width: 100%;
     height: 1lh;
-    box-shadow: inset 3px 0 var(--ww-strain);
-    background: color-mix(in srgb, var(--ww-strain) 18%, transparent);
+    box-shadow: inset 3px 0 var(--ww-hot);
+    background: color-mix(in srgb, var(--ww-hot) 18%, transparent);
     pointer-events: none;
-  }
-  .ww-code-wire {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 16px;
   }
   .ww-code-status {
     min-height: 1.6em;
   }
   .ww-code-error {
-    color: var(--ww-strain);
+    color: var(--ww-hot);
     font-size: 0.875em;
   }
   .ww-code[data-disabled] :is(.ww-code-label, .ww-code-copy) {
@@ -107,5 +105,8 @@
     .ww-code-view:focus-within {
       outline: 2px solid;
     }
+  }
+  .ww-code[data-invalid] .ww-code-view {
+    border-color: var(--ww-hot);
   }
 }

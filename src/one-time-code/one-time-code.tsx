@@ -2,7 +2,6 @@ import { Field } from '@base-ui/react/field'
 import { OTPField as Base } from '@base-ui/react/otp-field'
 import type { ComponentProps, ReactNode } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
-import { Wire } from '../wire'
 import './one-time-code.css'
 
 export interface OneTimeCodeProps
@@ -22,8 +21,6 @@ export interface OneTimeCodeProps
   /** Names each box after the first, which takes the field's label. */
   characterLabel?: ((position: number, length: number) => string) | undefined
 }
-
-const WIRE = { sag: 5, every: 50 } as const
 
 export function OneTimeCode({
   label,
@@ -77,12 +74,6 @@ export function OneTimeCode({
             />
           ))}
         </Base.Root>
-        <Wire
-          className="ww-otp-wire"
-          signal={message ? 'strained' : 'idle'}
-          value={Math.min(1, code.length / length)}
-          options={WIRE}
-        />
       </div>
       <Messages description={description} message={message} />
     </Field.Root>

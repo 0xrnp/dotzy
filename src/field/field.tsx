@@ -1,6 +1,5 @@
 import { Field as BaseField } from '@base-ui/react/field'
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react'
-import { Wire } from '../wire'
 import { Head, Messages } from './parts'
 import './field.css'
 
@@ -25,8 +24,6 @@ export interface FieldProps
   requiredLabel?: ReactNode
 }
 
-const WIRE = { sag: 4, every: 70 } as const
-
 export function Field({
   label,
   description,
@@ -42,13 +39,11 @@ export function Field({
   name,
   disabled = false,
   required,
-  onFocus,
   onBlur,
   ...rest
 }: FieldProps) {
   const [typed, setTyped] = useState(defaultValue ?? '')
   const [armed, setArmed] = useState(false)
-  const [focused, setFocused] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const initial = useRef(defaultValue ?? '')
 
@@ -76,32 +71,23 @@ export function Field({
       <Head required={required} requiredLabel={requiredLabel}>
         <BaseField.Label className="ww-field-label">{label}</BaseField.Label>
       </Head>
-      <BaseField.Control
-        {...rest}
-        {...(multiline ? { render: <textarea rows={rows} /> } : {})}
-        {...(value === undefined ? { defaultValue } : { value })}
-        required={required}
-        className="ww-field-input"
-        onValueChange={(next, details) => {
-          onValueChange?.(next, details)
-          if (!details.isCanceled) setTyped(next)
-        }}
-        onFocus={(event) => {
-          onFocus?.(event)
-          setFocused(true)
-        }}
-        onBlur={(event) => {
-          onBlur?.(event)
-          setFocused(false)
-          if (check?.(event.currentTarget.value)) setArmed(true)
-        }}
-      />
-      <Wire
-        className="ww-field-wire"
-        signal={message ? 'strained' : focused ? 'done' : 'idle'}
-        value={message && focused ? 1 : undefined}
-        options={WIRE}
-      />
+      <div className="ww-box">
+        <BaseField.Control
+          {...rest}
+          {...(multiline ? { render: <textarea rows={rows} /> } : {})}
+          {...(value === undefined ? { defaultValue } : { value })}
+          required={required}
+          className="ww-field-input"
+          onValueChange={(next, details) => {
+            onValueChange?.(next, details)
+            if (!details.isCanceled) setTyped(next)
+          }}
+          onBlur={(event) => {
+            onBlur?.(event)
+            if (check?.(event.currentTarget.value)) setArmed(true)
+          }}
+        />
+      </div>
       <Messages description={description} message={message} />
     </BaseField.Root>
   )

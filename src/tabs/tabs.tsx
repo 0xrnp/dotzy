@@ -1,6 +1,5 @@
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
 import { type ComponentProps, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
-import { Wire } from '../wire'
 import './tabs.css'
 
 export interface TabItem {
@@ -72,9 +71,7 @@ export function Tabs({
             {item.label}
           </BaseTabs.Tab>
         ))}
-        <BaseTabs.Indicator className="ww-tabs-indicator">
-          <Wire className="ww-tabs-wire" signal="done" />
-        </BaseTabs.Indicator>
+        <BaseTabs.Indicator className="ww-tabs-indicator" />
       </BaseTabs.List>
       {items.map((item) => (
         <BaseTabs.Panel key={item.value} className="ww-tabs-panel" value={item.value}>

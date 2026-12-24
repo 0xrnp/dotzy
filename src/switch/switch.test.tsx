@@ -4,20 +4,17 @@ import { describe, expect, it, vi } from 'vitest'
 import { Switch } from '.'
 
 const checked = () => screen.getByRole('switch').getAttribute('aria-checked')
-const signal = () => document.querySelector('[data-signal]')?.getAttribute('data-signal')
 
 describe('Switch', () => {
   it('toggles from the keyboard and from its label, uncontrolled', async () => {
     const change = vi.fn()
     render(<Switch onCheckedChange={change}>night releases</Switch>)
     screen.getByRole('switch', { name: 'night releases' })
-    expect(signal()).toBe('open')
 
     await userEvent.tab()
     expect(document.activeElement).toBe(screen.getByRole('switch'))
     await userEvent.keyboard(' ')
     expect(checked()).toBe('true')
-    expect(signal()).toBe('live')
     await userEvent.keyboard('{Enter}')
     expect(checked()).toBe('false')
 

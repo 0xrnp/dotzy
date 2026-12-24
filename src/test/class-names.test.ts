@@ -12,8 +12,8 @@ const folders = readdirSync('src', { withFileTypes: true })
     return { name, code, classes, uses: (other: string) => code.includes(`'../${other}`) }
   })
 
-/** Shared by all, from `src/look/tokens.css`. */
-const COMMON = new Set(['ww-hidden', 'ww-fill', 'ww-syntax'])
+/** Shared by all, from `src/look`. */
+const COMMON = new Set(['ww-hidden', 'ww-fill', 'ww-syntax', 'ww-box'])
 
 it('has no class name that two unrelated components give out', () => {
   const clashes = folders.flatMap((one, i) =>

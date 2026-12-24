@@ -36,7 +36,7 @@ function AccordionDemo() {
 export default {
   title: 'Accordion',
   order: 60,
-  note: 'Sections that open. The wire under an open one lights, and page search finds closed text. One item makes a collapsible.',
+  note: 'Sections that open. Page search finds closed text too. One item makes a collapsible.',
   code: '<Accordion items={[{ value: "a", title: "Question", content: "Answer" }]} />',
   Demo: AccordionDemo,
 } satisfies Demo

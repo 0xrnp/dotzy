@@ -10,21 +10,23 @@
     gap: 12px;
     justify-content: space-between;
     align-items: baseline;
+    margin-bottom: 6px;
   }
   .ww-field-label {
     font-weight: var(--ww-weight-strong);
+    font-size: 0.9em;
   }
   .ww-field-required,
   .ww-field-description {
     color: var(--ww-quiet);
     font-size: 0.875em;
   }
-  /* The wire under it is the focus mark. */
+  /* The box around it shows focus and errors. */
   .ww-field-input {
     box-sizing: border-box;
     width: 100%;
-    min-height: var(--ww-control);
-    padding: 6px 3px;
+    min-height: calc(var(--ww-control) - 2px);
+    padding: 0;
     border: 0;
     outline: none;
     background: none;
@@ -34,6 +36,8 @@
   }
   textarea.ww-field-input {
     resize: vertical;
+    padding-block: 9px;
+    line-height: 1.5;
   }
   .ww-field-input::placeholder {
     color: var(--ww-faint);
@@ -42,16 +46,11 @@
     color: var(--ww-quiet);
     cursor: not-allowed;
   }
-  .ww-field > .ww-field-wire {
-    height: 14px;
-  }
-  .ww-field[data-disabled] .ww-field-wire {
-    opacity: 0.45;
-  }
   .ww-field-messages {
     display: grid;
     min-height: 1.55em;
     overflow-wrap: anywhere;
+    margin-top: 5px;
   }
   .ww-field-messages > * {
     grid-area: 1 / 1;
@@ -61,12 +60,7 @@
     visibility: hidden;
   }
   .ww-field-error {
-    color: var(--ww-strain);
+    color: var(--ww-hot);
     font-size: 0.875em;
-  }
-  @media (forced-colors: active) {
-    .ww-field-input:focus-visible {
-      outline: 2px solid;
-    }
   }
 }

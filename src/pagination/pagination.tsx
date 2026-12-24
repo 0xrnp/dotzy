@@ -1,6 +1,5 @@
 import type { ComponentPropsWithoutRef, MouseEvent, ReactNode } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
-import { Wire } from '../wire'
 import { pageSlots } from './range'
 import './pagination.css'
 
@@ -23,8 +22,6 @@ export interface PaginationProps extends Omit<ComponentPropsWithoutRef<'nav'>, '
   pageLabel?: ((page: number) => string) | undefined
 }
 
-const WIRE = { strands: 2, taper: false, swell: 0.4, glow: 0 } as const
-
 export function Pagination({
   page,
   pageCount,
@@ -46,12 +43,7 @@ export function Pagination({
 
   const control = (target: number, name: string, content: ReactNode, off = false) => {
     const here = target === current && !off
-    const inside = (
-      <>
-        {content}
-        {here ? <Wire className="ww-pagination-wire" signal="done" options={WIRE} /> : null}
-      </>
-    )
+    const inside = <>{content}</>
     const shared = {
       className: 'ww-pagination-page',
       'aria-label': name,

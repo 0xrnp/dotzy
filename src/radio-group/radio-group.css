@@ -23,21 +23,24 @@
     width: 18px;
     height: 18px;
     margin-top: calc((1lh - 18px) / 2);
-    padding: 3px;
-    border: 1.5px solid var(--ww-ink);
+    padding: 4px;
+    border: 1px solid var(--ww-edge);
     border-radius: 50%;
     outline: 0;
+    background: var(--ww-raised);
+    transition:
+      background-color var(--ww-move-snap),
+      border-color var(--ww-move-snap);
   }
   .ww-radio:focus-visible {
     outline: 2px solid var(--ww-accent);
     outline-offset: 2px;
   }
   .ww-radio[data-invalid] {
-    border-color: var(--ww-strain);
+    border-color: var(--ww-hot);
   }
   .ww-radio[data-disabled] {
-    border-color: var(--ww-faint);
-    color: var(--ww-faint);
+    border-color: var(--ww-line);
   }
   .ww-radio-mark {
     display: block;
@@ -45,6 +48,7 @@
     height: 100%;
     border-radius: 50%;
     transition: transform var(--ww-move-pop);
+    background: var(--ww-ground);
   }
   .ww-radio-mark[data-starting-style] {
     transform: scale(0.4);
@@ -54,5 +58,12 @@
       forced-color-adjust: none;
       background: CanvasText;
     }
+  }
+  .ww-radio[data-checked] {
+    border-color: var(--ww-accent);
+    background: var(--ww-accent);
+  }
+  .ww-radio[data-disabled][data-checked] {
+    background: var(--ww-faint);
   }
 }

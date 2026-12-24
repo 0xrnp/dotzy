@@ -11,7 +11,6 @@ const described = () =>
     .map((id) => document.getElementById(id)?.textContent ?? '')
     .join('')
 const invalid = () => input().getAttribute('aria-invalid') === 'true'
-const signal = () => document.querySelector('[data-signal]')?.getAttribute('data-signal')
 
 describe('Field', () => {
   it('checks on blur, then on every change once it has failed', async () => {
@@ -27,7 +26,6 @@ describe('Field', () => {
     await userEvent.tab()
     expect(invalid()).toBe(true)
     expect(described()).toBe('At least 3 characters.')
-    expect(signal()).toBe('strained')
     const message = screen.getByText('At least 3 characters.')
     expect(message.closest('[aria-live="polite"]')).not.toBeNull()
 

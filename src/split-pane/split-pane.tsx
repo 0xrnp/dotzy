@@ -9,7 +9,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import { Wire } from '../wire'
 import './split-pane.css'
 
 /** A share of the whole from 0 to 100, or a length that stays the same when the window changes. */
@@ -38,8 +37,6 @@ export interface SplitPaneProps
 const DIVIDER = 12
 const STEP = 2
 const BIG_STEP = 10
-const WIRE = { taper: false, swell: 0.3, sag: 5, gap: 9, every: 60, glow: 0 } as const
-
 const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n))
 
 export function SplitPane({
@@ -61,7 +58,6 @@ export function SplitPane({
   /** Room for both panes, in pixels. */
   const [room, setRoom] = useState(0)
   const [dragging, setDragging] = useState(false)
-  const [focused, setFocused] = useState(false)
   /** From the start of the divider to where it was taken hold of. */
   const grip = useRef(0)
   const wanted = controlled ?? kept
@@ -150,8 +146,6 @@ export function SplitPane({
         aria-valuemax={Math.round(high)}
         aria-valuetext={`${Math.round(size)}%`}
         onKeyDown={onKeyDown}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
         onPointerDown={(event) => {
           if (event.button !== 0) return
           // Keeps the drag going over frames and outside the window.
@@ -163,13 +157,7 @@ export function SplitPane({
           if (dragging && room > 0) change(((position(event) - grip.current) / room) * 100)
         }}
         onLostPointerCapture={() => setDragging(false)}
-      >
-        <Wire
-          className="ww-split-wire"
-          signal={size === 0 ? 'open' : dragging || focused ? 'done' : 'idle'}
-          options={WIRE}
-        />
-      </Separator>
+      ></Separator>
       <div className="ww-split-pane ww-split-rest">{second}</div>
     </div>
   )

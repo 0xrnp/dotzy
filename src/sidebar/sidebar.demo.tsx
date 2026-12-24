@@ -63,7 +63,7 @@ export default {
   title: 'Sidebar',
   order: 63,
   wide: true,
-  note: 'A wire runs down the side and its lit part glides to the current page. Narrow screens get a drawer.',
+  note: 'The mark glides to the current page. Narrow screens get a drawer.',
   code: 'const menu = createSidebarHandle()\n<SidebarTrigger handle={menu} />\n<Sidebar handle={menu} items={groups} current={path} />',
   Demo: SidebarDemo,
 } satisfies Demo

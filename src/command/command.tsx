@@ -2,7 +2,6 @@ import { Autocomplete } from '@base-ui/react/autocomplete'
 import { Dialog } from '@base-ui/react/dialog'
 import { type ComponentProps, useMemo, useRef, useState } from 'react'
 import { useLook } from '../look/provider'
-import { Wire } from '../wire'
 import { useHotkey } from './hotkey'
 import { type CommandGroup, type CommandItem, search } from './search'
 import './command.css'
@@ -25,7 +24,6 @@ export interface CommandProps
   resultsText?: ((count: number) => string) | undefined
 }
 
-const WIRE = { taper: false, swell: 0.4, sag: 4, gap: 7, every: 70 } as const
 const defaultResultsText = (count: number) => (count === 1 ? '1 result' : `${count} results`)
 
 const otherDialogOpen = () =>
@@ -128,12 +126,6 @@ function Menu({ items, input, label, placeholder, emptyText, resultsText, onRun 
         className="ww-command-input"
         aria-label={label}
         placeholder={placeholder}
-      />
-      <Wire
-        className="ww-command-wire"
-        signal={count ? 'idle' : 'open'}
-        value={count ? 1 : undefined}
-        options={WIRE}
       />
       <Autocomplete.Status className="ww-hidden">
         {count ? resultsText(count) : null}

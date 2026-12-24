@@ -9,11 +9,11 @@
     --ww-font-prose: Recursive, ui-sans-serif, system-ui, sans-serif;
     --ww-font-prose-settings: "MONO" 0, "CASL" 0.3, "CRSV" 0.5;
     --ww-font-code: Recursive, ui-monospace, Menlo, monospace;
-    --ww-font-size: 16px;
-    --ww-weight-strong: 650;
-    --ww-radius: 0px;
-    --ww-control: 46px;
-    --ww-pad: 20px;
+    --ww-font-size: 15px;
+    --ww-weight-strong: 600;
+    --ww-radius: 6px;
+    --ww-control: 40px;
+    --ww-pad: 16px;
     --ww-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   :where([data-ww-look="line"]) {
@@ -64,8 +64,10 @@
     }
   }
 
-  /* The colours that tell lines and bars apart. */
   :where(:root, [data-ww-theme]) {
+    /* The edge of a control. Stronger than `line`, so an empty field can be found. */
+    --ww-edge: color-mix(in srgb, var(--ww-faint) 70%, var(--ww-ground));
+    /* The colours that tell lines and bars apart. */
     --ww-series-1: var(--ww-accent);
     --ww-series-2: var(--ww-function);
     --ww-series-3: var(--ww-string);

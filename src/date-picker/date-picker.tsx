@@ -2,7 +2,6 @@ import { Popover } from '@base-ui/react/popover'
 import { DayPicker, type Matcher } from '@daypicker/react'
 import { type ComponentProps, type ReactNode, useId, useMemo, useRef, useState } from 'react'
 import { useLook } from '../look/provider'
-import { Wire } from '../wire'
 import { intlFor, toIsoDay, toLocalDay } from './dates'
 import './date-picker.css'
 
@@ -33,8 +32,6 @@ export interface DatePickerProps
   todayLabel?: string | undefined
   selectedLabel?: string | undefined
 }
-
-const WIRE = { taper: false, swell: 0.4, sag: 4, gap: 7 } as const
 
 const CLASSES = {
   root: 'ww-date-calendar',
@@ -116,7 +113,7 @@ export function DatePicker({
         {label}
       </label>
       <Popover.Root open={open} onOpenChange={(next) => setOpen(next)}>
-        <div className="ww-date-field">
+        <div className="ww-box ww-date-field">
           <Popover.Trigger
             {...rest}
             ref={trigger}
@@ -142,7 +139,6 @@ export function DatePicker({
               <span id={`${valueId}clear`}>{clearLabel}</span>
             </button>
           ) : null}
-          <Wire className="ww-date-wire" value={open ? 1 : 0} options={WIRE} />
         </div>
         <Popover.Portal container={portal}>
           <Popover.Positioner className="ww-date-positioner" sideOffset={6} align="start">

@@ -35,7 +35,7 @@ function TabsDemo() {
 export default {
   title: 'Tabs',
   order: 12,
-  note: 'One wire slides under the tab you pick and stretches to fit it.',
+  note: 'The line slides to the tab you pick and stretches to fit it.',
   code: '<Tabs label="Service" items={[{ value, label, content }]} />',
   Demo: TabsDemo,
 } satisfies Demo

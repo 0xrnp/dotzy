@@ -90,7 +90,7 @@ export function RadioGroup<V extends string = string>({
                   disabled={option.disabled ?? false}
                   className="ww-radio"
                 >
-                  <Radio.Indicator className="ww-radio-mark ww-fill" />
+                  <Radio.Indicator className="ww-radio-mark" />
                 </Radio.Root>
               )}
             />

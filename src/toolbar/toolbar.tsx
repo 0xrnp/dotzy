@@ -2,7 +2,6 @@ import { Toggle } from '@base-ui/react/toggle'
 import { Toolbar as Base } from '@base-ui/react/toolbar'
 import { type ComponentProps, useState } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
-import { Wire } from '../wire'
 import './toolbar.css'
 
 export interface ToolbarProps extends Omit<ComponentProps<typeof Base.Root>, 'className'> {
@@ -58,8 +57,6 @@ export interface ToolbarToggleProps extends Omit<ToolbarButtonProps, 'value' | '
   onPressedChange?: ToggleProps['onPressedChange'] | undefined
 }
 
-const WIRE = { taper: false, swell: 0.4, glow: 0 } as const
-
 export function ToolbarToggle({
   pressed,
   defaultPressed = false,
@@ -87,7 +84,6 @@ export function ToolbarToggle({
       }
     >
       {children}
-      <Wire className="ww-toolbar-wire" signal={on ? 'done' : 'idle'} options={WIRE} />
     </ToolbarButton>
   )
 }
@@ -118,7 +114,6 @@ export function ToolbarLink({
       render={(props) => renderLink({ ...props, href })}
     >
       {children}
-      {current ? <Wire className="ww-toolbar-wire" signal="done" options={WIRE} /> : null}
     </Base.Link>
   )
 }

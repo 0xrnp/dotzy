@@ -8,26 +8,27 @@
   .ww-switch > label {
     align-self: stretch;
     align-content: center;
-    padding-left: 14px;
+    padding-left: 10px;
     cursor: pointer;
   }
   .ww-switch-control {
     flex: none;
-    width: 78px;
-    height: 34px;
-    padding: 0;
-    border: 0;
-    background: none;
+    width: 40px;
+    height: 24px;
+    padding: 0 3px;
+    border: 1px solid var(--ww-edge);
+    background: var(--ww-raised);
     color: inherit;
     cursor: pointer;
-    border-radius: var(--ww-radius);
+    border-radius: 12px;
+    box-sizing: border-box;
+    transition:
+      background-color var(--ww-move-snap),
+      border-color var(--ww-move-snap);
   }
   .ww-switch-control:focus-visible {
     outline: 2px solid var(--ww-accent);
     outline-offset: 3px;
-  }
-  .ww-switch-control > .ww-switch-wire {
-    height: 100%;
   }
   .ww-switch:has([data-disabled]) {
     color: var(--ww-quiet);
@@ -37,5 +38,23 @@
   }
   .ww-switch-control[data-disabled] {
     opacity: 0.7;
+  }
+  .ww-switch-control[data-checked] {
+    border-color: var(--ww-accent);
+    background: var(--ww-accent);
+  }
+  .ww-switch-thumb {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--ww-quiet);
+    transition:
+      translate var(--ww-move-snap),
+      background-color var(--ww-move-snap);
+  }
+  .ww-switch-thumb[data-checked] {
+    translate: 16px 0;
+    background: var(--ww-ground);
   }
 }

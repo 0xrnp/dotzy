@@ -31,9 +31,11 @@
     cursor: col-resize;
     touch-action: none;
     container-type: size;
+    background: linear-gradient(var(--ww-line), var(--ww-line)) center / 1px 100% no-repeat;
   }
   .ww-split-divider[data-orientation="horizontal"] {
     cursor: row-resize;
+    background-size: 100% 1px;
   }
   /* Wider than it looks, so that it is easy to take hold of. */
   .ww-split-divider::before {
@@ -67,20 +69,5 @@
   .ww-split-divider:focus-visible::before {
     outline: 2px solid var(--ww-accent);
     outline-offset: -2px;
-  }
-  /* A wire is drawn left to right, so an upright one is turned. */
-  .ww-split-divider > .ww-split-wire {
-    position: absolute;
-    top: 0;
-    left: 12px;
-    width: 100cqh;
-    height: 12px;
-    transform-origin: 0 0;
-    rotate: 90deg;
-  }
-  .ww-split-divider[data-orientation="horizontal"] > .ww-split-wire {
-    left: 0;
-    width: 100%;
-    rotate: none;
   }
 }

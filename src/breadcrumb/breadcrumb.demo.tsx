@@ -45,7 +45,7 @@ function BreadcrumbDemo() {
 export default {
   title: 'Breadcrumb',
   order: 61,
-  note: 'The way back, joined by short wires. When there is no room the middle folds into a menu.',
+  note: 'The way back. When there is no room the middle folds into a menu.',
   code: '<Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Billing", href: "/billing" }]} />',
   Demo: BreadcrumbDemo,
 } satisfies Demo
