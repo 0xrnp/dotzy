@@ -1,6 +1,7 @@
 import { Field as BaseField } from '@base-ui/react/field'
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Wire } from '../wire'
+import { Head, Messages } from './parts'
 import './field.css'
 
 export interface FieldProps
@@ -37,7 +38,7 @@ export function Field({
   error,
   multiline = false,
   rows = 3,
-  requiredLabel = 'required',
+  requiredLabel,
   name,
   disabled = false,
   required,
@@ -72,14 +73,9 @@ export function Field({
       disabled={disabled}
       invalid={Boolean(message)}
     >
-      <div className="ww-field-head">
+      <Head required={required} requiredLabel={requiredLabel}>
         <BaseField.Label className="ww-field-label">{label}</BaseField.Label>
-        {required ? (
-          <span className="ww-field-required" aria-hidden="true">
-            {requiredLabel}
-          </span>
-        ) : null}
-      </div>
+      </Head>
       <BaseField.Control
         {...rest}
         {...(multiline ? { render: <textarea rows={rows} /> } : {})}
@@ -106,27 +102,7 @@ export function Field({
         value={message && focused ? 1 : undefined}
         options={WIRE}
       />
-      {/* Both messages share one cell, so the space does not change when they swap. */}
-      <div className="ww-field-messages">
-        {message ? (
-          description ? (
-            <div className="ww-field-description" data-replaced="" aria-hidden="true">
-              {description}
-            </div>
-          ) : null
-        ) : description ? (
-          <BaseField.Description render={<div />} className="ww-field-description">
-            {description}
-          </BaseField.Description>
-        ) : null}
-        <div className="ww-field-live" aria-live="polite">
-          {message ? (
-            <BaseField.Error match className="ww-field-error">
-              {message}
-            </BaseField.Error>
-          ) : null}
-        </div>
-      </div>
+      <Messages description={description} message={message} />
     </BaseField.Root>
   )
 }
