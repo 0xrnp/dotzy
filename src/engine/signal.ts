@@ -27,7 +27,7 @@ export function readSignal(signal: Signal, value?: number): Reading {
   const lit = value === undefined ? undefined : clamp(value)
   const reading = (
     levels: Partial<WireLevels>,
-    tone: Tone = 'ink',
+    tone: Tone = 'accent',
     essential = false,
   ): Reading => ({
     levels: { ...base, ...levels },
@@ -40,7 +40,7 @@ export function readSignal(signal: Signal, value?: number): Reading {
     case 'live':
       return reading({ flow: 1, lit: lit ?? 0 })
     case 'busy':
-      return lit === undefined ? reading({ flow: 1 }, 'ink', true) : reading({ lit })
+      return lit === undefined ? reading({ flow: 1 }, 'accent', true) : reading({ lit })
     case 'done':
       return reading({ lit: 1 })
     case 'strained':

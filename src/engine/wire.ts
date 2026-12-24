@@ -3,7 +3,7 @@ import { readSignal, type Signal } from './signal'
 
 /** `calm` moves only on change or while loading. `off` jumps straight to the result. */
 export type Motion = 'lively' | 'calm' | 'off'
-export type Tone = 'ink' | 'hot' | 'strain' | 'ground'
+export type Tone = 'ink' | 'accent' | 'good' | 'hot' | 'strain' | 'ground'
 
 export interface WireLevels {
   /** Share of the wire that is lit, from the start. */
@@ -69,7 +69,7 @@ export class Wire {
   readonly value: WireLevels = { ...REST }
   readonly target: WireLevels = { ...REST }
   track: Track | null = null
-  tone: Tone = 'ink'
+  tone: Tone = 'accent'
   /** Lit share per second. 0 eases instead. */
   rate = 0
   /** Keeps traffic moving in calm motion. Use for loading only. */
@@ -84,7 +84,7 @@ export class Wire {
   clock = 0
   /** The lit part is going out. Its tone stays until it has. */
   #fading = false
-  #toneAfter: Tone = 'ink'
+  #toneAfter: Tone = 'accent'
 
   constructor(options: Partial<WireOptions> = {}) {
     this.options = { ...defaultWireOptions, ...options }

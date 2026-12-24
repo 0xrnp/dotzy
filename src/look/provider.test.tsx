@@ -23,7 +23,21 @@ describe('Wirework', () => {
     render(<Wirework data-testid="root" theme={{ hot: 'oklch(0.6 0.2 30)' }} />)
     const root = screen.getByTestId('root')
     expect(root.style.getPropertyValue('--ww-hot')).toBe('oklch(0.6 0.2 30)')
-    expect(root.dataset.wwTheme).toBe('custom')
+    expect(root.dataset.wwTheme).toBe('ink')
+  })
+
+  it('says which side of the theme to use, and follows the system by default', () => {
+    render(
+      <>
+        <Wirework data-testid="own" theme="catppuccin" />
+        <Wirework data-testid="light" theme="nord" mode="light" />
+      </>,
+    )
+    expect(screen.getByTestId('own').dataset).toMatchObject({
+      wwTheme: 'catppuccin',
+      wwMode: 'system',
+    })
+    expect(screen.getByTestId('light').dataset.wwMode).toBe('light')
   })
 
   it('lets reduced motion win over the motion prop', () => {

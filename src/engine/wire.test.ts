@@ -73,7 +73,7 @@ describe('Wire', () => {
     expect(wire.tone).toBe('hot')
     run(wire, 2)
     expect(wire.value).toEqual({ lit: 0, flow: 1, snap: 0, weave: 0, bright: 1 })
-    expect(wire.tone).toBe('ink')
+    expect(wire.tone).toBe('accent')
   })
 
   it('goes straight to a value of 0 instead of dimming', () => {

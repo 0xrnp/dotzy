@@ -12,7 +12,7 @@
     overscroll-behavior: contain;
   }
   .ww-toasts:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: -2px;
   }
   /* A one row grid, so a toast can grow from nothing and fold away without a fixed height. */
@@ -52,7 +52,7 @@
     overflow-wrap: anywhere;
   }
   .ww-toast:focus-visible .ww-toast-card {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: -3px;
   }
   .ww-toast-title {
@@ -94,7 +94,7 @@
     text-underline-offset: 3px;
   }
   .ww-toast-button:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: 1px;
   }
   .ww-toast-wire {

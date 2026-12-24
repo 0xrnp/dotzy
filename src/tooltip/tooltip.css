@@ -6,7 +6,7 @@
     max-width: min(260px, var(--available-width));
     padding: 5px 10px;
     border-radius: var(--ww-radius);
-    background: var(--ww-ink);
+    background: var(--ww-accent);
     color: var(--ww-ground);
     font-size: 0.875em;
     line-height: 1.4;

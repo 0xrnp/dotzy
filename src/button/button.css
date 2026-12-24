@@ -9,7 +9,7 @@
     padding: 0 var(--ww-pad);
     border: 0;
     border-radius: var(--ww-radius);
-    background: var(--ww-ink);
+    background: var(--ww-accent);
     color: var(--ww-ground);
     font: inherit;
     font-variation-settings: inherit;
@@ -17,7 +17,7 @@
     cursor: pointer;
   }
   .ww-button:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: 4px;
   }
   .ww-button[data-variant="quiet"] {

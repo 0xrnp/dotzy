@@ -23,7 +23,7 @@
     border-radius: var(--ww-radius);
   }
   .ww-switch-control:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: 3px;
   }
   .ww-switch-control > .ww-switch-wire {

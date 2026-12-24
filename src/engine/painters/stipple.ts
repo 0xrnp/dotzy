@@ -65,7 +65,12 @@ export const stipple: Painter = (ctx, wire, palette) => {
   const traffic = value.flow * (1 - value.snap)
   if (traffic > 0.02) {
     const count = Math.max(1, Math.round(length / options.every))
-    ctx.fillStyle = value.weave > 0.5 ? palette.solid.strain : quiet
+    ctx.fillStyle =
+      value.weave > 0.5
+        ? palette.solid.strain
+        : options.base === 'ink'
+          ? palette.solid.accent
+          : quiet
     for (let j = 0; j < count; j++) {
       const p = ((wire.phase + j / count) % 1) * length
       const alpha = traffic * smooth(p / 18) * smooth((length - p) / 18)

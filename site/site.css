@@ -32,8 +32,13 @@ body {
 .controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 40px;
-  margin-top: 20px;
+  gap: 16px 40px;
+  align-items: end;
+  margin-top: 24px;
+}
+.controls > * {
+  width: auto;
+  min-width: 180px;
 }
 .choices {
   display: flex;

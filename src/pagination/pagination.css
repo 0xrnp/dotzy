@@ -50,7 +50,7 @@
     cursor: not-allowed;
   }
   .ww-pagination-page:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: -2px;
   }
   .ww-pagination-wire.ww-wire {

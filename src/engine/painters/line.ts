@@ -61,7 +61,8 @@ export const line: Painter = (ctx, wire, palette) => {
   const traffic = value.flow * (1 - value.snap)
   if (traffic > 0.02) {
     const count = Math.max(1, Math.round(length / options.every))
-    const color = strained ? palette.solid.strain : palette.solid[options.base]
+    const moving = options.base === 'ink' ? palette.solid.accent : palette.solid[options.base]
+    const color = strained ? palette.solid.strain : moving
     for (let j = 0; j < count; j++) {
       const p = ((wire.phase + j / count) % 1) * length
       const alpha = traffic * smooth(p / 14) * smooth((length - p) / 14)

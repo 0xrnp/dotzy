@@ -54,7 +54,7 @@
     transition: background-color var(--ww-move-snap);
   }
   .ww-toolbar-item:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: -2px;
   }
   .ww-toolbar-item:hover:not([data-disabled]) {

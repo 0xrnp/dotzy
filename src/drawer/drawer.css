@@ -65,7 +65,7 @@
     border-radius: var(--ww-radius) var(--ww-radius) 0 0;
   }
   .ww-drawer:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: -4px;
   }
   .ww-drawer[data-swiping] {
@@ -119,7 +119,7 @@
     overscroll-behavior: contain;
   }
   .ww-drawer-body:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: -2px;
   }
   .ww-drawer-description {
@@ -156,6 +156,6 @@
     color: var(--ww-ink);
   }
   .ww-drawer-close:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
   }
 }

@@ -38,7 +38,7 @@
     background: var(--ww-line);
   }
   .ww-menu-item[data-highlighted] {
-    background: var(--ww-ink);
+    background: var(--ww-accent);
     color: var(--ww-ground);
   }
   /* Keeps the warning while the row is inked. */

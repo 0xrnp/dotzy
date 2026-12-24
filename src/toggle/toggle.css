@@ -23,7 +23,7 @@
     font-weight: var(--ww-weight-strong);
   }
   .ww-toggle:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: 2px;
   }
   .ww-toggle[data-disabled] {
@@ -78,7 +78,7 @@
     font-weight: var(--ww-weight-strong);
   }
   .ww-segmented-option:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: -2px;
   }
   .ww-segmented-option[data-disabled] {

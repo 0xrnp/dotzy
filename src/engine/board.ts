@@ -9,6 +9,11 @@ export interface BoardOptions {
   motion: Motion
   /** One track per wire, for a canvas of this size. Defaults to a straight line. */
   tracks?: ((width: number, height: number) => readonly Track[]) | undefined
+  /**
+   * Runs after the wires have stepped and before they are drawn, to move their tracks.
+   * Returns true while it needs more frames.
+   */
+  onStep?: ((dt: number, motion: Motion) => boolean) | undefined
 }
 
 const awake = new Set<Board>()
@@ -94,13 +99,14 @@ export class Board {
 
   /** Returns true while more frames are needed. */
   step(dt: number): boolean {
-    const { wires, motion } = this.#options
+    const { wires, motion, onStep } = this.#options
     let moving = false
     for (const wire of wires) {
       // Out of sight, a wire skips to its result. One with a rate is measuring something, such as
       // time left, so it keeps going.
       moving = wire.step(dt, this.#visible || wire.rate > 0 ? motion : 'off') || moving
     }
+    moving = onStep?.(dt, this.#visible ? motion : 'off') || moving
     if (this.#visible) this.#paint()
     // A loop nobody sees is a waste, and `wake` starts it again.
     return moving && (this.#visible || wires.some((wire) => wire.rate > 0 && wire.running))

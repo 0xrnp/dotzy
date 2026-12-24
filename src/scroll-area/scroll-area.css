@@ -7,7 +7,7 @@
     min-width: 0;
   }
   .ww-scroll:has(> .ww-scroll-viewport:focus-visible) {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: 2px;
   }
   /* Each edge fades only as far as there is more beyond it. */

@@ -30,7 +30,7 @@
     cursor: pointer;
   }
   .ww-select-trigger:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: 1px;
   }
   .ww-select-trigger[data-disabled] {
@@ -104,7 +104,7 @@
     font-weight: var(--ww-weight-strong);
   }
   .ww-select-item[data-highlighted] {
-    background: var(--ww-ink);
+    background: var(--ww-accent);
     color: var(--ww-ground);
   }
   .ww-select-item[data-disabled] {

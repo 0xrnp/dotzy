@@ -21,7 +21,7 @@
   }
   .ww-badge[data-tone="strong"] {
     border-color: var(--ww-ink);
-    background: var(--ww-ink);
+    background: var(--ww-accent);
     color: var(--ww-ground);
     font-weight: var(--ww-weight-strong);
   }

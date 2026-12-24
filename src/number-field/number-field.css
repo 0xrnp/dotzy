@@ -26,7 +26,7 @@
     user-select: none;
   }
   .ww-number-step:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: -2px;
   }
   .ww-number-step:hover:not([data-disabled]) {

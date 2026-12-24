@@ -24,6 +24,7 @@
   },
   "scripts": {
     "dev": "vite site",
+    "themes": "node scripts/themes.mjs",
     "build": "vite build && tsc -p tsconfig.build.json",
     "build:site": "vite build site",
     "lint": "biome check .",

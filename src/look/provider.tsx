@@ -1,6 +1,7 @@
 import {
   type ComponentPropsWithoutRef,
   createContext,
+  useCallback,
   useContext,
   useMemo,
   useState,
@@ -8,7 +9,8 @@ import {
 } from 'react'
 import type { Motion } from '../engine/wire'
 import { type Look, wireLook } from './look'
-import { type Theme, themeStyle } from './theme'
+import { type Mode, type Theme, themeStyle } from './theme'
+import './themes.css'
 import './tokens.css'
 
 interface LookContext {
@@ -30,36 +32,46 @@ const Context = createContext<LookContext>({
   portal: undefined,
 })
 
-const QUERY = '(prefers-reduced-motion: reduce)'
-function watchReducedMotion(notify: () => void) {
-  const query = matchMedia(QUERY)
-  query.addEventListener('change', notify)
-  return () => query.removeEventListener('change', notify)
+function useMedia(query: string) {
+  const watch = useCallback(
+    (notify: () => void) => {
+      const media = matchMedia(query)
+      media.addEventListener('change', notify)
+      return () => media.removeEventListener('change', notify)
+    },
+    [query],
+  )
+  return useSyncExternalStore(
+    watch,
+    () => matchMedia(query).matches,
+    () => false,
+  )
 }
 
 export interface WireworkProps extends ComponentPropsWithoutRef<'div'> {
   look?: Look
   theme?: Theme
+  /** Light, dark, or whatever the visitor's system says. */
+  mode?: Mode
   /** The visitor's reduced-motion setting always wins over this. */
   motion?: Motion
 }
 
 export function Wirework({
   look = wireLook,
-  theme = 'night',
+  theme = 'ink',
+  mode = 'system',
   motion = 'calm',
   style,
   children,
   ...rest
 }: WireworkProps) {
   const [portal, setPortal] = useState<HTMLElement | null>(null)
-  const reduced = useSyncExternalStore(
-    watchReducedMotion,
-    () => matchMedia(QUERY).matches,
-    () => false,
-  )
-  const themeName = typeof theme === 'string' ? theme : 'custom'
-  const revision = `${look.name}/${typeof theme === 'string' ? theme : JSON.stringify(theme)}`
+  const reduced = useMedia('(prefers-reduced-motion: reduce)')
+  const systemIsDark = useMedia('(prefers-color-scheme: dark)')
+  const side = mode === 'system' ? (systemIsDark ? 'dark' : 'light') : mode
+  const themeName = typeof theme === 'string' ? theme : 'ink'
+  const revision = `${look.name}/${side}/${typeof theme === 'string' ? theme : JSON.stringify(theme)}`
   const value = useMemo<LookContext>(
     () => ({ look, motion: reduced ? 'off' : motion, revision, portal }),
     [look, motion, reduced, revision, portal],
@@ -70,6 +82,7 @@ export function Wirework({
         {...rest}
         data-ww-look={look.name}
         data-ww-theme={themeName}
+        data-ww-mode={mode}
         data-ww-motion={value.motion}
         style={{ ...themeStyle(theme), ...style }}
       >

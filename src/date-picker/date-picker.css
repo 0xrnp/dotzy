@@ -52,7 +52,7 @@
   }
   .ww-date-trigger:focus-visible,
   .ww-date-clear:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: 2px;
   }
   .ww-date-wire {
@@ -159,7 +159,7 @@
     text-underline-offset: 3px;
   }
   .ww-date-selected .ww-date-button {
-    background: var(--ww-ink);
+    background: var(--ww-accent);
     color: var(--ww-ground);
     font-weight: var(--ww-weight-strong);
   }
@@ -178,7 +178,7 @@
   .ww-date-previous:focus-visible,
   .ww-date-next:focus-visible,
   .ww-date-button:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: 1px;
   }
   @media (prefers-reduced-motion: reduce) {

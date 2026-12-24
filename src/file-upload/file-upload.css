@@ -107,7 +107,7 @@
   .ww-upload-drop:focus-visible,
   .ww-upload-actions button:focus-visible,
   .ww-upload-refused button:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: 2px;
   }
   .ww-upload-wire {

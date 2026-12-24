@@ -84,7 +84,7 @@
     user-select: none;
   }
   .ww-command-item[data-highlighted] {
-    background: var(--ww-ink);
+    background: var(--ww-accent);
     color: var(--ww-ground);
   }
   .ww-command-item[data-disabled] {
@@ -122,7 +122,7 @@
     cursor: pointer;
   }
   .ww-command-close:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: -4px;
   }
   @media (prefers-reduced-motion: reduce) {

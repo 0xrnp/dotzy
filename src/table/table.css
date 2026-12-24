@@ -8,7 +8,7 @@
     overflow-x: auto;
   }
   .ww-table-scroll:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: -2px;
   }
   .ww-table table {
@@ -58,7 +58,7 @@
     cursor: pointer;
   }
   .ww-table thead button:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: 2px;
   }
   .ww-table th[aria-sort] button {

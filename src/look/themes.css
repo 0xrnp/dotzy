@@ -1,0 +1,304 @@
+/* Written by scripts/themes.mjs. Change the palettes there and run `pnpm themes`. */
+
+/* Typed, so `light-dark()` and `var()` are resolved before a canvas reads them. */
+@property --ww-ground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0c0b0c;
+}
+@property --ww-raised {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #171516;
+}
+@property --ww-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2a2728;
+}
+@property --ww-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f0ea;
+}
+@property --ww-quiet {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a8a29a;
+}
+@property --ww-faint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7a746e;
+}
+@property --ww-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f0ea;
+}
+@property --ww-hot {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff4b3e;
+}
+@property --ww-strain {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffb59e;
+}
+@property --ww-good {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a9d8b0;
+}
+@property --ww-keyword {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f0ea;
+}
+@property --ww-string {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d9c9a8;
+}
+@property --ww-function {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f0ea;
+}
+@property --ww-number {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffb59e;
+}
+@property --ww-type {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c9c2f0;
+}
+@property --ww-comment {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a8a29a;
+}
+
+@layer wirework {
+  :where([data-ww-mode="light"]) {
+    color-scheme: light;
+  }
+  :where([data-ww-mode="dark"]) {
+    color-scheme: dark;
+  }
+  :where([data-ww-mode="system"]) {
+    color-scheme: light dark;
+  }
+
+  :where(:root, [data-ww-theme="ink"]) {
+    --ww-ground: light-dark(#fcfcfa, #0c0b0c);
+    --ww-raised: light-dark(#f0f0ed, #171516);
+    --ww-line: light-dark(#dad8d3, #2a2728);
+    --ww-ink: light-dark(#171415, #f4f0ea);
+    --ww-quiet: light-dark(#5d5855, #a8a29a);
+    --ww-faint: light-dark(#85807c, #7a746e);
+    --ww-accent: light-dark(#171415, #f4f0ea);
+    --ww-hot: light-dark(#d0241a, #ff4b3e);
+    --ww-strain: light-dark(#a34a08, #ffb59e);
+    --ww-good: light-dark(#2c7a44, #a9d8b0);
+    --ww-keyword: light-dark(#171415, #f4f0ea);
+    --ww-string: light-dark(#6d5410, #d9c9a8);
+    --ww-function: light-dark(#171415, #f4f0ea);
+    --ww-number: light-dark(#a34a08, #ffb59e);
+    --ww-type: light-dark(#4b3f8f, #c9c2f0);
+    --ww-comment: light-dark(#5d5855, #a8a29a);
+  }
+
+  :where([data-ww-theme="petrol"]) {
+    --ww-ground: light-dark(#f6faf8, #0b1a1d);
+    --ww-raised: light-dark(#e7efec, #12292d);
+    --ww-line: light-dark(#cddbd7, #24403f);
+    --ww-ink: light-dark(#0f272b, #eaf2ee);
+    --ww-quiet: light-dark(#52696a, #8ea7a6);
+    --ww-faint: light-dark(#7d9190, #6b8988);
+    --ww-accent: light-dark(#0b6b70, #7fd8d0);
+    --ww-hot: light-dark(#c5163f, #ff6581);
+    --ww-strain: light-dark(#865500, #ffd069);
+    --ww-good: light-dark(#24743c, #8fe0a8);
+    --ww-keyword: light-dark(#0b6b70, #7fd8d0);
+    --ww-string: light-dark(#865500, #ffd069);
+    --ww-function: light-dark(#1f5fa8, #a8c8ff);
+    --ww-number: light-dark(#a34a08, #ffb38a);
+    --ww-type: light-dark(#6442a8, #c4b5fd);
+    --ww-comment: light-dark(#52696a, #8ea7a6);
+  }
+
+  :where([data-ww-theme="iris"]) {
+    --ww-ground: light-dark(#fbf9ff, #14101f);
+    --ww-raised: light-dark(#f1ecfb, #1e182d);
+    --ww-line: light-dark(#ddd4ef, #30274a);
+    --ww-ink: light-dark(#1f1633, #efeafb);
+    --ww-quiet: light-dark(#645a7d, #a99fc4);
+    --ww-faint: light-dark(#8d83a6, #7d7299);
+    --ww-accent: light-dark(#6a3de8, #b08cff);
+    --ww-hot: light-dark(#cf1d47, #ff5c7c);
+    --ww-strain: light-dark(#9a5200, #ffc46b);
+    --ww-good: light-dark(#1c7a45, #7ee0a8);
+    --ww-keyword: light-dark(#6a3de8, #b08cff);
+    --ww-string: light-dark(#9a5200, #ffc46b);
+    --ww-function: light-dark(#2a5fd0, #8fb8ff);
+    --ww-number: light-dark(#b8420f, #ff9e7a);
+    --ww-type: light-dark(#0b7285, #7fd8e8);
+    --ww-comment: light-dark(#645a7d, #a99fc4);
+  }
+
+  :where([data-ww-theme="catppuccin"]) {
+    --ww-ground: light-dark(#eff1f5, #1e1e2e);
+    --ww-raised: light-dark(#e6e9ef, #282839);
+    --ww-line: light-dark(#ccd0da, #313244);
+    --ww-ink: light-dark(#4c4f69, #cdd6f4);
+    --ww-quiet: light-dark(#63667c, #a6adc8); /* light was #6c6f85 */
+    --ww-faint: light-dark(#8c8fa1, #7f849c);
+    --ww-accent: light-dark(#8535eb, #cba6f7); /* light was #8839ef */
+    --ww-hot: light-dark(#ce0436, #f38ba8); /* light was #d20f39 */
+    --ww-strain: light-dark(#c52a00, #fab387); /* light was #fe640b */
+    --ww-good: light-dark(#087800, #a6e3a1); /* light was #40a02b */
+    --ww-keyword: light-dark(#8535eb, #cba6f7); /* light was #8839ef */
+    --ww-string: light-dark(#087800, #a6e3a1); /* light was #40a02b */
+    --ww-function: light-dark(#135cea, #89b4fa); /* light was #1e66f5 */
+    --ww-number: light-dark(#c52a00, #fab387); /* light was #fe640b */
+    --ww-type: light-dark(#a05400, #f9e2af); /* light was #df8e1d */
+    --ww-comment: light-dark(#65687b, #9399b2); /* light was #7c7f93 */
+  }
+
+  :where([data-ww-theme="tokyo-night"]) {
+    --ww-ground: light-dark(#e1e2e7, #1a1b26);
+    --ww-raised: light-dark(#d0d5e3, #22243a);
+    --ww-line: light-dark(#c4c8da, #292e42);
+    --ww-ink: light-dark(#2f57b5, #c0caf5); /* light was #3760bf */
+    --ww-quiet: light-dark(#485893, #a9b1d6); /* light was #6172b0 */
+    --ww-faint: light-dark(#68709a, #737aa2);
+    --ww-accent: light-dark(#0057c0, #7aa2f7); /* light was #2e7de9 */
+    --ww-hot: light-dark(#aa272c, #f7768e); /* light was #c64343 */
+    --ww-strain: light-dark(#745527, #e0af68); /* light was #8c6c3e */
+    --ww-good: light-dark(#476428, #9ece6a); /* light was #587539 */
+    --ww-keyword: light-dark(#7b30ce, #bb9af7); /* light was #9854f1 */
+    --ww-string: light-dark(#476428, #9ece6a); /* light was #587539 */
+    --ww-function: light-dark(#0057c0, #7aa2f7); /* light was #2e7de9 */
+    --ww-number: light-dark(#974400, #ff9e64); /* light was #b15c00 */
+    --ww-type: light-dark(#006288, #7dcfff); /* light was #007197 */
+    --ww-comment: light-dark(#535a80, #818bb8); /* light was #848cb5, dark was #565f89 */
+  }
+
+  :where([data-ww-theme="rose-pine"]) {
+    --ww-ground: light-dark(#faf4ed, #191724);
+    --ww-raised: light-dark(#fffaf3, #1f1d2e);
+    --ww-line: light-dark(#f2e9e1, #26233a);
+    --ww-ink: light-dark(#575279, #e0def4);
+    --ww-quiet: light-dark(#706c8a, #908caa); /* light was #797593 */
+    --ww-faint: light-dark(#9893a5, #6e6a86);
+    --ww-accent: light-dark(#7b6693, #c4a7e7); /* light was #907aa9 */
+    --ww-hot: light-dark(#a7576e, #eb6f92); /* light was #b4637a */
+    --ww-strain: light-dark(#a55c00, #f6c177); /* light was #ea9d34 */
+    --ww-good: light-dark(#286983, #9ccfd8);
+    --ww-keyword: light-dark(#286983, #4d8fab); /* dark was #31748f */
+    --ww-string: light-dark(#a55c00, #f6c177); /* light was #ea9d34 */
+    --ww-function: light-dark(#a85855, #ebbcba); /* light was #d7827e */
+    --ww-number: light-dark(#a85855, #ebbcba); /* light was #d7827e */
+    --ww-type: light-dark(#3b7984, #9ccfd8); /* light was #56949f */
+    --ww-comment: light-dark(#716d7e, #8884a1); /* light was #9893a5, dark was #6e6a86 */
+  }
+
+  :where([data-ww-theme="gruvbox"]) {
+    --ww-ground: light-dark(#fbf1c7, #282828);
+    --ww-raised: light-dark(#f2e5bc, #32302f);
+    --ww-line: light-dark(#d5c4a1, #504945);
+    --ww-ink: light-dark(#3c3836, #ebdbb2);
+    --ww-quiet: light-dark(#665c54, #bdae93);
+    --ww-faint: light-dark(#928374, #928374);
+    --ww-accent: light-dark(#af3a03, #fe8019);
+    --ww-hot: light-dark(#9d0006, #ff664f); /* dark was #fb4934 */
+    --ww-strain: light-dark(#955800, #fabd2f); /* light was #b57614 */
+    --ww-good: light-dark(#6d6800, #b8bb26); /* light was #79740e */
+    --ww-keyword: light-dark(#9d0006, #ff664f); /* dark was #fb4934 */
+    --ww-string: light-dark(#6d6800, #b8bb26); /* light was #79740e */
+    --ww-function: light-dark(#397250, #8ec07c); /* light was #427b58 */
+    --ww-number: light-dark(#8f3f71, #d3869b);
+    --ww-type: light-dark(#955800, #fabd2f); /* light was #b57614 */
+    --ww-comment: light-dark(#716355, #a49586); /* light was #928374, dark was #928374 */
+  }
+
+  :where([data-ww-theme="dracula"]) {
+    --ww-ground: light-dark(#fffbeb, #282a36);
+    --ww-raised: light-dark(#f5f0dc, #343746);
+    --ww-line: light-dark(#cfcfde, #44475a);
+    --ww-ink: light-dark(#1f1f1f, #f8f8f2);
+    --ww-quiet: light-dark(#6c664b, #bcc2d8);
+    --ww-faint: light-dark(#8f8a72, #6272a4);
+    --ww-accent: light-dark(#644ac9, #bd93f9);
+    --ww-hot: light-dark(#c73627, #ff7773); /* light was #cb3a2a, dark was #ff5555 */
+    --ww-strain: light-dark(#a34d14, #ffb86c);
+    --ww-good: light-dark(#14710a, #50fa7b);
+    --ww-keyword: light-dark(#a3144d, #ff79c6);
+    --ww-string: light-dark(#816b10, #f1fa8c); /* light was #846e15 */
+    --ww-function: light-dark(#14710a, #50fa7b);
+    --ww-number: light-dark(#644ac9, #bd93f9);
+    --ww-type: light-dark(#036a96, #8be9fd);
+    --ww-comment: light-dark(#6c664b, #8e9fd4); /* dark was #6272a4 */
+  }
+
+  :where([data-ww-theme="nord"]) {
+    --ww-ground: light-dark(#eceff4, #2e3440);
+    --ww-raised: light-dark(#e5e9f0, #3b4252);
+    --ww-line: light-dark(#d8dee9, #4c566a);
+    --ww-ink: light-dark(#2e3440, #eceff4);
+    --ww-quiet: light-dark(#4c566a, #d8dee9);
+    --ww-faint: light-dark(#7b88a1, #7b88a1);
+    --ww-accent: light-dark(#476993, #88c0d0); /* light was #5e81ac */
+    --ww-hot: light-dark(#a44953, #f6929a); /* light was #bf616a, dark was #bf616a */
+    --ww-strain: light-dark(#98553f, #ebcb8b); /* light was #d08770 */
+    --ww-good: light-dark(#566e40, #a3be8c); /* light was #a3be8c */
+    --ww-keyword: light-dark(#476993, #90b1d1); /* light was #5e81ac, dark was #81a1c1 */
+    --ww-string: light-dark(#566e40, #a3be8c); /* light was #a3be8c */
+    --ww-function: light-dark(#3a707f, #88c0d0); /* light was #88c0d0 */
+    --ww-number: light-dark(#7f5c79, #caa4c3); /* light was #b48ead, dark was #b48ead */
+    --ww-type: light-dark(#45706f, #8fbcbb); /* light was #8fbcbb */
+    --ww-comment: light-dark(#5b6882, #a2b1cd); /* light was #616e88, dark was #616e88 */
+  }
+
+  :where([data-ww-theme="everforest"]) {
+    --ww-ground: light-dark(#fdf6e3, #2d353b);
+    --ww-raised: light-dark(#f4f0d9, #343f44);
+    --ww-line: light-dark(#e0dcc7, #475258);
+    --ww-ink: light-dark(#5c6a72, #d3c6aa);
+    --ww-quiet: light-dark(#627061, #a0aca3); /* light was #829181, dark was #9da9a0 */
+    --ww-faint: light-dark(#939f91, #7a8478);
+    --ww-accent: light-dark(#627300, #a7c080); /* light was #8da101 */
+    --ww-hot: light-dark(#cd272e, #f48a8c); /* light was #f85552, dark was #e67e80 */
+    --ww-strain: light-dark(#9b5f00, #dbbc7f); /* light was #dfa000 */
+    --ww-good: light-dark(#627300, #a7c080); /* light was #8da101 */
+    --ww-keyword: light-dark(#cd272e, #f48a8c); /* light was #f85552, dark was #e67e80 */
+    --ww-string: light-dark(#9b5f00, #dbbc7f); /* light was #dfa000 */
+    --ww-function: light-dark(#627300, #a7c080); /* light was #8da101 */
+    --ww-number: light-dark(#b34091, #d699b6); /* light was #df69ba */
+    --ww-type: light-dark(#0673a2, #7fbbb3); /* light was #3a94c5 */
+    --ww-comment: light-dark(#646f62, #9daba1); /* light was #939f91, dark was #859289 */
+  }
+
+  :where([data-ww-theme="kanagawa"]) {
+    --ww-ground: light-dark(#f2ecbc, #1f1f28);
+    --ww-raised: light-dark(#e7dba0, #2a2a37);
+    --ww-line: light-dark(#d5cea3, #363646);
+    --ww-ink: light-dark(#545464, #dcd7ba);
+    --ww-quiet: light-dark(#636053, #c8c093); /* light was #716e61 */
+    --ww-faint: light-dark(#8a8980, #727169);
+    --ww-accent: light-dark(#456092, #7e9cd8); /* light was #4d699b */
+    --ww-hot: light-dark(#b32b42, #e86b79); /* light was #c84053, dark was #e46876 */
+    --ww-strain: light-dark(#9d4200, #e6c384); /* light was #cc6d00 */
+    --ww-good: light-dark(#4d662b, #98bb6c); /* light was #6f894e */
+    --ww-keyword: light-dark(#624c83, #9e88c2); /* dark was #957fb8 */
+    --ww-string: light-dark(#4d662b, #98bb6c); /* light was #6f894e */
+    --ww-function: light-dark(#456092, #7e9cd8); /* light was #4d699b */
+    --ww-number: light-dark(#95415f, #d27e99); /* light was #b35b79 */
+    --ww-type: light-dark(#43645e, #7aa89f); /* light was #597b75 */
+    --ww-comment: light-dark(#636053, #939289); /* light was #716e61, dark was #727169 */
+  }
+}

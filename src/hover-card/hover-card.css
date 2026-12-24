@@ -5,7 +5,7 @@
     text-underline-offset: 3px;
   }
   .ww-hover-card-link:focus-visible {
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: 3px;
   }
   .ww-hover-card-positioner {

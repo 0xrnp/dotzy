@@ -9,20 +9,20 @@ Status: early. The base, `Wire` and `Button` exist. Nothing is published yet.
 import { Button, Wirework, wireLook } from 'wirework'
 import 'wirework/styles.css'
 
-;<Wirework look={wireLook} theme="night">
+;<Wirework look={wireLook} theme="ink">
   <Button run={save}>save changes</Button>
 </Wirework>
 ```
 
 ## Make it yours
 
-| You want to change   | Do this                                                            |
-| -------------------- | ------------------------------------------------------------------ |
-| Colours              | `theme="paper"`, or `theme={{ hot: 'var(--brand)' }}`              |
-| One component        | `className` or `style`. Library CSS sits in a layer, so yours wins |
-| Shape and type       | Set the `--ww-*` variables under your own `[data-ww-look='name']`  |
-| How states are drawn | Pass your own `{ name, painter }` as `look`                        |
-| Amount of movement   | `motion="calm"` (default), `"lively"` or `"off"`                   |
+| You want to change   | Do this                                                                          |
+| -------------------- | -------------------------------------------------------------------------------- |
+| Colours              | `theme="catppuccin"` and `mode="light"`, or `theme={{ accent: 'var(--brand)' }}` |
+| One component        | `className` or `style`. Library CSS sits in a layer, so yours wins               |
+| Shape and type       | Set the `--ww-*` variables under your own `[data-ww-look='name']`                |
+| How states are drawn | Pass your own `{ name, painter }` as `look`                                      |
+| Amount of movement   | `motion="calm"` (default), `"lively"` or `"off"`                                 |
 
 The visitor's reduced-motion setting always wins. The drawing engine has no
 React in it and is available from `wirework/engine`.

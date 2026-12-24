@@ -34,7 +34,7 @@
   }
   [data-state="done"] .ww-steps-node {
     border-color: var(--ww-ink);
-    background: var(--ww-ink);
+    background: var(--ww-accent);
   }
   [data-state="running"] .ww-steps-node {
     border-color: var(--ww-ink);
