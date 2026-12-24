@@ -1,0 +1,116 @@
+@layer wirework {
+  .ww-table {
+    width: 100%;
+    min-width: 0;
+  }
+  .ww-table-scroll {
+    position: relative;
+    overflow-x: auto;
+  }
+  .ww-table-scroll:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: -2px;
+  }
+  .ww-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+  }
+  .ww-table caption {
+    text-align: start;
+    color: var(--ww-quiet);
+    padding: 0;
+  }
+  .ww-table caption > span {
+    position: sticky;
+    left: 0;
+  }
+  .ww-table th,
+  .ww-table td {
+    height: var(--ww-control);
+    padding: 4px var(--ww-pad) 4px 4px;
+    text-align: start;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--ww-line);
+  }
+  .ww-table [data-align="end"] {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .ww-table thead th {
+    color: var(--ww-quiet);
+    font-weight: var(--ww-weight-strong);
+    white-space: nowrap;
+    border-bottom: 0;
+  }
+  .ww-table tbody th {
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-table thead button {
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ww-radius);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .ww-table thead button:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: 2px;
+  }
+  .ww-table th[aria-sort] button {
+    color: var(--ww-ink);
+  }
+  .ww-table-arrow {
+    display: inline-block;
+    width: 1.2em;
+    text-align: end;
+  }
+  .ww-table-busy {
+    height: 10px;
+    border-bottom: 1px solid var(--ww-line);
+  }
+  .ww-table-busy .ww-wire {
+    height: 9px;
+  }
+  .ww-table-placeholder {
+    display: grid;
+    gap: var(--ww-control);
+    width: 100%;
+    padding: 6px 0;
+  }
+  .ww-table-bar {
+    width: 40%;
+    height: 2px;
+    background: var(--ww-line);
+  }
+  .ww-table table[aria-busy] tbody {
+    color: var(--ww-quiet);
+  }
+  .ww-table .ww-table-note {
+    padding: 20px 4px;
+    color: var(--ww-quiet);
+  }
+  /* Stays in view while the table is scrolled sideways. */
+  .ww-table-note > div {
+    position: sticky;
+    left: 4px;
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    max-width: min(32em, calc(100vw - 80px));
+  }
+  .ww-table-note strong {
+    color: var(--ww-hot);
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-table-note p {
+    margin: 4px 0 0;
+  }
+  .ww-table-broken {
+    max-width: 220px;
+  }
+}
