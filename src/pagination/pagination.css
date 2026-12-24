@@ -1,0 +1,63 @@
+@layer wirework {
+  .ww-pagination {
+    max-width: 100%;
+  }
+  .ww-pagination > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .ww-pagination-page,
+  .ww-pagination-gap {
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    min-height: var(--ww-control);
+    padding: 0 6px;
+  }
+  .ww-pagination-gap {
+    color: var(--ww-quiet);
+  }
+  .ww-pagination-page {
+    position: relative;
+    border: 0;
+    border-radius: var(--ww-radius);
+    background: none;
+    color: var(--ww-quiet);
+    font: inherit;
+    font-variation-settings: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      color var(--ww-move-snap),
+      background-color var(--ww-move-snap);
+  }
+  .ww-pagination-page:hover {
+    background: var(--ww-line);
+    color: var(--ww-ink);
+  }
+  .ww-pagination-page[aria-current] {
+    color: var(--ww-ink);
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-pagination-page[aria-disabled] {
+    background: none;
+    color: var(--ww-faint);
+    cursor: not-allowed;
+  }
+  .ww-pagination-page:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: -2px;
+  }
+  .ww-pagination-wire.ww-wire {
+    position: absolute;
+    bottom: 1px;
+    left: 2px;
+    width: calc(100% - 4px);
+    height: 12px;
+  }
+}
