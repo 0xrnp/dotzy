@@ -1,4 +1,3 @@
-import { Button } from '@base-ui/react/button'
 import {
   type ComponentPropsWithoutRef,
   type KeyboardEvent,
@@ -7,9 +6,9 @@ import {
   useState,
 } from 'react'
 import { useLive } from '../article/use-live'
+import { Button } from '../button'
 import { CodeBlock, type CodeBlockProps } from '../code-block'
 import { highlightCode } from '../highlight'
-import { Icon } from '../look/icon'
 import { Wire } from '../wire'
 import './step-through.css'
 
@@ -214,26 +213,26 @@ export function StepThrough({
         {live && step ? (
           <>
             <div className="ww-walk-nav">
+              <Wire className="ww-walk-wire" value={(at + 1) / steps.length} options={WIRE} />
               <Button
-                className="ww-walk-button"
-                aria-label={previousLabel}
+                variant="quiet"
+                size="small"
                 disabled={at === 0}
                 focusableWhenDisabled
                 onClick={() => go(at - 1)}
               >
-                <Icon name="arrow-left" />
+                {previousLabel}
               </Button>
+              <span className="ww-walk-count">{stepLabel(at + 1, steps.length)}</span>
               <Button
-                className="ww-walk-button"
-                aria-label={nextLabel}
+                variant="quiet"
+                size="small"
                 disabled={at === steps.length - 1}
                 focusableWhenDisabled
                 onClick={() => go(at + 1)}
               >
-                <Icon name="arrow-right" />
+                {nextLabel}
               </Button>
-              <Wire className="ww-walk-wire" value={(at + 1) / steps.length} options={WIRE} />
-              <span className="ww-walk-count">{stepLabel(at + 1, steps.length)}</span>
             </div>
             <div className="ww-walk-note" aria-live="polite" aria-atomic="true">
               <span className="ww-hidden">{stepLabel(at + 1, steps.length)}. </span>

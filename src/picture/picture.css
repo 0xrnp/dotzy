@@ -124,4 +124,10 @@
   .ww-picture-legend .ww-picture-box[data-mark="waiting"]::before {
     inset: auto 0 5px;
   }
+  @media (forced-colors: active) {
+    .ww-picture-box:is([data-mark="done"], [data-mark="wrong"])::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
 }

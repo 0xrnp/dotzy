@@ -16,6 +16,11 @@
   .ww-time-input::-webkit-calendar-picker-indicator {
     display: none;
   }
+  /* Safari dims a locked time a second time. */
+  .ww-time-input:disabled::-webkit-datetime-edit {
+    color: var(--ww-quiet);
+    opacity: 1;
+  }
   .ww-time-open {
     display: grid;
     flex: none;
@@ -125,5 +130,12 @@
     text-transform: uppercase;
     white-space: nowrap;
     content: attr(data-head) / "";
+  }
+  @media (forced-colors: active) {
+    .ww-time-cell:has(:checked) {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
   }
 }

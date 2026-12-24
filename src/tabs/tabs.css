@@ -32,6 +32,7 @@
     overflow: auto hidden;
     scroll-behavior: smooth;
     scrollbar-width: none;
+    scroll-padding-inline: 40px;
   }
   /* The row fades out where there is more, instead of cutting a word in two. */
   @supports (animation-timeline: scroll()) {

@@ -77,11 +77,13 @@ export class Board {
     this.#canvas.height = Math.round(height * scale)
     const tracks = this.#options.tracks?.(width, height)
     this.#options.wires.forEach((wire, i) => {
+      // Half a lit dot, so that the first and the last one stand on the edges.
+      const edge = wire.options.weight * 0.64
       wire.track =
         tracks?.[i] ??
         makeTrack([
-          [3, height / 2],
-          [width - 3, height / 2],
+          [edge, height / 2],
+          [width - edge, height / 2],
         ])
     })
     // Resizing clears the canvas, so draw now instead of showing an empty frame.

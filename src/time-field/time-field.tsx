@@ -1,6 +1,6 @@
 import { Field } from '@base-ui/react/field'
 import { Popover } from '@base-ui/react/popover'
-import { type ComponentProps, type ReactNode, useMemo, useRef, useState } from 'react'
+import { type ComponentProps, type ReactNode, useId, useMemo, useRef, useState } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
 import { Icon } from '../look/icon'
 import { useLook } from '../look/provider'
@@ -95,6 +95,8 @@ export function TimeField({
     if (input) setHalves(showsHalves(input))
   }
   const popup = useRef<HTMLDivElement>(null)
+  const labelId = useId()
+  const openId = useId()
 
   const check = () => {
     if (!time) return undefined
@@ -105,6 +107,14 @@ export function TimeField({
   const change = (next: string | null) => {
     setTime(next)
     onValueChange?.(next)
+  }
+  /** As if it was typed, so that a form and what listens to it hear about it too. */
+  const type = (next: string) => {
+    const input = group.current?.querySelector('input')
+    if (!input) return
+    // Past React, which would otherwise take the event for one it caused.
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(input, next)
+    input.dispatchEvent(new Event('input', { bubbles: true }))
   }
   const message = disabled ? undefined : error || (left ? check() : undefined)
 
@@ -117,12 +127,15 @@ export function TimeField({
       invalid={Boolean(message)}
     >
       <Head required={required} requiredLabel={requiredLabel}>
-        <Field.Label className="ww-field-label">{label}</Field.Label>
+        <Field.Label id={labelId} className="ww-field-label">
+          {label}
+        </Field.Label>
       </Head>
       <Popover.Root
         open={open}
         onOpenChange={(next) => {
           if (next) lookAtClock()
+          else setLeft(true)
           setOpen(next)
         }}
       >
@@ -145,8 +158,10 @@ export function TimeField({
               lookAtClock()
             }}
             onBlur={(event) => {
-              onBlur?.(event)
               setFocused(false)
+              // Into its own list is not away from the field.
+              if (popup.current?.contains(event.relatedTarget)) return
+              onBlur?.(event)
               setLeft(true)
             }}
             onKeyDown={(event) => {
@@ -160,8 +175,10 @@ export function TimeField({
             }}
           />
           <Popover.Trigger
+            id={openId}
             className="ww-time-open"
             aria-label={openLabel}
+            aria-labelledby={`${openId} ${labelId}`}
             disabled={disabled || readOnly}
           >
             <Icon name="clock" />
@@ -179,7 +196,7 @@ export function TimeField({
             <Popover.Popup
               ref={popup}
               className="ww-time-popup"
-              aria-label={openLabel}
+              aria-labelledby={`${openId} ${labelId}`}
               initialFocus={() =>
                 popup.current?.querySelector<HTMLElement>('input:checked') ??
                 popup.current?.querySelector<HTMLElement>('input:enabled') ??
@@ -187,14 +204,17 @@ export function TimeField({
               }
               onKeyDown={(event) => {
                 if (event.key !== 'Enter') return
-                // The time under the cursor is chosen already, so this only closes.
                 event.preventDefault()
+                // Arrows choose as they move. Where it opened, nothing may be chosen yet.
+                const { target } = event
+                if (target instanceof HTMLInputElement && !target.checked) target.click()
                 setOpen(false)
+                setLeft(true)
               }}
             >
               <Picker
                 at={time ? minutesOf(time) : undefined}
-                onPick={(at) => change(timeOf(at))}
+                onPick={(at) => type(timeOf(at))}
                 clock={clock}
                 hourLabel={hourLabel}
                 minuteLabel={minuteLabel}

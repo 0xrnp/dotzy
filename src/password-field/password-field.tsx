@@ -122,9 +122,16 @@ export function PasswordField({
       </div>
       <Wire
         className="ww-field-wire"
-        // Once something is typed, how far it is lit says how strong the password is.
+        // Lit while the field has the focus. Then how far it is lit says how strong the password is,
+        // and never not at all.
         signal={message ? 'strained' : focused && rated === undefined ? 'done' : 'idle'}
-        value={message ? (focused ? 1 : undefined) : rated}
+        value={
+          message && focused
+            ? 1
+            : focused && rated !== undefined
+              ? Math.max(0.08, rated)
+              : undefined
+        }
         options={WIRE}
       />
       <div className="ww-password-notes">

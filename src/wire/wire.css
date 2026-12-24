@@ -9,9 +9,7 @@
   }
   .ww-wire > canvas {
     display: block;
-    /* The drawing keeps room for its light at both ends. This puts the first and last dot on the edge. */
-    width: calc(100% + 4.8px);
+    width: 100%;
     height: 100%;
-    margin-left: -2.4px;
   }
 }

@@ -16,6 +16,7 @@
   }
   .ww-snippet-head > .ww-button {
     flex: none;
+    justify-items: end;
   }
   .ww-snippet-name {
     min-width: 0;

@@ -33,11 +33,9 @@ export function Dots({ round = false }: { round?: boolean }) {
       {round ? (
         <circle className="ww-dots-plain" cx="7.5" cy="7.5" r="3.75" />
       ) : (
-        <>
-          <path className="ww-dots-plain" d="m3.25 7.75 3 3 5.5-6.5" />
-          <path className="ww-dots-plain" data-dash="" d="M4 7.5h7" />
-        </>
+        <path className="ww-dots-plain" d="m3.25 7.75 3 3 5.5-6.5" />
       )}
+      <path className="ww-dots-plain" data-dash="" d="M4 7.5h7" />
     </svg>
   )
 }

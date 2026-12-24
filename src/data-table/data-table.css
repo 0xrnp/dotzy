@@ -80,6 +80,7 @@
     margin: 0;
     appearance: none;
     cursor: pointer;
+    color: var(--ww-ink);
   }
   .ww-data-table-check::before {
     content: "";

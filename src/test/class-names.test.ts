@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 
 const NAMES = /(?<![\w-])ww-[a-z0-9-]*[a-z0-9]/g
+const FIRST = /(?:^|[,{}])\s*\.(ww-[a-z0-9-]*[a-z0-9])/g
 
 const folders = readdirSync('src', { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && !['engine', 'look', 'test'].includes(entry.name))
@@ -15,7 +16,8 @@ const folders = readdirSync('src', { withFileTypes: true })
       .map((file) => readFileSync(`src/${name}/${file}`, 'utf8'))
       .join('\n')
     const classes = new Set(code.match(NAMES))
-    const styled = new Set(styles.match(NAMES))
+    // The names a rule begins with. Inside a component's own box it may change a shared one.
+    const styled = new Set(Array.from(styles.matchAll(FIRST), ([, first]) => first))
     return { name, code, classes, styled, uses: (other: string) => code.includes(`'../${other}`) }
   })
 

@@ -16,14 +16,26 @@
     font-weight: var(--ww-weight-strong);
     cursor: pointer;
   }
-  .ww-button:focus-visible {
-    outline: 2px solid var(--ww-accent);
-    outline-offset: 4px;
-  }
-  .ww-button[data-variant="quiet"] {
+  /* `:where`, so that a place which sets a button in, such as a table row, still wins. */
+  .ww-button:where([data-variant="quiet"]) {
     padding: 0;
     background: none;
     color: var(--ww-ink);
+  }
+  .ww-button:where([data-size="small"]) {
+    min-height: 28px;
+    padding: 0 10px;
+    font-size: 0.875em;
+    margin-bottom: 10px;
+  }
+  .ww-button:where([data-size="small"][data-variant="quiet"]) {
+    margin-bottom: 6px;
+    padding: 0;
+    justify-items: start;
+  }
+  .ww-button:focus-visible {
+    outline: 2px solid var(--ww-accent);
+    outline-offset: 4px;
   }
   .ww-button:active:not([data-disabled]) {
     transform: translateY(1px);
@@ -71,16 +83,6 @@
     .ww-button-label {
       transition: none;
     }
-  }
-  .ww-button[data-size="small"] {
-    min-height: 28px;
-    padding: 0 10px;
-    font-size: 0.875em;
-    margin-bottom: 10px;
-  }
-  .ww-button[data-size="small"][data-variant="quiet"] {
-    margin-bottom: 6px;
-    padding: 0;
   }
   .ww-button[data-size="small"][data-variant="quiet"] > .ww-button-wire {
     bottom: -9px;

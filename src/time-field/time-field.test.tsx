@@ -7,7 +7,7 @@ import { inRange, nearest, offered, onStep } from './times'
 
 // The test browser has no segmented time input: typing, arrows and 12 or 24 hours belong to the
 // real one and are checked in the demo site.
-const input = () => screen.getByLabelText('Opens') as HTMLInputElement
+const input = () => screen.getByLabelText<HTMLInputElement>('Opens', { selector: 'input' })
 const enter = (value: string) => fireEvent.change(input(), { target: { value } })
 const invalid = () => input().getAttribute('aria-invalid') === 'true'
 const clock = (hour: number, minute: number) =>
@@ -100,7 +100,7 @@ const hourName = (hour: number) =>
 const hour = (at: number) => screen.getByRole<HTMLInputElement>('radio', { name: hourName(at) })
 const minute = (at: number, past: number) =>
   screen.getByRole<HTMLInputElement>('radio', { name: clock(at, past) })
-const opener = () => screen.getByRole('button', { name: 'Choose a time' })
+const opener = () => screen.getByRole('button', { name: 'Choose a time Opens' })
 
 function Owned({ start = null, ...props }: Partial<TimeFieldProps> & { start?: string | null }) {
   const [value, setValue] = useState(start)
@@ -163,6 +163,37 @@ describe('the list of times', () => {
     await userEvent.keyboard(' ')
     expect(screen.queryByRole('radio')).toBeNull()
     expect((opener() as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  it('takes the time under the cursor with Enter, also when none was chosen before', async () => {
+    render(<Owned min="09:00" />)
+    input().focus()
+    await userEvent.keyboard(' ')
+    await waitFor(() => expect(document.activeElement).toBe(hour(9)))
+    expect(input().value).toBe('')
+    await userEvent.keyboard('{Enter}')
+    expect(input().value).toBe('09:00')
+    await waitFor(() => expect(screen.queryByRole('radio')).toBeNull())
+  })
+
+  it('tells a form as if the time was typed, and does not call the field left for its own list', async () => {
+    const heard = vi.fn()
+    const blur = vi.fn()
+    render(
+      <form onChange={() => heard(input().value)}>
+        <TimeField label="Opens" defaultValue="08:00" onBlur={blur} />
+      </form>,
+    )
+    input().focus()
+    await userEvent.keyboard(' ')
+    await waitFor(() => expect(document.activeElement).toBe(hour(8)))
+    await userEvent.click(hour(10))
+    expect(heard).toHaveBeenCalledWith('10:00')
+    expect(blur).not.toHaveBeenCalled()
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(document.activeElement).toBe(input()))
+    await userEvent.tab()
+    expect(blur).toHaveBeenCalledTimes(1)
   })
 
   it('works without an owner, and still resets with its form', async () => {
