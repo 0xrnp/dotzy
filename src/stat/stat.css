@@ -1,0 +1,51 @@
+@layer wirework {
+  .ww-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    margin: 0;
+  }
+  .ww-stat dd {
+    margin: 0;
+  }
+  .ww-stat-label,
+  .ww-stat-change {
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+  }
+  .ww-stat-value {
+    font-size: 2em;
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-roll {
+    position: relative;
+    display: inline-block;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Numbers run left to right in every script. A very long one scrolls, never wraps. */
+  .ww-roll-shown {
+    display: flex;
+    direction: ltr;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: pre;
+  }
+  .ww-roll-place {
+    height: 1.3em;
+    overflow: hidden;
+    user-select: none;
+  }
+  .ww-roll-strip {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    transform: translateY(calc(var(--ww-digit) * -1.3em));
+    transition: transform var(--ww-move-reflow);
+  }
+  .ww-roll-strip > span {
+    height: 1.3em;
+  }
+}
