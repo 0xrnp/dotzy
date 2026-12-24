@@ -1,0 +1,59 @@
+@layer wirework {
+  .ww-progress,
+  .ww-meter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: baseline;
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ww-progress-label {
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-progress-value {
+    color: var(--ww-quiet);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+  .ww-progress[data-signal="failed"] .ww-progress-value,
+  .ww-progress[data-signal="down"] .ww-progress-value,
+  .ww-meter[data-level="fail"] .ww-progress-value {
+    color: var(--ww-hot);
+  }
+  .ww-progress[data-signal="strained"] .ww-progress-value,
+  .ww-meter[data-level="warn"] .ww-progress-value {
+    color: var(--ww-strain);
+  }
+  .ww-progress-track {
+    grid-column: 1 / -1;
+    height: 20px;
+  }
+  .ww-progress-track > .ww-wire {
+    height: 100%;
+  }
+  .ww-meter-track {
+    grid-column: 1 / -1;
+    height: 12px;
+    overflow: hidden;
+    border-radius: var(--ww-radius);
+    box-shadow: inset 0 0 0 1px var(--ww-line);
+  }
+  .ww-meter-fill {
+    display: block;
+    color: var(--ww-ink);
+    transition: width var(--ww-move-settle);
+  }
+  .ww-meter[data-level="warn"] .ww-meter-fill {
+    color: var(--ww-strain);
+  }
+  .ww-meter[data-level="fail"] .ww-meter-fill {
+    color: var(--ww-hot);
+  }
+  @media (forced-colors: active) {
+    .ww-meter-fill {
+      background: CanvasText;
+    }
+  }
+}
