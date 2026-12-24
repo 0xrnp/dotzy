@@ -1,0 +1,83 @@
+.folio {
+  min-height: 100vh;
+  padding-inline: max(20px, (100vw - 1160px) / 2);
+  line-height: 1.55;
+}
+.folio-hero {
+  padding-top: clamp(24px, 6vw, 72px);
+}
+.folio-hero .ww-hero-name {
+  transition: opacity 0.6s;
+}
+.folio-hero[data-dark] .ww-hero-name {
+  opacity: 0.35;
+}
+.folio-words {
+  min-height: 3.1em;
+  margin: 0;
+  text-wrap: balance;
+}
+/* Room for the longest of the sentences, or the drawing would move under a finger. */
+@media (max-width: 640px) {
+  .folio-words {
+    min-height: 4.65em;
+  }
+}
+
+/* The drawing has room of its own above it. */
+.folio-hero .ww-graph {
+  margin-top: -24px;
+}
+
+.folio-section {
+  margin-top: clamp(72px, 9vw, 120px);
+  scroll-margin-top: 24px;
+}
+.folio-section > header,
+.folio .ww-activity > figcaption {
+  display: grid;
+  gap: 4px 28px;
+  align-items: baseline;
+  margin-bottom: 32px;
+}
+.folio-section h2 {
+  margin: 0;
+  font-size: 1.75em;
+  line-height: 1.2;
+}
+.folio-section > header > p,
+.folio .ww-activity-total {
+  max-width: 40rem;
+  margin: 0;
+  text-wrap: balance;
+  color: var(--ww-quiet);
+}
+/* The same column that the lists below use for their first word. */
+@media (min-width: 940px) {
+  .folio-section > header,
+  .folio .ww-activity > figcaption {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+}
+.folio > .ww-site-footer {
+  margin-top: clamp(72px, 11vw, 136px);
+}
+
+/* A resume: the name, what I do, and where I did it. */
+@media print {
+  .folio {
+    padding: 0;
+    color-scheme: light;
+  }
+  .folio-section {
+    margin-top: 18pt;
+  }
+  .folio-section:not(:has(.ww-experience)),
+  .folio-section > header,
+  .folio .ww-hero-live {
+    display: none;
+  }
+  .folio-hero {
+    padding: 0;
+  }
+}

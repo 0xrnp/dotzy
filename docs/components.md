@@ -15,15 +15,15 @@ is the shadcn/ui list as read on 24 Dec 2026 (66 entries and its AI section).
 | Data             | Table, DataTable, Chart, Sparkline, Stat, Tree, Timeline, Steps, WireGraph                                                                                     |
 | AI               | Conversation, PromptInput, AgentRun, Terminal                                                                                                                  |
 | Writing          | Article, Contents, SideNote, Footnotes, Definition, Cite, References, Figure, Equation, CodeBlock, StepThrough, PaperBreakdown, Compare, Quiz, Reveal          |
+| Your own site    | Hero, ProjectList, PostList, Activity, Experience, SiteHeader, SiteFooter, SiteSearch, ThemePicker, useSavedTheme                                              |
 | Explaining       | Player, ArrayView, TreeView, GraphView, GridView, LinkedListView, Sequence, StateMachine                                                                       |
 | Wires themselves | Wire (also the spinner), WireText                                                                                                                              |
 
 ## Being built
 
-| Group  | Components                                                                                         |
-| ------ | -------------------------------------------------------------------------------------------------- |
-| Site   | Hero, ProjectList, PostList, Activity, Experience, SiteHeader, SiteFooter, SiteSearch, ThemePicker |
-| Canvas | Canvas with pan and zoom, CanvasNode, CanvasGroup, CanvasMinimap, CanvasControls                   |
+| Group  | Components                                                                       |
+| ------ | -------------------------------------------------------------------------------- |
+| Canvas | Canvas with pan and zoom, CanvasNode, CanvasGroup, CanvasMinimap, CanvasControls |
 
 ## Left out on purpose
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   lineLook,
   type Mode,
@@ -48,7 +48,18 @@ function useChoice<K extends keyof typeof choices>(key: K) {
   return [value, setValue] as const
 }
 
+const Portfolio = lazy(() => import('./examples/portfolio'))
+
 export function App() {
+  if (new URLSearchParams(location.search).get('example') !== 'portfolio') return <Gallery />
+  return (
+    <Suspense fallback={null}>
+      <Portfolio />
+    </Suspense>
+  )
+}
+
+function Gallery() {
   const [look, setLook] = useChoice('look')
   const [theme, setTheme] = useChoice('theme')
   const [mode, setMode] = useChoice('mode')
