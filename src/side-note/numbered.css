@@ -1,0 +1,72 @@
+@layer wirework {
+  .ww-mark {
+    line-height: 0;
+    font-size: 0.75em;
+    vertical-align: super;
+  }
+  .ww-mark a {
+    display: inline-block;
+    min-width: 1em;
+    padding-inline: 1px;
+    color: var(--ww-accent);
+    line-height: 1.6;
+    text-align: center;
+    text-decoration: none;
+    position: relative;
+  }
+  .ww-mark a:hover {
+    text-decoration: underline;
+  }
+  /* A target of at least 24px that takes no room in the line. */
+  .ww-mark a::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 24px;
+    height: 24px;
+    transform: translate(-50%, -50%);
+  }
+  .ww-back {
+    display: inline-block;
+    min-width: 24px;
+    min-height: 24px;
+    color: var(--ww-accent);
+    text-align: center;
+    text-decoration: none;
+  }
+  .ww-mark a:focus-visible,
+  .ww-back:focus-visible {
+    outline: 2px solid var(--ww-accent);
+    outline-offset: 1px;
+  }
+  .ww-mark-missing {
+    color: var(--ww-strain);
+  }
+  .ww-notes-list {
+    margin-top: 2.5em;
+    padding-top: 0.5em;
+    border-top: 1px solid var(--ww-line);
+    font-family: var(--ww-font-prose, var(--ww-font));
+    font-variation-settings: var(--ww-font-prose-settings, normal);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+  .ww-notes-list ol {
+    padding-inline-start: 2em;
+  }
+  .ww-notes-list li {
+    margin-block: 0.5em;
+    scroll-margin-top: 16px;
+  }
+  .ww-notes-list li:target {
+    border-radius: var(--ww-radius);
+    background: var(--ww-raised);
+    outline: 1px solid var(--ww-accent);
+    outline-offset: 4px;
+  }
+  @media print {
+    .ww-back {
+      display: none;
+    }
+  }
+}

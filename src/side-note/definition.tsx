@@ -1,0 +1,86 @@
+import { Popover as Base } from '@base-ui/react/popover'
+import { type ReactNode, useId, useRef, useState } from 'react'
+import { useLive } from '../article/use-live'
+import { useLook } from '../look/provider'
+import './definition.css'
+
+export interface DefinitionProps {
+  /** The term, as it reads in the sentence. */
+  children: ReactNode
+  /** A sentence or two. Text, not links: it opens without taking the focus. */
+  meaning: ReactNode
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((open: boolean) => void) | undefined
+  className?: string | undefined
+}
+
+export function Definition({
+  children,
+  meaning,
+  open: controlled,
+  defaultOpen = false,
+  onOpenChange,
+  className,
+}: DefinitionProps) {
+  const live = useLive()
+  const { portal } = useLook()
+  const [own, setOwn] = useState(defaultOpen)
+  const open = controlled ?? own
+  const id = useId()
+  // Opened by focus, a press right after must not close it again. Enter and tap both send one.
+  const byFocus = useRef(false)
+
+  const set = (next: boolean) => {
+    setOwn(next)
+    onOpenChange?.(next)
+  }
+
+  return (
+    <>
+      {live ? (
+        <Base.Root
+          open={open}
+          onOpenChange={(next, details) => {
+            const keep = !next && byFocus.current && details.reason === 'trigger-press'
+            byFocus.current = false
+            if (!keep) set(next)
+          }}
+        >
+          <Base.Trigger
+            className={className ? `ww-term ${className}` : 'ww-term'}
+            openOnHover
+            delay={250}
+            closeDelay={150}
+            aria-describedby={id}
+            onFocus={(event) => {
+              if (!event.currentTarget.matches(':focus-visible') || open) return
+              byFocus.current = true
+              set(true)
+            }}
+            onBlur={() => {
+              byFocus.current = false
+              set(false)
+            }}
+          >
+            {children}
+          </Base.Trigger>
+          <Base.Portal container={portal}>
+            <Base.Positioner className="ww-term-positioner" sideOffset={6} collisionPadding={8}>
+              <Base.Popup className="ww-term-popup" initialFocus={false} finalFocus={false}>
+                {meaning}
+              </Base.Popup>
+            </Base.Positioner>
+          </Base.Portal>
+        </Base.Root>
+      ) : (
+        <span className={className ? `ww-term ${className}` : 'ww-term'}>{children}</span>
+      )}
+      {/* Describes the button. On paper and without scripts it is read after the term. */}
+      <span id={id} className="ww-term-inline" data-live={live || undefined}>
+        {' '}
+        ({meaning})
+      </span>
+    </>
+  )
+}

@@ -1,0 +1,105 @@
+@layer wirework {
+  .ww-aside {
+    counter-increment: ww-aside;
+  }
+  .ww-aside-toggle,
+  .ww-aside-ref {
+    color: var(--ww-accent);
+    font-size: 0.75em;
+    font-weight: var(--ww-weight-strong);
+    vertical-align: super;
+    line-height: 0;
+  }
+  .ww-aside-toggle::before,
+  .ww-aside-ref::before,
+  .ww-aside-note::before {
+    content: "[" counter(ww-aside, lower-alpha) "]";
+  }
+  .ww-aside-toggle {
+    position: relative;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  /* A target of at least 24px that takes no room in the line. */
+  .ww-aside-toggle::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 26px;
+    height: 24px;
+    transform: translate(-50%, -50%);
+  }
+  .ww-aside-toggle[aria-expanded="true"] {
+    text-decoration: underline;
+  }
+  .ww-aside-toggle:focus-visible {
+    outline: 2px solid var(--ww-accent);
+  }
+  .ww-aside-ref {
+    display: none;
+  }
+  .ww-aside-note {
+    display: block;
+    margin-block: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--ww-line);
+    border-radius: var(--ww-radius);
+    background: var(--ww-raised);
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1.5;
+    text-align: start;
+    text-indent: 0;
+    overflow-wrap: anywhere;
+  }
+  .ww-aside-note::before {
+    margin-inline-end: 6px;
+    color: var(--ww-accent);
+  }
+  .ww-aside[data-live]:not([data-open]) > .ww-aside-note {
+    display: none;
+  }
+  /* Without scripts there is no button, so the mark is plain and the note shows. */
+  .ww-aside:not([data-live]) > .ww-aside-ref {
+    display: inline;
+  }
+
+  @container ww-notes (width >= 60rem) {
+    .ww-aside > .ww-aside-toggle {
+      display: none;
+    }
+    .ww-aside > .ww-aside-ref {
+      display: inline;
+    }
+    .ww-aside > .ww-aside-note,
+    .ww-aside[data-live]:not([data-open]) > .ww-aside-note {
+      display: block;
+      float: right;
+      clear: right;
+      width: var(--ww-notes-width, 14rem);
+      margin: 4px calc(-1 * (var(--ww-notes-width, 14rem) + var(--ww-notes-gap, 2rem))) 12px 0;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+  }
+
+  /* Paper cannot be pressed, so every note is printed. */
+  @media print {
+    .ww-aside > .ww-aside-toggle {
+      display: none;
+    }
+    .ww-aside > .ww-aside-ref {
+      display: inline;
+    }
+    .ww-aside > .ww-aside-note,
+    .ww-aside[data-live]:not([data-open]) > .ww-aside-note {
+      display: block;
+    }
+  }
+}
