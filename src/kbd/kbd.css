@@ -1,0 +1,23 @@
+@layer wirework {
+  .ww-kbd {
+    position: relative;
+    display: inline-flex;
+    gap: 3px;
+    font: inherit;
+    vertical-align: baseline;
+  }
+  .ww-kbd-key {
+    box-sizing: border-box;
+    min-width: 1.8em;
+    padding: 0 5px;
+    border: 1px solid var(--ww-line);
+    border-bottom-width: 2px;
+    border-radius: min(var(--ww-radius), 5px);
+    color: var(--ww-quiet);
+    font: inherit;
+    font-size: 0.8125em;
+    line-height: 1.6;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
