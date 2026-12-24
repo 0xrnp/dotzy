@@ -1,0 +1,124 @@
+import { Toggle } from '@base-ui/react/toggle'
+import { Toolbar as Base } from '@base-ui/react/toolbar'
+import { type ComponentProps, useState } from 'react'
+import { plainLink, type RenderLink } from '../link/link'
+import { Wire } from '../wire'
+import './toolbar.css'
+
+export interface ToolbarProps extends Omit<ComponentProps<typeof Base.Root>, 'className'> {
+  className?: string | undefined
+  /** Names the toolbar. */
+  label: string
+}
+
+export function Toolbar({ label, className, ...rest }: ToolbarProps) {
+  return (
+    <Base.Root
+      {...rest}
+      aria-label={label}
+      className={className ? `ww-toolbar ${className}` : 'ww-toolbar'}
+    />
+  )
+}
+
+export interface ToolbarGroupProps extends Omit<ComponentProps<typeof Base.Group>, 'className'> {
+  className?: string | undefined
+  label?: string | undefined
+}
+
+/** Items that belong together. A line separates one group from the next. */
+export function ToolbarGroup({ label, className, ...rest }: ToolbarGroupProps) {
+  return (
+    <Base.Group
+      {...rest}
+      aria-label={label}
+      className={className ? `ww-toolbar-group ${className}` : 'ww-toolbar-group'}
+    />
+  )
+}
+
+export interface ToolbarButtonProps extends Omit<ComponentProps<typeof Base.Button>, 'className'> {
+  className?: string | undefined
+}
+
+export function ToolbarButton({ className, ...rest }: ToolbarButtonProps) {
+  return (
+    <Base.Button
+      {...rest}
+      className={className ? `ww-toolbar-item ${className}` : 'ww-toolbar-item'}
+    />
+  )
+}
+
+type ToggleProps = ComponentProps<typeof Toggle>
+
+export interface ToolbarToggleProps extends Omit<ToolbarButtonProps, 'value' | 'defaultValue'> {
+  pressed?: boolean | undefined
+  defaultPressed?: boolean | undefined
+  onPressedChange?: ToggleProps['onPressedChange'] | undefined
+}
+
+const WIRE = { taper: false, swell: 0.4, glow: 0 } as const
+
+export function ToolbarToggle({
+  pressed,
+  defaultPressed = false,
+  onPressedChange,
+  disabled = false,
+  className,
+  children,
+  ...rest
+}: ToolbarToggleProps) {
+  const [kept, setKept] = useState(defaultPressed)
+  const on = pressed ?? kept
+  return (
+    <ToolbarButton
+      {...rest}
+      disabled={disabled}
+      className={className}
+      render={
+        <Toggle
+          pressed={on}
+          onPressedChange={(next, details) => {
+            onPressedChange?.(next, details)
+            if (!details.isCanceled) setKept(next)
+          }}
+        />
+      }
+    >
+      {children}
+      <Wire className="ww-toolbar-wire" signal={on ? 'done' : 'idle'} options={WIRE} />
+    </ToolbarButton>
+  )
+}
+
+export interface ToolbarLinkProps
+  extends Omit<ComponentProps<typeof Base.Link>, 'className' | 'href' | 'render'> {
+  className?: string | undefined
+  href: string
+  /** This link leads to the page being shown. */
+  current?: boolean | undefined
+  renderLink?: RenderLink | undefined
+}
+
+export function ToolbarLink({
+  href,
+  current = false,
+  renderLink = plainLink,
+  className,
+  children,
+  ...rest
+}: ToolbarLinkProps) {
+  return (
+    <Base.Link
+      {...rest}
+      href={href}
+      aria-current={current ? 'page' : undefined}
+      className={className ? `ww-toolbar-item ${className}` : 'ww-toolbar-item'}
+      render={(props) => renderLink({ ...props, href })}
+    >
+      {children}
+      {current ? <Wire className="ww-toolbar-wire" signal="done" options={WIRE} /> : null}
+    </Base.Link>
+  )
+}
