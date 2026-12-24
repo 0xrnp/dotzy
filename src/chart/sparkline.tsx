@@ -1,0 +1,45 @@
+import { type ComponentPropsWithoutRef, useMemo, useRef } from 'react'
+import type { Point } from '../engine/geometry'
+import type { Signal } from '../engine/signal'
+import type { PlotFrame } from './plot'
+import { usePlot } from './use-plot'
+import './chart.css'
+
+export interface SparklineProps extends Omit<ComponentPropsWithoutRef<'span'>, 'children'> {
+  /** Evenly spaced. `null` is missing and leaves a gap. */
+  values: readonly (number | null | undefined)[]
+  /** Says what the line shows, and best also what it means, such as "errors, rising since 10:00". */
+  label: string
+  signal?: Signal | undefined
+}
+
+const STYLE = { strands: 2, tone: 'accent' } as const
+
+/** A line without axes, small enough for a table cell. */
+export function Sparkline({ values, label, signal = 'idle', className, ...rest }: SparklineProps) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const valuesKey = values.map((v) => (Number.isFinite(v) ? v : '')).join()
+  const frame = useMemo((): PlotFrame => {
+    const numbers = valuesKey.split(',').map((v) => (v === '' ? null : Number(v)))
+    const known = numbers.filter((v) => v !== null)
+    const min = Math.min(...known)
+    const span = Math.max(...known) - min
+    const last = numbers.length - 1
+    const points = numbers.map((v, i): Point | null =>
+      v === null ? null : [last > 0 ? i / last : 0.5, span > 0 ? 1 - (v - min) / span : 0.5],
+    )
+    const xs = numbers.map((_, i) => i)
+    return { domain: null, lines: [{ id: 'values', xs, points, signal, style: STYLE }] }
+  }, [valuesKey, signal])
+  usePlot(canvas, frame, { pad: 4, weight: 1.1 })
+  return (
+    <span
+      {...rest}
+      role="img"
+      aria-label={label}
+      className={className ? `ww-sparkline ${className}` : 'ww-sparkline'}
+    >
+      <canvas ref={canvas} />
+    </span>
+  )
+}
