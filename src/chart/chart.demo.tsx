@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Demo } from '../../site/demo'
 import type { Signal } from '../engine'
 import { useLook } from '../look/provider'
+import { RadioGroup } from '../radio-group'
 import { Table } from '../table'
 import { Chart, Sparkline } from '.'
 
@@ -94,20 +95,13 @@ function Views() {
   const few = traffic(0, 24, 60 * MINUTE)
   return (
     <div style={{ width: '100%', minWidth: 0 }}>
-      <fieldset className="choices">
-        <legend className="ww-hidden">Chart data</legend>
-        {views.map((name) => (
-          <label key={name}>
-            <input
-              type="radio"
-              name="chart-view"
-              checked={view === name}
-              onChange={() => setView(name)}
-            />
-            {name}
-          </label>
-        ))}
-      </fieldset>
+      <RadioGroup
+        label="show"
+        direction="row"
+        options={views.map((value) => ({ value, label: value }))}
+        value={view}
+        onValueChange={setView}
+      />
       <Chart
         label="requests an hour"
         data={

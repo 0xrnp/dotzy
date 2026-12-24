@@ -24,7 +24,7 @@ function PasswordFieldDemo() {
 export default {
   title: 'Password field',
   order: 19.7,
-  note: 'It can be shown, and hides itself again on submit. Strength is a wire with a word.',
+  note: 'It can be shown, and hides itself again on submit. How far the wire is lit is its strength.',
   code: '<PasswordField label="New password" autoComplete="new-password" strength={score} />',
   Demo: PasswordFieldDemo,
 } satisfies Demo

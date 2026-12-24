@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Demo } from '../../site/demo'
+import { Checkbox } from '../checkbox'
 import { Tree, type TreeItem } from '.'
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -53,10 +54,9 @@ function TreeDemo() {
   const [big, setBig] = useState(false)
   return (
     <div style={{ width: '100%', minWidth: 0 }}>
-      <label className="choices">
-        <input type="checkbox" checked={big} onChange={(e) => setBig(e.currentTarget.checked)} />
+      <Checkbox checked={big} onCheckedChange={setBig}>
         2000 items, all open
-      </label>
+      </Checkbox>
       <div style={{ maxHeight: 440, overflowY: 'auto' }}>
         {big ? (
           <Tree

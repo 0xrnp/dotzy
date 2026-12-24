@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Demo } from '../../site/demo'
 import type { Signal } from '../engine'
+import { RadioGroup } from '../radio-group'
 import { Wire } from '.'
 
 const signals: [Signal, string][] = [
@@ -20,20 +21,13 @@ function WireDemo() {
     <div style={{ width: '100%' }}>
       <Wire signal={signal} options={{ strands: 3 }} />
       <p>{signals.find(([name]) => name === signal)?.[1]}</p>
-      <fieldset className="choices">
-        <legend className="ww-hidden">Signal</legend>
-        {signals.map(([name]) => (
-          <label key={name}>
-            <input
-              type="radio"
-              name="signal"
-              checked={signal === name}
-              onChange={() => setSignal(name)}
-            />
-            {name}
-          </label>
-        ))}
-      </fieldset>
+      <RadioGroup
+        label="signal"
+        direction="row"
+        options={signals.map(([value]) => ({ value, label: value }))}
+        value={signal}
+        onValueChange={setSignal}
+      />
     </div>
   )
 }

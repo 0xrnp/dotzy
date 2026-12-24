@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from 'react'
 import type { Demo } from '../../site/demo'
+import { Button } from '../button'
 import { Field } from '.'
 
 const slug = (value: string) =>
@@ -26,7 +27,7 @@ function FieldDemo() {
           error={taken}
           onValueChange={() => setTaken(undefined)}
         />
-        <button type="submit">create</button>
+        <Button type="submit">create</Button>
         <output>{sent}</output>
       </form>
       <Field

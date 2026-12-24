@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Demo } from '../../site/demo'
 import { type Signal, Wire } from '..'
 import { Button } from '../button'
+import { RadioGroup } from '../radio-group'
 import { Table, type TableColumn } from '.'
 
 type Status = 'healthy' | 'slow' | 'down'
@@ -73,7 +74,14 @@ function TableDemo() {
       key: 'restart',
       header: <span className="ww-hidden">actions</span>,
       cell: (s) => (
-        <Button variant="quiet" size="small" run={() => restart(s.name)} busyLabel="restarting">
+        <Button
+          variant="quiet"
+          size="small"
+          run={() => restart(s.name)}
+          busyLabel="restarting"
+          doneLabel="restarted"
+          failedLabel="failed"
+        >
           restart<span className="ww-hidden"> {s.name}</span>
         </Button>
       ),
@@ -82,20 +90,13 @@ function TableDemo() {
 
   return (
     <div style={{ width: '100%', minWidth: 0 }}>
-      <fieldset className="choices">
-        <legend className="ww-hidden">Table state</legend>
-        {views.map((name) => (
-          <label key={name}>
-            <input
-              type="radio"
-              name="table-view"
-              checked={view === name}
-              onChange={() => setView(name)}
-            />
-            {name}
-          </label>
-        ))}
-      </fieldset>
+      <RadioGroup
+        label="show"
+        direction="row"
+        options={views.map((value) => ({ value, label: value }))}
+        value={view}
+        onValueChange={setView}
+      />
       <Table
         caption="services in production"
         columns={columns}
