@@ -18,6 +18,8 @@ export interface TableColumn<Row> {
   /** Makes the column sortable. Missing values go last. */
   sortBy?: ((row: Row) => string | number | null | undefined) | undefined
   align?: 'start' | 'end' | undefined
+  /** Holds a control, such as a checkbox, so the next column names the row instead. */
+  control?: boolean | undefined
 }
 
 export interface TableSort {
@@ -29,13 +31,15 @@ export interface TableProps<Row>
   extends Omit<ComponentPropsWithoutRef<'table'>, 'children' | 'className'> {
   className?: string | undefined
   caption: ReactNode
-  /** The first column names its row. */
+  /** The first column without `control` names its row. */
   columns: readonly TableColumn<NoInfer<Row>>[]
   rows: readonly Row[]
   rowKey: (row: NoInfer<Row>) => string | number
   sort?: TableSort | null | undefined
   defaultSort?: TableSort | null | undefined
   onSortChange?: ((sort: TableSort) => void) | undefined
+  /** The rows come in the order of `sort`, for example from a server, and are shown as they are. */
+  presorted?: boolean | undefined
   loading?: boolean | undefined
   /** What went wrong. Replaces the rows. */
   error?: ReactNode
@@ -53,7 +57,7 @@ const BROKEN = { taper: false, sag: 6 } as const
 type SortValue = string | number | null | undefined
 const missing = (value: SortValue) => value === null || value === undefined || Number.isNaN(value)
 
-function sorted<Row>(
+export function sortRows<Row>(
   rows: readonly Row[],
   columns: readonly TableColumn<Row>[],
   sort: TableSort | null,
@@ -70,7 +74,7 @@ function sorted<Row>(
   })
 }
 
-function content<Row>(column: TableColumn<Row>, row: Row): ReactNode {
+export function cellContent<Row>(column: TableColumn<Row>, row: Row): ReactNode {
   if (column.cell) return column.cell(row)
   const value: unknown =
     typeof row === 'object' && row !== null ? Reflect.get(row, column.key) : undefined
@@ -78,8 +82,8 @@ function content<Row>(column: TableColumn<Row>, row: Row): ReactNode {
 }
 
 /** True while the element's content is wider than it is. */
-function useOverflows() {
-  const ref = useRef<HTMLElement>(null)
+export function useOverflows<E extends HTMLElement = HTMLElement>() {
+  const ref = useRef<E>(null)
   const [overflows, setOverflows] = useState(false)
   useEffect(() => {
     const box = ref.current
@@ -103,6 +107,7 @@ export function Table<Row>({
   sort: controlled,
   defaultSort = null,
   onSortChange,
+  presorted = false,
   loading = false,
   error,
   onRetry,
@@ -118,6 +123,7 @@ export function Table<Row>({
   const captionId = useId()
   const failed = !loading && error !== undefined && error !== null && error !== false
   const empty = !loading && !failed && rows.length === 0
+  const naming = columns.findIndex((column) => !column.control)
 
   const toggle = (key: string) => {
     const next: TableSort = {
@@ -211,17 +217,17 @@ export function Table<Row>({
                         <span className="ww-table-bar" />
                       </span>,
                     )
-                  : sorted(rows, columns, sort).map((row) => (
+                  : (presorted ? rows : sortRows(rows, columns, sort)).map((row) => (
                       <tr key={rowKey(row)}>
                         {columns.map((column, i) => {
-                          const Cell = i === 0 ? 'th' : 'td'
+                          const Cell = i === naming ? 'th' : 'td'
                           return (
                             <Cell
                               key={column.key}
-                              scope={i === 0 ? 'row' : undefined}
+                              scope={i === naming ? 'row' : undefined}
                               data-align={column.align}
                             >
-                              {content(column, row)}
+                              {cellContent(column, row)}
                             </Cell>
                           )
                         })}

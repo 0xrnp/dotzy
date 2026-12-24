@@ -1,0 +1,423 @@
+import {
+  type ComponentPropsWithoutRef,
+  type CSSProperties,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import { Button } from '../button'
+import { Field } from '../field'
+import { Menu, type MenuItem } from '../menu'
+import { Popover } from '../popover'
+import { Table, type TableColumn, type TableProps, type TableSort } from '../table'
+import { cellContent, sortRows } from '../table/table'
+import { type DataTableLabels, defaultLabels } from './labels'
+import './data-table.css'
+
+export type RowKey = string | number
+
+/**
+ * The chosen rows. `all` is everything that matches the search, including pages that were never
+ * loaded. It only happens when a server does the paging, and a new search ends it.
+ */
+export type DataTableSelected = readonly RowKey[] | 'all'
+
+export interface DataTableColumn<Row> extends TableColumn<Row> {
+  /** Text for the search to look in. Left out, it is the sorted value or the field itself. */
+  searchBy?: ((row: Row) => string) | undefined
+  /** `false` keeps it out of the list of columns to hide. The first column is never in it. */
+  hideable?: boolean | undefined
+}
+
+export interface DataTableQuery {
+  /** Counts from 1. */
+  page: number
+  pageSize: number
+  search: string
+  sort: TableSort | null
+}
+
+export interface DataTableBulkAction {
+  label: string
+  /** Return a promise to show progress. `query` says what `all` means. */
+  run: (selected: DataTableSelected, query: DataTableQuery) => unknown
+  busyLabel?: string | undefined
+}
+
+export interface DataTableProps<Row> extends Omit<TableProps<Row>, 'columns' | 'presorted'> {
+  columns: readonly DataTableColumn<NoInfer<Row>>[]
+  /** Adds a checkbox to every row. A choice survives sorting, searching and paging. */
+  selectable?: boolean | undefined
+  selected?: DataTableSelected | undefined
+  defaultSelected?: DataTableSelected | undefined
+  onSelectedChange?: ((selected: DataTableSelected) => void) | undefined
+  bulkActions?: readonly DataTableBulkAction[] | undefined
+  searchable?: boolean | undefined
+  /** Lets people hide columns. */
+  hideable?: boolean | undefined
+  hiddenColumns?: readonly string[] | undefined
+  defaultHiddenColumns?: readonly string[] | undefined
+  onHiddenColumnsChange?: ((keys: readonly string[]) => void) | undefined
+  /** Splits the rows into pages of this many. */
+  pageSize?: number | undefined
+  page?: number | undefined
+  defaultPage?: number | undefined
+  /**
+   * How many rows there are in all. Give it when a server pages, and `rows` is then one page,
+   * already searched and sorted.
+   */
+  rowCount?: number | undefined
+  /** Called for a new page, sort or search. A search waits until typing pauses. */
+  onQueryChange?: ((query: DataTableQuery) => void) | undefined
+  /** Items for the menu at the end of a row. */
+  rowActions?: ((row: NoInfer<Row>) => readonly MenuItem[]) | undefined
+  /** Names a row for its checkbox and menu. Left out, it is the text of the first column. */
+  rowLabel?: ((row: NoInfer<Row>) => string) | undefined
+  labels?: Partial<DataTableLabels> | undefined
+}
+
+const TYPING_PAUSE = 250
+
+interface CheckProps extends ComponentPropsWithoutRef<'input'> {
+  mixed?: boolean
+}
+
+/** With children it has a visible label. Without, give it `aria-label`. */
+function Check({ mixed = false, children, ...rest }: CheckProps) {
+  const id = useId()
+  const input = (
+    <input
+      {...rest}
+      id={id}
+      ref={(element) => {
+        if (element) element.indeterminate = mixed
+      }}
+      type="checkbox"
+      className="ww-data-table-check"
+    />
+  )
+  if (!children) return input
+  return (
+    <label htmlFor={id} className="ww-data-table-choice">
+      {input}
+      {children}
+    </label>
+  )
+}
+
+function textOf<Row>(column: DataTableColumn<Row>, row: Row): string {
+  if (column.searchBy) return column.searchBy(row)
+  const value = column.sortBy
+    ? column.sortBy(row)
+    : cellContent({ key: column.key, header: '' }, row)
+  return typeof value === 'string' || typeof value === 'number' ? String(value) : ''
+}
+
+export function DataTable<Row>({
+  className,
+  columns,
+  rows,
+  rowKey,
+  selectable = false,
+  selected: controlledSelected,
+  defaultSelected = [],
+  onSelectedChange,
+  bulkActions = [],
+  searchable = false,
+  hideable = false,
+  hiddenColumns: controlledHidden,
+  defaultHiddenColumns = [],
+  onHiddenColumnsChange,
+  pageSize: askedSize,
+  page: controlledPage,
+  defaultPage = 1,
+  rowCount,
+  onQueryChange,
+  rowActions,
+  rowLabel,
+  labels,
+  sort: controlledSort,
+  defaultSort = null,
+  onSortChange,
+  emptyText,
+  ...rest
+}: DataTableProps<Row>) {
+  const text: DataTableLabels = { ...defaultLabels, ...labels }
+  const [ownSelected, setOwnSelected] = useState(defaultSelected)
+  const [ownHidden, setOwnHidden] = useState(defaultHiddenColumns)
+  const [ownPage, setOwnPage] = useState(defaultPage)
+  const [ownSort, setOwnSort] = useState(defaultSort)
+  const [search, setSearch] = useState('')
+  const typing = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const root = useRef<HTMLDivElement>(null)
+  const bulk = useRef<HTMLDivElement>(null)
+
+  const selected = controlledSelected ?? ownSelected
+  const hidden = controlledHidden ?? ownHidden
+  const sort = controlledSort === undefined ? ownSort : controlledSort
+  const byServer = rowCount !== undefined
+
+  const matching = useMemo(() => {
+    if (byServer) return rows
+    const words = search.toLocaleLowerCase().split(/\s+/).filter(Boolean)
+    const found = words.length
+      ? rows.filter((row) => {
+          const all = columns
+            .map((column) => textOf(column, row))
+            .join('\n')
+            .toLocaleLowerCase()
+          return words.every((word) => all.includes(word))
+        })
+      : rows
+    return sortRows(found, columns, sort)
+  }, [byServer, rows, columns, search, sort])
+
+  const total = rowCount ?? matching.length
+  const pageSize = askedSize ?? Math.max(1, total)
+  const pages = Math.max(1, Math.ceil(total / pageSize))
+  // Rows may have been deleted since, so the page asked for may be past the end.
+  const page = Math.min(pages, Math.max(1, controlledPage ?? ownPage))
+  const start = (page - 1) * pageSize
+  const shown = byServer ? rows : matching.slice(start, start + pageSize)
+  const query: DataTableQuery = { page, pageSize, search, sort }
+
+  const chosen = useMemo(() => new Set(selected === 'all' ? [] : selected), [selected])
+  const isChosen = (key: RowKey) => selected === 'all' || chosen.has(key)
+  const pageKeys = shown.map(rowKey)
+  const onPage = pageKeys.filter(isChosen).length
+  const count =
+    selected === 'all'
+      ? total
+      : byServer
+        ? chosen.size
+        : rows.reduce((sum, row) => sum + Number(chosen.has(rowKey(row))), 0)
+  const wholePage = pageKeys.length > 0 && onPage === pageKeys.length
+
+  const choose = (next: DataTableSelected) => {
+    setOwnSelected(next)
+    onSelectedChange?.(next)
+  }
+  const chooseRow = (key: RowKey, on: boolean) => {
+    if (on) choose([...chosen, key])
+    // Everything but one cannot be said in keys that were never loaded, so this page stays.
+    else choose((selected === 'all' ? pageKeys : [...chosen]).filter((other) => other !== key))
+  }
+  const choosePage = () => {
+    if (selected === 'all') choose([])
+    else if (wholePage) choose([...chosen].filter((key) => !pageKeys.includes(key)))
+    else choose([...new Set([...chosen, ...pageKeys])])
+  }
+
+  const ask = (change: Partial<DataTableQuery>) => onQueryChange?.({ ...query, ...change })
+  const goTo = (next: number) => {
+    setOwnPage(next)
+    ask({ page: next })
+  }
+  const find = (next: string) => {
+    setSearch(next)
+    setOwnPage(1)
+    if (selected === 'all') choose([])
+    clearTimeout(typing.current)
+    typing.current = setTimeout(() => ask({ search: next, page: 1 }), TYPING_PAUSE)
+  }
+  useEffect(() => () => clearTimeout(typing.current), [])
+
+  // The bar goes away with the last chosen row. Focus in it would be lost to the page.
+  useLayoutEffect(() => {
+    if (count > 0 || !bulk.current?.contains(document.activeElement)) return
+    root.current?.querySelector<HTMLElement>('thead .ww-data-table-check')?.focus()
+  }, [count])
+
+  const naming = columns.find((column) => !column.control)
+  const nameOf = (row: Row) =>
+    rowLabel?.(row) ?? ((naming && textOf(naming, row)) || String(rowKey(row)))
+  const visible = columns.filter((column) => column === naming || !hidden.includes(column.key))
+
+  const all: TableColumn<Row>[] = [
+    ...(selectable
+      ? [
+          {
+            key: 'ww-select',
+            control: true,
+            header: (
+              <Check
+                aria-label={text.selectPage(pageKeys.length, pages > 1)}
+                checked={wholePage}
+                mixed={onPage > 0 && !wholePage}
+                disabled={pageKeys.length === 0}
+                onChange={choosePage}
+              />
+            ),
+            cell: (row: Row) => (
+              <Check
+                aria-label={text.selectRow(nameOf(row))}
+                checked={isChosen(rowKey(row))}
+                onChange={(event) => chooseRow(rowKey(row), event.currentTarget.checked)}
+              />
+            ),
+          },
+        ]
+      : []),
+    ...visible,
+    ...(rowActions
+      ? [
+          {
+            key: 'ww-actions',
+            control: true,
+            align: 'end' as const,
+            header: <span className="ww-hidden">{text.actions}</span>,
+            cell: (row: Row) => (
+              <Menu
+                align="end"
+                items={rowActions(row)}
+                trigger={
+                  <button
+                    type="button"
+                    className="ww-data-table-more"
+                    aria-label={text.rowActions(nameOf(row))}
+                  >
+                    ⋯
+                  </button>
+                }
+              />
+            ),
+          },
+        ]
+      : []),
+  ]
+
+  const showsBar = selectable || searchable
+  return (
+    <div
+      ref={root}
+      className={className ? `ww-data-table ${className}` : 'ww-data-table'}
+      // Keeps the pages the same height, so the buttons under them do not move on the last one.
+      style={{ '--ww-data-table-rows': pages > 1 ? pageSize : 0 } as CSSProperties}
+    >
+      {searchable || hideable ? (
+        <div className="ww-data-table-tools">
+          {searchable ? (
+            <Field type="search" label={text.search} value={search} onValueChange={find} />
+          ) : null}
+          {hideable ? (
+            <Popover
+              align="end"
+              title={text.columns}
+              trigger={<Button variant="quiet">{text.columns}</Button>}
+            >
+              <div className="ww-data-table-columns">
+                {columns
+                  .filter((column) => column !== naming && column.hideable !== false)
+                  .map((column) => (
+                    <Check
+                      key={column.key}
+                      checked={!hidden.includes(column.key)}
+                      onChange={(event) => {
+                        const others = hidden.filter((key) => key !== column.key)
+                        const next = event.currentTarget.checked ? others : [...others, column.key]
+                        setOwnHidden(next)
+                        onHiddenColumnsChange?.(next)
+                      }}
+                    >
+                      {column.header}
+                    </Check>
+                  ))}
+              </div>
+            </Popover>
+          ) : null}
+        </div>
+      ) : null}
+
+      {showsBar ? (
+        <div className="ww-data-table-bar">
+          <span role="status">
+            {count > 0 ? text.selected(count, count - onPage) : text.rows(total, search !== '')}
+          </span>
+          {selectable ? (
+            // Always takes its place, so the table does not move when a row is chosen.
+            <div ref={bulk} className="ww-data-table-bulk" inert={count === 0}>
+              {wholePage && selected !== 'all' && total > count ? (
+                <Button
+                  variant="quiet"
+                  onClick={() => choose(byServer ? 'all' : matching.map(rowKey))}
+                >
+                  {text.selectAll(total, search !== '')}
+                </Button>
+              ) : null}
+              <Button variant="quiet" onClick={() => choose([])}>
+                {text.clearSelection}
+              </Button>
+              {bulkActions.map((action) => (
+                <Button
+                  key={action.label}
+                  variant="quiet"
+                  busyLabel={action.busyLabel}
+                  run={async () => action.run(selected, query)}
+                >
+                  {action.label}
+                </Button>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      <Table
+        {...rest}
+        columns={all}
+        rows={shown}
+        rowKey={rowKey}
+        presorted
+        sort={sort}
+        onSortChange={(next) => {
+          setOwnSort(next)
+          onSortChange?.(next)
+          ask({ sort: next })
+        }}
+        emptyText={
+          search ? (
+            <>
+              {text.noMatch(search)}
+              <Button variant="quiet" onClick={() => find('')}>
+                {text.clearSearch}
+              </Button>
+            </>
+          ) : (
+            emptyText
+          )
+        }
+      />
+
+      {askedSize !== undefined && total > 0 ? (
+        <nav className="ww-data-table-pages" aria-label={text.pages}>
+          <span role="status">
+            {text.range(start + 1, Math.min(total, start + pageSize), total)}
+          </span>
+          {[
+            { label: text.previous, sign: '←', to: page - 1 },
+            { label: text.next, sign: '→', to: page + 1 },
+          ].map(({ label, sign, to }) => {
+            const off = to < 1 || to > pages
+            return (
+              // Not `disabled`, which would drop the focus of someone who presses it to the end.
+              <button
+                key={sign}
+                type="button"
+                aria-label={label}
+                aria-disabled={off || undefined}
+                onClick={() => {
+                  if (!off) goTo(to)
+                }}
+              >
+                {sign}
+              </button>
+            )
+          })}
+        </nav>
+      ) : null}
+    </div>
+  )
+}
