@@ -1,0 +1,39 @@
+@layer wirework {
+  .ww-number-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ww-number-input {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .ww-number-step {
+    flex: none;
+    width: var(--ww-control);
+    min-height: var(--ww-control);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ww-radius);
+    background: none;
+    color: var(--ww-ink);
+    font: inherit;
+    font-size: 1.25em;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .ww-number-step:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: -2px;
+  }
+  .ww-number-step:hover:not([data-disabled]) {
+    background: var(--ww-raised);
+  }
+  .ww-number-step[data-disabled] {
+    color: var(--ww-faint);
+    cursor: not-allowed;
+  }
+}
