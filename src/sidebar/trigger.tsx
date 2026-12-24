@@ -15,20 +15,21 @@ export interface SidebarTriggerProps
 /** Opens the drawer. It is only there while the sidebar is a drawer. */
 export function SidebarTrigger({
   handle,
-  label = 'Open menu',
+  label,
   className,
-  children = <Icon name="menu" />,
+  children,
   ...rest
 }: SidebarTriggerProps) {
   if (!useNarrow(handle.query)) return null
   return (
     <Base.Trigger
-      aria-label={label}
+      // What can be read is the name already.
+      aria-label={label ?? (children ? undefined : 'Open menu')}
       {...rest}
       handle={handle.dialog}
       className={className ? `dw-sidebar-button ${className}` : 'dw-sidebar-button'}
     >
-      {children}
+      {children ?? <Icon name="menu" />}
     </Base.Trigger>
   )
 }

@@ -84,14 +84,15 @@ export function cellContent<Row>(column: TableColumn<Row>, row: Row): ReactNode 
   return typeof value === 'string' || typeof value === 'number' ? value : column.sortBy?.(row)
 }
 
-/** True while the element's content is wider than it is. */
+/** True while the element has more in it than it shows, so that the keyboard must be able to scroll it. */
 export function useOverflows<E extends HTMLElement = HTMLElement>() {
   const ref = useRef<E>(null)
   const [overflows, setOverflows] = useState(false)
   useEffect(() => {
     const box = ref.current
     if (!box) return
-    const measure = () => setOverflows(box.scrollWidth > box.clientWidth + 1)
+    const measure = () =>
+      setOverflows(box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1)
     const observer = new ResizeObserver(measure)
     observer.observe(box)
     if (box.firstElementChild) observer.observe(box.firstElementChild)

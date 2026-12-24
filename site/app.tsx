@@ -148,6 +148,7 @@ function Gallery() {
           />
         </div>
         <Accordion
+          headingLevel={2}
           items={[
             {
               value: 'all',

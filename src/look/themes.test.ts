@@ -15,6 +15,19 @@ const contrast = (a: string, b: string) => {
   return (hi + 0.05) / (lo + 0.05)
 }
 
+/** What CSS makes of `color-mix(in srgb, a share, b)`. */
+const mix = (a: string, b: string, share: number) =>
+  `#${[1, 3, 5]
+    .map((i) => {
+      const [x = 0, y = 0] = [a, b].map((hex) => Number.parseInt(hex.slice(i, i + 2), 16))
+      return Math.round(x * share + y * (1 - share))
+        .toString(16)
+        .padStart(2, '0')
+    })
+    .join('')}`
+const added = /var\(--dw-good\) (\d+)%/.exec(readFileSync('src/code-block/code-block.css', 'utf8'))
+const code = ['ink', 'quiet', 'keyword', 'string', 'function', 'number', 'type', 'comment']
+
 function colors(theme: string, side: 'light' | 'dark') {
   const block = css.split(`[data-dw-theme="${theme}"]) {`)[1]?.split('}')[0] ?? ''
   const found = [...block.matchAll(/--dw-(\w+): light-dark\((#\w{6}), (#\w{6})\)/g)]
@@ -31,9 +44,20 @@ describe('themes', () => {
       expect(palette.size).toBe(16)
       for (const [key, color] of palette) {
         if (['ground', 'raised', 'line', 'faint'].includes(key)) continue
-        for (const surface of ['ground', 'raised']) {
-          const ratio = contrast(color, palette.get(surface) ?? '')
-          expect(ratio, `${key} on ${surface}`).toBeGreaterThanOrEqual(4.5)
+        const surface = (name: string) => palette.get(name) ?? ''
+        const under = new Map([
+          ['the page', surface('ground')],
+          ['what floats', surface('raised')],
+        ])
+        if (key === 'ink') under.set('what is hovered', surface('line'))
+        if (code.includes(key)) {
+          under.set(
+            'an added line',
+            mix(surface('good'), surface('ground'), Number(added?.[1]) / 100),
+          )
+        }
+        for (const [name, behind] of under) {
+          expect(contrast(color, behind), `${key} on ${name}`).toBeGreaterThanOrEqual(4.5)
         }
       }
     },

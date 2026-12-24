@@ -78,7 +78,9 @@
     background: var(--dw-raised);
   }
   ins.dw-snippet-line {
-    background: color-mix(in srgb, var(--dw-good) 14%, transparent);
+    border-color: var(--dw-good);
+    /* As much as the palettes allow for. More would make some code hard to read. */
+    background: color-mix(in srgb, var(--dw-good) 8%, var(--dw-ground));
   }
   ins.dw-snippet-line::before {
     color: var(--dw-good);

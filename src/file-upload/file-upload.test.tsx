@@ -87,7 +87,7 @@ describe('FileUpload', () => {
     await act(async () => calls[1]?.done())
     await userEvent.click(button('Remove a'))
     expect(rows()).toEqual([])
-    expect(document.activeElement).toBe(button('Files Choose files'))
+    expect(document.activeElement).toBe(button('Files Choose files or drop them here'))
   })
 
   it('refuses the wrong type and size, on drop too, and never uploads them', () => {
@@ -153,7 +153,8 @@ describe('FileUpload', () => {
         <FileUpload {...shared} />
       </>,
     )
-    const choice = () => screen.getByRole('button', { name: 'Files Choose files' })
+    const choice = () =>
+      screen.getByRole('button', { name: 'Files Choose files or drop them here' })
     expect(descriptionOf(choice())).toBe('Policy 4. PDF only.')
     rerender(
       <>

@@ -51,9 +51,7 @@ function SidebarDemo() {
       <SidebarTrigger handle={handle} />
       <Sidebar {...shared} handle={handle} />
       <Sidebar {...shared} label="Collapsed" defaultCollapsed />
-      <SidebarTrigger handle={drawer} label="Open the drawer">
-        open as a drawer
-      </SidebarTrigger>
+      <SidebarTrigger handle={drawer}>open as a drawer</SidebarTrigger>
       <Sidebar {...shared} label="Drawer" handle={drawer} />
     </>
   )

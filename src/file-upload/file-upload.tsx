@@ -203,7 +203,7 @@ export function FileUpload({
         disabled={disabled}
         className="dw-upload-drop"
         data-over={over || undefined}
-        aria-labelledby={`${id}label ${id}choose`}
+        aria-labelledby={`${id}label ${id}choose ${id}drop`}
         aria-describedby={joined(describedBy, (description || message) && `${id}messages`)}
         onClick={(event) => {
           onClick?.(event)
@@ -223,8 +223,10 @@ export function FileUpload({
       >
         <span className="dw-upload-choose" id={`${id}choose`}>
           {text.choose}
+        </span>{' '}
+        <span className="dw-upload-hint" id={`${id}drop`}>
+          {text.drop}
         </span>
-        <span className="dw-upload-hint">{text.drop}</span>
       </button>
       <div id={`${id}messages`}>
         <Messages description={description} message={message} />

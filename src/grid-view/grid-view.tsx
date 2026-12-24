@@ -187,18 +187,23 @@ export function GridView({
                   <thead>
                     <tr>
                       {rowHeaders ? <td /> : null}
-                      {columns.map(({ key, text }) => (
-                        <th key={key} scope="col">
-                          {text}
-                        </th>
-                      ))}
+                      {columns.map(({ key, text }) =>
+                        // An empty heading is read out as a mistake.
+                        text ? (
+                          <th key={key} scope="col">
+                            {text}
+                          </th>
+                        ) : (
+                          <td key={key} />
+                        ),
+                      )}
                     </tr>
                   </thead>
                 ) : null}
                 <tbody>
                   {rows.map(({ key, header, cells }) => (
                     <tr key={key}>
-                      {rowHeaders ? <th scope="row">{header}</th> : null}
+                      {rowHeaders ? header ? <th scope="row">{header}</th> : <td /> : null}
                       {cells.map(({ name, value, wall, mark, fill, more }) => (
                         <td key={name} data-cell={name}>
                           <span

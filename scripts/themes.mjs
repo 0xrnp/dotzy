@@ -157,27 +157,47 @@ function shift(hex, by) {
 }
 
 const surfaces = new Set(['ground', 'raised', 'line', 'faint'])
+const code = new Set(['ink', 'quiet', 'keyword', 'string', 'function', 'number', 'type', 'comment'])
+/** How much `good` is in the background of an added line of code. The same as in code-block.css. */
+const ADDED = 0.08
+const mix = (a, b, share) =>
+  `#${[1, 3, 5]
+    .map((i) => {
+      const [x, y] = [a, b].map((hex) => Number.parseInt(hex.slice(i, i + 2), 16))
+      return Math.round(x * share + y * (1 - share))
+        .toString(16)
+        .padStart(2, '0')
+    })
+    .join('')}`
+/** Everything that text of this kind stands on. `line` is behind what is hovered. */
+function under(key, palette, good) {
+  const all = [palette.ground, palette.raised]
+  if (key === 'ink') all.push(palette.line)
+  if (code.has(key)) all.push(mix(good, palette.ground, ADDED))
+  return all
+}
 let moved = 0
 function readable(palette, dark) {
   const notes = {}
+  const settle = (key, good) => {
+    const hex = palette[key]
+    const behind = under(key, palette, good)
+    let color = hex
+    for (let step = 1; step < 90 && behind.some((one) => contrast(color, one) < 4.5); step++) {
+      color = shift(hex, (dark ? 0.01 : -0.01) * step)
+    }
+    if (color !== hex) {
+      notes[key] = hex
+      moved++
+    }
+    return color
+  }
+  const good = settle('good', palette.good)
   const fixed = Object.fromEntries(
-    Object.entries(palette).map(([key, hex]) => {
-      if (surfaces.has(key)) return [key, hex]
-      let color = hex
-      for (
-        let step = 1;
-        step < 90 &&
-        Math.min(contrast(color, palette.ground), contrast(color, palette.raised)) < 4.5;
-        step++
-      ) {
-        color = shift(hex, (dark ? 0.01 : -0.01) * step)
-      }
-      if (color !== hex) {
-        notes[key] = hex
-        moved++
-      }
-      return [key, color]
-    }),
+    Object.keys(palette).map((key) => [
+      key,
+      surfaces.has(key) ? palette[key] : key === 'good' ? good : settle(key, good),
+    ]),
   )
   return { fixed, notes }
 }
