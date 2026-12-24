@@ -1,0 +1,49 @@
+@layer dotwork {
+  .dw-code-tabs {
+    position: relative;
+  }
+  /* The tabs stand in the head of the code block, where its name would be. */
+  .dw-code-tabs > .dw-tabs-list {
+    position: absolute;
+    top: 1px;
+    inset-inline-start: 12px;
+    z-index: 1;
+    max-width: calc(100% - 12px - var(--dw-code-tabs-copy));
+    gap: 0 14px;
+    /* As high as the head. */
+    padding-bottom: 5px;
+  }
+  .dw-code-tabs > .dw-tabs-list > .dw-tabs-tab {
+    min-height: 41px;
+  }
+  .dw-code-tabs > .dw-tabs-panel {
+    padding-top: 0;
+  }
+  .dw-code-tabs-versions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dw-code-tabs-versions > .dw-snippet {
+    grid-area: 1 / 1;
+  }
+  .dw-code-tabs-versions > .dw-snippet:not(.dw-code-tabs-shown),
+  .dw-code-tabs-versions .dw-snippet-name {
+    visibility: hidden;
+  }
+  /* No tab can be chosen, so every version shows, one after another, under its name. */
+  @media (scripting: none) {
+    .dw-code-tabs > .dw-tabs-list {
+      display: none;
+    }
+    .dw-code-tabs-versions {
+      gap: 16px;
+    }
+    .dw-code-tabs-versions > .dw-snippet {
+      grid-area: auto;
+    }
+    .dw-code-tabs-versions > .dw-snippet:not(.dw-code-tabs-shown),
+    .dw-code-tabs-versions .dw-snippet-name {
+      visibility: visible;
+    }
+  }
+}
