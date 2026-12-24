@@ -19,11 +19,12 @@ body {
   font-size: 30px;
   line-height: 1.2;
 }
-.site h2 {
+.site section > h2 {
   margin: 0;
   font-size: 19px;
 }
-.site p {
+.site header > p,
+.site section > p {
   max-width: 64ch;
   margin: 4px 0 0;
   color: var(--ww-quiet);

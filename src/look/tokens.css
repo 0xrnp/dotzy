@@ -39,6 +39,10 @@
     --ww-fill: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 4px 4px;
     --ww-font: Recursive, ui-monospace, Menlo, monospace;
     --ww-font-settings: "MONO" 1, "CASL" 0.45, "CRSV" 1;
+    /* For reading more than a line or two, and for code. */
+    --ww-font-prose: Recursive, ui-sans-serif, system-ui, sans-serif;
+    --ww-font-prose-settings: "MONO" 0, "CASL" 0.3, "CRSV" 0.5;
+    --ww-font-code: Recursive, ui-monospace, Menlo, monospace;
     --ww-font-size: 16px;
     --ww-weight-strong: 650;
     --ww-radius: 0px;
@@ -50,6 +54,9 @@
     --ww-fill: none;
     --ww-font: ui-sans-serif, system-ui, sans-serif;
     --ww-font-settings: normal;
+    --ww-font-prose: ui-sans-serif, system-ui, sans-serif;
+    --ww-font-prose-settings: normal;
+    --ww-font-code: ui-monospace, Menlo, monospace;
     --ww-font-size: 15px;
     --ww-weight-strong: 600;
     --ww-radius: 8px;
