@@ -1,0 +1,141 @@
+import { Field } from '@base-ui/react/field'
+import { type ComponentProps, type ReactNode, useCallback, useState } from 'react'
+import { Head, Messages, useHeld } from '../field/parts'
+import { Wire } from '../wire'
+import './password-field.css'
+
+export interface PasswordFieldProps
+  extends Omit<
+    ComponentProps<typeof Field.Control>,
+    'className' | 'children' | 'render' | 'type' | 'value' | 'defaultValue' | 'autoComplete'
+  > {
+  className?: string | undefined
+  label: ReactNode
+  value?: string | undefined
+  defaultValue?: string | undefined
+  /** `new` lets a password manager offer to make one. */
+  autoComplete?: 'current-password' | 'new-password' | undefined
+  /** How strong a password is, from 0 to 1. */
+  strength?: ((value: string) => number) | undefined
+  strengthLabel?: string | undefined
+  /** From weakest to strongest, each covering an equal share. */
+  strengthLevels?: readonly string[] | undefined
+  showLabel?: string | undefined
+  description?: ReactNode
+  error?: string | undefined
+  requiredLabel?: ReactNode
+  disabled?: boolean | undefined
+}
+
+const WIRE = { sag: 4, every: 70 } as const
+const LEVELS = ['weak', 'fair', 'good', 'strong'] as const
+
+export function PasswordField({
+  label,
+  description,
+  error,
+  className,
+  value,
+  defaultValue,
+  onValueChange,
+  autoComplete = 'current-password',
+  strength,
+  strengthLabel = 'Strength',
+  strengthLevels = LEVELS,
+  showLabel = 'Show password',
+  requiredLabel,
+  name,
+  disabled = false,
+  required,
+  onFocus,
+  onBlur,
+  ...rest
+}: PasswordFieldProps) {
+  const score = (text: string) =>
+    text && strength ? Math.min(1, Math.max(0, strength(text))) : undefined
+  // Only the score is kept. The password itself stays in the input.
+  const [typed, setTyped, ref] = useHeld<number | undefined>(undefined, score(defaultValue ?? ''))
+  const [focused, setFocused] = useState(false)
+  const [shown, setShown] = useState(false)
+  // A shown password is hidden before it is sent, or the browser may keep it as ordinary text.
+  const hideOnSubmit = useCallback((node: HTMLElement | null) => {
+    const form = node?.closest('form')
+    const hide = () => setShown(false)
+    form?.addEventListener('submit', hide)
+    return () => form?.removeEventListener('submit', hide)
+  }, [])
+  const rated = value === undefined ? typed : score(value)
+  const level =
+    rated === undefined
+      ? undefined
+      : strengthLevels[
+          Math.min(strengthLevels.length - 1, Math.floor(rated * strengthLevels.length))
+        ]
+  const message = disabled ? undefined : error || undefined
+
+  return (
+    <Field.Root
+      ref={ref}
+      className={className ? `ww-field ww-password ${className}` : 'ww-field ww-password'}
+      name={name}
+      disabled={disabled}
+      invalid={Boolean(message)}
+    >
+      <Head required={required} requiredLabel={requiredLabel}>
+        <Field.Label className="ww-field-label">{label}</Field.Label>
+      </Head>
+      <div className="ww-password-group" ref={hideOnSubmit}>
+        <Field.Control
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          {...rest}
+          {...(value === undefined ? { defaultValue } : { value })}
+          type={shown ? 'text' : 'password'}
+          className="ww-field-input ww-password-input"
+          autoComplete={autoComplete}
+          required={required}
+          onValueChange={(next, details) => {
+            onValueChange?.(next, details)
+            if (!details.isCanceled) setTyped(score(next))
+          }}
+          onFocus={(event) => {
+            onFocus?.(event)
+            setFocused(true)
+          }}
+          onBlur={(event) => {
+            onBlur?.(event)
+            setFocused(false)
+          }}
+        />
+        <button
+          type="button"
+          className="ww-password-toggle"
+          aria-label={showLabel}
+          aria-pressed={shown}
+          disabled={disabled}
+          onClick={() => setShown(!shown)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" />
+            <circle cx="12" cy="12" r="2.75" />
+            {shown ? <path d="M4 20 20 4" /> : null}
+          </svg>
+        </button>
+      </div>
+      <Wire
+        className="ww-field-wire"
+        signal={message ? 'strained' : focused ? 'done' : 'idle'}
+        value={message && focused ? 1 : undefined}
+        options={WIRE}
+      />
+      {strength ? (
+        <div className="ww-password-strength">
+          <Wire value={rated ?? 0} options={WIRE} />
+          <span aria-live="polite">{level ? `${strengthLabel}: ${level}` : null}</span>
+        </div>
+      ) : null}
+      <Messages description={description} message={message} />
+    </Field.Root>
+  )
+}
