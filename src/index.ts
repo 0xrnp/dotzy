@@ -1,4 +1,5 @@
 export * from './button'
+export * from './dialog'
 export type { Motion, Signal, WireOptions } from './engine'
 export * from './field'
 export { type Look, lineLook, wireLook } from './look/look'

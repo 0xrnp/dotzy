@@ -16,15 +16,18 @@ interface LookContext {
   motion: Motion
   /** Changes when the variables may have changed, so canvases re-read them. */
   revision: string
-  /** Where dialogs, menus and toasts render, so they keep the look and theme. */
-  portal: HTMLElement | null
+  /**
+   * Where dialogs, menus and toasts render, so they keep the look and theme. `null` until the
+   * provider has mounted, and `undefined` without a provider, which means the page body.
+   */
+  portal: HTMLElement | null | undefined
 }
 
 const Context = createContext<LookContext>({
   look: wireLook,
   motion: 'calm',
   revision: '',
-  portal: null,
+  portal: undefined,
 })
 
 const QUERY = '(prefers-reduced-motion: reduce)'
