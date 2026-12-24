@@ -37,6 +37,7 @@ function FileUploadDemo() {
         onUploadError={() => {}}
       />
       <FileUpload label="Not available" upload={send} disabled />
+      <FileUpload label="Signed contract" error="Add the signed contract to go on." upload={send} />
     </>
   )
 }

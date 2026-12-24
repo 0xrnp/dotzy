@@ -2,12 +2,14 @@
   .ww-upload {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 0;
     width: min(440px, 100%);
     min-width: 0;
   }
-  .ww-upload-label {
-    color: var(--ww-quiet);
+  /* Takes no room until there is something to say. */
+  .ww-upload .ww-field-messages:not(:has(.ww-field-description, .ww-field-error)) {
+    min-height: 0;
+    margin-top: 0;
   }
   .ww-upload-drop {
     display: flex;
@@ -23,6 +25,10 @@
     font: inherit;
     font-variation-settings: inherit;
     cursor: pointer;
+    margin-top: 6px;
+  }
+  [data-invalid] > .ww-upload-drop {
+    border-color: var(--ww-hot);
   }
   .ww-upload-drop[data-over] {
     border-style: solid;
@@ -39,8 +45,7 @@
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  .ww-upload-hint,
-  .ww-upload-description {
+  .ww-upload-hint {
     color: var(--ww-quiet);
     font-size: 0.85em;
   }
@@ -48,7 +53,7 @@
     color: var(--ww-faint);
   }
   .ww-upload-list {
-    margin: 4px 0 0;
+    margin: 10px 0 0;
     padding: 0;
     list-style: none;
   }
@@ -122,6 +127,7 @@
     padding-left: 10px;
     border-left: 2px solid var(--ww-hot);
     overflow-wrap: anywhere;
+    margin-top: 10px;
   }
   .ww-upload-refused ul {
     margin: 0;

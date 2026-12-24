@@ -1,6 +1,7 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { descriptionOf } from '../test/description'
 import { DatePicker } from '.'
 import { toIsoDay, weekStart } from './dates'
 
@@ -109,5 +110,26 @@ describe('DatePicker', () => {
     await userEvent.click(trigger())
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(document.querySelector<HTMLInputElement>('input[type="hidden"]')?.disabled).toBe(true)
+  })
+
+  it('is described by its help text, or by the error in its place', () => {
+    const shared = { label: 'Start', description: 'A weekday.', 'aria-describedby': 'policy' }
+    const { rerender } = render(
+      <>
+        <p id="policy">Policy 4.</p>
+        <DatePicker {...shared} />
+      </>,
+    )
+    expect(descriptionOf(trigger())).toBe('Policy 4. A weekday.')
+    rerender(
+      <>
+        <p id="policy">Policy 4.</p>
+        <DatePicker {...shared} error="This day has passed." />
+      </>,
+    )
+    expect(descriptionOf(trigger())).toBe('Policy 4. This day has passed.')
+    rerender(<DatePicker label="Start" error="This day has passed." disabled />)
+    expect(screen.queryByText('This day has passed.')).toBeNull()
+    expect(trigger().hasAttribute('aria-describedby')).toBe(false)
   })
 })

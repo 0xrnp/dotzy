@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { Wirework } from '../look/provider'
+import { descriptionOf } from '../test/description'
 import { Select, type SelectProps } from '.'
 
 const options = [
@@ -101,5 +102,22 @@ describe('Select', () => {
     setup({ options: [], emptyText: 'No regions' })
     await openByKeyboard()
     expect(screen.getByText('No regions')).toBeTruthy()
+  })
+
+  it('is described by its help text, or by the error in its place', () => {
+    const { rerender } = render(
+      <Select label="Region" options={options} description="Copies stay here." required />,
+    )
+    const said = () => descriptionOf(field())
+    expect(said()).toBe('Copies stay here.')
+    expect(field().getAttribute('aria-required')).toBe('true')
+
+    const failing = { label: 'Region', options, description: 'Copies stay here.', error: 'Full.' }
+    rerender(<Select {...failing} />)
+    expect(said()).toBe('Full.')
+    expect(field().getAttribute('aria-invalid')).toBe('true')
+
+    rerender(<Select {...failing} disabled />)
+    expect(screen.queryByText('Full.')).toBeNull()
   })
 })

@@ -1,5 +1,7 @@
+import { Field } from '@base-ui/react/field'
 import { Select as Base } from '@base-ui/react/select'
 import type { ComponentProps, ReactNode } from 'react'
+import { Head, Messages } from '../field/parts'
 import { useLook } from '../look/provider'
 import './select.css'
 
@@ -21,7 +23,11 @@ export interface SelectProps<V extends string = string>
   defaultValue?: NoInfer<V> | undefined
   onValueChange?: ((value: V) => void) | undefined
   placeholder?: ReactNode
+  description?: ReactNode
+  error?: string | undefined
   disabled?: boolean | undefined
+  required?: boolean | undefined
+  requiredLabel?: ReactNode
   /** Submits the chosen value with a form. */
   name?: string | undefined
   emptyText?: ReactNode
@@ -35,16 +41,25 @@ export function Select<V extends string = string>({
   defaultValue,
   onValueChange,
   placeholder = 'Choose one',
+  description,
+  error,
   disabled = false,
+  required = false,
+  requiredLabel,
   name,
   emptyText = 'No options',
   className,
   ...rest
 }: SelectProps<V>) {
   const { portal } = useLook()
+  const message = disabled ? undefined : error || undefined
 
   return (
-    <div className={className ? `ww-select ${className}` : 'ww-select'}>
+    <Field.Root
+      className={className ? `ww-select ${className}` : 'ww-select'}
+      disabled={disabled}
+      invalid={Boolean(message)}
+    >
       <Base.Root<V>
         items={options}
         value={value}
@@ -53,9 +68,12 @@ export function Select<V extends string = string>({
           if (next !== null) onValueChange?.(next)
         }}
         disabled={disabled}
+        required={required}
         name={name}
       >
-        <Base.Label className="ww-select-label">{label}</Base.Label>
+        <Head required={required} requiredLabel={requiredLabel}>
+          <Base.Label className="ww-field-label">{label}</Base.Label>
+        </Head>
         <Base.Trigger {...rest} className="ww-box ww-select-trigger">
           <Base.Value className="ww-select-value" placeholder={placeholder} />
           <Base.Icon className="ww-select-icon" aria-hidden="true">
@@ -89,6 +107,7 @@ export function Select<V extends string = string>({
           </Base.Positioner>
         </Base.Portal>
       </Base.Root>
-    </div>
+      <Messages description={description} message={message} />
+    </Field.Root>
   )
 }

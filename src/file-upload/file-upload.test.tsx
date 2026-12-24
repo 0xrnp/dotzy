@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { descriptionOf } from '../test/description'
 import { FileUpload, type UploadTask } from '.'
 import { isAccepted } from './files'
 
@@ -136,5 +137,32 @@ describe('FileUpload', () => {
     expect(isAccepted(file('a.csv', 1, 'text/csv'), ' .CSV ')).toBe(true)
     expect(isAccepted(file('a.csv', 1, 'text/csv'), 'image/*')).toBe(false)
     expect(isAccepted(file('a.csv'), undefined)).toBe(true)
+  })
+
+  it('is described by its help text, or by the error in its place', () => {
+    const { upload } = server()
+    const shared = {
+      label: 'Files',
+      upload,
+      description: 'PDF only.',
+      'aria-describedby': 'policy',
+    }
+    const { rerender } = render(
+      <>
+        <p id="policy">Policy 4.</p>
+        <FileUpload {...shared} />
+      </>,
+    )
+    const choice = () => screen.getByRole('button', { name: 'Files Choose files' })
+    expect(descriptionOf(choice())).toBe('Policy 4. PDF only.')
+    rerender(
+      <>
+        <p id="policy">Policy 4.</p>
+        <FileUpload {...shared} error="Add a file." />
+      </>,
+    )
+    expect(descriptionOf(choice())).toBe('Policy 4. Add a file.')
+    rerender(<FileUpload label="Files" upload={upload} error="Add a file." disabled />)
+    expect(screen.queryByText('Add a file.')).toBeNull()
   })
 })

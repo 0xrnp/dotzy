@@ -1,6 +1,8 @@
+import { Field } from '@base-ui/react/field'
 import { Popover } from '@base-ui/react/popover'
 import { DayPicker, type Matcher } from '@daypicker/react'
 import { type ComponentProps, type ReactNode, useId, useMemo, useRef, useState } from 'react'
+import { joined, Messages } from '../field/parts'
 import { useLook } from '../look/provider'
 import { intlFor, toIsoDay, toLocalDay } from './dates'
 import './date-picker.css'
@@ -22,6 +24,8 @@ export interface DatePickerProps
   /** A language tag such as "en-IN". Defaults to the visitor's. */
   locale?: string | undefined
   clearable?: boolean | undefined
+  description?: ReactNode
+  error?: string | undefined
   /** Submits the day as YYYY-MM-DD under this name. */
   name?: string | undefined
   className?: string | undefined
@@ -67,6 +71,8 @@ export function DatePicker({
   disabledDates,
   locale,
   clearable = false,
+  description,
+  error,
   disabled = false,
   name,
   form,
@@ -78,6 +84,7 @@ export function DatePicker({
   todayLabel = 'Today',
   selectedLabel = 'selected',
   id: idProp,
+  'aria-describedby': describedBy,
   ...rest
 }: DatePickerProps) {
   const [valueState, setValueState] = useState(defaultValue)
@@ -95,6 +102,8 @@ export function DatePicker({
   const id = idProp ?? `${generated}trigger`
   const labelId = `${generated}label`
   const valueId = `${generated}value`
+  const messagesId = `${generated}messages`
+  const message = disabled ? undefined : error || undefined
   const trigger = useRef<HTMLButtonElement>(null)
   const popup = useRef<HTMLDivElement>(null)
 
@@ -105,11 +114,12 @@ export function DatePicker({
   else if (disabledDates) blocked.push([...disabledDates])
 
   return (
-    <div
+    <Field.Root
       className={className ? `ww-date ${className}` : 'ww-date'}
-      data-disabled={disabled || undefined}
+      disabled={disabled}
+      invalid={Boolean(message)}
     >
-      <label className="ww-date-label" id={labelId} htmlFor={id}>
+      <label className="ww-field-label ww-date-label" id={labelId} htmlFor={id}>
         {label}
       </label>
       <Popover.Root open={open} onOpenChange={(next) => setOpen(next)}>
@@ -120,6 +130,8 @@ export function DatePicker({
             id={id}
             disabled={disabled}
             aria-labelledby={`${labelId} ${valueId}`}
+            // The field knows its own controls only, and this one is a popover's button.
+            aria-describedby={joined(describedBy, (description || message) && messagesId)}
             className="ww-date-trigger"
           >
             <span id={valueId} data-empty={value ? undefined : true}>
@@ -192,6 +204,9 @@ export function DatePicker({
           </Popover.Positioner>
         </Popover.Portal>
       </Popover.Root>
+      <div id={messagesId}>
+        <Messages description={description} message={message} />
+      </div>
       {name ? (
         <input
           type="hidden"
@@ -201,6 +216,6 @@ export function DatePicker({
           value={value ? toIsoDay(value) : ''}
         />
       ) : null}
-    </div>
+    </Field.Root>
   )
 }

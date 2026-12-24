@@ -20,6 +20,10 @@ export function useHeld<T>(value: T | undefined, initial: T) {
   return [value === undefined ? held : value, setHeld, ref] as const
 }
 
+/** Ids for an ARIA attribute, without the missing ones. */
+export const joined = (...ids: (ReactNode | undefined)[]) =>
+  ids.filter((id) => typeof id === 'string' && id !== '').join(' ') || undefined
+
 export function Head({
   children,
   required,

@@ -28,6 +28,12 @@ function DatePickerDemo() {
         clearable
       />
       <DatePicker label="Not available" disabled />
+      <DatePicker label="Renewal" description="We write to you a week before." clearable />
+      <DatePicker
+        label="Handover"
+        defaultValue={day(-3)}
+        error="This day has passed. Choose a later one."
+      />
     </>
   )
 }

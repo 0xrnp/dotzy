@@ -23,6 +23,18 @@ function SelectDemo() {
       />
       <Select label="Replica" options={[]} emptyText="No replicas yet" />
       <Select label="Locked" options={regions} defaultValue="mumbai" disabled />
+      <Select
+        label="Backup region"
+        options={regions}
+        description="Copies are kept here for 30 days."
+        required
+      />
+      <Select
+        label="Failover"
+        options={regions}
+        defaultValue="mumbai"
+        error="Choose a region other than the main one."
+      />
     </>
   )
 }

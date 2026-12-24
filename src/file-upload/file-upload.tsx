@@ -1,3 +1,4 @@
+import { Field } from '@base-ui/react/field'
 import {
   type ComponentProps,
   type DragEvent,
@@ -8,6 +9,7 @@ import {
   useState,
 } from 'react'
 import type { Signal } from '../engine/signal'
+import { joined, Messages } from '../field/parts'
 import { Wire } from '../wire'
 import { formatSize, isAccepted, splitName } from './files'
 import { type Upload, type UploadEntry, type UploadStatus, useQueue } from './use-queue'
@@ -65,6 +67,8 @@ export interface FileUploadProps
   maxSize?: number | undefined
   maxFiles?: number | undefined
   description?: ReactNode
+  /** About the field as a whole, such as a missing file. A file that fails says so itself. */
+  error?: string | undefined
   /** Called when files are added or removed, or one changes state. Not on progress. */
   onFilesChange?: ((files: UploadEntry[]) => void) | undefined
   /** Called when `upload` rejects. Without it the error goes to the global error handler. */
@@ -96,15 +100,18 @@ export function FileUpload({
   maxSize,
   maxFiles,
   description,
+  error,
   onFilesChange,
   onUploadError,
   messages,
   className,
   disabled = false,
   onClick,
+  'aria-describedby': describedBy,
   ...rest
 }: FileUploadProps) {
   const text = { ...MESSAGES, ...messages }
+  const message = disabled ? undefined : error || undefined
   const [refused, setRefused] = useState<Refusal[]>([])
   const [announcement, setAnnouncement] = useState('')
   const [over, setOver] = useState(false)
@@ -179,11 +186,12 @@ export function FileUpload({
   }
 
   return (
-    <div
+    <Field.Root
       className={className ? `ww-upload ${className}` : 'ww-upload'}
-      data-disabled={disabled || undefined}
+      disabled={disabled}
+      invalid={Boolean(message)}
     >
-      <span className="ww-upload-label" id={`${id}label`}>
+      <span className="ww-field-label" id={`${id}label`}>
         {label}
       </span>
       <button
@@ -194,7 +202,7 @@ export function FileUpload({
         className="ww-upload-drop"
         data-over={over || undefined}
         aria-labelledby={`${id}label ${id}choose`}
-        aria-describedby={description ? `${id}description` : undefined}
+        aria-describedby={joined(describedBy, (description || message) && `${id}messages`)}
         onClick={(event) => {
           onClick?.(event)
           if (!event.defaultPrevented) input.current?.click()
@@ -216,11 +224,9 @@ export function FileUpload({
         </span>
         <span className="ww-upload-hint">{text.drop}</span>
       </button>
-      {description ? (
-        <span className="ww-upload-description" id={`${id}description`}>
-          {description}
-        </span>
-      ) : null}
+      <div id={`${id}messages`}>
+        <Messages description={description} message={message} />
+      </div>
       <input
         ref={input}
         type="file"
@@ -321,6 +327,6 @@ export function FileUpload({
       <span role="status" className="ww-hidden">
         {announcement}
       </span>
-    </div>
+    </Field.Root>
   )
 }
