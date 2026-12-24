@@ -63,6 +63,16 @@ describe('Wire', () => {
     expect(wire.value).toEqual({ lit: 0, flow: 0, snap: 0, weave: 0, bright: 1 })
   })
 
+  it('goes straight to a value of 0 instead of dimming', () => {
+    const wire = new Wire()
+    wire.rate = 1e6
+    wire.show('idle', 0.8)
+    run(wire, 1)
+    wire.show('idle', 0)
+    wire.step(1 / 60, 'calm')
+    expect(wire.value).toMatchObject({ lit: 0, bright: 1 })
+  })
+
   it('lights again when work restarts while it is dimming', () => {
     const wire = new Wire()
     wire.show('done')

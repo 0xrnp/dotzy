@@ -93,7 +93,8 @@ export class Wire {
   show(signal: Signal, value?: number): void {
     const { levels, tone, essential } = readSignal(signal, value)
     this.essential = essential
-    if (signal === 'idle' && levels.lit === 0) {
+    // Only a wire with nothing to say rests. A value of 0 is a reading, so it is drawn at once.
+    if (signal === 'idle' && value === undefined) {
       this.#rest()
       return
     }
