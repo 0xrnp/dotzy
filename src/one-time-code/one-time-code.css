@@ -1,20 +1,20 @@
 @layer wirework {
-  .ww-code {
+  .ww-otp {
     display: flex;
     flex-direction: column;
     width: 100%;
     min-width: 0;
   }
-  .ww-code-body {
+  .ww-otp-body {
     width: fit-content;
     max-width: 100%;
   }
-  .ww-code-boxes {
+  .ww-otp-boxes {
     display: flex;
     gap: 6px;
     padding-top: 4px;
   }
-  .ww-code-box {
+  .ww-otp-box {
     box-sizing: border-box;
     flex: 0 1 44px;
     width: 44px;
@@ -30,22 +30,22 @@
     font-variation-settings: inherit;
     text-align: center;
   }
-  .ww-code-box:focus {
+  .ww-otp-box:focus {
     border-color: var(--ww-ink);
-    outline: 2px solid var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: 0;
   }
-  .ww-code-box[data-invalid] {
+  .ww-otp-box[data-invalid] {
     border-color: var(--ww-strain);
   }
-  .ww-code-box:disabled {
+  .ww-otp-box:disabled {
     color: var(--ww-quiet);
     cursor: not-allowed;
   }
-  .ww-code-body > .ww-code-wire {
+  .ww-otp-body > .ww-otp-wire {
     height: 16px;
   }
-  .ww-code[data-disabled] .ww-code-wire {
+  .ww-otp[data-disabled] .ww-otp-wire {
     opacity: 0.45;
   }
 }
