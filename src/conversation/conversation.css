@@ -1,0 +1,105 @@
+@layer wirework {
+  .ww-conversation {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+  }
+  .ww-conversation-scroll {
+    flex: 1;
+    min-height: 0;
+  }
+  .ww-conversation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0;
+    padding: 12px 12px 20px 4px;
+    list-style: none;
+  }
+  .ww-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .ww-message-content {
+    max-width: 68ch;
+    min-width: 0;
+    font-family: var(--ww-font-prose);
+    font-variation-settings: var(--ww-font-prose-settings);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .ww-message-content[data-plain] {
+    white-space: pre-wrap;
+  }
+  .ww-message[data-role="user"] {
+    align-items: flex-end;
+  }
+  .ww-message[data-role="user"] > .ww-message-content {
+    max-width: min(56ch, 85%);
+    padding: 8px 14px;
+    border-radius: var(--ww-radius);
+    background: var(--ww-raised);
+  }
+  .ww-message[data-role="system"] {
+    align-items: center;
+  }
+  .ww-message[data-role="system"] > .ww-message-content {
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+    text-align: center;
+  }
+  .ww-message-state {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    align-items: center;
+    width: 100%;
+    max-width: 68ch;
+    min-height: 32px;
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+  }
+  .ww-message[data-state="failed"] .ww-message-state > span:not(.ww-wire) {
+    color: var(--ww-hot);
+  }
+  .ww-message-state > .ww-message-wire {
+    flex: none;
+    width: min(180px, 40%);
+    height: 20px;
+  }
+  .ww-message-state .ww-button,
+  .ww-conversation-older > .ww-button {
+    min-height: 32px;
+    margin-bottom: 0;
+    padding-bottom: 4px;
+  }
+  .ww-message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin-top: 4px;
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+  }
+  .ww-message-actions > .ww-button {
+    min-height: 32px;
+    margin-bottom: 0;
+  }
+  .ww-conversation-older {
+    display: flex;
+    justify-content: center;
+    padding: 8px;
+    font-size: 0.875em;
+  }
+  .ww-conversation-empty {
+    padding: 32px 4px;
+    color: var(--ww-quiet);
+    text-align: center;
+  }
+}
