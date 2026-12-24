@@ -1,0 +1,43 @@
+@layer wirework {
+  .ww-menubar {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .ww-menubar-trigger {
+    position: relative;
+    min-width: 32px;
+    min-height: var(--ww-control);
+    padding: 0 12px 6px;
+    border: 0;
+    border-radius: var(--ww-radius);
+    background: none;
+    color: var(--ww-quiet);
+    font: inherit;
+    font-variation-settings: inherit;
+    cursor: pointer;
+    user-select: none;
+  }
+  .ww-menubar-trigger:hover,
+  .ww-menubar-trigger[data-popup-open] {
+    color: var(--ww-ink);
+  }
+  .ww-menubar-trigger[data-popup-open] {
+    background: var(--ww-line);
+  }
+  .ww-menubar-trigger:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: -2px;
+  }
+  .ww-menubar-trigger[data-disabled],
+  .ww-menubar-trigger:disabled {
+    color: var(--ww-faint);
+    cursor: not-allowed;
+  }
+  .ww-menubar-wire.ww-wire {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 10px;
+  }
+}
