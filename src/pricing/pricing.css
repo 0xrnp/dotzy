@@ -1,0 +1,95 @@
+@layer dotwork {
+  .dw-pricing {
+    width: 100%;
+    min-width: 0;
+  }
+  .dw-pricing-periods {
+    max-width: 22rem;
+    margin-bottom: 24px;
+  }
+  /* The rows of all plans are shared, so a longer name or summary moves no price out of line. */
+  .dw-pricing-plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 48px 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dw-plan {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-content: start;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .dw-plan-wire.dw-wire {
+    height: 16px;
+    margin-bottom: 8px;
+  }
+  .dw-plan-name {
+    margin: 0;
+    font-size: 1.125em;
+    font-weight: var(--dw-weight-strong);
+    line-height: 1.5;
+  }
+  .dw-plan-recommended {
+    margin-inline-start: 6px;
+    color: var(--dw-accent);
+    font-size: 0.875rem;
+    font-weight: normal;
+    white-space: nowrap;
+  }
+  .dw-plan-summary {
+    color: var(--dw-quiet);
+    font-family: var(--dw-font-prose);
+    font-variation-settings: var(--dw-font-prose-settings);
+    line-height: 1.5;
+  }
+  .dw-plan-price {
+    font-size: 2.25em;
+    font-weight: var(--dw-weight-strong);
+    line-height: 1.3;
+  }
+  .dw-plan-per {
+    display: grid;
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+  }
+  .dw-plan-per > span {
+    grid-area: 1 / 1;
+    transition: opacity var(--dw-move-settle);
+  }
+  .dw-plan-per > [data-hidden] {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .dw-plan-includes {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--dw-font-prose);
+    font-variation-settings: var(--dw-font-prose-settings);
+    line-height: 1.5;
+  }
+  .dw-plan-includes > li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .dw-plan-includes .dw-icon {
+    margin-top: 2px;
+    color: var(--dw-quiet);
+  }
+  @media (scripting: none) {
+    .dw-pricing-periods {
+      display: none;
+    }
+  }
+}
