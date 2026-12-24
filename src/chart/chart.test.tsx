@@ -156,6 +156,14 @@ describe('Chart', () => {
     expect(colors).toEqual(['var(--dw-good)', ''])
   })
 
+  it('has bars in the colour of work, like a line that says the same', () => {
+    const { container } = render(
+      chart({ kind: 'bar', series: [{ key: 'hits', label: 'hits', signal: 'live' }] }),
+    )
+    const mark = container.querySelector<HTMLElement>('.dw-chart-bar .dw-chart-mark')
+    expect(mark?.style.getPropertyValue('--dw-chart-tone')).toBe('var(--dw-live, var(--dw-accent))')
+  })
+
   it('names a threshold and its value', () => {
     render(chart({ thresholds: [{ value: 25, label: 'limit', signal: 'failed' }] }))
     expect(screen.getByText('limit 25')).toBeTruthy()

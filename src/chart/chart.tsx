@@ -11,7 +11,7 @@ import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
 import { Wire } from '../wire'
 import { Inspector } from './inspector'
-import { markOf, SIGNAL_LABELS, styleOf, toneOf } from './marks'
+import { colorOf, markOf, SIGNAL_LABELS, styleOf, toneOf } from './marks'
 import {
   type ChartKind,
   type ChartModel,
@@ -94,7 +94,7 @@ const Bars = memo(function Bars({ model, height }: { model: ChartModel; height: 
             className="dw-chart-mark"
             data-mark={markOf(k)}
             data-signal={series.signal}
-            style={toneOf(series.color)}
+            style={toneOf(colorOf(k, series))}
           />
         </div>
       )
@@ -320,13 +320,13 @@ export function Chart<Row extends object>({
                   className="dw-chart-mark dw-chart-swatch"
                   data-mark={markOf(i)}
                   data-signal={column.series.signal}
-                  style={toneOf(column.series.color)}
+                  style={toneOf(colorOf(i, column.series))}
                 />
               ) : (
                 <Swatch
                   index={i}
                   signal={swatchOf(column.series.signal)}
-                  color={column.series.color}
+                  color={colorOf(i, column.series)}
                 />
               )}
               {name(column)}
@@ -367,7 +367,7 @@ export function Chart<Row extends object>({
                   className="dw-chart-area dw-fill"
                   data-mark={markOf(i)}
                   data-signal={one.signal}
-                  style={toneOf(one.color)}
+                  style={toneOf(colorOf(i, one))}
                 />
               ))
             : null}

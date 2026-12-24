@@ -1,5 +1,5 @@
 @layer dotwork {
-  /* A look may set --dw-font-prose. The wire font without its mono axis is the fallback. */
+  /* Without --dw-font-prose it is the wire font without its mono axis. */
   .dw-prose {
     max-width: 68ch;
     min-width: 0;

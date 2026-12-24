@@ -207,7 +207,7 @@ export class Stage {
     this.#board.layout()
   }
 
-  /** Names change width when a font loads, the look changes or an app renames them. */
+  /** Names change width when a font loads or an app renames them. */
   #fitText(): void {
     cancelAnimationFrame(this.#request)
     // Waits a frame, because resizing the canvas here would be a resize observer loop.

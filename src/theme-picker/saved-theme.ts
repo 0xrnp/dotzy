@@ -131,7 +131,7 @@ export function useSavedTheme({
  * Script text that puts the saved theme on the page before the first paint, so that a page made on
  * a server does not flash in the wrong colours. Use the same `storageKey` as `useSavedTheme`.
  *
- * It changes the closest element around it that has a look, or else `<html>`.
+ * It changes the closest `<Dotwork>` around it, or else `<html>`.
  *
  * Next.js: put it first inside the provider, in the client component that has the hook, and use
  * that component in `app/layout.tsx`.
@@ -149,7 +149,7 @@ export function useSavedTheme({
  * }
  * ```
  *
- * A plain page, also one that React fills in later: give `<html>` the look and the defaults, and
+ * A plain page, also one that React fills in later: give `<html>` the defaults, and
  * write the text into a script in the head when you build the page. It must not be `defer`,
  * `async` or a module, because those run too late.
  *

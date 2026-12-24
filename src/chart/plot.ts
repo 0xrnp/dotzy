@@ -12,6 +12,9 @@ export interface PlotStyle {
   dash?: readonly number[]
 }
 
+/** The colour is not part of it, because wires can change that. */
+const sameKind = (a: PlotStyle, b: PlotStyle) => a.strands === b.strands && a.dash === b.dash
+
 export interface PlotLine {
   id: string
   /** The value along x of each point, in order. Says which old point a new one was. */
@@ -145,7 +148,7 @@ export class LinePlot {
         from: line.points,
         to: line.points,
         thinnedFor: 0,
-        wires: old?.line.style === line.style ? old.wires : [],
+        wires: old && sameKind(old.line.style, line.style) ? old.wires : [],
         lead: old?.lead ?? null,
       }
       if (!old || old.line.points.length === 0) return moving
@@ -196,7 +199,6 @@ export class LinePlot {
 
   #show(wire: Wire, { signal, style }: PlotLine): void {
     wire.color = style.color
-    wire.options.still = signal === 'strained'
     // A line keeps its shape when it fails, because a drooping line would show values that never
     // were, and so would one that keeps swaying. The lead to its label is what breaks.
     if (signal === 'failed') wire.show('down')
@@ -273,6 +275,7 @@ export class LinePlot {
         swell: 0,
         sag: 0,
         gap: 0,
+        still: true,
         // Every dash would have a light of its own.
         ...(style.dash ? { glow: 0 } : {}),
       }

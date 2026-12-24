@@ -2,12 +2,12 @@ import type { CSSProperties } from 'react'
 import { cssColor } from '../engine/palette'
 import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
+import type { ChartSeries } from './model'
 import type { PlotStyle } from './plot'
 
 /**
  * Lines differ in colour, and also in strands and dashes, so they can be told apart without colour.
- * The dashes alone are enough, because a look may draw every number of strands the same. After
- * five they repeat.
+ * The dashes alone are enough. After five they repeat.
  */
 const FIRST: PlotStyle = { strands: 3 }
 const STYLES: readonly PlotStyle[] = [
@@ -20,6 +20,11 @@ const STYLES: readonly PlotStyle[] = [
 
 /** Bars and swatches have as many patterns, by number, in chart.css. */
 export const markOf = (index: number) => index % STYLES.length
+/** The first one has the colour of what it says: `live`, `busy` and `done` are tones as well. */
+export function colorOf(index: number, { color, signal }: ChartSeries): Tone | undefined {
+  const works = signal === 'live' || signal === 'busy' || signal === 'done'
+  return color ?? (markOf(index) === 0 && works ? signal : undefined)
+}
 export function styleOf(index: number, color?: Tone): PlotStyle {
   const style = STYLES[markOf(index)] ?? FIRST
   return color ? { ...style, color } : style

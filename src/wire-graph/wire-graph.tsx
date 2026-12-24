@@ -60,7 +60,7 @@ export interface WireGraphProps extends Omit<ComponentPropsWithoutRef<'figure'>,
   label: string
   nodes: readonly WireGraphNode[]
   links: readonly WireGraphLink[]
-  /** The colour of every wire without its own. Damage keeps the colour of damage. */
+  /** The colour of every wire that works, runs or is finished, unless the link has its own. */
   color?: Tone | undefined
   /** Makes every node a button. */
   onNodePress?: ((id: string) => void) | undefined
@@ -87,6 +87,7 @@ const WORDS: Record<Signal, string> = {
   open: 'not connected',
 }
 const DAMAGE: readonly Signal[] = ['failed', 'down', 'strained']
+const WORK: readonly Signal[] = ['live', 'busy', 'done']
 const HEALTHY: readonly Signal[] = ['idle', 'lit', 'live', 'done']
 
 function describeInEnglish(
@@ -158,7 +159,7 @@ export function WireGraph({
       signal,
       value,
       rate,
-      color: link?.color ?? color,
+      color: link?.color ?? (WORK.includes(signal) ? color : undefined),
     })
     const known = dependencies.get(to) ?? []
     dependencies.set(to, [...known, { label: nodeOf.get(from)?.label ?? from, needs, signal }])

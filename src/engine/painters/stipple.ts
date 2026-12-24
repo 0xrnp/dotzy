@@ -12,7 +12,7 @@ export const stipple: Painter = (ctx, wire, palette) => {
   const middle = length * options.breakAt
   const lit = value.lit * length
   const ramp = palette.ramp(wire.light)
-  const quiet = palette.solid(wire.color ?? 'ink')
+  const quiet = palette.solid(wire.rest)
   const drop = droop(wire)
   const hole = value.snap * options.gap
   const pace = weight > 1.6 ? 3.7 : 3.1

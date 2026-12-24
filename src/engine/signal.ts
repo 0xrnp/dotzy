@@ -1,7 +1,7 @@
 import type { Tone, WireLevels } from './wire'
 
 /**
- * What a component says about itself. Looks decide how it is drawn.
+ * What a component says about itself. How that is drawn is up to the engine.
  *
  * - `idle`: nothing to report
  * - `lit`: chosen, or has the focus

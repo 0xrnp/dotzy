@@ -1,7 +1,7 @@
 import type { Palette } from '../palette'
 import type { Wire } from '../wire'
 
-/** Draws one wire. This is the part of a look that CSS cannot express. */
+/** Draws one wire. */
 export type Painter = (ctx: CanvasRenderingContext2D, wire: Wire, palette: Palette) => void
 
 export const clamp = (n: number) => Math.min(1, Math.max(0, n))

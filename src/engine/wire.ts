@@ -6,7 +6,10 @@ import { readSignal, type Signal } from './signal'
  * straight to the result.
  */
 export type Motion = 'lively' | 'calm' | 'off'
-/** A colour of the theme, or any CSS colour, such as `#3fb950` or `var(--mine)`. */
+/**
+ * A colour of the theme, or any CSS colour, such as `#3fb950` or `var(--mine)`. A variable is read
+ * again when the theme changes.
+ */
 export type Tone =
   | 'ink'
   | 'accent'
@@ -59,7 +62,7 @@ export interface WireOptions {
   glow: number
   /** Reach of the sparks when it breaks. 0 hides them. */
   sparks: number
-  /** Never keeps moving. For an error under a field, which is not work that goes on. */
+  /** Trouble does not sway. For an error under a field, or beside something to read. */
   still: boolean
 }
 
@@ -116,6 +119,11 @@ export class Wire {
   get light(): Tone {
     const damaged = this.tone === 'hot' || this.tone === 'strain'
     return damaged ? this.tone : (this.color ?? this.tone)
+  }
+
+  /** The colour of the part without light. What is damaged or open keeps nothing of its own there. */
+  get rest(): Tone {
+    return this.light === this.color && this.target.snap === 0 ? this.color : 'ink'
   }
 
   /** Draws a component's signal. */
@@ -197,7 +205,8 @@ export class Wire {
       moving = true
     }
 
-    const mayLoop = this.essential || (motion === 'lively' && !this.options.still)
+    const rests = this.options.still && value.weave > NEAR
+    const mayLoop = this.essential || (motion === 'lively' && !rests)
     const looping = mayLoop && (value.flow > NEAR || value.weave > NEAR)
     if (looping) {
       this.clock += dt

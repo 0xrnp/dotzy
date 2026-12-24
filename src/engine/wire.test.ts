@@ -39,8 +39,10 @@ describe('Wire', () => {
     field.show('strained')
     expect(run(field, 5, 'lively')).toBe(false)
     expect(field.value.weave).toBe(1)
-    field.show('busy')
-    expect(run(field, 5, 'lively')).toBe(true)
+    for (const signal of ['busy', 'live'] as const) {
+      field.show(signal)
+      expect(run(field, 5, 'lively')).toBe(true)
+    }
   })
 
   it('keeps a colour of its own until something is wrong', () => {
@@ -56,9 +58,17 @@ describe('Wire', () => {
     wire.color = '#3fb950'
     wire.show('live')
     wire.jump()
-    expect(wire.light).toBe('#3fb950')
-    wire.show('failed')
-    expect(wire.light).toBe('hot')
+    expect([wire.light, wire.rest]).toEqual(['#3fb950', '#3fb950'])
+    for (const [signal, light] of [
+      ['failed', 'hot'],
+      ['strained', 'strain'],
+      ['open', '#3fb950'],
+    ] as const) {
+      wire.show(signal)
+      wire.jump()
+      // Half a green wire would say that half of it works.
+      expect([wire.light, wire.rest]).toEqual([light, 'ink'])
+    }
   })
 
   it('jumps to the result when motion is off', () => {
