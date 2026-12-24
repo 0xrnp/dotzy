@@ -1,0 +1,139 @@
+@layer wirework {
+  .ww-posts {
+    width: 100%;
+    min-width: 0;
+    container: ww-posts / inline-size;
+  }
+  .ww-posts-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    align-items: end;
+    margin-bottom: 40px;
+  }
+  .ww-posts-tools > .ww-field {
+    max-width: 280px;
+  }
+  /* A search has no messages to leave room for. */
+  .ww-posts-tools .ww-field-messages {
+    display: none;
+  }
+
+  .ww-posts-year + .ww-posts-year {
+    margin-top: 52px;
+  }
+  .ww-posts-heading {
+    margin: 0 0 8px;
+    font-size: 1.125em;
+    font-weight: var(--ww-weight-strong);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+  }
+  .ww-posts-year > ul {
+    display: grid;
+    gap: 26px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ww-post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 24px;
+    align-items: baseline;
+  }
+  .ww-post-date,
+  .ww-post-about {
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+  }
+  .ww-post-date {
+    white-space: nowrap;
+  }
+  .ww-post-about {
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: 1 / 2;
+    gap: 0 14px;
+    justify-content: flex-end;
+    margin: 0;
+  }
+  /* Room for two figures, so that the tags before it line up too. */
+  .ww-post-time {
+    min-width: 6ch;
+    text-align: end;
+  }
+  .ww-post-text {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  /* A bare name. Colour sets it apart from its summary, so it needs no weight. */
+  .ww-post-title {
+    margin: 0;
+    font-size: 1.0625em;
+    font-weight: inherit;
+    line-height: 1.5;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .ww-post-link {
+    color: var(--ww-ink);
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--ww-move-snap);
+  }
+  .ww-post-link:hover {
+    text-decoration-color: currentColor;
+  }
+  .ww-post-link:focus-visible {
+    outline: 2px solid var(--ww-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .ww-post-summary {
+    max-width: 38rem;
+    margin: 2px 0 0;
+    color: var(--ww-quiet);
+    font-family: var(--ww-font-prose, var(--ww-font));
+    font-variation-settings: var(--ww-font-prose-settings, normal);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .ww-post-series {
+    margin: 2px 0 0;
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+  }
+  .ww-posts-empty {
+    margin: 0;
+    color: var(--ww-quiet);
+  }
+  .ww-posts-empty > p {
+    margin: 0 0 16px;
+  }
+
+  @container ww-posts (width >= 40rem) {
+    .ww-post {
+      grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    }
+    .ww-post-text {
+      grid-column: 2;
+    }
+    .ww-post-about {
+      grid-column: 3;
+    }
+  }
+  @container ww-posts (width >= 56rem) {
+    .ww-posts-year {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: 0 28px;
+    }
+  }
+  @media print {
+    .ww-posts-tools {
+      display: none;
+    }
+  }
+}
