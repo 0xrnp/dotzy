@@ -1,0 +1,13 @@
+@layer wirework {
+  .ww-wire {
+    display: block;
+    width: 100%;
+    height: 28px;
+    pointer-events: none;
+  }
+  .ww-wire > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
