@@ -1,0 +1,79 @@
+@layer wirework {
+  .ww-tabs {
+    width: 100%;
+    min-width: 0;
+  }
+  .ww-tabs-list {
+    position: relative;
+    display: flex;
+    gap: 0 24px;
+    padding-bottom: 6px;
+    overflow: auto hidden;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .ww-tabs-tab {
+    flex: none;
+    min-width: 24px;
+    min-height: var(--ww-control);
+    padding: 0 4px;
+    border: 0;
+    border-radius: var(--ww-radius);
+    background: none;
+    color: var(--ww-quiet);
+    font: inherit;
+    font-variation-settings: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .ww-tabs-tab:hover,
+  .ww-tabs-tab[data-active] {
+    color: var(--ww-ink);
+  }
+  .ww-tabs-tab[data-active] {
+    font-weight: var(--ww-weight-strong);
+  }
+  /* Inside the tab, because the scrolling row clips anything outside it. */
+  .ww-tabs-tab:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: -2px;
+  }
+  .ww-tabs-tab[data-disabled] {
+    color: var(--ww-faint);
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+  .ww-tabs-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--active-tab-width);
+    height: 10px;
+    translate: var(--active-tab-left);
+    transition:
+      translate 0.35s var(--ww-ease),
+      width 0.35s var(--ww-ease);
+  }
+  .ww-tabs-indicator > .ww-tabs-wire {
+    height: 100%;
+  }
+  .ww-tabs-panel {
+    padding-top: 14px;
+    overflow-wrap: anywhere;
+  }
+  .ww-tabs-panel:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: 2px;
+  }
+  [data-ww-motion="off"] .ww-tabs-indicator {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ww-tabs-list {
+      scroll-behavior: auto;
+    }
+    .ww-tabs-indicator {
+      transition: none;
+    }
+  }
+}
