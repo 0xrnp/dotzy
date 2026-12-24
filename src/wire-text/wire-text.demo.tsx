@@ -12,7 +12,7 @@ const signals = (['done', 'live', 'strained', 'failed'] satisfies Signal[]).map(
 function WireTextDemo() {
   const [signal, setSignal] = useState<(typeof signals)[number]['value']>('done')
   return (
-    <div style={{ width: '100%', display: 'grid', gap: 20 }}>
+    <div style={{ width: '100%', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 20 }}>
       <WireText as="p" signal={signal}>
         made of wires
       </WireText>
