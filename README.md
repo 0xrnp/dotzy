@@ -1,9 +1,12 @@
 # Wirework
 
-React components whose states are drawn as wires. A wire flows when things are
-fine, runs while work is happening, frays under strain and breaks on failure.
+React components for tools, personal sites and explanations. Controls are calm
+and plain. A wire appears where something moves or is connected: it flows when
+things are fine, runs while work is happening, frays under strain and breaks on
+failure.
 
-Status: early. The base, `Wire` and `Button` exist. Nothing is published yet.
+Status: early, and not published yet. [docs/components.md](docs/components.md)
+lists what is ready.
 
 ```tsx
 import { Button, Wirework, wireLook } from 'wirework'

@@ -5,21 +5,25 @@ is the shadcn/ui list as read on 24 Dec 2026 (66 entries and its AI section).
 
 ## Ready
 
-Button, Command, DatePicker, Dialog, Field (text and multi-line), FileUpload,
-Menu, Popover, Select, Sentence, Slider, Steps, Switch, Table, Tabs, Toast,
-Tooltip, Wire (also the spinner).
+| Group              | Components                                                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Actions            | Button, Toggle, SegmentedControl, Toolbar, HoldButton, ConfirmDialog, Command                                                   |
+| Forms              | Field, NumberField, PasswordField, OneTimeCode, TimeField, DatePicker, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, FileUpload, CodeField, Sentence |
+| Layers             | Dialog, Drawer, Popover, HoverCard, Tooltip, Menu, ContextMenu, Toasts                                                          |
+| Finding your way   | Tabs, Accordion, Breadcrumb, Pagination, Sidebar, NavigationMenu, Menubar                                                       |
+| Showing things     | Status, Badge, Avatar, Card, List, Separator, Kbd, Skeleton, Callout, Empty, Progress, Meter, ScrollArea, Prose, Carousel, SplitPane |
+| Data               | Table, DataTable, Chart, Sparkline, Stat, Tree, Timeline, Steps, WireGraph                                                      |
+| AI                 | Conversation, PromptInput, AgentRun, Terminal                                                                                   |
+| Writing            | Article, Contents, SideNote, Footnotes, Definition, Cite, References, Figure, Equation, CodeBlock, StepThrough, PaperBreakdown, Compare, Quiz, Reveal |
+| Explaining         | Player, ArrayView, TreeView, GraphView, GridView, LinkedListView, Sequence, StateMachine                                        |
+| Wires themselves   | Wire (also the spinner), WireText                                                                                               |
 
 ## Being built
 
-| Group            | Components                                                                                               |
-| ---------------- | -------------------------------------------------------------------------------------------------------- |
-| Graphs and code  | WireGraph, CodeField                                                                                     |
-| Choices          | Checkbox, RadioGroup, Toggle, SegmentedControl, NumberField, OneTimeCode, Combobox, TimeField            |
-| Layers           | ConfirmDialog, HoldButton, Drawer, ContextMenu, HoverCard                                                |
-| Finding your way | Accordion, Breadcrumb, Pagination, Sidebar, NavigationMenu, Menubar, Toolbar                             |
-| Showing things   | Status, Avatar, Card, Separator, Kbd, Skeleton, Callout, Empty, Progress, Meter, List, ScrollArea, Prose |
-| Data             | Chart, Sparkline, Stat, DataTable, CodeBlock, Tree, Timeline                                             |
-| AI and layout    | Conversation, PromptInput, AgentRun, Terminal, SplitPane, Carousel                                       |
+| Group  | Components                                                                                              |
+| ------ | ------------------------------------------------------------------------------------------------------- |
+| Site   | Hero, ProjectList, PostList, Activity, Experience, SiteHeader, SiteFooter, SiteSearch, ThemePicker      |
+| Canvas | Canvas with pan and zoom, CanvasNode, CanvasGroup, CanvasMinimap, CanvasControls                        |
 
 ## Left out on purpose
 
