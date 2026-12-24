@@ -1,0 +1,49 @@
+@layer dotwork {
+  .dw-mdx-table {
+    max-width: 100%;
+    margin-block: 1.5em;
+    overflow-x: auto;
+  }
+  .dw-mdx-table:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 2px;
+  }
+  /* A real table again. `Prose` turns one that has nothing around it into a box that scrolls. */
+  .dw-mdx-table > table {
+    display: table;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Narrower than this it scrolls, instead of setting one word on a line. */
+  .dw-mdx-table :is(th, td) {
+    min-width: 7.5rem;
+  }
+  .dw-mdx-rule {
+    height: 8px;
+    margin: 2.5em 0;
+    border: 0;
+    background: var(--dw-faint);
+    mask: var(--dw-fill);
+  }
+  .dw-mdx-link {
+    color: inherit;
+    text-decoration: underline 1px;
+    text-underline-offset: 3px;
+  }
+  .dw-mdx-link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .dw-mdx-link:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 2px;
+  }
+  .dw-mdx-list > li::marker {
+    color: var(--dw-quiet);
+  }
+  ul.dw-mdx-list {
+    list-style: square;
+  }
+}
