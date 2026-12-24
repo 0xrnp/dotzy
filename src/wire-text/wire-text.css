@@ -13,6 +13,8 @@
   }
   .ww-wire-text-box {
     width: 100%;
+    /* The canvas follows the width of its container, so it must not also set it. */
+    contain: inline-size;
     overflow: hidden;
   }
   .ww-wire-text-box > canvas {
