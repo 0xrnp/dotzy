@@ -1,0 +1,39 @@
+@layer wirework {
+  .ww-equation {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    counter-increment: ww-equation;
+  }
+  .ww-equation-scroll {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 6px;
+    font-size: 1.15em;
+  }
+  .ww-equation-scroll:focus-visible {
+    outline: 2px solid var(--ww-accent);
+    outline-offset: -2px;
+  }
+  /* Centred while it fits, and from the start when it has to scroll. */
+  .ww-equation-math {
+    width: max-content;
+    margin-inline: auto;
+  }
+  .ww-equation-math math {
+    font-size: inherit;
+  }
+  .ww-equation:not([data-numbered]) {
+    counter-increment: none;
+  }
+  .ww-equation-number {
+    color: var(--ww-quiet);
+  }
+  .ww-equation-number[data-counted]::after {
+    content: "(" counter(ww-equation) ")";
+  }
+}
