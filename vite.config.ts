@@ -15,5 +15,10 @@ export default defineConfig({
     },
     minify: false,
   },
-  test: { environment: 'happy-dom', setupFiles: ['src/test/setup.ts'], css: false },
+  test: {
+    environment: 'happy-dom',
+    setupFiles: ['src/test/setup.ts'],
+    css: false,
+    pool: 'vmThreads',
+  },
 })
