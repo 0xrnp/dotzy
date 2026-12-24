@@ -1,0 +1,152 @@
+@layer wirework {
+  .ww-prompt {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .ww-prompt-grow {
+    display: grid;
+    max-height: 40vh;
+    line-height: 1.5;
+  }
+  .ww-prompt-grow::after {
+    /* The space gives a last empty line its height. */
+    content: attr(data-value) " ";
+    visibility: hidden;
+    overflow: hidden;
+  }
+  .ww-prompt-grow::after,
+  .ww-prompt-text {
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--ww-control);
+    max-height: 40vh;
+    margin: 0;
+    padding: calc((var(--ww-control) - 1.5em) / 2) 3px;
+    border: 0;
+    font: inherit;
+    font-variation-settings: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  /* The wire under it is the focus mark. */
+  .ww-prompt-text {
+    height: 100%;
+    outline: none;
+    background: none;
+    color: var(--ww-ink);
+    resize: none;
+    scrollbar-width: thin;
+  }
+  .ww-prompt-text::placeholder {
+    color: var(--ww-quiet);
+  }
+  .ww-prompt-text:read-only {
+    color: var(--ww-quiet);
+  }
+  .ww-prompt-text:disabled {
+    color: var(--ww-quiet);
+    cursor: not-allowed;
+  }
+  .ww-prompt > .ww-prompt-wire {
+    height: 16px;
+  }
+  .ww-prompt[data-disabled] > .ww-prompt-wire {
+    opacity: 0.45;
+  }
+  .ww-prompt-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+  }
+  .ww-prompt-actions,
+  .ww-prompt-end {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    align-items: center;
+    min-width: 0;
+  }
+  .ww-prompt-end {
+    margin-left: auto;
+  }
+  .ww-prompt-send {
+    min-width: 92px;
+  }
+  .ww-prompt-note {
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+  }
+  .ww-prompt-note[data-over] {
+    color: var(--ww-strain);
+  }
+  .ww-prompt-failed {
+    color: var(--ww-hot);
+    font-size: 0.875em;
+  }
+  .ww-prompt-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875em;
+  }
+  .ww-prompt-files > li {
+    display: grid;
+    grid-template-columns: minmax(0, auto) auto auto;
+    column-gap: 8px;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .ww-prompt-file-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ww-prompt-file-state {
+    color: var(--ww-quiet);
+  }
+  .ww-prompt-files > [data-state="failed"] > .ww-prompt-file-state {
+    color: var(--ww-hot);
+  }
+  .ww-prompt-files button {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ww-radius);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .ww-prompt-files button:focus-visible {
+    outline: 2px solid var(--ww-accent);
+    outline-offset: -2px;
+  }
+  .ww-prompt-files > li > .ww-prompt-file-wire {
+    grid-column: 1 / -1;
+    /* Takes the width of the row without having a say in it. */
+    width: 0;
+    min-width: 100%;
+    height: 10px;
+  }
+  @media (forced-colors: active) {
+    .ww-prompt-text:focus-visible {
+      outline: 2px solid;
+    }
+  }
+}
