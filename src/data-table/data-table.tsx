@@ -240,7 +240,7 @@ export function DataTable<Row>({
     ...(selectable
       ? [
           {
-            key: 'ww-select',
+            key: 'ww-data-table-select',
             control: true,
             header: (
               <Check
@@ -265,7 +265,7 @@ export function DataTable<Row>({
     ...(rowActions
       ? [
           {
-            key: 'ww-actions',
+            key: 'ww-data-table-actions',
             control: true,
             align: 'end' as const,
             header: <span className="ww-hidden">{text.actions}</span>,
