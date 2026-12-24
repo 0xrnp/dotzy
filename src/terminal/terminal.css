@@ -1,0 +1,126 @@
+@layer wirework {
+  .ww-terminal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    max-height: 100%;
+    padding: 8px 6px 8px 14px;
+    border-radius: var(--ww-radius);
+    background: var(--ww-raised);
+    white-space: normal;
+  }
+  .ww-terminal-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    align-items: center;
+    padding-right: 8px;
+    color: var(--ww-quiet);
+    font-size: 0.875em;
+  }
+  .ww-terminal-label {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ww-terminal-head > [role="status"] {
+    display: flex;
+  }
+  .ww-terminal-head > .ww-button {
+    min-height: 32px;
+    margin-bottom: 0;
+  }
+  .ww-terminal-scroll {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+  /*
+   * Red and yellow already mean damage and strain. The other colours only say "look here", so they
+   * are the ink itself against text that is a little fainter. Set --ww-ansi-green and its like to
+   * have more of them.
+   */
+  .ww-terminal-lines {
+    margin: 0;
+    padding: 6px 8px 6px 0;
+    color: color-mix(in oklab, var(--ww-ink) 76%, var(--ww-ground));
+    font-family: var(--ww-font-code);
+    font-size: 0.8125em;
+    font-variation-settings:
+      "MONO" 1,
+      "CASL" 0,
+      "CRSV" 0;
+    line-height: 1.55;
+    tab-size: 4;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .ww-terminal-block {
+    display: block;
+  }
+  .ww-terminal-line {
+    display: block;
+    min-height: 1.55em;
+  }
+  .ww-terminal-earlier {
+    display: block;
+    padding-bottom: 6px;
+    color: var(--ww-quiet);
+    font-style: italic;
+  }
+  .ww-terminal [data-ansi~="bold"] {
+    color: var(--ww-ink);
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-terminal [data-ansi~="dim"] {
+    color: var(--ww-quiet);
+  }
+  .ww-terminal [data-ansi~="italic"] {
+    font-style: italic;
+  }
+  .ww-terminal [data-ansi~="underline"] {
+    text-decoration: underline;
+  }
+  .ww-terminal [data-ansi~="strike"] {
+    text-decoration: line-through;
+  }
+  .ww-terminal [data-color="black"] {
+    color: var(--ww-ansi-black, var(--ww-quiet));
+  }
+  .ww-terminal [data-color="gray"] {
+    color: var(--ww-ansi-gray, var(--ww-quiet));
+  }
+  .ww-terminal [data-color="white"] {
+    color: var(--ww-ansi-white, var(--ww-ink));
+  }
+  .ww-terminal [data-color="red"] {
+    color: var(--ww-ansi-red, var(--ww-hot));
+  }
+  .ww-terminal [data-color="yellow"] {
+    color: var(--ww-ansi-yellow, var(--ww-strain));
+  }
+  .ww-terminal [data-color="green"] {
+    color: var(--ww-ansi-green, var(--ww-ink));
+  }
+  .ww-terminal [data-color="blue"] {
+    color: var(--ww-ansi-blue, var(--ww-ink));
+  }
+  .ww-terminal [data-color="magenta"] {
+    color: var(--ww-ansi-magenta, var(--ww-ink));
+  }
+  .ww-terminal [data-color="cyan"] {
+    color: var(--ww-ansi-cyan, var(--ww-ink));
+  }
+  /* Text on a colour takes the ground's, whatever it asked for, so that it can be read. */
+  .ww-terminal :is([data-background], [data-ansi~="inverse"]) {
+    background: var(--ww-accent);
+    color: var(--ww-ground);
+  }
+  .ww-terminal [data-background="red"] {
+    background: var(--ww-ansi-red, var(--ww-hot));
+  }
+  .ww-terminal [data-background="yellow"] {
+    background: var(--ww-ansi-yellow, var(--ww-strain));
+  }
+}
