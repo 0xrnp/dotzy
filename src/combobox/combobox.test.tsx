@@ -128,7 +128,8 @@ describe('Combobox', () => {
     expect(onValueChange).toHaveBeenLastCalledWith(['Delhi'])
     expect(screen.getByRole('button', { name: 'Remove Delhi' })).toBeTruthy()
     await userEvent.type(input(), 'delhi')
-    expect(names()).toEqual(['Delhi✓'])
+    expect(names()).toEqual(['Delhi'])
+    expect(screen.getByRole('option', { name: 'Delhi', selected: true })).toBeTruthy()
   })
 
   it('shows async results, loading, and keeps chosen names across searches', async () => {

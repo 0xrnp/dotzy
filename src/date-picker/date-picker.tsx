@@ -3,6 +3,7 @@ import { Popover } from '@base-ui/react/popover'
 import { DayPicker, type Matcher } from '@daypicker/react'
 import { type ComponentProps, type ReactNode, useId, useMemo, useRef, useState } from 'react'
 import { joined, Messages } from '../field/parts'
+import { Icon } from '../look/icon'
 import { useLook } from '../look/provider'
 import { Wire } from '../wire'
 import { intlFor, toIsoDay, toLocalDay } from './dates'
@@ -48,7 +49,6 @@ const CLASSES = {
   caption_label: 'ww-date-title',
   button_previous: 'ww-date-previous',
   button_next: 'ww-date-next',
-  chevron: 'ww-date-chevron',
   month_grid: 'ww-date-grid',
   weekdays: 'ww-date-weekdays',
   weekday: 'ww-date-weekday',
@@ -62,6 +62,12 @@ const CLASSES = {
   hidden: 'ww-date-hidden',
   outside: 'ww-date-outside',
   focused: 'ww-date-focused',
+}
+
+const PARTS = {
+  Chevron: ({ orientation }: { orientation?: 'up' | 'down' | 'left' | 'right' }) => (
+    <Icon name={orientation ?? 'right'} />
+  ),
 }
 
 export function DatePicker({
@@ -154,7 +160,12 @@ export function DatePicker({
               <span id={`${valueId}clear`}>{clearLabel}</span>
             </button>
           ) : null}
-          <Wire className="ww-date-wire" value={open ? 1 : 0} options={WIRE} />
+          <Wire
+            className="ww-date-wire"
+            signal={message ? 'strained' : open ? 'done' : 'idle'}
+            value={message && open ? 1 : undefined}
+            options={WIRE}
+          />
         </div>
         <Popover.Portal container={portal}>
           <Popover.Positioner className="ww-date-positioner" sideOffset={6} align="start">
@@ -179,6 +190,7 @@ export function DatePicker({
                 {...(max ? { endMonth: max } : null)}
                 disabled={blocked}
                 classNames={CLASSES}
+                components={PARTS}
                 navLayout="around"
                 fixedWeeks
                 lang={intl.code}

@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react'
 import { useLive } from '../article/use-live'
+import { Icon } from '../look/icon'
 
 /** Numbers shared by the marks in a text and the list at its end. Footnotes and references. */
 export interface Numbered<Item extends { id: string }> {
@@ -95,7 +96,8 @@ export function NumberedList<Item extends { id: string }>({
                   href={`#${anchorId(list.prefix, item.id, place)}`}
                   aria-label={backLabel(i + 1, place + 1)}
                 >
-                  ↩{places.length > 1 ? <sup>{place + 1}</sup> : null}
+                  <Icon name="back" />
+                  {places.length > 1 ? <sup>{place + 1}</sup> : null}
                 </a>
               ))}
             </li>

@@ -26,6 +26,9 @@ export interface TabsProps
   onValueChange?: ((value: string, details: BaseTabs.Root.ChangeEventDetails) => void) | undefined
 }
 
+/** Keeps the chosen tab clear of the faded edge, and shows that there is another one. */
+const PEEK = 40
+
 export function Tabs({
   label,
   items,
@@ -45,8 +48,8 @@ export function Tabs({
     const tab = row?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
     if (!row || !tab || current === null) return
     // Scrolls the row only. scrollIntoView would move the page as well.
-    const start = tab.offsetLeft
-    const end = start + tab.offsetWidth
+    const start = tab.offsetLeft - PEEK
+    const end = tab.offsetLeft + tab.offsetWidth + PEEK
     if (start < row.scrollLeft) row.scrollLeft = start
     else if (end > row.scrollLeft + row.clientWidth) row.scrollLeft = end - row.clientWidth
   }, [current])

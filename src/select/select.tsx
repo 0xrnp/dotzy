@@ -2,6 +2,7 @@ import { Field } from '@base-ui/react/field'
 import { Select as Base } from '@base-ui/react/select'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { Head, Messages } from '../field/parts'
+import { Icon } from '../look/icon'
 import { useLook } from '../look/provider'
 import { Wire } from '../wire'
 import './select.css'
@@ -82,9 +83,14 @@ export function Select<V extends string = string>({
         <Base.Trigger {...rest} className="ww-select-trigger">
           <Base.Value className="ww-select-value" placeholder={placeholder} />
           <Base.Icon className="ww-select-icon" aria-hidden="true">
-            ▾
+            <Icon name="down" />
           </Base.Icon>
-          <Wire className="ww-select-wire" value={open ? 1 : 0} options={WIRE} />
+          <Wire
+            className="ww-select-wire"
+            signal={message ? 'strained' : open ? 'done' : 'idle'}
+            value={message && open ? 1 : undefined}
+            options={WIRE}
+          />
         </Base.Trigger>
         <Base.Portal container={portal}>
           <Base.Positioner
@@ -105,7 +111,9 @@ export function Select<V extends string = string>({
                     className="ww-select-item"
                   >
                     <Base.ItemText>{option.label}</Base.ItemText>
-                    <Base.ItemIndicator className="ww-select-mark">✓</Base.ItemIndicator>
+                    <Base.ItemIndicator className="ww-select-mark">
+                      <Icon name="check" />
+                    </Base.ItemIndicator>
                   </Base.Item>
                 ))}
               </Base.List>

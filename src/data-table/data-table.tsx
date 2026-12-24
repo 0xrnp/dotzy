@@ -10,6 +10,7 @@ import {
 } from 'react'
 import { Button } from '../button'
 import { Field } from '../field'
+import { Icon } from '../look/icon'
 import { Menu, type MenuItem } from '../menu'
 import { Popover } from '../popover'
 import { Table, type TableColumn, type TableProps, type TableSort } from '../table'
@@ -279,7 +280,7 @@ export function DataTable<Row>({
                     className="ww-data-table-more"
                     aria-label={text.rowActions(nameOf(row))}
                   >
-                    ⋯
+                    <Icon name="more" />
                   </button>
                 }
               />
@@ -396,10 +397,12 @@ export function DataTable<Row>({
           <span role="status">
             {text.range(start + 1, Math.min(total, start + pageSize), total)}
           </span>
-          {[
-            { label: text.previous, sign: '←', to: page - 1 },
-            { label: text.next, sign: '→', to: page + 1 },
-          ].map(({ label, sign, to }) => {
+          {(
+            [
+              { label: text.previous, sign: 'arrow-left', to: page - 1 },
+              { label: text.next, sign: 'arrow-right', to: page + 1 },
+            ] as const
+          ).map(({ label, sign, to }) => {
             const off = to < 1 || to > pages
             return (
               // Not `disabled`, which would drop the focus of someone who presses it to the end.
@@ -412,7 +415,7 @@ export function DataTable<Row>({
                   if (!off) goTo(to)
                 }}
               >
-                {sign}
+                <Icon name={sign} />
               </button>
             )
           })}

@@ -10,6 +10,7 @@ import {
   useState,
 } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
+import { Icon } from '../look/icon'
 import { useLook } from '../look/provider'
 import { Tooltip } from '../tooltip'
 import { Wire } from '../wire'
@@ -205,7 +206,7 @@ export function Sidebar({
           <Base.Popup className="ww-sidebar-drawer">
             <Base.Title className="ww-hidden">{label}</Base.Title>
             <Base.Close className="ww-sidebar-button ww-sidebar-close" aria-label={closeLabel}>
-              <span aria-hidden="true">×</span>
+              <Icon name="close" />
             </Base.Close>
             <nav
               {...rest}
@@ -241,7 +242,7 @@ export function Sidebar({
           onCollapsedChange?.(!small)
         }}
       >
-        <span aria-hidden="true">{small ? '»' : '«'}</span>
+        <Icon name={small ? 'unfold' : 'fold'} />
       </button>
     </nav>
   )

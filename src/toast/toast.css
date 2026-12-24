@@ -25,6 +25,7 @@
       grid-template-rows 0.3s var(--ww-ease),
       opacity 0.25s,
       translate 0.3s var(--ww-ease);
+    border: 1px solid var(--ww-edge);
   }
   .ww-toast[data-starting-style],
   .ww-toast[data-ending-style] {

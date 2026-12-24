@@ -16,7 +16,7 @@
     height: fit-content;
     max-height: calc(100dvh - 32px);
     margin: auto;
-    border: 1px solid var(--ww-line);
+    border: 1px solid var(--ww-edge);
     border-radius: var(--ww-radius);
     background: var(--ww-raised);
     color: var(--ww-ink);
@@ -80,8 +80,6 @@
     background: none;
     color: var(--ww-quiet);
     font: inherit;
-    font-size: 22px;
-    line-height: 1;
     cursor: pointer;
   }
   .ww-dialog-close:hover {

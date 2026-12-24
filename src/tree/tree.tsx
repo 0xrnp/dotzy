@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { Icon } from '../look/icon'
 import { Wire } from '../wire'
 import { type Loaded, type TreeItem, type TreeRow, visibleRows } from './rows'
 import './tree.css'
@@ -78,7 +79,7 @@ const Row = memo(function Row({ row, selected, tabbable, text }: RowProps) {
       </span>
       {kind === 'item' ? (
         <span className="ww-tree-toggle" data-open={open} aria-hidden="true">
-          {open === undefined ? null : '›'}
+          {open === undefined ? null : <Icon name="right" />}
         </span>
       ) : (
         <Wire

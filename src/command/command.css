@@ -15,7 +15,7 @@
     width: min(560px, calc(100vw - 24px));
     max-height: min(520px, 76vh);
     translate: -50% 0;
-    border: 1px solid var(--ww-line);
+    border: 1px solid var(--ww-edge);
     border-radius: var(--ww-radius);
     background: var(--ww-raised);
     color: var(--ww-ink);

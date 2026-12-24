@@ -148,8 +148,6 @@
     background: none;
     color: var(--ww-quiet);
     font: inherit;
-    font-size: 22px;
-    line-height: 1;
     cursor: pointer;
   }
   .ww-drawer-close:hover {

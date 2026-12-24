@@ -18,7 +18,7 @@
     justify-content: center;
     min-height: 92px;
     padding: 12px var(--ww-pad);
-    border: 1px dashed var(--ww-faint);
+    border: 2px dotted var(--ww-edge);
     border-radius: var(--ww-radius);
     background: none;
     color: var(--ww-ink);
@@ -26,6 +26,7 @@
     font-variation-settings: inherit;
     cursor: pointer;
     margin-top: 6px;
+    margin-bottom: 5px;
   }
   [data-invalid] > .ww-upload-drop {
     border-color: var(--ww-hot);

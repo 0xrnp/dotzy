@@ -21,7 +21,7 @@
     min-width: 24px;
     height: var(--ww-control);
     padding: 0;
-    border: 1px solid var(--ww-line);
+    border: 1px solid var(--ww-edge);
     border-radius: var(--ww-radius);
     background: none;
     color: var(--ww-ink);

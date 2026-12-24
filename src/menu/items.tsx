@@ -1,5 +1,6 @@
 import { Menu as Base } from '@base-ui/react/menu'
 import type { ReactNode } from 'react'
+import { Icon } from '../look/icon'
 import type { MenuItem } from './menu'
 
 /** The rows of a menu. ContextMenu draws them too, because Base UI gives both the same parts. */
@@ -27,7 +28,7 @@ export function menuItems(
           <Base.SubmenuTrigger className="ww-menu-item" label={item.label}>
             <span>{item.label}</span>
             <span className="ww-menu-aside" aria-hidden="true">
-              ›
+              <Icon name="right" />
             </span>
           </Base.SubmenuTrigger>
           <Base.Portal container={portal}>

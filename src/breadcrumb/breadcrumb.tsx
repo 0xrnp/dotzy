@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
+import { Icon } from '../look/icon'
 import { useLook } from '../look/provider'
 import { Wire } from '../wire'
 import '../menu/menu.css'
@@ -101,7 +102,7 @@ export function Breadcrumb({
                 <Join />
                 <Base.Root>
                   <Base.Trigger className="ww-breadcrumb-button" aria-label={moreLabel}>
-                    …
+                    <Icon name="more" />
                   </Base.Trigger>
                   <Base.Portal container={portal}>
                     <Base.Positioner
@@ -158,7 +159,9 @@ export function Breadcrumb({
           ))}
           <li>
             <span className="ww-breadcrumb-join" />
-            <span className="ww-breadcrumb-button">…</span>
+            <span className="ww-breadcrumb-button">
+              <Icon name="more" />
+            </span>
           </li>
         </ol>
       </div>

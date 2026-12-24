@@ -14,7 +14,7 @@
     gap: 16px;
     width: 100%;
     min-height: var(--ww-control);
-    padding: 6px 4px;
+    padding: 6px 0;
     border: 0;
     border-radius: var(--ww-radius);
     background: none;
@@ -73,7 +73,7 @@
   }
   /* The padding is inside, so a closed panel has no height of its own. */
   .ww-accordion-content {
-    padding: 2px 4px 14px;
+    padding: 2px 0 14px;
     color: var(--ww-quiet);
     overflow-wrap: anywhere;
   }

@@ -229,6 +229,7 @@
   .ww-run-ask {
     --ww-ink: var(--ww-run-ground);
     --ww-ground: var(--ww-run-ink);
+    --ww-accent: var(--ww-run-ground);
     display: flex;
     flex-direction: column;
     gap: 4px;

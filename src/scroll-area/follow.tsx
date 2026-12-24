@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { Icon } from '../look/icon'
 import { useLook } from '../look/provider'
 import './follow.css'
 
@@ -164,7 +165,7 @@ export function JumpButton({ shown, children, onClick }: JumpButtonProps) {
   return (
     <button type="button" className="ww-jump" onClick={onClick}>
       {children}
-      <span aria-hidden="true">↓</span>
+      <Icon name="arrow-down" />
     </button>
   )
 }

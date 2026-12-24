@@ -44,8 +44,9 @@
     background: none;
     color: var(--ww-ink);
     font: inherit;
-    font-size: 1.25em;
     cursor: pointer;
+    display: grid;
+    place-items: center;
   }
   .ww-carousel-button:focus-visible {
     outline: 2px solid var(--ww-accent);

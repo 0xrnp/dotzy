@@ -1,3 +1,24 @@
+@property --ww-tabs-before {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --ww-tabs-after {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes ww-tabs-before {
+  to {
+    --ww-tabs-before: 28px;
+  }
+}
+@keyframes ww-tabs-after {
+  from {
+    --ww-tabs-after: 28px;
+  }
+}
+
 @layer wirework {
   .ww-tabs {
     width: 100%;
@@ -11,6 +32,25 @@
     overflow: auto hidden;
     scroll-behavior: smooth;
     scrollbar-width: none;
+  }
+  /* The row fades out where there is more, instead of cutting a word in two. */
+  @supports (animation-timeline: scroll()) {
+    .ww-tabs-list {
+      mask: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--ww-tabs-before),
+        #000 calc(100% - var(--ww-tabs-after)),
+        transparent
+      );
+      animation:
+        ww-tabs-before linear both,
+        ww-tabs-after linear both;
+      animation-timeline: scroll(self inline);
+      animation-range:
+        0 28px,
+        calc(100% - 28px) 100%;
+    }
   }
   .ww-tabs-tab {
     flex: none;

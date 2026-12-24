@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { Icon } from '../look/icon'
 import { useLook } from '../look/provider'
 import { Wire } from '../wire'
 import './carousel.css'
@@ -157,7 +158,7 @@ export function Carousel({
               focusableWhenDisabled
               onClick={() => move(-1)}
             >
-              <span aria-hidden="true">←</span>
+              <Icon name="arrow-left" />
             </Button>
             <Button
               className="ww-carousel-button"
@@ -166,7 +167,7 @@ export function Carousel({
               focusableWhenDisabled
               onClick={() => move(1)}
             >
-              <span aria-hidden="true">→</span>
+              <Icon name="arrow-right" />
             </Button>
             <Wire className="ww-carousel-wire" value={(last + 1) / count} options={WIRE} />
             <span className="ww-carousel-position" aria-live="polite">

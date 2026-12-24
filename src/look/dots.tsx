@@ -4,11 +4,11 @@ type Spot = readonly [x: number, y: number]
 
 const ROWS = [3.5, 7.5, 11.5]
 const SQUARE: readonly Spot[] = ROWS.flatMap((y) => ROWS.map((x): Spot => [x, y]))
-/** One in the middle and six around it, all equally far apart. */
+/** One in the middle and six around it, all equally far apart. Its middle row has three as well. */
 const ROUND: readonly Spot[] = [
   [7.5, 7.5],
   ...Array.from({ length: 6 }, (_, i): Spot => {
-    const angle = ((2 * i + 1) * Math.PI) / 6
+    const angle = (i * Math.PI) / 3
     return [7.5 + 4 * Math.cos(angle), 7.5 + 4 * Math.sin(angle)]
   }),
 ]
@@ -26,7 +26,7 @@ export function Dots({ round = false }: { round?: boolean }) {
           cx={x}
           cy={y}
           r="1.15"
-          data-middle={y === 7.5 || undefined}
+          data-middle={Math.abs(y - 7.5) < 0.1 || undefined}
           style={{ '--ww-at': ((x + y - 7) / 16).toFixed(2) } as CSSProperties}
         />
       ))}
@@ -41,3 +41,15 @@ export function Dots({ round = false }: { round?: boolean }) {
     </svg>
   )
 }
+
+/** A choice that is drawn only. A real one is a `Checkbox` or a `RadioGroup`. */
+export const Mark = ({ chosen }: { chosen: boolean | 'some' }) => (
+  <span
+    className="ww-pick"
+    data-round=""
+    data-checked={chosen === true || undefined}
+    data-indeterminate={chosen === 'some' || undefined}
+  >
+    <Dots round />
+  </span>
+)

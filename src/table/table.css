@@ -66,8 +66,10 @@
   }
   .ww-table-arrow {
     display: inline-block;
-    width: 1.2em;
-    text-align: end;
+    width: 20px;
+    height: 20px;
+    margin-block: -4px;
+    vertical-align: middle;
   }
   .ww-table-busy {
     height: 10px;

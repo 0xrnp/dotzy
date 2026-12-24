@@ -2,6 +2,7 @@ import { Combobox as Base } from '@base-ui/react/combobox'
 import { Field } from '@base-ui/react/field'
 import { type ReactNode, useRef, useState } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
+import { Icon } from '../look/icon'
 import { useLook } from '../look/provider'
 import { Wire } from '../wire'
 import './combobox.css'
@@ -185,7 +186,7 @@ export function Combobox(props: ComboboxProps) {
                     className="ww-combobox-button"
                     aria-label={removeLabel(labelOf(value))}
                   >
-                    ×
+                    <Icon name="close" />
                   </Base.ChipRemove>
                 </Base.Chip>
               ))}
@@ -196,11 +197,11 @@ export function Combobox(props: ComboboxProps) {
           )}
           {!multiple && chosen.length > 0 && !disabled ? (
             <Base.Clear className="ww-combobox-button" aria-label={clearLabel}>
-              ×
+              <Icon name="close" />
             </Base.Clear>
           ) : null}
           <Base.Trigger className="ww-combobox-button" aria-label={openLabel}>
-            ▾
+            <Icon name="down" />
           </Base.Trigger>
         </Base.InputGroup>
         <Wire
@@ -228,7 +229,9 @@ export function Combobox(props: ComboboxProps) {
                     className="ww-combobox-item"
                   >
                     <span>{value === fresh ? addLabel(value) : labelOf(value)}</span>
-                    <Base.ItemIndicator className="ww-combobox-mark">✓</Base.ItemIndicator>
+                    <Base.ItemIndicator className="ww-combobox-mark">
+                      <Icon name="check" />
+                    </Base.ItemIndicator>
                   </Base.Item>
                 )}
               </Base.List>

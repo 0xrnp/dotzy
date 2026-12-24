@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, MouseEvent, ReactNode } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
+import { Icon } from '../look/icon'
 import { Wire } from '../wire'
 import { pageSlots } from './range'
 import './pagination.css'
@@ -92,7 +93,7 @@ export function Pagination({
     >
       <ul>
         <li key="previous">
-          {control(current - 1, previousLabel, <span aria-hidden="true">‹</span>, current <= 1)}
+          {control(current - 1, previousLabel, <Icon name="left" />, current <= 1)}
         </li>
         {pageSlots(current, pageCount, hasNext, siblings).map((slot) =>
           typeof slot === 'number' ? (
@@ -103,9 +104,7 @@ export function Pagination({
             </li>
           ),
         )}
-        <li key="next">
-          {control(current + 1, nextLabel, <span aria-hidden="true">›</span>, !more)}
-        </li>
+        <li key="next">{control(current + 1, nextLabel, <Icon name="right" />, !more)}</li>
       </ul>
     </nav>
   )

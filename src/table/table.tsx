@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react'
 import { Button } from '../button'
+import { Icon } from '../look/icon'
 import { Wire } from '../wire'
 import './table.css'
 
@@ -174,7 +175,9 @@ export function Table<Row>({
                       <button type="button" onClick={() => toggle(column.key)}>
                         {column.header}
                         <span className="ww-table-arrow" aria-hidden="true">
-                          {direction === 'ascending' ? '↑' : direction === 'descending' ? '↓' : ''}
+                          {direction ? (
+                            <Icon name={direction === 'ascending' ? 'arrow-up' : 'arrow-down'} />
+                          ) : null}
                         </span>
                       </button>
                     ) : (

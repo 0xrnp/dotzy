@@ -11,6 +11,7 @@ import {
 } from 'react'
 import { Button } from '../button'
 import type { Signal } from '../engine/signal'
+import { Icon } from '../look/icon'
 import { Wire } from '../wire'
 import './prompt-input.css'
 
@@ -234,7 +235,7 @@ export function PromptInput({
                     focusText()
                   }}
                 >
-                  <span aria-hidden="true">×</span>
+                  <Icon name="close" />
                 </button>
               ) : null}
               <Wire

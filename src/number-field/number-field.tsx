@@ -2,6 +2,7 @@ import { Field } from '@base-ui/react/field'
 import { NumberField as Base } from '@base-ui/react/number-field'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
+import { Icon } from '../look/icon'
 import { Wire } from '../wire'
 import './number-field.css'
 
@@ -61,7 +62,7 @@ export function NumberField({
       >
         <Base.Group className="ww-number-group">
           <Base.Decrement className="ww-number-step" aria-label={decrementLabel}>
-            −
+            <Icon name="minus" />
           </Base.Decrement>
           <Base.Input
             className="ww-field-input ww-number-input"
@@ -70,7 +71,7 @@ export function NumberField({
             onBlur={() => setFocused(false)}
           />
           <Base.Increment className="ww-number-step" aria-label={incrementLabel}>
-            +
+            <Icon name="plus" />
           </Base.Increment>
         </Base.Group>
       </Base.Root>

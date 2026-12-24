@@ -85,29 +85,20 @@
     content: "";
     position: absolute;
     inset: 3px;
-    border: 2px solid var(--ww-faint);
-    border-radius: min(5px, var(--ww-radius));
-    transition: background var(--ww-move-snap);
+    border: 1.5px solid var(--ww-ink);
+    border-radius: min(4px, var(--ww-radius));
   }
-  .ww-data-table-check:is(:checked, :indeterminate)::before {
-    border-color: var(--ww-accent);
-    background: var(--ww-accent);
-  }
-  .ww-data-table-check::after {
+  /* The same dots as in a Checkbox. Drawn by the native one itself, because a table has many. */
+  .ww-data-table-check:is(:checked, :indeterminate)::after {
     position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    color: var(--ww-ground);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1;
-  }
-  .ww-data-table-check:checked::after {
-    content: "✓";
+    inset: 6px;
+    background: currentColor;
+    mask: var(--ww-mark);
+    content: "";
   }
   .ww-data-table-check:indeterminate::after {
-    content: "–";
+    inset-block: 10px;
+    mask: var(--ww-fill);
   }
   .ww-data-table-check:focus-visible {
     outline: 2px solid var(--ww-accent);
@@ -138,6 +129,8 @@
     color: inherit;
     font: inherit;
     cursor: pointer;
+    display: grid;
+    place-items: center;
   }
   :is(.ww-data-table-more, .ww-data-table-pages > button):hover {
     background: var(--ww-line);
@@ -168,6 +161,8 @@
     color: var(--ww-ink);
     font: inherit;
     cursor: pointer;
+    display: grid;
+    place-items: center;
   }
   .ww-data-table-pages > button[aria-disabled] {
     color: var(--ww-faint);

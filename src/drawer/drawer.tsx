@@ -1,5 +1,6 @@
 import { Drawer as Base } from '@base-ui/react/drawer'
 import { type ComponentProps, type ReactElement, type ReactNode, useRef } from 'react'
+import { Icon } from '../look/icon'
 import { useLook } from '../look/provider'
 import './drawer.css'
 
@@ -100,7 +101,7 @@ export function Drawer({
             {/* Last in the DOM, so focus starts on the content and not on this. */}
             {dismissible ? (
               <Base.Close className="ww-drawer-close" aria-label={closeLabel}>
-                <span aria-hidden="true">×</span>
+                <Icon name="close" />
               </Base.Close>
             ) : null}
           </Base.Popup>

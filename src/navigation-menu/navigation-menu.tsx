@@ -1,6 +1,7 @@
 import { NavigationMenu as Base } from '@base-ui/react/navigation-menu'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
+import { Icon } from '../look/icon'
 import { useLook } from '../look/provider'
 import { Wire } from '../wire'
 import './navigation-menu.css'
@@ -101,7 +102,9 @@ export function NavigationMenu({
             <Base.Item key={entry.label} value={entry.label}>
               <Base.Trigger className="ww-nav-top" aria-current={holds ? 'true' : undefined}>
                 {entry.label}
-                <Base.Icon className="ww-nav-icon">▾</Base.Icon>
+                <Base.Icon className="ww-nav-icon">
+                  <Icon name="down" />
+                </Base.Icon>
                 <Wire
                   className="ww-nav-wire"
                   signal={holds || open === entry.label ? 'done' : 'idle'}

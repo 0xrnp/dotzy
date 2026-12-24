@@ -4,14 +4,17 @@ import { Field } from '@base-ui/react/field'
 import { Fieldset } from '@base-ui/react/fieldset'
 import type { ComponentProps, ReactNode } from 'react'
 import { Choice, type ChoiceAria, Head, Messages, useHeld } from '../field/parts'
+import { Dots } from '../look/dots'
 import './checkbox.css'
 
 type BoxProps = ComponentProps<typeof Base.Root>
 
 function Box({ className, ...rest }: Omit<BoxProps, 'className'> & { className?: string }) {
   return (
-    <Base.Root {...rest} className={className ? `ww-checkbox-box ${className}` : 'ww-checkbox-box'}>
-      <Base.Indicator className="ww-checkbox-mark ww-fill" />
+    <Base.Root {...rest} className={`ww-pick ww-checkbox-box ${className ?? ''}`}>
+      <Base.Indicator keepMounted>
+        <Dots />
+      </Base.Indicator>
     </Base.Root>
   )
 }

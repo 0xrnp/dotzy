@@ -1,6 +1,7 @@
 import { Field } from '@base-ui/react/field'
 import { type ComponentProps, type ReactNode, useCallback, useState } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
+import { Icon } from '../look/icon'
 import { Wire } from '../wire'
 import './password-field.css'
 
@@ -116,26 +117,24 @@ export function PasswordField({
           disabled={disabled}
           onClick={() => setShown(!shown)}
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" />
-            <circle cx="12" cy="12" r="2.75" />
-            {shown ? <path d="M4 20 20 4" /> : null}
-          </svg>
+          <Icon name={shown ? 'eye-off' : 'eye'} />
         </button>
       </div>
       <Wire
         className="ww-field-wire"
-        signal={message ? 'strained' : focused ? 'done' : 'idle'}
-        value={message && focused ? 1 : undefined}
+        // Once something is typed, how far it is lit says how strong the password is.
+        signal={message ? 'strained' : focused && rated === undefined ? 'done' : 'idle'}
+        value={message ? (focused ? 1 : undefined) : rated}
         options={WIRE}
       />
-      {strength ? (
-        <div className="ww-password-strength">
-          <Wire value={rated ?? 0} options={WIRE} />
-          <span aria-live="polite">{level ? `${strengthLabel}: ${level}` : null}</span>
-        </div>
-      ) : null}
-      <Messages description={description} message={message} />
+      <div className="ww-password-notes">
+        <Messages description={description} message={message} />
+        {strength ? (
+          <span className="ww-password-strength" aria-live="polite">
+            {level ? `${strengthLabel}: ${level}` : null}
+          </span>
+        ) : null}
+      </div>
     </Field.Root>
   )
 }

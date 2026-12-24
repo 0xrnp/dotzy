@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 
+const NAMES = /(?<![\w-])ww-[a-z0-9-]*[a-z0-9]/g
+
 const folders = readdirSync('src', { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && !['engine', 'look', 'test'].includes(entry.name))
   .map(({ name }) => {
@@ -8,12 +10,17 @@ const folders = readdirSync('src', { withFileTypes: true })
       .filter((file) => /\.tsx?$/.test(file) && !/\.(test|demo)\./.test(file))
       .map((file) => readFileSync(`src/${name}/${file}`, 'utf8'))
       .join('\n')
-    const classes = new Set(code.match(/(?<![\w-])ww-[a-z0-9-]*[a-z0-9]/g))
-    return { name, code, classes, uses: (other: string) => code.includes(`'../${other}`) }
+    const styles = readdirSync(`src/${name}`)
+      .filter((file) => file.endsWith('.css'))
+      .map((file) => readFileSync(`src/${name}/${file}`, 'utf8'))
+      .join('\n')
+    const classes = new Set(code.match(NAMES))
+    const styled = new Set(styles.match(NAMES))
+    return { name, code, classes, styled, uses: (other: string) => code.includes(`'../${other}`) }
   })
 
 /** Shared by all, from `src/look/tokens.css`. */
-const COMMON = new Set(['ww-hidden', 'ww-fill', 'ww-syntax'])
+const COMMON = new Set(['ww-hidden', 'ww-fill', 'ww-syntax', 'ww-pick'])
 
 it('has no class name that two unrelated components give out', () => {
   const clashes = folders.flatMap((one, i) =>
@@ -27,4 +34,12 @@ it('has no class name that two unrelated components give out', () => {
     }),
   )
   expect(clashes).toEqual([])
+})
+
+// Without this, adding a name to the list above would hide the clash it was meant to find.
+it('leaves the look of a shared name to the tokens', () => {
+  const restyled = folders.flatMap(({ name, styled }) =>
+    [...COMMON].filter((shared) => styled.has(shared)).map((shared) => `${shared}: ${name}`),
+  )
+  expect(restyled).toEqual([])
 })

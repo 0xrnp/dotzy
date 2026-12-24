@@ -28,7 +28,7 @@
     min-height: var(--ww-control);
     max-height: 40vh;
     margin: 0;
-    padding: calc((var(--ww-control) - 1.5em) / 2) 3px;
+    padding: calc((var(--ww-control) - 1.5em) / 2) 0;
     border: 0;
     font: inherit;
     font-variation-settings: inherit;
@@ -132,6 +132,8 @@
     color: inherit;
     font: inherit;
     cursor: pointer;
+    display: grid;
+    place-items: center;
   }
   .ww-prompt-files button:focus-visible {
     outline: 2px solid var(--ww-accent);

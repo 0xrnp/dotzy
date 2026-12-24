@@ -90,8 +90,6 @@
     place-items: center;
     width: 24px;
     height: 36px;
-    font-size: 1.25em;
-    line-height: 1;
     transition: transform var(--ww-move-snap);
   }
   .ww-tree-toggle[data-open="true"] {

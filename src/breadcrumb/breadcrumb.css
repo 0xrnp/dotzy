@@ -7,7 +7,8 @@
   .ww-breadcrumb-list {
     display: flex;
     align-items: center;
-    margin: 0;
+    /* The names have room for their focus ring. The first still starts at the edge. */
+    margin: 0 0 0 -4px;
     padding: 0;
     list-style: none;
     white-space: nowrap;
@@ -26,8 +27,9 @@
   }
   .ww-breadcrumb-join {
     flex: none;
-    width: 26px;
+    width: 20px;
     height: 16px;
+    margin-inline: 3px;
   }
   .ww-breadcrumb-join > .ww-wire {
     height: 100%;
@@ -62,6 +64,14 @@
     background: none;
     font: inherit;
     cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  /* In a box of its own, or it would be dots between dots. */
+  .ww-breadcrumb-button > .ww-icon {
+    width: 26px;
+    border: 1px solid var(--ww-edge);
+    border-radius: min(var(--ww-radius), 5px);
   }
   .ww-breadcrumb-button:hover,
   .ww-breadcrumb-button[data-popup-open] {

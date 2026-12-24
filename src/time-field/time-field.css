@@ -19,8 +19,8 @@
   .ww-time-open {
     display: grid;
     flex: none;
-    place-items: center;
-    width: var(--ww-control);
+    place-items: center end;
+    width: 36px;
     height: var(--ww-control);
     padding: 0;
     border: 0;

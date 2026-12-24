@@ -48,6 +48,7 @@ export function Button({
   onRunError,
   onClick,
   disabled = false,
+  focusableWhenDisabled = false,
   ...rest
 }: ButtonProps) {
   const [phase, setPhase] = useState<Phase>('idle')
@@ -109,7 +110,7 @@ export function Button({
         data-phase={phase}
         aria-busy={phase === 'busy' || undefined}
         disabled={disabled || phase === 'busy'}
-        focusableWhenDisabled={phase === 'busy'}
+        focusableWhenDisabled={focusableWhenDisabled || phase === 'busy'}
         onClick={(event) => {
           onClick?.(event)
           if (run && !event.defaultPrevented) void start(run)

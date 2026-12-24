@@ -3,6 +3,8 @@
   :where(:root, [data-ww-look="wire"]) {
     /* The shape of filled areas: bars, meters, placeholders. */
     --ww-fill: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 4px 4px;
+    /* What stands in a chosen box that is drawn by CSS alone. */
+    --ww-mark: var(--ww-fill);
     --ww-font: Recursive, ui-monospace, Menlo, monospace;
     --ww-font-settings: "MONO" 1, "CASL" 0.45, "CRSV" 1;
     /* For reading more than a line or two, and for code. */
@@ -18,6 +20,9 @@
   }
   :where([data-ww-look="line"]) {
     --ww-fill: none;
+    --ww-mark:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.75'%3E%3Cpath d='m1.75 6.25 3 3 5.5-6.5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
     --ww-font: ui-sans-serif, system-ui, sans-serif;
     --ww-font-settings: normal;
     --ww-font-prose: ui-sans-serif, system-ui, sans-serif;
@@ -69,6 +74,16 @@
   }
 
   /* The colours that tell lines and bars apart. */
+  /* For a sign that a style sheet adds by itself. Everything else uses `Icon`. */
+  :where(:root) {
+    --ww-sign-check:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.75'%3E%3Cpath d='m1.5 6.5 3 3 6-7'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    --ww-sign-cross:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.75'%3E%3Cpath d='m2 2 8 8M10 2l-8 8'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
   :where(:root, [data-ww-theme]) {
     /* The edge of what floats over the page or can be pressed. Stronger than `line`. */
     --ww-edge: color-mix(in srgb, var(--ww-faint) 72%, var(--ww-ground));
@@ -112,6 +127,21 @@
     fill: none;
     stroke: currentColor;
     stroke-width: 1.5;
+  }
+
+  /* A box or a circle to choose with. Empty, or filled with dots. */
+  .ww-pick {
+    box-sizing: border-box;
+    display: grid;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 1.5px solid;
+    border-radius: min(var(--ww-radius), 4px);
+  }
+  .ww-pick[data-round] {
+    border-radius: 50%;
   }
 
   /* The dots in a box or a circle. They have the size of a wire's strand and stand on its grid. */

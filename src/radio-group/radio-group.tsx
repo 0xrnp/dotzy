@@ -4,6 +4,7 @@ import { Radio } from '@base-ui/react/radio'
 import { RadioGroup as Base } from '@base-ui/react/radio-group'
 import type { ComponentProps, ReactNode } from 'react'
 import { Choice, Head, Messages, useHeld } from '../field/parts'
+import { Dots } from '../look/dots'
 import '../checkbox/checkbox.css'
 import './radio-group.css'
 
@@ -88,9 +89,12 @@ export function RadioGroup<V extends string = string>({
                   {...aria}
                   value={option.value}
                   disabled={option.disabled ?? false}
-                  className="ww-radio"
+                  className="ww-pick ww-radio"
+                  data-round=""
                 >
-                  <Radio.Indicator className="ww-radio-mark ww-fill" />
+                  <Radio.Indicator keepMounted>
+                    <Dots round />
+                  </Radio.Indicator>
                 </Radio.Root>
               )}
             />

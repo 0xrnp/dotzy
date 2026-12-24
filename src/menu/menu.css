@@ -8,7 +8,7 @@
     max-height: var(--available-height);
     overflow-y: auto;
     padding: 4px;
-    border: 1px solid var(--ww-line);
+    border: 1px solid var(--ww-edge);
     border-radius: var(--ww-radius);
     background: var(--ww-raised);
     color: var(--ww-ink);

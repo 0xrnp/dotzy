@@ -1,5 +1,6 @@
 import { Dialog as Base } from '@base-ui/react/dialog'
 import { type ComponentProps, type ReactElement, type ReactNode, useRef } from 'react'
+import { Icon } from '../look/icon'
 import { useLook } from '../look/provider'
 import './dialog.css'
 
@@ -84,7 +85,7 @@ export function Dialog({
           {/* Last in the DOM, so focus starts on the content and not on this. */}
           {dismissible ? (
             <Base.Close className="ww-dialog-close" aria-label={closeLabel}>
-              <span aria-hidden="true">×</span>
+              <Icon name="close" />
             </Base.Close>
           ) : null}
         </Base.Popup>

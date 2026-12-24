@@ -15,7 +15,9 @@ export const stipple: Painter = (ctx, wire, palette) => {
   const quiet = palette.solid[options.base]
   const drop = droop(wire)
   const hole = value.snap * options.gap
-  const step = weight > 1.6 ? 3.7 : 3.1
+  const pace = weight > 1.6 ? 3.7 : 3.1
+  // A plain wire ends in a dot, exactly at its edge. One that fades out has no edge to meet.
+  const step = options.taper ? pace : length / Math.max(1, Math.round(length / pace))
   const spread = weight / 1.25
   const side = (strand: number) => strand - (strands - 1) / 2
   const fade = (p: number) =>
@@ -24,7 +26,7 @@ export const stipple: Painter = (ctx, wire, palette) => {
       : 1
 
   for (let strand = 0; strand < strands; strand++) {
-    for (let i = 0, p = 0; p <= length; i++, p = i * step) {
+    for (let i = 0, p = 0; p <= length + 0.01; i++, p = i * step) {
       if (value.snap > 0.02 && Math.abs(p - middle) < hole) continue
       const edge = fade(p)
       const grain = noise(i * 3.7 + strand * 91)

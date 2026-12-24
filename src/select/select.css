@@ -18,7 +18,7 @@
     gap: 12px;
     min-height: var(--ww-control);
     margin-bottom: 8px;
-    padding: 0 2px;
+    padding: 0;
     border: 0;
     border-radius: var(--ww-radius);
     background: none;
@@ -54,10 +54,13 @@
   }
   .ww-select-wire {
     position: absolute;
-    left: -3px;
+    left: 0;
     bottom: -8px;
-    width: calc(100% + 6px);
+    width: 100%;
     height: 16px;
+  }
+  .ww-select-trigger[data-disabled] > .ww-select-wire {
+    opacity: 0.45;
   }
   .ww-select-positioner {
     z-index: 50;
@@ -65,7 +68,7 @@
   .ww-select-popup {
     min-width: var(--anchor-width);
     max-width: var(--available-width);
-    border: 1px solid var(--ww-line);
+    border: 1px solid var(--ww-edge);
     border-radius: var(--ww-radius);
     background: var(--ww-raised);
     color: var(--ww-ink);
