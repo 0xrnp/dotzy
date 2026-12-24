@@ -1,6 +1,7 @@
 import { Radio } from '@base-ui/react/radio'
 import { RadioGroup } from '@base-ui/react/radio-group'
 import { type ComponentPropsWithoutRef, useState } from 'react'
+import type { Motion } from '../engine/wire'
 import { Icon } from '../look/icon'
 import { type Mode, themeNames } from '../look/theme'
 import { Popover } from '../popover'
@@ -32,6 +33,9 @@ export interface ThemePickerProps
   label?: string | undefined
   modeLabel?: string | undefined
   modeLabels?: Partial<Record<Mode, string>> | undefined
+  /** The choice of movement is there when the value has a `motion`. */
+  motionLabel?: string | undefined
+  motionLabels?: Partial<Record<Motion, string>> | undefined
 }
 
 const THEMES: readonly ThemePickerOption[] = themeNames.map((value) => ({
@@ -39,6 +43,7 @@ const THEMES: readonly ThemePickerOption[] = themeNames.map((value) => ({
   label: value.replace(/(^|-)(\w)/g, (_, gap, letter) => (gap && ' ') + letter.toUpperCase()),
 }))
 const MODE_LABELS: Record<Mode, string> = { light: 'Light', dark: 'Dark', system: 'System' }
+const MOTION_LABELS: Record<Motion, string> = { lively: 'Lively', calm: 'Calm', off: 'Off' }
 
 /** Dots in the colours that tell one theme from another. */
 function Sample() {
@@ -61,20 +66,24 @@ export function ThemePicker({
   label = 'Theme',
   modeLabel = 'Light or dark',
   modeLabels,
+  motionLabel = 'Movement',
+  motionLabels,
   ...rest
 }: ThemePickerProps) {
   const [own, setOwn] = useState(defaultValue)
   const chosen = value ?? own
   /** What is tried on while the picker is open. */
   const [draft, setDraft] = useState<ThemeChoice | null>(null)
-  const { theme, mode } = draft ?? chosen
+  const { theme, mode, motion } = draft ?? chosen
 
   const show = (choice: ThemeChoice) => {
     setDraft(choice)
     onPreview?.(choice)
   }
   const close = (keep: boolean) => {
-    const changed = draft && (draft.theme !== chosen.theme || draft.mode !== chosen.mode)
+    const changed =
+      draft &&
+      (draft.theme !== chosen.theme || draft.mode !== chosen.mode || draft.motion !== chosen.motion)
     if (keep && changed) {
       setOwn(draft)
       onValueChange?.(draft)
@@ -109,7 +118,7 @@ export function ThemePicker({
         className="dw-theme-list"
         aria-label={label}
         value={theme}
-        onValueChange={(next: string) => show({ theme: next, mode })}
+        onValueChange={(next: string) => show({ theme: next, mode, motion })}
         onKeyDown={(event) => {
           if (event.key === 'Enter') close(true)
         }}
@@ -141,8 +150,20 @@ export function ThemePicker({
           label: modeLabels?.[value] ?? MODE_LABELS[value],
         }))}
         value={mode}
-        onValueChange={(next) => show({ theme, mode: next })}
+        onValueChange={(next) => show({ theme, mode: next, motion })}
       />
+      {motion ? (
+        <SegmentedControl
+          className="dw-theme-mode"
+          label={motionLabel}
+          options={(['lively', 'calm', 'off'] satisfies Motion[]).map((value) => ({
+            value,
+            label: motionLabels?.[value] ?? MOTION_LABELS[value],
+          }))}
+          value={motion}
+          onValueChange={(next) => show({ theme, mode, motion: next })}
+        />
+      ) : null}
     </Popover>
   )
 }

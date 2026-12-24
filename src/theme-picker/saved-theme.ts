@@ -1,10 +1,13 @@
 import { useCallback, useMemo, useState, useSyncExternalStore } from 'react'
+import type { Motion } from '../engine/wire'
 import type { Mode, ThemeName } from '../look/theme'
 
 export interface ThemeChoice {
   /** A built-in name, or one that your own CSS defines. */
   theme: ThemeName | (string & {})
   mode: Mode
+  /** How much moves. A page where things keep moving has to let people stop it. */
+  motion?: Motion | undefined
 }
 
 export interface SavedThemeOptions {
@@ -28,6 +31,9 @@ export interface SavedTheme extends ThemeChoice {
 
 const STORAGE_KEY = 'dotwork-theme'
 const MODES: readonly string[] = ['light', 'dark', 'system'] satisfies Mode[]
+const MOTIONS: readonly string[] = ['lively', 'calm', 'off'] satisfies Motion[]
+const isMotion = (value: unknown): value is Motion =>
+  typeof value === 'string' && MOTIONS.includes(value)
 const isMode = (value: unknown): value is Mode => typeof value === 'string' && MODES.includes(value)
 
 /** Choices the browser would not store. They last as long as the page. */
@@ -79,6 +85,7 @@ function parse(text: string | null): Partial<ThemeChoice> {
     return {
       ...('theme' in found && typeof found.theme === 'string' ? { theme: found.theme } : {}),
       ...('mode' in found && isMode(found.mode) ? { mode: found.mode } : {}),
+      ...('motion' in found && isMotion(found.motion) ? { motion: found.motion } : {}),
     }
   } catch {
     return {}
@@ -109,14 +116,21 @@ export function useSavedTheme({
   )
   const theme = defaults?.theme ?? 'ink'
   const mode = defaults?.mode ?? 'system'
-  const value = useMemo<ThemeChoice>(() => ({ theme, mode, ...parse(text) }), [theme, mode, text])
+  const motion = defaults?.motion ?? 'lively'
+  const value = useMemo<ThemeChoice>(
+    () => ({ theme, mode, motion, ...parse(text) }),
+    [theme, mode, motion, text],
+  )
   const [preview, setPreview] = useState<ThemeChoice | null>(null)
   const shown = preview ?? value
 
   const save = useCallback(
     (choice: Partial<ThemeChoice>) =>
-      write(storageKey, JSON.stringify({ theme, mode, ...parse(read(storageKey)), ...choice })),
-    [storageKey, theme, mode],
+      write(
+        storageKey,
+        JSON.stringify({ theme, mode, motion, ...parse(read(storageKey)), ...choice }),
+      ),
+    [storageKey, theme, mode, motion],
   )
   return {
     ...shown,
@@ -165,5 +179,5 @@ export function savedThemeScript({
 }: Pick<SavedThemeOptions, 'storageKey'> = {}): string {
   // `</script>` inside a script ends it, wherever it stands.
   const key = JSON.stringify(storageKey).replaceAll('<', '\\u003c')
-  return `(function(){try{var c=JSON.parse(localStorage.getItem(${key}))||{},s=document.currentScript,e=s&&s.closest("[data-dw]")||document.documentElement;if(typeof c.theme=="string")e.setAttribute("data-dw-theme",c.theme);if(/^(${MODES.join('|')})$/.test(c.mode))e.setAttribute("data-dw-mode",c.mode)}catch(_){}})()`
+  return `(function(){try{var c=JSON.parse(localStorage.getItem(${key}))||{},s=document.currentScript,e=s&&s.closest("[data-dw]")||document.documentElement;if(typeof c.theme=="string")e.setAttribute("data-dw-theme",c.theme);if(/^(${MODES.join('|')})$/.test(c.mode))e.setAttribute("data-dw-mode",c.mode);if(/^(${MOTIONS.join('|')})$/.test(c.motion))e.setAttribute("data-dw-motion",c.motion)}catch(_){}})()`
 }

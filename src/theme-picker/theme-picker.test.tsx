@@ -43,7 +43,7 @@ describe('ThemePicker', () => {
     await userEvent.keyboard('{ArrowDown}{Enter}')
     await closed()
     expect(shown()).toBe('catppuccin dark')
-    expect(stored()).toEqual({ theme: 'catppuccin', mode: 'dark' })
+    expect(stored()).toEqual({ theme: 'catppuccin', mode: 'dark', motion: 'lively' })
   })
 
   it('goes back on Escape', async () => {
@@ -59,13 +59,23 @@ describe('ThemePicker', () => {
     expect(stored()).toBeNull()
   })
 
+  it('lets a visitor stop what keeps moving', async () => {
+    const { container } = render(<Site />)
+    await open()
+    await userEvent.click(screen.getByRole('radio', { name: 'Off' }))
+    expect(container.querySelector('[data-dw]')?.getAttribute('data-dw-motion')).toBe('off')
+    await userEvent.keyboard('{Enter}')
+    await userEvent.click(document.body)
+    await waitFor(() => expect(stored()).toMatchObject({ motion: 'off' }))
+  })
+
   it('keeps what is shown when the visitor presses elsewhere', async () => {
     render(<Site />)
     await open()
     await userEvent.click(screen.getByRole('radio', { name: 'Nord' }))
     await userEvent.click(document.body)
     await closed()
-    expect(stored()).toEqual({ theme: 'nord', mode: 'dark' })
+    expect(stored()).toEqual({ theme: 'nord', mode: 'dark', motion: 'lively' })
   })
 
   it('works alone, offers the themes it is given, and paints each in its own colours', async () => {
@@ -145,13 +155,15 @@ describe('savedThemeScript', () => {
     run(savedThemeScript())
     expect(root.dataset.dwTheme).toBe('nord')
     expect(root.dataset.dwMode).toBeUndefined()
-    localStorage.setItem('mine', '{"mode":"light"}')
+    localStorage.setItem('mine', '{"mode":"light","motion":"off"}')
     run(savedThemeScript({ storageKey: 'mine' }))
     expect(root.dataset.dwMode).toBe('light')
+    expect(root.dataset.dwMotion).toBe('off')
     localStorage.setItem(KEY, '{broken')
     expect(() => run(savedThemeScript())).not.toThrow()
     delete root.dataset.dwTheme
     delete root.dataset.dwMode
+    delete root.dataset.dwMotion
   })
 
   it('cannot be ended early by a key', () => {

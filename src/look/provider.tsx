@@ -63,7 +63,7 @@ export interface DotworkProps extends ComponentPropsWithoutRef<'div'> {
    * `lively` lets wires that work flow. `calm` moves only on change or while loading. The visitor's
    * reduced-motion setting always wins.
    */
-  motion?: Motion
+  motion?: Motion | undefined
   /**
    * How numbers and dates are written, such as `en-IN`. Left out, everyone sees them as their own
    * browser writes them.

@@ -6,7 +6,7 @@ import { ThemePicker, useSavedTheme } from '.'
 function ThemePickerDemo() {
   const { motion } = useDotwork()
   const saved = useSavedTheme({
-    defaults: { theme: 'petrol', mode: 'dark' },
+    defaults: { theme: 'petrol', mode: 'dark', motion },
     storageKey: 'dotwork-demo-theme',
   })
   return (

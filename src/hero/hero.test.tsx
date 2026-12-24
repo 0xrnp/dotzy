@@ -13,6 +13,8 @@ describe('fitName', () => {
 
   it('never cuts a word, and leaves lines alone that were given', () => {
     expect(fitName('Bartholomea', 280)).toBe('Bartholomea')
+    expect(fitName('Quill-Ostrander', 360)).toBe('Quill-\nOstrander')
+    expect(fitName('Quill-Ostrander', 1160)).toBe('Quill-Ostrander')
     expect(fitName('wren\ntallow', 1160)).toBe('wren\ntallow')
     expect(fitName('wren tallow', 0)).toBe('wren tallow')
   })

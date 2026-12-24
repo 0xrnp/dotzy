@@ -67,14 +67,11 @@ export default function Portfolio() {
     defaults: {
       theme: asked.get('theme') ?? 'petrol',
       mode: mode === 'light' || mode === 'dark' ? mode : 'system',
+      motion: motion === 'off' || motion === 'calm' ? motion : 'lively',
     },
   })
   return (
-    <Dotwork
-      {...saved.provider}
-      motion={motion === 'off' || motion === 'calm' ? motion : 'lively'}
-      className="folio"
-    >
+    <Dotwork {...saved.provider} className="folio">
       <title>Wren Tallow</title>
       <SiteHeader
         links={sections}

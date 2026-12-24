@@ -65,7 +65,7 @@ export default {
   title: 'Steps',
   order: 33,
   wide: true,
-  note: 'The wire after a step shows what passed on. It turns vertical when there is no room. Green here, because `color` says so.',
+  note: 'The wire after a step shows what passed on. It turns vertical when there is no room. Green, because it has a color of its own.',
   code: "<Steps label=\"release\" color=\"good\" items={[{ id: 'build', label: 'build', state: 'running' }]} />",
   Demo: StepsDemo,
 } satisfies Demo

@@ -233,7 +233,7 @@ function WireGraphDemo() {
 export default {
   title: 'WireGraph',
   order: 40,
-  note: 'Names and links in, a drawing out. Three strands: needed. Two: one of several is enough. One: can be missed. `color` is for all of it or for one link.',
+  note: 'Names and links in, a drawing out. Three strands: needed. Two: one of several is enough. One: can be missed. A color is for all of it or for one link.',
   code: "<WireGraph label=\"shop\" color=\"good\" nodes={nodes} links={[{ from: 'db', to: 'orders', signal: 'live' }]} />",
   wide: true,
   Demo: WireGraphDemo,

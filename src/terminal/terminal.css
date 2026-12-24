@@ -21,9 +21,9 @@
     font-size: 0.875em;
   }
   .dw-terminal-label {
-    flex: 1;
-    min-width: 0;
-    overflow-wrap: anywhere;
+    /* The state moves to a line of its own before a word is broken. */
+    flex: 1 1 min-content;
+    overflow-wrap: break-word;
   }
   .dw-terminal-head > [role="status"] {
     display: flex;
