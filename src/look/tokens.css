@@ -46,6 +46,8 @@
     --ww-move-glide: 0.3s cubic-bezier(0.3, 0.7, 0.1, 1);
     /* A confirmation with a little life in it. */
     --ww-move-pop: 0.28s cubic-bezier(0.34, 1.45, 0.64, 1);
+    /* How long a change takes to pass over a group, one part after another. */
+    --ww-move-wave: 0.12s;
   }
   :where([data-ww-motion="off"]) {
     --ww-move-snap: 0s;
@@ -53,6 +55,7 @@
     --ww-move-reflow: 0s;
     --ww-move-glide: 0s;
     --ww-move-pop: 0s;
+    --ww-move-wave: 0s;
   }
   @media (prefers-reduced-motion: reduce) {
     :where(:root, [data-ww-motion]) {
@@ -61,11 +64,14 @@
       --ww-move-reflow: 0s;
       --ww-move-glide: 0s;
       --ww-move-pop: 0s;
+      --ww-move-wave: 0s;
     }
   }
 
   /* The colours that tell lines and bars apart. */
   :where(:root, [data-ww-theme]) {
+    /* The edge of what floats over the page or can be pressed. Stronger than `line`. */
+    --ww-edge: color-mix(in srgb, var(--ww-faint) 72%, var(--ww-ground));
     --ww-series-1: var(--ww-accent);
     --ww-series-2: var(--ww-function);
     --ww-series-3: var(--ww-string);
@@ -97,6 +103,46 @@
   .ww-fill {
     background: currentColor;
     mask: var(--ww-fill);
+  }
+
+  .ww-icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  /* The dots in a box or a circle. They have the size of a wire's strand and stand on its grid. */
+  .ww-dots {
+    display: block;
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+    overflow: visible;
+  }
+  .ww-dots > * {
+    scale: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: scale var(--ww-move-pop) calc(var(--ww-at, 0) * var(--ww-move-wave));
+  }
+  .ww-dots > .ww-dots-plain,
+  :where([data-ww-look="line"]) .ww-dots > * {
+    display: none;
+  }
+  :where([data-ww-look="line"]) .ww-dots > .ww-dots-plain {
+    display: inline;
+  }
+  .ww-dots > path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+  }
+  [data-checked] > .ww-dots > :not([data-dash]),
+  [data-indeterminate] > .ww-dots > :is([data-middle], [data-dash]) {
+    scale: 1;
   }
 
   :where([data-ww-look]) {

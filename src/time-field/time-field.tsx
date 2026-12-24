@@ -1,7 +1,13 @@
 import { Field } from '@base-ui/react/field'
-import { type ComponentProps, type ReactNode, useState } from 'react'
+import { Popover } from '@base-ui/react/popover'
+import { type ComponentProps, type ReactNode, useMemo, useRef, useState } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
+import { Icon } from '../look/icon'
+import { useLook } from '../look/provider'
 import { Wire } from '../wire'
+import { clockOf, showsHalves } from './clock'
+import { Picker } from './picker'
+import { inRange, minutesOf, onStep, timeOf } from './times'
 import './time-field.css'
 
 export interface TimeFieldProps
@@ -35,19 +41,13 @@ export interface TimeFieldProps
   /** Said when the time is outside `min` and `max`. It gets them in the visitor's form. */
   rangeMessage?: ((min: string | undefined, max: string | undefined) => string) | undefined
   stepMessage?: ((step: number) => string) | undefined
+  /** Names the button beside the time, and what it opens. */
+  openLabel?: string | undefined
+  hourLabel?: string | undefined
+  minuteLabel?: string | undefined
 }
 
 const WIRE = { sag: 4, every: 70 } as const
-
-const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5))
-
-/** The visitor's own 12 or 24 hour form. */
-const show = (time: string) =>
-  new Intl.DateTimeFormat(undefined, {
-    hour: 'numeric',
-    minute: '2-digit',
-    timeZone: 'UTC',
-  }).format(minutes(time) * 60_000)
 
 function words(min: string | undefined, max: string | undefined) {
   if (min && max) return `Choose a time from ${min} to ${max}.`
@@ -68,29 +68,43 @@ export function TimeField({
   requiredLabel,
   rangeMessage = words,
   stepMessage = (size) => `Use steps of ${size} minutes.`,
+  openLabel = 'Choose a time',
+  hourLabel = 'Hour',
+  minuteLabel = 'Minute',
   name,
   disabled = false,
+  readOnly = false,
   required,
   onFocus,
   onBlur,
+  onKeyDown,
   ...rest
 }: TimeFieldProps) {
   const [time, setTime, ref] = useHeld<string | null>(value, defaultValue ?? null)
   const [focused, setFocused] = useState(false)
   // As in `Field`, nothing is said about a time until the field has been left once.
   const [left, setLeft] = useState(false)
+  const [open, setOpen] = useState(false)
+  const { portal } = useLook()
+  const group = useRef<HTMLDivElement>(null)
+  const [halves, setHalves] = useState<boolean>()
+  const clock = useMemo(() => clockOf(halves), [halves])
+  const show = (limit: string) => clock.time(minutesOf(limit))
+  const lookAtClock = () => {
+    const input = group.current?.querySelector('input')
+    if (input) setHalves(showsHalves(input))
+  }
+  const popup = useRef<HTMLDivElement>(null)
 
   const check = () => {
     if (!time) return undefined
-    const at = minutes(time)
-    const early = min !== undefined && at < minutes(min)
-    const late = max !== undefined && at > minutes(max)
-    const overnight = min !== undefined && max !== undefined && minutes(min) > minutes(max)
-    if (overnight ? early && late : early || late) {
-      return rangeMessage(min && show(min), max && show(max))
-    }
-    if (step && (at - minutes(min ?? '00:00')) % step !== 0) return stepMessage(step)
-    return undefined
+    const at = minutesOf(time)
+    if (!inRange(at, { min, max })) return rangeMessage(min && show(min), max && show(max))
+    return step && !onStep(at, { min, step }) ? stepMessage(step) : undefined
+  }
+  const change = (next: string | null) => {
+    setTime(next)
+    onValueChange?.(next)
   }
   const message = disabled ? undefined : error || (left ? check() : undefined)
 
@@ -105,34 +119,97 @@ export function TimeField({
       <Head required={required} requiredLabel={requiredLabel}>
         <Field.Label className="ww-field-label">{label}</Field.Label>
       </Head>
-      {/* The browser's own time input shows 12 or 24 hours as the visitor has it. */}
-      <Field.Control
-        {...rest}
-        type="time"
-        className="ww-field-input ww-time-input"
-        {...(value === undefined ? { defaultValue } : { value: value ?? '' })}
-        min={min}
-        max={max}
-        step={step ? step * 60 : undefined}
-        required={required}
-        onValueChange={(next) => {
-          setTime(next || null)
-          onValueChange?.(next || null)
+      <Popover.Root
+        open={open}
+        onOpenChange={(next) => {
+          if (next) lookAtClock()
+          setOpen(next)
         }}
-        onFocus={(event) => {
-          onFocus?.(event)
-          setFocused(true)
-        }}
-        onBlur={(event) => {
-          onBlur?.(event)
-          setFocused(false)
-          setLeft(true)
-        }}
-      />
+      >
+        <div ref={group} className="ww-time-group">
+          {/* The browser's own time input shows 12 or 24 hours as the visitor has it. */}
+          <Field.Control
+            {...rest}
+            type="time"
+            className="ww-field-input ww-time-input"
+            value={time ?? ''}
+            min={min}
+            max={max}
+            step={step ? step * 60 : undefined}
+            required={required}
+            readOnly={readOnly}
+            onValueChange={(next) => change(next || null)}
+            onFocus={(event) => {
+              onFocus?.(event)
+              setFocused(true)
+              lookAtClock()
+            }}
+            onBlur={(event) => {
+              onBlur?.(event)
+              setFocused(false)
+              setLeft(true)
+            }}
+            onKeyDown={(event) => {
+              onKeyDown?.(event)
+              // The keys that would open the browser's own list.
+              const asked = event.key === ' ' || event.key === 'F4'
+              if (event.defaultPrevented || !(asked || (event.altKey && event.key === 'ArrowDown')))
+                return
+              event.preventDefault()
+              if (!readOnly) setOpen(true)
+            }}
+          />
+          <Popover.Trigger
+            className="ww-time-open"
+            aria-label={openLabel}
+            disabled={disabled || readOnly}
+          >
+            <Icon name="clock" />
+          </Popover.Trigger>
+        </div>
+        <Popover.Portal container={portal}>
+          {/* Offset past the wire, which stays lit while this is open. */}
+          <Popover.Positioner
+            className="ww-time-positioner"
+            anchor={group}
+            align="end"
+            sideOffset={16}
+            collisionPadding={8}
+          >
+            <Popover.Popup
+              ref={popup}
+              className="ww-time-popup"
+              aria-label={openLabel}
+              initialFocus={() =>
+                popup.current?.querySelector<HTMLElement>('input:checked') ??
+                popup.current?.querySelector<HTMLElement>('input:enabled') ??
+                true
+              }
+              onKeyDown={(event) => {
+                if (event.key !== 'Enter') return
+                // The time under the cursor is chosen already, so this only closes.
+                event.preventDefault()
+                setOpen(false)
+              }}
+            >
+              <Picker
+                at={time ? minutesOf(time) : undefined}
+                onPick={(at) => change(timeOf(at))}
+                clock={clock}
+                hourLabel={hourLabel}
+                minuteLabel={minuteLabel}
+                min={min}
+                max={max}
+                step={step}
+              />
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
+      </Popover.Root>
       <Wire
         className="ww-field-wire"
-        signal={message ? 'strained' : focused ? 'done' : 'idle'}
-        value={message && focused ? 1 : undefined}
+        signal={message ? 'strained' : focused || open ? 'done' : 'idle'}
+        value={message && (focused || open) ? 1 : undefined}
         options={WIRE}
       />
       <Messages description={description} message={message} />
