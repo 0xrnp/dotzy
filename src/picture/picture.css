@@ -93,15 +93,16 @@
   /* A sign beside the name, because a colour alone says nothing to many people. */
   .ww-picture-box:is([data-mark="done"], [data-mark="wrong"])::after {
     position: absolute;
-    top: 1px;
-    right: -3px;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1;
-    content: "✓" / "";
+    top: 2px;
+    right: 1px;
+    width: 10px;
+    height: 10px;
+    background: currentColor;
+    mask: var(--ww-sign-check);
+    content: "";
   }
   .ww-picture-box[data-mark="wrong"]::after {
-    content: "✕" / "";
+    mask: var(--ww-sign-cross);
   }
   .ww-picture-box[data-mark="waiting"]::before {
     position: absolute;
@@ -117,10 +118,8 @@
   }
   .ww-picture-legend .ww-picture-box::after {
     position: static;
-    font-size: 13px;
-  }
-  .ww-picture-legend .ww-picture-box[data-mark="muted"]::after {
-    content: "0" / "";
+    width: 12px;
+    height: 12px;
   }
   .ww-picture-legend .ww-picture-box[data-mark="waiting"]::before {
     inset: auto 0 5px;

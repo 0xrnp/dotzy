@@ -2,6 +2,7 @@ import { Button } from '@base-ui/react/button'
 import { Slider } from '@base-ui/react/slider'
 import type { ComponentPropsWithoutRef, KeyboardEvent, ReactNode } from 'react'
 import { Caption } from '../picture/caption'
+import { Wire } from '../wire'
 import { type Frame, StepContext } from './frame'
 import { type PlayerHandle, usePlayer } from './use-player'
 import './player.css'
@@ -47,6 +48,9 @@ const ENGLISH: PlayerLabels = {
   position: (step, length) => `${step} of ${length}`,
 }
 const SPEEDS = [0.5, 1, 1.5, 2]
+// As in a `Slider`: no running head, and a rate high enough to arrive within one frame.
+const WIRE = { glow: 0 } as const
+const AT_ONCE = 1e6
 
 const SHAPES = {
   back: 'M11.5 3v10L4.5 8zM4 3v10',
@@ -166,7 +170,12 @@ function Controls({
           <Slider.Label className="ww-hidden">{words.step}</Slider.Label>
           <Slider.Control className="ww-player-control">
             <Slider.Track className="ww-player-track">
-              <Slider.Indicator className="ww-player-fill" />
+              <Wire
+                className="ww-player-wire"
+                value={last > 0 ? step / last : 0}
+                rate={AT_ONCE}
+                options={WIRE}
+              />
               <Slider.Thumb className="ww-player-thumb" getAriaValueText={() => place} />
             </Slider.Track>
           </Slider.Control>

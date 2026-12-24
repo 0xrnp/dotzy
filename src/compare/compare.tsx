@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import { Mark } from '../look/dots'
 import { useOverflows } from '../table/table'
 import './compare.css'
 
@@ -41,7 +42,7 @@ export interface CompareProps
 }
 
 const ANSWERS: Record<Answer, string> = { yes: 'Yes', no: 'No', partly: 'Partly' }
-const MARKS: Record<Answer, string> = { yes: '●', partly: '◐', no: '○' }
+const MARKS: Record<Answer, boolean | 'some'> = { yes: true, partly: 'some', no: false }
 
 export function Compare({
   className,
@@ -76,7 +77,7 @@ export function Compare({
       <>
         {answer ? (
           <span className="ww-compare-answer" data-answer={answer}>
-            <span aria-hidden="true">{MARKS[answer]} </span>
+            <Mark chosen={MARKS[answer]} />
             {answerLabels?.[answer] ?? ANSWERS[answer]}
           </span>
         ) : null}

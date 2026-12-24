@@ -18,25 +18,43 @@
   }
   .ww-walk-nav {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0 16px;
+    gap: 4px;
   }
-  .ww-walk-nav > .ww-button {
-    margin: 0 0 4px;
+  .ww-walk-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--ww-control);
+    height: var(--ww-control);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ww-radius);
+    background: none;
+    color: var(--ww-ink);
+    cursor: pointer;
   }
-  .ww-walk-nav > .ww-button[aria-disabled="true"] {
-    color: var(--ww-quiet);
+  .ww-walk-button:focus-visible {
+    outline: 2px solid var(--ww-accent);
+    outline-offset: -2px;
+  }
+  .ww-walk-button:hover:not([data-disabled]) {
+    background: var(--ww-raised);
+  }
+  .ww-walk-button[data-disabled] {
+    color: var(--ww-faint);
     cursor: not-allowed;
   }
   .ww-walk-count {
     color: var(--ww-quiet);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .ww-walk-wire {
-    flex: 0 0 100%;
-    height: 14px;
+    flex: 1;
+    height: 20px;
+    min-width: 0;
+    margin-inline: 8px;
   }
   .ww-walk-note,
   .ww-walk-all {

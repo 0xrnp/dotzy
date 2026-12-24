@@ -29,6 +29,10 @@
     position: relative;
     min-height: 1lh;
   }
+  .ww-grid-cell:not([data-heat], [data-wall]) {
+    min-height: var(--ww-control);
+    border: 1px solid var(--ww-line);
+  }
   /* A dot holds the place of what is not known yet. */
   .ww-grid-cell:not([data-heat], [data-wall]) > .ww-grid-value:empty::before {
     color: var(--ww-faint);

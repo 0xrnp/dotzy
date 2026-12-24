@@ -67,6 +67,9 @@
   }
   .ww-compare-answer {
     font-weight: var(--ww-weight-strong);
+    display: flex;
+    gap: 9px;
+    align-items: center;
   }
   .ww-compare-answer[data-answer="yes"] {
     color: var(--ww-good);

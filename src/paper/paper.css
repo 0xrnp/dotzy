@@ -33,7 +33,7 @@
   .ww-paper p.ww-paper-notice {
     margin: 0 0 12px;
     padding: 6px 12px;
-    border: 1px dashed var(--ww-strain);
+    border: 2px dotted var(--ww-strain);
     border-radius: var(--ww-radius);
   }
   /* What the reader thinks, always in the same kind of box. */

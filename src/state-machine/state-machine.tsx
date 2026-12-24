@@ -1,5 +1,5 @@
-import { Button } from '@base-ui/react/button'
 import { useState } from 'react'
+import { Button } from '../button'
 import { Diagram } from '../picture/diagram'
 import { linkLook, type Mark } from '../picture/marks'
 import { type PictureProps, Shell, TextList } from '../picture/picture'
@@ -204,7 +204,7 @@ export function StateMachine({
             {events.map((event) => (
               <Button
                 key={event}
-                className="ww-machine-button"
+                variant="quiet"
                 disabled={!canFire(event)}
                 focusableWhenDisabled
                 onClick={() => fire(event)}

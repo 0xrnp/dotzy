@@ -49,8 +49,8 @@
     display: block;
     min-height: 24px;
     padding-block: 4px;
-    padding-inline-start: 12px;
-    border-inline-start: 2px solid transparent;
+    padding-inline-start: 14px;
+    border-inline-start: 2px dotted var(--ww-edge);
     color: var(--ww-quiet);
     text-decoration: none;
     overflow-wrap: anywhere;
@@ -60,7 +60,8 @@
     text-decoration: underline;
   }
   .ww-toc-body a[aria-current] {
-    border-color: var(--ww-accent);
+    border-inline-start: 4px dotted var(--ww-accent);
+    padding-inline-start: 12px;
     color: var(--ww-ink);
     font-weight: var(--ww-weight-strong);
   }

@@ -21,14 +21,13 @@
   }
   .ww-quiz-option {
     display: flex;
-    gap: 16px;
+    gap: 12px;
     align-items: center;
-    justify-content: space-between;
     box-sizing: border-box;
     width: 100%;
     min-height: var(--ww-control);
     padding: 8px var(--ww-pad);
-    border: 1px solid var(--ww-line);
+    border: 1px solid var(--ww-edge);
     border-radius: var(--ww-radius);
     background: none;
     color: var(--ww-ink);
@@ -38,6 +37,9 @@
     cursor: pointer;
     transition: border-color var(--ww-move-snap);
   }
+  .ww-quiz-label {
+    flex: 1;
+  }
   .ww-quiz-option:hover {
     border-color: var(--ww-ink);
   }
@@ -45,6 +47,16 @@
   .ww-reveal > summary {
     min-height: 24px;
     cursor: pointer;
+  }
+  .ww-reveal > summary {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+  }
+  .ww-reveal > summary::-webkit-details-marker {
+    display: none;
   }
   .ww-quiz-option:focus-visible,
   .ww-quiz-options summary:focus-visible,

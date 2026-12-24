@@ -1,5 +1,6 @@
 import { type ComponentPropsWithoutRef, type ReactNode, useId, useState } from 'react'
 import { useLive } from '../article/use-live'
+import { Mark } from '../look/dots'
 import './quiz.css'
 
 export interface QuizOption {
@@ -77,7 +78,8 @@ export function Quiz({
                   onValueChange?.(option.id)
                 }}
               >
-                <span>{option.label}</span>
+                <Mark chosen={option.id === chosen} />
+                <span className="ww-quiz-label">{option.label}</span>
                 {option.id === chosen ? (
                   <span className="ww-quiz-verdict">
                     {option.correct ? rightLabel : wrongLabel}

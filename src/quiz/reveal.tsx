@@ -1,4 +1,5 @@
 import { type ComponentPropsWithoutRef, type ReactNode, useEffect, useRef, useState } from 'react'
+import { Icon } from '../look/icon'
 import './quiz.css'
 
 export interface RevealProps
@@ -67,8 +68,11 @@ export function Reveal({
       }}
     >
       <summary>
-        <span className="ww-reveal-prompt">{prompt}</span>
-        <span className="ww-reveal-action">{open ? hideLabel : showLabel}</span>
+        <span className="ww-reveal-words">
+          <span className="ww-reveal-prompt">{prompt}</span>
+          <span className="ww-reveal-action">{open ? hideLabel : showLabel}</span>
+        </span>
+        <Icon name={open ? 'minus' : 'plus'} />
       </summary>
       <div className="ww-reveal-answer">{children}</div>
     </details>
