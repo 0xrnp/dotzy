@@ -1,0 +1,43 @@
+@layer dotwork {
+  .dw-share {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    align-items: baseline;
+    width: 100%;
+    min-width: 0;
+  }
+  .dw-share-label {
+    color: var(--dw-quiet);
+  }
+  .dw-share > .dw-button {
+    justify-items: start;
+    margin-bottom: 4px;
+  }
+  /* The same shape as a quiet button, but a link. */
+  .dw-share-target {
+    position: relative;
+    display: inline-grid;
+    align-items: center;
+    min-height: var(--dw-control);
+    color: var(--dw-ink);
+    font-weight: var(--dw-weight-strong);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .dw-share-target:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 4px;
+  }
+  .dw-share-wire.dw-wire {
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    height: 16px;
+  }
+  @media print {
+    .dw-share {
+      display: none;
+    }
+  }
+}
