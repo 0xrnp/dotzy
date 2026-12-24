@@ -3,8 +3,13 @@ import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { useLook } from '../look/provider'
 import './tooltip.css'
 
+/**
+ * To give a button both a hint and a popup, the Tooltip goes inside the popup's trigger:
+ * `<Menu trigger={<Tooltip content="Actions"><Button aria-label="Actions">…</Button></Tooltip>} />`.
+ * Dialog, Popover and the other popups work the same way. The other nesting does not.
+ */
 export interface TooltipProps
-  extends Omit<ComponentProps<typeof Base.Popup>, 'className' | 'content' | 'children'> {
+  extends Omit<ComponentProps<'button'>, 'className' | 'content' | 'children'> {
   /**
    * A short hint. It is only seen: screen readers and touch users do not get it, so it is not a
    * label. An icon-only button still needs its own `aria-label`, matching this text.
@@ -13,6 +18,7 @@ export interface TooltipProps
   side?: 'top' | 'right' | 'bottom' | 'left' | undefined
   /** Milliseconds of hover before it shows. Keyboard focus shows it at once. */
   delay?: number | undefined
+  /** Goes on the hint. Every other prop goes on the element it is about. */
   className?: string | undefined
   /** The element the hint is about, usually a button. */
   children: ReactElement
@@ -27,9 +33,12 @@ export function Tooltip({
   ...rest
 }: TooltipProps) {
   const { portal } = useLook()
+  // A trigger around this one passes its ARIA and handlers in here. While its popup is open the
+  // hint would only cover it.
+  const expanded = rest['aria-expanded'] === true || rest['aria-expanded'] === 'true'
   return (
-    <Base.Root>
-      <Base.Trigger delay={delay} render={children} />
+    <Base.Root disabled={expanded}>
+      <Base.Trigger {...rest} delay={delay} render={children} />
       <Base.Portal container={portal}>
         <Base.Positioner
           className="ww-tooltip-positioner"
@@ -37,7 +46,7 @@ export function Tooltip({
           sideOffset={8}
           collisionPadding={8}
         >
-          <Base.Popup {...rest} className={className ? `ww-tooltip ${className}` : 'ww-tooltip'}>
+          <Base.Popup className={className ? `ww-tooltip ${className}` : 'ww-tooltip'}>
             {content}
           </Base.Popup>
         </Base.Positioner>

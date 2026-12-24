@@ -1,5 +1,6 @@
 import type { Demo } from '../../site/demo'
 import { Button } from '../button'
+import { Menu } from '../menu'
 import { Tooltip } from '.'
 
 function TooltipDemo() {
@@ -19,6 +20,16 @@ function TooltipDemo() {
       >
         <Button variant="quiet">long hint</Button>
       </Tooltip>
+      <Menu
+        trigger={
+          <Tooltip content="Actions">
+            <Button variant="quiet" aria-label="Actions">
+              …
+            </Button>
+          </Tooltip>
+        }
+        items={[{ label: 'Restart', onSelect: () => {} }]}
+      />
     </>
   )
 }
