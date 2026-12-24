@@ -3,7 +3,18 @@ import { readSignal, type Signal } from './signal'
 
 /** `calm` moves only on change or while loading. `off` jumps straight to the result. */
 export type Motion = 'lively' | 'calm' | 'off'
-export type Tone = 'ink' | 'accent' | 'good' | 'hot' | 'strain' | 'ground'
+export type Tone =
+  | 'ink'
+  | 'accent'
+  | 'good'
+  | 'hot'
+  | 'strain'
+  | 'ground'
+  /** For telling lines apart, as in a chart. The first one is `accent`. */
+  | 'series2'
+  | 'series3'
+  | 'series4'
+  | 'series5'
 
 export interface WireLevels {
   /** Share of the wire that is lit, from the start. */

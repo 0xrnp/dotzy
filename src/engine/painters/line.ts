@@ -3,7 +3,7 @@ import { clamp, droop, type Painter, smooth } from './shared'
 
 const spot: Spot = { x: 0, y: 0, nx: 0, ny: 0 }
 
-/** One clean line. Optional wires are dashed. */
+/** One clean line: thick when it is needed, thin when one of several will do, dotted when optional. */
 export const line: Painter = (ctx, wire, palette) => {
   const { track, value, options } = wire
   if (!track?.length) return
@@ -47,16 +47,18 @@ export const line: Painter = (ctx, wire, palette) => {
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
   const strained = value.weave > 0.5
-  ctx.setLineDash(options.strands === 1 ? [1, 6] : [])
+  const thick = options.weight * (options.strands === 3 ? 1.6 : 1.15)
+  const dots = options.strands === 1 ? [thick * 0.5, thick * 2.6] : []
+  ctx.setLineDash(dots)
   span(
     0,
     length,
     strained ? palette.solid.strain : palette.solid[options.base],
     0.5 + 0.45 * value.weave,
-    2,
+    thick,
   )
+  if (lit > 0.5) span(0, lit, palette.solid[wire.tone], 0.5 + 0.5 * value.bright, thick * 1.25)
   ctx.setLineDash([])
-  if (lit > 0.5) span(0, lit, palette.solid[wire.tone], 0.5 + 0.5 * value.bright, 2.5)
 
   const traffic = value.flow * (1 - value.snap)
   if (traffic > 0.02) {
@@ -66,7 +68,7 @@ export const line: Painter = (ctx, wire, palette) => {
     for (let j = 0; j < count; j++) {
       const p = ((wire.phase + j / count) % 1) * length
       const alpha = traffic * smooth(p / 14) * smooth((length - p) / 14)
-      stroke(Math.max(0, p - 12), p, color, alpha, 2.5)
+      stroke(Math.max(0, p - 12), p, p <= lit ? palette.solid.ground : color, alpha, thick * 1.25)
     }
   }
   if (wire.head > 0.02 && options.glow > 0 && lit > 1) {

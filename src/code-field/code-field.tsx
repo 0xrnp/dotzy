@@ -1,12 +1,13 @@
 import { Field } from '@base-ui/react/field'
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react'
+import type { SyntaxKind } from '../look/syntax'
 import { Wire } from '../wire'
 import './code-field.css'
 
 export interface CodePiece {
   text: string
-  /** `quiet` steps back, `strong` stands out. */
-  kind: 'plain' | 'quiet' | 'strong'
+  /** `quiet` steps back, `strong` stands out, and the theme colours a `SyntaxKind`. */
+  kind: 'plain' | 'quiet' | 'strong' | SyntaxKind
 }
 
 export interface CodeFieldError {
@@ -152,7 +153,7 @@ export function CodeField({
                 />
               }
             />
-            <div className="ww-code-copy" style={COPY} aria-hidden="true">
+            <div className="ww-code-copy ww-syntax" style={COPY} aria-hidden="true">
               {split(text, highlight).map(({ text, kind, start }) => (
                 <span key={start} data-kind={kind}>
                   {text}

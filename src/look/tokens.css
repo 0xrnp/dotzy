@@ -64,6 +64,35 @@
     }
   }
 
+  /* The colours that tell lines and bars apart. */
+  :where(:root, [data-ww-theme]) {
+    --ww-series-1: var(--ww-accent);
+    --ww-series-2: var(--ww-function);
+    --ww-series-3: var(--ww-string);
+    --ww-series-4: var(--ww-type);
+    --ww-series-5: var(--ww-number);
+  }
+
+  /* Code, in the theme's own colours. */
+  .ww-syntax [data-kind="keyword"] {
+    color: var(--ww-keyword);
+  }
+  .ww-syntax [data-kind="string"] {
+    color: var(--ww-string);
+  }
+  .ww-syntax [data-kind="function"] {
+    color: var(--ww-function);
+  }
+  .ww-syntax [data-kind="number"] {
+    color: var(--ww-number);
+  }
+  .ww-syntax [data-kind="type"] {
+    color: var(--ww-type);
+  }
+  .ww-syntax :is([data-kind="comment"], [data-kind="punctuation"]) {
+    color: var(--ww-comment);
+  }
+
   /* An area filled the way the look fills: dots or solid. Set its colour with `color`. */
   .ww-fill {
     background: currentColor;

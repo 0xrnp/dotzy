@@ -24,8 +24,14 @@ it('has no class name that two unrelated components style', () => {
       const related =
         one.code.includes(`'../${other.name}`) || other.code.includes(`'../${one.name}`)
       if (related) return []
+      // So is styling a third one that both build on, such as Field.
+      const shared = folders.filter(
+        ({ name }) => one.code.includes(`'../${name}`) && other.code.includes(`'../${name}`),
+      )
       return [...one.classes]
-        .filter((name) => name !== 'ww-wire' && name !== 'ww-button' && other.classes.has(name))
+        .filter(
+          (name) => other.classes.has(name) && !shared.some(({ classes }) => classes.has(name)),
+        )
         .map((name) => `${name}: ${one.name} and ${other.name}`)
     }),
   )
