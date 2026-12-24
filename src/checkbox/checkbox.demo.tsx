@@ -39,7 +39,7 @@ function CheckboxDemo() {
 export default {
   title: 'Checkbox',
   order: 14,
-  note: 'One choice, or several from a list, with a box for all of them.',
+  note: 'The mark is a square: empty, filled or half. No wire, because at this size a wire is noise.',
   code: '<CheckboxGroup label="Email me about" options={events} selectAll />',
   Demo: CheckboxDemo,
 } satisfies Demo

@@ -3,17 +3,10 @@
     width: 100%;
     min-width: 0;
     overflow-wrap: anywhere;
-    box-sizing: border-box;
-    padding: 14px 16px;
-    border: 1px solid var(--ww-callout-tone, var(--ww-line));
-    border-radius: var(--ww-radius);
-    background: color-mix(in srgb, var(--ww-callout-tone, var(--ww-ink)) 6%, transparent);
   }
   .ww-callout > .ww-callout-wire {
-    height: 22px;
-    float: inline-start;
-    width: 36px;
-    margin: 0 12px 0 0;
+    height: 16px;
+    margin-bottom: 4px;
   }
   .ww-callout-title {
     font-weight: var(--ww-weight-strong);
@@ -25,19 +18,10 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
-    margin-top: 12px;
+    gap: 0 20px;
+    margin-top: 6px;
   }
   .ww-callout-actions > .ww-button {
     margin-bottom: 0;
-  }
-  .ww-callout[data-signal="strained"] {
-    --ww-callout-tone: var(--ww-strain);
-  }
-  .ww-callout:is([data-signal="failed"], [data-signal="down"]) {
-    --ww-callout-tone: var(--ww-hot);
-  }
-  .ww-callout[data-signal="done"] {
-    --ww-callout-tone: var(--ww-good);
   }
 }

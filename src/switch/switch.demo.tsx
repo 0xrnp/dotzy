@@ -20,7 +20,7 @@ function SwitchDemo() {
 export default {
   title: 'Switch',
   order: 10,
-  note: 'On or off, at once. For a choice that is sent later, use a Checkbox.',
+  note: 'Off is a broken wire. On joins it.',
   code: '<Switch checked={on} onCheckedChange={setOn}>release at night</Switch>',
   Demo: SwitchDemo,
 } satisfies Demo

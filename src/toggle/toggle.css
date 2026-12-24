@@ -3,8 +3,9 @@
     position: relative;
     min-width: var(--ww-control);
     min-height: var(--ww-control);
+    margin-bottom: 8px;
     padding: 0 var(--ww-pad);
-    border: 1px solid var(--ww-edge);
+    border: 1px solid var(--ww-line);
     border-radius: var(--ww-radius);
     background: none;
     color: var(--ww-quiet);
@@ -16,8 +17,8 @@
       background-color var(--ww-move-snap);
   }
   .ww-toggle[data-pressed] {
-    background: color-mix(in srgb, var(--ww-accent) 16%, transparent);
-    border-color: var(--ww-accent);
+    background: var(--ww-raised);
+    border-color: var(--ww-ink);
     color: var(--ww-ink);
     font-weight: var(--ww-weight-strong);
   }
@@ -29,6 +30,13 @@
     border-color: var(--ww-line);
     color: var(--ww-faint);
     cursor: not-allowed;
+  }
+  .ww-toggle-wire {
+    position: absolute;
+    left: -3px;
+    bottom: -10px;
+    width: calc(100% + 6px);
+    height: 12px;
   }
   .ww-segmented {
     width: 100%;
@@ -43,10 +51,7 @@
   .ww-segmented-track {
     position: relative;
     display: grid;
-    padding: 3px;
-    border: 1px solid var(--ww-line);
-    border-radius: var(--ww-radius);
-    background: var(--ww-raised);
+    padding-bottom: 8px;
   }
   .ww-segmented-item {
     display: grid;
@@ -54,18 +59,16 @@
   }
   .ww-segmented-option {
     min-width: 0;
-    min-height: calc(var(--ww-control) - 8px);
-    padding: 2px 10px;
+    min-height: var(--ww-control);
+    padding: 4px 6px;
     border: 0;
-    border-radius: max(0px, var(--ww-radius) - 3px);
+    border-radius: var(--ww-radius);
     background: none;
     color: var(--ww-quiet);
     font: inherit;
     font-variation-settings: inherit;
     overflow-wrap: anywhere;
     cursor: pointer;
-    position: relative;
-    z-index: 1;
   }
   .ww-segmented-option:hover,
   .ww-segmented-option[data-checked] {
@@ -89,20 +92,16 @@
   }
   .ww-segmented-indicator {
     position: absolute;
+    bottom: 0;
+    height: 10px;
     transition:
       inset-inline-start var(--ww-move-reflow),
       width var(--ww-move-reflow);
-    inset-block: 3px;
-    inset-inline-start: calc(3px + (100% - 6px) / var(--ww-of) * var(--ww-at));
-    width: calc((100% - 6px) / var(--ww-of));
-    border-radius: max(0px, var(--ww-radius) - 3px);
-    background: color-mix(in srgb, var(--ww-ink) 14%, transparent);
+  }
+  .ww-segmented-indicator > .ww-wire {
+    height: 100%;
   }
   .ww-segmented [data-disabled] ~ .ww-segmented-indicator {
     opacity: 0.45;
-  }
-  .ww-toggle:hover:not([data-disabled]) {
-    color: var(--ww-ink);
-    border-color: var(--ww-quiet);
   }
 }

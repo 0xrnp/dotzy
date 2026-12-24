@@ -12,7 +12,6 @@ import { type Look, wireLook } from './look'
 import { type Mode, type Theme, themeStyle } from './theme'
 import './themes.css'
 import './tokens.css'
-import './controls.css'
 
 interface LookContext {
   look: Look

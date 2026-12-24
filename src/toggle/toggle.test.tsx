@@ -87,7 +87,7 @@ describe('SegmentedControl', () => {
     await userEvent.keyboard('{ArrowRight}')
     expect(chosen('day')).toBe(true)
     expect(onValueChange).toHaveBeenCalledWith('day')
-    expect(indicator()?.style.getPropertyValue('--ww-at')).toBe('1')
+    expect(indicator()?.style.insetInlineStart).toMatch(/^33\.3/)
     expect(await send()).toEqual([['range', 'day']])
     await reset()
     expect(chosen('hour')).toBe(true)

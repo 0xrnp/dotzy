@@ -1,7 +1,8 @@
 @layer wirework {
   .ww-number-group {
-    gap: 4px;
-    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
   .ww-number-input {
     flex: 1;
@@ -11,13 +12,13 @@
   }
   .ww-number-step {
     flex: none;
-    width: 30px;
-    min-height: 30px;
+    width: var(--ww-control);
+    min-height: var(--ww-control);
     padding: 0;
     border: 0;
     border-radius: var(--ww-radius);
     background: none;
-    color: var(--ww-quiet);
+    color: var(--ww-ink);
     font: inherit;
     font-size: 1.25em;
     cursor: pointer;
@@ -29,8 +30,7 @@
     outline-offset: -2px;
   }
   .ww-number-step:hover:not([data-disabled]) {
-    background: var(--ww-line);
-    color: var(--ww-ink);
+    background: var(--ww-raised);
   }
   .ww-number-step[data-disabled] {
     color: var(--ww-faint);

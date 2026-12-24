@@ -26,9 +26,11 @@
   }
   .ww-breadcrumb-join {
     flex: none;
-    width: 16px;
-    color: var(--ww-faint);
-    text-align: center;
+    width: 26px;
+    height: 16px;
+  }
+  .ww-breadcrumb-join > .ww-wire {
+    height: 100%;
   }
   .ww-breadcrumb-link,
   .ww-breadcrumb-button {

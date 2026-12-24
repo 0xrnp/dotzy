@@ -50,9 +50,7 @@ export function Callout({
       className={className ? `ww-callout ${className}` : 'ww-callout'}
       data-signal={signal}
     >
-      {signal === 'idle' ? null : (
-        <Wire className="ww-callout-wire" signal={signal} options={WIRE} />
-      )}
+      <Wire className="ww-callout-wire" signal={signal} options={WIRE} />
       <div className="ww-callout-title">
         {spoken ? <span className="ww-hidden">{spoken}: </span> : null}
         {title}

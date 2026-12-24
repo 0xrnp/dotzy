@@ -1,6 +1,7 @@
 import { Field } from '@base-ui/react/field'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
+import { Wire } from '../wire'
 import './time-field.css'
 
 export interface TimeFieldProps
@@ -36,6 +37,8 @@ export interface TimeFieldProps
   stepMessage?: ((step: number) => string) | undefined
 }
 
+const WIRE = { sag: 4, every: 70 } as const
+
 const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5))
 
 /** The visitor's own 12 or 24 hour form. */
@@ -68,10 +71,12 @@ export function TimeField({
   name,
   disabled = false,
   required,
+  onFocus,
   onBlur,
   ...rest
 }: TimeFieldProps) {
   const [time, setTime, ref] = useHeld<string | null>(value, defaultValue ?? null)
+  const [focused, setFocused] = useState(false)
   // As in `Field`, nothing is said about a time until the field has been left once.
   const [left, setLeft] = useState(false)
 
@@ -101,26 +106,35 @@ export function TimeField({
         <Field.Label className="ww-field-label">{label}</Field.Label>
       </Head>
       {/* The browser's own time input shows 12 or 24 hours as the visitor has it. */}
-      <div className="ww-box">
-        <Field.Control
-          {...rest}
-          type="time"
-          className="ww-field-input ww-time-input"
-          {...(value === undefined ? { defaultValue } : { value: value ?? '' })}
-          min={min}
-          max={max}
-          step={step ? step * 60 : undefined}
-          required={required}
-          onValueChange={(next) => {
-            setTime(next || null)
-            onValueChange?.(next || null)
-          }}
-          onBlur={(event) => {
-            onBlur?.(event)
-            setLeft(true)
-          }}
-        />
-      </div>
+      <Field.Control
+        {...rest}
+        type="time"
+        className="ww-field-input ww-time-input"
+        {...(value === undefined ? { defaultValue } : { value: value ?? '' })}
+        min={min}
+        max={max}
+        step={step ? step * 60 : undefined}
+        required={required}
+        onValueChange={(next) => {
+          setTime(next || null)
+          onValueChange?.(next || null)
+        }}
+        onFocus={(event) => {
+          onFocus?.(event)
+          setFocused(true)
+        }}
+        onBlur={(event) => {
+          onBlur?.(event)
+          setFocused(false)
+          setLeft(true)
+        }}
+      />
+      <Wire
+        className="ww-field-wire"
+        signal={message ? 'strained' : focused ? 'done' : 'idle'}
+        value={message && focused ? 1 : undefined}
+        options={WIRE}
+      />
       <Messages description={description} message={message} />
     </Field.Root>
   )

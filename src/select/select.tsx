@@ -1,8 +1,9 @@
 import { Field } from '@base-ui/react/field'
 import { Select as Base } from '@base-ui/react/select'
-import type { ComponentProps, ReactNode } from 'react'
+import { type ComponentProps, type ReactNode, useState } from 'react'
 import { Head, Messages } from '../field/parts'
 import { useLook } from '../look/provider'
+import { Wire } from '../wire'
 import './select.css'
 
 export interface SelectOption<V extends string = string> {
@@ -34,6 +35,8 @@ export interface SelectProps<V extends string = string>
   className?: string | undefined
 }
 
+const WIRE = { taper: false, swell: 0.4, sag: 4, gap: 6, every: 60 } as const
+
 export function Select<V extends string = string>({
   label,
   options,
@@ -53,6 +56,7 @@ export function Select<V extends string = string>({
 }: SelectProps<V>) {
   const { portal } = useLook()
   const message = disabled ? undefined : error || undefined
+  const [open, setOpen] = useState(false)
 
   return (
     <Field.Root
@@ -67,6 +71,7 @@ export function Select<V extends string = string>({
         onValueChange={(next) => {
           if (next !== null) onValueChange?.(next)
         }}
+        onOpenChange={setOpen}
         disabled={disabled}
         required={required}
         name={name}
@@ -74,11 +79,12 @@ export function Select<V extends string = string>({
         <Head required={required} requiredLabel={requiredLabel}>
           <Base.Label className="ww-field-label">{label}</Base.Label>
         </Head>
-        <Base.Trigger {...rest} className="ww-box ww-select-trigger">
+        <Base.Trigger {...rest} className="ww-select-trigger">
           <Base.Value className="ww-select-value" placeholder={placeholder} />
           <Base.Icon className="ww-select-icon" aria-hidden="true">
             ▾
           </Base.Icon>
+          <Wire className="ww-select-wire" value={open ? 1 : 0} options={WIRE} />
         </Base.Trigger>
         <Base.Portal container={portal}>
           <Base.Positioner

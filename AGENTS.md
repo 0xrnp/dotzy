@@ -24,12 +24,9 @@ Read `src/button/` before writing a component: it is the pattern to copy.
 1. Build behaviour on `@base-ui/react`. Its docs for the installed version are in
    `node_modules/@base-ui/react/docs/react/components/`. Read them; do not
    recall the API. Write your own behaviour only where Base UI has none.
-2. A wire shows something that moves or is connected: progress, loading, a live
-   state, a link between two things. It is never an underline, a border or a
-   decoration. Anything you type or choose in sits in a `ww-box`. Draw wires with
-   `<Wire>`, or `Diagram` from `src/picture/` for wires between nodes, never on a
-   canvas of your own, and never check which look or theme
-   is active.
+2. Say state with a `Signal` and draw it with `<Wire>`, or with `Diagram` from
+   `src/picture/` for wires between nodes. Never draw on a canvas in a component,
+   and never check which look or theme is active.
 3. Wires are hidden from assistive technology. The same state must be in text or
    ARIA as well.
 4. Colours, font, radius and control height come from `--ww-*` variables. No raw

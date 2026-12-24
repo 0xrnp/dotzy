@@ -29,7 +29,7 @@ function OneTimeCodeDemo() {
 export default {
   title: 'One-time code',
   order: 18,
-  note: 'Paste the whole code or type it. Codes from a text message fill in by themselves.',
+  note: 'Paste the whole code or type it. One wire under the boxes fills with it.',
   code: '<OneTimeCode label="Code" onComplete={verify} error={wrong} />',
   Demo: OneTimeCodeDemo,
 } satisfies Demo

@@ -1,5 +1,6 @@
 import { Accordion as Base } from '@base-ui/react/accordion'
 import { type ComponentProps, type ReactNode, useState } from 'react'
+import { Wire } from '../wire'
 import './accordion.css'
 
 export interface AccordionItem {
@@ -25,6 +26,8 @@ export interface AccordionProps
   /** Fits the titles into the page's outline. */
   headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined
 }
+
+const WIRE = { taper: false, swell: 0.5, every: 60 } as const
 
 export function Accordion({
   items,
@@ -67,6 +70,11 @@ export function Accordion({
           <Base.Panel className="ww-accordion-panel">
             <div className="ww-accordion-content">{item.content}</div>
           </Base.Panel>
+          <Wire
+            className="ww-accordion-wire"
+            signal={open.includes(item.value) ? 'done' : 'idle'}
+            options={WIRE}
+          />
         </Base.Item>
       ))}
     </Base.Root>

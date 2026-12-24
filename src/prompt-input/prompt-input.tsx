@@ -292,9 +292,7 @@ export function PromptInput({
           }}
         />
       </div>
-      {signal === 'busy' || signal === 'failed' ? (
-        <Wire className="ww-prompt-wire" signal={signal} options={WIRE} />
-      ) : null}
+      <Wire className="ww-prompt-wire" signal={signal} options={WIRE} />
       <div className="ww-prompt-bar">
         <div className="ww-prompt-actions">
           {onAttach ? (

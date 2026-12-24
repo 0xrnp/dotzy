@@ -22,7 +22,7 @@ function PaginationDemo() {
 export default {
   title: 'Pagination',
   order: 62,
-  note: 'The buttons stay where they are while you page. It works with a known total or only a "next".',
+  note: 'Pages with a wire under the current one. It works with a known total or only a "next".',
   code: '<Pagination page={page} pageCount={24} onPageChange={setPage} />',
   Demo: PaginationDemo,
 } satisfies Demo

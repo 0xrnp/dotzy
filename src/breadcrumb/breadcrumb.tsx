@@ -9,6 +9,7 @@ import {
 } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
 import { useLook } from '../look/provider'
+import { Wire } from '../wire'
 import '../menu/menu.css'
 import './breadcrumb.css'
 
@@ -26,10 +27,12 @@ export interface BreadcrumbProps extends Omit<ComponentPropsWithoutRef<'nav'>, '
   moreLabel?: string | undefined
 }
 
+const JOIN = { strands: 1, taper: false, swell: 0, glow: 0, sparks: 0 } as const
+
 function Join() {
   return (
     <span className="ww-breadcrumb-join" aria-hidden="true">
-      /
+      <Wire signal="done" options={JOIN} />
     </span>
   )
 }

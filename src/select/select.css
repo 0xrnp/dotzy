@@ -12,11 +12,29 @@
   }
   .ww-select-trigger {
     position: relative;
+    display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: var(--ww-control);
+    margin-bottom: 8px;
+    padding: 0 2px;
+    border: 0;
+    border-radius: var(--ww-radius);
+    background: none;
+    color: var(--ww-ink);
     font: inherit;
     font-variation-settings: inherit;
     text-align: start;
     cursor: pointer;
+  }
+  .ww-select-trigger:focus-visible {
+    outline: 2px solid var(--ww-accent);
+    outline-offset: 1px;
+  }
+  .ww-select-trigger[data-disabled] {
+    color: var(--ww-faint);
+    cursor: not-allowed;
   }
   .ww-select-value {
     min-width: 0;
@@ -33,6 +51,13 @@
   .ww-select-icon {
     flex: none;
     color: var(--ww-quiet);
+  }
+  .ww-select-wire {
+    position: absolute;
+    left: -3px;
+    bottom: -8px;
+    width: calc(100% + 6px);
+    height: 16px;
   }
   .ww-select-positioner {
     z-index: 50;

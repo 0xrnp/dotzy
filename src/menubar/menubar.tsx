@@ -1,6 +1,7 @@
 import { Menubar as Base } from '@base-ui/react/menubar'
-import type { ComponentProps, ReactNode } from 'react'
+import { type ComponentProps, type ReactNode, useState } from 'react'
 import { Menu, type MenuItem } from '../menu'
+import { Wire } from '../wire'
 import './menubar.css'
 
 export interface MenubarMenu {
@@ -18,6 +19,8 @@ export interface MenubarProps extends Omit<ComponentProps<typeof Base>, 'classNa
   emptyText?: ReactNode
 }
 
+const WIRE = { taper: false, swell: 0.4, glow: 0 } as const
+
 export function Menubar({
   menus,
   label = 'Menu',
@@ -26,6 +29,7 @@ export function Menubar({
   className,
   ...rest
 }: MenubarProps) {
+  const [open, setOpen] = useState<string>()
   return (
     <Base
       {...rest}
@@ -38,6 +42,10 @@ export function Menubar({
           key={menu.label}
           items={menu.items}
           emptyText={emptyText}
+          onOpenChange={(next) =>
+            // Another menu may already be open by the time this one says it closed.
+            setOpen((now) => (next ? menu.label : now === menu.label ? undefined : now))
+          }
           trigger={
             <button
               type="button"
@@ -45,6 +53,11 @@ export function Menubar({
               disabled={disabled || menu.disabled}
             >
               {menu.label}
+              <Wire
+                className="ww-menubar-wire"
+                signal={open === menu.label ? 'done' : 'idle'}
+                options={WIRE}
+              />
             </button>
           }
         />

@@ -39,10 +39,18 @@
     color: inherit;
     font: inherit;
     font-variation-settings: inherit;
-    border-bottom: 1px solid var(--ww-line);
   }
   .ww-command-input::placeholder {
     color: var(--ww-quiet);
+  }
+  .ww-command-wire {
+    flex: none;
+    height: 14px;
+    margin-top: -8px;
+    opacity: 0.5;
+  }
+  .ww-command-input:focus-visible ~ .ww-command-wire {
+    opacity: 1;
   }
   .ww-command-list {
     min-height: 0;

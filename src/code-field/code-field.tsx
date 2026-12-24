@@ -1,6 +1,7 @@
 import { Field } from '@base-ui/react/field'
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react'
 import type { SyntaxKind } from '../look/syntax'
+import { Wire } from '../wire'
 import './code-field.css'
 
 export interface CodePiece {
@@ -52,6 +53,8 @@ const TYPE = {
 } as const
 /** More room at the end for the caret and the next letter, or the text area would scroll inside itself. */
 const COPY = { ...TYPE, paddingInline: '14px calc(14px + 3ch)' } as const
+const WIRE = { taper: false, swell: 0.5, glow: 14 } as const
+
 /** The pieces to draw, each with the place in the text where it starts. */
 function split(text: string, highlight: CodeFieldProps['highlight']) {
   let start = 0
@@ -88,6 +91,7 @@ export function CodeField({
 }: CodeFieldProps) {
   const root = useRef<HTMLDivElement>(null)
   const [typed, setTyped] = useState(defaultValue)
+  const [focused, setFocused] = useState(false)
   const text = value ?? typed
   const lines = text.split('\n').length
 
@@ -131,6 +135,8 @@ export function CodeField({
                 setTyped(next)
                 onValueChange?.(next, details)
               }}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
               // The field joins these with its label and messages, so they cannot go on the element.
               id={id}
               aria-describedby={describedBy}
@@ -158,6 +164,12 @@ export function CodeField({
             </div>
           </div>
         </div>
+        <Wire
+          className="ww-code-wire"
+          signal={error ? 'strained' : focused ? 'done' : 'idle'}
+          value={error && focused ? 1 : undefined}
+          options={WIRE}
+        />
       </div>
       <div role="status" className="ww-code-status">
         {error ? (

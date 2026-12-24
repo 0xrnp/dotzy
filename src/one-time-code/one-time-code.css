@@ -12,7 +12,7 @@
   .ww-otp-boxes {
     display: flex;
     gap: 6px;
-    padding-top: 0;
+    padding-top: 4px;
   }
   .ww-otp-box {
     box-sizing: border-box;
@@ -21,9 +21,9 @@
     min-width: 24px;
     height: var(--ww-control);
     padding: 0;
-    border: 1px solid var(--ww-edge);
+    border: 1px solid var(--ww-line);
     border-radius: var(--ww-radius);
-    background: var(--ww-raised);
+    background: none;
     color: var(--ww-ink);
     font: inherit;
     font-size: 1.25em;
@@ -31,15 +31,21 @@
     text-align: center;
   }
   .ww-otp-box:focus {
-    border-color: var(--ww-accent);
-    outline: 3px solid color-mix(in srgb, var(--ww-accent) 25%, transparent);
+    border-color: var(--ww-ink);
+    outline: 2px solid var(--ww-accent);
     outline-offset: 0;
   }
   .ww-otp-box[data-invalid] {
-    border-color: var(--ww-hot);
+    border-color: var(--ww-strain);
   }
   .ww-otp-box:disabled {
     color: var(--ww-quiet);
     cursor: not-allowed;
+  }
+  .ww-otp-body > .ww-otp-wire {
+    height: 16px;
+  }
+  .ww-otp[data-disabled] .ww-otp-wire {
+    opacity: 0.45;
   }
 }

@@ -1,6 +1,5 @@
 import { type FormEvent, useState } from 'react'
 import type { Demo } from '../../site/demo'
-import { Button } from '../button'
 import { Field } from '.'
 
 const slug = (value: string) =>
@@ -27,7 +26,7 @@ function FieldDemo() {
           error={taken}
           onValueChange={() => setTaken(undefined)}
         />
-        <Button type="submit">create</Button>
+        <button type="submit">create</button>
         <output>{sent}</output>
       </form>
       <Field
@@ -44,7 +43,7 @@ function FieldDemo() {
 export default {
   title: 'Field',
   order: 13,
-  note: 'A label, a box and room for what went wrong. It checks when you leave it, not while you type.',
+  note: 'The underline is a wire. It lights on focus and frays while something is wrong.',
   code: '<Field label="service name" check={slug} error={serverError} />',
   Demo: FieldDemo,
 } satisfies Demo

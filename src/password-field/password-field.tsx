@@ -27,7 +27,7 @@ export interface PasswordFieldProps
   disabled?: boolean | undefined
 }
 
-const STRENGTH = { strands: 2, swell: 0, glow: 0 } as const
+const WIRE = { sag: 4, every: 70 } as const
 const LEVELS = ['weak', 'fair', 'good', 'strong'] as const
 
 export function PasswordField({
@@ -47,12 +47,15 @@ export function PasswordField({
   name,
   disabled = false,
   required,
+  onFocus,
+  onBlur,
   ...rest
 }: PasswordFieldProps) {
   const score = (text: string) =>
     text && strength ? Math.min(1, Math.max(0, strength(text))) : undefined
   // Only the score is kept. The password itself stays in the input.
   const [typed, setTyped, ref] = useHeld<number | undefined>(undefined, score(defaultValue ?? ''))
+  const [focused, setFocused] = useState(false)
   const [shown, setShown] = useState(false)
   // A shown password is hidden before it is sent, or the browser may keep it as ordinary text.
   const hideOnSubmit = useCallback((node: HTMLElement | null) => {
@@ -81,7 +84,7 @@ export function PasswordField({
       <Head required={required} requiredLabel={requiredLabel}>
         <Field.Label className="ww-field-label">{label}</Field.Label>
       </Head>
-      <div className="ww-box" ref={hideOnSubmit}>
+      <div className="ww-password-group" ref={hideOnSubmit}>
         <Field.Control
           autoCapitalize="none"
           autoCorrect="off"
@@ -95,6 +98,14 @@ export function PasswordField({
           onValueChange={(next, details) => {
             onValueChange?.(next, details)
             if (!details.isCanceled) setTyped(score(next))
+          }}
+          onFocus={(event) => {
+            onFocus?.(event)
+            setFocused(true)
+          }}
+          onBlur={(event) => {
+            onBlur?.(event)
+            setFocused(false)
           }}
         />
         <button
@@ -112,9 +123,15 @@ export function PasswordField({
           </svg>
         </button>
       </div>
+      <Wire
+        className="ww-field-wire"
+        signal={message ? 'strained' : focused ? 'done' : 'idle'}
+        value={message && focused ? 1 : undefined}
+        options={WIRE}
+      />
       {strength ? (
         <div className="ww-password-strength">
-          {rated === undefined ? null : <Wire value={rated} options={STRENGTH} />}
+          <Wire value={rated ?? 0} options={WIRE} />
           <span aria-live="polite">{level ? `${strengthLabel}: ${level}` : null}</span>
         </div>
       ) : null}

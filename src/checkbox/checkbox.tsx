@@ -11,7 +11,7 @@ type BoxProps = ComponentProps<typeof Base.Root>
 function Box({ className, ...rest }: Omit<BoxProps, 'className'> & { className?: string }) {
   return (
     <Base.Root {...rest} className={className ? `ww-checkbox-box ${className}` : 'ww-checkbox-box'}>
-      <Base.Indicator className="ww-checkbox-mark" />
+      <Base.Indicator className="ww-checkbox-mark ww-fill" />
     </Base.Root>
   )
 }

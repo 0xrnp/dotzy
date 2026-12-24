@@ -6,18 +6,17 @@
   .ww-tabs-list {
     position: relative;
     display: flex;
-    gap: 0 6px;
-    padding-bottom: 0;
+    gap: 0 24px;
+    padding-bottom: 6px;
     overflow: auto hidden;
     scroll-behavior: smooth;
     scrollbar-width: none;
-    box-shadow: inset 0 -1px 0 var(--ww-line);
   }
   .ww-tabs-tab {
     flex: none;
     min-width: 24px;
     min-height: var(--ww-control);
-    padding: 0 12px;
+    padding: 0 4px;
     border: 0;
     border-radius: var(--ww-radius);
     background: none;
@@ -49,12 +48,14 @@
     bottom: 0;
     left: 0;
     width: var(--active-tab-width);
-    height: 2px;
+    height: 10px;
     translate: var(--active-tab-left);
     transition:
-      translate var(--ww-move-reflow),
-      width var(--ww-move-reflow);
-    background: var(--ww-accent);
+      translate 0.35s var(--ww-ease),
+      width 0.35s var(--ww-ease);
+  }
+  .ww-tabs-indicator > .ww-tabs-wire {
+    height: 100%;
   }
   .ww-tabs-panel {
     padding-top: 14px;
@@ -64,9 +65,15 @@
     outline: 2px solid var(--ww-accent);
     outline-offset: 2px;
   }
+  [data-ww-motion="off"] .ww-tabs-indicator {
+    transition: none;
+  }
   @media (prefers-reduced-motion: reduce) {
     .ww-tabs-list {
       scroll-behavior: auto;
+    }
+    .ww-tabs-indicator {
+      transition: none;
     }
   }
 }

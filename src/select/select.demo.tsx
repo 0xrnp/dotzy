@@ -42,7 +42,7 @@ function SelectDemo() {
 export default {
   title: 'Select',
   order: 24,
-  note: 'A field with a list. Arrows, Enter, Escape and typing all work.',
+  note: 'A field with a list. Its wire lights while the list is open.',
   code: '<Select label="Region" options={regions} value={region} onValueChange={setRegion} />',
   Demo: SelectDemo,
 } satisfies Demo
