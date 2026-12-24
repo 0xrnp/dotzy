@@ -1,0 +1,136 @@
+@layer wirework {
+  .ww-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: min(440px, 100%);
+    min-width: 0;
+  }
+  .ww-upload-label {
+    color: var(--ww-quiet);
+  }
+  .ww-upload-drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 92px;
+    padding: 12px var(--ww-pad);
+    border: 1px dashed var(--ww-faint);
+    border-radius: var(--ww-radius);
+    background: none;
+    color: var(--ww-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+    cursor: pointer;
+  }
+  .ww-upload-drop[data-over] {
+    border-style: solid;
+    border-color: var(--ww-ink);
+    background: var(--ww-raised);
+  }
+  .ww-upload-drop:disabled {
+    cursor: not-allowed;
+    border-color: var(--ww-line);
+    color: var(--ww-faint);
+  }
+  .ww-upload-choose {
+    font-weight: var(--ww-weight-strong);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .ww-upload-hint,
+  .ww-upload-description {
+    color: var(--ww-quiet);
+    font-size: 0.85em;
+  }
+  .ww-upload-drop:disabled .ww-upload-hint {
+    color: var(--ww-faint);
+  }
+  .ww-upload-list {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ww-upload-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+    padding-block: 6px;
+  }
+  .ww-upload-name {
+    display: flex;
+    min-width: 0;
+    white-space: pre;
+  }
+  .ww-upload-head {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ww-upload-tail {
+    flex: none;
+  }
+  .ww-upload-meta {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1;
+    column-gap: 12px;
+    color: var(--ww-quiet);
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+  }
+  .ww-upload-row[data-status="failed"] .ww-upload-state {
+    color: var(--ww-hot);
+  }
+  .ww-upload-actions {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    gap: 4px;
+  }
+  .ww-upload-actions button,
+  .ww-upload-refused button {
+    min-width: 24px;
+    min-height: 32px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--ww-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+    font-size: 0.85em;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .ww-upload-drop:focus-visible,
+  .ww-upload-actions button:focus-visible,
+  .ww-upload-refused button:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: 2px;
+  }
+  .ww-upload-wire {
+    grid-column: 1 / -1;
+    height: 14px;
+  }
+  .ww-upload-refused {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding-left: 10px;
+    border-left: 2px solid var(--ww-hot);
+    overflow-wrap: anywhere;
+  }
+  .ww-upload-refused ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ww-quiet);
+    font-size: 0.85em;
+  }
+  .ww-upload-refused-name {
+    color: var(--ww-ink);
+  }
+}
