@@ -1,1 +1,1 @@
-export { List, type ListItem, type ListLinkProps, type ListProps } from './list'
+export { List, type ListItem, type ListProps } from './list'

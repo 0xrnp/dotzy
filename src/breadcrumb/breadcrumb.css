@@ -1,0 +1,93 @@
+@layer wirework {
+  .ww-breadcrumb {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+  }
+  .ww-breadcrumb-list {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+  }
+  .ww-breadcrumb-list > li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  /* When nothing more can fold, the current page gives way first, and the first keeps a share. */
+  .ww-breadcrumb-list > li:not(:last-child) {
+    flex: none;
+  }
+  .ww-breadcrumb-list > li:first-child:not(:last-child) {
+    max-width: 40%;
+  }
+  .ww-breadcrumb-join {
+    flex: none;
+    width: 26px;
+    height: 16px;
+  }
+  .ww-breadcrumb-join > .ww-wire {
+    height: 100%;
+  }
+  .ww-breadcrumb-link,
+  .ww-breadcrumb-button {
+    min-width: 24px;
+    min-height: 32px;
+    padding: 0 4px;
+    border-radius: var(--ww-radius);
+    color: var(--ww-quiet);
+    line-height: 32px;
+  }
+  /* What is left when nothing more can fold: long names are cut, not wrapped. */
+  .ww-breadcrumb-link {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-decoration: none;
+  }
+  .ww-breadcrumb-link:hover {
+    color: var(--ww-ink);
+    text-decoration: underline;
+  }
+  .ww-breadcrumb-link[aria-current],
+  .ww-breadcrumb-link[data-current] {
+    color: var(--ww-ink);
+    font-weight: var(--ww-weight-strong);
+  }
+  .ww-breadcrumb-button {
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+  .ww-breadcrumb-button:hover,
+  .ww-breadcrumb-button[data-popup-open] {
+    background: var(--ww-line);
+    color: var(--ww-ink);
+  }
+  .ww-breadcrumb-link:focus-visible,
+  .ww-breadcrumb-button:focus-visible {
+    outline: 2px solid var(--ww-ink);
+    outline-offset: -2px;
+  }
+  .ww-breadcrumb-option {
+    justify-content: flex-start;
+    text-decoration: none;
+  }
+  a.ww-breadcrumb-option:not([data-highlighted]) {
+    color: inherit;
+  }
+  .ww-breadcrumb-ruler {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+  .ww-breadcrumb-ruler > ol {
+    width: max-content;
+  }
+}

@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import { plainLink, type RenderLink } from '../link/link'
 import './list.css'
 
 export type ListItem = {
@@ -13,23 +14,17 @@ export type ListItem = {
   | { href?: never; onPress?: (() => void) | undefined }
 )
 
-export interface ListLinkProps {
-  href: string
-  className: string
-  children: ReactNode
-}
-
 export interface ListProps extends Omit<ComponentPropsWithoutRef<'ul'>, 'children'> {
   items: readonly ListItem[]
   /** Use your router's link. */
-  renderLink?: ((props: ListLinkProps) => ReactNode) | undefined
+  renderLink?: RenderLink | undefined
   emptyText?: ReactNode
   dividers?: boolean | undefined
 }
 
 export function List({
   items,
-  renderLink = (props) => <a {...props} />,
+  renderLink = plainLink,
   emptyText = 'Nothing here yet',
   dividers = true,
   className,
