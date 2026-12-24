@@ -3,7 +3,7 @@ import { Icon } from '../look/icon'
 import { useLive } from '../look/use-live'
 import './contents.css'
 
-export interface Heading {
+export interface ContentsHeading {
   id: string
   text: string
   level: number
@@ -18,7 +18,7 @@ export interface ContentsProps
    * The headings, when the app knows them, as most Markdown tools do. Then the list is also there
    * without scripts. Otherwise they are read from the page.
    */
-  headings?: readonly Heading[] | undefined
+  headings?: readonly ContentsHeading[] | undefined
   /** Heading levels to list. */
   levels?: readonly number[] | undefined
   label?: string | undefined
@@ -33,7 +33,7 @@ const slug = (text: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-|-$/g, '') || 'section'
 
-function collect(root: Element, levels: readonly number[]): Heading[] {
+function collect(root: Element, levels: readonly number[]): ContentsHeading[] {
   const found = root.querySelectorAll<HTMLElement>(levels.map((level) => `h${level}`).join())
   return [...found].map((heading) => {
     const text = heading.textContent ?? ''
@@ -48,16 +48,16 @@ function collect(root: Element, levels: readonly number[]): Heading[] {
   })
 }
 
-const same = (a: readonly Heading[], b: readonly Heading[]) =>
+const same = (a: readonly ContentsHeading[], b: readonly ContentsHeading[]) =>
   a.length === b.length &&
   a.every((one, i) => one.id === b[i]?.id && one.text === b[i]?.text && one.level === b[i]?.level)
 
 function useHeadings(
-  given: readonly Heading[] | undefined,
+  given: readonly ContentsHeading[] | undefined,
   contentId: string | undefined,
   levels: readonly number[],
 ) {
-  const [found, setFound] = useState<Heading[]>([])
+  const [found, setFound] = useState<ContentsHeading[]>([])
   const wanted = levels.join()
   useEffect(() => {
     if (given) return
@@ -78,7 +78,7 @@ function useHeadings(
 }
 
 /** The last heading that has passed the upper part of the screen. */
-function useReading(headings: readonly Heading[]) {
+function useReading(headings: readonly ContentsHeading[]) {
   const [reading, setReading] = useState<string>()
   useEffect(() => {
     let frame = 0

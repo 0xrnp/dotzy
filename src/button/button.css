@@ -60,13 +60,13 @@
     grid-area: 1 / 1;
     white-space: nowrap;
     transition:
-      opacity 0.25s 0.08s,
-      transform 0.35s 0.08s var(--dw-ease);
+      opacity var(--dw-move-settle) var(--dw-move-beat),
+      transform var(--dw-move-reflow) var(--dw-move-beat);
   }
   .dw-button-label[aria-hidden] {
     opacity: 0;
     transform: translateY(5px);
-    transition-duration: 0.08s;
+    transition-duration: var(--dw-move-beat);
     transition-delay: 0s;
   }
   .dw-button-wire {
@@ -78,11 +78,6 @@
   }
   .dw-button[data-variant="quiet"] .dw-button-wire {
     bottom: -4px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .dw-button-label {
-      transition: none;
-    }
   }
   .dw-button[data-size="small"][data-variant="quiet"] > .dw-button-wire {
     bottom: -9px;

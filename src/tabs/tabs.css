@@ -92,8 +92,8 @@
     height: 10px;
     translate: var(--active-tab-left);
     transition:
-      translate 0.35s var(--dw-ease),
-      width 0.35s var(--dw-ease);
+      translate var(--dw-move-reflow),
+      width var(--dw-move-reflow);
   }
   .dw-tabs-indicator > .dw-tabs-wire {
     height: 100%;
@@ -106,15 +106,12 @@
     outline: 2px solid var(--dw-accent);
     outline-offset: 2px;
   }
-  [data-dw-motion="off"] .dw-tabs-indicator {
-    transition: none;
+  [data-dw-motion="off"] .dw-tabs-list {
+    scroll-behavior: auto;
   }
   @media (prefers-reduced-motion: reduce) {
     .dw-tabs-list {
       scroll-behavior: auto;
-    }
-    .dw-tabs-indicator {
-      transition: none;
     }
   }
 }

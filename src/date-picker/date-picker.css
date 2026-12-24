@@ -75,7 +75,7 @@
     background: var(--dw-raised);
     color: var(--dw-ink);
     outline: 0;
-    transition: opacity 0.18s;
+    transition: opacity var(--dw-move-snap);
   }
   .dw-date-popup[data-starting-style],
   .dw-date-popup[data-ending-style] {
@@ -178,10 +178,5 @@
   .dw-date-button:focus-visible {
     outline: 2px solid var(--dw-accent);
     outline-offset: 1px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .dw-date-popup {
-      transition: none;
-    }
   }
 }

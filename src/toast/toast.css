@@ -22,9 +22,9 @@
     grid-template-rows: 1fr;
     outline: none;
     transition:
-      grid-template-rows 0.3s var(--dw-ease),
-      opacity 0.25s,
-      translate 0.3s var(--dw-ease);
+      grid-template-rows var(--dw-move-reflow),
+      opacity var(--dw-move-settle),
+      translate var(--dw-move-reflow);
     border: 1px solid var(--dw-edge);
   }
   .dw-toast[data-starting-style],
@@ -100,8 +100,5 @@
   }
   .dw-toast-wire {
     height: 14px;
-  }
-  [data-dw-motion="off"] .dw-toast {
-    transition: none;
   }
 }

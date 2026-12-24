@@ -54,6 +54,8 @@
       "CRSV" 0;
     line-height: 1.55;
     tab-size: 4;
+    direction: ltr;
+    text-align: left;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }

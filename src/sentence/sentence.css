@@ -9,7 +9,7 @@
   /* `top`, not `transform`, so the words stay inline and wrap as ordinary text. */
   .dw-sentence-new {
     position: relative;
-    animation: dw-sentence-rise 0.35s var(--dw-ease, ease-out) backwards;
+    animation: dw-sentence-rise var(--dw-move-reflow) backwards;
   }
   @keyframes dw-sentence-rise {
     from {
@@ -19,14 +19,6 @@
     to {
       top: 0;
       opacity: 1;
-    }
-  }
-  [data-dw-motion="off"] .dw-sentence-new {
-    animation: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .dw-sentence-new {
-      animation: none;
     }
   }
 }

@@ -1,7 +1,7 @@
 import { type ComponentPropsWithoutRef, type ReactNode, useId } from 'react'
 import { useDotwork } from '../look/provider'
 import { Prose } from '../prose'
-import { Contents, type Heading } from './contents'
+import { Contents, type ContentsHeading } from './contents'
 import './article.css'
 
 export interface ArticleProps
@@ -19,7 +19,7 @@ export interface ArticleProps
   /** Lists the headings beside the text. */
   contents?: boolean | undefined
   /** For `contents` without scripts. See `Contents`. */
-  headings?: readonly Heading[] | undefined
+  headings?: readonly ContentsHeading[] | undefined
   headingLevel?: 1 | 2 | 3 | undefined
   contentsLabel?: string | undefined
   updatedLabel?: string | undefined

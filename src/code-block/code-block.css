@@ -26,7 +26,11 @@
     overflow-x: auto;
     margin: 0;
     padding: 12px 0;
+    /* `Prose` fills a plain one, and then a marked line would not show. */
+    background: none;
     color: var(--dw-ink);
+    direction: ltr;
+    text-align: left;
     font-family: var(--dw-font-code);
     font-size: 0.9em;
     line-height: 1.65;

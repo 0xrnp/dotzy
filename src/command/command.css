@@ -20,8 +20,8 @@
     background: var(--dw-raised);
     color: var(--dw-ink);
     transition:
-      opacity 0.18s,
-      transform 0.25s var(--dw-ease);
+      opacity var(--dw-move-snap),
+      transform var(--dw-move-settle);
   }
   .dw-command[data-starting-style],
   .dw-command[data-ending-style] {
@@ -124,10 +124,5 @@
   .dw-command-close:focus-visible {
     outline: 2px solid var(--dw-accent);
     outline-offset: -4px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .dw-command {
-      transition: none;
-    }
   }
 }

@@ -1,2 +1,2 @@
 export { Article, type ArticleProps } from './article'
-export { Contents, type ContentsProps, type Heading } from './contents'
+export { Contents, type ContentsHeading, type ContentsProps } from './contents'
