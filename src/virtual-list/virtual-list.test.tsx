@@ -83,6 +83,8 @@ afterEach(() => {
 })
 
 describe('Heights', () => {
+  /** The same line stays the same object, as in a page that keeps its lines. */
+  const known = new Map<number, Line>()
   const items = lines(0, 1000)
   const key = ({ id }: Line) => id
 
@@ -124,6 +126,47 @@ describe('Heights', () => {
       expect(rows.at(sum + height / 2)).toBe(i)
       sum += height
     })
+  })
+
+  it('takes 20,000 rows without a key of their own without a wait', () => {
+    const rows = new Heights<undefined>()
+    const start = performance.now()
+    rows.sync(Array(20_000).fill(undefined), () => 'none', 10)
+    expect(performance.now() - start).toBeLessThan(500)
+    expect(rows.total).toBe(200_000)
+    expect(new Set(rows.keys).size).toBe(20_000)
+  })
+
+  it('goes on from the rows it knows when old ones are dropped for new ones', () => {
+    const rolling = new Heights<Line>()
+    const keyOf = vi.fn(key)
+    let from = 0
+    rolling.sync(lines(from, 100), keyOf, 10)
+    keyOf.mockClear()
+    // More often than there are rows, so that all of the first ones are long gone.
+    for (let n = 0; n < 60; n++) {
+      from += 7
+      const now = lines(from, 100).map((line) => known.get(line.id) ?? line)
+      for (const line of now) known.set(line.id, line)
+      rolling.sync(now, keyOf, 10)
+      rolling.measure(String(from + 50), 40)
+      const plain = new Heights<Line>()
+      plain.sync(now, key, 10)
+      for (const { id } of now) plain.measure(String(id), rolling.height(rolling.indexOf(`${id}`)))
+      expect(rolling.keys).toEqual(plain.keys)
+      expect(rolling.total).toBeCloseTo(plain.total)
+      for (const i of [0, 1, 49, 50, 51, 99, 100]) {
+        expect(rolling.offset(i)).toBeCloseTo(plain.offset(i))
+        expect(rolling.at(plain.offset(i) + 5)).toBe(plain.at(plain.offset(i) + 5))
+      }
+      expect(rolling.at(-5)).toBe(0)
+      expect(rolling.indexOf(String(from - 1))).toBe(-1)
+    }
+    expect(keyOf.mock.calls.length).toBeLessThan(1000)
+    // Another width, after which every height is a guess again.
+    rolling.forget()
+    expect(rolling.total).toBe(1000)
+    expect(rolling.at(995)).toBe(99)
   })
 
   it('keeps heights by key when rows come, go and change places', () => {

@@ -4,10 +4,15 @@
  */
 export class Heights<Item> {
   readonly keys: string[] = []
+  /** The place of each row in the tree, counted from 0. */
   readonly #places = new Map<string, number>()
+  /** The next number of a key that more than one row has. */
+  readonly #next = new Map<string, number>()
   /** By key, so a row keeps its height when it moves, or is filtered away and comes back. */
   readonly #known = new Map<string, number>()
   #tree: number[] = [0]
+  /** Rows at the start of the tree that are no longer in the list. */
+  #gone = 0
   #items: readonly Item[] = []
   #guess = 0
 
@@ -27,15 +32,24 @@ export class Heights<Item> {
   ): void {
     const old = this.#items
     if (items === old && guess === this.#guess) return
-    // Output that only grows is the usual case, and must not start over at every line.
-    const grows =
-      guess === this.#guess &&
-      items.length >= old.length &&
-      old.every((item, i) => item === items[i])
-    if (!grows) {
+    // Output that grows, and may lose its oldest lines for that, is the usual case. It must not
+    // start over at every line, only once more is gone than there is.
+    const [first] = items
+    const dropped = first !== undefined && guess === this.#guess ? old.indexOf(first) : -1
+    const goesOn =
+      dropped >= 0 &&
+      items.length >= old.length - dropped &&
+      items.length >= this.#gone + dropped &&
+      old.every((item, i) => i < dropped || item === items[i - dropped])
+    if (goesOn) {
+      for (const key of this.keys.splice(0, dropped)) this.#places.delete(key)
+      this.#gone += dropped
+    } else {
       this.keys.length = 0
       this.#places.clear()
+      this.#next.clear()
       this.#tree = [0]
+      this.#gone = 0
     }
     this.#items = items
     this.#guess = guess
@@ -44,22 +58,24 @@ export class Heights<Item> {
       const own = String(keyOf(item, start + i))
       let key = own
       // Two rows with one key would share one place.
-      for (let n = 1; this.#places.has(key); n++) key = `${own} ${n}`
-      this.#places.set(key, start + i)
+      for (let n = this.#next.get(own) ?? 1; this.#places.has(key); n++) {
+        key = `${own} ${n}`
+        this.#next.set(own, n + 1)
+      }
+      this.#places.set(key, this.#gone + start + i)
       this.keys.push(key)
       this.#push(this.#known.get(key) ?? guess)
     })
   }
 
   indexOf(key: string): number {
-    return this.#places.get(key) ?? -1
+    const place = this.#places.get(key)
+    return place === undefined ? -1 : place - this.#gone
   }
 
   /** Room above a row. */
   offset(index: number): number {
-    let sum = 0
-    for (let i = Math.min(index, this.count); i > 0; i -= i & -i) sum += this.#tree[i] ?? 0
-    return sum
+    return this.#sum(this.#gone + Math.min(index, this.count)) - this.#sum(this.#gone)
   }
 
   height(index: number): number {
@@ -69,16 +85,16 @@ export class Heights<Item> {
   /** The row at a distance from the top. */
   at(distance: number): number {
     let index = 0
-    let left = distance
-    for (let step = 1 << (31 - Math.clz32(this.count || 1)); step > 0; step >>= 1) {
+    let left = distance + this.#sum(this.#gone)
+    for (let step = 1 << (31 - Math.clz32(this.#tree.length)); step > 0; step >>= 1) {
       const next = index + step
       const sum = this.#tree[next]
-      if (next <= this.count && sum !== undefined && sum <= left) {
+      if (sum !== undefined && sum <= left) {
         index = next
         left -= sum
       }
     }
-    return Math.min(index, Math.max(0, this.count - 1))
+    return Math.min(Math.max(0, index - this.#gone), Math.max(0, this.count - 1))
   }
 
   /** Returns true when the height is another one than before. */
@@ -89,7 +105,7 @@ export class Heights<Item> {
     const change = height - this.height(index)
     this.#known.set(key, height)
     if (Math.abs(change) < 0.1) return false
-    for (let i = index + 1; i <= this.count; i += i & -i) {
+    for (let i = this.#gone + index + 1; i < this.#tree.length; i += i & -i) {
       this.#tree[i] = (this.#tree[i] ?? 0) + change
     }
     return true
@@ -99,7 +115,14 @@ export class Heights<Item> {
   forget(): void {
     this.#known.clear()
     this.#tree = [0]
-    for (const _ of this.keys) this.#push(this.#guess)
+    for (let n = this.#gone + this.count; n > 0; n--) this.#push(this.#guess)
+  }
+
+  /** Height of so many rows from the start of the tree. */
+  #sum(rows: number): number {
+    let sum = 0
+    for (let i = rows; i > 0; i -= i & -i) sum += this.#tree[i] ?? 0
+    return sum
   }
 
   #push(height: number) {
