@@ -90,14 +90,95 @@ describe('NotificationCentre', () => {
     expect(said()).toBe('')
   })
 
+  it('tells of one that is dated ahead of the clock, and of those that come after it', () => {
+    const said = () => screen.getByRole('status').textContent
+    const items = [...some]
+    const { rerender } = render(<Centre items={items} />)
+    const come = (id: string, date: Date) => {
+      items.push({ id, title: id, date })
+      rerender(<Centre items={[...items]} />)
+    }
+    come('early', at(26, 9))
+    expect(said()).toBe('New notification: early')
+    come('next', at(25, 11))
+    expect(said()).toBe('New notification: next')
+    come('late', at(25, 10))
+    expect(said()).toBe('New notification: late')
+  })
+
   it('tells of the first one in an empty list, but not of a list that was on its way', () => {
-    const { rerender, unmount } = render(<Centre items={[]} />)
+    const said = () => screen.getByRole('status').textContent
+    const { rerender, unmount } = render(<Centre items={[]} loading />)
+    rerender(<Centre items={[]} />)
     rerender(<Centre items={some.slice(1, 2)} />)
-    expect(screen.getByRole('status').textContent).toContain('The build broke')
+    expect(said()).toContain('The build broke')
     unmount()
-    const next = render(<Centre items={[]} loading />)
+    // A page that begins with nothing and does not say that it loads.
+    const next = render(<Centre items={[]} />)
     next.rerender(<Centre items={some} />)
-    expect(screen.getByRole('status').textContent).toBe('')
+    expect(said()).toBe('')
+    next.unmount()
+    const last = render(<Centre items={[]} loading />)
+    last.rerender(<Centre items={[]} error="No answer" />)
+    last.rerender(<Centre items={[]} />)
+    last.rerender(<Centre items={[]} loading />)
+    last.rerender(<Centre items={some} />)
+    expect(said()).toBe('')
+  })
+
+  it('puts the mark back when it could not be saved, and says so', async () => {
+    const onReadChange = vi.fn().mockRejectedValueOnce(new Error('no')).mockResolvedValue(1)
+    render(<Centre defaultOpen onReadChange={onReadChange} />)
+    await press('Mark all as read')
+    expect((await screen.findByRole('alert')).textContent).toContain('Not saved')
+    expect(titles().filter((title) => title?.startsWith('Unread'))).toHaveLength(2)
+    await press('Mark all as read')
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(titles().filter((title) => title?.startsWith('Unread'))).toHaveLength(0)
+  })
+
+  it('leaves a newer mark alone when an older one could not be saved', async () => {
+    let fail = (_: unknown) => {}
+    const first = new Promise((_, no) => (fail = no))
+    const onReadChange = vi.fn().mockReturnValueOnce(first)
+    render(<Centre defaultOpen items={some.slice(1, 2)} onReadChange={onReadChange} />)
+    await press('Mark as read')
+    await press('Mark as unread')
+    await press('Mark as read')
+    await act(async () => fail(new Error('no')))
+    expect(titles()).toEqual(['Failed: The build broke'])
+  })
+
+  it('draws a long list in parts', () => {
+    const sights: ((entries: { isIntersecting: boolean }[]) => void)[] = []
+    class Sight {
+      constructor(seen: (entries: { isIntersecting: boolean }[]) => void) {
+        sights.push(seen)
+      }
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal('IntersectionObserver', Sight)
+    const items = Array.from({ length: 500 }, (_, i) => ({
+      id: `n${i}`,
+      title: `Note ${i}`,
+      date: at(25, 9),
+    }))
+    render(<Centre defaultOpen items={items} hasMore onLoadMore={() => {}} />)
+    const before = titles().length
+    expect(before).toBeLessThan(100)
+    expect(screen.queryByRole('button', { name: 'Show older ones' })).toBeNull()
+    act(() => sights.at(-1)?.([{ isIntersecting: true }]))
+    expect(titles().length).toBeGreaterThan(before)
+    vi.unstubAllGlobals()
+  })
+
+  it('shows that asking again failed too', async () => {
+    const onRetry = vi.fn().mockRejectedValue(new Error('no'))
+    render(<Centre items={[]} error="No answer" onRetry={onRetry} defaultOpen />)
+    await press('Try again')
+    await press('Not loaded, try again')
+    expect(onRetry).toHaveBeenCalledTimes(2)
   })
 
   it('marks what is pressed as read, and closes', async () => {
@@ -168,10 +249,19 @@ describe('NotificationCentre', () => {
           { id: 'a', title: 'One', date: 'soon' },
           { id: 'a', title: 'Two', date: Number.NaN },
           { id: 'b', title: 'Three', date: at(25, 9).toISOString() },
+          { id: 'c', title: 'Four', date: 8.64e15 },
+          { id: 'd', title: 'Five', date: -8.64e15 },
+          ...JSON.parse('[null]'),
         ]}
       />,
     )
-    expect(titles()).toEqual(['Unread: Three', 'Unread: One', 'Unread: Two'])
+    expect(titles()).toEqual([
+      'Unread: Three',
+      'Unread: One',
+      'Unread: Two',
+      'Unread: Four',
+      'Unread: Five',
+    ])
     expect(screen.getAllByRole('heading').at(-1)?.textContent).toBe('Without a date')
     expect(quiet).not.toHaveBeenCalled()
     quiet.mockRestore()

@@ -45,6 +45,8 @@ export interface NotificationCentreLabels {
   moreBusy: string
   moreDone: string
   moreFailed: string
+  /** When `onReadChange` rejects. */
+  notSaved: string
   retry: string
   loading: string
   empty: string
@@ -66,6 +68,7 @@ const LABELS: NotificationCentreLabels = {
   moreBusy: 'Loading',
   moreDone: 'Loaded',
   moreFailed: 'Not loaded, try again',
+  notSaved: 'Not saved, so it is as before',
   retry: 'Try again',
   loading: 'Loading notifications',
   empty: 'Nothing has happened yet',
@@ -79,8 +82,11 @@ export interface NotificationCentreProps
   className?: string | undefined
   /** In any order. The newest comes first. */
   items: readonly CentreNotification[]
-  /** Called with the ids that are read now, or unread again. Save it here. */
-  onReadChange?: ((ids: string[], read: boolean) => void) | undefined
+  /**
+   * Called with the ids that are read now, or unread again. Save it here. If it returns a promise
+   * that rejects, they go back to what they were.
+   */
+  onReadChange?: ((ids: string[], read: boolean) => unknown) | undefined
   /** Called when one is pressed that leads nowhere by itself. */
   onItemPress?: ((item: CentreNotification) => void) | undefined
   /** Choices beside "all" and "unread", by the `kind` of the notifications. */
@@ -91,7 +97,7 @@ export interface NotificationCentreProps
   hasMore?: boolean | undefined
   loading?: boolean | undefined
   error?: ReactNode
-  /** Called by the button beside an error. */
+  /** Called by the button beside an error. Return a promise, and it works until that settles. */
   onRetry?: (() => unknown) | undefined
   /** Reads new ones out, once. Turn it off if a toast says the same. */
   announce?: boolean | undefined
@@ -116,15 +122,20 @@ const WIRE = { taper: false, swell: 0.4, every: 30, glow: 6 } as const
 /** Filters of our own. A kind of the page can have any name, so these have one that no page has. */
 const ALL = '\u0000all'
 const UNREAD = '\u0000unread'
+/** So many rows are drawn at once. More follow before the last of them comes into sight. */
+const PART = 60
 
 /** What has arrived since the last look. Older ones that were fetched later are not news. */
 function useArrived(
   items: readonly Dated[],
   loading: boolean,
+  failed: boolean,
   isRead: (item: CentreNotification) => boolean,
 ) {
   const known = useRef<Set<string> | null>(null)
-  const newest = useRef(Number.NEGATIVE_INFINITY)
+  /** Whether a load is on its way or has ended well, so that an empty list means what it says. */
+  const asked = useRef(false)
+  const oldest = useRef(Number.POSITIVE_INFINITY)
   const [arrived, setArrived] = useState<{ times: number; items: CentreNotification[] }>({
     times: 0,
     items: [],
@@ -135,18 +146,25 @@ function useArrived(
   })
   useEffect(() => {
     const before = known.current
-    // An empty list on its way is not the first look.
-    if (!before && loading && items.length === 0) return
-    const since = newest.current
+    // An empty list on its way is not the first look, and nor is one that nobody has fetched.
+    if (!before && items.length === 0 && (loading || failed || !asked.current)) {
+      asked.current = loading && !failed
+      return
+    }
+    // By their ids, because clocks differ and what happens at once arrives in any order.
     known.current = new Set([...(before ?? []), ...items.map(({ item }) => item.id)])
-    for (const { time } of items) newest.current = Math.max(newest.current, time ?? since)
+    const first = oldest.current
+    for (const { time } of items) oldest.current = Math.min(oldest.current, time ?? first)
     if (!before) return
     const fresh = items.filter(
-      ({ item, time }) => !before.has(item.id) && !read.current(item) && (time ?? since) >= since,
+      ({ item, time }) =>
+        !before.has(item.id) &&
+        !read.current(item) &&
+        (before.size === 0 || (time ?? first) >= first),
     )
     if (fresh.length > 0)
       setArrived(({ times }) => ({ times: times + 1, items: fresh.map(({ item }) => item) }))
-  }, [items, loading])
+  }, [items, loading, failed])
   return arrived
 }
 
@@ -165,7 +183,7 @@ function walk(event: KeyboardEvent<HTMLElement>) {
 /** A bell with the number of unread ones, and behind it all that has happened, day by day. */
 export function NotificationCentre({
   className,
-  items,
+  items: given,
   onReadChange,
   onItemPress,
   filters = [],
@@ -190,20 +208,40 @@ export function NotificationCentre({
   const { portal } = useDotzy()
   const [openState, setOpenState] = useState(defaultOpen)
   const open = openProp ?? openState
-  const [marks, setMarks] = useState<ReadonlyMap<string, boolean>>(new Map())
-  const isRead = (item: CentreNotification) => item.read ?? marks.get(item.id) ?? false
+  /** Each is an object of its own, to tell a mark from one that was set later. */
+  const [marks, setMarks] = useState<ReadonlyMap<string, { read: boolean }>>(new Map())
+  const [unsaved, setUnsaved] = useState(false)
+  const isRead = (item: CentreNotification) => item.read ?? marks.get(item.id)?.read ?? false
+  // It may come from a server.
+  const items = useMemo(() => given.filter(Boolean), [given])
   const sorted = useMemo(() => dated(items), [items])
   const unread = items.filter((item) => !isRead(item)).map(({ id }) => id)
-  const arrived = useArrived(sorted, loading, isRead)
+  const arrived = useArrived(sorted, loading, Boolean(error), isRead)
   const [bell, burst] = useBurst<HTMLButtonElement>({ color: 'accent' })
   useEffect(() => {
     if (arrived.times > 0) burst()
   }, [arrived.times, burst])
 
-  const mark = (ids: string[], read: boolean) => {
+  const mark = async (ids: string[], read: boolean) => {
     if (ids.length === 0) return
-    setMarks((old) => new Map([...old, ...ids.map((id) => [id, read] as const)]))
-    onReadChange?.(ids, read)
+    const own = { read }
+    setMarks((old) => new Map([...old, ...ids.map((id) => [id, own] as const)]))
+    setUnsaved(false)
+    try {
+      await onReadChange?.(ids, read)
+    } catch {
+      setUnsaved(true)
+      setMarks((now) => {
+        const next = new Map(now)
+        for (const id of ids) {
+          const before = marks.get(id)
+          if (next.get(id) !== own) continue
+          if (before) next.set(id, before)
+          else next.delete(id)
+        }
+        return next
+      })
+    }
   }
   const setOpen = (next: boolean) => {
     if (openProp === undefined) setOpenState(next)
@@ -242,6 +280,8 @@ export function NotificationCentre({
             {arrived.items.length === 1 ? <>: {only?.title}</> : null}
           </span>
         ) : null}
+        {/* Inside of the open list it is an alert. */}
+        {unsaved && !open ? <span> {words.notSaved}</span> : null}
       </span>
       <Popover.Portal container={portal}>
         <Popover.Positioner
@@ -260,7 +300,18 @@ export function NotificationCentre({
             }}
           >
             <List
-              {...{ words, filters, sorted, unread, isRead, mark, loading, error, onRetry }}
+              {...{
+                words,
+                filters,
+                sorted,
+                unread,
+                isRead,
+                mark,
+                unsaved,
+                loading,
+                error,
+                onRetry,
+              }}
               {...{ hasMore, onLoadMore, locale, onItemPress }}
               renderLink={renderLink ?? plainLink}
               spoken={{ ...SIGNAL_LABELS, ...signalLabels }}
@@ -283,7 +334,8 @@ interface ListProps
   sorted: readonly Dated[]
   unread: string[]
   isRead: (item: CentreNotification) => boolean
-  mark: (ids: string[], read: boolean) => void
+  mark: (ids: string[], read: boolean) => Promise<void>
+  unsaved: boolean
   loading: boolean
   hasMore: boolean
   renderLink: RenderLink
@@ -299,6 +351,7 @@ function List({
   unread,
   isRead,
   mark,
+  unsaved,
   loading,
   error,
   onRetry,
@@ -334,6 +387,23 @@ function List({
   const nameOf = new Map(shown.map((one, i) => [one, names[i] ?? '']))
   const first = loading && sorted.length === 0
 
+  const list = useRef<HTMLElement>(null)
+  const end = useRef<HTMLDivElement>(null)
+  const [room, setRoom] = useState(PART)
+  const longer = shown.length > room
+  useEffect(() => {
+    if (!longer || !end.current) return
+    const sight = new IntersectionObserver(
+      (entries) => {
+        // It hears only of a change, so a new one looks again if the end is still in sight.
+        if (entries.some((entry) => entry.isIntersecting)) setRoom(room + PART)
+      },
+      { root: list.current, rootMargin: '600px' },
+    )
+    sight.observe(end.current)
+    return () => sight.disconnect()
+  }, [longer, room])
+
   return (
     <>
       <div className="dz-centre-head">
@@ -348,6 +418,7 @@ function List({
           onValueChange={(next) => {
             setFilter(next)
             setKept(new Set(unread))
+            setRoom(PART)
           }}
         />
         <Button
@@ -355,18 +426,35 @@ function List({
           variant="quiet"
           disabled={unread.length === 0}
           focusableWhenDisabled
-          onClick={() => mark(unread, true)}
+          onClick={() => void mark(unread, true)}
         >
           {words.markAll}
         </Button>
       </div>
-      <section className="dz-centre-list" aria-busy={loading || undefined}>
+      {/* Not in the list, which may be scrolled far down. */}
+      {unsaved ? (
+        <p role="alert" className="dz-centre-unsaved">
+          {words.notSaved}
+        </p>
+      ) : null}
+      <section ref={list} className="dz-centre-list" aria-busy={loading || undefined}>
         {error ? (
           <div className="dz-centre-error">
             <Wire className="dz-centre-error-wire" signal="failed" options={WIRE} />
             <p role="alert">{error}</p>
             {onRetry ? (
-              <Button size="small" variant="quiet" onClick={() => void onRetry()}>
+              <Button
+                size="small"
+                variant="quiet"
+                run={async () => {
+                  await onRetry()
+                }}
+                // The button says that it failed, and can be pressed again.
+                onRunError={() => {}}
+                busyLabel={words.moreBusy}
+                doneLabel={words.retry}
+                failedLabel={words.moreFailed}
+              >
                 {words.retry}
               </Button>
             ) : null}
@@ -386,7 +474,7 @@ function List({
             title={sorted.length === 0 ? words.empty : words.emptyFiltered}
           />
         ) : null}
-        {byDay(shown).map(({ day, items }) => (
+        {byDay(shown.slice(0, room)).map(({ day, items }) => (
           <div key={String(day)}>
             <h3 className="dz-centre-day" id={`${id}${day}`}>
               {day === null ? words.undated : dayOf(day)}
@@ -398,7 +486,7 @@ function List({
                 const read = isRead(item)
                 const word = signal && spoken[signal]
                 const press = () => {
-                  if (!read) mark([item.id], true)
+                  if (!read) void mark([item.id], true)
                   if (href === undefined) onItemPress?.(item)
                   close()
                 }
@@ -447,7 +535,7 @@ function List({
                               variant="quiet"
                               run={async () => {
                                 await onPress()
-                                if (!read) mark([item.id], true)
+                                if (!read) void mark([item.id], true)
                               }}
                             >
                               {label}
@@ -469,7 +557,7 @@ function List({
                       type="button"
                       className="dz-centre-mark"
                       aria-label={read ? words.markUnread : words.markRead}
-                      onClick={() => mark([item.id], !read)}
+                      onClick={() => void mark([item.id], !read)}
                     >
                       <Mark chosen={!read} />
                     </button>
@@ -479,7 +567,8 @@ function List({
             </ul>
           </div>
         ))}
-        {hasMore && onLoadMore && !first ? (
+        {longer ? <div ref={end} /> : null}
+        {hasMore && onLoadMore && !first && !longer ? (
           <Button
             className="dz-centre-more"
             size="small"

@@ -31,11 +31,14 @@ export interface Day {
   items: Dated[]
 }
 
+/** The last time there is, less the two days that a time zone and a day by itself may need. */
+const LAST = 8.64e15 - 2 * 864e5
+
 const timeOf = (date: unknown): number | undefined => {
   if (!(date instanceof Date) && typeof date !== 'number' && typeof date !== 'string')
     return undefined
   const time = new Date(date).getTime()
-  return Number.isNaN(time) ? undefined : time
+  return Math.abs(time) <= LAST ? time : undefined
 }
 
 export const dated = (items: readonly CentreNotification[]): Dated[] =>
