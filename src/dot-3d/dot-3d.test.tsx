@@ -4,7 +4,7 @@ import { pass, sizeOf, stop } from '../dot-board/canvas.test.helper'
 import { keepsToScenes, watchCanvas } from '../dot-morph/scene.test.helper'
 import { Dotzy } from '../look/provider'
 import { Dot3D, type Dot3DPoint } from '.'
-import { Body } from './body'
+import { Body, type BodyLook } from './body'
 import { solidOf } from './solid'
 
 afterEach(stop)
@@ -83,6 +83,48 @@ describe('the body', () => {
     }
     for (let i = 0; i < 60; i++) body.step(0.05, 'lively')
     expect(dots()).toHaveLength(cube)
+    expect(body.step(0.05, 'lively')).toBe(false)
+  })
+})
+
+describe('a change of shape', () => {
+  const look = (shape: BodyLook['shape']): BodyLook => ({ shape, speed: 0, color: 'accent' })
+  const made = () => {
+    const body = new Body()
+    body.show(look('cube'))
+    body.fit(400, 400, true)
+    const places = () => {
+      const found: number[] = []
+      body.draw({ dot: (x, y) => found.push(Math.round(x), Math.round(y)) })
+      return found
+    }
+    return { body, places }
+  }
+
+  it('starts from the dots as they are, also in the middle of one', () => {
+    const { body, places } = made()
+    body.show(look('sphere'))
+    body.step(0.7, 'lively')
+    const before = places()
+    body.show(look('torus'))
+    const after = places()
+    // The same dots in the same places, but for those that are now seen from behind.
+    const spots = (list: number[]) =>
+      new Set(list.flatMap((x, i) => (i % 2 ? [] : [`${x} ${list[i + 1]}`])))
+    const known = spots(before)
+    const kept = [...spots(after)].filter((spot) => known.has(spot))
+    expect(kept.length / spots(after).size).toBeGreaterThan(0.99)
+  })
+
+  it('is none for a list that says the same', () => {
+    const { body } = made()
+    const list = (): Dot3DPoint[] => [
+      [0, 0, 0],
+      [1, 1, 1],
+    ]
+    body.show(look(list()))
+    for (let i = 0; i < 60; i++) body.step(0.05, 'lively')
+    body.show(look(list()))
     expect(body.step(0.05, 'lively')).toBe(false)
   })
 })

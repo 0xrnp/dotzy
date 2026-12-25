@@ -26,6 +26,18 @@ const MOST_RINGS = 3
 /** From where the light comes when nobody points: the upper left. */
 const SUN = { x: -0.52, y: 0.58 }
 
+/** A list that is written where it is used is new every time, and still says the same shape. */
+function sameShape(a: BodyLook['shape'], b: BodyLook['shape']): boolean {
+  if (a === b) return true
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false
+  return a.every((point: unknown, i) => {
+    const other: unknown = b[i]
+    if (Object.is(point, other)) return true
+    if (!Array.isArray(point) || !Array.isArray(other)) return false
+    return [0, 1, 2].every((k) => Object.is(point[k], other[k]))
+  })
+}
+
 /** A body made of dots, which turns in the light. */
 export class Body implements Scene {
   tones: readonly Tone[] = ['ink', 'accent']
@@ -59,9 +71,12 @@ export class Body implements Scene {
     const old = this.#look
     this.#look = look
     if (old.color !== look.color) this.tones = ['ink', look.color]
-    if (old.shape === look.shape || this.#radius === 0) return
-    // In the middle of a change it goes on from the one that it was going to be.
-    this.#old = this.#solid
+    if (this.#radius === 0 || sameShape(old.shape, look.shape)) return
+    // In the middle of a change it goes on from the dots as they are.
+    if (this.#share < 1 && this.#old) {
+      const gap = this.#mix()
+      this.#old = { ...this.#solid, at: this.#at.slice(), out: this.#out.slice(), gap }
+    } else this.#old = this.#solid
     this.#share = 0
     this.#make()
   }

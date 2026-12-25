@@ -20,7 +20,7 @@ export interface Dot3DProps extends Omit<ComponentPropsWithoutRef<'figure'>, 'ch
   shape?: Dot3DShape | undefined
   /**
    * Points of your own instead of a shape, in any size: x to the right, y up and z to the front.
-   * At most 6,000 are drawn. Keep the list outside of the component, because a new one is a new shape.
+   * At most 6,000 are drawn.
    */
   points?: readonly Dot3DPoint[] | undefined
   /** How fast it turns: 2 is twice as fast, and 0 stands. It turns by itself in `lively` motion only. */
