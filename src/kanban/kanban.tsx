@@ -77,7 +77,10 @@ export interface KanbanProps<Item>
    * card goes back to where it was.
    */
   onMove?: ((item: NoInfer<Item>, move: KanbanMove) => unknown) | undefined
-  /** Called when `onMove` fails. Without it the error goes to the global error handler. */
+  /**
+   * Called when `onMove` fails, also once the board is gone. Without it the error goes to the global
+   * error handler.
+   */
   onMoveError?: ((error: unknown, item: NoInfer<Item>, move: KanbanMove) => void) | undefined
   /** What makes a card itself, such as its id. */
   itemKey: (item: NoInfer<Item>, index: number) => string | number
@@ -94,6 +97,9 @@ export interface KanbanProps<Item>
 
 /** How long the broken wire of a card that came back is shown, in milliseconds. */
 const FAILED_FOR = 2400
+/** Not only a `Promise`: queries often have a `then` of their own, and start with it. */
+const isThenable = (value: unknown): value is PromiseLike<unknown> =>
+  typeof value === 'object' && value !== null && 'then' in value && typeof value.then === 'function'
 const NONE: KanbanValue<never> = {}
 const HEAD = { taper: false, swell: 0.6, sag: 4, gap: 6, every: 70 } as const
 const CARD = { taper: false, swell: 0.6, sag: 3, gap: 6, every: 70 } as const
@@ -169,13 +175,23 @@ export function Kanban<Item>({
   const latest = useRef({ all, board, onValueChange, onMoveError, words })
   latest.current = { all, board, onValueChange, onMoveError, words }
 
-  const mark = (name: string, state: 'busy' | 'failed' | null) =>
+  /** When a card stops showing that it failed. */
+  const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>())
+  const mark = (name: string, state: 'busy' | 'failed' | null) => {
+    clearTimeout(timers.current.get(name))
+    if (state === 'failed') {
+      timers.current.set(
+        name,
+        setTimeout(() => mark(name, null), FAILED_FOR),
+      )
+    }
     setStates((old) => {
       const next = new Map(old)
       if (state === null) next.delete(name)
       else next.set(name, state)
       return next
     })
+  }
 
   const put = (name: string, { from, to }: KanbanMove) => {
     const now = latest.current
@@ -207,21 +223,21 @@ export function Kanban<Item>({
     }
     if (item === undefined || !put(name, move) || !onMove) return
     const fail = (error: unknown) => {
-      if (gone.current) return
-      sorting.keepFocus(name)
-      if (put(name, { from: move.to, to: move.from })) {
-        mark(name, 'failed')
-        setTimeout(() => mark(name, null), FAILED_FOR)
-        const { words: say } = latest.current
-        sorting.announce(say.failed(itemLabel(item), titleOf(move.from.column)))
-      } else mark(name, null)
+      if (!gone.current) {
+        sorting.keepFocus(name)
+        if (put(name, { from: move.to, to: move.from })) {
+          mark(name, 'failed')
+          const { words: say } = latest.current
+          sorting.announce(say.failed(itemLabel(item), titleOf(move.from.column)))
+        } else mark(name, null)
+      }
       ;(latest.current.onMoveError ?? reportError)(error, item, move)
     }
     try {
       const result = onMove(item, move)
-      if (!(result instanceof Promise)) return
+      if (!isThenable(result)) return
       mark(name, 'busy')
-      result.then(() => mark(name, null), fail)
+      Promise.resolve(result).then(() => mark(name, null), fail)
     } catch (error) {
       // Once the page has the first change, so that it can take it back.
       queueMicrotask(() => fail(error))
