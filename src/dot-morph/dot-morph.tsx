@@ -1,4 +1,3 @@
-import { Button } from '@base-ui/react/button'
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
@@ -10,8 +9,9 @@ import {
 import type { Tone } from '../engine/wire'
 import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
-import { type DotMorphShape, labelOf } from './shape'
+import { type DotMorphShape, labelOf, lettersOf } from './shape'
 import { MorphStage } from './stage'
+import { Turn } from './turn'
 import './dot-morph.css'
 
 export interface DotMorphProps
@@ -58,10 +58,6 @@ function keyOf(shape: DotMorphShape | undefined, index: number): string {
   if ('path' in shape) return `path ${shape.stroke} ${shape.viewBox} ${shape.path}`
   return `points ${index}`
 }
-
-/** The longest line decides how large the words can be before there are dots. */
-const lettersOf = (text: string) =>
-  text.split('\n').reduce((most, line) => Math.max(most, Math.min(line.length, 24)), 4)
 
 /**
  * Thousands of dots that fly from one shape to the next. Its box decides how large it is: set a
@@ -200,22 +196,16 @@ export function DotMorph({
         </span>
       ) : null}
       {live && repeats ? (
-        <Button
-          className="dz-dot-morph-turn"
-          aria-label={paused ? playLabel : pauseLabel}
-          data-paused={paused || undefined}
-          onFocus={() => hold({ focus: true })}
-          onBlur={() => hold({ focus: false })}
-          onClick={() => {
+        <Turn
+          paused={paused}
+          label={paused ? playLabel : pauseLabel}
+          onHold={(focus) => hold({ focus })}
+          onPress={() => {
             setPaused(!paused)
             // The pointer and the focus are still here, and it was asked to go on all the same.
             if (paused) hold({ pointer: false, focus: false })
           }}
-        >
-          <svg viewBox="0 0 14 14" aria-hidden="true">
-            <path d={paused ? 'M2 1v12l11-6z' : 'M2 1h3.5v12H2zM8.5 1H12v12H8.5z'} />
-          </svg>
-        </Button>
+        />
       ) : null}
     </span>
   )

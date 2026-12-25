@@ -40,44 +40,4 @@
     width: 100%;
     height: 100%;
   }
-  .dz-dot-morph-turn {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--dz-quiet);
-    cursor: pointer;
-    opacity: 0;
-    transition:
-      opacity var(--dz-move-settle),
-      color var(--dz-move-settle);
-  }
-  @media (hover: none) {
-    .dz-dot-morph-turn {
-      opacity: 1;
-    }
-  }
-  .dz-dot-morph-turn:hover {
-    color: var(--dz-ink);
-  }
-  .dz-dot-morph-turn:focus-visible {
-    outline: 2px solid var(--dz-accent);
-    outline-offset: -4px;
-  }
-  .dz-dot-morph:is(:hover, :focus-within) > .dz-dot-morph-turn,
-  .dz-dot-morph-turn[data-paused] {
-    opacity: 1;
-  }
-  .dz-dot-morph-turn > svg {
-    width: 14px;
-    height: 14px;
-    fill: currentColor;
-  }
 }

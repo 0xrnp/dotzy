@@ -55,6 +55,10 @@ export type DotMorphShape =
 export const labelOf = (shape: DotMorphShape): string =>
   shape.label ?? ('text' in shape ? shape.text : '')
 
+/** The longest line decides how large the words can be before there are dots. */
+export const lettersOf = (text: string) =>
+  text.split('\n').reduce((most, line) => Math.max(most, Math.min(line.length, 24)), 4)
+
 /** The most dots of one shape. More would not be sixty pictures a second on a phone. */
 const MOST = 9000
 /** Pixels between two dots, at the least. Closer ones are a grey haze. */
@@ -124,6 +128,25 @@ function cover(pixels: ArrayLike<number>, { columns, rows }: Grid): Float32Array
     found[dot] = (found[dot] ?? 0) + (pixels[at * 4 + 3] ?? 0) / 255 / FINE / FINE
   }
   return found
+}
+
+/** The colour under a dot. Letters are drawn in black and have none, but an emoji has its own. */
+function colorIn(pixels: ArrayLike<number>, { columns }: Grid, dot: number): number | null {
+  const column = dot % columns
+  const row = (dot - column) / columns
+  let [red, green, blue, all] = [0, 0, 0, 0]
+  for (let y = 0; y < FINE; y++) {
+    for (let x = 0; x < FINE; x++) {
+      const at = ((row * FINE + y) * columns * FINE + column * FINE + x) * 4
+      const alpha = pixels[at + 3] ?? 0
+      red += (pixels[at] ?? 0) * alpha
+      green += (pixels[at + 1] ?? 0) * alpha
+      blue += (pixels[at + 2] ?? 0) * alpha
+      all += alpha
+    }
+  }
+  if (all === 0 || Math.max(red, green, blue) / all < 40) return null
+  return Math.round(red / all) | (Math.round(green / all) << 8) | (Math.round(blue / all) << 16)
 }
 
 /** Dots for the areas whose size is not 0. */
@@ -365,7 +388,7 @@ export function readShape(
       const { data } = pen.getImageData(0, 0, pen.canvas.width, pen.canvas.height)
       const paint = paper.paint(tone)
       const sizes = cover(data, grid).map((n) => (n < COVERED ? 0 : FULL * Math.sqrt(n)))
-      cloud = cloudOf(grid, sizes, () => paint)
+      cloud = cloudOf(grid, sizes, (dot) => colorIn(data, grid, dot) ?? paint)
     }
     if (!cloud || cloud.x.length <= MOST) return cloud
   }

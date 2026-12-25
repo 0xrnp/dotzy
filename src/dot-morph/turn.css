@@ -1,0 +1,43 @@
+@layer dotzy {
+  /* In a corner of the box it stops, and out of the way until someone is there. */
+  .dz-dot-turn {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--dz-quiet);
+    cursor: pointer;
+    opacity: 0;
+    transition:
+      opacity var(--dz-move-settle),
+      color var(--dz-move-settle);
+  }
+  .dz-dot-turn:is(:hover, :focus-visible) {
+    color: var(--dz-ink);
+  }
+  .dz-dot-turn:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -4px;
+  }
+  .dz-dot-turn:is([data-paused], :focus-visible),
+  :hover > .dz-dot-turn {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .dz-dot-turn {
+      opacity: 1;
+    }
+  }
+  .dz-dot-turn > svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+}

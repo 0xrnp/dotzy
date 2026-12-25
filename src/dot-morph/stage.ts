@@ -3,15 +3,13 @@ import { type Palette, readPalette } from '../engine/palette'
 import type { Motion, Tone } from '../engine/wire'
 import { inDevelopment } from '../look/dev'
 import { type DotMorphShape, gapFor, labelOf, type Paper, readShape } from './shape'
-import { type Cloud, type Spot, Swarm } from './swarm'
+import { paperOf, Sheet, sharpnessOf } from './sheet'
+import { type Cloud, type DrawDot, type Spot, Swarm } from './swarm'
 
 /** Seconds between the first dot that leaves and the last. */
 const WAVE = 0.65
 /** The same for a shape that only changed a little, such as a chart with newer numbers. */
 const RIPPLE = 0.12
-/** The most pixels to draw. A larger box is drawn less finely, or phones would be late. */
-const MOST_PIXELS = 4_000_000
-
 export interface Scene {
   shape: DotMorphShape
   /** Changes when another shape is shown, and not when the same one is a new object. */
@@ -56,10 +54,12 @@ function field(cloud: Cloud, { width, height, gap }: Paper): Cloud {
 export class MorphStage {
   readonly #box: HTMLElement
   readonly #canvas: HTMLCanvasElement
-  readonly #ctx: CanvasRenderingContext2D | null
+  readonly #sheet: Sheet
   readonly #swarm = new Swarm()
   readonly #images = new Map<string, HTMLImageElement>()
   readonly #failed = new Set<string>()
+  readonly #dot: DrawDot = (x, y, radius, strength, red, green, blue) =>
+    this.#sheet.dot(x, y, radius, strength, red, green, blue)
   readonly #resize: ResizeObserver
   readonly #visibility: IntersectionObserver
   readonly #listeners: Listeners
@@ -76,11 +76,6 @@ export class MorphStage {
   /** The dots are there already, or gather once they are seen. */
   #start: 'there' | 'waiting' | 'done'
   #frames = 0
-  #density = 0
-  #image: ImageData | null = null
-  #pixels = new Uint32Array(0)
-  /** What the last frame drew on, in pixels of the canvas. */
-  #dirty = [0, 0, 0, 0] as [left: number, top: number, right: number, bottom: number]
   #gone = false
 
   constructor(
@@ -90,14 +85,14 @@ export class MorphStage {
   ) {
     this.#box = box
     this.#canvas = canvas
-    this.#ctx = canvas.getContext('2d')
+    this.#sheet = new Sheet(canvas)
     this.#motion = motion
     this.#listeners = listeners
     this.#start = wasThere ? 'there' : 'waiting'
     this.#resize = new ResizeObserver(() => {
       const { clientWidth, clientHeight } = this.#box
       const { width, height } = this.#paper ?? {}
-      const zoomed = this.#density !== this.#sharpness()
+      const zoomed = this.#paper?.density !== sharpnessOf(this.#box)
       if (clientWidth !== width || clientHeight !== height || zoomed) this.#read('place')
     })
     try {
@@ -120,7 +115,7 @@ export class MorphStage {
 
   /** False in a browser that gives no canvas. */
   get draws(): boolean {
-    return this.#ctx !== null
+    return this.#sheet.draws
   }
 
   show(scene: Scene): void {
@@ -215,57 +210,14 @@ export class MorphStage {
     }
   }
 
-  #sharpness(): number {
-    const { clientWidth, clientHeight } = this.#box
-    const area = Math.max(1, clientWidth * clientHeight)
-    return Math.min(2, devicePixelRatio || 1, Math.sqrt(MOST_PIXELS / area))
-  }
-
   #measure(gap: number | undefined): Paper | null {
     const { clientWidth: width, clientHeight: height } = this.#box
     if (width === 0 || height === 0) return null
-    const density = this.#sharpness()
-    if (density !== this.#density || this.#paper?.width !== width || this.#paper.height !== height)
-      this.#fit(width, height, density)
     this.#palette ??= readPalette(this.#canvas)
-    const palette = this.#palette
-    const parts = (tone: Tone) => palette.solid(tone).match(/\d+/g)?.map(Number) ?? []
-    const paint = (tone: Tone) => {
-      const [red = 0, green = 0, blue = 0] = parts(tone)
-      return red | (green << 8) | (blue << 16)
-    }
-    const light = (tone: Tone) => {
-      const [red = 0, green = 0, blue = 0] = parts(tone)
-      return red * 0.2126 + green * 0.7152 + blue * 0.0722
-    }
-    const style = getComputedStyle(this.#box)
+    const paper = paperOf(this.#box, this.#palette)
+    this.#sheet.fit(width, height, paper.density)
     this.#swarm.reach = Math.min(110, Math.max(44, Math.min(width, height) * 0.3))
-    return {
-      width,
-      height,
-      density,
-      gap: gapFor(width, gap, density),
-      font: {
-        family: style.fontFamily,
-        weight: style.fontWeight,
-        style: style.fontStyle,
-        rtl: style.direction === 'rtl',
-      },
-      paint,
-      onDark: (tone) => light(tone) >= light('ground'),
-      ground: palette.solid('ground'),
-    }
-  }
-
-  #fit(width: number, height: number, density: number): void {
-    this.#density = density
-    const across = Math.max(1, Math.round(width * density))
-    const down = Math.max(1, Math.round(height * density))
-    this.#canvas.width = across
-    this.#canvas.height = down
-    this.#image = this.#ctx?.createImageData(across, down) ?? null
-    this.#pixels = this.#image ? new Uint32Array(this.#image.data.buffer) : new Uint32Array(0)
-    this.#dirty = [0, 0, 0, 0]
+    return { ...paper, gap: gapFor(width, gap, paper.density) }
   }
 
   #load(shape: Extract<DotMorphShape, { src: string }>): HTMLImageElement | null {
@@ -320,7 +272,7 @@ export class MorphStage {
   /** Reads the shape again, and brings the dots there. */
   #read(how: 'place' | 'fly' | 'ripple' | 'recolor'): void {
     const scene = this.#scene
-    if (!scene || !this.#ctx) return
+    if (!scene || !this.#sheet.draws) return
     const paper = this.#measure(scene.gap)
     if (!paper) return
     this.#paper = paper
@@ -346,53 +298,8 @@ export class MorphStage {
   }
 
   #paint(): void {
-    const ctx = this.#ctx
-    const image = this.#image
-    if (!ctx || !image) return
-    const { width, height } = image
-    const pixels = this.#pixels
-    const density = this.#density
-    const [oldLeft, oldTop, oldRight, oldBottom] = this.#dirty
-    for (let y = oldTop; y < oldBottom; y++)
-      pixels.fill(0, y * width + oldLeft, y * width + oldRight)
-    let [left, top, right, bottom] = [width, height, 0, 0]
-    this.#swarm.draw((atX, atY, size, strength, red, green, blue) => {
-      const x = atX * density
-      const y = atY * density
-      const radius = size * density
-      const reach = radius + 0.5
-      const x0 = Math.max(0, Math.floor(x - reach))
-      const x1 = Math.min(width, Math.ceil(x + reach))
-      const y0 = Math.max(0, Math.floor(y - reach))
-      const y1 = Math.min(height, Math.ceil(y + reach))
-      if (x0 >= x1 || y0 >= y1 || radius <= 0) return
-      if (x0 < left) left = x0
-      if (x1 > right) right = x1
-      if (y0 < top) top = y0
-      if (y1 > bottom) bottom = y1
-      const color = (red & 255) | ((green & 255) << 8) | ((blue & 255) << 16)
-      // A dot smaller than a pixel is a fainter pixel.
-      const full = 255 * strength * Math.min(1, radius * 2)
-      const inside = radius > 0.5 ? (radius - 0.5) * (radius - 0.5) : 0
-      const outside = reach * reach
-      for (let py = y0; py < y1; py++) {
-        const dy = py + 0.5 - y
-        for (let px = x0; px < x1; px++) {
-          const dx = px + 0.5 - x
-          const far = dx * dx + dy * dy
-          if (far >= outside) continue
-          const alpha = (far <= inside ? full : full * (reach - Math.sqrt(far))) | 0
-          const at = py * width + px
-          // The stronger one wins, so two dots in one place look like one.
-          if (alpha > (pixels[at] ?? 0) >>> 24) pixels[at] = (alpha << 24) | color
-        }
-      }
-    })
-    this.#dirty = right > left ? [left, top, right, bottom] : [0, 0, 0, 0]
-    const x = Math.min(left, oldRight > oldLeft ? oldLeft : left)
-    const y = Math.min(top, oldBottom > oldTop ? oldTop : top)
-    const wide = Math.max(right, oldRight) - x
-    const tall = Math.max(bottom, oldBottom) - y
-    if (wide > 0 && tall > 0) ctx.putImageData(image, 0, 0, x, y, wide, tall)
+    this.#sheet.clear()
+    this.#swarm.draw(this.#dot)
+    this.#sheet.show()
   }
 }
