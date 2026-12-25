@@ -1,0 +1,16 @@
+@layer dotwork {
+  /* A line of their own under the button that starts the game. */
+  .dw-snake-settings {
+    display: flex;
+    flex-wrap: wrap;
+    flex-basis: 100%;
+    gap: 0 16px;
+    align-items: center;
+    min-width: 0;
+  }
+  .dw-snake-settings .dw-snake-speed {
+    flex: 1 1 230px;
+    width: auto;
+    max-width: 240px;
+  }
+}
