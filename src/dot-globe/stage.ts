@@ -23,7 +23,11 @@ const WIRE: Partial<WireOptions> = {
   sparks: 1,
 }
 /** The ball, as a share of the box. Around it is room for the wires and the names. */
-const RADIUS = 0.41
+export const RADIUS = 0.41
+/** Pixels that a wire and its light need on each side. */
+const WIRE_ROOM = 12
+/** How high a wire may go over the ground, so that a long one is not cut at the edge of the box. */
+export const highest = (width: number) => (width / 2 - WIRE_ROOM) / (width * RADIUS) - 1
 /** Pixels between two dots, and how many there are at the most. */
 const GAP = 4.3
 const MOST_DOTS = 15_000
@@ -82,6 +86,7 @@ interface Spot extends Name {
 
 interface Line {
   wire: Wire
+  ends: readonly [Vector, Vector]
   way: readonly Vector[]
   /** Share that is drawn. Below zero it still waits for its turn. */
   grown: number
@@ -244,6 +249,7 @@ export class GlobeStage {
       const old = this.#lines.get(key)
       const line = old ?? {
         wire: new Wire(WIRE),
+        ends: [a.vector, b.vector],
         way: [],
         grown: -i * 0.12,
         shown: '',
@@ -252,7 +258,8 @@ export class GlobeStage {
       }
       // Spread, so the traffic of neighbours does not march in step.
       if (!old) line.wire.phase = (i * 0.618) % 1
-      line.way = arch(a.vector, b.vector)
+      line.ends = [a.vector, b.vector]
+      line.way = this.#over(line)
       const state = `${signal} ${color}`
       if (line.shown !== state) {
         line.shown = state
@@ -277,6 +284,10 @@ export class GlobeStage {
     this.#board.destroy()
   }
 
+  #over({ ends }: Pick<Line, 'ends'>): Vector[] {
+    return arch(...ends, Math.max(0.02, highest(this.#width || 640)))
+  }
+
   #measure(): void {
     for (const spot of this.#spots.values()) {
       spot.width = spot.element?.offsetWidth ?? 0
@@ -289,6 +300,7 @@ export class GlobeStage {
   #fit(width: number): void {
     this.#width = width
     this.#radius = width * RADIUS
+    for (const line of this.#lines.values()) line.way = this.#over(line)
     const wanted = (4 * Math.PI * this.#radius ** 2) / GAP ** 2
     // In steps, so that a window that is made smaller does not start a new world in each frame.
     const count = Math.min(MOST_DOTS, Math.max(1500, Math.round(wanted / 1500) * 1500))

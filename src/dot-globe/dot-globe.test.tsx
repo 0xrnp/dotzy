@@ -9,6 +9,7 @@ import { Dotzy } from '../look/provider'
 import { DotGlobe, type DotGlobePlace, type DotGlobeProps } from '.'
 import { type Name, settle } from './names'
 import { arch, ball, clear, Eye, facing, toVector, type Vector, visible } from './sphere'
+import { highest, RADIUS } from './stage'
 import { shortWay, Turn, turnByHand, turnByKey } from './turn'
 
 const places: DotGlobePlace[] = [
@@ -65,6 +66,29 @@ describe('the way between two places', () => {
     expect(Math.max(...heights)).toBe(heights[28])
     expect(heights.every((high) => high > 0.999 && high < 1.3)).toBe(true)
     expect(way.at(-1)).toEqual(b.map((n) => expect.closeTo(n, 5)))
+  })
+
+  it.each([200, 360, 640])('stays in a box of %i pixels, however long it is', (width) => {
+    const radius = width * RADIUS
+    const pairs: [LatLon, LatLon][] = [
+      [
+        [0, -80],
+        [0, 80],
+      ],
+      [
+        [51, 0],
+        [-33, 151],
+      ],
+      [
+        [0, 0],
+        [0, 180],
+      ],
+    ]
+    for (const [from, to] of pairs)
+      for (const point of arch(at(from), at(to), highest(width)))
+        expect(Math.hypot(...point) * radius).toBeLessThanOrEqual(width / 2 - 10)
+    // Still an arc, and no line on the ground.
+    expect(highest(width)).toBeGreaterThan(0.06)
   })
 
   it('is seen as far as the edge, and again where it comes up behind it', () => {

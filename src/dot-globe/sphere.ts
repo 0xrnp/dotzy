@@ -80,15 +80,18 @@ const SUN: Vector = [-0.47, 0.56, 0.68]
 export const lightOn = (x: number, y: number, z: number) =>
   Math.max(0, x * SUN[0] + y * SUN[1] + z * SUN[2])
 
-/** Points along the way between two places, over the ground, highest in the middle. */
-export function arch(a: Vector, b: Vector, count = 56): Vector[] {
+/**
+ * Points along the way between two places, over the ground, highest in the middle. The longest are
+ * `most` above the ground there.
+ */
+export function arch(a: Vector, b: Vector, most = 0.25, count = 56): Vector[] {
   const dot = Math.min(1, Math.max(-1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))
   const angle = Math.acos(dot)
   if (angle < 1e-4) return []
   // Two places right across from each other have every way between them. It goes over the north.
   const across = Math.sin(angle)
   const over: Vector = Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [0, 0, 1]
-  const lift = 0.05 + 0.2 * Math.min(1, angle / 2)
+  const lift = most * (0.2 + 0.8 * Math.min(1, angle / 2))
   return Array.from({ length: count + 1 }, (_, i): Vector => {
     const t = i / count
     const high = 1 + lift * 4 * t * (1 - t)
