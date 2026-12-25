@@ -41,6 +41,7 @@ export interface EventCalendarProps<E extends CalendarEvent = CalendarEvent>
   label: string
   /** In any order. Times are shown in the time zone of the visitor. */
   events: readonly E[]
+  /** `month` or `week`, when the page keeps it. */
   view?: CalendarView | undefined
   defaultView?: CalendarView | undefined
   onViewChange?: ((view: CalendarView) => void) | undefined
