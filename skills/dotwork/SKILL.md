@@ -95,6 +95,8 @@ Next.js, saved themes and theming: [references/setup.md](references/setup.md).
   high.
 - **Server rendering**: no `window`, time or random number while rendering.
   Functions as props only from `'use client'` files.
+- **Lay out the page yourself.** Header, footer and side bar run to the edge of
+  what holds them.
 - **Import from `dotwork`** only. Icons of the library and its locale hook are not
   exported.
 - **Data shapes** (`items`, `steps`, `frames`) are typed: read the `## Types`

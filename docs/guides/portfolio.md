@@ -51,42 +51,46 @@ export function Portfolio() {
   const saved = useSavedTheme()
   return (
     <Dotwork {...saved.provider}>
-      <SiteHeader name="Asha Rao" links={links} theme={<ThemePicker {...saved.picker} />} />
-      <main id="content" style={{ maxWidth: 840, margin: '0 auto', padding: 16 }}>
-        <Hero
-          name="Asha Rao"
-          tagline="I build small tools that stay up."
-          intro="Web engineer in Pune, mostly maps and timetables."
-          actions={<Button>write to me</Button>}
-        />
-        <section id="work">
-          <h2>Work</h2>
-          <ProjectList projects={projects} />
-        </section>
-        <section>
-          <h2>Experience</h2>
-          <Experience
-            roles={[
-              {
-                title: 'Engineer',
-                org: 'Harbour Labs',
-                start: '2024-03',
-                did: ['Rebuilt the offline sync.'],
-                outcome: 'Half as many support mails.',
-              },
-            ]}
+      <div style={{ maxWidth: 840, margin: '0 auto', padding: '0 16px' }}>
+        <SiteHeader name="Asha Rao" links={links} theme={<ThemePicker {...saved.picker} />} />
+        <main id="content">
+          <Hero
+            name="Asha Rao"
+            tagline="I build small tools that stay up."
+            intro="Web engineer in Pune, mostly maps and timetables."
+            actions={<Button>write to me</Button>}
           />
-        </section>
-        <Activity label="commits" data={days} end="2026-11-30" />
-      </main>
-      <SiteFooter links={[{ label: 'mail', href: 'mailto:asha@example.com' }]}>
-        Asha Rao
-      </SiteFooter>
+          <section id="work">
+            <h2>Work</h2>
+            <ProjectList projects={projects} />
+          </section>
+          <section>
+            <h2>Experience</h2>
+            <Experience
+              roles={[
+                {
+                  title: 'Engineer',
+                  org: 'Harbour Labs',
+                  start: '2024-03',
+                  did: ['Rebuilt the offline sync.'],
+                  outcome: 'Half as many support mails.',
+                },
+              ]}
+            />
+          </section>
+          <Activity label="commits" data={days} end="2026-11-30" />
+        </main>
+        <SiteFooter links={[{ label: 'mail', href: 'mailto:asha@example.com' }]}>
+          Asha Rao
+        </SiteFooter>
+      </div>
     </Dotwork>
   )
 }
 ```
 
+- The library does not lay out your page. Header and footer run to the edge of
+  what holds them, so give the page a column of its own.
 - `SiteHeader` has a link that skips to `#content`, so give your `main` that id,
   or set `contentId`.
 - Search over your pages and posts is `<SiteSearch pages={...} posts={...} />`,

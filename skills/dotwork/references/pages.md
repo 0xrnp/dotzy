@@ -1,7 +1,8 @@
 # Whole pages
 
-Each goes inside the one `<Dotwork>`. Give `main` a `maxWidth`, `margin: '0 auto'`
-and some padding: the library does not lay out your page. Lay out with CSS grid or
+Each goes inside the one `<Dotwork>`. The library does not lay out your page:
+`SiteHeader`, `SiteFooter` and `Sidebar` run to the edge of what holds them, so
+put the whole page in a column with a `maxWidth` and padding. Lay out with CSS grid or
 flex, using `minmax(min(16rem, 100%), 1fr)` columns so that nothing overflows on a
 phone.
 
@@ -14,9 +15,9 @@ const projects: Project[] = [{ title: 'tidewatch', summary: 'Tides offline.', ta
 
 export function Page() {
   return (
-    <>
+    <div style={{ maxWidth: 840, margin: '0 auto', padding: '0 16px' }}>
       <SiteHeader name="Asha Rao" links={[{ label: 'work', href: '#work' }]} />
-      <main id="content" style={{ maxWidth: 840, margin: '0 auto', padding: 16 }}>
+      <main id="content">
         <Hero name="Asha Rao" tagline="Small tools that stay up." actions={<Button>mail</Button>} />
         <section id="work">
           <h2>Work</h2>
@@ -24,7 +25,7 @@ export function Page() {
         </section>
       </main>
       <SiteFooter links={[{ label: 'mail', href: 'mailto:asha@example.com' }]} />
-    </>
+    </div>
   )
 }
 ```
@@ -78,7 +79,10 @@ export function Page() {
 }
 ```
 
-With many sections add `Sidebar` (see `sidebar.md`).
+With many sections add `Sidebar` (see `sidebar.md`): put it and `main` in a flex
+row with padding, give `main` `flex: 1` and `minWidth: 0`, and put
+`SidebarTrigger` in a `div` of its own so that a grid does not stretch it. Keep
+tables to two or three short columns, or look at them on a phone.
 
 ## Settings
 
