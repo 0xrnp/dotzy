@@ -8,13 +8,14 @@ Read `src/button/` before writing a component: it is the pattern to copy.
 - `pnpm agent:verify`: lint, types, docs and tests. Run before you finish.
 - `pnpm check`: the same plus the build.
 - `pnpm dev`: the demo site.
+- `pnpm dev:www`: the docs website in `www/`. `pnpm build:www` writes it to `www/dist`.
 
 ## Layout
 
 - `src/engine/`: drawing, no React. `src/look/`: provider, themes, tokens.
 - `src/<name>/`: one folder per component with `<name>.tsx`, `<name>.css`,
   `<name>.demo.tsx`, `<name>.test.tsx` and `index.ts`.
-- `site/` finds every demo by itself. Never edit it to add a component.
+- `site/` and `www/` find every demo by themselves. Never edit them to add a component.
 - When working in parallel, stay inside your component folders. `src/index.ts`,
   `package.json`, `src/engine/` and `src/look/` belong to the integrator: report
   a needed change instead of making it.

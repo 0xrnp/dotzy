@@ -109,17 +109,26 @@ export const renderLink: RenderLink = (props) => (
   <a {...(isPage(props.href) ? followed(props) : props)} />
 )
 
-export const Link = (props: LinkProps) => renderLink(props)
+export const Link = (props: LinkProps & { [data: `data-${string}`]: string }) => renderLink(props)
 
 const UNDER = { taper: false, swell: 0.6, sag: 5, gap: 6, every: 70 } as const
 
 /** Looks like a button because it is the next step, and is a link because it goes somewhere. */
-export function ButtonLink({ href, children }: { href: string; children: string }) {
+export function ButtonLink({
+  href,
+  quiet = false,
+  children,
+}: {
+  href: string
+  quiet?: boolean
+  children: string
+}) {
   const [near, setNear] = useState(false)
   return (
     <Link
       href={href}
       className="dw-button"
+      data-variant={quiet ? 'quiet' : 'solid'}
       onPointerEnter={() => setNear(true)}
       onPointerLeave={() => setNear(false)}
       onFocus={() => setNear(true)}

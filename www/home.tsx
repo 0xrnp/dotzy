@@ -62,9 +62,9 @@ export function Home() {
         actions={
           <>
             <ButtonLink href="/components">See the components</ButtonLink>
-            <Link href="/guides/install" className="www-link">
+            <ButtonLink href="/guides/install" quiet>
               Install it
-            </Link>
+            </ButtonLink>
           </>
         }
         live={<Failure />}

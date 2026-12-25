@@ -71,7 +71,7 @@ html {
 .www-page > * {
   min-width: 0;
 }
-.www-page h1 {
+.www-page > h1 {
   margin: 0;
   font-size: 32px;
   line-height: 1.2;
@@ -144,7 +144,16 @@ html {
   font-weight: normal;
 }
 
+/* As in the text of the guides. */
+:is(.www-page p, .www-props td:nth-child(2), .www-list) code {
+  padding: 0 4px;
+  background: var(--dw-raised);
+}
+
 /* The first page. */
+.www a.dw-button {
+  text-decoration: none;
+}
 .www-link {
   color: inherit;
   text-underline-offset: 4px;
@@ -164,7 +173,7 @@ html {
 }
 .www-signals {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
   gap: 24px 40px;
   margin: 0;
 }
@@ -181,6 +190,9 @@ html {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 40px;
+}
+.www-guide .dw-article-grid {
+  justify-content: start;
 }
 .www-themes {
   display: grid;
