@@ -50,6 +50,22 @@ describe('Heatmap', () => {
     expect(share('100')).toBe('0.500')
   })
 
+  it('finds its own scale when it is given one that is not a number', () => {
+    render(heatmap({ max: Number.NaN }))
+    expect(share('100')).toBe('1.000')
+    expect(share('25')).toBe('0.500')
+  })
+
+  it('leaves keys with Ctrl, Alt or Cmd to the browser', async () => {
+    render(heatmap())
+    await userEvent.tab()
+    for (const held of ['ctrlKey', 'altKey', 'metaKey']) {
+      // Not prevented, so the browser still gets it.
+      expect(fireEvent.keyDown(slider(), { key: 'ArrowRight', [held]: true })).toBe(true)
+    }
+    expect(reading()).toBe('Mon, 09: 4')
+  })
+
   it('goes to every place with the arrow keys, and stops at the edges', async () => {
     render(heatmap())
     await userEvent.tab()

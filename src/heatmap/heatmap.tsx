@@ -168,7 +168,7 @@ export function Heatmap({
       })
     })
     const found = best as (Spot & { value: number }) | null
-    return { low: least, high: max ?? found?.value ?? 0, most: found }
+    return { low: least, high: finite(max) ?? found?.value ?? 0, most: found }
   }, [values, max])
 
   const empty = most === null || rows.length === 0 || columns.length === 0
