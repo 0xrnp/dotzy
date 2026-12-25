@@ -1,0 +1,80 @@
+@layer dotwork {
+  /* As wide as its name, beside the other controls of a message. */
+  .dw-model-picker[data-tight] {
+    width: auto;
+    max-width: min(260px, 100%);
+  }
+  .dw-model-popup {
+    display: flex;
+    flex-direction: column;
+    width: 420px;
+    max-height: min(480px, var(--available-height));
+  }
+  .dw-model-search {
+    flex: none;
+    width: 100%;
+    min-height: var(--dw-control);
+    padding: 6px 16px;
+    border: 0;
+    outline: none;
+    background: none;
+    color: var(--dw-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+  }
+  .dw-model-search::placeholder {
+    color: var(--dw-quiet);
+  }
+  .dw-model-wire.dw-wire {
+    flex: none;
+    height: 12px;
+    padding-inline: 16px;
+  }
+  .dw-model-list.dw-select-list {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+  .dw-model-group {
+    padding: 10px 12px 2px;
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+  }
+  .dw-model.dw-select-item {
+    align-items: flex-start;
+    padding-block: 7px;
+  }
+  .dw-model-about {
+    display: grid;
+    min-width: 0;
+    font-weight: normal;
+  }
+  .dw-model-name {
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-model-good,
+  .dw-model-facts,
+  .dw-model-why {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+  }
+  .dw-model-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2ch;
+    font-variant-numeric: tabular-nums;
+  }
+  .dw-model-why {
+    color: var(--dw-ink);
+  }
+  .dw-model[data-highlighted] :is(.dw-model-good, .dw-model-facts, .dw-model-why) {
+    color: inherit;
+  }
+  .dw-model-note {
+    flex: none;
+    padding: 8px 16px;
+    border-top: 1px dotted var(--dw-line);
+    color: var(--dw-quiet);
+    font-size: 0.8125em;
+  }
+}
