@@ -20,70 +20,104 @@ export interface Sung {
 const BREATH = 0.07
 /** Shorter is a slip on the way to the next tone. */
 const SHORTEST = 0.085
-/** Keys that a voice may waver. */
-const WAVERS = 0.65
-/** Seconds that it has to be somewhere else before it counts as another tone. */
-const SETTLES = 0.06
+/** What it costs to leave a pitch: as much as this many keys beside it for one reading. */
+const LEAVES = 2.5
+/** Keys beside a pitch that count at the most, because a wrong reading can be anywhere. */
+const FARTHEST = 1.5
+/** Pitches that are tried for each key. */
+const PARTS = 4
+/** Keys between two tones that are taken for one. */
+const SAME = 0.6
 
 const middleOf = (values: number[]): number => {
   const sorted = [...values].sort((a, b) => a - b)
   return sorted[sorted.length >> 1] ?? 0
 }
 
+/**
+ * Which pitch each reading belongs to, when leaving one costs something. A voice that swings around
+ * a tone would have to leave it all the time, and one that goes to the next tone does it once. The
+ * cheapest way through all readings is the tune.
+ */
+function pitchesOf(keys: readonly number[]): number[] {
+  const low = keys.reduce((least, key) => Math.min(least, key), Number.POSITIVE_INFINITY)
+  const high = keys.reduce((most, key) => Math.max(most, key), Number.NEGATIVE_INFINITY)
+  const count = Math.round((high - low) * PARTS) + 1
+  const costs = new Float64Array(count)
+  /** For each reading and pitch, the pitch before it. */
+  const came = keys.map(() => new Int32Array(count))
+  let best = 0
+  keys.forEach((key, i) => {
+    const change = (costs[best] ?? 0) + LEAVES
+    const from = came[i]
+    let next = 0
+    for (let pitch = 0; pitch < count; pitch++) {
+      const stays = costs[pitch] ?? 0
+      const beside = Math.min(FARTHEST, Math.abs(key - low - pitch / PARTS))
+      const cost = Math.min(stays, change) + beside
+      if (from) from[pitch] = stays <= change ? pitch : best
+      costs[pitch] = cost
+      if (cost < (costs[next] ?? 0)) next = pitch
+    }
+    best = next
+  })
+  const pitches: number[] = []
+  let pitch = best
+  for (let i = keys.length - 1; i >= 0; i--) {
+    pitches[i] = low + pitch / PARTS
+    pitch = came[i]?.[pitch] ?? pitch
+  }
+  return pitches
+}
+
 /** Finds the tones in a line that wavers, slides and breaks off. */
 export function findTones(heard: readonly HeardAt[]): Sung[] {
   const tones: Sung[] = []
-  let now: { from: number; to: number; keys: number[]; loud: number; dipped: boolean } | null = null
-  let away: { time: number; key: number }[] = []
+  let run: { time: number; key: number; loud: number }[] = []
   const end = () => {
-    if (now && now.to - now.from >= SHORTEST)
-      tones.push({ from: now.from, to: now.to, key: middleOf(now.keys) })
-    now = null
-    away = []
+    if (run.length > 0) tones.push(...tonesOf(run))
+    run = []
   }
   for (const { time, key, loud } of heard) {
-    if (now && time - now.to > BREATH && away.length === 0) end()
-    if (key === null) continue
-    if (!now) {
-      now = { from: time, to: time, keys: [key], loud, dipped: false }
-      continue
-    }
-    const held: { from: number; to: number; keys: number[]; loud: number; dipped: boolean } = now
-    // "La la" on one tone: it gets much quieter, and then loud again.
-    if (loud < held.loud * 0.42) held.dipped = true
-    const again = held.dipped && loud > held.loud * 0.7
-    held.loud = Math.max(loud, held.loud * 0.995)
-    if (again) {
-      held.to = time
-      end()
-      now = { from: time, to: time, keys: [key], loud, dipped: false }
-      continue
-    }
-    if (Math.abs(key - middleOf(held.keys.slice(-12))) <= WAVERS) {
-      held.keys.push(key)
-      held.to = time
-      away = []
-      continue
-    }
-    away.push({ time, key })
-    const first = away[0]
-    if (!first || time - first.time < SETTLES) continue
-    // A slide goes on and on. Only where it stays does the next tone begin.
-    const spread = Math.abs(key - (away.at(-3)?.key ?? key))
-    const settled = away.filter((one) => Math.abs(one.key - key) <= WAVERS)
-    if (spread > WAVERS / 2) {
-      if (time - first.time > 0.35) {
-        end()
-        now = { from: time, to: time, keys: [key], loud, dipped: false }
-      }
-      continue
-    }
-    const from = settled[0]?.time ?? time
-    end()
-    now = { from, to: time, keys: settled.map((one) => one.key), loud, dipped: false }
+    if (time - (run.at(-1)?.time ?? time) > BREATH) end()
+    if (key !== null) run.push({ time, key, loud })
   }
   end()
   return tones
+}
+
+/** The tones between two breaths. */
+function tonesOf(run: readonly { time: number; key: number; loud: number }[]): Sung[] {
+  const pitches = pitchesOf(run.map(({ key }) => key))
+  const parts: { from: number; to: number; keys: number[]; begins: boolean }[] = []
+  let most = 0
+  let dipped = false
+  run.forEach(({ time, key, loud }, i) => {
+    // "La la" on one tone: it gets much quieter, and then loud again.
+    if (loud < most * 0.42) dipped = true
+    const again = dipped && loud > most * 0.7
+    most = again ? loud : Math.max(loud, most * 0.995)
+    if (again) dipped = false
+    const now = parts.at(-1)
+    if (now && !again && pitches[i] === pitches[i - 1]) {
+      now.keys.push(key)
+      now.to = time
+      return
+    }
+    parts.push({ from: time, to: time, keys: [key], begins: again })
+  })
+  const tones: { from: number; to: number; keys: number[] }[] = []
+  for (const part of parts) {
+    if (part.to - part.from < SHORTEST) continue
+    const before = tones.at(-1)
+    const near = before && Math.abs(middleOf(before.keys) - middleOf(part.keys)) < SAME
+    // One that sinks a little while it is held is still the same.
+    if (before && near && !part.begins && part.from - before.to < BREATH) {
+      before.keys.push(...part.keys)
+      before.to = part.to
+    } else tones.push(part)
+  }
+  return tones.map(({ from, to, keys }) => ({ from, to, key: middleOf(keys) }))
 }
 
 const mod = (value: number, by: number) => ((value % by) + by) % by

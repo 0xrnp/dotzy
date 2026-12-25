@@ -104,6 +104,17 @@ describe('writing it down', () => {
     expect(notes.map(({ note }) => note - first)).toEqual([0, 2, 4, 7])
   })
 
+  it.each([5, 6])('hears one tone where a voice trembles %i times a second', (times) => {
+    const keys = [60, 62, 64, 67, 64, 60]
+    const plain = melody(keys, 0.4)
+    const trembles = (time: number) => {
+      const key = plain(time)
+      return key === null ? null : key + 0.6 * Math.sin(2 * Math.PI * times * time)
+    }
+    const { notes } = writeDown(findTones(hear(sing(2.9, trembles, hum))), board())
+    expect(notes.map(({ note }) => note)).toEqual(keys)
+  })
+
   it('tells two of the same apart when the voice stops between them', () => {
     const twice = (time: number) => (time % 0.4 > 0.28 ? null : 64)
     const { notes } = writeDown(findTones(hear(sing(1.6, twice, hum))), board())
