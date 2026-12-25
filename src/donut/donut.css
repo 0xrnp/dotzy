@@ -1,0 +1,154 @@
+@layer dotwork {
+  .dw-donut {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .dw-donut > figcaption {
+    color: var(--dw-quiet);
+  }
+  .dw-donut-body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 40px;
+    align-items: center;
+    margin-top: 20px;
+    padding-left: 9px;
+  }
+  .dw-donut-ring {
+    position: relative;
+    flex: none;
+    width: min(var(--dw-donut-size), 100%);
+    aspect-ratio: 1;
+  }
+  .dw-donut-canvas {
+    position: absolute;
+    pointer-events: none;
+  }
+  :is(.dw-donut-canvas, .dw-donut-swatch) > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .dw-donut-middle {
+    position: absolute;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+    container-type: inline-size;
+  }
+  /* A long number is written smaller, never cut off. */
+  .dw-donut-sum {
+    font-size: min(1.6em, 100cqi / var(--dw-donut-letters) / 0.64);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--dw-weight-strong);
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .dw-donut-note {
+    display: -webkit-box;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .dw-donut-inspect {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    touch-action: pan-y;
+  }
+  .dw-donut-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    appearance: none;
+    background: none;
+    pointer-events: none;
+  }
+  .dw-donut-input:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 12px;
+  }
+  .dw-donut-input::-webkit-slider-thumb {
+    appearance: none;
+    width: 0;
+    height: 0;
+  }
+  .dw-donut-input::-moz-range-thumb {
+    width: 0;
+    height: 0;
+    border: 0;
+  }
+
+  .dw-donut-list {
+    flex: 1 1 260px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    max-width: 480px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dw-donut-list > li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: 14px;
+    align-items: center;
+    min-height: 36px;
+  }
+  .dw-donut-list > li + li {
+    border-top: 1px solid var(--dw-line);
+  }
+  .dw-donut-list > li > * {
+    transition:
+      color var(--dw-move-settle),
+      opacity var(--dw-move-settle);
+  }
+  /* The others step back, as their arcs do. */
+  .dw-donut-list:has([data-picked]) > li:not([data-picked]) > * {
+    color: var(--dw-quiet);
+  }
+  .dw-donut-swatch {
+    width: 24px;
+    height: 26px;
+  }
+  .dw-donut-list:has([data-picked]) > li:not([data-picked]) > .dw-donut-swatch {
+    opacity: 0.6;
+  }
+  .dw-donut-name {
+    min-width: 0;
+    padding-block: 4px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .dw-donut-word {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+  }
+  [data-signal="failed"] > .dw-donut-name > .dw-donut-word,
+  [data-signal="down"] > .dw-donut-name > .dw-donut-word {
+    color: var(--dw-hot);
+  }
+  [data-signal="strained"] > .dw-donut-name > .dw-donut-word {
+    color: var(--dw-strain);
+  }
+  .dw-donut-value,
+  .dw-donut-share {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    white-space: nowrap;
+  }
+  .dw-donut-share {
+    color: var(--dw-quiet);
+  }
+}
