@@ -206,6 +206,7 @@ export function Activity({
                 key={`${row} ${day}`}
                 className="dw-activity-weekday"
                 style={{ '--dw-row': row, '--dw-day': day } as CSSProperties}
+                suppressHydrationWarning
               >
                 {text}
               </span>
@@ -215,6 +216,7 @@ export function Activity({
                 key={key}
                 className="dw-activity-month"
                 style={{ '--dw-row': row, '--dw-column': column } as CSSProperties}
+                suppressHydrationWarning
               >
                 {text}
               </span>

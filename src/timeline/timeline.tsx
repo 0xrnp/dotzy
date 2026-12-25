@@ -166,7 +166,9 @@ export function Timeline({
               <div className="dw-timeline-title">{item.title}</div>
               <div className="dw-timeline-when">
                 {time ? (
-                  <time dateTime={time.machine}>{format(time.at, time.wholeDay)}</time>
+                  <time dateTime={time.machine} suppressHydrationWarning>
+                    {format(time.at, time.wholeDay)}
+                  </time>
                 ) : null}
                 {word ? <span className="dw-timeline-word">{word}</span> : null}
                 {ahead && !word ? <span>{upcomingLabel}</span> : null}

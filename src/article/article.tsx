@@ -79,10 +79,17 @@ export function Article({
           {summary ? <p className="dw-article-summary">{summary}</p> : null}
           {date || updated || readingTime !== undefined ? (
             <p className="dw-article-meta">
-              {date ? <time dateTime={date}>{write(date)}</time> : null}
+              {date ? (
+                <time dateTime={date} suppressHydrationWarning>
+                  {write(date)}
+                </time>
+              ) : null}
               {updated ? (
                 <span>
-                  {updatedLabel} <time dateTime={updated}>{write(updated)}</time>
+                  {updatedLabel}{' '}
+                  <time dateTime={updated} suppressHydrationWarning>
+                    {write(updated)}
+                  </time>
                 </span>
               ) : null}
               {readingTime === undefined ? null : <span>{readingTimeLabel(readingTime)}</span>}

@@ -107,10 +107,14 @@ export function Experience({
           <li key={`${role.org} ${role.title} ${role.start}`} className="dw-role">
             <div className="dw-role-when">
               <span className="dw-role-dates">
-                <time dateTime={role.start}>{write(role.start)}</time>
+                <time dateTime={role.start} suppressHydrationWarning>
+                  {write(role.start)}
+                </time>
                 {' to '}
                 {role.end ? (
-                  <time dateTime={role.end}>{write(role.end)}</time>
+                  <time dateTime={role.end} suppressHydrationWarning>
+                    {write(role.end)}
+                  </time>
                 ) : (
                   <span>{presentLabel}</span>
                 )}

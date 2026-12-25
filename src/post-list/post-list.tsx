@@ -158,7 +158,11 @@ export function PostList({
           <ul>
             {posts.map((post) => (
               <li key={post.href} className="dw-post">
-                <time className="dw-post-date" dateTime={year === null ? undefined : post.date}>
+                <time
+                  className="dw-post-date"
+                  dateTime={year === null ? undefined : post.date}
+                  suppressHydrationWarning
+                >
                   {write(post.date)}
                 </time>
                 <div className="dw-post-text">
