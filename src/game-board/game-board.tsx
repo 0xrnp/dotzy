@@ -526,8 +526,11 @@ export function GameBoard({
     play.current.pressed = [...play.current.pressed.slice(-7), key]
   }
 
+  /** Returns whether the page kept the key. */
   const press = (key: GameKey, repeat = false) => {
-    if (onPress?.(key) !== true && !repeat) queue(key)
+    const kept = onPress?.(key) === true
+    if (!kept && !repeat) queue(key)
+    return kept
   }
 
   const startByHand = () => {
@@ -546,9 +549,12 @@ export function GameBoard({
     if (event.nativeEvent.isComposing || event.keyCode === 229) return
     const direction = KEYS[event.key] ?? KEYS[event.code]
     if (direction) {
-      event.preventDefault()
       hold(event, direction)
-      press(direction, event.repeat)
+      const kept = press(direction, event.repeat)
+      // A game that is over has no use for it, so it scrolls the page. Not at once, as the
+      // presses of that moment were still meant for the game.
+      const spent = latest.current.over && performance.now() - play.current.overAt >= BREATH
+      if (kept || !spent) event.preventDefault()
       return
     }
     if (event.code === 'KeyP' || event.key === 'p') {

@@ -253,6 +253,16 @@ describe('GameBoard', () => {
     expect(screen.getByRole('button', { name: 'Pause' })).toBeTruthy()
   })
 
+  it('gives the arrows back to the page once a game is over', async () => {
+    const onPress = vi.fn((pressed: GameKey) => pressed === 'left')
+    const { board } = setup({ over: true, onPress })
+    // A press at the moment it ended was still meant for the game.
+    expect(key(board(), 'ArrowDown')).toBe(false)
+    await pass(0.5)
+    expect(key(board(), 'ArrowDown')).toBe(true)
+    expect(key(board(), 'ArrowLeft')).toBe(false)
+  })
+
   it('says that a game was won', () => {
     setup({ over: true, won: true })
     expect(screen.getByRole('status').textContent).toContain('You won')
