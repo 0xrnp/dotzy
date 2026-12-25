@@ -1,4 +1,5 @@
 ---
+
 title: Forms
 description: Fields, checks, server errors, server actions and drafts with Form.
 order: 4
@@ -98,9 +99,7 @@ async function send(values: FormData) {
 export function Invite() {
   return (
     <Form onSubmit={send} onSubmitError={(error) => console.error(error)} submitLabel="invite">
-      {(errors) => (
-        <Field label="email" name="email" type="email" required error={errors.email} />
-      )}
+      {(errors) => <Field label="email" name="email" type="email" required error={errors.email} />}
     </Form>
   )
 }

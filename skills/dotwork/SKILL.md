@@ -1,4 +1,5 @@
 ---
+
 name: dotwork
 description: Build interfaces with Dotwork, the React 19 library of components drawn with dots (the `dotwork` package). Load it when a project depends on `dotwork`, or when asked to build or change a page, dashboard, blog, portfolio, form, diagram, explanation or agent screen with it.
 ---
@@ -47,31 +48,31 @@ Next.js, saved themes and theming: [references/setup.md](references/setup.md).
 
 ## Which component
 
-| Need | Use |
-| --- | --- |
-| do something | `Button` (`run` shows the progress) |
-| destroy something | `ConfirmDialog`, `HoldButton` |
-| on or off, now | `Switch` |
-| agree, or several of a list | `Checkbox`, `CheckboxGroup` |
-| one of 2 to 4 | `SegmentedControl`, `RadioGroup` |
-| one of many | `Select`; `Combobox` to type and filter |
-| text, long text | `Field`, `Field multiline` |
-| number, date, time, code, tags | `NumberField`, `DatePicker`, `TimeField`, `OneTimeCode`, `TagField` |
-| a form | `Form`; `FormSteps` when long |
-| a panel over the page | `Dialog`, `Drawer`, `Popover` |
-| actions behind a button | `Menu`; commands to search: `Command` |
-| a message that stays, or passes | `Callout`; `Toasts` with `useToast` |
-| nothing there, or on its way | `Empty`, `Skeleton` |
-| state of a thing | `Status`; `Badge` for a label |
-| work that ends, or a level | `Progress`, `Meter` |
-| one number, a trend | `Stat`, `Sparkline`, `Chart` |
-| rows | `Table`; `DataTable` for search and pages; `List` |
-| connected parts, jobs, tables | `WireGraph`, `Pipeline`, `SchemaMap`, `Canvas` |
-| explain step by step | `Player` with `ArrayView`, `TreeView`, `Sequence` and others |
-| chat, agent at work, program output | `Conversation` with `PromptInput`, `AgentRun`, `Terminal` |
-| article | `Article`, `Heading`, `CodeBlock`, `Quiz`, `Prose` |
-| personal site | `SiteHeader`, `Hero`, `ProjectList`, `PostList`, `Experience`, `SiteFooter` |
-| sections of an app | `Tabs`, `Sidebar`, `Breadcrumb` |
+| Need                                | Use                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------- |
+| do something                        | `Button` (`run` shows the progress)                                         |
+| destroy something                   | `ConfirmDialog`, `HoldButton`                                               |
+| on or off, now                      | `Switch`                                                                    |
+| agree, or several of a list         | `Checkbox`, `CheckboxGroup`                                                 |
+| one of 2 to 4                       | `SegmentedControl`, `RadioGroup`                                            |
+| one of many                         | `Select`; `Combobox` to type and filter                                     |
+| text, long text                     | `Field`, `Field multiline`                                                  |
+| number, date, time, code, tags      | `NumberField`, `DatePicker`, `TimeField`, `OneTimeCode`, `TagField`         |
+| a form                              | `Form`; `FormSteps` when long                                               |
+| a panel over the page               | `Dialog`, `Drawer`, `Popover`                                               |
+| actions behind a button             | `Menu`; commands to search: `Command`                                       |
+| a message that stays, or passes     | `Callout`; `Toasts` with `useToast`                                         |
+| nothing there, or on its way        | `Empty`, `Skeleton`                                                         |
+| state of a thing                    | `Status`; `Badge` for a label                                               |
+| work that ends, or a level          | `Progress`, `Meter`                                                         |
+| one number, a trend                 | `Stat`, `Sparkline`, `Chart`                                                |
+| rows                                | `Table`; `DataTable` for search and pages; `List`                           |
+| connected parts, jobs, tables       | `WireGraph`, `Pipeline`, `SchemaMap`, `Canvas`                              |
+| explain step by step                | `Player` with `ArrayView`, `TreeView`, `Sequence` and others                |
+| chat, agent at work, program output | `Conversation` with `PromptInput`, `AgentRun`, `Terminal`                   |
+| article                             | `Article`, `Heading`, `CodeBlock`, `Quiz`, `Prose`                          |
+| personal site                       | `SiteHeader`, `Hero`, `ProjectList`, `PostList`, `Experience`, `SiteFooter` |
+| sections of an app                  | `Tabs`, `Sidebar`, `Breadcrumb`                                             |
 
 ## Rules that are often broken
 

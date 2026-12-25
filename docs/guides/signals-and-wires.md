@@ -1,4 +1,5 @@
 ---
+
 title: Signals and wires
 description: What each state means, colours for success, and when things move.
 order: 3
@@ -9,17 +10,17 @@ order: 3
 State is one word everywhere, given as `signal`. The wire shows it, and the
 component also says it in text for screen readers.
 
-| Signal | Means | Looks |
-| --- | --- | --- |
-| `idle` | Nothing is happening | at rest |
-| `lit` | Chosen or focused | lit |
-| `live` | It works, and goes on working | flows |
-| `busy` | Work is happening now | runs |
-| `done` | Finished well | whole and lit |
-| `strained` | It works, but badly: slow, or close to a limit | frays |
-| `failed` | It broke here | broken |
-| `down` | Out because something before it failed | dim |
-| `open` | Not connected, on purpose | a gap |
+| Signal     | Means                                          | Looks         |
+| ---------- | ---------------------------------------------- | ------------- |
+| `idle`     | Nothing is happening                           | at rest       |
+| `lit`      | Chosen or focused                              | lit           |
+| `live`     | It works, and goes on working                  | flows         |
+| `busy`     | Work is happening now                          | runs          |
+| `done`     | Finished well                                  | whole and lit |
+| `strained` | It works, but badly: slow, or close to a limit | frays         |
+| `failed`   | It broke here                                  | broken        |
+| `down`     | Out because something before it failed         | dim           |
+| `open`     | Not connected, on purpose                      | a gap         |
 
 ```tsx
 import { Progress, Status } from 'dotwork'
@@ -88,11 +89,11 @@ export function Link() {
 Only work keeps moving: `live`, `busy`, `strained`, and what stands in for content
 that is loading. `motion` on the provider says how much.
 
-| `motion` | What moves |
-| --- | --- |
-| `lively` (default) | wires that work flow, changes animate |
-| `calm` | changes animate and loading moves, nothing else |
-| `off` | nothing, results appear at once |
+| `motion`           | What moves                                      |
+| ------------------ | ----------------------------------------------- |
+| `lively` (default) | wires that work flow, changes animate           |
+| `calm`             | changes animate and loading moves, nothing else |
+| `off`              | nothing, results appear at once                 |
 
 A visitor who asks their system for less movement always gets `off`. Do not add
 reduced-motion rules of your own. A page where things keep moving should let

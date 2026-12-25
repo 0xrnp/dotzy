@@ -1,4 +1,5 @@
 ---
+
 title: Diagrams and maps
 description: WireGraph, Pipeline, SchemaMap and Canvas, for things that are connected.
 order: 8
@@ -8,12 +9,12 @@ order: 8
 
 Choose by what you have:
 
-| You have | Use |
-| --- | --- |
+| You have                                        | Use         |
+| ----------------------------------------------- | ----------- |
 | parts that need each other, a few dozen at most | `WireGraph` |
-| jobs of a build that need each other | `Pipeline` |
-| database tables and their references | `SchemaMap` |
-| your own boxes, to pan, zoom, move and group | `Canvas` |
+| jobs of a build that need each other            | `Pipeline`  |
+| database tables and their references            | `SchemaMap` |
+| your own boxes, to pan, zoom, move and group    | `Canvas`    |
 
 Each one needs a `label`, which is its name for screen readers. A `Canvas` is as
 wide as its place and 560px high; give it `className` and set another `height`

@@ -1,4 +1,5 @@
 ---
+
 title: A blog
 description: Posts with a list, code, side notes and quizzes.
 order: 5
@@ -100,7 +101,6 @@ import { Prose } from 'dotwork'
 
 export function Rendered({ html }: { html: string }) {
   // Only HTML that you made or cleaned yourself.
-  // biome-ignore lint/security/noDangerouslySetInnerHtml: trusted HTML from your own build
   return <Prose dangerouslySetInnerHTML={{ __html: html }} />
 }
 ```

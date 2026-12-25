@@ -1,4 +1,5 @@
 ---
+
 title: Data and dashboards
 description: A side bar, numbers, charts, tables with search and pages, and loading and failure.
 order: 7
@@ -105,7 +106,14 @@ import { createSidebarHandle, Sidebar, SidebarTrigger } from 'dotwork'
 import type { ReactNode } from 'react'
 
 const menu = createSidebarHandle()
-const groups = [{ items: [{ label: 'overview', href: '/' }, { label: 'jobs', href: '/jobs' }] }]
+const groups = [
+  {
+    items: [
+      { label: 'overview', href: '/' },
+      { label: 'jobs', href: '/jobs' },
+    ],
+  },
+]
 
 export function Frame({ children, path }: { children: ReactNode; path: string }) {
   return (

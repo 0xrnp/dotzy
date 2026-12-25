@@ -1,4 +1,5 @@
 ---
+
 title: Theming
 description: Schemes, light and dark, your own colours and fonts, and the --dw-* variables.
 order: 2
@@ -69,25 +70,25 @@ export function App() {
 }
 ```
 
-| Name | Used for |
-| --- | --- |
-| `ground` | the page |
-| `raised` | what sits above the page |
-| `line` | borders and dividers |
-| `ink`, `quiet`, `faint` | text, secondary text, disabled marks |
-| `accent` | chosen, lit, pressed |
-| `live`, `busy`, `done` | what works, runs and is finished (the accent until set) |
-| `good` | added, or better than before |
-| `strain` | working, but not well |
-| `hot` | failure, never decoration |
-| `keyword`, `string`, `function`, `number`, `type`, `comment` | code |
+| Name                                                         | Used for                                                |
+| ------------------------------------------------------------ | ------------------------------------------------------- |
+| `ground`                                                     | the page                                                |
+| `raised`                                                     | what sits above the page                                |
+| `line`                                                       | borders and dividers                                    |
+| `ink`, `quiet`, `faint`                                      | text, secondary text, disabled marks                    |
+| `accent`                                                     | chosen, lit, pressed                                    |
+| `live`, `busy`, `done`                                       | what works, runs and is finished (the accent until set) |
+| `good`                                                       | added, or better than before                            |
+| `strain`                                                     | working, but not well                                   |
+| `hot`                                                        | failure, never decoration                               |
+| `keyword`, `string`, `function`, `number`, `type`, `comment` | code                                                    |
 
 ## A theme of your own
 
 `theme` also takes any name your CSS defines.
 
 ```css
-[data-dw-theme='paper'] {
+[data-dw-theme="paper"] {
   --dw-ground: light-dark(#fdfaf3, #191714);
   --dw-raised: light-dark(#ffffff, #23201c);
   --dw-line: light-dark(#e4ddcf, #35302a);
@@ -113,8 +114,8 @@ page, and use them in your own styles instead of raw colours.
 
 ```css
 :root {
-  --dw-font: 'JetBrains Mono', ui-monospace, monospace;
-  --dw-font-prose: 'Source Serif 4', Georgia, serif;
+  --dw-font: "JetBrains Mono", ui-monospace, monospace;
+  --dw-font-prose: "Source Serif 4", Georgia, serif;
   --dw-control: 40px;
 }
 ```

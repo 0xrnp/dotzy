@@ -1,4 +1,5 @@
 ---
+
 title: Step by step explanations
 description: Player and the views that draw arrays, trees, graphs, calls and states.
 order: 9
@@ -37,20 +38,20 @@ algorithm.
 
 ## The views
 
-| To show | View |
-| --- | --- |
-| array, stack or queue | `ArrayView` |
-| search tree, heap, trie | `TreeView` |
-| graph searches and shortest paths | `GraphView` |
-| a matrix or a maze | `GridView` |
-| linked list | `LinkedListView` |
-| who says what to whom | `Sequence` |
-| states and events | `StateMachine` |
-| producers, a queue and workers | `QueueView` |
-| cache hits and misses | `CacheView` |
-| hash table | `HashTableView` |
-| stack, heap and pointers | `MemoryView` |
-| call stack, tasks and microtasks | `EventLoopView` |
+| To show                           | View             |
+| --------------------------------- | ---------------- |
+| array, stack or queue             | `ArrayView`      |
+| search tree, heap, trie           | `TreeView`       |
+| graph searches and shortest paths | `GraphView`      |
+| a matrix or a maze                | `GridView`       |
+| linked list                       | `LinkedListView` |
+| who says what to whom             | `Sequence`       |
+| states and events                 | `StateMachine`   |
+| producers, a queue and workers    | `QueueView`      |
+| cache hits and misses             | `CacheView`      |
+| hash table                        | `HashTableView`  |
+| stack, heap and pointers          | `MemoryView`     |
+| call stack, tasks and microtasks  | `EventLoopView`  |
 
 `Sequence` is the one view whose frames build on each other: give only what a
 step adds.
@@ -72,11 +73,7 @@ const frames: SequenceFrame[] = [
 export function LostAnswer() {
   return (
     <Player frames={frames} label="a lost answer">
-      <Sequence
-        actors={[{ id: 'app' }, { id: 'server' }]}
-        frames={frames}
-        label="app and server"
-      />
+      <Sequence actors={[{ id: 'app' }, { id: 'server' }]} frames={frames} label="app and server" />
     </Player>
   )
 }
