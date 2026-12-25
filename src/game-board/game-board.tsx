@@ -580,6 +580,8 @@ export function GameBoard({
     if (Math.max(Math.abs(x), Math.abs(y)) < SWIPE) return
     // From here on, so that one finger can turn again without being lifted.
     state.swipe = { x: event.clientX, y: event.clientY, done: true }
+    // Over a board that does not run, a finger is on its way to scroll the page.
+    if (event.pointerType === 'touch' && !latest.current.running) return
     press(Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : y > 0 ? 'down' : 'up')
   }
 

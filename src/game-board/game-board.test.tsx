@@ -30,6 +30,19 @@ const press = (name: string) => fireEvent.click(screen.getByRole('button', { nam
 const key = (element: Element, key: string, more: object = {}) =>
   fireEvent.keyDown(element, { key, ...more })
 
+type PointerType = 'pointerDown' | 'pointerMove' | 'pointerUp' | 'pointerCancel'
+
+/** The first finger, or the mouse, on the board. The test browser does not say which is first. */
+function point(element: Element, type: PointerType, x: number, y: number, more: object = {}) {
+  const event = createEvent[type](element, { clientX: x, clientY: y, button: 0 })
+  const sent = { isPrimary: true, pointerType: 'touch', ...more }
+  Object.defineProperties(
+    event,
+    Object.fromEntries(Object.entries(sent).map(([name, value]) => [name, { value }])),
+  )
+  fireEvent(element, event)
+}
+
 /** A screen that one can scroll away from. */
 function fakeSight() {
   let see: (isIntersecting: boolean) => void = () => {}
@@ -372,6 +385,23 @@ describe('GameBoard', () => {
     at('pointerUp', 140, 62)
     await pass(0.2)
     expect(pressed()).toEqual(['up', 'right'])
+  })
+
+  it('leaves a finger that moves over a resting board to the page', async () => {
+    vi.spyOn(GameStage.prototype, 'cellAt').mockReturnValue({ column: 2, row: 3 })
+    const { board, pressed, onRunningChange } = setup()
+    point(board(), 'pointerDown', 100, 200)
+    point(board(), 'pointerMove', 100, 100)
+    // Where there is nothing to scroll the release comes all the same, and it is no tap.
+    point(board(), 'pointerUp', 100, 100)
+    expect(onRunningChange).not.toHaveBeenCalled()
+
+    press('Start')
+    point(board(), 'pointerDown', 100, 200)
+    point(board(), 'pointerMove', 100, 100)
+    point(board(), 'pointerUp', 100, 100)
+    await pass(0.4)
+    expect(pressed()).toEqual(['up'])
   })
 
   it('draws with the pointer instead, over every dot that it passes', () => {
