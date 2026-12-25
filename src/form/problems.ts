@@ -19,19 +19,39 @@ const LABEL = '.dw-field-label, legend, label'
 const CAN_FOCUS =
   ':is(input, select, textarea, button, [tabindex]):not([tabindex="-1"], [type="hidden"], [aria-hidden="true"], :disabled)'
 
+/** A `HeldInput`, which knows best where in its field the focus belongs. */
+const HELD = 'input.dw-hidden:not(:disabled)'
+
 const isControl = (element: Element): element is Control =>
   element instanceof HTMLInputElement ||
   element instanceof HTMLSelectElement ||
   element instanceof HTMLTextAreaElement ||
   element instanceof HTMLButtonElement
 
-/** The part of a page that belongs to one field: the nearest that has a label. */
-function boxOf(part: Element, siblings: readonly Control[]): Element {
-  // One of several, such as a radio button, has a label of its own. The question is around it.
-  const one = isControl(part) && siblings.filter(({ name }) => name === part.name).length > 1
-  const group =
-    one && part.name ? part.closest('[role="radiogroup"], [role="group"], fieldset') : null
-  for (let box = group ?? part.parentElement; box; box = box.parentElement) {
+/** Every field of the library has a place for its messages. It is the nearest around that and a control. */
+function fieldsIn(form: HTMLFormElement): Element[] {
+  return [...form.querySelectorAll('.dw-field-messages')].flatMap((messages) => {
+    let box = messages.parentElement
+    while (box && box !== form && !box.querySelector('input, select, textarea, button')) {
+      box = box.parentElement
+    }
+    return box && box !== form ? [box] : []
+  })
+}
+
+/** The part of a page that belongs to one field. */
+function boxOf(part: Element, siblings: readonly Control[], fields: readonly Element[]): Element {
+  const field = fields.find((one) => one.contains(part))
+  if (field) return field
+  if (!isControl(part)) return part
+  // One of several radio buttons has a label of its own. The question is around all of them.
+  if (part.name && /^(?:radio|checkbox)$/.test(part.type)) {
+    const [first = part, second] = siblings.filter(({ name }) => name === part.name)
+    if (second) return part.closest('[role="radiogroup"], [role="group"], fieldset') ?? first
+  }
+  if (part.labels?.length || part.matches('[aria-label], [aria-labelledby]')) return part
+  // Not tied to its label, so what is around both of them.
+  for (let box = part.parentElement; box; box = box.parentElement) {
     if (box instanceof HTMLFormElement) break
     if (box.querySelector(LABEL)) return box
   }
@@ -43,7 +63,7 @@ function labelIn(box: Element, target: Element | null): string {
   const text =
     box.querySelector('.dw-field-label')?.textContent ||
     named.map((id) => document.getElementById(id)?.textContent ?? '').join(' ') ||
-    box.querySelector(LABEL)?.textContent ||
+    (isControl(box) ? box.labels?.[0] : box.querySelector(LABEL))?.textContent ||
     target?.getAttribute('aria-label') ||
     ''
   return text.trim()
@@ -59,15 +79,18 @@ const inPageOrder = ({ target: a }: Problem, { target: b }: Problem) => {
 /** Collects one problem for each field, in the order of the page. */
 function collect(form: HTMLFormElement) {
   const controls = controlsIn(form)
+  const fields = fieldsIn(form)
   const found = new Map<Element, Problem>()
   const elsewhere: Problem[] = []
   const nameIn = (box: Element) =>
     controls.find((control) => control.name && box.contains(control))?.name ?? ''
   const add = (from: Element, message: string) => {
-    const box = boxOf(from, controls)
+    const box = boxOf(from, controls, fields)
     if (found.has(box)) return
     const target =
-      isControl(from) && from.matches(CAN_FOCUS) ? from : box.querySelector<HTMLElement>(CAN_FOCUS)
+      isControl(from) && from.matches(CAN_FOCUS)
+        ? from
+        : (box.querySelector<HTMLElement>(HELD) ?? box.querySelector<HTMLElement>(CAN_FOCUS))
     const label = labelIn(box, target)
     found.set(box, { name: nameIn(box), message, label, target: target ?? undefined })
   }
@@ -80,7 +103,7 @@ function collect(form: HTMLFormElement) {
     }
   }
   const all = () => [...elsewhere, ...[...found.values()].sort(inPageOrder)]
-  return { controls, nameIn, add, addNamed, all }
+  return { controls, fields, nameIn, add, addNamed, all }
 }
 
 /** Messages from elsewhere, with the fields they are about. */
@@ -104,10 +127,10 @@ export function problemsIn(
   form: HTMLFormElement,
   { more = {}, said = {}, part = form }: Known = {},
 ): Problem[] {
-  const { controls, nameIn, add, addNamed, all } = collect(form)
+  const { controls, fields, nameIn, add, addNamed, all } = collect(form)
   for (const note of part.querySelectorAll('.dw-field-error')) {
     const message = note.textContent ?? ''
-    if (message && said[nameIn(boxOf(note, controls))] !== message) add(note, message)
+    if (message && said[nameIn(boxOf(note, controls, fields))] !== message) add(note, message)
   }
   for (const control of controls) {
     if (part.contains(control) && control.willValidate && !control.validity.valid) {

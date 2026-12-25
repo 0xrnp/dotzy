@@ -3,8 +3,12 @@ import userEvent from '@testing-library/user-event'
 import { createPortal } from 'react-dom'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
+import { Calendar } from '../calendar'
+import { DateRangeField } from '../date-range'
 import { Field } from '../field'
+import { RangeSlider } from '../range-slider'
 import { Select } from '../select'
+import { TagField } from '../tag-field'
 import { Form, type FormErrors, type FormProps } from '.'
 
 const email = () => screen.getByRole('textbox', { name: 'email' }) as HTMLInputElement
@@ -281,5 +285,73 @@ describe('Form', () => {
     act(() => email().blur())
     act(() => container.querySelector('form')?.reset())
     for (const handler of Object.values(on)) expect(handler).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([
+    ['dates', 'Dates'],
+    ['tags', 'Tags'],
+    ['budget', 'Budget'],
+  ])('puts an answer about %s beside it, also in a fieldset of the page', async (name, label) => {
+    const days = [new Date(2027, 2, 1), new Date(2027, 2, 3)] as const
+    render(
+      <Form onSubmit={() => ({ [name]: 'Not that.' })}>
+        {(errors) => (
+          <fieldset>
+            <legend>Trip</legend>
+            <Field label="Name" name="who" error={errors.who} />
+            <DateRangeField label="Dates" name="dates" defaultValue={days} error={errors.dates} />
+            <TagField label="Tags" name="tags" defaultValue={['a', 'b']} error={errors.tags} />
+            <RangeSlider label="Budget" name="budget" error={errors.budget} />
+          </fieldset>
+        )}
+      </Form>,
+    )
+    await userEvent.click(button())
+    await waitFor(() => expect(links()).toHaveLength(1))
+    expect(links()[0]?.textContent).toMatch(new RegExp(`^${label}.*: Not that\\.$`))
+    const beside = screen.getByText('Not that.', { selector: '.dw-field-error' })
+    expect(beside.closest('fieldset > *')?.textContent).toContain(label)
+  })
+
+  it('tells fields of the page itself apart by their labels', async () => {
+    render(
+      <Form onSubmit={() => ({ b: 'Taken.', way: 'Closed.' })}>
+        {(errors) => (
+          <div>
+            <label>
+              A <input name="a" />
+            </label>
+            <label htmlFor="b">B</label>
+            <input id="b" name="b" />
+            <i>{errors.a}</i>
+            <b>{errors.b}</b>
+            <fieldset>
+              <legend>Way</legend>
+              <input type="radio" name="way" aria-label="sea" />
+              <input type="radio" name="way" aria-label="land" />
+            </fieldset>
+          </div>
+        )}
+      </Form>,
+    )
+    await userEvent.click(button())
+    await waitFor(() => expect(links()).toHaveLength(2))
+    expect(links().map((link) => link.textContent)).toEqual(['B: Taken.', 'Way: Closed.'])
+    expect(document.querySelector('b')?.textContent).toBe('Taken.')
+    expect(document.querySelector('i')?.textContent).toBe('')
+    await userEvent.click(links()[0] as HTMLElement)
+    expect(document.activeElement?.id).toBe('b')
+  })
+
+  it('leads from an answer to where the value is chosen', async () => {
+    const day = new Date(2027, 2, 10)
+    render(
+      <Form onSubmit={() => ({ stay: 'Full.' })}>
+        {(errors) => <Calendar label="Stay" name="stay" defaultValue={day} error={errors.stay} />}
+      </Form>,
+    )
+    await userEvent.click(button())
+    await userEvent.click(await screen.findByRole('link'))
+    expect(document.activeElement?.getAttribute('aria-label')).toContain('selected')
   })
 })
