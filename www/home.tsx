@@ -77,7 +77,7 @@ export function Home() {
           { label: 'Package', code: 'npm install dotzy', lang: 'sh' },
           {
             label: 'Copy the source',
-            code: 'npx shadcn@latest add https://dots.0xrnp.in/r/button.json',
+            code: 'npx shadcn@latest add https://dotzy.0xrnp.in/r/button.json',
             lang: 'sh',
           },
         ]}

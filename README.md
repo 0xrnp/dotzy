@@ -5,7 +5,7 @@ dotted wire runs under everything you can use and between everything that is
 connected. It flows when things are fine, runs while work is happening, frays
 under strain and breaks on failure.
 
-Website: [dots.0xrnp.in](https://dots.0xrnp.in). Version 0.1.0: the first one, so
+Website: [dotzy.0xrnp.in](https://dotzy.0xrnp.in). Version 0.1.0: the first one, so
 names and props can still change.
 
 ## Install
@@ -47,7 +47,7 @@ With the [shadcn CLI](https://ui.shadcn.com/docs/cli), in a project that has a
 `components.json` (`npx shadcn@latest init` writes one):
 
 ```sh
-npx shadcn@latest add https://dots.0xrnp.in/r/button.json
+npx shadcn@latest add https://dotzy.0xrnp.in/r/button.json
 ```
 
 The component, what it is built from and their styles arrive in
@@ -121,7 +121,7 @@ setting always wins. The drawing engine has no React in it and is available from
 
 ## Docs
 
-- [dots.0xrnp.in](https://dots.0xrnp.in): every component with a live demo.
+- [dotzy.0xrnp.in](https://dotzy.0xrnp.in): every component with a live demo.
 - [docs/start.md](https://github.com/0xrnp/dotzy/blob/main/docs/start.md): the guide.
 - [docs/components.md](https://github.com/0xrnp/dotzy/blob/main/docs/components.md): what there is.
 - [docs/guides](https://github.com/0xrnp/dotzy/tree/main/docs/guides): how to use it well.

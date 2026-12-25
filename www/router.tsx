@@ -222,7 +222,7 @@ export function useRouter(first: View) {
     document.querySelector('meta[name="description"]')?.setAttribute('content', view.note)
     document
       .querySelector('link[rel="canonical"]')
-      ?.setAttribute('href', new URL(view.path, 'https://dots.0xrnp.in').href)
+      ?.setAttribute('href', new URL(view.path, 'https://dotzy.0xrnp.in').href)
     if (!arrive.current) return
     const { y } = arrive.current
     arrive.current = null

@@ -138,7 +138,7 @@ function Install({ folder, components, functions }: ComponentInfo) {
           { label: 'Package', code: `import { ${names} } from 'dotzy'`, lang: 'tsx' },
           {
             label: 'Copy the source',
-            code: `npx shadcn@latest add https://dots.0xrnp.in/r/${folder}.json`,
+            code: `npx shadcn@latest add https://dotzy.0xrnp.in/r/${folder}.json`,
             lang: 'sh',
           },
         ]}

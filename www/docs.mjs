@@ -10,7 +10,7 @@ import { groupOf } from '../site/groups.ts'
 import { OTHER_NAMES } from './names.mjs'
 import { NOT_YET, RELEASED } from './released.ts'
 
-export const ADDRESS = 'https://dots.0xrnp.in'
+export const ADDRESS = 'https://dotzy.0xrnp.in'
 const root = resolve(import.meta.dirname, '..')
 
 /** The provider draws nothing by itself, so its example is written here and not in `src`. */

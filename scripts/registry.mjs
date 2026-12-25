@@ -1,7 +1,7 @@
 // Writes a registry for the shadcn CLI from `src/`, so that one component can be copied into a page
 // instead of installing the package. One item for each folder of `src`, and `registry.json`.
 //
-//   node scripts/registry.mjs [--url https://dots.0xrnp.in/r] [--out dist/r]
+//   node scripts/registry.mjs [--url https://dotzy.0xrnp.in/r] [--out dist/r]
 //
 // Items are copied to `components/dotzy/<folder>/`, the same tree as `src/`, so that the relative
 // imports between folders keep working. What an item needs is read from its imports.
@@ -24,7 +24,7 @@ const root = resolve(import.meta.dirname, '..')
 const src = join(root, 'src')
 
 export const TARGET = '@components/dotzy'
-export const HOME = 'https://dots.0xrnp.in'
+export const HOME = 'https://dotzy.0xrnp.in'
 
 /** Folders that others are built from, so that have no demo to take their words from. */
 const PARTS = {

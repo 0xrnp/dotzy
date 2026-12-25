@@ -122,4 +122,4 @@ export function Page({ save }: { save: (values: FormData) => Promise<void> }) {
 
 A post with contents, code, side notes and a quiz is in the blog guide:
 `node_modules/dotzy/dist/docs/guides/blog.md`, or
-`https://dots.0xrnp.in/docs/guides/blog.md`.
+`https://dotzy.0xrnp.in/docs/guides/blog.md`.

@@ -97,20 +97,20 @@ build command `pnpm build:www`, output directory `www/dist` and the variables
 `NODE_VERSION=24` and `PNPM_VERSION=12.29.0`.
 
 Check the `pages.dev` address that it prints, then add the domain: Workers &
-Pages, the project, Custom domains, Set up a custom domain, `dots.0xrnp.in`. If
+Pages, the project, Custom domains, Set up a custom domain, `dotzy.0xrnp.in`. If
 the DNS of `0xrnp.in` is on Cloudflare, it writes the record itself. If not, add a
-`CNAME` for `dots` to the `pages.dev` address at your DNS host, after the step in
+`CNAME` for `dotzy` to the `pages.dev` address at your DNS host, after the step in
 the dashboard and not before it.
 
 Check:
 
-- <https://dots.0xrnp.in> opens with a valid certificate, and so does a component
+- <https://dotzy.0xrnp.in> opens with a valid certificate, and so does a component
   page opened directly, such as `/components/button`.
 - A wrong address shows the not-found page.
-- <https://dots.0xrnp.in/r/button.json> and <https://dots.0xrnp.in/llms.txt>
+- <https://dotzy.0xrnp.in/r/button.json> and <https://dotzy.0xrnp.in/llms.txt>
   answer.
 - In a fresh project with a `components.json` (`npx shadcn@latest init`),
-  `npx shadcn@latest add https://dots.0xrnp.in/r/canvas.json` adds
+  `npx shadcn@latest add https://dotzy.0xrnp.in/r/canvas.json` adds
   `components/dotzy/` and the project builds.
 - On your phone, in light and in dark.
 

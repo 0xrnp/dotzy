@@ -16,8 +16,8 @@ the look by hand.
 2. Read its page before using it. Props are not guessable.
    - Installed: `node_modules/dotzy/dist/docs/<folder>.md`, all listed in
      `node_modules/dotzy/dist/llms.txt`.
-   - Otherwise: `https://dots.0xrnp.in/llms.txt` and
-     `https://dots.0xrnp.in/docs/<folder>.md`.
+   - Otherwise: `https://dotzy.0xrnp.in/llms.txt` and
+     `https://dotzy.0xrnp.in/docs/<folder>.md`.
 3. For a whole page, start from [references/pages.md](references/pages.md).
 4. Type-check, then look at the page in a browser, wide and narrow.
 
