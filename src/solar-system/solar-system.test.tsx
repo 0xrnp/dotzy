@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderToString } from 'react-dom/server'
@@ -62,6 +63,37 @@ describe('the system', () => {
     }
     expect(arrange([], null)).toEqual([])
     expect(arrange([{ id: 'a', name: 'a', moons: 1e9 }], null)[0]?.moons).toBe(6)
+  })
+
+  it('has colours of its own that are seen on the ground of every theme', () => {
+    const pair = /light-dark\((#\w{6}), (#\w{6})\)/
+    const pairsOf = (file: string, name: RegExp) =>
+      [
+        ...readFileSync(file, 'utf8').matchAll(new RegExp(`${name.source}: ${pair.source}`, 'g')),
+      ].map(([, id = '', light = '', dark = '']) => ({ id, light, dark }))
+    const colors = pairsOf('src/solar-system/solar-system.css', /--dz-solar-(\w+)/)
+    const grounds = pairsOf('src/look/themes.css', /--dz-(ground)/)
+    expect(grounds.length).toBeGreaterThan(5)
+    expect(solarPlanets.map(({ color }) => color)).toEqual([
+      'var(--dz-quiet)',
+      ...colors.map(({ id }) => `var(--dz-solar-${id})`),
+    ])
+    const bright = (hex: string) => {
+      const [r = 0, g = 0, b = 0] = [1, 3, 5].map((i) => {
+        const part = Number.parseInt(hex.slice(i, i + 2), 16) / 255
+        return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4
+      })
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    }
+    const contrast = (a: string, b: string) => {
+      const [x, y] = [bright(a), bright(b)]
+      return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
+    }
+    for (const color of colors)
+      for (const ground of grounds) {
+        expect(contrast(color.light, ground.light)).toBeGreaterThan(3.8)
+        expect(contrast(color.dark, ground.dark)).toBeGreaterThan(3.8)
+      }
   })
 
   it('fits into its box, however it is turned', () => {

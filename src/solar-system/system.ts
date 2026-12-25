@@ -20,7 +20,10 @@ export interface SolarBody {
   content?: ReactNode
 }
 
-/** The eight planets, to use with content or names of your own. */
+/**
+ * The eight planets, to use with content or names of your own. Their colours are in the CSS, because
+ * the colours of a theme are for code: in some of them no tone is sand, and Saturn would be green.
+ */
 export const solarPlanets: readonly SolarBody[] = [
   {
     id: 'mercury',
@@ -28,6 +31,7 @@ export const solarPlanets: readonly SolarBody[] = [
     size: 0.38,
     distance: 0.39,
     days: 88,
+    color: 'var(--dz-quiet)',
     content: 'The smallest planet, and the fastest. Its year takes 88 days.',
   },
   {
@@ -36,7 +40,7 @@ export const solarPlanets: readonly SolarBody[] = [
     size: 0.95,
     distance: 0.72,
     days: 224.7,
-    color: 'series3',
+    color: 'var(--dz-solar-venus)',
     content: 'The hottest planet. It turns so slowly that its day is longer than its year.',
   },
   {
@@ -45,7 +49,7 @@ export const solarPlanets: readonly SolarBody[] = [
     size: 1,
     distance: 1,
     days: 365.25,
-    color: 'series2',
+    color: 'var(--dz-solar-earth)',
     moons: 1,
     content: 'The only one with people on it, as far as we know.',
   },
@@ -55,7 +59,7 @@ export const solarPlanets: readonly SolarBody[] = [
     size: 0.53,
     distance: 1.52,
     days: 687,
-    color: 'series5',
+    color: 'var(--dz-solar-mars)',
     content: 'A day here is only forty minutes longer than at home. A year is almost two of ours.',
   },
   {
@@ -64,7 +68,7 @@ export const solarPlanets: readonly SolarBody[] = [
     size: 11.2,
     distance: 5.2,
     days: 4331,
-    color: 'series5',
+    color: 'var(--dz-solar-jupiter)',
     moons: 4,
     content: 'More than twice as heavy as all the other planets together.',
   },
@@ -74,7 +78,7 @@ export const solarPlanets: readonly SolarBody[] = [
     size: 9.4,
     distance: 9.54,
     days: 10_747,
-    color: 'series3',
+    color: 'var(--dz-solar-saturn)',
     rings: true,
     content: 'Its rings are mostly ice, wide enough for many Earths and only some metres thick.',
   },
@@ -84,7 +88,7 @@ export const solarPlanets: readonly SolarBody[] = [
     size: 4,
     distance: 19.2,
     days: 30_589,
-    color: 'series4',
+    color: 'var(--dz-solar-uranus)',
     content: 'It lies on its side, so each pole has forty years of light and then forty of night.',
   },
   {
@@ -93,7 +97,7 @@ export const solarPlanets: readonly SolarBody[] = [
     size: 3.9,
     distance: 30.1,
     days: 59_800,
-    color: 'series2',
+    color: 'var(--dz-solar-neptune)',
     content: 'So far out that the light of the sun needs four hours to get there.',
   },
 ]
