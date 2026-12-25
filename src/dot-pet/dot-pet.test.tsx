@@ -88,6 +88,11 @@ describe('the drawings', () => {
     expect(ownAnimal(readPictures(getter).drawn)).toBeNull()
   })
 
+  it('says that a picture of a million lines is too large, and does not fail over it', () => {
+    expect(problemOf('#\n'.repeat(1_000_000))).toContain('64')
+    expect(problemOf(`${'\n'.repeat(1_000_000)}#`)).toBe('')
+  })
+
   it('makes every movement from one picture', () => {
     const own = ownAnimal(readPictures('.##.\n#@@#\n####').drawn)
     expect(own?.columns).toBe(4)
@@ -140,6 +145,13 @@ function setup(props: DotPetProps = {}, page: DotzyProps = {}) {
   }
 }
 
+/** What a screen reader hears. */
+const said = () =>
+  screen
+    .getAllByRole('status')
+    .map(({ textContent }) => textContent)
+    .join('')
+
 const point = (clientX: number, clientY: number, type = 'pointermove') =>
   act(() => {
     dispatchEvent(new MouseEvent(type, { clientX, clientY }))
@@ -152,15 +164,15 @@ describe('DotPet', () => {
     await pass(1)
     const button = screen.getByRole('button', { name: 'Stroke Miso' })
     expect(button.parentElement?.className).toBe('dz-dot-pet mine')
-    expect(screen.getByRole('status').textContent).toBe('')
+    expect(said()).toBe('')
     expect(above()).toBe(0)
     fireEvent.click(button)
     await pass(0.4)
     expect(onClick).toHaveBeenCalledOnce()
-    expect(screen.getByRole('status').textContent).toBe('Miso likes that')
+    expect(said()).toBe('Miso likes that')
     expect(above()).toBeGreaterThan(0)
     await pass(4)
-    expect(screen.getByRole('status').textContent).toBe('')
+    expect(said()).toBe('')
     expect(above()).toBe(0)
   })
 
@@ -170,14 +182,14 @@ describe('DotPet', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Stroke the cat' }))
     await pass(0.4)
     expect(above()).toBe(0)
-    expect(screen.getByRole('status').textContent).toBe('')
+    expect(said()).toBe('')
   })
 
   it('says its mood in words, and lets the page choose them', () => {
     const { change } = setup({ mood: 'busy' })
-    expect(screen.getByRole('status').textContent).toBe('The cat is busy')
+    expect(said()).toBe('The cat is busy')
     change({ mood: 'asleep', messages: { asleep: (name) => `${name} schläft` } })
-    expect(screen.getByRole('status').textContent).toBe('the cat schläft')
+    expect(said()).toBe('the cat schläft')
   })
 
   it('is only a picture with decorative', () => {
@@ -186,6 +198,8 @@ describe('DotPet', () => {
     expect(screen.queryByRole('status')).toBeNull()
     expect(container.querySelector('.dz-dot-pet-body')?.getAttribute('aria-hidden')).toBe('true')
     expect(container.querySelector('canvas')).not.toBeNull()
+    // The style sheet lets presses through it.
+    expect(container.querySelector('.dz-dot-pet')?.hasAttribute('data-decorative')).toBe(true)
   })
 
   it('looks with its eyes first, and turns its head after them', async () => {
@@ -361,6 +375,132 @@ describe('DotPet', () => {
       'DotPet: The picture "sit" cannot be used: "!" in line 2, column 2, is not one of the signs . # + o @ _.',
     )
   })
+
+  const walking = ['walk1', 'walk2', 'walk3'].map((name) => pose(CAT, name))
+  /** For how many of the next frames it is on its way. */
+  const steps = async (seen: () => string) => {
+    let count = 0
+    for (let i = 0; i < 20; i++) {
+      await pass(0.05)
+      if (walking.includes(seen())) count++
+    }
+    return count
+  }
+
+  it('sits down when its box gets smaller than its way, or it may not walk any more', async () => {
+    const notices: (() => void)[] = []
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(notice: () => void) {
+          notices.push(notice)
+        }
+        observe() {}
+        disconnect() {}
+      },
+    )
+    const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(600)
+    const { seen, change } = setup({ walks: true })
+    await pass(1)
+    point(600, 122)
+    await pass(1.5)
+    expect(await steps(seen)).toBeGreaterThan(5)
+    width.mockReturnValue(200)
+    for (const notice of notices) notice()
+    await pass(0.5)
+    expect(left()).toBe(100 + 200 - 75)
+    expect(await steps(seen)).toBe(0)
+
+    width.mockReturnValue(600)
+    for (const notice of notices) notice()
+    point(650, 122)
+    await pass(1)
+    expect(await steps(seen)).toBeGreaterThan(5)
+    change({ walks: false })
+    await pass(0.5)
+    expect(left()).toBe(100)
+    expect(await steps(seen)).toBe(0)
+  })
+
+  it('looks ahead when the page gets calm just after the pointer moved', async () => {
+    const { seen, change } = setup()
+    await pass(1)
+    point(900, 122)
+    change({}, { motion: 'calm' })
+    await pass(1)
+    expect(seen()).toBe(pose(CAT, 'sit'))
+    change({}, { motion: 'lively' })
+    await pass(1)
+    point(900, 122)
+    await pass(0.15)
+    change({}, { motion: 'calm' })
+    await pass(1)
+    expect(seen()).toBe(pose(CAT, 'sit'))
+  })
+
+  it('is never larger than its button, and stands in the middle of it', async () => {
+    vi.stubGlobal('devicePixelRatio', 1.25)
+    const { container } = setup()
+    await pass(0.1)
+    const { width, left: from } = container.querySelector('canvas')?.style ?? {}
+    expect(width).toBe('60px')
+    // Nine whole pixels of the screen.
+    expect(from).toBe('7.2px')
+  })
+
+  it('says its mood once, and not again after every stroke', async () => {
+    setup({ mood: 'busy' })
+    const heard: string[] = []
+    const watch = new MutationObserver((changes) => {
+      for (const { target } of changes) {
+        const region = target.parentElement?.closest('[role=status]') ?? target
+        heard.push(region.textContent ?? '')
+      }
+    })
+    watch.observe(document.body, { subtree: true, childList: true, characterData: true })
+    fireEvent.click(screen.getByRole('button'))
+    await pass(4)
+    watch.disconnect()
+    expect(heard).toContain('The cat likes that')
+    expect(heard).not.toContain('The cat is busy')
+  })
+
+  it.each([
+    ['a walk', { walks: true }, () => point(600, 122), 1.2],
+    ['a jump', { walks: true }, () => point(140, 40), 1.4],
+    ['a yawn', { mood: 'asleep' }, () => {}, 1],
+  ] as const)(
+    'takes another kind, size and picture in the middle of %s',
+    async (_, props, begin, wait) => {
+      const { seen, container, change } = setup()
+      await pass(1)
+      change(props)
+      begin()
+      await pass(wait)
+      expect(seen()).not.toBe(pose(CAT, 'sit'))
+      const errors = vi.fn()
+      vi.stubGlobal('reportError', errors)
+      const canvas = () => container.querySelector('canvas')
+      change({ ...props, size: 5 })
+      await pass(0.05)
+      expect(canvas()?.style.width).toBe('125px')
+      change({ ...props, kind: 'frog', size: 4 })
+      await pass(0.3)
+      expect(canvas()?.style.width).toBe('100px')
+      expect(canvas()?.style.height).toBe(`${(FROG.rows + ABOVE) * 4}px`)
+      change({ ...props, picture: '.##.\n#@@#\n####' })
+      await pass(0.3)
+      expect(canvas()?.style.width).toBe('12px')
+      // Four dots in each row at most, and none of the animals before is left.
+      const dots = read(canvas(), 4).slice(ABOVE * 4)
+      expect(dots).toHaveLength(12)
+      expect(errors).not.toHaveBeenCalled()
+      change({ kind: 'cat', mood: undefined, walks: false, picture: undefined })
+      await pass(1)
+      expect(canvas()?.style.transform).toBe('')
+      expect(canvas()?.style.width).toBe('75px')
+    },
+  )
 
   it('leaves nothing running when it is gone', async () => {
     const { unmount } = setup({ walks: true, mood: 'busy' })

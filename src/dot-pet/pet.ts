@@ -41,12 +41,6 @@ const BLINKS_TWICE: Movement = [
   ['sit', 0.1, { eyes: 'line' }],
 ]
 
-/** Pixels between dots, as near to what was asked for as whole pixels of this screen allow. */
-function onScreen(gap: number): number {
-  const density = Math.min(3, devicePixelRatio || 1)
-  return Math.round(gap * density) / density
-}
-
 /** The pose for a mood where nothing moves, and on a server. */
 export const posterOf = (animal: Animal, mood: DotPetMood | undefined): Beat =>
   (mood && animal.movements[mood][0]) || ['sit', 1]
@@ -132,11 +126,11 @@ export class Pet {
     this.#board = new DotBoard(canvas, {
       columns: animal.columns,
       rows: animal.rows + ABOVE,
-      gap: onScreen(gap),
+      gap,
       motion,
       grain: 0,
       onStep: (dt, now) => this.#step(dt, now),
-      onScreen: () => this.#board.update({ gap: onScreen(this.#options.gap) }),
+      onScreen: () => this.#place(),
     })
     this.#coat = this.#board.tone(color)
     this.#accent = this.#board.tone('accent')
@@ -170,7 +164,7 @@ export class Pet {
     this.#board.update({
       columns: animal.columns,
       rows: animal.rows + ABOVE,
-      gap: onScreen(gap),
+      gap,
       motion,
     })
     this.#place(walks !== old.walks)
@@ -182,6 +176,11 @@ export class Pet {
     this.#goesTo = null
     this.#sleeps = mood === 'asleep'
     this.#alone = 0
+    if (this.#paused) {
+      // For the moment when it comes back into sight.
+      this.#beat = posterOf(animal, mood)
+      this.#draw()
+    }
     if (mood === old.mood || motion !== 'lively') this.#live()
     else this.#enter(mood, old.mood)
   }
@@ -293,7 +292,7 @@ export class Pet {
     if (this.#paused) return
     const { animal, mood, motion } = this.#options
     if (motion !== 'lively') {
-      clearTimeout(this.#timer)
+      this.#stop()
       this.#look = { x: 0, y: 0, head: 0 }
       this.#show(posterOf(animal, mood))
     } else if (this.#sleeps) this.#loop(animal.movements.asleep)
@@ -545,7 +544,12 @@ export class Pet {
     // Before the first width there was nowhere to go, so it stands where it begins.
     this.#x = begins || this.#room === 0 ? start : Math.min(this.#x, room)
     this.#room = room
+    // A place that it cannot reach any more would let it tread against the wall for ever.
+    if (this.#goesTo !== null) this.#goesTo = walks ? Math.min(this.#goesTo, room) : this.#x
     const x = this.#whole(this.#x - start)
     this.#body.style.transform = x === 0 ? '' : `translateX(${x}px)`
+    // Whole pixels can leave a little room around the animal, on both sides the same.
+    const drawn = Number.parseFloat(this.#canvas.style.width) || 0
+    this.#canvas.style.left = `${this.#whole((this.#body.offsetWidth - drawn) / 2)}px`
   }
 }

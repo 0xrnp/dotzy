@@ -12,6 +12,9 @@
     width: 100%;
     pointer-events: none;
   }
+  .dz-dot-pet[data-decorative] {
+    pointer-events: none;
+  }
   .dz-dot-pet-body {
     position: relative;
     display: block;
@@ -21,6 +24,8 @@
     color: inherit;
   }
   button.dz-dot-pet-body {
+    min-width: 24px;
+    min-height: 24px;
     cursor: pointer;
     pointer-events: auto;
     touch-action: manipulation;
@@ -34,10 +39,14 @@
   .dz-dot-pet-body > :is(canvas, svg) {
     position: absolute;
     bottom: 0;
-    left: 0;
     display: block;
     fill: none;
     stroke-linecap: round;
     pointer-events: none;
+  }
+  /* The canvas gets its place from the script, in whole pixels of the screen. */
+  .dz-dot-pet-body > svg {
+    left: 50%;
+    translate: -50%;
   }
 }

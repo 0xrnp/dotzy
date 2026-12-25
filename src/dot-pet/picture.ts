@@ -1,3 +1,5 @@
+import { smallest } from '../engine/geometry'
+
 /**
  * What a sign in a picture draws:
  *
@@ -41,10 +43,9 @@ export type Eyes = 'open' | 'half' | 'line' | 'arc' | 'bowl' | 'peek'
 /** The lines of a picture, without the empty ones around it. */
 const linesOf = (text: string) => {
   const lines = text.split(/\r?\n/).map((line) => line.trimEnd())
-  while (lines.length > 0 && !lines[0]) lines.shift()
-  while (lines.length > 0 && !lines.at(-1)) lines.pop()
-  const margin = Math.min(...lines.filter(Boolean).map((line) => line.search(/\S/)))
-  return lines.map((line) => line.slice(margin))
+  const drawn = lines.slice(Math.max(0, lines.findIndex(Boolean)), lines.findLastIndex(Boolean) + 1)
+  const margin = smallest(drawn.filter(Boolean).map((line) => line.search(/\S/)))
+  return drawn.map((line) => line.slice(margin))
 }
 
 /** The most dots along a side of a picture. */

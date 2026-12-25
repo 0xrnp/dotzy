@@ -174,6 +174,7 @@ export function DotPet({
       className={className ? `dz-dot-pet ${className}` : 'dz-dot-pet'}
       data-walks={walks || undefined}
       data-mood={mood}
+      data-decorative={decorative || undefined}
     >
       {decorative ? (
         <span aria-hidden="true" {...rest} {...look}>
@@ -196,7 +197,11 @@ export function DotPet({
             {inside}
           </button>
           <span role="status" className="dz-hidden">
-            {stroked > 0 ? words.stroked(called) : mood ? words[mood](called) : null}
+            {mood ? words[mood](called) : null}
+          </span>
+          {/* On its own, or the mood would be said again after every stroke. */}
+          <span role="status" className="dz-hidden">
+            {stroked > 0 ? words.stroked(called) : null}
           </span>
         </>
       )}
