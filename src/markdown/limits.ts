@@ -8,8 +8,11 @@ import type { MarkdownNode } from './parse'
 
 /** Each sign that finds no partner makes the parser look through all of those before it. */
 const MOST_SIGNS = 500
-/** After a bracket that never closes, each word makes it look back to that bracket. */
-const MOST_WORDS = 3000
+/**
+ * After a bracket that never closes, each word that may be an address makes it look back to that
+ * bracket. The addresses in the words after these are still found, by a search when all is read.
+ */
+const MOST_WORDS = 500
 
 const SIGNS = [...'!*[]_~']
 const LETTERS = [...'+-._0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz']
@@ -17,19 +20,21 @@ const codeOf = (sign: string) => sign.charCodeAt(0)
 const isLetter = (code: number | null) =>
   code !== null && code > 0 && /[a-z]/i.test(String.fromCharCode(code))
 
-/** After so much in one paragraph the rest of it is only what it looks like. */
+/** After so many signs in one paragraph the rest of it is only what it looks like. */
 export function fewerSigns(): Syntax {
-  const seen = new WeakMap<Context, { signs: number; words: number }>()
+  const seen = new WeakMap<Context, { signs: number; words: number; bracket: boolean }>()
   const count = (what: 'signs' | 'words'): Construct => ({
     name: `dotzy-${what}`,
     // The parser asks about a word at its start only.
     previous: (code) => what === 'signs' || !isLetter(code),
     tokenize(effects, ok, nok) {
       return (code) => {
-        const counts = seen.get(this) ?? { signs: 0, words: 0 }
+        const counts = seen.get(this) ?? { signs: 0, words: 0, bracket: false }
         seen.set(this, counts)
-        counts[what] += 1
-        if (counts.signs <= MOST_SIGNS && counts.words <= MOST_WORDS) return nok(code)
+        if (code === codeOf('[') || code === codeOf('!')) counts.bracket = true
+        if (what === 'signs' || counts.bracket) counts[what] += 1
+        if (counts.signs <= MOST_SIGNS && (what === 'signs' || counts.words <= MOST_WORDS))
+          return nok(code)
         effects.enter('data')
         effects.consume(code)
         effects.exit('data')

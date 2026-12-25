@@ -1,7 +1,9 @@
-import type { fromMarkdown } from 'mdast-util-from-markdown'
+import { fromMarkdown } from 'mdast-util-from-markdown'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { Markdown } from '.'
+import { fewerSigns } from './limits'
+import type { Construct } from './math'
 import { Reader } from './parse'
 import { completed } from './pending'
 
@@ -79,10 +81,23 @@ describe('a short text made to be huge or slow', () => {
     expect(drawn('*a_ '.repeat(2000), true)).toContain('*a_ *a_')
   })
 
-  it('reads signs in the first three thousand words of a paragraph', () => {
-    const html = drawn(`*a* [ ${'a '.repeat(4000)} *b*`)
-    expect(html.includes('<em>a</em>')).toBe(true)
-    expect(html.includes('<em>b</em>')).toBe(false)
+  it('does not look back from every word to a bracket that never closes', () => {
+    let looks = 0
+    const looking: Construct = {
+      tokenize: (_effects, _ok, nok) => (code) => {
+        looks += 1
+        return nok(code)
+      },
+    }
+    const words = 'a '.repeat(2000)
+    const read = (text: string) => {
+      looks = 0
+      fromMarkdown(text, { extensions: [{ text: { 97: looking } }, fewerSigns()] })
+      return looks
+    }
+    expect(read(words)).toBe(2000)
+    expect(read(`[ ${words}`)).toBeLessThanOrEqual(500)
+    expect(drawn(`[ ${words} *b* www.a.com`)).toContain('<em>b</em> <a href="http://www.a.com"')
   })
 
   it('does not follow a thousand lists and quotes into each other', () => {
