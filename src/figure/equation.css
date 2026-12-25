@@ -26,6 +26,8 @@
   }
   .dw-equation-math math {
     font-size: inherit;
+    /* Firefox finds a long line too narrow, and breaks it before the last sign. */
+    white-space: nowrap;
   }
   .dw-equation:not([data-numbered]) {
     counter-increment: none;
