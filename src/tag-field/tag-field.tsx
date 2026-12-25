@@ -9,9 +9,9 @@ import {
   useState,
 } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
+import { useReset } from '../field/use-reset'
 import { HeldInput } from '../form/held-input'
 import { useTell } from '../form/tell'
-import { useReset } from '../form/use-reset'
 import { Icon } from '../look/icon'
 import { Wire } from '../wire'
 import { distinct, isList, partsOf, sortOut, typedParts } from './tags'

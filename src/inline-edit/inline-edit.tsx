@@ -12,7 +12,7 @@ import {
 import { Head, joined, Messages, useHeld } from '../field/parts'
 import { HeldInput } from '../form/held-input'
 import { useTell } from '../form/tell'
-import { useReset } from '../form/use-reset'
+import { useReset } from '../field/use-reset'
 import { Icon } from '../look/icon'
 import { Wire } from '../wire'
 import './inline-edit.css'

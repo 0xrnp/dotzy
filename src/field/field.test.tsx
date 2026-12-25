@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Field } from '.'
@@ -98,6 +98,24 @@ describe('Field', () => {
     expect(invalid()).toBe(true)
     await userEvent.click(screen.getByRole('button'))
     expect(input().value).toBe('')
+    expect(invalid()).toBe(false)
+  })
+
+  it('forgets its error with the form it is tied to, unless the page prevents it', async () => {
+    let stays = true
+    render(
+      <>
+        <form id="there" onReset={(event) => stays && event.preventDefault()} />
+        <Field label="name" form="there" check={short} />
+      </>,
+    )
+    const form = document.querySelector('form')
+    await userEvent.type(input(), 'ab')
+    await userEvent.tab()
+    act(() => form?.reset())
+    expect(invalid()).toBe(true)
+    stays = false
+    act(() => form?.reset())
     expect(invalid()).toBe(false)
   })
 

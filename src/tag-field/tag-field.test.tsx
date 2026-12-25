@@ -251,4 +251,21 @@ describe('TagField', () => {
     expect(input().disabled).toBe(true)
     expect(screen.queryByText('No.')).toBeNull()
   })
+
+  it('goes back with a form elsewhere on the page, unless the page prevents it', async () => {
+    let stays = true
+    render(
+      <>
+        <form id="there" onReset={(event) => stays && event.preventDefault()} />
+        <View form="there" name="t" defaultValue={['a']} />
+      </>,
+    )
+    const form = document.querySelector('form') as HTMLFormElement
+    await userEvent.type(input(), 'b{Enter}')
+    act(() => form.reset())
+    expect(tags()).toEqual(['a', 'b'])
+    stays = false
+    act(() => form.reset())
+    expect(tags()).toEqual(['a'])
+  })
 })

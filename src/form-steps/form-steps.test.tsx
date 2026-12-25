@@ -263,4 +263,14 @@ describe('FormSteps', () => {
     expect(screen.queryByRole('heading')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Next' })).toBeNull()
   })
+
+  it('stays at its step when the page prevents a reset', async () => {
+    const { container } = render(
+      <View onSubmit={() => undefined} onReset={(event) => event.preventDefault()} />,
+    )
+    await toTheEnd()
+    act(() => container.querySelector('form')?.reset())
+    expect(title()).toBe('Step 3 of 3: end')
+    expect(asks()).toBe(true)
+  })
 })

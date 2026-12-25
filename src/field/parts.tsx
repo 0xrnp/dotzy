@@ -1,20 +1,16 @@
 /** What the form components share. */
 import { Field } from '@base-ui/react/field'
 import { type ReactNode, useCallback, useId, useState } from 'react'
+import { onReset } from './use-reset'
 import './field.css'
 
 /** A controlled or uncontrolled value. An uncontrolled one goes back to the start on form reset. */
 export function useHeld<T>(value: T | undefined, initial: T) {
   const [first] = useState(initial)
   const [held, setHeld] = useState(first)
-  // A ref for any element inside the form. Base UI controls do not hear a reset themselves.
+  // A ref for the field, with its controls inside. Base UI controls do not hear a reset themselves.
   const ref = useCallback(
-    (node: Element | null) => {
-      const form = node?.closest('form')
-      const reset = () => setHeld(first)
-      form?.addEventListener('reset', reset)
-      return () => form?.removeEventListener('reset', reset)
-    },
+    (node: Element | null) => (node ? onReset(node, () => setHeld(first)) : undefined),
     [first],
   )
   return [value === undefined ? held : value, setHeld, ref] as const

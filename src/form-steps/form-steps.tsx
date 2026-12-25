@@ -3,7 +3,6 @@ import { flushSync } from 'react-dom'
 import { Button } from '../button'
 import type { FormErrors } from '../form/problems'
 import { type FormWork, useForm } from '../form/use-form'
-import { useReset } from '../form/use-reset'
 import { useLive } from '../look/use-live'
 import { type Step, type StepState, Steps } from '../steps'
 import './form-steps.css'
@@ -132,11 +131,6 @@ export function FormSteps({
     },
   )
 
-  useReset(box, () => {
-    setSent(typed.current)
-    go(steps[0]?.id)
-  })
-
   const shown = useRef(id)
   const shownAt = useRef(Number.NEGATIVE_INFINITY)
   const [moved, setMoved] = useState<'on' | 'back'>()
@@ -188,6 +182,12 @@ export function FormSteps({
         formProps.onClickCapture?.(event)
         const isSubmit = event.target instanceof Element && event.target.closest('[type="submit"]')
         if (isSubmit && performance.now() - shownAt.current < DOUBLE_PRESS) event.preventDefault()
+      }}
+      onReset={(event) => {
+        formProps.onReset?.(event)
+        if (event.defaultPrevented || event.target !== event.currentTarget) return
+        setSent(typed.current)
+        go(steps[0]?.id)
       }}
       onSubmit={(event) => {
         formProps.onSubmit?.(event)

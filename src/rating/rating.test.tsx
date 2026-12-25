@@ -148,4 +148,21 @@ describe('Rating', () => {
     await userEvent.click(star(4))
     expect(change).not.toHaveBeenCalled()
   })
+
+  it('goes back with a form elsewhere on the page, unless the page prevents it', async () => {
+    let stays = true
+    render(
+      <>
+        <form id="there" onReset={(event) => stays && event.preventDefault()} />
+        <View form="there" name="stars" defaultValue={2} />
+      </>,
+    )
+    const form = document.querySelector('form') as HTMLFormElement
+    await userEvent.click(star(4))
+    act(() => form.reset())
+    expect(checked()).toEqual(['4 of 5'])
+    stays = false
+    act(() => form.reset())
+    expect(checked()).toEqual(['2 of 5'])
+  })
 })

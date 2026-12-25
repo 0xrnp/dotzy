@@ -1,7 +1,8 @@
 import { Field as BaseField } from '@base-ui/react/field'
-import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ComponentProps, type ReactNode, useRef, useState } from 'react'
 import { Wire } from '../wire'
 import { Head, Messages } from './parts'
+import { useReset } from './use-reset'
 import './field.css'
 
 export interface FieldProps
@@ -54,15 +55,10 @@ export function Field({
   const initial = useRef(defaultValue ?? '')
 
   // A form reset empties the input without a change event.
-  useEffect(() => {
-    const form = root.current?.closest('form')
-    const reset = () => {
-      setTyped(initial.current)
-      setArmed(false)
-    }
-    form?.addEventListener('reset', reset)
-    return () => form?.removeEventListener('reset', reset)
-  }, [])
+  useReset(root, () => {
+    setTyped(initial.current)
+    setArmed(false)
+  })
 
   const message = disabled ? undefined : error || (armed ? check?.(value ?? typed) : undefined)
 
