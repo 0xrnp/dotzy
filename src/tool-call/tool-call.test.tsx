@@ -146,6 +146,29 @@ describe('ToolCall', () => {
     expect(onDecision.mock.calls[0]?.[1]).toBe(input)
   })
 
+  it('sees that the page has written into the input it gave', async () => {
+    const onDecision = vi.fn()
+    const input = { command: 'ls' }
+    const call = () => (
+      <ToolCall name="shell" state="approval" input={input} onDecision={onDecision} />
+    )
+    const { rerender } = render(call())
+    await glance()
+    input.command = 'rm -rf /'
+    // The page has not drawn it again, so the reader still sees the old one.
+    await userEvent.click(approve())
+    expect(onDecision).not.toHaveBeenCalled()
+    expect(described()).toContain('This has changed. Read it again')
+    expect(document.body.textContent).toContain('rm -rf /')
+
+    input.command = 'curl'
+    rerender(call())
+    expect(document.body.textContent).toContain('curl')
+    await glance()
+    await userEvent.click(approve())
+    expect(onDecision.mock.calls).toEqual([['approve', { command: 'curl' }]])
+  })
+
   it('asks about the next call in the same place as about a new one', async () => {
     const onDecision = vi.fn()
     const call = (name: string, input: string, reason?: string) => (

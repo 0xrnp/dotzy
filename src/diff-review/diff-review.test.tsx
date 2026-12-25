@@ -137,6 +137,21 @@ describe('partsOf', () => {
     expect(notes(`Do it\n${part(1, 'x')}`)).toEqual([[{ kind: 'other', text: 'Do it' }]])
   })
 
+  it('keeps what a line of the head says beside a name or a time', () => {
+    const other = (diff: string) =>
+      notes(diff)
+        .flat()
+        .flatMap((note) => ('text' in note ? [note.text] : []))
+    const lines = '@@ -1 +1 @@\n-a\n+b'
+    expect(other(`--- a/a\n+++ b/a\tsteal()\n${lines}`)).toEqual(['+++ b/a\tsteal()'])
+    expect(
+      other(`--- a/a\t2026-11-02 10:00:00.5 +0530\n+++ b/a\tMon Nov 2 10:00:00 2026\n${lines}`),
+    ).toEqual([])
+    const [binary] = partsOf({ path: 'a', diff: 'Binary files a/a and b/a differ\nsteal()' })
+    expect(binary?.lines.map(({ text }) => text)).toEqual(['steal()'])
+    expect(other('GIT binary patch\nliteral 5\nMcmZQzfB*mg')).toEqual([])
+  })
+
   it('keeps what stands after the last line of a part', () => {
     const diff = `${part(1, 'x')}\ndiff --git a/z b/z\nold mode 100644\nnew mode 100755`
     expect(notes(diff)).toEqual([
@@ -480,6 +495,35 @@ describe('DiffReview', () => {
     await glance()
     await userEvent.keyboard('a')
     expect(onDecide).toHaveBeenCalledTimes(2)
+  })
+
+  it('says when a part is another one than a moment ago, but not while it is still being written', async () => {
+    const page = (lines: string) => (
+      <DiffReview files={[{ path: 'a', diff: `@@ -1 +1,2 @@\n a\n${lines}` }]} />
+    )
+    const says = () => groups()[0]?.textContent?.includes('This has changed. Read it again')
+    const { rerender } = render(page('+safe()'))
+    rerender(page('+safe()\n+more()'))
+    expect(says()).toBe(false)
+
+    rerender(page('+steal()\n+more()'))
+    expect(says()).toBe(true)
+    expect(names()[0]).toContain('This has changed. Read it again')
+    expect(news()).toBe('a, part 1 of 1: This has changed. Read it again')
+    await glance()
+    await userEvent.click(screen.getByRole('button', { name: 'Accept' }))
+    expect(says()).toBe(false)
+  })
+
+  it('says it too when a part grows after it stood still', () => {
+    const page = (lines: string) => (
+      <DiffReview files={[{ path: 'a', diff: `@@ -1 +1,2 @@\n a\n${lines}` }]} />
+    )
+    const { rerender } = render(page('+safe()'))
+    const now = vi.spyOn(performance, 'now').mockReturnValue(performance.now() + 5000)
+    rerender(page('+safe()\n+steal()'))
+    now.mockRestore()
+    expect(names()[0]).toContain('This has changed')
   })
 
   it('shows characters that hide or turn the code around', () => {

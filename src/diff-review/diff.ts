@@ -57,8 +57,8 @@ const HUNK = /^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@ ?(.*)$/s
 /** Git writes a name with other letters as bytes in quotes: `"b/\303\251.ts"`. */
 function nameOf(written: string): string {
   const quoted = /^"((?:[^"\\]|\\.)*)"$/.exec(written)?.[1]
-  // Some write the time after it.
-  if (quoted === undefined) return written.replace(/\t.*$/, '')
+  // Some write the time after it. Anything else there is not theirs, and has to be seen.
+  if (quoted === undefined) return written.replace(TIME, '')
   const bytes = quoted.match(/\\[0-7]{3}|\\.|[^\\]+/g)?.flatMap((piece) => {
     if (/^\\[0-7]/.test(piece)) return [Number.parseInt(piece.slice(1), 8)]
     const plain = piece.startsWith('\\') ? (ESCAPES[piece.charAt(1)] ?? piece.charAt(1)) : piece
@@ -66,6 +66,7 @@ function nameOf(written: string): string {
   })
   return new TextDecoder().decode(Uint8Array.from(bytes ?? []))
 }
+const TIME = /\t(\d{4}-\d\d-\d\d[ T\d:.+Z-]*|[A-Z][a-z]{2} [A-Z][a-z]{2} [ \d:]+)?$/
 const ESCAPES: Record<string, string> = { n: '\n', r: '\r', t: '\t' }
 
 /** Whether a name in a diff is that of the file. Git puts `a/` or `b/` before it. */
@@ -92,7 +93,7 @@ class Head {
   readonly #path: string
   #was: string | undefined
   #mode: string | undefined
-  #isBinary = false
+  #hasBytes = false
 
   constructor(file: DiffFile) {
     this.#path = String(file.path)
@@ -160,12 +161,12 @@ class Head {
     }
     const binary = /^Binary files (.+) and (.+) differ$/s.exec(line)?.slice(1)
     if (line === 'GIT binary patch' || binary?.every((name) => this.#isKnown(name))) {
-      this.#isBinary = true
+      if (!binary) this.#hasBytes = true
       return this.#has('binary') || this.#note({ kind: 'binary' })
     }
     // The bytes themselves, as letters that nobody can read.
     return (
-      this.#isBinary &&
+      this.#hasBytes &&
       /^((literal|delta) \d+|[A-Za-z][\w!#$%&()*+;<=>?@^`{|}~-]{5,65})$/.test(line)
     )
   }

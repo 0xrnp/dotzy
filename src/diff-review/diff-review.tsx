@@ -53,6 +53,8 @@ export interface DiffReviewLabels {
   inFolded: (paths: readonly string[]) => string
   accepted: string
   refused: string
+  /** On a part that is another one than the reader saw a moment ago. */
+  changed: string
   /** Of a part without a decision. Only read out. */
   open: string
   saving: string
@@ -97,6 +99,7 @@ const LABELS: DiffReviewLabels = {
   inFolded: (paths) => `Also in folded files: ${paths.join(', ')}`,
   accepted: 'Accepted',
   refused: 'Refused',
+  changed: 'This has changed. Read it again',
   open: 'not decided',
   saving: 'Saving',
   failed: 'Not saved',
@@ -514,6 +517,7 @@ export function DiffReview({
                     words={words}
                     decide={decideOne}
                     enter={enter}
+                    tell={setNews}
                   />
                 ))}
           </section>

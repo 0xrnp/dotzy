@@ -1,4 +1,12 @@
-import { type CSSProperties, type MouseEvent, memo, type PointerEvent, useMemo } from 'react'
+import {
+  type CSSProperties,
+  type MouseEvent,
+  memo,
+  type PointerEvent,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
 import { Button } from '../button'
 import type { Tone } from '../engine/wire'
 import { highlightCode } from '../highlight'
@@ -83,6 +91,27 @@ function aboutOf(part: DiffPart, words: DiffReviewLabels): string[] {
   ].filter((word) => typeof word === 'string')
 }
 
+/** A part that did not change for so long is not being written any more. In milliseconds. */
+const STILL = 2000
+
+/** Whether the part became another one before the eyes of the reader, who may have read the old one. */
+function useChanged(part: DiffPart, isDecided: boolean): boolean {
+  const [seen, setSeen] = useState(() => ({ part, at: performance.now(), isChanged: false }))
+  if (seen.part !== part) {
+    const [before, now] = [textOf(seen.part), textOf(part)]
+    if (before !== now) {
+      const at = performance.now()
+      const isWriting = now.startsWith(before) && at - seen.at < STILL
+      setSeen({ part, at, isChanged: seen.isChanged || !isWriting })
+    } else setSeen({ ...seen, part })
+  } else if (seen.isChanged && isDecided) setSeen({ ...seen, isChanged: false })
+  return seen.isChanged && !isDecided
+}
+
+const textOf = ({ notes, lines }: DiffPart) =>
+  JSON.stringify(notes) +
+  lines.map(({ change, text, cr }) => `\n${change ?? ''} ${text}${cr ? '\r' : ''}`).join('')
+
 const Lines = memo(function Lines({
   part,
   language,
@@ -160,6 +189,8 @@ export interface PartViewProps {
   ) => void
   /** The pointer came to the buttons. */
   enter: (at: string, event: PointerEvent) => void
+  /** Says something to screen readers. */
+  tell: (news: string) => void
 }
 
 export const PartView = memo(function PartView({
@@ -176,12 +207,19 @@ export const PartView = memo(function PartView({
   words,
   decide,
   enter,
+  tell,
 }: PartViewProps) {
   const { decision, saving, failed } = state
   const size = words.size(part.added, part.removed)
   const about = aboutOf(part, words).join(', ')
   const near = exact(part.near)
   const tabIndex = current ? 0 : -1
+  const isChanged = useChanged(part, decision !== undefined || saving) && !disabled
+  const name = words.part(path, place, count)
+  const news = isChanged ? `${name}: ${words.changed}` : null
+  useEffect(() => {
+    if (news) tell(news)
+  }, [news, tell])
   const said = failed ? words.failed : saving ? words.saving : decision ? words[decision] : null
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset is for fields, and has none here
@@ -191,7 +229,7 @@ export const PartView = memo(function PartView({
       data-part={at}
       data-decision={decision ?? undefined}
       tabIndex={tabIndex}
-      aria-label={[words.part(path, place, count), about, size, said ?? words.open]
+      aria-label={[name, about, size, isChanged && words.changed, said ?? words.open]
         .filter(Boolean)
         .join(', ')}
     >
@@ -217,6 +255,7 @@ export const PartView = memo(function PartView({
               {said}
             </Status>
           ) : null}
+          {isChanged ? <span className="dw-review-said">{words.changed}</span> : null}
           {disabled || saving ? null : decision ? (
             <Button
               variant="quiet"

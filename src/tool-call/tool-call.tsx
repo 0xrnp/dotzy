@@ -9,6 +9,7 @@ import {
   useId,
   useLayoutEffect,
   useMemo,
+  useReducer,
   useRef,
   useState,
 } from 'react'
@@ -104,7 +105,10 @@ export interface ToolCallProps
    * `key` of its own, so that the answer to one is never taken for that to the next.
    */
   state: ToolCallState
-  /** What the tool gets: any value, a text that is still streaming in, or an element of your own. */
+  /**
+   * What the tool gets: any value, a text that is still streaming in, or an element of your own.
+   * A change inside an element cannot be seen from here, so give the call another `key` with it.
+   */
   input?: unknown
   /** What the tool gave back: any value, text, or an element of your own such as a `Terminal`. */
   output?: unknown
@@ -174,10 +178,10 @@ export function ToolCall({
   }, [over])
 
   const asks = state === 'approval'
-  const given = useMemo(
-    () => (input === undefined || isValidElement(input) ? undefined : written(input)),
-    [input],
-  )
+  const kept = useMemo(() => (asks ? undefined : writtenOf(input)), [asks, input])
+  // A page can write into the object that it gave, so what is asked about is read each time.
+  const given = asks ? writtenOf(input) : kept
+  const [, drawAgain] = useReducer((n: number) => n + 1, 0)
   // All that someone goes by. When one of these is another, so is the question.
   const about = asks ? JSON.stringify([name, textOf(summary), textOf(reason), given?.text]) : null
   const [question, setQuestion] = useState({ about, count: 0, isChanged: false })
@@ -268,6 +272,11 @@ export function ToolCall({
               unseen={unseen}
               words={words}
               onDecision={onDecision && ((decision) => onDecision(decision, input))}
+              isAsShown={() => {
+                if (writtenOf(input)?.text === given?.text) return true
+                drawAgain()
+                return false
+              }}
               onAnswered={() => setAnswered(question.count)}
               onError={onDecisionError}
             />
@@ -297,6 +306,8 @@ const FEW_CHARACTERS = 1200
 /** Coloured code takes an element for each word, and nobody looks for colours in more than this. */
 const COLOURED = 20_000
 
+const writtenOf = (input: unknown) =>
+  input === undefined || isValidElement(input) ? undefined : written(input)
 const elementOf = (value: unknown): ReactNode => (isValidElement(value) ? value : undefined)
 
 /** Only text can be compared. An element is another one in every render. */
@@ -399,11 +410,13 @@ interface AskProps {
   unseen: readonly string[]
   words: ToolCallLabels
   onDecision: ((decision: ToolCallDecision) => unknown) | undefined
+  /** Whether the input is still the one on the screen. If not, it is drawn again. */
+  isAsShown: () => boolean
   onAnswered: () => void
   onError: ToolCallProps['onDecisionError']
 }
 
-function Ask({ reason, unseen, words, onDecision, onAnswered, onError }: AskProps) {
+function Ask({ reason, unseen, words, onDecision, isAsShown, onAnswered, onError }: AskProps) {
   const unseenId = useId()
   const questions = useQuestions()
   useLayoutEffect(() => questions.show([['', []]]), [questions])
@@ -434,7 +447,7 @@ function Ask({ reason, unseen, words, onDecision, onAnswered, onError }: AskProp
   const answers = {
     'aria-describedby': unseen.length > 0 ? unseenId : undefined,
     onClick: (event: MouseEvent) => {
-      if (!questions.counts('', event)) event.preventDefault()
+      if (!questions.counts('', event) || !isAsShown()) event.preventDefault()
     },
     onKeyDown: (event: KeyboardEvent) => {
       // A button that is held down would be pressed again and again.
