@@ -1,0 +1,179 @@
+import {
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+import { useDotwork } from '../look/provider'
+import { Leads, PAD, scaleFor, widthOf } from './cloud'
+import { beyond, closest, type ScatterPoint } from './points'
+
+export interface Reading {
+  title: string | null
+  rows: readonly { label: string; text: string }[]
+}
+
+interface InspectorProps {
+  points: readonly ScatterPoint[]
+  /** The plot, in pixels. */
+  width: number
+  height: number
+  labelledBy: string
+  only: number | null
+  read: (point: ScatterPoint) => Reading
+  /** The mark of a point's group, for the box with its values. */
+  markOf: (point: ScatterPoint) => ReactNode
+}
+
+/** How far from a point the pointer still finds it, in pixels. A finger is less exact. */
+const NEAR = { mouse: 28, touch: 44 }
+
+/**
+ * Reads one point out. It has its own state, so moving the pointer does not render the chart again.
+ * The keyboard, and what a screen reader says, come from a range input over the points in order.
+ */
+export function Inspector({
+  points,
+  width,
+  height,
+  labelledBy,
+  only,
+  read,
+  markOf,
+}: InspectorProps) {
+  const [picked, setPicked] = useState<number | null>(null)
+  const input = useRef<HTMLInputElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const leads = useRef<Leads | null>(null)
+  const { motion, revision } = useDotwork()
+  const first = useRef(motion)
+
+  const last = points.length - 1
+  const inReach = (i: number) => only === null || points[i]?.group === only
+  const start = points.findIndex((_, i) => inReach(i))
+  const index = picked !== null && picked <= last && inReach(picked) ? picked : null
+  const shown = points[index ?? Math.max(0, start)]
+  const point = index === null ? undefined : shown
+  const x = point?.at[0]
+  const y = point?.at[1]
+
+  useEffect(() => {
+    if (!canvas.current) return
+    const made = new Leads(canvas.current, first.current)
+    leads.current = made
+    return () => {
+      made.destroy()
+      leads.current = null
+    }
+  }, [])
+  useEffect(() => leads.current?.adapt(motion, revision), [motion, revision])
+  useEffect(() => {
+    leads.current?.lead(x === undefined || y === undefined ? null : [x, y])
+  }, [x, y])
+
+  if (!shown) return null
+
+  const find = (event: PointerEvent) => {
+    const box = event.currentTarget.getBoundingClientRect()
+    if (box.width === 0) return
+    const near = event.pointerType === 'touch' ? NEAR.touch : NEAR.mouse
+    const place = [event.clientX - box.left, event.clientY - box.top] as const
+    setPicked(closest(points, place, [box.width, box.height], near, only))
+  }
+  const keys = (event: KeyboardEvent) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return
+    const from = index ?? Math.max(0, start)
+    let next: number | null = null
+    if (event.key === 'ArrowUp') next = beyond(points, from, -1, only)
+    else if (event.key === 'ArrowDown') next = beyond(points, from, 1, only)
+    else if (event.key === 'ArrowLeft')
+      next = points.findLastIndex((_, i) => i < from && inReach(i))
+    else if (event.key === 'ArrowRight') next = points.findIndex((_, i) => i > from && inReach(i))
+    else return
+    event.preventDefault()
+    if (next !== null && next >= 0) setPicked(next)
+  }
+
+  const { title, rows } = read(shown)
+  const words = rows.map(({ label, text }) => `${label} ${text}`).join(', ')
+  return (
+    // A label, because a press anywhere in it is a press on the input.
+    <label
+      className="dw-scatter-inspect"
+      onPointerMove={find}
+      onPointerDown={find}
+      onPointerLeave={() => {
+        if (document.activeElement !== input.current) setPicked(null)
+      }}
+      // A press gives the keyboard this place to go on from. The default would take focus away.
+      onMouseDown={(event) => {
+        event.preventDefault()
+        input.current?.focus({ preventScroll: true })
+      }}
+    >
+      <input
+        ref={input}
+        type="range"
+        className="dw-scatter-input"
+        min={0}
+        max={last}
+        step={1}
+        value={index ?? Math.max(0, start)}
+        aria-labelledby={labelledBy}
+        aria-valuetext={title === null ? words : `${title}: ${words}`}
+        onChange={(event) => {
+          const asked = event.currentTarget.valueAsNumber
+          const next = points.findIndex((_, i) => i >= asked && inReach(i))
+          setPicked(next < 0 ? points.findLastIndex((_, i) => inReach(i)) : next)
+        }}
+        onKeyDown={keys}
+        onFocus={() => setPicked((now) => now ?? Math.max(0, start))}
+        onBlur={() => setPicked(null)}
+      />
+      <span className="dw-scatter-canvas" style={{ inset: -PAD }} aria-hidden="true">
+        <canvas ref={canvas} />
+      </span>
+      {point ? (
+        <span aria-hidden="true">
+          <span
+            className="dw-scatter-spot"
+            style={
+              {
+                left: `${point.at[0] * 100}%`,
+                top: `${point.at[1] * 100}%`,
+                '--dw-scatter-width': `${widthOf(point.reach, scaleFor(points.length, width, height)) + 9}px`,
+              } as CSSProperties
+            }
+          />
+          <span
+            className="dw-scatter-readout"
+            style={{
+              ...(point.at[0] > 0.5
+                ? { right: `${(1 - point.at[0]) * 100}%` }
+                : { left: `${point.at[0] * 100}%` }),
+              ...(point.at[1] > 0.5
+                ? { bottom: `${(1 - point.at[1]) * 100}%` }
+                : { top: `${point.at[1] * 100}%` }),
+            }}
+          >
+            {title === null ? null : (
+              <span className="dw-scatter-title">
+                {markOf(point)}
+                {title}
+              </span>
+            )}
+            {rows.map(({ label, text }) => (
+              <span key={label} className="dw-scatter-row">
+                <span>{label}</span>
+                <span>{text}</span>
+              </span>
+            ))}
+          </span>
+        </span>
+      ) : null}
+    </label>
+  )
+}
