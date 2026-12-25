@@ -1,0 +1,52 @@
+@layer dotwork {
+  .dw-virtual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+  .dw-virtual-list {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    /* The list itself keeps rows in place, and two of us doing it would move them twice. */
+    overflow-anchor: none;
+  }
+  .dw-virtual-row {
+    width: 100%;
+    padding: 8px 4px;
+    overflow-wrap: anywhere;
+  }
+  [data-placed] > .dw-virtual-row {
+    position: absolute;
+    left: 0;
+  }
+  [data-dividers] > .dw-virtual-row:not([data-first]) {
+    border-top: 1px solid var(--dw-line);
+  }
+  /* A strand of dots grows beside the row that was looked for. */
+  .dw-virtual-row::before {
+    position: absolute;
+    inset-block: 4px;
+    inset-inline-start: -2px;
+    width: 4px;
+    background: var(--dw-accent);
+    mask: var(--dw-fill);
+    scale: 1 0;
+    content: "";
+  }
+  .dw-virtual-row[data-found]::before {
+    scale: 1;
+    transition: scale var(--dw-move-pop);
+  }
+  .dw-virtual-row[data-found] {
+    background: var(--dw-raised);
+  }
+  .dw-virtual-empty {
+    margin: 0;
+    padding: 16px 4px;
+    color: var(--dw-quiet);
+  }
+}

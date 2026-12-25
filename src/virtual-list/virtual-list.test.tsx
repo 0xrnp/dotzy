@@ -1,0 +1,340 @@
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { createRef } from 'react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { VirtualList, type VirtualListHandle, type VirtualListProps } from '.'
+import { Heights } from './heights'
+
+interface Line {
+  id: number
+  text: string
+}
+const lines = (from: number, count: number): Line[] =>
+  Array.from({ length: count }, (_, i) => ({ id: from + i, text: `line ${from + i}` }))
+
+/** Rows that have another height than usual. */
+const grown = new Map<string, number>()
+/** Every fifth row is as high as three. */
+const heightOf = (key: string) => grown.get(key) ?? (Number(key) % 5 === 0 ? 90 : 30)
+const observers = new Set<() => void>()
+/** The browser says that something has another size. */
+const resized = () =>
+  act(() => {
+    for (const notify of [...observers]) notify()
+  })
+const VIEW = 300
+
+const list = (props: Partial<VirtualListProps<Line>> = {}) => (
+  <VirtualList
+    label="lines"
+    items={lines(0, 100_000)}
+    itemKey={({ id }) => id}
+    renderItem={({ id, text }) => (
+      <button type="button">{`${text}${id === 7 ? ' seven' : ''}`}</button>
+    )}
+    estimateHeight={30}
+    {...props}
+  />
+)
+const view = () => screen.getByRole('region', { name: 'lines' })
+/** Where a row is on the screen, from the top of the list. */
+const placeOf = (text: string) => {
+  const row = screen.getByRole('button', { name: text }).closest<HTMLElement>('li')
+  return Number.parseFloat(row?.style.top ?? '') - view().scrollTop
+}
+const scroll = (top: number) =>
+  act(() => {
+    view().scrollTop = top
+    fireEvent.scroll(view())
+  })
+/** The reader has stopped, so what waited for that is done. */
+const rest = () => act(() => view().dispatchEvent(new Event('scrollend')))
+
+beforeEach(() => {
+  // The test browser lays nothing out, so rows and the view get their sizes here.
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      constructor(private notify: () => void) {}
+      observe() {
+        observers.add(this.notify)
+      }
+      unobserve() {}
+      disconnect() {
+        observers.delete(this.notify)
+      }
+    },
+  )
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+    const key = this.getAttribute('data-key')
+    return new DOMRect(0, 0, 400, key === null ? VIEW : heightOf(key))
+  })
+  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(VIEW)
+  vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    return Number.parseFloat(this.querySelector('ul')?.style.height ?? '') || 0
+  })
+})
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+  grown.clear()
+})
+
+describe('Heights', () => {
+  const items = lines(0, 1000)
+  const key = ({ id }: Line) => id
+
+  it('knows where each row begins, and which row is at a place', () => {
+    const rows = new Heights<Line>()
+    rows.sync(items, key, 10)
+    expect(rows.total).toBe(10_000)
+    expect(rows.measure('3', 50)).toBe(true)
+    expect(rows.measure('3', 50)).toBe(false)
+    expect(rows.offset(3)).toBe(30)
+    expect(rows.offset(4)).toBe(80)
+    expect(rows.total).toBe(10_040)
+    for (const [place, row] of [
+      [0, 0],
+      [29, 2],
+      [30, 3],
+      [79, 3],
+      [80, 4],
+      [10_039, 999],
+      [99_999, 999],
+      [-5, 0],
+    ] as const) {
+      expect(rows.at(place)).toBe(row)
+    }
+  })
+
+  it('agrees with plain sums, whatever was measured', () => {
+    const rows = new Heights<Line>()
+    rows.sync(items, key, 10)
+    const plain = items.map(() => 10)
+    for (let n = 0; n < 500; n++) {
+      const i = (n * 7919) % 1000
+      plain[i] = 1 + ((n * 31) % 90)
+      rows.measure(String(i), plain[i] ?? 0)
+    }
+    let sum = 0
+    plain.forEach((height, i) => {
+      expect(rows.offset(i)).toBeCloseTo(sum)
+      expect(rows.at(sum + height / 2)).toBe(i)
+      sum += height
+    })
+  })
+
+  it('keeps heights by key when rows come, go and change places', () => {
+    const rows = new Heights<Line>()
+    rows.sync(items.slice(0, 10), key, 10)
+    rows.measure('5', 40)
+    rows.sync([...lines(-3, 3), ...items.slice(0, 10)], key, 10)
+    expect(rows.indexOf('5')).toBe(8)
+    expect(rows.offset(9)).toBe(120)
+    rows.sync(items.slice(0, 5), key, 10)
+    expect(rows.total).toBe(50)
+    rows.sync(items.slice(0, 11), key, 10)
+    expect(rows.total).toBe(140)
+    // The same ends, with another row between them.
+    rows.sync(
+      [items[0], items[5], items[2]].flatMap((line) => line ?? []),
+      key,
+      10,
+    )
+    rows.sync(
+      [items[0], items[1], items[2]].flatMap((line) => line ?? []),
+      key,
+      10,
+    )
+    expect(rows.indexOf('1')).toBe(1)
+    expect(rows.indexOf('5')).toBe(-1)
+  })
+
+  it('gives two rows with one key a place each', () => {
+    const rows = new Heights<Line>()
+    rows.sync(
+      [items[1], items[1]].flatMap((line) => line ?? []),
+      key,
+      10,
+    )
+    expect(new Set(rows.keys).size).toBe(2)
+  })
+})
+
+describe('VirtualList', () => {
+  it('has only the rows in view on the page, and says how many there are', () => {
+    render(list())
+    const rows = within(screen.getByRole('list')).getAllByRole('listitem')
+    expect(rows.length).toBeLessThan(40)
+    expect(rows[2]?.getAttribute('aria-posinset')).toBe('3')
+    expect(rows[2]?.getAttribute('aria-setsize')).toBe('100000')
+  })
+
+  it('puts rows of unequal heights under each other', () => {
+    render(list())
+    expect([0, 1, 2, 5, 6].map((id) => placeOf(`line ${id}`))).toEqual([0, 90, 120, 210, 300])
+  })
+
+  it('makes room when a row grows, and holds what is read when that row is above', () => {
+    render(list({ items: lines(0, 1000) }))
+    grown.set('1', 70)
+    resized()
+    expect(placeOf('line 2')).toBe(160)
+    scroll(200)
+    rest()
+    const before = placeOf('line 6')
+    grown.set('1', 500)
+    resized()
+    expect(placeOf('line 6')).toBe(before)
+  })
+
+  it('goes to any row', () => {
+    const ref = createRef<VirtualListHandle>()
+    render(list({ ref }))
+    act(() => ref.current?.scrollTo(50_002))
+    expect(placeOf('line 50002')).toBe(0)
+    act(() => ref.current?.scrollTo(80_000, 'end'))
+    expect(placeOf('line 80000')).toBe(VIEW - 90)
+    act(() => ref.current?.scrollTo(80_001, 'center'))
+    expect(placeOf('line 80001')).toBe((VIEW - 30) / 2)
+    act(() => ref.current?.scrollTo(80_002, 'nearest'))
+    expect(placeOf('line 80001')).toBe((VIEW - 30) / 2)
+    act(() => ref.current?.scrollTo(9e9, 'end'))
+    expect(placeOf('line 99999')).toBe(VIEW - 30)
+  })
+
+  it('keeps its place when rows are added above, or taken away', () => {
+    const items = lines(0, 1000)
+    const { rerender } = render(list({ items }))
+    scroll(9000)
+    rest()
+    const before = placeOf('line 290')
+    rerender(list({ items: [...lines(-50, 50), ...items] }))
+    expect(placeOf('line 290')).toBe(before)
+    // The row at the edge of the view goes as well, and the next one takes its place.
+    const edge = within(view())
+      .getAllByRole('button')
+      .map((row) => row.textContent ?? '')
+      .findIndex((name) => placeOf(name) >= 0)
+    expect(edge).toBeGreaterThan(0)
+    rerender(list({ items: items.slice(290) }))
+    expect(placeOf('line 290')).toBeLessThan(VIEW)
+    expect(placeOf('line 290')).toBeGreaterThanOrEqual(0)
+  })
+
+  it('shows new rows when it is at the very top', () => {
+    const items = lines(0, 1000)
+    const { rerender } = render(list({ items }))
+    rerender(list({ items: [...lines(-1, 1), ...items] }))
+    expect(placeOf('line -1')).toBe(0)
+  })
+
+  it('does not touch the scroll position while the reader scrolls', () => {
+    render(list({ items: lines(0, 1000) }))
+    scroll(9000)
+    scroll(8700)
+    // The rows above turned out higher than the guess, and yet nothing was scrolled.
+    expect(view().scrollTop).toBe(8700)
+    const [row] = within(view()).getAllByRole('button')
+    const name = row?.textContent ?? ''
+    const before = placeOf(name)
+    rest()
+    expect(placeOf(name)).toBeCloseTo(before)
+    expect(view().scrollTop).not.toBe(8700)
+  })
+
+  it('does not undo a scroll that the browser has not told of yet', () => {
+    render(list({ items: lines(0, 1000) }))
+    scroll(9000)
+    rest()
+    const before = placeOf('line 290')
+    const top = view().scrollTop
+    view().scrollTop = top - 60
+    resized()
+    expect(view().scrollTop).toBe(top - 60)
+    expect(placeOf('line 290')).toBe(before + 60)
+  })
+
+  it('goes to the very first and last row with Home and End', () => {
+    render(list())
+    act(() => view().focus())
+    fireEvent.keyDown(view(), { key: 'End' })
+    expect(placeOf('line 99999')).toBe(VIEW - 30)
+    fireEvent.keyDown(view(), { key: 'Home' })
+    expect(placeOf('line 0')).toBe(0)
+    // These belong to the browser.
+    expect(fireEvent.keyDown(view(), { key: 'End', metaKey: true })).toBe(true)
+  })
+
+  it('keeps the row with the focus, and its neighbours, when it is scrolled away', async () => {
+    render(list())
+    const button = screen.getByRole('button', { name: 'line 3' })
+    act(() => button.focus())
+    scroll(1_000_000)
+    expect(document.activeElement).toBe(button)
+    await userEvent.tab()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'line 4' }))
+    act(() => screen.getByRole('button', { name: 'line 4' }).blur())
+    scroll(1_000_100)
+    expect(screen.queryByRole('button', { name: 'line 3' })).toBeNull()
+  })
+
+  it('takes the focus over when its row is removed', () => {
+    const items = lines(0, 100)
+    const { rerender } = render(list({ items }))
+    act(() => screen.getByRole('button', { name: 'line 3' }).focus())
+    rerender(list({ items: items.filter(({ id }) => id !== 3) }))
+    expect(document.activeElement).toBe(view())
+  })
+
+  it('finds rows that are not on the page', async () => {
+    render(list({ searchBy: ({ text }) => text }))
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Find' }), 'LINE 9000')
+    // 9000 itself, and 90000 to 90009.
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('1 of 11'))
+    expect(placeOf('line 9000')).toBe((VIEW - 90) / 2)
+    await userEvent.keyboard('{Enter}')
+    expect(screen.getByRole('status').textContent).toBe('2 of 11')
+    expect(screen.getByRole('button', { name: 'line 90000' })).toBeTruthy()
+    await userEvent.keyboard('{Shift>}{Enter}{Enter}{/Shift}')
+    expect(screen.getByRole('status').textContent).toBe('11 of 11')
+    await userEvent.type(screen.getByRole('searchbox'), 'x')
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Not found'))
+  })
+
+  it('stays at the end while it follows, until the reader scrolls away', () => {
+    const items = lines(0, 50)
+    const { rerender } = render(list({ items, follow: true }))
+    expect(placeOf('line 49')).toBe(VIEW - 30)
+    rerender(list({ items: lines(0, 80), follow: true }))
+    expect(placeOf('line 79')).toBe(VIEW - 30)
+    resized()
+    scroll(600)
+    rest()
+    const before = view().scrollTop
+    rerender(list({ items: lines(0, 82), follow: true }))
+    expect(view().scrollTop).toBe(before)
+    resized()
+    fireEvent.click(screen.getByRole('button', { name: '2 new rows' }))
+    expect(placeOf('line 81')).toBe(VIEW - 30)
+    expect(document.activeElement).toBe(view())
+  })
+
+  it('can be empty, and shrink to nothing', () => {
+    const { rerender } = render(list({ items: lines(0, 30) }))
+    scroll(500)
+    rerender(list({ items: [], emptyText: 'no lines' }))
+    expect(screen.getByText('no lines')).toBeTruthy()
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0)
+  })
+
+  it('gives handlers of the page to its own box', () => {
+    const onFocus = vi.fn()
+    render(list({ onFocus, id: 'mine', className: 'own' }))
+    act(() => screen.getByRole('button', { name: 'line 1' }).focus())
+    expect(onFocus).toHaveBeenCalledTimes(1)
+    expect(document.querySelector('#mine')?.className).toBe('dw-virtual own')
+  })
+})

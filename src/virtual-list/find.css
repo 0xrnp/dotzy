@@ -1,0 +1,65 @@
+@layer dotwork {
+  .dw-find {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: end;
+    margin-bottom: 10px;
+  }
+  .dw-find > .dw-field {
+    flex: 1 1 150px;
+    max-width: 320px;
+  }
+  /* A search has no messages to leave room for. */
+  .dw-find .dw-field-messages {
+    display: none;
+  }
+  .dw-find > .dw-toggle {
+    flex: none;
+    white-space: nowrap;
+    margin-bottom: 14px;
+    margin-inline-start: 12px;
+  }
+  .dw-find-count {
+    min-width: 7ch;
+    margin: 0 8px 22px;
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+  .dw-find-moves {
+    display: flex;
+    flex: none;
+    gap: 4px;
+  }
+  .dw-find-moves > button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--dw-radius);
+    background: none;
+    color: var(--dw-ink);
+    cursor: pointer;
+  }
+  .dw-find-moves > button:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: -2px;
+  }
+  .dw-find-moves > button[aria-disabled] {
+    color: var(--dw-faint);
+    cursor: default;
+  }
+  .dw-find-moves > button:hover:not([aria-disabled]) {
+    background: var(--dw-line);
+  }
+  ::highlight(dw-found) {
+    background-color: var(--dw-accent);
+    color: var(--dw-ground);
+  }
+}
