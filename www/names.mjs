@@ -65,6 +65,7 @@ export const OTHER_NAMES = {
   radar: ['spider chart', 'web chart', 'star plot'],
   'radio-group': ['radio button', 'options'],
   rating: ['stars', 'review'],
+  sankey: ['flow diagram', 'flow chart', 'alluvial'],
   'scroll-area': ['scrollbar'],
   select: ['dropdown', 'picker', 'listbox'],
   separator: ['divider', 'rule', 'hr'],

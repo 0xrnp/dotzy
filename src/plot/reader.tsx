@@ -15,6 +15,8 @@ export interface ReaderProps {
   count: number
   index: number | null
   onRead: (index: number | null) => void
+  /** Told as well when the keyboard moved it, to bring it into view. */
+  onStep?: ((index: number) => void) | undefined
   /** Said for one of them. */
   textOf: (index: number) => string
   /** Which of them is at a place, given in pixels from the top left corner. `null` between them. */
@@ -38,6 +40,7 @@ export function Reader({
   count,
   index,
   onRead,
+  onStep,
   textOf,
   find,
   first = 0,
@@ -95,7 +98,11 @@ export function Reader({
         value={shown}
         aria-labelledby={labelledBy}
         aria-valuetext={textOf(shown)}
-        onChange={(event) => onRead(event.currentTarget.valueAsNumber)}
+        onChange={(event) => {
+          const next = event.currentTarget.valueAsNumber
+          onRead(next)
+          onStep?.(next)
+        }}
         onFocus={() => {
           if (index === null) onRead(shown)
         }}

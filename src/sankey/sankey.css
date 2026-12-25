@@ -1,0 +1,69 @@
+@layer dotzy {
+  /* Room for light and the focus ring, which a box that scrolls would cut off. */
+  .dz-sankey-view {
+    margin: 4px -10px 0;
+    padding: 12px 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .dz-sankey-sheet {
+    position: relative;
+    direction: ltr;
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+  }
+  .dz-sankey-canvas {
+    position: absolute;
+    pointer-events: none;
+  }
+  .dz-sankey-canvas > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* A value without room beside the name goes to a second line, which is not seen. */
+  .dz-sankey-name {
+    position: absolute;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1ch;
+    align-content: start;
+    overflow: hidden;
+    line-height: 22px;
+    white-space: nowrap;
+    transition:
+      top var(--dz-move-reflow),
+      left var(--dz-move-reflow),
+      color var(--dz-move-settle);
+  }
+  .dz-sankey-label {
+    max-width: 100%;
+    padding-inline-end: 2px;
+    overflow: hidden;
+    background: var(--dz-ground);
+    text-overflow: ellipsis;
+    unicode-bidi: plaintext;
+  }
+  .dz-sankey-value {
+    flex: none;
+    background: var(--dz-ground);
+    color: var(--dz-quiet);
+  }
+  .dz-sankey-name[data-last] {
+    right: 0;
+    justify-content: flex-end;
+  }
+  .dz-sankey-name[data-back] {
+    color: var(--dz-quiet);
+  }
+  .dz-sankey-readout {
+    width: max-content;
+  }
+  .dz-sankey-sheet > .dz-plot-reader > .dz-plot-input:focus-visible {
+    outline-offset: 4px;
+  }
+  .dz-sankey-hidden {
+    margin: 4px 0 0;
+    color: var(--dz-quiet);
+  }
+}
