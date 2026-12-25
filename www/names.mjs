@@ -19,6 +19,7 @@ export const OTHER_NAMES = {
   'confirm-dialog': ['alert dialog', 'are you sure', 'modal'],
   'context-menu': ['right click'],
   conversation: ['chat', 'messages', 'ai'],
+  'count-up': ['number ticker', 'animated counter', 'odometer', 'number flow'],
   'data-table': ['data grid', 'spreadsheet', 'filter', 'sort'],
   'date-picker': ['calendar', 'date input'],
   'date-range': ['period', 'from to'],

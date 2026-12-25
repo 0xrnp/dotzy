@@ -1,0 +1,82 @@
+@layer dotzy {
+  .dz-count {
+    --dz-count-line: 1.3em;
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    line-height: var(--dz-count-line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: bottom;
+  }
+  /* Numbers run left to right in every script. A very long one scrolls, never wraps. */
+  .dz-count-shown {
+    display: flex;
+    direction: ltr;
+    max-width: 100%;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    white-space: pre;
+  }
+  /* A one column grid can open from nothing without a fixed width. */
+  .dz-count-place {
+    display: grid;
+    flex: none;
+    grid-template-columns: 1fr;
+    height: var(--dz-count-line);
+    overflow: hidden;
+  }
+  .dz-count-place > * {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .dz-count-place[data-gone] {
+    grid-template-columns: 0fr;
+    opacity: 0;
+  }
+  .dz-count[data-changed] .dz-count-place {
+    transition:
+      grid-template-columns var(--dz-move-reflow),
+      opacity var(--dz-move-reflow);
+    @starting-style {
+      grid-template-columns: 0fr;
+      opacity: 0;
+    }
+  }
+  /* Drawn by the style sheet, so that nobody copies, finds or reads ten digits for one. */
+  .dz-count-sign::before {
+    content: attr(data-sign);
+  }
+  .dz-count-strip::before {
+    display: block;
+    text-align: center;
+    white-space: pre;
+    content: attr(data-digits);
+  }
+  .dz-count-strip {
+    /* The last ten are the digits themselves. Those of the whole turns are above them. */
+    height: calc(var(--dz-count-line) * 10);
+    margin-top: calc(var(--dz-count-line) * -10 * var(--dz-count-turns));
+    overflow: visible;
+    transform: translateY(calc(var(--dz-count-line) * -1 * var(--dz-count-digit)));
+    transition: transform var(--dz-move-reflow) calc(var(--dz-move-beat) * var(--dz-count-rank));
+  }
+  .dz-count[data-phase="counting"] .dz-count-strip {
+    animation: dz-count-up var(--dz-count-time) cubic-bezier(0.2, 0.7, 0.15, 1) backwards;
+  }
+  .dz-count[data-phase="waiting"] .dz-count-strip {
+    transform: translateY(calc(var(--dz-count-line) * 10 * var(--dz-count-turns)));
+    transition: none;
+  }
+  @keyframes dz-count-up {
+    from {
+      transform: translateY(calc(var(--dz-count-line) * 10 * var(--dz-count-turns)));
+    }
+  }
+  /* On paper, and for those who asked for less movement, the number is simply there. */
+  @media print, (prefers-reduced-motion: reduce) {
+    .dz-count[data-phase] .dz-count-strip {
+      transform: translateY(calc(var(--dz-count-line) * -1 * var(--dz-count-digit)));
+      animation: none;
+    }
+  }
+}

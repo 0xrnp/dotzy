@@ -47,4 +47,10 @@ describe('Stat', () => {
     expect(screen.getByRole('term').textContent).toBe('orders')
     expect(screen.getAllByRole('definition').map(read)).toEqual(['42', 'up 3 today'])
   })
+
+  it('counts when it is asked to, and is read the same', () => {
+    const { container } = render(<Stat count label="orders" value={42} />)
+    expect(container.querySelector('.dz-count.dz-stat-value')).not.toBeNull()
+    expect(screen.getAllByRole('definition').map(read)).toEqual(['42'])
+  })
 })
