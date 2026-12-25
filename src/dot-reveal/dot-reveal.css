@@ -1,0 +1,36 @@
+@layer dotzy {
+  .dz-dot-reveal {
+    position: relative;
+    min-width: 0;
+  }
+  .dz-dot-reveal-content {
+    transition: opacity var(--dz-move-burst);
+  }
+  /* Without scripts nobody would ever show it, so there it is never hidden. */
+  @media (scripting: enabled) {
+    .dz-dot-reveal[data-state="waiting"] > .dz-dot-reveal-content {
+      opacity: 0;
+    }
+  }
+  @media print {
+    .dz-dot-reveal[data-state] > .dz-dot-reveal-content {
+      opacity: 1;
+    }
+  }
+  /* The dots are its beginning, so it does not fade as well. */
+  .dz-dot-reveal:not([data-state="shown"]) > .dz-dot-reveal-content,
+  [data-dz-motion="lively"] .dz-dot-reveal > .dz-dot-reveal-content {
+    transition: none;
+  }
+  .dz-dot-reveal-dots {
+    position: absolute;
+    inset: 0;
+    contain: strict;
+    pointer-events: none;
+  }
+  .dz-dot-reveal-dots > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
