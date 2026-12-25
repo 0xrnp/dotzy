@@ -1,5 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import { Dotzy } from '../look/provider'
 import { BarChart, type BarChartProps } from '.'
 import { readBars } from './bars'
 
@@ -58,6 +60,49 @@ describe('BarChart', () => {
     expect(said()).toBe('Jan: website 30, shop 10, together 40')
     rerender(chart({ kind: 'share' }))
     expect(said()).toBe('Jan: website 30 (75%), shop 10 (25%), in all 40')
+  })
+
+  it('leaves out a limit that is no number', () => {
+    render(
+      chart({
+        thresholds: [
+          { value: Number.NaN, label: 'broken' },
+          { value: 20, label: 'goal' },
+        ],
+      }),
+    )
+    expect(screen.queryByText(/broken/)).toBeNull()
+    expect(screen.getByText(/goal/)).toBeTruthy()
+  })
+
+  it('takes two series and two limits with one name', () => {
+    const problems = vi.spyOn(console, 'error')
+    const twice = { key: 'web', label: 'website' } as const
+    const limit = { value: 5, label: 'goal' }
+    render(chart({ series: [twice, twice], thresholds: [limit, limit] }))
+    expect(problems).not.toHaveBeenCalled()
+    problems.mockRestore()
+  })
+
+  it('draws 200 rows at most: the last days, or the first names', () => {
+    const days = Array.from({ length: 20_000 }, (_, i) => ({ month: i, web: i, shop: 1 }))
+    const { container, rerender } = render(chart({ data: days as never }))
+    expect(container.querySelectorAll('.dz-bars-row')).toHaveLength(200)
+    expect(screen.getByText('19,800 more are not drawn.')).toBeTruthy()
+    act(() => screen.getByRole('slider').focus())
+    expect(said()).toMatch(/^19800:/)
+    const names = days.map((row) => ({ ...row, month: `n${row.month}` }))
+    rerender(chart({ data: names as never }))
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '0' } })
+    expect(said()).toMatch(/^n0:/)
+  })
+
+  it('can be stopped while bars are live', async () => {
+    const live = [{ key: 'web', label: 'website', signal: 'live' }] as const
+    const { container } = render(<Dotzy motion="lively">{chart({ series: live })}</Dotzy>)
+    await userEvent.click(screen.getByRole('button', { name: 'Pause' }))
+    expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy()
+    expect(container.querySelector('.dz-bars-body')?.hasAttribute('data-paused')).toBe(true)
   })
 
   it('has the same in a table', async () => {

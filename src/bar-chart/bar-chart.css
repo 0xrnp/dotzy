@@ -210,6 +210,10 @@
   .dz-bars-body[data-across] .dz-plot-input {
     outline-offset: 2px;
   }
+  .dz-bars-note {
+    margin: 4px 0 0;
+    color: var(--dz-quiet);
+  }
   .dz-bars-readout {
     margin: 6px 10px;
     font-size: 1.05em;
@@ -239,6 +243,9 @@
     > :is([data-signal="live"], [data-signal="busy"]) {
     --dz-bars-way: 270deg;
     animation-direction: reverse;
+  }
+  .dz-bars-body[data-paused] .dz-bars-bar > :is([data-signal="live"], [data-signal="busy"]) {
+    animation-play-state: paused;
   }
   :is([data-dz-motion="off"], [data-dz-motion="calm"]) .dz-bars-body .dz-bars-bar > [data-look] {
     background: currentColor;

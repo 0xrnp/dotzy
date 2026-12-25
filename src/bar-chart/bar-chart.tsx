@@ -5,17 +5,19 @@ import {
   type ReactNode,
   useId,
   useMemo,
+  useState,
 } from 'react'
 import { type ChartSeries, type ChartThreshold, xTicks } from '../chart/model'
 import { type ChartX, decimals } from '../chart/scale'
 import { useLater, useWidth } from '../chart/use-plot'
 import { useLocale } from '../look/locale'
+import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import { PlotData, PlotFigure } from '../plot/figure'
 import { Legend, LegendItem, SeriesName, type SignalLabels, wordOf } from '../plot/legend'
 import { PlotMark } from '../plot/mark'
 import { usePicked } from '../plot/picked'
-import { shareWriter, shortWriter, uniqueKeys, writer } from '../plot/read'
+import { numberOf, shareWriter, shortWriter, uniqueKeys, writer } from '../plot/read'
 import { Reader, Readout } from '../plot/reader'
 import { type BarChartKind, type BarModel, type BarRow, readBars } from './bars'
 import './bar-chart.css'
@@ -24,7 +26,10 @@ export interface BarChartProps<Row extends object>
   extends Omit<ComponentPropsWithoutRef<'figure'>, 'children'> {
   /** Names the chart. Say what is measured, and in what. */
   label: ReactNode
-  /** One object for each group or stack. Suits up to about 200. */
+  /**
+   * One object for each group or stack. 200 are drawn at most: the last ones along `x` when it is
+   * numbers or dates, and otherwise the first.
+   */
   data: readonly Row[]
   /** The field that names a group or stack: text, numbers or dates. */
   x: Extract<keyof NoInfer<Row>, string>
@@ -53,6 +58,11 @@ export interface BarChartProps<Row extends object>
   emptyText?: ReactNode
   /** Said for a missing value. */
   missingText?: string | undefined
+  /** Under the picture, when there are more rows than are drawn. */
+  hiddenText?: ((count: string) => string) | undefined
+  /** Name the button that stops live bars and lets them go on. */
+  pauseLabel?: string | undefined
+  playLabel?: string | undefined
   /** Names the sum of a stack. */
   totalLabel?: string | undefined
   /** Heading of the names in the table for assistive technology. The field's name if left out. */
@@ -267,6 +277,9 @@ export function BarChart<Row extends object>({
   loadingText = 'Loading',
   emptyText = 'Nothing to show',
   missingText = 'no value',
+  hiddenText = (count) => `${count} more are not drawn.`,
+  pauseLabel = 'Pause',
+  playLabel = 'Play',
   totalLabel = 'in all',
   xLabel = x,
   signalLabels,
@@ -275,6 +288,8 @@ export function BarChart<Row extends object>({
   const id = useId()
   const live = useLive()
   const locale = useLocale()
+  const { motion } = useDotzy()
+  const [paused, setPaused] = useState(false)
   const [plot, width] = useWidth<HTMLDivElement>()
 
   // These lists are usually written inline, so they are compared by what is in them.
@@ -282,7 +297,10 @@ export function BarChart<Row extends object>({
   const limitsKey = JSON.stringify(kind === 'share' ? [] : (thresholds ?? []))
   const { model, series, limits } = useMemo(() => {
     const all = JSON.parse(seriesKey) as ChartSeries[]
-    const lines = JSON.parse(limitsKey) as ChartThreshold[]
+    // What is no number has become `null` on the way.
+    const lines = (JSON.parse(limitsKey) as ChartThreshold[]).filter(
+      ({ value }) => numberOf(value) !== null,
+    )
     const read = readBars(data, x, all, lines, kind, locale)
     const keys = uniqueKeys(all.map(({ key }) => key))
     return {
@@ -338,6 +356,11 @@ export function BarChart<Row extends object>({
     () => (horizontal ? [] : xTicks(model.names, 'bar', width, formatX)),
     [horizontal, model, width, formatX],
   )
+  const limitKeys = uniqueKeys(limits.map((limit) => `${limit.label} ${limit.value}`))
+  const moves =
+    !model.empty &&
+    motion === 'lively' &&
+    series.some(({ signal }) => signal === 'live' || signal === 'busy')
   const named = series.length > 1 || series.some(({ signal }) => wordOf(signal))
   const place = (value: number): CSSProperties =>
     horizontal
@@ -357,6 +380,11 @@ export function BarChart<Row extends object>({
       loading={loading}
       loadingText={loadingText}
       emptyText={emptyText}
+      turn={
+        live && moves
+          ? { paused, label: paused ? playLabel : pauseLabel, onPress: () => setPaused(!paused) }
+          : null
+      }
     >
       {named ? (
         <Legend>
@@ -370,6 +398,7 @@ export function BarChart<Row extends object>({
       <div
         className="dz-bars-body"
         data-across={horizontal || undefined}
+        data-paused={(moves && paused) || undefined}
         data-totals={(sums && !horizontal) || undefined}
         style={{ '--dz-bars-after': `${after}px` } as CSSProperties}
       >
@@ -396,9 +425,9 @@ export function BarChart<Row extends object>({
             />
           ))}
           <Bars model={model} series={series} horizontal={horizontal} totals={sums} />
-          {limits.map((limit) => (
+          {limits.map((limit, i) => (
             <div
-              key={`${limit.label} ${limit.value}`}
+              key={limitKeys[i]}
               className="dz-bars-limit"
               data-signal={limit.signal}
               style={place(limit.value)}
@@ -437,6 +466,9 @@ export function BarChart<Row extends object>({
               ))}
         </div>
       </div>
+      {model.hidden > 0 ? (
+        <p className="dz-bars-note">{hiddenText(writer(locale)(model.hidden))}</p>
+      ) : null}
       <PlotData>
         {tableModel && !tableModel.empty ? (
           <Data
