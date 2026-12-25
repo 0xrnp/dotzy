@@ -1,0 +1,20 @@
+@layer dotzy {
+  /* As large as the box around it, whose corner is where the wires are measured from. */
+  .dz-wire-beam {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .dz-wire-beam canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+    width: 1px;
+    height: 1px;
+  }
+  /* One draws for all the others in the same box. */
+  .dz-wire-beam[data-host] canvas {
+    display: block;
+  }
+}
