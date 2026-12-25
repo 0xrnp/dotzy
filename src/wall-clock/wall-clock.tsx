@@ -78,8 +78,8 @@ const Back = memo(function Back({ dial, around }: { dial: Dial; around: Case | n
   )
 })
 
-/** Seconds of one nod, and to come out and go in again. The nods themselves are in the CSS. */
-const NOD = 0.9
+/** Seconds of one nod, down and up in the CSS, and to come out and go in again. */
+const NOD = 1.2
 const WAY = 0.7
 
 /** How often the bird strikes now, and 0 while it is at home. */
@@ -117,7 +117,7 @@ function Cuckoo({ strikes }: { strikes: number }) {
       <g className="dz-wall-clock-perch" style={{ transformOrigin: `0 ${feet}px` }}>
         <g
           className="dz-wall-clock-nod"
-          style={{ transformOrigin: `0 ${feet}px`, animationIterationCount: strikes || 1 }}
+          style={{ transformOrigin: `0 ${feet}px`, animationIterationCount: strikes * 2 || 1 }}
         >
           <g className="dz-wall-clock-room">
             <Paths of={room} />

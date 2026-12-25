@@ -46,7 +46,7 @@
     transform: translateY(7px) scale(1.25);
   }
   [data-out] .dz-wall-clock-nod {
-    animation: dz-wall-clock-nod 0.9s 0.35s ease-in-out;
+    animation: dz-wall-clock-nod var(--dz-move-burst) alternate;
   }
   .dz-wall-clock-call {
     position: absolute;
@@ -85,12 +85,10 @@
       transform: rotate(-8deg);
     }
   }
+  /* Down, and in the next round up again. */
   @keyframes dz-wall-clock-nod {
-    35% {
+    to {
       transform: rotate(17deg);
-    }
-    60% {
-      transform: rotate(-4deg);
     }
   }
 }

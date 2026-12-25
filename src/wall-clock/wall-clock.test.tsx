@@ -95,7 +95,8 @@ describe('the cuckoo', () => {
     expect(isOut()).toBe(false)
     wait(1000)
     expect(isOut()).toBe(true)
-    expect(nods()).toBe('3')
+    // Three times down, and up again.
+    expect(nods()).toBe('6')
     wait(6000)
     expect(isOut()).toBe(false)
   })
