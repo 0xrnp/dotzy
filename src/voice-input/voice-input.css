@@ -1,0 +1,76 @@
+@layer dotwork {
+  .dw-voice {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    max-width: 320px;
+    min-width: 0;
+  }
+  .dw-voice-button {
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 6px 0 0;
+    border: 0;
+    border-radius: var(--dw-radius);
+    background: none;
+    color: var(--dw-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+    font-weight: var(--dw-weight-strong);
+    text-align: start;
+    cursor: pointer;
+  }
+  .dw-voice-button:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 4px;
+  }
+  .dw-voice-button[aria-disabled] {
+    color: var(--dw-quiet);
+    cursor: progress;
+  }
+  .dw-voice-button:disabled {
+    color: var(--dw-quiet);
+    cursor: not-allowed;
+  }
+  .dw-voice-button:active:not([aria-disabled], :disabled) {
+    translate: 0 1px;
+  }
+  .dw-voice-words {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .dw-voice-time {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+    font-weight: normal;
+  }
+  /* As high as its dots from the start, so that nothing moves when they come. */
+  .dw-voice-wire {
+    display: block;
+    height: 40px;
+    overflow: hidden;
+  }
+  .dw-voice-wire > canvas {
+    display: block;
+  }
+  .dw-voice-button:dir(rtl) > .dw-voice-wire {
+    transform: scaleX(-1);
+  }
+  .dw-voice-button:disabled > .dw-voice-wire {
+    opacity: 0.5;
+  }
+  .dw-voice-said {
+    min-height: 1.55em;
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+  }
+  .dw-voice[data-state="refused"] > .dw-voice-said {
+    color: var(--dw-hot);
+  }
+}
