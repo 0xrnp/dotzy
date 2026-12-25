@@ -1,0 +1,86 @@
+@layer dotwork {
+  .dw-form-steps-list {
+    margin-bottom: 8px;
+  }
+  /* A step to go back to. */
+  .dw-form-steps-go {
+    display: inline;
+    padding: 0;
+    border: 0;
+    border-radius: var(--dw-radius);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .dw-form-steps-go:hover {
+    text-decoration-thickness: 2px;
+  }
+  .dw-form-steps-go:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 2px;
+  }
+  .dw-form-steps-parts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .dw-form-steps-part {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    min-width: 0;
+  }
+  .dw-form-steps-title {
+    margin: 0;
+    font-size: 1.25em;
+    font-weight: var(--dw-weight-strong);
+    line-height: 1.3;
+    outline: none;
+    overflow-wrap: anywhere;
+  }
+  .dw-form-steps-description {
+    margin: 0 0 6px;
+    color: var(--dw-quiet);
+    overflow-wrap: anywhere;
+  }
+  :is(.dw-form-steps-part, .dw-form-steps-send)[hidden] {
+    display: none;
+  }
+
+  .dw-form-steps-part[data-moved] {
+    animation: dw-form-steps-in var(--dw-move-settle);
+  }
+  .dw-form-steps-part[data-moved="on"] {
+    --dw-from: 12px;
+  }
+  .dw-form-steps-part[data-moved="back"] {
+    --dw-from: -12px;
+  }
+  .dw-form-steps-part:dir(rtl) {
+    --dw-way: -1;
+  }
+  @keyframes dw-form-steps-in {
+    from {
+      opacity: 0;
+      translate: calc(var(--dw-from) * var(--dw-way, 1));
+    }
+  }
+
+  /* Without scripts it is one long form. */
+  @media (scripting: none) {
+    .dw-form-steps-part[hidden] {
+      display: grid;
+    }
+    .dw-form-steps-send[hidden] {
+      display: block;
+    }
+    .dw-form-steps :is(.dw-form-steps-list, .dw-form-steps-next) {
+      display: none;
+    }
+  }
+}
