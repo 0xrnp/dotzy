@@ -298,6 +298,47 @@ describe('while it streams', () => {
     expect(words(everything, { streaming: true, renderMath })).toBe(whole)
   })
 
+  it('leads nowhere while an address still grows, whatever stands around it', () => {
+    for (const [open, close] of [
+      ['', ''],
+      ['**', '**'],
+      ['*a ~~', '~~*'],
+      ['- _', '_'],
+      ['| a |\n| - |\n| **', '** |'],
+      ['"', '"'],
+    ]) {
+      const address = 'https://bank.example.evil.test/a?b=c.'
+      const text = `${open}${address}`
+      for (let i = 1; i <= text.length; i++)
+        expect(html(text.slice(0, i), { streaming: true }), text.slice(0, i)).not.toContain('<a')
+      const after = html(`${text}${close} b`, { streaming: true })
+      expect(after, text).toContain('href="https://bank.example.evil.test/a?b=c"')
+    }
+  })
+
+  it.each([
+    'Way | Time\n-- | --\nslow | `2`\nfast | 1\n\nend',
+    'above\n\na|b|\n:-:|---|\nc|d|\n',
+    '| a | b |\n| - | - |\n| `c\\|d` | e\\|f |\n| g | h |\n',
+    'one\\\ntwo\\\r\nthree',
+    '- one\\\n  two',
+  ])('never shows a sign that turns out to be none: %j', (text) => {
+    const whole = words(text)
+    for (let i = 1; i <= text.length; i++) {
+      const now = words(text.slice(0, i), { streaming: true })
+      expect(whole.startsWith(now), `${JSON.stringify(text.slice(0, i))} shows ${now}`).toBe(true)
+    }
+    expect(words(text, { streaming: true })).toBe(whole)
+  })
+
+  it('shows a line with a pipe that is no table', () => {
+    const text = 'It takes a string | number, and gives back'
+    expect(words(`${text}\na`, { streaming: true })).toBe(`${text} a`)
+    expect(words(text, { streaming: false })).toBe(text)
+    const long = `${'word '.repeat(20)}a | b`
+    expect(words(long, { streaming: true })).toBe(long)
+  })
+
   it.each([
     ['a **b', 'a <strong>b</strong>'],
     ['a **b *c', 'a <strong>b <em>c</em></strong>'],

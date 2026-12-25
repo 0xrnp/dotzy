@@ -73,7 +73,9 @@ export function held(
   const own = shown.slice(start)
   if (leaf.type === 'definition') return own.includes('\n') ? shown : shown.slice(0, start)
   const isOver =
-    leaf.type === 'paragraph' ? /\n[ \t>]*\n/.test(own) : /\n/.test(own) || /\|[ \t]*$/.test(own)
+    leaf.type === 'paragraph'
+      ? /\n[ \t>]*\n/.test(own)
+      : /\n/.test(own) || /(?:^|[^\\])\|[ \t]*$/.test(own)
   if (isOver || !['paragraph', 'heading', 'tableCell'].includes(leaf.type)) return shown
   if (hasTooManySigns(own)) return shown
   const from = leaf.type === 'paragraph' ? heldLines(own) : own
@@ -97,6 +99,16 @@ function heldCode(text: string, start: number): string {
   return ends && !isClosed(own.trimEnd()) ? text.slice(0, lineStart(text)) : text
 }
 
+/**
+ * Where the first pipe is in a line that may be the names above a table, though it does not begin
+ * with a pipe. In the middle of a longer text it is far more often only a pipe.
+ */
+function pipeIn(line: string) {
+  if (line.length > 120) return -1
+  const before = /^(?:[^|`\\]|\\.|`[^`]*`)*(?=\|)/.exec(line)?.[0]
+  return before !== undefined && before.trim() !== '' && before.length < 60 ? before.length : -1
+}
+
 /** A paragraph that may become a table, a note with a name, or the address of a link. */
 function heldLines(own: string): string {
   if (/^\[!\w*\]?[ \t]*$/.test(own)) return ''
@@ -106,6 +118,8 @@ function heldLines(own: string): string {
   const isRow = (line: string | undefined) => line !== undefined && /^[ \t>]*\|/.test(line)
   while (lines.length > 1 && lines.at(-1)?.trim() === '') lines.pop()
   const last = lines.at(-1)
+  const pipe = pipeIn(last ?? '')
+  if (pipe > 0) return own.slice(0, own.lastIndexOf(last ?? '') + pipe)
   if (isRow(last) && !isRow(lines.at(-2))) return lines.slice(0, -1).join('\n')
   if (isRow(last) && /^[ \t>|:-]*$/.test(last ?? '') && !isRow(lines.at(-3)))
     return lines.slice(0, -2).join('\n')
@@ -131,6 +145,7 @@ export function completed(text: string, { backslashMath, dropHtml }: PendingOpti
   /** What is left out, in order. */
   const cuts: [from: number, to: number][] = []
   let end = text.length
+  const solid = text.trimEnd().length
   let codeEnd = ''
   const openers: Opener[] = []
   const brackets: { at: number; image: boolean; openers: number }[] = []
@@ -153,7 +168,8 @@ export function completed(text: string, { backslashMath, dropHtml }: PendingOpti
     const next = text.charAt(at + 1)
 
     if (sign === '\\') {
-      if (next === '') at = stopAt(at)
+      // At the end of a line it breaks the line, but only when another line comes.
+      if (at === solid - 1) at = stopAt(at)
       else if (backslashMath && (next === '(' || next === '[')) {
         const close = find(next === '(' ? '\\)' : '\\]', at + 2)
         at = close < 0 ? stopAt(at) : close + 2
@@ -168,7 +184,7 @@ export function completed(text: string, { backslashMath, dropHtml }: PendingOpti
         at = close + run.length
         continue
       }
-      const code = text.slice(at + run.length).replace(/`+$/, '')
+      const code = text.slice(at + run.length).replace(/[`\\]+$/, '')
       if (code.trim() === '') at = stopAt(at)
       else {
         at = stopAt(at + run.length + code.length)
