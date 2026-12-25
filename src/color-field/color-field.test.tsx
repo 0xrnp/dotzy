@@ -209,4 +209,13 @@ describe('ColorField', () => {
     fireEvent.keyDown(text(), { key: 'Enter' })
     expect(change).toHaveBeenCalledTimes(1)
   })
+
+  it('stays where it was put in its plane when the colour cannot say so', async () => {
+    render(<View defaultValue="#000000" />)
+    await userEvent.click(opener())
+    act(() => slider('Saturation').focus())
+    await userEvent.keyboard('{End}')
+    expect(text().value).toBe('#000000')
+    expect(slider('Saturation').value).toBe('100')
+  })
 })
