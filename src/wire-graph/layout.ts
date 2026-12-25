@@ -162,16 +162,24 @@ function untangle(columns: readonly Slot[][], routes: readonly Route[]): readonl
       height.set(slot, (i + 0.5) / column.length)
     })
   }
+  /**
+   * Two links cross when their starts and their ends are in opposite order. Taken by start, each link
+   * crosses the ones before it that end lower. A tree of sums counts those without comparing pairs.
+   */
   const crossings = () => {
     let count = 0
-    for (const between of segments) {
-      between.forEach(([a, b], i) => {
-        for (let j = i + 1; j < between.length; j++) {
-          const other = between[j]
-          if (other && (at(a) - at(other[0])) * (at(b) - at(other[1])) < 0) count++
-        }
+    segments.forEach((between, i) => {
+      const size = columns[i + 1]?.length ?? 0
+      const placeOf = (slot: Slot) => Math.round(at(slot) * size + 0.5)
+      const ends = new Uint32Array(size + 1)
+      const sorted = [...between].sort(([a, b], [c, d]) => at(a) - at(c) || at(b) - at(d))
+      sorted.forEach(([, end], before) => {
+        let higher = 0
+        for (let n = placeOf(end); n > 0; n -= n & -n) higher += ends[n] ?? 0
+        count += before - higher
+        for (let n = placeOf(end); n <= size; n += n & -n) ends[n] = (ends[n] ?? 0) + 1
       })
-    }
+    })
     return count
   }
 

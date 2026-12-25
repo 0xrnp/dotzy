@@ -161,3 +161,14 @@ describe('place', () => {
     expect(back?.[0]?.[1]).not.toBe(ay)
   })
 })
+
+it('arranges a dense graph without holding up the page', () => {
+  const layer = (name: string) => Array.from({ length: 60 }, (_, i) => `${name}${i}`)
+  const [a, b, c] = [layer('a'), layer('b'), layer('c')]
+  const all = (from: string[], to: string[]) =>
+    from.flatMap((start) => to.map((end) => ({ from: start, to: end })))
+  const before = performance.now()
+  const { columns } = arrange([...a, ...b, ...c], [...all(a, b), ...all(b, c)])
+  expect(columns.map(({ length }) => length)).toEqual([60, 60, 60])
+  expect(performance.now() - before).toBeLessThan(1000)
+})
