@@ -72,6 +72,9 @@ describe('InlineEdit', () => {
     await change('スープ')
     fireEvent.keyDown(field(), { key: 'Enter', isComposing: true })
     fireEvent.keyDown(field(), { key: 'Escape', isComposing: true })
+    // Safari.
+    fireEvent.keyDown(field(), { key: 'Enter', keyCode: 229 })
+    fireEvent.keyDown(field(), { key: 'Escape', keyCode: 229 })
     expect(field().value).toBe('スープ')
   })
 

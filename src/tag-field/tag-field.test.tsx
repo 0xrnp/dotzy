@@ -145,6 +145,8 @@ describe('TagField', () => {
     render(<View />)
     fireEvent.change(input(), { target: { value: 'スープ' } })
     fireEvent.keyDown(input(), { key: 'Enter', isComposing: true })
+    // Safari.
+    fireEvent.keyDown(input(), { key: 'Enter', keyCode: 229 })
     expect(tags()).toEqual([])
     fireEvent.keyDown(input(), { key: 'Enter' })
     expect(tags()).toEqual(['スープ'])

@@ -10,6 +10,7 @@ import {
 } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
 import { useReset } from '../field/use-reset'
+import { isComposing } from '../form/composing'
 import { HeldInput } from '../form/held-input'
 import { useTell } from '../form/tell'
 import { Icon } from '../look/icon'
@@ -231,7 +232,7 @@ export function TagField({
           }}
           onKeyDown={(event) => {
             onKeyDown?.(event)
-            if (event.defaultPrevented || locked || event.nativeEvent.isComposing) return
+            if (event.defaultPrevented || locked || isComposing(event)) return
             const { selectionStart, selectionEnd } = event.currentTarget
             const atStart = selectionStart === 0 && selectionEnd === 0
             if (event.key === 'Enter' && text.trim()) {

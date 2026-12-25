@@ -197,4 +197,16 @@ describe('ColorField', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(document.querySelector<HTMLInputElement>('input[name="ink"]')?.disabled).toBe(true)
   })
+
+  it('does not take the Enter that ends a word of an input method', async () => {
+    const change = vi.fn()
+    render(<View onValueChange={change} />)
+    await userEvent.type(text(), '#112233')
+    fireEvent.keyDown(text(), { key: 'Enter', isComposing: true })
+    // Safari.
+    fireEvent.keyDown(text(), { key: 'Enter', keyCode: 229 })
+    expect(change).not.toHaveBeenCalled()
+    fireEvent.keyDown(text(), { key: 'Enter' })
+    expect(change).toHaveBeenCalledTimes(1)
+  })
 })

@@ -10,9 +10,10 @@ import {
   useState,
 } from 'react'
 import { Head, joined, Messages, useHeld } from '../field/parts'
+import { useReset } from '../field/use-reset'
+import { isComposing } from '../form/composing'
 import { HeldInput } from '../form/held-input'
 import { useTell } from '../form/tell'
-import { useReset } from '../field/use-reset'
 import { Icon } from '../look/icon'
 import { Wire } from '../wire'
 import './inline-edit.css'
@@ -242,7 +243,7 @@ export function InlineEdit({
         if (!event.currentTarget.contains(event.relatedTarget)) void save()
       }}
       onKeyDown={(event) => {
-        if (!editing || event.key !== 'Escape' || event.nativeEvent.isComposing) return
+        if (!editing || event.key !== 'Escape' || isComposing(event)) return
         // It closes this, and not the dialog around it.
         event.preventDefault()
         event.stopPropagation()
@@ -288,7 +289,7 @@ export function InlineEdit({
                 }}
                 onKeyDown={(event) => {
                   onKeyDown?.(event)
-                  if (event.defaultPrevented || event.nativeEvent.isComposing) return
+                  if (event.defaultPrevented || isComposing(event)) return
                   if (event.key !== 'Enter') return
                   event.preventDefault()
                   void save()

@@ -12,9 +12,10 @@ import {
   useState,
 } from 'react'
 import { Head, joined, Messages, useHeld } from '../field/parts'
+import { useReset } from '../field/use-reset'
+import { isComposing } from '../form/composing'
 import { HeldInput } from '../form/held-input'
 import { useTell } from '../form/tell'
-import { useReset } from '../field/use-reset'
 import { useLocale } from '../look/locale'
 import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
@@ -251,7 +252,7 @@ export function ColorField({
             onKeyDown={(event) => {
               onKeyDown?.(event)
               // A form is sent with it, so what is typed has to be the value by then.
-              if (event.key === 'Enter' && !event.nativeEvent.isComposing) finish()
+              if (event.key === 'Enter' && !isComposing(event)) finish()
             }}
           />
           <HeldInput
