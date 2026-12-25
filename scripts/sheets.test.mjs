@@ -9,6 +9,22 @@ import { importsOf } from './registry.mjs'
 
 const src = resolve(import.meta.dirname, '../src')
 
+const read = new Map()
+/** The files of ours that `file` imports. Each is parsed once. */
+function nextOf(file) {
+  if (!read.has(file)) {
+    const found = importsOf(file, readFileSync(file, 'utf8')).filter((spec) => spec.startsWith('.'))
+    read.set(
+      file,
+      found.map((spec) => {
+        const base = join(dirname(file), spec)
+        return [`${base}.ts`, `${base}.tsx`, join(base, 'index.ts'), base].find(existsSync)
+      }),
+    )
+  }
+  return read.get(file)
+}
+
 /** The style sheets that `entry` of `src` leads to, in their order. */
 function sheetsOf(entry) {
   const seen = new Set()
@@ -17,11 +33,7 @@ function sheetsOf(entry) {
     if (seen.has(file)) return
     seen.add(file)
     if (file.endsWith('.css')) return sheets.push(file)
-    for (const spec of importsOf(file, readFileSync(file, 'utf8'))) {
-      if (!spec.startsWith('.')) continue
-      const base = join(dirname(file), spec)
-      visit([`${base}.ts`, `${base}.tsx`, join(base, 'index.ts'), base].find(existsSync))
-    }
+    for (const next of nextOf(file)) visit(next)
   }
   visit(join(src, entry))
   return sheets.filter((sheet) => dirname(sheet) !== join(src, 'look'))
@@ -130,11 +142,17 @@ test('a rule that wins in styles.css wins in every order of the files of compone
     .filter((name) => existsSync(join(src, name, 'index.ts')))
     .map((name) => sheetsOf(`${name}/index.ts`))
   const ranks = ranksOf(order, files)
-  const read = new Map(
+  const rulesBySheet = new Map(
     order.map((sheet) => {
       const text = readFileSync(sheet, 'utf8')
       const after = rulesOf(raised(text, ranks.get(sheet)))
-      return [sheet, rulesOf(text).map((rule, at) => ({ ...rule, heavier: after[at].selector }))]
+      const rules = rulesOf(text).map((rule, at) => ({
+        ...rule,
+        ...subject(rule.selector),
+        weight: weight(rule.selector),
+        heavier: weight(after[at].selector),
+      }))
+      return [sheet, rules]
     }),
   )
   const sets = together()
@@ -150,16 +168,16 @@ test('a rule that wins in styles.css wins in every order of the files of compone
         const [first, later] = [one, other].sort((a, b) => order.indexOf(a) - order.indexOf(b))
         if (first === later || done.has(`${first} ${later}`)) continue
         done.add(`${first} ${later}`)
-        for (const a of read.get(first))
-          for (const b of read.get(later)) {
-            const [x, y] = [subject(a.selector), subject(b.selector)]
-            if (x.pseudo !== y.pseudo || !mayMeet(x.classes, y.classes)) continue
+        for (const a of rulesBySheet.get(first))
+          for (const b of rulesBySheet.get(later)) {
+            const wins = b.weight >= a.weight
+            const margin = b.heavier - a.heavier
+            // The quick questions first: hardly a pair gets as far as the last one.
+            if (a.pseudo !== b.pseudo || (wins ? margin > 0 : margin < 0)) continue
             const differ = b.set.some(([property, value]) =>
               a.set.some(([name, was]) => overlap(property, name) && was !== value),
             )
-            const wins = weight(b.selector) >= weight(a.selector)
-            const margin = weight(b.heavier) - weight(a.heavier)
-            if (differ && (wins ? margin <= 0 : margin >= 0))
+            if (differ && mayMeet(a.classes, b.classes))
               left.add(`${later.slice(src.length)} ${b.selector} / ${a.selector}`)
           }
       }
