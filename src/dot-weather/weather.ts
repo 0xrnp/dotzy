@@ -105,14 +105,15 @@ export class Weather implements Scene {
     this.#fall += goes * (0.85 + 0.3 * sky.wind)
     this.#lattice.drift(goes, sky.wind)
     // Snow comes and goes also in calm motion, as a part of the change.
-    const passes = lively ? goes : changes ? dt * 6 : 0
+    const passes = speed > 0 ? goes : changes ? dt * 6 : 0
     const deep = this.#goal.snow
-    if (off || (!lively && !changes)) this.#lies = deep * 0.7
+    if (off || (speed === 0 && !changes)) this.#lies = deep * 0.7
     else if (deep > 0) this.#lies = Math.min(deep, this.#lies + passes / FALLS)
     else this.#lies = Math.max(0, this.#lies - passes / MELTS)
 
-    if (lively) {
-      this.#bolts.step(goes, sky.bolt, (seed) => {
+    // In real seconds: at any speed, no more than three flashes in one.
+    if (speed > 0) {
+      this.#bolts.step(dt, sky.bolt, (seed) => {
         const x = this.#width * (0.14 + 0.72 * noise(seed * 4.1 + 0.2))
         return { from: this.#cloudOver(x), to: this.#ground(x + this.#width * 0.05) }
       })

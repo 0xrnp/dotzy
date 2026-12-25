@@ -102,6 +102,22 @@ describe('lightning', () => {
   })
 })
 
+describe('speed', () => {
+  it('does not hurry the lightning', () => {
+    const step = vi.spyOn(Bolts.prototype, 'step')
+    made({ weather: 'storm', speed: 5 }).step(0.05, 'lively')
+    expect(step.mock.calls[0]?.[0]).toBe(0.05)
+  })
+
+  it('of 0 still lets snow come and go', () => {
+    const weather = made({ weather: 'snow', speed: 0 })
+    weather.show(look({ weather: 'sun', speed: 0 }))
+    for (let i = 0; i < 400; i++) weather.step(0.05, 'lively')
+    const [ink] = count(weather)
+    expect(ink).toBe(count(made({ weather: 'sun', speed: 0 }))[0])
+  })
+})
+
 describe('DotWeather', () => {
   it('says the weather in words, or leaves it to those in front', () => {
     const { rerender, container } = render(<DotWeather weather="fog">Six degrees</DotWeather>)
@@ -124,10 +140,13 @@ describe('DotWeather', () => {
         <button type="button">Forecast</button>
       </DotWeather>,
     )
-    fireEvent.pointerDown(screen.getByRole('button', { name: 'Forecast' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Forecast' }), { detail: 1 })
     expect(press).not.toHaveBeenCalled()
     const box = document.querySelector('.dz-dot-weather')
+    // A finger that goes down to scroll is no press.
     if (box) fireEvent.pointerDown(box, { clientX: 100, clientY: 150 })
+    expect(press).not.toHaveBeenCalled()
+    if (box) fireEvent.click(box, { clientX: 100, clientY: 150, detail: 1 })
     expect(press).toHaveBeenCalledTimes(1)
     await pass(0.2)
   })

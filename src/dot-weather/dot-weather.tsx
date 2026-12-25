@@ -1,5 +1,6 @@
 import { type ComponentPropsWithoutRef, useEffect, useState } from 'react'
 import { linesIn, WordWatch } from '../dot-field/words'
+import { within } from '../dot-morph/scene'
 import { StillPicture } from '../dot-morph/still'
 import { Turn } from '../dot-morph/turn'
 import { useScene } from '../dot-morph/use-scene'
@@ -61,7 +62,7 @@ export function DotWeather({
   onPointerMove,
   onPointerLeave,
   onPointerCancel,
-  onPointerDown,
+  onClick,
   ...rest
 }: DotWeatherProps) {
   const { motion } = useDotzy()
@@ -120,8 +121,10 @@ export function DotWeather({
         onPointerCancel?.(event)
         point(null)
       }}
-      onPointerDown={(event) => {
-        onPointerDown?.(event)
+      onClick={(event) => {
+        onClick?.(event)
+        // Not the keyboard on what is in it, and not the end of selecting words.
+        if (event.detail === 0 || getSelection()?.isCollapsed === false) return
         const { target, clientX, clientY } = event
         // A press on a button in front is not a press on the sky.
         if (
@@ -152,7 +155,7 @@ export function DotWeather({
       </span>
       {label ? <span className="dz-hidden">{label}</span> : null}
       {children}
-      {live && motion === 'lively' && speed > 0 ? (
+      {live && motion === 'lively' && within(speed, 0, 5, 1) > 0 ? (
         <Turn
           paused={paused}
           label={paused ? playLabel : pauseLabel}
