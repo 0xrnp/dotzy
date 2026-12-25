@@ -5,7 +5,7 @@ Read `src/button/` before writing a component: it is the pattern to copy.
 
 ## Commands
 
-- `pnpm agent:verify`: lint, types and tests. Run before you finish.
+- `pnpm agent:verify`: lint, types, docs and tests. Run before you finish.
 - `pnpm check`: the same plus the build.
 - `pnpm dev`: the demo site.
 
@@ -61,6 +61,14 @@ control after one complaint about a dropdown, and had to be taken back.
     `useLive` says when scripts run. `src/test/server.test.tsx` checks every demo.
 11. What shows the state of work takes `color`, a `Tone`, and passes it to its
     wires. Damage keeps the colour of damage.
+
+## Docs
+
+`pnpm build` writes a page for each component from its types and its demo.
+Say in a comment above each prop what it does, unless it means the same
+everywhere (`USUAL` in `scripts/api.mjs`). The demo is also the example that
+people copy, so it uses only what the package exports. `docs/start.md` is the
+start of `llms.txt`.
 
 ## Tests
 

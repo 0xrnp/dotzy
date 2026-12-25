@@ -27,14 +27,15 @@
   "scripts": {
     "dev": "vite site",
     "themes": "node scripts/themes.mjs",
-    "build": "vite build && tsc -p tsconfig.build.json && node scripts/types.mjs",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/types.mjs && node scripts/docs.mjs",
     "build:site": "vite build site",
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit --emitDeclarationOnly false",
     "test": "vitest run",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
-    "agent:verify": "pnpm lint && pnpm typecheck && pnpm test"
+    "docs:check": "node scripts/docs.mjs --check",
+    "check": "pnpm agent:verify && pnpm build",
+    "agent:verify": "pnpm lint && pnpm typecheck && pnpm docs:check && pnpm test"
   },
   "packageManager": "pnpm@12.29.0",
   "engines": {

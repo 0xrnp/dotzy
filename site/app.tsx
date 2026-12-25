@@ -12,36 +12,19 @@ import {
   themeNames,
 } from '../src'
 import type { Demo } from './demo'
+import { groupOf } from './groups'
 import './site.css'
 
 const demos = Object.values(
   import.meta.glob<Demo>('../src/*/*.demo.tsx', { eager: true, import: 'default' }),
 ).sort((a, b) => a.order - b.order)
 
-/** By the first `order` of each. */
-const GROUPS: [from: number, name: string][] = [
-  [0, 'Wires and buttons'],
-  [10, 'Forms'],
-  [20, 'Layers and messages'],
-  [32, 'Data'],
-  [40, 'Data'],
-  [41, 'Forms'],
-  [60, 'Finding your way'],
-  [70, 'Showing things'],
-  [90, 'Data'],
-  [92, 'Writing'],
-  [93, 'Data'],
-  [100, 'AI and tools'],
-  [110, 'Explaining'],
-  [120, 'Writing'],
-  [130, 'Your own site'],
-]
 const idOf = (title: string) => `c-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 const pages = demos.map(
   ({ title, order, note }): SitePage => ({
     title,
     href: `#${idOf(title)}`,
-    group: GROUPS.findLast(([from]) => from <= order)?.[1],
+    group: groupOf(order),
     keywords: [note],
   }),
 )

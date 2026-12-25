@@ -37,6 +37,12 @@ What works keeps flowing. In `calm` only loading moves, and in `off` nothing doe
 The visitor's reduced-motion setting always wins. The drawing engine has no
 React in it and is available from `dotwork/engine`.
 
+## Docs
+
+[docs/start.md](docs/start.md) is the guide. The package brings its docs along:
+`dist/llms.txt` leads to a page for each component with its props, types and a
+whole example, for people and for coding agents.
+
 ## Work on it
 
 Needs Node 22 or newer and pnpm.
