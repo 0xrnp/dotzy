@@ -92,6 +92,8 @@ interface RowProps {
   node: JsonNode
   open: boolean | undefined
   active: boolean
+  /** Tab leads to it. */
+  tabStop: boolean
   found: boolean
   top: number | undefined
   words: JsonViewLabels
@@ -134,7 +136,7 @@ function Value({ node, open, words }: Pick<RowProps, 'node' | 'open' | 'words'>)
 
 // Events are handled by the tree, so moving through it renders two rows and not all of them.
 const Row = memo(
-  function Row({ node, open, active, found, top, words }: RowProps) {
+  function Row({ node, open, active, tabStop, found, top, words }: RowProps) {
     const { id, kind, name, level, position, siblings } = node
     const [first, last] = kind === 'range' ? endsOf(node) : []
     return (
@@ -143,7 +145,7 @@ const Row = memo(
         className="dw-json-row"
         data-key={id}
         data-found={found || undefined}
-        tabIndex={active ? 0 : -1}
+        tabIndex={tabStop ? 0 : -1}
         aria-level={level}
         aria-posinset={position}
         aria-setsize={siblings}
@@ -176,6 +178,7 @@ const Row = memo(
   (a, b) =>
     a.open === b.open &&
     a.active === b.active &&
+    a.tabStop === b.tabStop &&
     a.found === b.found &&
     a.top === b.top &&
     a.words === b.words &&
@@ -233,6 +236,9 @@ export function JsonView({
   let at = last
   while (at && rows.indexOf(at.id) < 0) at = at.parent
   const active = nodes[at ? rows.indexOf(at.id) : 0]
+  // Scrolled away it is not on the page, and Tab would skip the tree.
+  const inView = nodes[virtual.first()]
+  const tabStop = [active, inView].find((node) => places.some(({ item }) => item === node))
 
   const wanted = useDeferredValue(searchable ? query.trim().toLowerCase() : '')
   const found = useMemo(() => (wanted ? findNodes(value, wanted) : []), [value, wanted])
@@ -393,6 +399,7 @@ export function JsonView({
               node={item}
               open={opens(item) ? isOpen(item) : undefined}
               active={item === active}
+              tabStop={item === tabStop}
               found={item.id === chosen}
               top={live ? virtual.topOf(index) : undefined}
               words={words}

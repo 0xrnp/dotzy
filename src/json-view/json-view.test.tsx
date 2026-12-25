@@ -2,7 +2,7 @@ import { act, createEvent, fireEvent, render, screen, waitFor } from '@testing-l
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { JsonView, type JsonViewProps } from '.'
-import { findNodes, pathOf, previewOf, visibleNodes, writePath, writeValue } from './nodes'
+import { findNodes, pathOf, previewOf, textOf, visibleNodes, writePath, writeValue } from './nodes'
 
 const boat = {
   name: 'Heron',
@@ -91,6 +91,55 @@ describe('nodes', () => {
     expect(all(new Date(0)).map(writeValue)).toEqual(['1970-01-01T00:00:00.000Z'])
   })
 
+  it('shows a Map as its entries, a Set as a list and an error by its message', () => {
+    const shown = (value: unknown) =>
+      all(value).map(({ kind, name, value: own }) => [name, kind === 'array' ? kind : own])
+    expect(shown(new Map([['a', 1]]))).toEqual([
+      [null, 'array'],
+      [0, 'array'],
+      [0, 'a'],
+      [1, 1],
+    ])
+    expect(shown(new Set(['x', 'y']))).toEqual([
+      [null, 'array'],
+      [0, 'x'],
+      [1, 'y'],
+    ])
+    expect(all(new Error('boom')).map(textOf)).toEqual(['Error: boom'])
+    const lost = Object.assign(new Error('no file'), { code: 'ENOENT' })
+    expect(all(lost).map(textOf).slice(1)).toEqual(['"no file"', '"ENOENT"'])
+    const inside = new Map<string, unknown>()
+    inside.set('self', inside)
+    expect(all(inside).map(({ kind }) => kind)).toEqual(['array', 'array', 'string', 'circle'])
+  })
+
+  it('shows the error of what cannot be read as its value', () => {
+    const value = {
+      get broken() {
+        throw new Error('not yet')
+      },
+      toJson: 1,
+      nested: {
+        toJSON() {
+          throw new TypeError('nor this')
+        },
+      },
+    }
+    expect(all(value).slice(1).map(textOf)).toEqual(['Error: not yet', '1', 'TypeError: nor this'])
+  })
+
+  it('copies a large whole number, a Map, a Set and an error', () => {
+    const copied = (value: unknown) => all(value).slice(0, 1).map(writeValue)[0] ?? ''
+    expect(copied(9007199254740993n)).toBe('9007199254740993')
+    expect(JSON.parse(copied({ id: 9007199254740993n }))).toEqual({ id: '9007199254740993' })
+    expect(JSON.parse(copied({ map: new Map([['a', 1]]), set: new Set([2]) }))).toEqual({
+      map: [['a', 1]],
+      set: [2],
+    })
+    expect(copied(new Error('boom'))).toBe('Error: boom')
+    expect(JSON.parse(copied([new Error('boom')]))).toEqual(['Error: boom'])
+  })
+
   it('shows the start of what is closed', () => {
     const preview = (value: unknown) => all(value).slice(0, 1).map(previewOf)[0]
     expect(preview(boat)).toBe('name: "Heron", crew: […], berth: {…}, dog: null')
@@ -142,6 +191,28 @@ describe('JsonView', () => {
     // This belongs to the browser.
     expect(fireEvent.keyDown(row('{ name'), { key: 'ArrowRight', altKey: true })).toBe(true)
     expect(rows()).toHaveLength(1)
+  })
+
+  it('can be reached with Tab after it was scrolled', async () => {
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200)
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(91 * 28)
+    const value = Object.fromEntries(Array.from({ length: 90 }, (_, i) => [`k${i}`, i]))
+    render(view({ value, searchable: false }))
+    const stops = () =>
+      screen.getAllByRole('treeitem').flatMap((one) => (one.tabIndex === 0 ? one.textContent : []))
+    expect(stops()).toEqual(['90 keys'])
+    const area = screen.getByRole('region', { name: 'boat' })
+    act(() => {
+      area.scrollTop = 28 * 60
+      fireEvent.scroll(area)
+    })
+    expect(stops()).toEqual(['k59: 59'])
+    // What was read last is still what the path and the buttons are about.
+    expect(path()).toBe('$')
+    act(() => row('k59').focus())
+    await userEvent.keyboard('{ArrowDown}')
+    expect(stops()).toEqual(['k60: 60'])
+    expect(path()).toBe('$.k60')
   })
 
   it('finds names and values in what is closed, and leaves the rest closed', async () => {

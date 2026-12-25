@@ -9,7 +9,7 @@ export type JsonKind =
   | 'null'
   /** An object that contains itself. */
   | 'circle'
-  /** Not JSON, such as `undefined` or a function. */
+  /** Not JSON, such as `undefined`, a function or an error. */
   | 'other'
 
 export interface JsonNode {
@@ -44,19 +44,47 @@ function keys(value: object): readonly string[] {
   return known
 }
 
-/** What JSON makes of a value: a date is a text in it. */
-function plain(value: unknown): unknown {
+const listOf = new WeakMap<object, object>()
+/** JSON would write these as `{}`. An error that says no more than its message stays an error. */
+function listed(value: unknown): unknown {
   if (typeof value !== 'object' || value === null) return value
-  if (!('toJSON' in value) || typeof value.toJSON !== 'function') return value
+  const known = listOf.get(value)
+  if (known) return known
+  let list: object = value
+  if (value instanceof Map || value instanceof Set) list = Array.from<unknown>(value)
+  else if (value instanceof Error && keys(value).length > 0) {
+    list = Object.assign({ message: value.message }, value)
+  }
+  // The same list each time, or something that contains itself would have no end.
+  if (list !== value) listOf.set(value, list)
+  return list
+}
+
+/** Like `JSON.stringify`, for more kinds of values. Throws for what contains itself. */
+export const writeJson = (value: unknown, space?: number): string | undefined =>
+  JSON.stringify(
+    value,
+    (_, one: unknown) => {
+      const list = listed(one)
+      return typeof list === 'bigint' || list instanceof Error ? String(list) : list
+    },
+    space,
+  )
+
+/** What JSON makes of a value: a date is a text in it. The error, when it cannot be read. */
+function plain(read: () => unknown): unknown {
   try {
-    return value.toJSON()
-  } catch {
-    return String(value)
+    const value = read()
+    const writes = typeof value === 'object' && value !== null && 'toJSON' in value
+    return listed(writes && typeof value.toJSON === 'function' ? value.toJSON() : value)
+  } catch (error) {
+    return error
   }
 }
 
 function kindOf(value: unknown, parent: JsonNode | null): JsonKind {
   if (value === null) return 'null'
+  if (value instanceof Error) return 'other'
   if (Array.isArray(value) || typeof value === 'object') {
     for (let up = parent; up; up = up.parent) if (up.value === value) return 'circle'
     return Array.isArray(value) ? 'array' : 'object'
@@ -66,13 +94,13 @@ function kindOf(value: unknown, parent: JsonNode | null): JsonKind {
 }
 
 function makeNode(
-  raw: unknown,
+  read: () => unknown,
   name: string | number | null,
   parent: JsonNode | null,
   position: number,
   siblings: number,
 ): JsonNode {
-  const value = plain(raw)
+  const value = plain(read)
   const kind = kindOf(value, parent)
   const size =
     kind === 'array' && Array.isArray(value)
@@ -119,18 +147,18 @@ export function childrenOf(node: JsonNode): JsonNode[] {
   if (Array.isArray(value)) {
     // Not `map`, which leaves out the holes of an array.
     return Array.from({ length: size }, (_, i) =>
-      makeNode(value[start + i], start + i, node, i + 1, size),
+      makeNode(() => value[start + i], start + i, node, i + 1, size),
     )
   }
   return keys(value)
     .slice(start, start + size)
-    .map((key, i) => makeNode(Reflect.get(value, key), key, node, i + 1, size))
+    .map((key, i) => makeNode(() => Reflect.get(value, key), key, node, i + 1, size))
 }
 
 /** Goes through a value from top to bottom. `into` says whether to go into something. */
 function* walk(value: unknown, into: (node: JsonNode) => boolean): Generator<JsonNode> {
   // A stack of its own, because a value can be nested deeper than functions can.
-  const waiting = [makeNode(value, null, null, 1, 1)]
+  const waiting = [makeNode(() => value, null, null, 1, 1)]
   for (let node = waiting.pop(); node; node = waiting.pop()) {
     yield node
     if (node.size > 0 && into(node)) waiting.push(...childrenOf(node).reverse())
@@ -188,12 +216,13 @@ export function endsOf({ value, start, size }: JsonNode): [string | number, stri
 /** What is copied. A text without its quotes, because it is mostly pasted somewhere as a text. */
 export function writeValue({ kind, value, start, size }: JsonNode): string {
   if (typeof value === 'string') return value
+  if (kind === 'other') return String(value)
   let part = value
   if (kind === 'range' && Array.isArray(value)) part = value.slice(start, start + size)
   else if (kind === 'range' && typeof value === 'object' && value !== null) {
     part = Object.fromEntries(Object.entries(value).slice(start, start + size))
   }
-  return JSON.stringify(part, null, 2) ?? String(part)
+  return writeJson(part, 2) ?? String(part)
 }
 
 const SHORT = 24
