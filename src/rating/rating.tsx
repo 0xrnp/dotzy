@@ -3,7 +3,14 @@ import { Field } from '@base-ui/react/field'
 import { Fieldset } from '@base-ui/react/fieldset'
 import { Radio } from '@base-ui/react/radio'
 import { RadioGroup } from '@base-ui/react/radio-group'
-import { type ComponentProps, type CSSProperties, type ReactNode, useRef, useState } from 'react'
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+  useId,
+  useRef,
+  useState,
+} from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
 import { useDirection } from '../form/direction'
 import { useTell } from '../form/tell'
@@ -83,6 +90,7 @@ export function Rating({
   const [at, setAt] = useState<number | null>(null)
   const { input, changed } = useTell(String(chosen))
   const row = useRef<HTMLDivElement>(null)
+  const stem = useId()
   const direction = useDirection(row)
   const number = new Intl.NumberFormat(useLocale(), { maximumFractionDigits: 1 })
   const say = (n: number) => names?.[n - 1] ?? valueText(number.format(n), max)
@@ -182,6 +190,8 @@ export function Rating({
               {stars.map((star) => (
                 <Radio.Root
                   key={star}
+                  // Without one, a server gives every star the id of the field.
+                  id={`${stem}${star}`}
                   value={star}
                   inputRef={star === 1 ? input : undefined}
                   aria-label={say(star)}

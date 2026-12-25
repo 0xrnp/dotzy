@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
+import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { Form } from '../form'
 import { Dotwork } from '../look/provider'
@@ -194,4 +195,10 @@ describe('Rating', () => {
     )
     expect(sent()).toEqual([])
   })
+})
+it('gives every star an id of its own on a server', () => {
+  const html = renderToString(<Rating label="book" name="book" defaultValue={3} />)
+  const ids = [...html.matchAll(/ id="([^"]*)"/g)].map(([, id]) => id)
+  expect(ids.length).toBeGreaterThan(5)
+  expect(new Set(ids).size).toBe(ids.length)
 })

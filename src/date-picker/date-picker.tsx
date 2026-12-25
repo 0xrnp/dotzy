@@ -178,7 +178,12 @@ export function DatePicker({
             )}
             className="dw-date-trigger"
           >
-            <span id={valueId} data-empty={value ? undefined : true}>
+            <span
+              id={valueId}
+              data-empty={value ? undefined : true}
+              // Servers and browsers know different versions of the languages, and write other spaces.
+              suppressHydrationWarning
+            >
               {value ? intl.medium(value) : placeholder}
             </span>
           </Popover.Trigger>

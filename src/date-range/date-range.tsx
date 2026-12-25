@@ -194,7 +194,12 @@ export function DateRangeField({
             )}
             className="dw-date-trigger"
           >
-            <span id={valueId} data-empty={chosen ? undefined : true}>
+            <span
+              id={valueId}
+              data-empty={chosen ? undefined : true}
+              // Servers and browsers know different versions of the languages, and write other spaces.
+              suppressHydrationWarning
+            >
               {chosen ? written.formatRange(chosen[0], chosen[1]) : placeholder}
             </span>
           </Popover.Trigger>
