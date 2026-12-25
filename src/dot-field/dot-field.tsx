@@ -1,4 +1,4 @@
-import { type ComponentPropsWithoutRef, useEffect, useRef } from 'react'
+import { type ComponentPropsWithoutRef, type MouseEvent, useEffect, useRef } from 'react'
 import type { Tone } from '../engine/wire'
 import { useDotzy } from '../look/provider'
 import type { DotFieldPattern } from './pattern'
@@ -50,6 +50,15 @@ export function DotField({
   useEffect(() => stage.current?.setMotion(motion), [motion])
   useEffect(() => stage.current?.refresh(revision), [revision])
 
+  // It answers a click with dots and does nothing more, so the keyboard has nothing to miss here.
+  const byHand = {
+    onClick: (event: MouseEvent<HTMLDivElement>) => {
+      onClick?.(event)
+      // Not the keyboard on what is in it, and not the end of selecting words.
+      if (event.detail === 0 || getSelection()?.isCollapsed === false) return
+      stage.current?.press({ x: event.clientX, y: event.clientY })
+    },
+  }
   return (
     <div
       {...rest}
@@ -69,12 +78,7 @@ export function DotField({
         onPointerCancel?.(event)
         stage.current?.point(null)
       }}
-      onClick={(event) => {
-        onClick?.(event)
-        // Not the keyboard on what is in it, and not the end of selecting words.
-        if (event.detail === 0 || getSelection()?.isCollapsed === false) return
-        stage.current?.press({ x: event.clientX, y: event.clientY })
-      }}
+      {...byHand}
     >
       <span className="dz-dot-field-dots" aria-hidden="true">
         <canvas ref={canvas} />
