@@ -83,7 +83,8 @@ html {
 .www main h1:focus {
   outline: none;
 }
-.www-page p {
+/* Not inside the examples: they look as they do on your page. */
+.www-page p:not(:where(.www-demo *)) {
   max-width: 68ch;
   margin: 0;
 }
@@ -91,13 +92,13 @@ html {
   margin-top: -12px;
   color: var(--dz-quiet);
 }
-.www-page section {
+.www-page section:not(:where(.www-demo *)) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin-top: 28px;
 }
-.www-page h2 {
+.www-page h2:not(:where(.www-demo *)) {
   margin: 0;
   font-size: 22px;
 }
