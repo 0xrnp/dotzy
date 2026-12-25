@@ -71,7 +71,7 @@ const FormStepsDemo = () => (
 
 export default {
   title: 'Form in steps',
-  order: 28.3,
+  order: 52.4,
   note: 'Each step is checked before the next. Going back loses nothing.',
   code: '<FormSteps label="your order" steps={[{ id: \'you\', label: \'you\', children: <Field label="name" name="name" required /> }]} onSubmit={send} />',
   Demo: FormStepsDemo,

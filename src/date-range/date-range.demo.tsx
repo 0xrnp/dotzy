@@ -42,7 +42,7 @@ function DateRangeDemo() {
 
 export default {
   title: 'Date range',
-  order: 26.2,
+  order: 51.2,
   note: 'Two days in one field. Give shortcuts as data, counted from today.',
   code: '<DateRangeField label="visits" shortcuts={[{ label: \'last 7 days\', from: -6 }]} />',
   Demo: DateRangeDemo,

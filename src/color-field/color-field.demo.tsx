@@ -27,7 +27,7 @@ function ColorFieldDemo() {
 
 export default {
   title: 'Color field',
-  order: 28,
+  order: 52.1,
   note: 'Colours of the theme first, then any other. It says in words how well one reads.',
   code: '<ColorField label="links" value={color} onValueChange={setColor} against="var(--dw-ground)" />',
   Demo: ColorFieldDemo,

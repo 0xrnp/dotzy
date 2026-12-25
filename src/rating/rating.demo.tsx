@@ -28,7 +28,7 @@ function RatingDemo() {
 
 export default {
   title: 'Rating',
-  order: 28.1,
+  order: 52.2,
   note: 'Stars made of dots. Whole ones to choose, halves to show.',
   code: '<Rating label="how was it?" value={stars} onValueChange={setStars} />',
   Demo: RatingDemo,

@@ -35,7 +35,7 @@ function CalendarDemo() {
 
 export default {
   title: 'Calendar',
-  order: 26.1,
+  order: 51.1,
   wide: true,
   note: 'One day, or two with a wire between them. Dots say that there is something on a day.',
   code: '<Calendar label="your stay" range value={stay} onValueChange={setStay} months={2} />',

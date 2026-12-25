@@ -35,7 +35,7 @@ function TagFieldDemo() {
 
 export default {
   title: 'Tag field',
-  order: 28.2,
+  order: 52.3,
   note: 'Several short texts. Paste a whole list, and nothing is in it twice.',
   code: '<TagField label="topics" value={topics} onValueChange={setTopics} />',
   Demo: TagFieldDemo,

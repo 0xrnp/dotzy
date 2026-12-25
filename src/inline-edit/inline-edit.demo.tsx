@@ -35,7 +35,7 @@ const InlineEditDemo = () => (
 
 export default {
   title: 'Inline edit',
-  order: 28.4,
+  order: 52.5,
   note: 'Text that turns into a field where it stands. Enter saves, Escape goes back.',
   code: '<InlineEdit label="title" value={title} onValueChange={setTitle} onSave={save} />',
   Demo: InlineEditDemo,
