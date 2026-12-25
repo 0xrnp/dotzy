@@ -50,6 +50,8 @@ interface SortingOptions {
   say: (news: SortNews) => string
 }
 
+/** A page that stores the new order somewhere first may take this long, in milliseconds. */
+const STORED_IN = 1000
 /** Moving less than this is a click. */
 const CLICK = 4
 const CONTROLS =
@@ -75,7 +77,13 @@ export function useSorting(options: SortingOptions) {
   latest.current = options
   /** What is true now. The state follows with the next render. */
   const now = useRef<Held | null>(null)
-  const ended = useRef<{ key: string; from: Place | null; moved: boolean } | null>(null)
+  const ended = useRef<{
+    key: string
+    from: Place | null
+    moved: boolean
+    /** The page has not taken the new order yet. */
+    waits: boolean
+  } | null>(null)
   /** A row that had the focus. In another list it is a new element, which has to get it again. */
   const focused = useRef<string | null>(null)
   const letGo = useRef<(() => void) | null>(null)
@@ -118,6 +126,7 @@ export function useSorting(options: SortingOptions) {
     const place = findPlace(latest.current.lists, key)
     if (!place || latest.current.disabled || latest.current.locked?.(key)) return
     const already = now.current?.key === key
+    ended.current = null
     change({ key, to: already && now.current ? now.current.to : place, by })
     if (!already) tell('lifted', key, place)
   }
@@ -137,7 +146,7 @@ export function useSorting(options: SortingOptions) {
     const moved = keep && from !== null && !samePlace(from, to)
     sorter.letGo()
     keepFocus(key)
-    ended.current = { key, from, moved }
+    ended.current = { key, from, moved, waits: false }
     change(null)
     if (moved) latest.current.onDrop({ key, from, to })
   }
@@ -150,6 +159,7 @@ export function useSorting(options: SortingOptions) {
     return () => {
       letGo.current?.()
       letGo.current = null
+      ended.current = null
       detach()
     }
   }, [sorter])
@@ -171,12 +181,20 @@ export function useSorting(options: SortingOptions) {
     }
     const last = ended.current
     if (!last) return
-    ended.current = null
-    const place = findPlace(lists, last.key)
-    if (!place) return
-    // The page has the last word on whether it moved.
-    const kept = last.from !== null && samePlace(place, last.from)
-    tell(last.moved && !kept ? 'dropped' : 'returned', last.key, place)
+    // The page has the last word on whether it moved, and may take a moment for it.
+    const settle = (waits: boolean) => {
+      const place = findPlace(latest.current.lists, last.key)
+      const back = place !== null && last.from !== null && samePlace(place, last.from)
+      if (last.moved && back && waits) return false
+      ended.current = null
+      if (place) tell(last.moved && !back ? 'dropped' : 'returned', last.key, place)
+      return true
+    }
+    if (settle(true) || last.waits) return
+    last.waits = true
+    setTimeout(() => {
+      if (ended.current === last) settle(false)
+    }, STORED_IN)
   })
 
   const press = (event: ReactPointerEvent, key: string) => {
@@ -195,6 +213,12 @@ export function useSorting(options: SortingOptions) {
     const follow = (at: { x: number; y: number }) => aim(sorter.follow(at, allows))
     const moved = (move: PointerEvent) => {
       if (move.pointerId !== pointerId) return
+      // It was let go where the page is not told, such as over a menu of the system.
+      if (move.buttons === 0) {
+        if (dragging) end(true)
+        else stop()
+        return
+      }
       const at = { x: move.clientX, y: move.clientY }
       if (!dragging) {
         if (Math.hypot(at.x - x, at.y - y) < CLICK) return
@@ -212,7 +236,7 @@ export function useSorting(options: SortingOptions) {
     }
     const up = (move: PointerEvent) => {
       if (move.pointerId !== pointerId) return
-      if (dragging) noClick()
+      if (dragging) noClick(false)
       if (dragging) end(true)
       else stop()
     }
@@ -226,7 +250,7 @@ export function useSorting(options: SortingOptions) {
       // Not also for the dialog that the list may be in.
       down.preventDefault()
       down.stopPropagation()
-      noClick()
+      noClick(true)
       end(false)
     }
     const stop = () => {
@@ -281,7 +305,10 @@ export function useSorting(options: SortingOptions) {
     held,
     /** For someone who cannot see the row move. */
     news,
-    announce: setNews,
+    announce: (text: string) => {
+      ended.current = null
+      setNews(text)
+    },
     keepFocus,
     /** For a row. */
     press,
@@ -305,12 +332,24 @@ export function useSorting(options: SortingOptions) {
   }
 }
 
-/** The click that follows a drag was not meant as one. */
-function noClick(): void {
+/** The click that follows a drag was not meant as one. It comes right after the pointer is let go. */
+function noClick(down: boolean): void {
   const stop = (event: Event) => {
     event.preventDefault()
     event.stopPropagation()
   }
+  const free = () => removeEventListener('click', stop, true)
   addEventListener('click', stop, { capture: true, once: true })
-  setTimeout(() => removeEventListener('click', stop, true))
+  if (!down) {
+    setTimeout(free)
+    return
+  }
+  const events = ['pointerup', 'pointercancel', 'pointerdown'] as const
+  const over = ({ type }: Event) => {
+    for (const name of events) removeEventListener(name, over, true)
+    // Another press means that the page was never told of the end of this one.
+    if (type === 'pointerdown') free()
+    else setTimeout(free)
+  }
+  for (const name of events) addEventListener(name, over, true)
 }

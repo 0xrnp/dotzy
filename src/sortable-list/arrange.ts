@@ -93,10 +93,15 @@ export function namesOf<Item>(
   keyOf: (item: Item, index: number) => string | number,
   taken: Set<string> = new Set(),
 ): string[] {
+  /** The next number of each key, so that a thousand of one key are not counted from 1 each time. */
+  const next = new Map<string, number>()
   return items.map((item, i) => {
     const own = String(keyOf(item, i))
     let name = own
-    for (let n = 1; taken.has(name); n++) name = `${own} ${n}`
+    for (let n = next.get(own) ?? 1; taken.has(name); n++) {
+      name = `${own} ${n}`
+      next.set(own, n + 1)
+    }
     taken.add(name)
     return name
   })

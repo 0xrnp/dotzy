@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { SortableList, type SortableListProps } from '.'
@@ -36,7 +36,7 @@ const pointer = (type: string, y: number, rest: PointerEventInit = {}) =>
 const press = (name: string, y: number, rest?: PointerEventInit) =>
   act(() => handle(name).dispatchEvent(pointer('pointerdown', y, rest)))
 const move = (y: number, rest?: PointerEventInit) =>
-  act(() => window.dispatchEvent(pointer('pointermove', y, rest)))
+  act(() => window.dispatchEvent(pointer('pointermove', y, { buttons: 1, ...rest })))
 const release = (y: number) => act(() => window.dispatchEvent(pointer('pointerup', y)))
 
 beforeEach(() => {
@@ -119,6 +119,14 @@ describe('arrange', () => {
 
   it('names rows with the same key apart', () => {
     expect(namesOf(['a', 'a', 'b'], (key) => key)).toEqual(['a', 'a 1', 'b'])
+    expect(namesOf(['a', 'a 1', 'a', 'a'], (key) => key)).toEqual(['a', 'a 1', 'a 2', 'a 3'])
+  })
+
+  it('names 20,000 rows without a key of their own without a wait', () => {
+    const start = performance.now()
+    const names = namesOf(Array(20_000).fill(undefined), String)
+    expect(performance.now() - start).toBeLessThan(500)
+    expect(new Set(names).size).toBe(20_000)
   })
 })
 
@@ -236,6 +244,89 @@ describe('SortableList', () => {
     expect(order()).toEqual(fruit)
   })
 
+  it('leaves a row alone when the mouse is let go over its handle after Escape', async () => {
+    render(list())
+    press('apple', 20)
+    move(25)
+    act(() => {
+      fireEvent.keyDown(document.body, { key: 'Escape' })
+    })
+    // The button is still down for a while.
+    await act(() => new Promise((done) => setTimeout(done, 20)))
+    release(25)
+    fireEvent.click(handle('apple'))
+    expect(handle('apple').getAttribute('aria-pressed')).toBe('false')
+    // Only that click was not meant as one.
+    await act(() => new Promise((done) => setTimeout(done, 20)))
+    fireEvent.click(handle('apple'))
+    expect(handle('apple').getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('takes the next click when the page is never told that the mouse was let go', () => {
+    render(list())
+    press('apple', 20)
+    move(105)
+    act(() => {
+      fireEvent.keyDown(document.body, { key: 'Escape' })
+    })
+    press('fig', 60)
+    release(60)
+    fireEvent.click(handle('fig'))
+    expect(handle('fig').getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('puts a row down when the mouse comes back without a button pressed', () => {
+    render(list())
+    press('apple', 20)
+    move(105)
+    move(20, { buttons: 0 })
+    expect(document.querySelector('[data-sorting]')).toBeNull()
+    expect(order()).toEqual(['fig', 'plum', 'apple', 'quince'])
+    // Nor does a press that was only a click hold on to a row.
+    press('fig', 20)
+    move(150, { buttons: 0 })
+    move(150)
+    expect(document.querySelector('[data-sorting]')).toBeNull()
+  })
+
+  it('stops listening to the page once the pointer is let go', () => {
+    render(list())
+    press('apple', 20)
+    release(20)
+    // A press somewhere else, such as marking a text.
+    move(105)
+    expect(shift('apple')).toBe('')
+    expect(document.querySelector('[data-sorting]')).toBeNull()
+  })
+
+  it('finds the place again when the list scrolls under a pointer that is held still', async () => {
+    let scrolled = 0
+    vi.spyOn(HTMLElement.prototype, 'scrollTop', 'get').mockImplementation(() => scrolled)
+    // Without the event that a browser sends for it, which comes a frame later.
+    vi.spyOn(HTMLElement.prototype, 'scrollTo').mockImplementation(((to: ScrollToOptions) => {
+      scrolled = Math.min(80, Math.max(0, to.top ?? 0))
+    }) as typeof HTMLElement.prototype.scrollTo)
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      if (this.dataset.testid === 'view') return new DOMRect(0, 0, 200, 2 * ROW)
+      const at = [...(this.parentElement?.children ?? [])].indexOf(this)
+      const top = this.dataset.sortRow === undefined ? 0 : at * ROW
+      return new DOMRect(0, top - scrolled, 200, this.dataset.sortRow === undefined ? 160 : ROW)
+    })
+    render(
+      <div data-testid="view" style={{ overflowY: 'auto' }}>
+        {list()}
+      </div>,
+    )
+    press('apple', 20)
+    move(75)
+    expect(spoken()).toBe('2 of 4')
+    await waitFor(() => expect(spoken()).toBe('4 of 4'))
+    release(75)
+    expect(order()).toEqual(['fig', 'plum', 'quince', 'apple'])
+  })
+
   it('ignores other buttons and a second finger', () => {
     render(list())
     press('apple', 20, { button: 2 })
@@ -255,8 +346,25 @@ describe('SortableList', () => {
     await userEvent.keyboard(' {ArrowDown} ')
     expect(onValueChange).toHaveBeenCalledTimes(1)
     expect(order()).toEqual(fruit)
-    expect(spoken()).toBe('apple is where it was, 1 of 4')
     expect(shift('fig')).toBe('')
+    await waitFor(() => expect(spoken()).toBe('apple is where it was, 1 of 4'), { timeout: 2000 })
+  })
+
+  it('does not say that a row is back when the page takes the new order a little later', async () => {
+    const said = new Set<string | null | undefined>()
+    const onValueChange = vi.fn()
+    const { rerender } = render(list({ value: fruit, onValueChange }))
+    const observer = new MutationObserver(() => said.add(spoken()))
+    observer.observe(document.body, { subtree: true, childList: true, characterData: true })
+    act(() => handle('apple').focus())
+    await userEvent.keyboard(' {ArrowDown} ')
+    await act(() => new Promise((done) => setTimeout(done, 200)))
+    rerender(list({ value: ['fig', 'apple', 'plum', 'quince'], onValueChange }))
+    expect(spoken()).toBe('apple put down, 2 of 4')
+    await act(() => new Promise((done) => setTimeout(done, 1200)))
+    expect(spoken()).toBe('apple put down, 2 of 4')
+    expect([...said].filter((text) => text?.includes('where it was'))).toEqual([])
+    observer.disconnect()
   })
 
   it('goes on when other rows come and go, and lets go of a row that is gone', async () => {
