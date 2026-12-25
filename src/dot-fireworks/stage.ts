@@ -29,6 +29,8 @@ interface Options {
   motion: Motion
   /** The box can change its size, and then the words have to be read again. */
   follows: boolean
+  /** A show begins, the first one or one more. */
+  onPlay?: () => void
   onEnd: () => void
 }
 
@@ -97,7 +99,8 @@ export class FireworksStage {
     else if (before.words !== script.words || before.shows !== script.shows) {
       this.#done = 0
       this.#told = false
-      this.#restart()
+      if (this.#state === 'over') this.#state = 'playing'
+      if (this.#state !== 'waiting') this.#restart()
     } else {
       this.#words = null
       this.#dress()
@@ -257,6 +260,8 @@ export class FireworksStage {
   #begin(): void {
     this.#state = 'playing'
     if (!this.#dress()) return
+    this.#told = false
+    this.#options.onPlay?.()
     const words = this.#read()
     const wide = (this.#paper?.width ?? 0) > 520
     this.#sky.clear()

@@ -224,6 +224,38 @@ describe('DotFireworks', () => {
     },
   )
 
+  it('has its button again when movement is wanted after all', async () => {
+    const onEnd = vi.fn()
+    const page = (motion: 'calm' | 'lively', shows: number | 'endless') => (
+      <Dotzy motion={motion}>
+        <DotFireworks shows={shows} onEnd={onEnd} />
+      </Dotzy>
+    )
+    const { rerender } = render(page('calm', 'endless'))
+    await pass(1)
+    expect(screen.queryByRole('button')).toBeNull()
+    rerender(page('lively', 'endless'))
+    await pass(1)
+    expect(screen.getByRole('button', { name: 'Stop the fireworks' })).toBeTruthy()
+    rerender(page('lively', 1))
+    await pass(20)
+    expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  it('plays again for other words, also when the show before is over', async () => {
+    const start = vi.spyOn(Sky.prototype, 'start')
+    const onEnd = vi.fn()
+    const { rerender } = render(<DotFireworks onEnd={onEnd}>Hi</DotFireworks>)
+    await pass(18)
+    expect(onEnd).toHaveBeenCalledTimes(1)
+    rerender(<DotFireworks onEnd={onEnd}>Ho</DotFireworks>)
+    await pass(1)
+    expect(start).toHaveBeenCalledTimes(2)
+    expect(screen.getByRole('button', { name: 'Stop the fireworks' })).toBeTruthy()
+    await pass(18)
+    expect(onEnd).toHaveBeenCalledTimes(2)
+  })
+
   it('sends a rocket to a press, also when the show is over', async () => {
     const press = vi.spyOn(Sky.prototype, 'press')
     vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue(

@@ -90,6 +90,7 @@ export function DotFireworks({
     const made = new FireworksStage(box.current, canvas.current, {
       motion: latest.current.motion,
       follows: true,
+      onPlay: () => setOver(false),
       onEnd: () => {
         setOver(true)
         latest.current.onEnd?.()
@@ -111,7 +112,6 @@ export function DotFireworks({
   useEffect(() => {
     // On a page from a server there is no stage before scripts run.
     if (!live) return
-    setOver(false)
     stage.current?.play({
       words,
       shows: count,
