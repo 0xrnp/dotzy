@@ -14,13 +14,13 @@ const NONE: SongFile = { name: '', player: null, playing: false, broken: false }
 export function useSongFile() {
   const [song, setSong] = useState(NONE)
   const drop = useRef(() => {})
-  useEffect(() => () => drop.current(), [])
-
   const close = useCallback(() => {
     drop.current()
     drop.current = () => {}
     setSong(NONE)
   }, [])
+  // The page can hide this and show it again, and then the player is gone.
+  useEffect(() => close, [close])
 
   const play = useCallback((player: HTMLAudioElement) => {
     // Where the browser wants another press first, the button still says "Play".

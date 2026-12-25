@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import { createRef, StrictMode } from 'react'
+import { Activity, createRef, StrictMode } from 'react'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -48,6 +48,12 @@ describe('a player of the page', () => {
     page.unmount()
     await pass(3)
     expect(audio.state).toBe('running')
+    song.pause()
+    await pass(3)
+    expect(audio.state).toBe('suspended')
+    await act(() => song.play())
+    await pass(0.1)
+    expect(audio.state).toBe('running')
     render(<DotBeat source={song} />)
     await pass(0.1)
     expect(made).not.toHaveBeenCalled()
@@ -88,6 +94,19 @@ describe('a player of the page', () => {
     await act(() => song.play())
     expect(take).not.toHaveBeenCalled()
     expect(status()).toMatch(/comes from another site/)
+  })
+
+  it('says so when the next song is from another site, and silent for that', async () => {
+    const song = player()
+    render(<DotBeat source={song} />)
+    await act(() => song.play())
+    await pass(0.1)
+    song.src = 'https://songs.example/b.mp3'
+    await act(() => song.play())
+    expect(status()).toMatch(/another site, and is silent here/)
+    song.src = '/c.mp3'
+    await act(() => song.play())
+    expect(screen.queryByRole('status')).toBeNull()
   })
 
   it('can come from a ref, and says when nothing is heard', async () => {
@@ -166,6 +185,103 @@ describe('the microphone', () => {
   })
 })
 
+describe('what the visitor began', () => {
+  const songs = () => {
+    const made: HTMLAudioElement[] = []
+    vi.stubGlobal('Audio', function (this: unknown, src: string) {
+      const one = player(src)
+      made.push(one)
+      return one
+    })
+    return made
+  }
+  const pick = (page: { container: HTMLElement }) =>
+    act(async () => {
+      const input = page.container.querySelector('input')
+      if (!input) throw new Error('no input')
+      fireEvent.change(input, { target: { files: [new File(['x'], 'mine.mp3')] } })
+    })
+
+  it('ends when the page has something else to hear, and no button for it any more', async () => {
+    const { tracks, yes } = fakeMicrophone()
+    const made = songs()
+    const page = render(<DotBeat />)
+    press('Use the microphone')
+    await act(async () => yes())
+    page.rerender(<DotBeat source={player()} />)
+    expect(tracks[0]?.stopped).toBe(true)
+    page.rerender(<DotBeat />)
+    expect(screen.getByRole('button', { name: 'Use the microphone' })).toBeTruthy()
+    await pick(page)
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeTruthy()
+    page.rerender(<DotBeat file={false} />)
+    expect(made[0]?.paused).toBe(true)
+    expect(screen.queryByRole('button', { name: 'Pause' })).toBeNull()
+  })
+
+  it('ends when the answer comes after the button has gone', async () => {
+    const { tracks, yes } = fakeMicrophone()
+    const page = render(<DotBeat />)
+    press('Use the microphone')
+    page.rerender(<DotBeat microphone={false} />)
+    await act(async () => yes())
+    expect(tracks[0]?.stopped).toBe(true)
+  })
+
+  it('ends when the page hides it, and can begin again', async () => {
+    const { tracks, yes } = fakeMicrophone()
+    const made = songs()
+    const inside = (mode: 'visible' | 'hidden') => (
+      <Activity mode={mode}>
+        <DotBeat />
+      </Activity>
+    )
+    const page = render(inside('visible'))
+    press('Use the microphone')
+    await act(async () => yes())
+    page.rerender(inside('hidden'))
+    expect(tracks[0]?.stopped).toBe(true)
+    page.rerender(inside('visible'))
+    expect(status()).toBe('')
+    await pick(page)
+    page.rerender(inside('hidden'))
+    expect(made[0]?.paused).toBe(true)
+    page.rerender(inside('visible'))
+    expect(screen.queryByRole('button', { name: 'Play' })).toBeNull()
+  })
+
+  it('ends when a style of the page takes it off the screen', async () => {
+    const seen: (() => void)[] = []
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(tell: () => void) {
+          seen.push(tell)
+        }
+        observe() {}
+        disconnect() {}
+      },
+    )
+    const { tracks, yes } = fakeMicrophone()
+    const page = render(<DotBeat />)
+    press('Use the microphone')
+    await act(async () => yes())
+    const root = page.container.querySelector('.dz-dot-beat')
+    if (!root) throw new Error('nothing there')
+    const boxes = vi.spyOn(root, 'getClientRects')
+    boxes.mockReturnValue([new DOMRect(0, 0, 9, 9)] as unknown as DOMRectList)
+    act(() => {
+      for (const tell of seen) tell()
+    })
+    expect(tracks[0]?.stopped).toBe(false)
+    boxes.mockReturnValue([] as unknown as DOMRectList)
+    act(() => {
+      for (const tell of seen) tell()
+    })
+    expect(tracks[0]?.stopped).toBe(true)
+  })
+})
+
 describe('the picture', () => {
   const heard = async (props: Partial<Parameters<typeof DotBeat>[0]> = {}) => {
     const audio = new FakeAudio()
@@ -183,6 +299,31 @@ describe('the picture', () => {
     expect(onBeat.mock.calls.length).toBeLessThanOrEqual(13)
     expect(Math.abs(onBeat.mock.lastCall?.[0].tempo - 120)).toBeLessThan(2)
     expect(screen.getByText(/^about 1(19|20|21) beats a minute$/)).toBeTruthy()
+  })
+
+  it('forgets the tempo when the sound pauses', async () => {
+    drumming(2)
+    const audio = new FakeAudio()
+    await audio.resume()
+    const node = audio.createAnalyser() as unknown as AudioNode
+    render(<DotBeat source={node} file />)
+    await pass(6)
+    expect(status()).toBe('Listening')
+    expect(screen.getByText(/beats a minute$/)).toBeTruthy()
+    // Silence, as when a drum computer stops.
+    air.wave = () => 0
+    air.spectrum = () => Number.NEGATIVE_INFINITY
+    await pass(3)
+    expect(screen.queryByText(/beats a minute$/)).toBeNull()
+    drumming(2)
+    await pass(5)
+    expect(screen.getByText(/beats a minute$/)).toBeTruthy()
+    // The page puts its whole audio to sleep.
+    await act(() => audio.suspend())
+    expect(status()).toBe('')
+    expect(screen.queryByText(/beats a minute$/)).toBeNull()
+    await act(() => audio.resume())
+    expect(status()).toBe('Listening')
   })
 
   it('flashes three times a second at the most, however fast the beat', () => {

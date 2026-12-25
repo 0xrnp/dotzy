@@ -2,6 +2,8 @@
 export type HearingTrouble =
   /** It comes from another place, which does not allow this page to read it. */
   | 'elsewhere'
+  /** The same, and this page has it already. Then nobody hears it any more. */
+  | 'silenced'
   /** Somebody else has it, or the browser cannot do it. */
   | 'closed'
 
@@ -78,6 +80,9 @@ export function holdAudio(): () => void {
 /** An element can be given away only once in its life, so what came of it is kept. */
 const known = new WeakMap<HTMLMediaElement, MediaElementAudioSourceNode>()
 
+/** Whether it sounds through the audio of the page, now and for ever. */
+export const isTaken = (element: HTMLMediaElement): boolean => known.has(element)
+
 /** Reading it would give silence, and silence the player of the page as well. */
 export function isElsewhere(element: HTMLMediaElement): boolean {
   const from = element.currentSrc || element.src
@@ -93,7 +98,7 @@ export function isElsewhere(element: HTMLMediaElement): boolean {
 /**
  * The sound of a player on the page. From here on the player sounds through the audio of the page,
  * so take it only when that is awake and it is not from elsewhere. It stays joined to the speakers,
- * and is never put to sleep.
+ * and keeps the audio awake for as long as it plays.
  */
 export function hearElement(element: HTMLMediaElement): AudioNode {
   const old = known.get(element)
@@ -104,9 +109,18 @@ export function hearElement(element: HTMLMediaElement): AudioNode {
     const node = context.createMediaElementSource(element)
     known.set(element, node)
     node.connect(context.destination)
-    holdAudio()
-    // A phone puts it to sleep for a call. The next time somebody presses play it has to wake.
-    element.addEventListener('play', () => rouse(context))
+    let release = () => {}
+    const rest = () => {
+      release()
+      release = () => {}
+    }
+    const play = () => {
+      rest()
+      release = holdAudio()
+    }
+    element.addEventListener('play', play)
+    for (const over of ['pause', 'ended', 'emptied']) element.addEventListener(over, rest)
+    if (!element.paused) play()
     return node
   } catch {
     throw new HearingError('closed')

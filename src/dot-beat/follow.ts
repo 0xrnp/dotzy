@@ -4,6 +4,7 @@ import {
   hearElement,
   holdAudio,
   isElsewhere,
+  isTaken,
   pageAudio,
 } from './audio'
 import { Ear } from './ear'
@@ -56,13 +57,22 @@ export function follow(heard: Heard, tell: Tell): () => void {
   let source: AudioNode | null = null
   let context: BaseAudioContext | null = null
   const change = () => {
-    if (context?.state === 'running') begin()
+    if (context?.state === 'running') return begin()
+    if (!ear) return
+    // The page put its own audio to sleep, or a phone did it for a call.
+    if (isNode(heard)) return shut('idle')
+    release?.()
+    release = holdAudio()
+    shut('waiting')
   }
   const sounds = () => !isElement(heard) || !heard.paused
   const begin = () => {
-    if (ear || !sounds()) return
+    if (!sounds()) return
     try {
-      if (isElement(heard) && isElsewhere(heard)) throw new HearingError('elsewhere')
+      // Also one that is heard, because the next song can come from anywhere.
+      if (isElement(heard) && isElsewhere(heard))
+        throw new HearingError(isTaken(heard) ? 'silenced' : 'elsewhere')
+      if (ear) return
       if (!context) {
         // Only now, because a browser complains about one that is made before there is a sound.
         context = isNode(heard) ? heard.context : pageAudio()

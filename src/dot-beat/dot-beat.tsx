@@ -7,6 +7,7 @@ import { useDotzy } from '../look/provider'
 import type { Beat, Ear } from './ear'
 import { follow, type Heard, type HearingState } from './follow'
 import { useMicrophone } from './microphone'
+import { useOffScreen } from './off-screen'
 import { useSongFile } from './song-file'
 import { BeatStage, type DotBeatView } from './stage'
 import './dot-beat.css'
@@ -36,6 +37,8 @@ export interface DotBeatLabels {
   waiting: string
   silent: string
   elsewhere: string
+  /** The player of the page went on to a song from another site, and nobody hears that. */
+  silenced: string
   closed: string
   ended: string
   refused: string
@@ -60,6 +63,7 @@ const LABELS: DotBeatLabels = {
   waiting: 'Press anywhere to begin',
   silent: 'Nothing heard yet',
   elsewhere: 'This sound comes from another site, which does not let the dots hear it',
+  silenced: 'This song comes from another site, and is silent here',
   closed: 'The dots cannot hear this sound',
   ended: 'The microphone is off',
   refused: 'No microphone. Allow it for this site, then try again',
@@ -75,6 +79,9 @@ export interface DotBeatProps extends Omit<ComponentPropsWithoutRef<'div'>, 'chi
    * What it hears: an `<audio>` or `<video>` element or a ref to one, a `MediaStream`, or an
    * `AudioNode`. The player of the page goes on sounding, also when this is gone. Nothing is
    * recorded, and nothing is sent.
+   *
+   * A player whose songs come from another site needs `crossorigin="anonymous"`, and that site has
+   * to allow it. Without it a player that was heard once is silent for such a song, for everybody.
    */
   source?: DotBeatSource | null | undefined
   /**
@@ -93,9 +100,19 @@ export interface DotBeatProps extends Omit<ComponentPropsWithoutRef<'div'>, 'chi
   labels?: Partial<DotBeatLabels> | undefined
 }
 
-const TROUBLES = new Set(['elsewhere', 'closed', 'refused', 'missing', 'broken', 'brokenFile'])
+const TROUBLES = new Set([
+  'elsewhere',
+  'silenced',
+  'closed',
+  'refused',
+  'missing',
+  'broken',
+  'brokenFile',
+])
 /** Milliseconds that a tempo stays at the least, or nobody could read it. */
 const READS = 1500
+/** Milliseconds without a beat after which there is no tempo any more. */
+const FORGETS = 2500
 
 const heardOf = (source: DotBeatSource | null | undefined): Heard | null =>
   typeof source !== 'object' || !source ? null : 'current' in source ? source.current : source
@@ -128,10 +145,28 @@ export function DotBeat({
   const mic = useMicrophone()
   const { song, choose, play, close } = useSongFile()
 
+  // Nothing listens or plays that has no button to stop it.
+  const { state: asked, stop: letGo } = mic
+  useEffect(() => {
+    if (!microphone && asked !== 'off') letGo()
+  }, [microphone, asked, letGo])
+  useEffect(() => {
+    if (!file && song.player) close()
+  }, [file, song.player, close])
+  const root = useRef<HTMLDivElement>(null)
+  useOffScreen(root, () => {
+    if (asked !== 'off') letGo()
+    song.player?.pause()
+  })
+
   const told = useRef(0)
+  const forgets = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(forgets.current), [])
   const beats = useRef((_: Beat) => {})
   beats.current = (beat) => {
     onBeat?.(beat)
+    clearTimeout(forgets.current)
+    forgets.current = setTimeout(() => setTempo(null), FORGETS)
     const next = beat.tempo === null ? null : Math.round(beat.tempo)
     const now = performance.now()
     if (next === tempo || now - told.current < READS) return
@@ -169,6 +204,7 @@ export function DotBeat({
       ear.current = next
       stage.current?.listen(next)
       setHearing(state)
+      if (state !== 'hearing') setTempo(null)
     })
     return () => {
       stop()
@@ -197,7 +233,7 @@ export function DotBeat({
       : null
 
   return (
-    <div {...rest} className={className ? `dz-dot-beat ${className}` : 'dz-dot-beat'}>
+    <div {...rest} ref={root} className={className ? `dz-dot-beat ${className}` : 'dz-dot-beat'}>
       <div
         ref={box}
         className="dz-dot-beat-view"

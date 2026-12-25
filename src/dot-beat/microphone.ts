@@ -48,12 +48,12 @@ export function useMicrophone(): Microphone {
     tries.current = null
     if (mine?.stream) silence(mine.stream)
   }, [])
-  useEffect(() => release, [release])
-
   const stop = useCallback(() => {
     release()
     setNow({ state: 'off', stream: null })
   }, [release])
+  // The page can hide this and show it again, and then nothing listens any more.
+  useEffect(() => stop, [stop])
 
   const start = useCallback(() => {
     if (tries.current) return
