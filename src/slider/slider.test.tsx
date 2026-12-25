@@ -51,4 +51,17 @@ describe('Slider', () => {
     expect(thumb().disabled).toBe(true)
     expect(change).not.toHaveBeenCalled()
   })
+
+  it('goes the way the page reads', async () => {
+    render(
+      <div style={{ direction: 'rtl' }}>
+        <Slider label="share" defaultValue={20} />
+      </div>,
+    )
+    await userEvent.tab()
+    await userEvent.keyboard('{ArrowLeft}')
+    expect(thumb().value).toBe('21')
+    const wire = document.querySelector<HTMLElement>('.dw-slider-wire')
+    expect(wire?.style.transform).toBe('scaleX(-1)')
+  })
 })
