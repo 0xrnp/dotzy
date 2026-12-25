@@ -48,6 +48,7 @@ export function Definition({
           }}
         >
           <Base.Trigger
+            id={`${id}term`}
             className={className ? `dw-term ${className}` : 'dw-term'}
             openOnHover
             delay={250}
@@ -67,7 +68,13 @@ export function Definition({
           </Base.Trigger>
           <Base.Portal container={portal}>
             <Base.Positioner className="dw-term-positioner" sideOffset={6} collisionPadding={8}>
-              <Base.Popup className="dw-term-popup" initialFocus={false} finalFocus={false}>
+              <Base.Popup
+                className="dw-term-popup"
+                // The popup is a dialog, and takes its name from the term.
+                aria-labelledby={`${id}term`}
+                initialFocus={false}
+                finalFocus={false}
+              >
                 {meaning}
               </Base.Popup>
             </Base.Positioner>

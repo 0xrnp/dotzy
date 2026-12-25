@@ -100,6 +100,7 @@ describe('Definition', () => {
     view()
     await userEvent.tab()
     await waitFor(() => expect(popup()?.textContent).toBe('asks for the disk'))
+    expect(screen.getByRole('dialog', { name: 'fsync' })).toBe(popup())
     await userEvent.keyboard('{Enter}')
     expect(popup()).not.toBeNull()
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'fsync' }))
