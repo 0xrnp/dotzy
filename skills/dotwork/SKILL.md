@@ -67,6 +67,7 @@ Next.js, saved themes and theming: [references/setup.md](references/setup.md).
 | work that ends, or a level          | `Progress`, `Meter`                                                         |
 | one number, a trend                 | `Stat`, `Sparkline`, `Chart`                                                |
 | rows                                | `Table`; `DataTable` for search and pages; `List`                           |
+| a log                               | `LogView`                                                                   |
 | connected parts, jobs, tables       | `WireGraph`, `Pipeline`, `SchemaMap`, `Canvas`                              |
 | explain step by step                | `Player` with `ArrayView`, `TreeView`, `Sequence` and others                |
 | chat, agent at work, program output | `Conversation` with `PromptInput`, `AgentRun`, `Terminal`                   |
@@ -88,7 +89,8 @@ Next.js, saved themes and theming: [references/setup.md](references/setup.md).
 - **Popups of your own** render into `useDotwork().portal`, or they lose the theme.
 - **Label everything.** `label` is the name, a `placeholder` is not.
 - **Fields are read by `name`** inside `Form`. Server errors are returned by the
-  same names, and shown only if you pass `error={errors.name}`.
+  same names. The summary at the top always lists them; `error={errors.name}` also
+  shows one at its field. `FileUpload` is not read: it sends files with `upload`.
 - **`run` and `onSubmit` must be async** (return a promise). Throw to show failure;
   `fetch` does not throw on an error status.
 - **Sizes**: `Button` has `size="small"`. Control height is `--dw-control`.
@@ -100,6 +102,9 @@ Next.js, saved themes and theming: [references/setup.md](references/setup.md).
   what holds them.
 - **Import from `dotwork`** only. Icons of the library and its locale hook are not
   exported.
+- **A sortable column has `sortBy`**, not `sortable`. A `DataTable` column is a
+  `TableColumn` with more, and `TableColumn` is described in `table.md`, not in
+  `data-table.md`.
 - **Data shapes** (`items`, `steps`, `frames`) are typed: read the `## Types`
   section of the page.
 

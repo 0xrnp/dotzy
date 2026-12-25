@@ -34,16 +34,7 @@ export function Writing() {
 headings that follows the reader. `Heading` gives each part a link.
 
 ```tsx
-import {
-  Article,
-  Callout,
-  CodeBlock,
-  Heading,
-  highlightCode,
-  Quiz,
-  ReadingProgress,
-  SideNote,
-} from 'dotwork'
+import { Article, Callout, CodeBlock, Heading, Quiz, ReadingProgress, SideNote } from 'dotwork'
 
 const code = `const queue: Job[] = []
 if (queue.length >= 100) throw new Error('full')`
@@ -64,7 +55,7 @@ export function Queues() {
           A queue without a limit only moves the failure later.
           <SideNote>Later is usually the middle of the night.</SideNote>
         </p>
-        <CodeBlock code={code} language="ts" filename="queue.ts" highlight={highlightCode} />
+        <CodeBlock code={code} language="ts" filename="queue.ts" />
         <Callout title="Count what waits" signal="strained">
           The age of the oldest job says more than the length.
         </Callout>
@@ -87,8 +78,8 @@ export function Queues() {
 }
 ```
 
-`highlightCode` is a small highlighter that comes with the library. Give any other
-function that returns tokens to use your own.
+`language` alone colours the code, with a small highlighter that comes with the
+library. To use your own, give `highlight` a function that returns tokens.
 
 ## Markdown and MDX
 

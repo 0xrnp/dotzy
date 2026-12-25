@@ -142,7 +142,8 @@ function Restart() {
   return (
     <Button
       run={async () => {
-        await fetch('/api/restart', { method: 'POST' })
+        const answer = await fetch('/api/restart', { method: 'POST' })
+        if (!answer.ok) throw new Error('not restarted')
         toast({ title: 'Restarted', signal: 'done' })
       }}
     >
@@ -160,8 +161,8 @@ export function Page() {
 }
 ```
 
-`fetch` resolves for an error status too. Check `answer.ok` and throw, so that
-the button says that it failed.
+`fetch` resolves for an error status too. Check `answer.ok` and throw, as here, so
+that the button says that it failed.
 
 Also for dashboards: `Steps`, `Pipeline`, `Trace`, `Heatmap`, `Histogram`,
 `Scatter`, `Timeline`, `Kanban`, `EventCalendar`, `LogView`, `JsonView` and

@@ -54,6 +54,7 @@ A component of your own can write them the same way. `useDotwork` has the
 `locale` of the provider:
 
 ```tsx
+'use client'
 import { useDotwork } from 'dotwork'
 
 export function Price({ rupees }: { rupees: number }) {

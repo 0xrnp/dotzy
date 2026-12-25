@@ -20,7 +20,9 @@ const plans = [
 ]
 
 async function save(values: FormData) {
-  await fetch('/api/projects', { method: 'POST', body: values })
+  const answer = await fetch('/api/projects', { method: 'POST', body: values })
+  // fetch resolves for a 500 too. Throw, or the button says that it was created.
+  if (!answer.ok) throw new Error('not created')
 }
 
 export function NewProject() {
@@ -184,4 +186,8 @@ export function Signup() {
 
 Other controls that work inside a form with a `name`: `Select`, `Combobox`,
 `RadioGroup`, `CheckboxGroup`, `Switch`, `Slider`, `DatePicker`, `DateRangeField`,
-`TimeField`, `OneTimeCode`, `TagField`, `Rating`, `ColorField` and `FileUpload`.
+`TimeField`, `OneTimeCode`, `TagField`, `Rating` and `ColorField`.
+
+`FileUpload` is not one of them. It takes no `name` and submits nothing with the
+form: its `upload` function sends each file as it is chosen. Keep what `upload`
+answers, from `onFilesChange`, and send that with the form yourself.

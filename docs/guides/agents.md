@@ -19,11 +19,12 @@ text when `onSubmit` rejects.
 
 ```tsx
 import { Conversation, type ConversationMessage, PromptInput } from 'dotwork'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
-export function Chat({ ask }: { ask: (text: string) => Promise<string> }) {
+export function Chat({ ask }: { ask: (text: string, signal: AbortSignal) => Promise<string> }) {
   const [messages, setMessages] = useState<ConversationMessage[]>([])
   const [streaming, setStreaming] = useState(false)
+  const request = useRef<AbortController | null>(null)
 
   async function send(text: string) {
     const id = crypto.randomUUID()
@@ -33,12 +34,13 @@ export function Chat({ ask }: { ask: (text: string) => Promise<string> }) {
       { id, role: 'assistant', content: '', state: 'streaming' },
     ])
     setStreaming(true)
-    const answer = (content: string, state: 'done' | 'failed') =>
+    const { signal } = (request.current = new AbortController())
+    const answer = (content: string, state: 'done' | 'failed' | 'stopped') =>
       setMessages((all) => all.map((m) => (m.id === id ? { ...m, content, state } : m)))
     try {
-      answer(await ask(text), 'done')
+      answer(await ask(text, signal), 'done')
     } catch {
-      answer('', 'failed')
+      answer('', signal.aborted ? 'stopped' : 'failed')
     } finally {
       setStreaming(false)
     }
@@ -53,6 +55,7 @@ export function Chat({ ask }: { ask: (text: string) => Promise<string> }) {
         onSubmit={(text) => {
           void send(text)
         }}
+        onStop={() => request.current?.abort()}
       />
     </div>
   )
@@ -60,8 +63,9 @@ export function Chat({ ask }: { ask: (text: string) => Promise<string> }) {
 ```
 
 Text is shown as plain text. Give `renderContent` to show Markdown, and only as
-HTML that you have cleaned: a model's answer is not trusted input. `onStop` should
-abort your request.
+HTML that you have cleaned: a model's answer is not trusted input. Without
+`onStop` the stop button cannot be pressed. Pass the signal on to your request, so
+that it really ends.
 
 ## Watching an agent
 
@@ -90,9 +94,13 @@ export function Run() {
       <AgentRun
         label="release notes agent"
         steps={steps}
-        onDecision={(step, decision) =>
-          fetch(`/api/approvals/${step.id}`, { method: 'POST', body: decision })
-        }
+        onDecision={async (step, decision) => {
+          const answer = await fetch(`/api/approvals/${step.id}`, {
+            method: 'POST',
+            body: decision,
+          })
+          if (!answer.ok) throw new Error('not decided')
+        }}
       />
       <Terminal label="test output" state="running" lines={['412 tests', '0 failed']} />
     </>

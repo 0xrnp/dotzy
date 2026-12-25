@@ -64,7 +64,7 @@ export function Page() {
         rows={jobs}
         rowKey={(job) => job.id}
         columns={[
-          { key: 'id', header: 'job' },
+          { key: 'id', header: 'job', sortBy: (job) => job.id },
           {
             key: 'ok',
             header: 'state',
@@ -117,3 +117,9 @@ export function Page({ save }: { save: (values: FormData) => Promise<void> }) {
   )
 }
 ```
+
+## Article
+
+A post with contents, code, side notes and a quiz is in the blog guide:
+`node_modules/dotwork/dist/docs/guides/blog.md`, or
+`https://dots.0xrnp.in/docs/guides/blog.md`.
