@@ -95,7 +95,7 @@ const HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const
  * apart from what every object has.
  */
 export const noteId = (label: string) =>
-  `${label.replace(/[^a-z\d-]/g, (sign) => `_${sign.codePointAt(0)?.toString(16)}`)}`
+  `n-${label.replace(/[^a-z\d-]/g, (sign) => `_${sign.codePointAt(0)?.toString(16)}`)}`
 
 export const drawBlock = (block: Block, style: Style): ReactNode =>
   draw(block.node, { block, style }, block.at)

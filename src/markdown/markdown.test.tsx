@@ -144,6 +144,16 @@ describe('Markdown', () => {
 })
 
 describe('text that nobody has checked', () => {
+  it('may name a note or a language like something that every object has', () => {
+    for (const name of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
+      const text = `a[^${name}]\n\n[^${name}]: note\n\n[b][${name}]\n\n[${name}]: /c\n\n\`\`\`${name}\nd\n\`\`\`\n\n> [!${name}]\n> e`
+      const { container, unmount } = render(<Markdown>{text}</Markdown>)
+      expect(container.querySelector('.dz-notes-list li')?.textContent, name).toContain('note')
+      expect(container.querySelector('a[href="/c"]')?.textContent, name).toBe('b')
+      unmount()
+    }
+  })
+
   it('links only to the web, to mail and to this site', () => {
     const bad = [
       'javascript:alert(1)',
