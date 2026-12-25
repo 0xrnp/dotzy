@@ -227,7 +227,12 @@ export function InlineEdit({
         type="button"
         className="dw-inline-text"
         aria-labelledby={`${id}label ${id}text`}
-        aria-describedby={`${id}edit`}
+        // Without its field the label and the messages have nothing they know.
+        aria-describedby={joined(
+          describedBy,
+          `${id}edit`,
+          (description || message) && `${id}messages`,
+        )}
         onClick={open}
       >
         {shown}
@@ -352,7 +357,9 @@ export function InlineEdit({
         value={message && editing && !busy ? 1 : undefined}
         options={WIRE}
       />
-      <Messages description={description} message={message} />
+      <div id={`${id}messages`}>
+        <Messages description={description} message={message} />
+      </div>
     </Field.Root>
   )
 }

@@ -287,4 +287,17 @@ describe('InlineEdit', () => {
     await userEvent.click(screen.getByRole('button', { name: /^Not sent/ }))
     expect(send.mock.lastCall?.[0].get('title')).toBe('Oat')
   })
+
+  it('is described by its help, its error and the page while it is closed', () => {
+    const page = (error?: string) => (
+      <>
+        <p id="note">Public.</p>
+        <View description="One line." error={error} aria-describedby="note" />
+      </>
+    )
+    const { rerender } = render(page())
+    expect(descriptionOf(still())).toBe('Public. Press to change it One line.')
+    rerender(page('Taken.'))
+    expect(descriptionOf(still())).toBe('Public. Press to change it Taken.')
+  })
 })
