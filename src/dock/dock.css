@@ -8,14 +8,32 @@
   }
   .dz-dock-row {
     position: relative;
+    box-sizing: border-box;
     display: flex;
     gap: 8px;
-    min-width: 0;
+    /* All of them at their smallest, with the space between and beside them. */
+    min-width: calc(var(--dz-dock-count) * 32px + 12px);
     padding: 10px 10px 4px;
     /* A swipe up or down is still for the page. */
     touch-action: pan-y;
     -webkit-touch-callout: none;
     user-select: none;
+  }
+  /* Even the smallest buttons find no room, so they scroll. What cuts the row off at its sides cuts
+     it off above as well, so there is room for the names that nobody can press. */
+  .dz-dock[data-crowded] {
+    justify-content: start;
+    margin-top: -88px;
+    padding-top: 88px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--dz-line) transparent;
+    pointer-events: none;
+  }
+  .dz-dock[data-crowded] > .dz-dock-row {
+    touch-action: auto;
+    pointer-events: auto;
   }
   /* The box around it opens with the row, so only this one thing is laid out again. */
   .dz-dock-row::before {

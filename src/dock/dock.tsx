@@ -2,6 +2,7 @@ import { DirectionProvider } from '@base-ui/react/direction-provider'
 import { Toolbar } from '@base-ui/react/toolbar'
 import {
   type ComponentPropsWithoutRef,
+  type CSSProperties,
   type PointerEvent,
   type ReactNode,
   useEffect,
@@ -57,6 +58,8 @@ const SLID = 8
 const BESIDE = 40
 /** Pixels between a name and the edge of the window. */
 const EDGE = 4
+/** Milliseconds in which a browser presses by itself what a finger has left. */
+const SOON = 500
 
 const between = (value: number, least: number, most: number) =>
   Number.isFinite(value) ? Math.min(most, Math.max(least, value)) : least
@@ -67,6 +70,8 @@ class Lens implements Moving {
   most = 1
   /** Without movement it goes there at once. */
   still = false
+  /** The row is longer than its room and scrolls. */
+  crowded = false
   #x = 0
   #wantX = 0
   #amount = 0
@@ -140,21 +145,25 @@ class Lens implements Moving {
       after: Math.max(0, whole.right - edge.right),
     }
     const { items: swollen, left, right } = swell(row, this.#x, this.most, this.#amount)
+    // A long name at the end of the row stays in the window, or in the row if that scrolls.
+    const [low, high] = this.crowded ? [whole.left, whole.right] : [0, innerWidth]
+    // All is read before the first is written, or the page would be laid out for each of them.
+    const drawn = items.map((item, i) => {
+      const { scale = 1, shift = 0 } = swollen[i] ?? {}
+      const name = item.querySelector<HTMLElement>('.dz-dock-name')
+      const half = (name?.offsetWidth ?? 0) / 2 + EDGE
+      const middle = edge.left + item.offsetLeft + size / 2 + shift
+      const free = Math.min(high - half, Math.max(low + half, middle))
+      return { item, name, scale, shift, aside: (free - middle) / scale }
+    })
     const { style } = this.#row
     style.setProperty('--dz-dock-left', `${left}px`)
     style.setProperty('--dz-dock-right', `${-right}px`)
-    items.forEach((item, i) => {
-      const { scale = 1, shift = 0 } = swollen[i] ?? {}
+    for (const { item, name, scale, shift, aside } of drawn) {
       item.style.setProperty('--dz-dock-scale', String(scale))
       item.style.setProperty('--dz-dock-shift', `${shift}px`)
-      // A long name at the end of the row stays in the window.
-      const name = item.querySelector<HTMLElement>('.dz-dock-name')
-      if (!name) return
-      const half = name.offsetWidth / 2 + EDGE
-      const middle = edge.left + item.offsetLeft + size / 2 + shift
-      const free = Math.min(innerWidth - half, Math.max(half, middle))
-      name.style.setProperty('--dz-dock-aside', `${(free - middle) / scale}px`)
-    })
+      name?.style.setProperty('--dz-dock-aside', `${aside}px`)
+    }
   }
 
   /** The one at this place of the window, as it is now. */
@@ -196,6 +205,9 @@ export function Dock({
   const [near, setNear] = useState<string>()
   /** Where a finger came down, and if it has moved since. */
   const finger = useRef<{ x: number; slid: boolean } | null>(null)
+  /** When a finger let go after a slide. */
+  const slidAt = useRef(Number.NEGATIVE_INFINITY)
+  const [crowded, setCrowded] = useState(false)
   const ids = namesOf(items, ({ id }) => id)
   const most = motion === 'off' ? 1 : between(magnify, 1, 3)
 
@@ -212,7 +224,16 @@ export function Dock({
     if (!lens.current) return
     lens.current.most = most
     lens.current.still = motion === 'off'
-  }, [most, motion])
+    lens.current.crowded = crowded
+  }, [most, motion, crowded])
+  useEffect(() => {
+    const [line, room] = [row.current, row.current?.parentElement]
+    if (!line || !room) return
+    const observer = new ResizeObserver(() => setCrowded(line.offsetWidth > room.clientWidth))
+    observer.observe(line)
+    observer.observe(room)
+    return () => observer.disconnect()
+  }, [])
 
   const show = (event: PointerEvent) => {
     lens.current?.over(event.clientX)
@@ -225,15 +246,21 @@ export function Dock({
   }
 
   return (
-    <div {...rest} className={className ? `dz-dock ${className}` : 'dz-dock'}>
+    <div
+      {...rest}
+      className={className ? `dz-dock ${className}` : 'dz-dock'}
+      data-crowded={crowded || undefined}
+    >
       <DirectionProvider direction={direction}>
         <Toolbar.Root
           ref={row}
           aria-label={label}
           className="dz-dock-row"
+          style={{ '--dz-dock-count': items.length } as CSSProperties}
           onPointerDown={(event) => {
             if (event.pointerType === 'mouse' || !event.isPrimary) return
             finger.current = { x: event.clientX, slid: false }
+            slidAt.current = Number.NEGATIVE_INFINITY
             show(event)
           }}
           onPointerMove={(event) => {
@@ -248,8 +275,16 @@ export function Dock({
             const slid = finger.current?.slid
             const target = lens.current?.at(event.clientX, event.clientY)
             leave()
-            // After a slide the browser presses nothing by itself.
-            if (slid) target?.querySelector<HTMLElement>('.dz-dock-press')?.click()
+            if (!slid) return
+            target?.querySelector<HTMLElement>('.dz-dock-press')?.click()
+            slidAt.current = event.timeStamp
+          }}
+          onClickCapture={(event) => {
+            // After a short slide the browser presses as well, and what the finger began on.
+            // `detail` is 0 for a key.
+            if (event.detail === 0 || event.timeStamp - slidAt.current > SOON) return
+            event.preventDefault()
+            event.stopPropagation()
           }}
           onPointerCancel={leave}
           onPointerLeave={(event) => {

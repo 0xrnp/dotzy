@@ -75,6 +75,43 @@ describe('Dock', () => {
     expect(press.mock.calls).toEqual([['map']])
   })
 
+  it('does not press again when the browser presses as well', () => {
+    layOut()
+    const press = vi.fn()
+    render(<Dock label="Rooms" items={itemsWith(press)} />)
+    finger('pointerDown', 10)
+    finger('pointerMove', 20)
+    finger('pointerUp', 20)
+    const letters = screen.getByRole('button', { name: /Letters/ })
+    expect(fireEvent.click(letters, { detail: 1 })).toBe(false)
+    expect(press.mock.calls).toEqual([['letters']])
+    // The next one is meant.
+    finger('pointerDown', 10)
+    finger('pointerUp', 10)
+    fireEvent.click(letters, { detail: 1 })
+    expect(press).toHaveBeenCalledTimes(2)
+  })
+
+  it('measures first and writes after, so that nothing is laid out twice in a frame', async () => {
+    layOut()
+    render(<Dock label="Rooms" items={itemsWith(() => {})} />)
+    const did: string[] = []
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(() => {
+      did.push('read')
+      return 48
+    })
+    vi.spyOn(CSSStyleDeclaration.prototype, 'setProperty').mockImplementation(() => {
+      did.push('write')
+    })
+    fireEvent.pointerMove(screen.getByRole('toolbar'), { pointerType: 'mouse', clientX: 4 })
+    did.length = 0
+    await vi.waitFor(() => expect(did).toContain('write'))
+    // Only the first frame.
+    const frame = did.slice(0, did.lastIndexOf('write', did.indexOf('write') + 8) + 1)
+    expect(frame.indexOf('read')).toBe(0)
+    expect(frame.lastIndexOf('read')).toBeLessThan(frame.indexOf('write'))
+  })
+
   it('presses nothing for a finger that leaves, or that scrolls the page', () => {
     layOut()
     const press = vi.fn()
