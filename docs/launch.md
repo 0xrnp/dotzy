@@ -41,8 +41,16 @@ Check, signed out:
 
 On 25 Dec 2026 the name `dotwork` was free. npm can still refuse a name that is
 too close to another one, and only says so when you publish. If it does, use the
-scoped name `@0xrnp/dotwork`: change `name` in `package.json` and every
-`from 'dotwork'` in the README, the guides, the skill and the website.
+scoped name `@0xrnp/dotwork`: change `name` in `package.json`, then search for
+every import and install of `dotwork` and change those too:
+
+```sh
+git grep -nE "['\"\`]dotwork(/[^'\"\`]*)?['\"\`]|(install|add|i) dotwork|node_modules/dotwork"
+```
+
+That finds imports such as `'dotwork'` and `'dotwork/styles.css'`, install
+commands, and the places in `scripts/api.mjs` and `scripts/guides.mjs` that
+write or expect the name. Run `pnpm check` afterwards.
 
 1. Have an npm account with two-factor sign-in, then `npm login`.
 2. `npm view dotwork` should still answer 404.
