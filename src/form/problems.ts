@@ -9,6 +9,8 @@ export interface Problem {
   label: string
   /** Where to go to put it right. */
   target?: HTMLElement | undefined
+  /** A check of the page said so, and can take it back whichever field is changed. */
+  checked?: boolean | undefined
   /** Its value has changed since, and nothing is known to be wrong with it any more. */
   changed?: boolean | undefined
 }
@@ -84,7 +86,7 @@ function collect(form: HTMLFormElement) {
   const elsewhere: Problem[] = []
   const nameIn = (box: Element) =>
     controls.find((control) => control.name && box.contains(control))?.name ?? ''
-  const add = (from: Element, message: string) => {
+  const add = (from: Element, message: string, checked = false) => {
     const box = boxOf(from, controls, fields)
     if (found.has(box)) return
     const target =
@@ -92,14 +94,14 @@ function collect(form: HTMLFormElement) {
         ? from
         : (box.querySelector<HTMLElement>(HELD) ?? box.querySelector<HTMLElement>(CAN_FOCUS))
     const label = labelIn(box, target)
-    found.set(box, { name: nameIn(box), message, label, target: target ?? undefined })
+    found.set(box, { name: nameIn(box), message, label, target: target ?? undefined, checked })
   }
-  const addNamed = (errors: FormErrors) => {
+  const addNamed = (errors: FormErrors, checked = false) => {
     for (const [name, message] of Object.entries(errors)) {
       if (!message) continue
       const control = controls.find((one) => one.name === name)
-      if (control) add(control, message)
-      else elsewhere.push({ name, message, label: '' })
+      if (control) add(control, message, checked)
+      else elsewhere.push({ name, message, label: '', checked })
     }
   }
   const all = () => [...elsewhere, ...[...found.values()].sort(inPageOrder)]
@@ -137,7 +139,7 @@ export function problemsIn(
       add(control, control.validationMessage)
     }
   }
-  addNamed(more)
+  addNamed(more, true)
   return all()
 }
 

@@ -47,6 +47,12 @@ const PART = 'data-form-step'
 /** A second press this soon was meant for the button that was there before. */
 const DOUBLE_PRESS = 500
 
+/** Without those that are not set, or one of them would hide what an earlier check has found. */
+const together = (all: readonly (FormErrors | undefined)[]): FormErrors =>
+  Object.fromEntries(
+    all.flatMap((errors) => Object.entries(errors ?? {}).filter(([, message]) => message)),
+  )
+
 const stepOf = (target: Element | undefined) =>
   target?.closest(`[${PART}]`)?.getAttribute(PART) ?? undefined
 
@@ -79,13 +85,14 @@ export function FormSteps({
   const last = at >= steps.length - 1
 
   const box = useRef<HTMLDivElement>(null)
+  const next = useRef<HTMLButtonElement>(null)
   const parts = () => [...(box.current?.querySelectorAll<HTMLElement>(`[${PART}]`) ?? [])]
   const partOf = (step: string | undefined) => parts().find((one) => stepOf(one) === step) ?? null
 
-  const go = (next: string | undefined) => {
-    if (next === undefined || next === id) return
-    setHeld(next)
-    onStepChange?.(next)
+  const go = (to: string | undefined) => {
+    if (to === undefined || to === id) return
+    setHeld(to)
+    onStepChange?.(to)
   }
 
   // Counts, so that what is typed while an earlier state is on its way is not taken as sent.
@@ -103,8 +110,7 @@ export function FormSteps({
   const { formProps, errors, problems, summary, failure, button } = useForm(
     {
       ...work,
-      check: (values) =>
-        Object.assign({}, ...steps.map((step) => step.check?.(values)), check?.(values)),
+      check: (values) => together([...steps.map((step) => step.check?.(values)), check?.(values)]),
       onInput: (event) => {
         onInput?.(event)
         // A search in a list that opens over the page is no answer.
@@ -114,8 +120,9 @@ export function FormSteps({
       },
     },
     {
-      part: () =>
-        last
+      part: (submitter) =>
+        // Any other button, such as one for a draft, sends all of it.
+        last || (submitter && submitter !== next.current)
           ? undefined
           : { element: partOf(id), check: current?.check, pass: () => go(steps[at + 1]?.id) },
       reveal: (target) => flushSync(() => go(stepOf(target))),
@@ -221,7 +228,7 @@ export function FormSteps({
       <div className="dw-form-end">
         {failure}
         {last ? null : (
-          <Button type={live ? 'submit' : 'button'} className="dw-form-steps-next">
+          <Button ref={next} type={live ? 'submit' : 'button'} className="dw-form-steps-next">
             {nextLabel}
           </Button>
         )}

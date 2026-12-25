@@ -290,4 +290,37 @@ describe('FormSteps', () => {
     await press(/^Not sent/)
     await waitFor(() => expect(asks()).toBe(false))
   })
+
+  it('sends all of it from another button on any step', async () => {
+    const send = vi.fn((_: FormData) => undefined)
+    const draft = (
+      <button type="submit" name="as" value="draft">
+        keep a draft
+      </button>
+    )
+    render(
+      <View onSubmit={send} actions={draft} steps={steps.slice(0, 1).concat(steps.slice(2))} />,
+    )
+    await userEvent.type(box('name'), 'Bo')
+    await press('keep a draft')
+    expect(send).toHaveBeenCalledTimes(1)
+    expect(send.mock.lastCall?.[0].get('as')).toBe('draft')
+    expect(title()).toBe('Step 1 of 2: Who is it for?')
+  })
+
+  it('hears every check, also when a later one has nothing against the same field', async () => {
+    const send = vi.fn()
+    const strict: FormStep = {
+      id: 'a',
+      label: 'a',
+      check: () => ({ note: 'Too short.' }),
+    }
+    const all = [strict, ...steps.slice(2)]
+    render(
+      <View onSubmit={send} steps={all} defaultStep="end" check={() => ({ note: undefined })} />,
+    )
+    await press('Send')
+    expect(send).not.toHaveBeenCalled()
+    screen.getByRole('link', { name: 'note: Too short.' })
+  })
 })

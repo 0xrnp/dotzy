@@ -68,8 +68,8 @@ export interface FormPart {
 }
 
 export interface FormStage {
-  /** The part that is on the page now, unless it is the last one. */
-  part?: (() => FormPart | undefined) | undefined
+  /** The part to check, unless the button that was pressed sends all of it. */
+  part?: ((submitter: HTMLElement | null) => FormPart | undefined) | undefined
   /** Puts what a link of the summary leads to on the page. */
   reveal?: ((target: HTMLElement) => void) | undefined
   /** Called as all of it is sent. What it gives back is called when that was accepted. */
@@ -189,14 +189,14 @@ export function useForm(
     if (touches === 0 || !form || !found.current) return
     const { problems: before, values } = found.current
     const now = new FormData(form)
-    const { check: checked, errors: said } = latest.current
-    const wrong = problemsIn(form, { more: checked?.(now), said })
+    const { check: ask, errors: said } = latest.current
+    const wrong = problemsIn(form, { more: ask?.(now), said })
     setProblems(
       before.map((problem) => {
-        const { name, target } = problem
+        const { name, target, checked } = problem
         const still = wrong.find((one) => one.target === target && one.name === name)
         if (still) return still
-        const changed = name === '' || answerTo(now, name) !== answerTo(values, name)
+        const changed = checked || name === '' || answerTo(now, name) !== answerTo(values, name)
         return changed ? { ...problem, changed } : problem
       }),
     )
@@ -271,7 +271,7 @@ export function useForm(
     // A form in a dialog that this one opens is not this form.
     if (event.target !== event.currentTarget) return
     const { submitter } = event.nativeEvent
-    const here = part?.()
+    const here = part?.(submitter)
     if (here) {
       event.preventDefault()
       pass(event.currentTarget, submitter, here)

@@ -140,8 +140,11 @@ describe('Form', () => {
     await userEvent.type(email(), 'a{Enter}')
     expect(send).not.toHaveBeenCalled()
     expect(links().map((link) => link.textContent)).toEqual(['place: Not the same.'])
-    // The other of the two is changed.
+    // The other of the two is changed, and that puts it right as well.
     await userEvent.type(email(), 'b')
+    expect(place().getAttribute('aria-invalid')).not.toBe('true')
+    screen.getByRole('region', { name: 'All of it changed. Send it again.' })
+    await userEvent.type(place(), 'b')
     expect(place().getAttribute('aria-invalid')).toBe('true')
     await userEvent.type(place(), 'c')
     expect(place().getAttribute('aria-invalid')).not.toBe('true')
