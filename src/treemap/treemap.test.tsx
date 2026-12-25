@@ -52,6 +52,30 @@ describe('Treemap', () => {
     expect(paths).toEqual([['photos'], []])
   })
 
+  it('shows the first part after going in, and the way that was left after coming back', async () => {
+    render(treemap())
+    const title = () => document.querySelector('.dz-plot-readout-title')?.textContent
+    act(() => slider().focus())
+    await userEvent.keyboard('{ArrowDown}')
+    expect(title()).toBe('music')
+    await userEvent.keyboard('{ArrowUp}{Enter}')
+    expect(title()).toBe('snow')
+    await userEvent.keyboard('{ArrowDown}')
+    expect(title()).toBe('garden')
+    await userEvent.keyboard('{Escape}')
+    expect(title()).toBe('photos')
+  })
+
+  it('says with the pointer what can be gone into', () => {
+    render(treemap())
+    const board = () => document.querySelector('.dz-treemap-board')
+    act(() => slider().focus())
+    expect(board()?.hasAttribute('data-enter')).toBe(true)
+    fireEvent.change(slider(), { target: { value: '3' } })
+    expect(said()).toBe('music: 30, 30%')
+    expect(board()?.hasAttribute('data-enter')).toBe(false)
+  })
+
   it('keeps the keyboard when the way back is pressed', async () => {
     render(treemap({ defaultPath: ['photos'] }))
     await userEvent.click(screen.getByRole('button', { name: 'all' }))

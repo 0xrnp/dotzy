@@ -193,6 +193,8 @@ const Names = memo(function Names({
 interface PictureProps {
   id: string
   branch: Branch
+  /** Keys of the parts that were gone into. */
+  way: readonly string[]
   /** Sum of the whole, for the share. */
   total: number
   height: number
@@ -207,7 +209,8 @@ interface PictureProps {
 }
 
 function Picture(props: PictureProps) {
-  const { id, branch, total, height, words, read, share, count, onEnter, onLeave, input } = props
+  const { id, branch, way, total, height, words, read, share, count, onEnter, onLeave, input } =
+    props
   const live = useLive()
   const [box, measured] = useWidth<HTMLDivElement>()
   const [picked, setPicked] = useState<string | null>(null)
@@ -239,6 +242,20 @@ function Picture(props: PictureProps) {
   const pick = (next: number | null) => setPicked(next === null ? null : (tiles[next]?.key ?? null))
   const canvas = useField(frame, index ?? -1, from)
 
+  // With the focus in the picture, something in it is always shown: the first part after going in,
+  // and after coming back the one that was left.
+  const place = way.join('\n')
+  const last = useRef(way)
+  useEffect(() => {
+    const before = last.current
+    last.current = way
+    if (before === way || document.activeElement !== input.current) return
+    if (before.join('\n') === place) return
+    const left = before.length > way.length ? before[way.length] : undefined
+    const found = tiles.find(({ key }) => key === left) ?? tiles[0]
+    setPicked(found?.key ?? null)
+  }, [way, place, tiles, input])
+
   const textOf = (i: number) => {
     const tile = tiles[i]
     if (!tile) return ''
@@ -252,10 +269,15 @@ function Picture(props: PictureProps) {
       .filter(Boolean)
       .join(', ')
   }
-  const enter = (i: number) => {
-    const tile = tiles[i]
+  /** The tile that a press goes into. */
+  const doorOf = (i: number | null) => {
+    const tile = i === null ? undefined : tiles[i]
     const top = tile && (tile.parent < 0 ? tile : tiles[tile.parent])
-    if (!top || top.branch.parts.length === 0) return
+    return top && top.branch.parts.length > 0 ? top : undefined
+  }
+  const enter = (i: number) => {
+    const top = doorOf(i)
+    if (!top) return
     const { left, top: up, right, bottom } = top.cells
     from.current = [(left + right) / 2, (up + bottom) / 2]
     onEnter(top.branch.key)
@@ -268,6 +290,7 @@ function Picture(props: PictureProps) {
       <div
         className="dz-treemap-board"
         data-live={live || undefined}
+        data-enter={doorOf(index) ? '' : undefined}
         style={{ height: rows * GAP }}
       >
         {live ? (
@@ -446,6 +469,7 @@ export function Treemap({
       <Picture
         id={id}
         branch={branch}
+        way={keys}
         total={root.value}
         height={height}
         words={words}
