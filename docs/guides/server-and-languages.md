@@ -9,9 +9,11 @@ order: 11
 
 ## On a server
 
-Every component renders on a server. Nothing reads `window`, the time or a random
-number while rendering, and components with state are marked `'use client'`, so a
-server component can use them directly.
+Every component renders on a server. What it draws there does not depend on
+`window`, the time or a random number, and components with state are marked
+`'use client'`, so a server component can use them directly. Until scripts run,
+what needs the visitor's clock waits for it: a `DotClock` is empty, and a
+`Timeline` without `now` marks nothing as upcoming and writes its times in UTC.
 
 ```tsx
 import { Card, Status } from 'dotwork'
