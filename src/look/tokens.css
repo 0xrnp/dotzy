@@ -89,6 +89,7 @@
   }
 
   /* A size includes its edge. Many pages say so for everything, but not all of them. */
+  :where([data-dw]),
   :where([class^="dw-"], [class*=" dw-"]),
   :where([class^="dw-"], [class*=" dw-"]) :where(*),
   :where([class^="dw-"], [class*=" dw-"])::before,
