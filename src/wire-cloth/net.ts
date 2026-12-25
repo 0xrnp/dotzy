@@ -13,6 +13,8 @@ const PACE = 5.2
 const REACH = 34
 const DEPTH = 900
 const MOST_RINGS = 3
+/** The share of the wind for a cloth that somebody wants to read. */
+const CALMER = 0.55
 
 export interface NetLook {
   hang: WireClothHang
@@ -92,7 +94,7 @@ export class Net implements Scene {
     const columns = Math.max(5, Math.round(wide / mesh) + 1)
     const rows = Math.max(4, Math.round(tall / mesh) + 1)
     this.#cloth = new Cloth(columns, rows, this.#size, hang, loose)
-    this.#cloth.settle(1.6, side ? 1 : Math.min(1, wind))
+    this.#cloth.settle(1.6, side ? 1 : Math.min(1, wind) * (flat ? CALMER : 1))
     this.#moves = false
     this.redraw()
   }
@@ -173,7 +175,7 @@ export class Net implements Scene {
       return false
     }
     const { hang, flat, wind: own } = this.#look
-    const wind = motion === 'lively' ? own * (flat && hang !== 'side' ? 0.55 : 1) : 0
+    const wind = motion === 'lively' ? own * (flat && hang !== 'side' ? CALMER : 1) : 0
     this.#time += dt
     for (const ring of this.#rings) ring.age += dt
     this.#rings = this.#rings.filter(({ age }) => age < 1.5)
