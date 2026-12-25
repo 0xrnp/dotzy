@@ -3,6 +3,7 @@ export const OTHER_NAMES = {
   accordion: ['collapsible', 'disclosure', 'expander', 'faq'],
   'agent-run': ['agent', 'tool calls', 'chain of thought'],
   avatar: ['user picture', 'profile photo'],
+  'bar-chart': ['stacked bars', 'grouped bars', 'column chart', 'horizontal bars', '100% stacked'],
   breadcrumb: ['path', 'trail'],
   burst: ['confetti', 'celebration'],
   button: ['cta', 'submit', 'loading button'],

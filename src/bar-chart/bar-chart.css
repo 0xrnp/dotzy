@@ -1,0 +1,263 @@
+@layer dotzy {
+  .dz-bars-body {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    margin-top: 16px;
+    padding-right: 10px;
+    font-size: 0.8125em;
+    font-variant-numeric: tabular-nums;
+  }
+  .dz-bars-body[data-totals] {
+    margin-top: 32px;
+  }
+  /* Sideways it follows the page, also one that reads from right to left. */
+  .dz-bars-body[data-across] {
+    direction: inherit;
+    grid-template-columns: fit-content(38%) minmax(0, 1fr);
+    padding-right: 0;
+  }
+  .dz-bars-side {
+    position: relative;
+    display: grid;
+    color: var(--dz-quiet);
+    justify-items: end;
+    min-width: 10px;
+    padding-inline-end: 12px;
+  }
+  .dz-bars-body:not([data-across]) > .dz-bars-side {
+    grid-template-rows: 100%;
+    align-items: end;
+  }
+  .dz-bars-tick {
+    position: relative;
+    grid-area: 1 / 1;
+    height: 0;
+    line-height: 0;
+    white-space: nowrap;
+    transition: bottom var(--dz-move-reflow);
+  }
+  .dz-bars-body[data-across] > .dz-bars-side {
+    grid-auto-rows: minmax(0, 1fr);
+    justify-items: start;
+    min-width: 0;
+    color: var(--dz-ink);
+    font-size: 1.1em;
+  }
+  .dz-bars-name {
+    display: grid;
+    align-items: center;
+    max-width: 100%;
+    min-height: 0;
+  }
+  .dz-bars-name > span {
+    display: -webkit-box;
+    max-height: 100%;
+    overflow: hidden;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .dz-bars-foot {
+    position: relative;
+    grid-column: 2;
+    height: 1.6em;
+    margin-top: 10px;
+    color: var(--dz-quiet);
+  }
+  .dz-bars-foot > span {
+    position: absolute;
+    white-space: nowrap;
+    translate: -50% 0;
+    transition:
+      left var(--dz-move-reflow),
+      inset-inline-start var(--dz-move-reflow);
+  }
+  .dz-bars-body[data-across] > .dz-bars-foot > span:dir(rtl) {
+    translate: 50% 0;
+  }
+  .dz-bars-plot {
+    position: relative;
+  }
+  .dz-bars-body[data-across] > :is(.dz-bars-plot, .dz-bars-foot) {
+    margin-inline-end: max(10px, var(--dz-bars-after));
+  }
+  .dz-bars-rule {
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--dz-line);
+    transition:
+      bottom var(--dz-move-reflow),
+      inset-inline-start var(--dz-move-reflow);
+  }
+  .dz-bars-body[data-across] .dz-bars-rule {
+    inset-block: 0;
+    inset-inline-end: auto;
+    width: 1px;
+    height: auto;
+  }
+  .dz-bars-rule[data-zero] {
+    z-index: 1;
+    background: var(--dz-faint);
+  }
+
+  .dz-bars-row {
+    position: absolute;
+    inset-block: 0;
+    transition:
+      left var(--dz-move-reflow),
+      width var(--dz-move-reflow),
+      top var(--dz-move-reflow),
+      height var(--dz-move-reflow);
+  }
+  .dz-bars-body[data-across] .dz-bars-row {
+    inset-block: auto;
+    inset-inline: 0;
+  }
+  .dz-bars-inner {
+    position: absolute;
+    inset: 0 12%;
+  }
+  .dz-bars-body[data-across] .dz-bars-inner {
+    inset: 5px 0;
+  }
+  .dz-bars-bar {
+    position: absolute;
+    /* A value of zero is a sliver. A missing one is nothing. */
+    min-height: 2px;
+    padding: 1px 1px 0;
+    background: var(--dz-ground);
+    transition:
+      inset var(--dz-move-reflow),
+      width var(--dz-move-reflow),
+      height var(--dz-move-reflow);
+  }
+  .dz-bars-bar[data-below] {
+    padding: 0 1px 1px;
+  }
+  .dz-bars-body[data-across] .dz-bars-bar {
+    min-width: 2px;
+    padding-block: 1px;
+    padding-inline: 0 1px;
+  }
+  .dz-bars-bar > .dz-plot-mark {
+    height: 100%;
+  }
+  .dz-bars-total {
+    position: absolute;
+    left: 50%;
+    margin-bottom: 4px;
+    padding-inline: 3px;
+    background: var(--dz-ground);
+    line-height: 1.2;
+    white-space: nowrap;
+    translate: -50% 0;
+    transition: bottom var(--dz-move-reflow);
+  }
+  .dz-bars-body[data-across] .dz-bars-total {
+    top: 50%;
+    left: auto;
+    margin: 0 5px;
+    padding-inline: 2px;
+    translate: 0 -50%;
+    transition: inset-inline-start var(--dz-move-reflow);
+  }
+
+  .dz-bars-limit {
+    position: absolute;
+    inset-inline: 0;
+    border-top: 1px dashed var(--dz-quiet);
+    color: var(--dz-quiet);
+    transition:
+      bottom var(--dz-move-reflow),
+      inset-inline-start var(--dz-move-reflow);
+  }
+  .dz-bars-limit[data-signal="strained"] {
+    border-color: var(--dz-strain);
+    color: var(--dz-strain);
+  }
+  .dz-bars-limit[data-signal="failed"] {
+    border-color: var(--dz-hot);
+    color: var(--dz-hot);
+  }
+  .dz-bars-limit-name {
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .dz-bars-body[data-across] .dz-bars-limit {
+    inset-block: 0;
+    inset-inline-end: auto;
+    border-top: 0;
+    border-inline-start: 1px dashed;
+  }
+  .dz-bars-body[data-across] .dz-bars-limit-name {
+    inset: auto auto 100% 0;
+    translate: -50% 0;
+  }
+
+  .dz-bars-band {
+    position: absolute;
+    background: var(--dz-ink);
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  /* The totals stand close to the plot. */
+  .dz-bars-body[data-across] .dz-plot-input {
+    outline-offset: 2px;
+  }
+  .dz-bars-readout {
+    margin: 6px 10px;
+    font-size: 1.05em;
+  }
+
+  /* Light runs along the bars of what works, as it does along a wire. */
+  .dz-bars-bar > :is([data-signal="live"], [data-signal="busy"]) {
+    --dz-bars-dim: color-mix(in srgb, currentColor 62%, var(--dz-ground));
+    background:
+      linear-gradient(
+        var(--dz-bars-way, 0deg),
+        var(--dz-bars-dim) 20%,
+        currentColor 56%,
+        currentColor 64%,
+        var(--dz-bars-dim) 72%
+      )
+      0 0 / var(--dz-bars-wave, 100% 88px);
+    animation: dz-bars-up 1.4s linear infinite;
+  }
+  .dz-bars-body[data-across] .dz-bars-bar > :is([data-signal="live"], [data-signal="busy"]) {
+    --dz-bars-way: 90deg;
+    --dz-bars-wave: 88px 100%;
+    animation-name: dz-bars-along;
+  }
+  .dz-bars-body[data-across]:dir(rtl)
+    .dz-bars-bar
+    > :is([data-signal="live"], [data-signal="busy"]) {
+    --dz-bars-way: 270deg;
+    animation-direction: reverse;
+  }
+  :is([data-dz-motion="off"], [data-dz-motion="calm"]) .dz-bars-body .dz-bars-bar > [data-look] {
+    background: currentColor;
+    animation: none;
+  }
+  :is([data-dz-motion="off"], [data-dz-motion="calm"])
+    .dz-bars-body
+    .dz-bars-bar
+    > [data-look="1"] {
+    background: none;
+  }
+  @keyframes dz-bars-up {
+    to {
+      background-position: 0 -88px;
+    }
+  }
+  @keyframes dz-bars-along {
+    to {
+      background-position: 88px 0;
+    }
+  }
+}

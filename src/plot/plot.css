@@ -1,0 +1,174 @@
+@layer dotzy {
+  .dz-plot {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .dz-plot > figcaption {
+    color: var(--dz-quiet);
+  }
+  .dz-plot-empty {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    height: var(--dz-plot-height);
+    margin-top: 16px;
+    color: var(--dz-quiet);
+    text-align: center;
+  }
+  .dz-plot-empty > .dz-wire {
+    width: min(260px, 100%);
+    height: 44px;
+  }
+  .dz-plot-busy {
+    height: 12px;
+    margin-top: 4px;
+  }
+  .dz-plot-busy > .dz-wire {
+    height: 100%;
+  }
+
+  .dz-plot-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dz-plot-legend > li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+  }
+  .dz-plot-swatch {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+  .dz-plot-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .dz-plot-word {
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+  }
+  .dz-plot-word:is([data-signal="failed"], [data-signal="down"]) {
+    color: var(--dz-hot);
+  }
+  .dz-plot-word[data-signal="strained"] {
+    color: var(--dz-strain);
+  }
+
+  /*
+   * Areas that can be told apart without their colours: all dots, an outline, lines of dots that
+   * lean, dots far apart, and rows. The first three are those of the bars of a `Chart`.
+   */
+  .dz-plot-mark {
+    display: block;
+    background: currentColor;
+    color: var(--dz-plot-tone, var(--dz-series-1));
+    mask: var(--dz-fill);
+  }
+  .dz-plot-mark[data-look="1"] {
+    background: none;
+    color: var(--dz-plot-tone, var(--dz-series-2));
+    box-shadow: inset 0 0 0 1.5px currentColor;
+    mask: none;
+  }
+  .dz-plot-mark[data-look="2"] {
+    color: var(--dz-plot-tone, var(--dz-series-3));
+    mask:
+      radial-gradient(circle at 1px 7px, #000 0.9px, transparent 1.3px) 0 0 / 8px 8px round,
+      radial-gradient(circle at 3px 5px, #000 0.9px, transparent 1.3px) 0 0 / 8px 8px round,
+      radial-gradient(circle at 5px 3px, #000 0.9px, transparent 1.3px) 0 0 / 8px 8px round,
+      radial-gradient(circle at 7px 1px, #000 0.9px, transparent 1.3px) 0 0 / 8px 8px round;
+  }
+  .dz-plot-mark[data-look="3"] {
+    color: var(--dz-plot-tone, var(--dz-series-4));
+    mask:
+      radial-gradient(circle at 2px 2px, #000 1.2px, transparent 1.6px) 0 0 / 8px 8px round,
+      radial-gradient(circle at 6px 6px, #000 1.2px, transparent 1.6px) 0 0 / 8px 8px round;
+  }
+  .dz-plot-mark[data-look="4"] {
+    color: var(--dz-plot-tone, var(--dz-series-5));
+    mask: radial-gradient(circle at 1.5px 2px, #000 1.1px, transparent 1.5px) 0 0 / 3px 7px round;
+  }
+  .dz-plot-mark:is([data-signal="failed"], [data-signal="down"]) {
+    color: var(--dz-hot);
+  }
+  .dz-plot-mark[data-signal="strained"] {
+    color: var(--dz-strain);
+  }
+
+  .dz-plot-reader {
+    position: absolute;
+    inset: 0;
+    touch-action: pan-y;
+  }
+  .dz-plot-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    appearance: none;
+    background: none;
+    pointer-events: none;
+  }
+  .dz-plot-input:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 6px;
+  }
+  .dz-plot-input::-webkit-slider-thumb {
+    appearance: none;
+    width: 0;
+    height: 0;
+  }
+  .dz-plot-input::-moz-range-thumb {
+    width: 0;
+    height: 0;
+    border: 0;
+  }
+  .dz-plot-readout {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    gap: 2px;
+    min-width: 120px;
+    max-width: min(280px, 72%);
+    padding: 8px 12px;
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    color: var(--dz-ink);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    pointer-events: none;
+  }
+  .dz-plot-readout-title {
+    color: var(--dz-quiet);
+    overflow-wrap: anywhere;
+  }
+  .dz-plot-readout-row {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    overflow-wrap: anywhere;
+  }
+  .dz-plot-readout-row > :last-child {
+    flex: none;
+    font-weight: var(--dz-weight-strong);
+  }
+  /* Up to thousands of cells, so they must not take part in the page's layout. */
+  .dz-plot-data {
+    contain: strict;
+  }
+  @media (forced-colors: active) {
+    .dz-plot-mark {
+      forced-color-adjust: none;
+    }
+  }
+}
