@@ -34,7 +34,9 @@ describe('colours', () => {
     expect(parse('rgb(1, 2, 3)')).toEqual([1, 2, 3])
     expect(parse('rgb(1 2 3)')).toEqual([1, 2, 3])
     expect(parse('oklch(62.8% 0.2577 29.23deg)')).toEqual([255, 0, 0])
-    for (const none of ['', '#ab', '#12345', 'rgb(1 2)', 'oklch(1 2)', 'red'])
+    expect(parse('rgb(.4 2.5e1 +3)')).toEqual([0, 25, 3])
+    const odd = ['rgb(1.2.3 4 5)', 'rgb(. 4 5)', 'oklch(0.5 0..1 20)']
+    for (const none of ['', '#ab', '#12345', 'rgb(1 2)', 'oklch(1 2)', 'red', ...odd])
       expect(parse(none)).toBeNull()
   })
 

@@ -64,7 +64,7 @@ export function write(rgb: Rgb, format: ColorFormat): string {
 }
 
 const HEX = /^#(?:[\da-f]{3}|[\da-f]{6})$/i
-const NUMBER = '([+-]?[\\d.]+(?:e[+-]?\\d+)?)'
+const NUMBER = '([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?)'
 const OKLCH = new RegExp(
   `^oklch\\(\\s*${NUMBER}(%?)\\s+${NUMBER}\\s+${NUMBER}(?:deg)?\\s*\\)$`,
   'i',
