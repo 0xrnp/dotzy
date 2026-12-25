@@ -45,7 +45,7 @@ export function DotWave({
   onPointerMove,
   onPointerLeave,
   onPointerCancel,
-  onPointerDown,
+  onClick,
   ...rest
 }: DotWaveProps) {
   const { motion } = useDotzy()
@@ -98,8 +98,10 @@ export function DotWave({
         onPointerCancel?.(event)
         point(null)
       }}
-      onPointerDown={(event) => {
-        onPointerDown?.(event)
+      onClick={(event) => {
+        onClick?.(event)
+        // Not the keyboard on what is in it, and not the end of selecting words.
+        if (event.detail === 0 || getSelection()?.isCollapsed === false) return
         const { target, clientX, clientY } = event
         // A press on a button in front is not a press on the water.
         if (

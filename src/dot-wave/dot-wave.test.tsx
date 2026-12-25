@@ -80,14 +80,17 @@ describe('DotWave', () => {
     const told = vi.fn()
     render(
       <Dotzy>
-        <DotWave data-testid="sea" onPointerDown={told}>
+        <DotWave data-testid="sea" onClick={told}>
           <button type="button">Book</button>
         </DotWave>
       </Dotzy>,
     )
-    fireEvent.pointerDown(screen.getByRole('button', { name: 'Book' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Book' }), { detail: 1 })
     expect(press).not.toHaveBeenCalled()
+    // A finger that goes down to scroll is no press.
     fireEvent.pointerDown(screen.getByTestId('sea'))
+    expect(press).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByTestId('sea'), { detail: 1 })
     expect(press).toHaveBeenCalledTimes(1)
     expect(told).toHaveBeenCalledTimes(2)
     await pass(0.1)
