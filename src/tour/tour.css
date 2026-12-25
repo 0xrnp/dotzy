@@ -1,0 +1,113 @@
+@layer dotzy {
+  .dz-tour {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    /* All around, then to the light and once around it. What is inside both is a hole. */
+    --dz-tour-hole: polygon(
+      evenodd,
+      0 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 0,
+      var(--dz-tour-left, 50%) var(--dz-tour-top, 50%),
+      var(--dz-tour-right, 50%) var(--dz-tour-top, 50%),
+      var(--dz-tour-right, 50%) var(--dz-tour-bottom, 50%),
+      var(--dz-tour-left, 50%) var(--dz-tour-bottom, 50%),
+      var(--dz-tour-left, 50%) var(--dz-tour-top, 50%)
+    );
+  }
+  .dz-tour-dark {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--dz-ground) 78%, transparent);
+    clip-path: var(--dz-tour-hole);
+    transition: opacity var(--dz-move-settle);
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  /* Keeps the page from being pressed. A step can leave a hole for its element. */
+  .dz-tour-block {
+    position: absolute;
+    inset: 0;
+    pointer-events: auto;
+  }
+  .dz-tour-block[data-open] {
+    clip-path: var(--dz-tour-hole);
+  }
+  .dz-tour-light {
+    position: absolute;
+    top: var(--dz-tour-top, 50%);
+    left: var(--dz-tour-left, 50%);
+    width: calc(var(--dz-tour-right, 50%) - var(--dz-tour-left, 50%));
+    height: calc(var(--dz-tour-bottom, 50%) - var(--dz-tour-top, 50%));
+    border: 1px solid var(--dz-accent);
+    border-radius: var(--dz-radius);
+    transition: opacity var(--dz-move-settle);
+  }
+  .dz-tour:not([data-lit]) > .dz-tour-light {
+    opacity: 0;
+  }
+  .dz-tour-positioner {
+    pointer-events: auto;
+  }
+  .dz-tour-popup {
+    width: 340px;
+    max-width: var(--available-width);
+    max-height: calc(100dvh - 24px);
+    padding: 16px var(--dz-pad) 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    color: var(--dz-ink);
+    overflow-wrap: anywhere;
+    transition: opacity var(--dz-move-settle);
+  }
+  .dz-tour-popup[data-starting-style] {
+    opacity: 0;
+  }
+  .dz-tour-popup:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 2px;
+  }
+  .dz-tour-title {
+    margin: 0 0 4px;
+    font-size: 1em;
+    font-weight: var(--dz-weight-strong);
+    line-height: 1.4;
+  }
+  .dz-tour-text {
+    color: var(--dz-quiet);
+    line-height: 1.5;
+  }
+  .dz-tour-text > :first-child {
+    margin-top: 0;
+  }
+  .dz-tour-text > :last-child {
+    margin-bottom: 0;
+  }
+  .dz-tour-wire.dz-wire {
+    width: 100%;
+    height: 12px;
+    margin-top: 10px;
+  }
+  .dz-tour-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    align-items: center;
+    margin-top: 6px;
+  }
+  .dz-tour-place {
+    flex: 1;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}

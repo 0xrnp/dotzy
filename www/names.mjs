@@ -83,6 +83,7 @@ export const OTHER_NAMES = {
   toast: ['notification', 'snackbar', 'sonner', 'alert'],
   toggle: ['segmented control', 'button group', 'toggle group'],
   tooltip: ['hint', 'title', 'popup'],
+  tour: ['product tour', 'onboarding', 'walkthrough', 'spotlight', 'coach marks'],
   tree: ['file tree', 'explorer', 'hierarchy'],
   'virtual-list': ['infinite scroll', 'windowing', 'long list'],
   wire: ['spinner', 'loader', 'line', 'divider'],
