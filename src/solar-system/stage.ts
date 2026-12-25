@@ -369,7 +369,7 @@ export class SystemStage {
       label.away = reachOf(planet, r) + 8
       const asked = planet.id === this.#pointed || planet.id === this.#focused
       label.front = (scene.names || asked) && planet.id !== scene.chosen
-      const size = Math.round(Math.max(30, 2 * r + 12))
+      const size = Math.round(Math.max(24, 2 * r + 12))
       this.#write(label, size)
       // The one that is asked for finds a side before the others.
       if (asked) order.unshift(label)

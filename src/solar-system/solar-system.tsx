@@ -79,6 +79,10 @@ export function SolarSystem({
   const middle = useRef<HTMLParagraphElement>(null)
   const buttons = useRef(new Map<string, HTMLElement>())
   const stage = useRef<SystemStage | null>(null)
+  /** What had the focus in it when it left. */
+  const left = useRef<HTMLElement | null>(null)
+  /** The body whose words were shown last. */
+  const shown = useRef<string | null>(null)
   const { motion, revision } = useDotzy()
   const live = useLive()
   const [own, setOwn] = useState(defaultSelected)
@@ -94,7 +98,11 @@ export function SolarSystem({
     [live, planets, belt, color],
   )
   // From the middle outwards, so the keyboard goes the same way as the eye.
-  const inOrder = planets.flatMap(({ id }) => all.find((body) => body.id === id) ?? [])
+  const inOrder = planets.flatMap(({ id, size }) => {
+    const body = all.find((body) => body.id === id)
+    // Where two are close to each other the smaller one can still be pressed. Sizes end below 4.
+    return body ? [{ body, zIndex: Math.round((4 - size) * 20) }] : []
+  })
 
   const select = (next: string | null) => {
     if (next === (chosen?.id ?? null)) return
@@ -115,6 +123,19 @@ export function SolarSystem({
     center: middle.current,
   })
   const first = useRef({ scene, motion })
+
+  useLayoutEffect(() => {
+    if (left.current && !left.current.isConnected) view.current?.focus({ preventScroll: true })
+    left.current = null
+  })
+  // Without a list of what it follows, because it compares with what was shown before.
+  useEffect(() => {
+    const before = shown.current
+    shown.current = chosen?.id ?? null
+    if (before === null || chosen || before !== wanted) return
+    setOwn(null)
+    onSelectedChange?.(null)
+  })
 
   useLayoutEffect(() => {
     if (!view.current || !canvas.current) return
@@ -168,14 +189,23 @@ export function SolarSystem({
           <span className="dz-solar-name">{center}</span>
         </p>
         <ul>
-          {inOrder.map((body, i) => {
+          {inOrder.map(({ body, zIndex }, i) => {
             const open = body.id === chosen?.id
             const text = describe(body, i + 1, inOrder.length)
             return (
-              <li key={body.id}>
+              <li
+                key={body.id}
+                ref={(element) => {
+                  return () => {
+                    // It may leave together with what has the focus.
+                    if (element?.contains(document.activeElement)) left.current = element
+                  }
+                }}
+              >
                 <button
                   type="button"
                   className="dz-solar-body"
+                  style={{ zIndex }}
                   aria-expanded={open}
                   aria-describedby={text ? `${id}-${i}` : undefined}
                   ref={(element) => {

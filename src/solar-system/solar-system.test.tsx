@@ -138,6 +138,36 @@ describe('SolarSystem', () => {
     document.body.removeEventListener('keydown', outside)
   })
 
+  it('closes when the body it is with leaves, and keeps the focus', async () => {
+    const change = vi.fn()
+    const page = (bodies: SolarBody[]) => <SolarSystem bodies={bodies} onSelectedChange={change} />
+    const { rerender } = render(page(shops))
+    await userEvent.click(button('Mill'))
+    button('Back').focus()
+    rerender(page(shops.slice(1)))
+    expect(change.mock.calls).toEqual([['mill'], [null]])
+    expect(document.activeElement).toBe(
+      screen.getByRole('group', { name: 'Turn it with the arrow keys' }),
+    )
+    rerender(page(shops))
+    expect(screen.queryByRole('link')).toBeNull()
+    expect(change).toHaveBeenCalledTimes(2)
+  })
+
+  it('tells a page that keeps the choice that the body has left, once', () => {
+    const change = vi.fn()
+    const page = (bodies: SolarBody[]) => (
+      <SolarSystem bodies={bodies} selected="mill" onSelectedChange={change} />
+    )
+    const { rerender } = render(page([]))
+    // It may still come.
+    expect(change).not.toHaveBeenCalled()
+    rerender(page(shops))
+    rerender(page([]))
+    rerender(page([]))
+    expect(change.mock.calls).toEqual([[null]])
+  })
+
   it('is a picture without scripts, not too large, with all names', () => {
     const html = renderToString(<SolarSystem />)
     expect(html).toContain('<svg')
@@ -204,6 +234,18 @@ describe('the view', () => {
     const before = placeOf('Mill')
     await pass(1)
     expect(placeOf('Mill')).toBe(before)
+  })
+
+  it('has small targets for small bodies, and those on top', async () => {
+    show({
+      bodies: [
+        { id: 'big', name: 'Big', size: 11 },
+        { id: 'small', name: 'Small', size: 0.3 },
+      ],
+    })
+    await pass(0.5)
+    expect(button('Small').style.width).toBe('24px')
+    expect(Number(button('Small').style.zIndex)).toBeGreaterThan(Number(button('Big').style.zIndex))
   })
 
   it('turns by hand, but not by a press on what it says', async () => {

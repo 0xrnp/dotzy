@@ -7,6 +7,7 @@
   }
   .dz-solar-view {
     position: relative;
+    isolation: isolate;
     contain: inline-size;
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -127,7 +128,8 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    z-index: 1;
+    /* Above every body. */
+    z-index: 100;
     display: grid;
     gap: 10px;
     justify-items: start;
