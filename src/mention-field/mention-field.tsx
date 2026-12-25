@@ -41,6 +41,7 @@ export function MentionField({
   labels,
   name,
   disabled = false,
+  readOnly = false,
   required,
   onFocus,
   onBlur,
@@ -51,7 +52,14 @@ export function MentionField({
   const root = useRef<HTMLDivElement>(null)
   const [first] = useState(defaultValue)
   const [focused, setFocused] = useState(false)
-  const mentions = useMentions({ sources, value, defaultValue, onValueChange, labels })
+  const mentions = useMentions({
+    sources,
+    value,
+    defaultValue,
+    onValueChange,
+    readOnly: readOnly || disabled,
+    labels,
+  })
   const { marks, value: text, onValueChange: change, ...own } = mentions.props
   useReset(root, () => {
     if (value === undefined) mentions.setValue(first)
@@ -81,6 +89,7 @@ export function MentionField({
               {...rest}
               {...own}
               rows={rows}
+              readOnly={readOnly}
               onKeyDown={(event) => {
                 onKeyDown?.(event)
                 if (!event.defaultPrevented) own.onKeyDown?.(event)

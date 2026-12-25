@@ -28,7 +28,8 @@ function plain({ text, mentions }: MentionValue): MentionValue {
 export function clean(value: MentionValue): MentionValue {
   const { text, mentions } = plain({
     text: String(value.text ?? ''),
-    mentions: value.mentions ?? [],
+    // It may come from a server.
+    mentions: (value.mentions ?? []).filter(Boolean),
   })
   let free = 0
   const good = mentions
@@ -54,8 +55,24 @@ export function mentionParts(value: MentionValue): (string | Mention)[] {
   return [...parts, text.slice(at)].filter((part) => part !== '')
 }
 
+export interface Chosen {
+  start: number
+  end: number
+}
+
 /** What was replaced: from `start` to `end` of the old text, by `added`. */
-function difference(before: string, after: string, caret: number) {
+function difference(before: string, after: string, caret: number, chosen?: Chosen) {
+  // New letters may be like the old ones, and then only the selection tells what was replaced.
+  if (
+    chosen &&
+    chosen.start < chosen.end &&
+    after.length >= before.length - (chosen.end - chosen.start) &&
+    after.startsWith(before.slice(0, chosen.start)) &&
+    after.endsWith(before.slice(chosen.end))
+  ) {
+    const added = after.slice(chosen.start, after.length - (before.length - chosen.end))
+    return { ...chosen, added }
+  }
   // What stands behind the caret was there already. That tells which of two equal letters is new.
   let behind = after.length - caret
   if (behind > before.length || !before.endsWith(after.slice(caret))) {
@@ -69,18 +86,38 @@ function difference(before: string, after: string, caret: number) {
   return { start, end: before.length - behind, added: after.slice(start, after.length - behind) }
 }
 
+type Known = Pick<Mention, 'trigger' | 'id' | 'label'>
+
+/** After these a sign is part of an address, a path or a number. */
+const GOES_ON = /[\p{Script=Latin}\p{N}_.:/@+\-=&?%~\\]/u
+/** The word or the address is longer. Scripts that write without spaces have no end of a word. */
+const RUNS_ON =
+  /^[.\-@]?(?![\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}])[\p{L}\p{M}\p{N}_]/u
+
+/** By how they are written. Two people with one name cannot be told apart, so neither is there. */
+function bySign(known: Iterable<Known>): Map<string, Known | null> {
+  const all = new Map<string, Known | null>()
+  for (const one of known) {
+    const sign = one.trigger + one.label
+    const other = all.get(sign)
+    all.set(sign, other === undefined || other?.id === one.id ? one : null)
+  }
+  return all
+}
+
 /**
  * The value after somebody has changed the text, and where the caret goes. What is taken out of a
  * mention takes all of it. What is written into one leaves it as plain text. `known` are mentions
- * that were there before, so that they come back with undo or a paste.
+ * that were there before, so that they come back with a paste. `chosen` is the selection before.
  */
 export function edited(
   old: MentionValue,
   text: string,
   caret: number,
-  known: Iterable<Pick<Mention, 'trigger' | 'id' | 'label'>> = [],
+  known: Iterable<Known> = [],
+  chosen?: Chosen,
 ): { value: MentionValue; caret: number } {
-  const { start, end, added } = difference(old.text, text, caret)
+  const { start, end, added } = difference(old.text, text, caret, chosen)
   const hit = old.mentions.filter((one) =>
     start === end ? one.start < start && start < one.end : one.start < end && start < one.end,
   )
@@ -93,13 +130,16 @@ export function edited(
   const next = old.text.slice(0, whole.from) + added + old.text.slice(whole.to)
   const found: Mention[] = []
   // One letter is somebody writing, and that is not a mention until it is picked.
-  for (const { trigger, id, label } of added.length > 1 ? known : []) {
-    const sign = trigger + label
+  for (const [sign, one] of added.length > 1 ? bySign(known) : []) {
+    if (!one) continue
     const last = whole.from + added.length
     // The part that is new may begin inside of it, when the letters before were the same.
     let at = next.indexOf(sign, Math.max(0, whole.from - sign.length + 1))
-    for (; at >= 0 && at < last; at = next.indexOf(sign, at + sign.length))
-      found.push({ trigger, id, label, start: at, end: at + sign.length })
+    for (; at >= 0 && at < last; at = next.indexOf(sign, at + sign.length)) {
+      const end = at + sign.length
+      if (GOES_ON.test(next[at - 1] ?? '') || RUNS_ON.test(next.slice(end, end + 4))) continue
+      found.push({ trigger: one.trigger, id: one.id, label: one.label, start: at, end })
+    }
   }
   return {
     value: clean({
@@ -128,8 +168,6 @@ export interface Asked {
 
 /** Longer than any name. Behind it a sign is only a sign. */
 const LONGEST = 48
-/** After these a sign is part of an address, a path or a number. */
-const GOES_ON = /[\p{Script=Latin}\p{N}_.:/@+\-=&?%~\\]/u
 
 /**
  * What is being asked for at the caret. The sign stands at the start of a word, or an address such

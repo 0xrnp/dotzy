@@ -16,6 +16,7 @@ import { namesOf } from '../sortable-list/arrange'
 import {
   type Asked,
   askedAt,
+  type Chosen,
   clean,
   edited,
   type Mention,
@@ -77,6 +78,8 @@ export interface MentionsOptions {
   value?: MentionValue | undefined
   defaultValue?: MentionValue | undefined
   onValueChange?: ((value: MentionValue) => void) | undefined
+  /** The text can be read and not changed, so no list opens. */
+  readOnly?: boolean | undefined
   labels?: Partial<MentionLabels> | undefined
 }
 
@@ -107,6 +110,8 @@ export interface Mentions {
 }
 
 const EMPTY: MentionValue = { text: '', mentions: [] }
+/** As many texts are remembered for undo. */
+const STEPS = 100
 /** More are found by typing on. */
 const MOST = 50
 
@@ -196,6 +201,7 @@ export function useMentions({
   value: given,
   defaultValue = EMPTY,
   onValueChange,
+  readOnly = false,
   labels,
 }: MentionsOptions): Mentions {
   const words = { ...LABELS, ...labels }
@@ -205,9 +211,13 @@ export function useMentions({
   const mirror = useRef<HTMLDivElement>(null)
   const [held, setHeld] = useState(defaultValue)
   const value = useMemo(() => clean(given ?? held), [given, held])
-  /** All that were there once, so that undo and a paste bring them back. */
+  /** All that were there once, so that a paste brings them back. */
   const known = useRef(new Map<string, Pick<Mention, 'trigger' | 'id' | 'label'>>())
   for (const one of value.mentions) known.current.set(`${one.trigger}${one.id} ${one.label}`, one)
+  /** Who was in the last texts, so that undo brings back the same ones. */
+  const past = useRef(new Map<string, readonly Mention[]>())
+  /** What the browser is about to do, and to which part of the text. */
+  const coming = useRef<(Chosen & { undo: boolean }) | null>(null)
   /** A mention that is being written right now. */
   const planned = useRef<Mention | null>(null)
   const [caret, setCaret] = useState<number | null>(null)
@@ -238,7 +248,7 @@ export function useMentions({
   const usable = ids.filter((_, i) => !options[i]?.disabled)
   // A name with a space that nobody has is the rest of the sentence.
   const over = answer.state === 'found' && options.length === 0 && /\s/.test(asked?.query ?? '')
-  const open = asked !== undefined && !over
+  const open = asked !== undefined && !over && !readOnly
   const chosen = active !== undefined && usable.includes(active) ? active : usable[0]
   const listId = `${id}list`
   const idOf = (name: string) => `${id}${ids.indexOf(name)}`
@@ -260,7 +270,18 @@ export function useMentions({
 
   const change = (text: string) => {
     const at = area.current?.selectionEnd ?? text.length
-    const next = edited(value, text, at, known.current.values())
+    const { undo, ...chosen } = coming.current ?? { undo: false, start: 0, end: 0 }
+    coming.current = null
+    past.current.delete(value.text)
+    past.current.set(value.text, value.mentions)
+    for (const oldest of past.current.keys()) {
+      if (past.current.size <= STEPS) break
+      past.current.delete(oldest)
+    }
+    const before = undo ? past.current.get(text) : undefined
+    const next = before
+      ? { value: { text, mentions: before }, caret: at }
+      : edited(value, text, at, known.current.values(), undo ? undefined : chosen)
     const own = planned.current
     planned.current = null
     if (own && text.slice(own.start, own.end) === own.trigger + own.label) {
@@ -294,7 +315,7 @@ export function useMentions({
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     // Keys of an input method. Safari ends composing just before, and 229 is all that is left of it.
     if (event.nativeEvent.isComposing || event.keyCode === 229) return
-    if (event.altKey || event.ctrlKey || event.metaKey) return
+    if (readOnly || event.altKey || event.ctrlKey || event.metaKey) return
     const { selectionStart: from, selectionEnd: to } = event.currentTarget
     if ((event.key === 'Backspace' || event.key === 'Delete') && from === to) {
       const back = event.key === 'Backspace'
@@ -313,8 +334,10 @@ export function useMentions({
       const by = event.key === 'ArrowDown' ? 1 : -1
       const at = chosen === undefined ? -1 : usable.indexOf(chosen)
       setActive(usable[(at + by + usable.length) % usable.length])
-    } else if ((event.key === 'Enter' || event.key === 'Tab') && chosen !== undefined) pick(chosen)
-    else return
+    } else if ((event.key === 'Enter' || event.key === 'Tab') && chosen !== undefined) {
+      // What is still shown was found for other letters. Nobody means that with a key.
+      if (answer.state !== 'searching') pick(chosen)
+    } else return
     event.preventDefault()
     // Escape closes the list, and not the dialog around it.
     event.stopPropagation()
@@ -363,7 +386,7 @@ export function useMentions({
       'aria-haspopup': 'listbox',
       'aria-controls': open && options.length > 0 ? listId : undefined,
       'aria-activedescendant': open && chosen !== undefined ? idOf(chosen) : undefined,
-      marks: <Marks ref={mirror} area={area} value={value} />,
+      marks: <Marks ref={mirror} area={area} coming={coming} value={value} />,
     },
     list: (
       <>
@@ -459,10 +482,12 @@ function rangeAt(mirror: Element, place: number): Range | null {
 function Marks({
   ref,
   area,
+  coming,
   value,
 }: {
   ref: RefObject<HTMLDivElement | null>
   area: RefObject<HTMLTextAreaElement | null>
+  coming: RefObject<(Chosen & { undo: boolean }) | null>
   value: MentionValue
 }) {
   useEffect(() => {
@@ -472,10 +497,19 @@ function Marks({
     const follow = () => {
       copy.scrollTop = text.scrollTop
     }
+    // React has an event of this name, but it is another one.
+    const notice = ({ inputType }: InputEvent) => {
+      const { selectionStart: start, selectionEnd: end } = text
+      coming.current = { start, end, undo: inputType.startsWith('history') }
+    }
     follow()
     text.addEventListener('scroll', follow, { passive: true })
-    return () => text.removeEventListener('scroll', follow)
-  }, [area, ref])
+    text.addEventListener('beforeinput', notice)
+    return () => {
+      text.removeEventListener('scroll', follow)
+      text.removeEventListener('beforeinput', notice)
+    }
+  }, [area, ref, coming])
   let at = 0
   return (
     <div ref={ref} className="dz-mention-marks" aria-hidden="true">

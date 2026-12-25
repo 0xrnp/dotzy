@@ -26,6 +26,10 @@ function Page({ parts = true, ...props }: Partial<TourProps> & { parts?: boolean
     </>
   )
 }
+function Kept({ steps, first }: { steps: TourStep[]; first: string | undefined }) {
+  const [step, setStep] = useState(first)
+  return <Page steps={steps} open step={step} onStepChange={first ? setStep : undefined} />
+}
 const press = (name: string) => userEvent.click(screen.getByRole('button', { name }))
 const heading = () => screen.queryByRole('dialog')?.querySelector('h2')?.textContent
 
@@ -150,11 +154,7 @@ describe('Tour', () => {
 
   it.each([undefined, 'a'])('comes past two steps with one id, with step %s', async (first) => {
     const twice = ['a', 'b', 'b', 'c'].map((id, i) => ({ id, title: `Stop ${i + 1}` }))
-    function Kept() {
-      const [step, setStep] = useState(first)
-      return <Page steps={twice} open step={step} onStepChange={first ? setStep : undefined} />
-    }
-    render(<Kept />)
+    render(<Kept steps={twice} first={first} />)
     const seen = [heading()]
     for (let i = 0; i < 3; i++) {
       await press('Next')

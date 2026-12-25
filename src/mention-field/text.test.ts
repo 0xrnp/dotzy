@@ -63,6 +63,32 @@ describe('edited', () => {
     ])
   })
 
+  it('replaces what was chosen, also when the new letters are like the old ones', () => {
+    const one = { text: '@Ines', mentions: [{ ...ines, start: 0, end: 5 }] }
+    const next = edited(one, '@I', 2, [ines], { start: 1, end: 5 })
+    expect(next).toEqual({ value: { text: '@I', mentions: [] }, caret: 2 })
+    // Another program may have changed the text in between.
+    expect(edited(one, 'Hi @Ines', 3, [], { start: 1, end: 5 }).value.mentions[0]?.start).toBe(3)
+  })
+
+  it('brings nobody back when two people have the name', () => {
+    const { value: next } = edited(clean({ text: '', mentions: [] }), '@Ines and @Kai', 14, [
+      ines,
+      { ...ines, id: 'u2' },
+      { ...ines, id: 'u3', label: 'Kai' },
+    ])
+    expect(next.mentions.map(({ id }) => id)).toEqual(['u3'])
+  })
+
+  it.each([
+    ['mail me@Ines.com or @Inessa, @Ines_2 or @Ines.com', []],
+    ['(@Ines), @Ines. @Ines', [1, 9, 16]],
+    ['@Inesさん', [0]],
+  ])('looks at the edges of a word in %j', (text, starts) => {
+    const { value: next } = edited({ text: '', mentions: [] }, text, text.length, [ines])
+    expect(next.mentions.map(({ start }) => start)).toEqual(starts)
+  })
+
   it('is quick with a long text', () => {
     const text = 'word '.repeat(40_000)
     const mentions = Array.from({ length: 4000 }, (_, i) => ({
@@ -114,6 +140,11 @@ describe('clean', () => {
       { ...ines, start: -4, end: 2 },
     ]
     expect(places(clean({ text: value.text, mentions: bad }))).toEqual(places(value))
+  })
+
+  it('gets past what is not a mention', () => {
+    const broken = JSON.parse('{"text":"a\\r\\nb","mentions":[null]}')
+    expect(clean(broken)).toEqual({ text: 'a\nb', mentions: [] })
   })
 
   it('counts a line end of Windows once, as a text area does', () => {

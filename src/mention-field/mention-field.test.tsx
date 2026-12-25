@@ -108,6 +108,38 @@ describe('MentionField', () => {
     expect(onValueChange).toHaveBeenLastCalledWith({ text: 'ask ', mentions: [] })
   })
 
+  it('replaces the chosen letters of a mention by new ones', async () => {
+    const mentions = [{ trigger: '@', id: 'u9', label: 'Ines', start: 0, end: 5 }]
+    render(<MentionField label="Note" sources={[]} defaultValue={{ text: '@Ines', mentions }} />)
+    await userEvent.type(field(), 'Ida', { initialSelectionStart: 1, initialSelectionEnd: 5 })
+    expect(field().value).toBe('@Ida')
+  })
+
+  it('brings back the same one of two people with undo', async () => {
+    browserWrites()
+    const two = { ...people, options: ['u1', 'u2'].map((id) => ({ id, label: 'Ines' })) }
+    const onValueChange = vi.fn()
+    render(<Note sources={[two]} onValueChange={onValueChange} />)
+    await userEvent.type(field(), '@in{Enter}@in{ArrowDown}{Enter}')
+    const before = onValueChange.mock.lastCall?.[0]
+    expect(before.mentions.map(({ id }: { id: string }) => id)).toEqual(['u1', 'u2'])
+    await userEvent.keyboard('{Backspace}{Backspace}')
+    expect(field().value).toBe('@Ines ')
+    fireEvent(field(), new InputEvent('beforeinput', { inputType: 'historyUndo' }))
+    fireEvent.change(field(), { target: { value: before.text } })
+    expect(onValueChange).toHaveBeenLastCalledWith(before)
+  })
+
+  it.each(['readOnly', 'disabled'])('has no list while it is %s', async (how) => {
+    const { rerender } = render(<Note />)
+    await userEvent.type(field(), 'ask @in')
+    expect(screen.getByRole('listbox')).toBeTruthy()
+    rerender(<Note {...{ [how]: true }} />)
+    fireEvent.keyDown(field(), { key: 'Enter' })
+    expect(field().value).toBe('ask @in')
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
+  })
+
   it('closes with Escape until another sign, and keeps the key from what is around', async () => {
     const outside = vi.fn()
     document.addEventListener('keydown', outside)
@@ -145,6 +177,20 @@ describe('MentionField', () => {
     await act(async () => answers.get('i')?.([{ id: 'b', label: 'Iris' }]))
     await act(async () => answers.get('')?.([{ id: 'a', label: 'Everybody' }]))
     expect(screen.getAllByRole('option').map(({ textContent }) => textContent)).toEqual(['Iris'])
+  })
+
+  it('picks nothing from the last answer while the next one is on its way', async () => {
+    const found = new Map<string, (options: MentionOption[]) => void>()
+    const options = (query: string) =>
+      new Promise<MentionOption[]>((resolve) => found.set(query, resolve))
+    render(<Note sources={[{ ...people, options }]} />)
+    await userEvent.type(field(), '@a')
+    await act(async () => found.get('a')?.([{ id: 'a', label: 'Asha' }]))
+    await userEvent.keyboard('b{Enter}')
+    expect(field().value).toBe('@ab')
+    await act(async () => found.get('ab')?.([{ id: 'b', label: 'Abel' }]))
+    await userEvent.keyboard('{Enter}')
+    expect(field().value).toBe('@Abel ')
   })
 
   it('says that a search failed, and tries again with the next letter', async () => {
