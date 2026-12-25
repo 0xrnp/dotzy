@@ -28,7 +28,7 @@ it('finds the largest and the smallest of more values than the call stack holds'
 })
 
 describe('Board', () => {
-  it('draws again after a zoom, and only when something is different', () => {
+  it('draws again after a zoom, and only when something is different', async () => {
     let tell = () => {}
     vi.stubGlobal(
       'ResizeObserver',
@@ -45,13 +45,37 @@ describe('Board', () => {
     vi.stubGlobal('devicePixelRatio', 1)
     const board = new Board(canvas, { wires: [], motion: 'off' })
     const layout = vi.spyOn(board, 'layout')
+    await Promise.resolve()
     expect(canvas.width).toBe(100)
     tell()
     expect(layout).not.toHaveBeenCalled()
     vi.stubGlobal('devicePixelRatio', 2)
     tell()
+    await Promise.resolve()
     expect(canvas.width).toBe(200)
     board.destroy()
     vi.unstubAllGlobals()
+  })
+
+  it('measures all of a page before it gives any canvas its size', async () => {
+    const order: string[] = []
+    const make = (name: string) => {
+      const canvas = document.createElement('canvas')
+      Object.defineProperties(canvas, {
+        clientWidth: {
+          get: () => {
+            order.push(`measure ${name}`)
+            return 100
+          },
+        },
+        clientHeight: { value: 10 },
+        width: { get: () => 0, set: () => order.push(`size ${name}`) },
+      })
+      return new Board(canvas, { wires: [], motion: 'off' })
+    }
+    const boards = [make('a'), make('b')]
+    await Promise.resolve()
+    expect(order).toEqual(['measure a', 'measure b', 'size a', 'size b'])
+    for (const board of boards) board.destroy()
   })
 })

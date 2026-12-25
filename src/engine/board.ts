@@ -35,6 +35,27 @@ export const sharpness = (width: number, height: number, ratio: number) =>
     Math.sqrt(MOST_AREA / (width * height)),
   )
 
+/**
+ * Boards that have a new size to draw. To give a canvas its size makes the browser lay out the page
+ * again for the next one that measures itself, so all of a page measure first and draw after that.
+ */
+const waiting = new Set<() => void>()
+function soon(draw: () => void): void {
+  if (waiting.size === 0)
+    queueMicrotask(() => {
+      const all = [...waiting]
+      waiting.clear()
+      for (const one of all)
+        try {
+          one()
+        } catch (error) {
+          // One drawing that fails must not take the others with it.
+          reportError(error)
+        }
+    })
+  waiting.add(draw)
+}
+
 /** Binds wires to a canvas and redraws it only when something changes. */
 export class Board {
   readonly #canvas: HTMLCanvasElement
@@ -47,6 +68,9 @@ export class Board {
   #paletteKey = ''
   /** Size and sharpness of the last layout. */
   #drawn = ''
+  /** In CSS pixels, as last measured. */
+  #width = 0
+  #height = 0
   #visible = true
 
   constructor(canvas: HTMLCanvasElement, options: BoardOptions) {
@@ -92,12 +116,10 @@ export class Board {
 
   layout(): void {
     const { clientWidth: width, clientHeight: height } = this.#canvas
+    this.#width = width
+    this.#height = height
     if (width === 0 || height === 0) return
-    this.#drawn = this.#look()
-    const scale = sharpness(width, height, devicePixelRatio)
-    this.#changes.forget()
-    this.#canvas.width = Math.floor(width * scale)
-    this.#canvas.height = Math.floor(height * scale)
+    this.#drawn = [width, height, devicePixelRatio].join()
     const tracks = this.#options.tracks?.(width, height)
     this.#options.wires.forEach((wire, i) => {
       // Half a lit dot, so that the first and the last one stand on the edges.
@@ -109,9 +131,18 @@ export class Board {
           [width - edge, height / 2],
         ])
     })
-    // Resizing clears the canvas, so draw now instead of showing an empty frame.
-    this.#paint()
+    soon(this.#fit)
     this.wake()
+  }
+
+  /** Resizing clears the canvas, so it draws at once instead of showing an empty frame. */
+  readonly #fit = (): void => {
+    if (this.#width === 0 || this.#height === 0) return
+    const scale = sharpness(this.#width, this.#height, devicePixelRatio)
+    this.#changes.forget()
+    this.#canvas.width = Math.floor(this.#width * scale)
+    this.#canvas.height = Math.floor(this.#height * scale)
+    this.#paint()
   }
 
   wake(): void {
@@ -135,18 +166,19 @@ export class Board {
 
   destroy(): void {
     forget(this)
+    waiting.delete(this.#fit)
     this.#resize.disconnect()
     this.#visibility.disconnect()
   }
 
   #paint(): void {
     const ctx = this.#ctx
-    const { width, height, clientWidth } = this.#canvas
-    if (!ctx || clientWidth === 0) return
+    const { width, height } = this.#canvas
+    if (!ctx || this.#width === 0) return
     if (!this.#palette) this.#changes.forget()
     this.#palette ??= readPalette(this.#canvas)
     const palette = this.#palette
-    const scale = width / clientWidth
+    const scale = width / this.#width
     const { wires, painter = stipple } = this.#options
     const areas = painter === stipple ? this.#changes.take(wires) : null
     ctx.setTransform(1, 0, 0, 1, 0, 0)
