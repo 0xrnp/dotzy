@@ -28,6 +28,7 @@ export const OTHER_NAMES = {
   dialog: ['modal', 'popup', 'lightbox', 'overlay'],
   dock: ['mac dock', 'magnify', 'taskbar', 'app launcher'],
   donut: ['pie chart'],
+  'dot-3d': ['three.js', 'cube', 'torus', 'knot', 'point cloud', 'model'],
   'dot-aquarium': ['fish', 'fish tank', 'sea', 'underwater', 'team'],
   'dot-fireworks': ['celebration', 'confetti', 'launch', 'birthday'],
   'dot-galaxy': ['space', 'stars', 'universe', 'milky way', 'contributors'],

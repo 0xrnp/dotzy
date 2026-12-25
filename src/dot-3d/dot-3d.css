@@ -1,0 +1,41 @@
+@layer dotzy {
+  .dz-dot-3d {
+    width: 100%;
+    max-width: 520px;
+    min-width: 0;
+    margin: 0;
+    container-type: inline-size;
+  }
+  .dz-dot-3d-view {
+    position: relative;
+    isolation: isolate;
+    contain: inline-size;
+    width: 100%;
+    aspect-ratio: 1;
+    cursor: grab;
+    /* A finger that goes up or down scrolls the page. */
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .dz-dot-3d-view[data-turning] {
+    cursor: grabbing;
+  }
+  .dz-dot-3d-view:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 2px;
+  }
+  .dz-dot-3d-dots {
+    position: absolute;
+    inset: 0;
+    /* A box that has become smaller must not be held open by its dots. */
+    contain: strict;
+    pointer-events: none;
+  }
+  .dz-dot-3d-dots > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
