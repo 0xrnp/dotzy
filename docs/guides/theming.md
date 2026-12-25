@@ -85,7 +85,9 @@ export function App() {
 
 ## A theme of your own
 
-`theme` also takes any name your CSS defines.
+`theme` also takes any name your CSS defines. Set all sixteen colours, each with a
+light and a dark side: one that you leave out does not follow the mode. To change
+only a few colours, use `colors` on a built-in scheme instead.
 
 ```css
 [data-dw-theme="paper"] {
@@ -94,17 +96,26 @@ export function App() {
   --dw-line: light-dark(#e4ddcf, #35302a);
   --dw-ink: light-dark(#1d1a16, #f2ede4);
   --dw-quiet: light-dark(#5c554b, #ada598);
-  --dw-faint: light-dark(#8a8275, #756d62);
+  --dw-faint: light-dark(#857d70, #7d756a);
   --dw-accent: light-dark(#8a4b08, #f0b05a);
+  --dw-hot: light-dark(#c0261c, #ff6b5e);
+  --dw-strain: light-dark(#94440a, #ffb59e);
+  --dw-good: light-dark(#2c7040, #a9d8b0);
+  --dw-keyword: light-dark(#8a4b08, #f0b05a);
+  --dw-string: light-dark(#5f4b10, #d9c9a8);
+  --dw-function: light-dark(#1d1a16, #f2ede4);
+  --dw-number: light-dark(#94440a, #ffb59e);
+  --dw-type: light-dark(#4b3f8f, #c9c2f0);
+  --dw-comment: light-dark(#5c554b, #ada598);
 }
 ```
 
-Set every colour you rely on: what you leave out comes from the default scheme.
-
 ## Variables
 
-The `--dw-*` variables are the theme. Set them on `:root` or on one part of a
-page, and use them in your own styles instead of raw colours.
+The `--dw-*` variables are the theme. Use them in your own styles instead of raw
+colours. Set the ones for type and shape on `:root` or on one part of a page. A
+colour set on `:root` does not reach inside the provider, which sets its own: use
+`colors` or a theme of your own.
 
 - Colours: `--dw-ground`, `--dw-ink`, `--dw-accent` and the rest of the table above.
 - Type: `--dw-font`, `--dw-font-prose`, `--dw-font-code`, `--dw-font-size`,
