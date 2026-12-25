@@ -1,0 +1,117 @@
+@layer dotwork {
+  .dw-rating {
+    width: 100%;
+    min-width: 0;
+  }
+  .dw-rating > .dw-field-messages:not(:has(.dw-field-description, .dw-field-error)) {
+    min-height: 0;
+  }
+  .dw-rating-group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .dw-rating-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    align-items: center;
+    min-height: var(--dw-control);
+  }
+  .dw-rating-stars {
+    position: relative;
+    display: inline-flex;
+  }
+  .dw-rating-row > .dw-rating-stars {
+    margin-inline-start: -5px;
+    padding-block: 4px 14px;
+  }
+  .dw-rating-pick {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--dw-radius);
+    outline: 0;
+    cursor: pointer;
+  }
+  .dw-rating-pick:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: -1px;
+  }
+  .dw-rating-pick[data-disabled] {
+    cursor: not-allowed;
+  }
+  .dw-rating-wire {
+    position: absolute;
+    inset: auto 5px 2px;
+    width: auto;
+    height: 12px;
+  }
+  .dw-rating-text {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+  }
+  .dw-rating-row > .dw-rating-text {
+    /* Level with the stars, which have a wire under them. */
+    margin-bottom: 10px;
+  }
+
+  .dw-rating-star {
+    display: block;
+    width: 30px;
+    height: 30px;
+    fill: var(--dw-faint);
+    overflow: visible;
+  }
+  /* A dot that lights grows, one star after the other. */
+  .dw-rating-star > circle {
+    scale: 0.62;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      scale var(--dw-move-snap),
+      fill var(--dw-move-snap);
+  }
+  .dw-rating-star > [data-lit="true"] {
+    fill: var(--dw-accent);
+    scale: 1;
+    transition:
+      scale var(--dw-move-spring) calc(var(--dw-move-beat) * var(--dw-order)),
+      fill var(--dw-move-snap) calc(var(--dw-move-beat) * var(--dw-order));
+  }
+  .dw-rating[data-disabled] .dw-rating-star > [data-lit="true"] {
+    fill: var(--dw-faint);
+  }
+  .dw-rating[data-disabled] :is(.dw-rating-wire, .dw-rating-star > [data-lit="false"]) {
+    opacity: 0.45;
+  }
+  /* Half a star and the wire begin where the text does. */
+  .dw-rating-star:dir(rtl),
+  .dw-rating-wire:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  .dw-rating-shown {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    vertical-align: middle;
+  }
+  .dw-rating-shown > .dw-rating-stars {
+    gap: 4px;
+  }
+  .dw-rating-shown .dw-rating-star {
+    width: 22px;
+    height: 22px;
+  }
+
+  .dw-rating-pick > .dw-rating-star {
+    transition: scale var(--dw-move-pop);
+  }
+  .dw-rating-pick:active:not([data-disabled]) > .dw-rating-star {
+    scale: 0.8;
+  }
+}
