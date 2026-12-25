@@ -123,4 +123,33 @@ describe('keys and blocks', () => {
     type('b')
     expect(text()).toContain('| a | b |')
   })
+
+  it('puts the cursor in the first cell of a new table', () => {
+    const { view, type, text } = editor()
+    setBlock(schema, 'table')(view.state, view.dispatch, view)
+    type('a')
+    expect(text()).toContain('| a |   |')
+  })
+
+  it('leaves a flat list with Shift+Tab, and lifts only a nested item', () => {
+    const { type, press, text } = editor()
+    type('- one')
+    expect(press('Tab', true)).toBe(false)
+    expect(text()).toBe('- one')
+    press('Enter')
+    type('two')
+    press('Tab')
+    expect(press('Tab', true)).toBe(true)
+    expect(text()).toBe('- one\n- two')
+  })
+
+  it('lets the next Tab after Escape leave the editor', () => {
+    const { type, press, text } = editor()
+    type('- one')
+    press('Enter')
+    type('two')
+    press('Escape')
+    expect(press('Tab')).toBe(false)
+    expect(text()).toBe('- one\n- two')
+  })
 })

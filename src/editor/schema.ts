@@ -20,20 +20,6 @@ export function mayLoad(url: string, images: MarkdownImages): boolean {
   return images === 'all' ? site === 'own' || /^https?:/i.test(address) : site === 'own'
 }
 
-/**
- * What can be put back from a clipboard as it was. Anything else that claims to be source is only
- * words, so that a page cannot slip HTML into the text.
- */
-export const isKeptSource = (source: string) =>
-  /^\[\^[^\]\s]+\]$/.test(source) || /^\$[^$<]+\$$/.test(source)
-const isKeptBlock = (source: string) =>
-  /^\[\^[^\]\s]+\]:[^<]*$/.test(source) || /^\$\$[^<]*\$\$$/.test(source)
-
-const keptFrom = (accepts: (source: string) => boolean) => (dom: HTMLElement) => {
-  const source = dom.textContent ?? ''
-  return accepts(source) ? { source } : false
-}
-
 const attrsIf = (entries: Record<string, string | number | null | undefined>) =>
   Object.fromEntries(Object.entries(entries).filter(([, value]) => value != null && value !== ''))
 
@@ -84,7 +70,14 @@ export function makeSchema(
         content: 'block+',
         attrs: { alert: { default: null }, title: { default: null } },
         defining: true,
-        parseDOM: [{ tag: 'blockquote' }],
+        parseDOM: [
+          {
+            tag: 'blockquote',
+            getAttrs: (dom) => ({
+              alert: ALERT_KINDS.find((kind) => kind === dom.getAttribute('data-kind')) ?? null,
+            }),
+          },
+        ],
         toDOM: (node) => {
           const kind = ALERT_KINDS.find((each) => each === node.attrs.alert)
           return kind
@@ -126,15 +119,7 @@ export function makeSchema(
         marks: '',
         code: true,
         defining: true,
-        parseDOM: [
-          {
-            tag: 'pre[data-dz-raw]',
-            priority: 60,
-            preserveWhitespace: 'full',
-            getAttrs: (dom) => (isKeptBlock(dom.textContent ?? '') ? null : false),
-          },
-        ],
-        toDOM: () => ['pre', { class: 'dz-editor-raw', 'data-dz-raw': '', dir: 'auto' }, 0],
+        toDOM: () => ['pre', { class: 'dz-editor-raw', dir: 'auto' }, 0],
       },
       horizontal_rule: {
         group: 'block',
@@ -239,12 +224,7 @@ export function makeSchema(
         atom: true,
         attrs: { source: {} },
         leafText: (node) => node.attrs.source,
-        parseDOM: [{ tag: 'code[data-dz-raw]', priority: 60, getAttrs: keptFrom(isKeptSource) }],
-        toDOM: (node) => [
-          'code',
-          { class: 'dz-editor-mark', 'data-dz-raw': '' },
-          node.attrs.source,
-        ],
+        toDOM: (node) => ['code', { class: 'dz-editor-mark' }, node.attrs.source],
       },
     },
     marks: {

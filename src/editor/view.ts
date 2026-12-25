@@ -8,6 +8,26 @@ import type { writer } from './write'
 export const stateOf = (schema: EditorSchema, text: string, plugins: readonly Plugin[]) =>
   EditorState.create({ doc: readMarkdown(schema, text), plugins })
 
+/**
+ * What an editor on this page copied last. Only this puts source back as it was: a page can give its
+ * HTML any attribute, so nothing in a clipboard says that it came from here.
+ */
+let copied: { text: string; slice: unknown } | undefined
+
+const lines = (text: string) => text.replace(/\r\n?/g, '\n')
+
+export function remember(slice: Slice, text: string) {
+  copied = { text: lines(text), slice: slice.toJSON() }
+  return text
+}
+
+/** The copy itself, when the clipboard still holds it. */
+export function ownSlice(data: DataTransfer | null, schema: EditorSchema) {
+  if (!copied || !data?.getData('text/html').includes('data-pm-slice')) return undefined
+  if (lines(data.getData('text/plain')) !== copied.text) return undefined
+  return Slice.fromJSON(schema, copied.slice)
+}
+
 /** What is copied is Markdown for a place that takes only text. */
 export function textOf(slice: Slice, schema: EditorSchema, write: ReturnType<typeof writer>) {
   const { content } = slice

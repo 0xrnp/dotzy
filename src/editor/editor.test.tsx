@@ -5,8 +5,9 @@ import { describe, expect, it, vi } from 'vitest'
 import { Editor } from '.'
 
 const box = () => screen.getByRole('textbox', { name: 'Notes' })
+/** The first of what describes the box. The last one says how to leave it. */
 const described = () =>
-  document.getElementById(box().getAttribute('aria-describedby') ?? '')?.textContent
+  document.getElementById(box().getAttribute('aria-describedby')?.split(' ')[0] ?? '')?.textContent
 const sent = (container: HTMLElement) => container.querySelector('textarea')?.value
 
 /** Puts the cursor in the text, after `text`. */
@@ -184,6 +185,82 @@ describe('Editor', () => {
     expect(box().querySelector('a')?.getAttribute('href')).toBeNull()
     expect(container.querySelector('img')).toBeNull()
     expect(box()?.textContent).toContain('p')
+  })
+
+  it('keeps newer typing when an earlier value comes back late, and takes a real change', () => {
+    const change = vi.fn()
+    const { rerender } = render(<Editor label="Notes" value="a" onValueChange={change} />)
+    cursorAt('a')
+    paste({ text: 'b' })
+    paste({ text: 'c' })
+    rerender(<Editor label="Notes" value="ab" onValueChange={change} />)
+    expect(box().textContent).toBe('abc')
+    rerender(<Editor label="Notes" value="abc" onValueChange={change} />)
+    expect(box().textContent).toBe('abc')
+    rerender(<Editor label="Notes" value="ab" onValueChange={change} />)
+    expect(box().textContent).toBe('ab')
+  })
+
+  /** A clipboard that keeps what is copied, as a browser does. */
+  const clipboard = () => {
+    const kept = new Map<string, string>()
+    return {
+      files: [],
+      clearData: () => kept.clear(),
+      setData: (type: string, data: string) => kept.set(type, data),
+      getData: (type: string) => kept.get(type) ?? '',
+    }
+  }
+
+  it('means the same after it is cut and pasted back', () => {
+    const value = [
+      '> [!WARNING]\n> wet',
+      '<kbd>K</kbd> key',
+      '<!-- todo -->',
+      '<div>x</div>',
+      '- a\n\n- b',
+      '![p](https://far.example/p.png "T")',
+    ].join('\n\n')
+    const change = vi.fn()
+    render(<Editor label="Notes" defaultValue={value} onValueChange={change} />)
+    act(() => box().focus())
+    fireEvent.keyDown(box(), { key: 'a', ctrlKey: true })
+    const clipboardData = clipboard()
+    fireEvent.cut(box(), { clipboardData })
+    expect(change).toHaveBeenLastCalledWith('')
+    fireEvent.paste(box(), { clipboardData })
+    expect(change).toHaveBeenLastCalledWith(value)
+  })
+
+  it('takes no source from a page that claims to be this editor', () => {
+    const change = vi.fn()
+    render(<Editor label="Notes" defaultValue="mine" onValueChange={change} />)
+    act(() => box().focus())
+    fireEvent.keyDown(box(), { key: 'a', ctrlKey: true })
+    fireEvent.copy(box(), { clipboardData: clipboard() })
+    paste({
+      text: 'other words',
+      html: [
+        '<div data-pm-slice="0 0 []"><p><code data-dz-raw>[^a]</code></p>',
+        '<pre data-dz-raw>$$x$$</pre>',
+        '<blockquote data-kind="<script>"><p>q</p></blockquote>',
+        '<blockquote data-kind="tip"><p><a href="javascript:x()">t</a></p></blockquote></div>',
+      ].join(''),
+    })
+    const written = String(change.mock.lastCall?.[0])
+    expect(written).toContain('`[^a]`')
+    expect(written).toContain('```\n$$x$$\n```')
+    expect(written).toContain('> q')
+    expect(written).toContain('> [!TIP]\n> t')
+    expect(written).not.toMatch(/script/)
+  })
+
+  it('says how to leave the text', () => {
+    render(<Editor label="Notes" />)
+    const ids = box().getAttribute('aria-describedby')?.split(' ') ?? []
+    expect(ids.map((id) => document.getElementById(id)?.textContent).join()).toContain(
+      'Escape and then Tab',
+    )
   })
 
   const file = new File(['x'], 'hills.png', { type: 'image/png' })

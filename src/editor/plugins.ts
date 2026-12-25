@@ -15,7 +15,7 @@ import {
 } from 'prosemirror-inputrules'
 import { keymap } from 'prosemirror-keymap'
 import { liftListItem, sinkListItem, splitListItem } from 'prosemirror-schema-list'
-import { type Command, type Plugin, TextSelection } from 'prosemirror-state'
+import { type Command, Plugin, TextSelection } from 'prosemirror-state'
 import { goToNextCell, tableEditing } from 'prosemirror-tables'
 import { safeLink } from '../markdown/address'
 import { toggle } from './commands'
@@ -131,6 +131,41 @@ const nextItem =
     return splitListItem(schema.nodes.list_item, attrs)(state, dispatch)
   }
 
+/** Lifts an item that is in another one. At the outermost level Shift and Tab lead out. */
+const liftNested =
+  (schema: EditorSchema): Command =>
+  (state, dispatch) => {
+    const { $from } = state.selection
+    const item = schema.nodes.list_item
+    let items = 0
+    for (let depth = $from.depth; depth > 0; depth--) if ($from.node(depth).type === item) items++
+    return items > 1 && liftListItem(item)(state, dispatch)
+  }
+
+/** After Escape the next Tab is the browser's, so that the keyboard is never held here. */
+function wayOut() {
+  let leaving = false
+  const forget = () => {
+    leaving = false
+    return false
+  }
+  return {
+    plugin: new Plugin({
+      props: {
+        handleKeyDown: (_, event) => {
+          if (event.key !== 'Tab' && event.key !== 'Shift') leaving = event.key === 'Escape'
+          return false
+        },
+        handleDOMEvents: { blur: forget, mousedown: forget },
+      },
+    }),
+    unless:
+      (command: Command): Command =>
+      (state, dispatch, view) =>
+        !leaving && command(state, dispatch, view),
+  }
+}
+
 export function plugins(schema: EditorSchema, onLink: () => void): Plugin[] {
   const { nodes } = schema
   const hardBreak = chainCommands(exitCode, (state, dispatch) => {
@@ -138,7 +173,9 @@ export function plugins(schema: EditorSchema, onLink: () => void): Plugin[] {
     dispatch?.(state.tr.replaceSelectionWith(nodes.hard_break.create()).scrollIntoView())
     return true
   })
+  const way = wayOut()
   return [
+    way.plugin,
     rules(schema),
     keymap({
       'Mod-z': undo,
@@ -157,8 +194,8 @@ export function plugins(schema: EditorSchema, onLink: () => void): Plugin[] {
       'Mod-Enter': hardBreak,
       Enter: chainCommands(fence(schema), leaveCode, nextItem(schema)),
       // Only where they mean something, so that Tab still leads out of the editor.
-      Tab: chainCommands(goToNextCell(1), sinkListItem(nodes.list_item)),
-      'Shift-Tab': chainCommands(goToNextCell(-1), liftListItem(nodes.list_item)),
+      Tab: way.unless(chainCommands(goToNextCell(1), sinkListItem(nodes.list_item))),
+      'Shift-Tab': way.unless(chainCommands(goToNextCell(-1), liftNested(schema))),
     }),
     keymap(baseKeymap),
     history(),

@@ -32,6 +32,8 @@ export interface EditorLabels {
   redo: string
   /** Names the list that `/` opens. */
   blocks: string
+  /** Said to a screen reader, because Tab indents in a list and a table. */
+  leave: string
   noBlocks: string
   done: string
   addingPicture: string
@@ -76,6 +78,7 @@ export const WORDS: EditorLabels = {
   undo: 'Undo',
   redo: 'Redo',
   blocks: 'Blocks',
+  leave: 'To leave the text, press Escape and then Tab',
   noBlocks: 'No block of that name',
   done: 'Done',
   addingPicture: 'Adding the picture',

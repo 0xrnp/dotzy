@@ -29,7 +29,7 @@ import { Wire } from '../wire'
 import { type BlockName, blockAt, hasMark, type MarkName, setBlock, toggle } from './commands'
 import { plugins } from './plugins'
 import { type EditorSchema, makeSchema } from './schema'
-import { sliceOfText, stateOf, taskItem, textOf } from './view'
+import { ownSlice, remember, sliceOfText, stateOf, taskItem, textOf } from './view'
 import { type EditorLabels, WORDS } from './words'
 import { writer } from './write'
 import '../field/field.css'
@@ -199,6 +199,8 @@ export function Editor({
     null,
   )
   const text = useRef(first)
+  /** What the page was told and has not given back yet, the oldest first. */
+  const told = useRef<string[]>([])
   /** Where pictures that are still on their way will go. */
   const [spots] = useState(() => new Set<{ pos: number }>())
   const editable = !disabled && !readOnly
@@ -306,6 +308,7 @@ export function Editor({
   const messageIds = [
     describedBy,
     error && !disabled ? `${id}-error` : description ? `${id}-description` : undefined,
+    editable ? `${id}-keys` : undefined,
   ]
     .filter(Boolean)
     .join(' ')
@@ -365,6 +368,7 @@ export function Editor({
     }
     const picturesOf = (data: DataTransfer | null) =>
       [...(data?.files ?? [])].filter((file) => file.type.startsWith('image/'))
+    let own: ReturnType<typeof ownSlice>
     const view: EditorView = new EditorView(
       { mount },
       {
@@ -372,7 +376,19 @@ export function Editor({
         editable: () => latest.current.editable,
         attributes: () => latest.current.attributes(),
         nodeViews: { list_item: taskItem(() => latest.current.words.done) },
-        clipboardTextSerializer: (slice) => textOf(slice, schema, write),
+        clipboardTextSerializer: (slice) => remember(slice, textOf(slice, schema, write)),
+        handleDOMEvents: {
+          paste: (_, event) => {
+            own = ownSlice(event.clipboardData, schema)
+            return false
+          },
+        },
+        transformPasted: (slice) => {
+          const kept = own
+          own = undefined
+          // Into code only the words go.
+          return kept && !view.state.selection.$from.parent.type.spec.code ? kept : slice
+        },
         clipboardTextParser: (pasted, _, plain) => sliceOfText(schema, pasted, plain),
         handleKeyDown: (_, event) => latest.current.keys(event),
         handlePaste: (_, event) => {
@@ -399,6 +415,11 @@ export function Editor({
             const next = write(state.doc)
             if (next !== text.current) {
               keep(next)
+              if (latest.current.value !== undefined) {
+                told.current.push(next)
+                // A page that never gives them back would otherwise keep every text.
+                if (told.current.length > 100) told.current.shift()
+              }
               latest.current.onValueChange?.(next)
             }
           }
@@ -428,7 +449,14 @@ export function Editor({
   }, [spots])
 
   useLayoutEffect(() => {
-    if (value !== undefined && value !== text.current) held.current?.fresh(value)
+    if (value === undefined) return
+    // An answer that comes late must not take back what was typed since.
+    const at = told.current.indexOf(value)
+    if (at >= 0) told.current.splice(0, at + 1)
+    else if (value !== text.current) {
+      told.current = []
+      held.current?.fresh(value)
+    }
   }, [value])
 
   // What the view asks of this render, such as whether it can be written in.
@@ -444,6 +472,7 @@ export function Editor({
       const { value: kept, onValueChange: tell } = latest.current
       const next = kept ?? defaultValue ?? ''
       const changed = next !== text.current
+      told.current = []
       held.current?.fresh(next)
       if (changed && kept === undefined) tell?.(next)
     })
@@ -689,6 +718,11 @@ export function Editor({
           ) : null}
         </div>
       </div>
+      {editable ? (
+        <span id={`${id}-keys`} className="dz-hidden">
+          {words.leave}
+        </span>
+      ) : null}
       <textarea
         ref={hidden}
         hidden

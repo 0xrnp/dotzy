@@ -1,7 +1,7 @@
 import { lift, setBlockType, toggleMark, wrapIn } from 'prosemirror-commands'
 import type { Node } from 'prosemirror-model'
 import { liftListItem, wrapInList } from 'prosemirror-schema-list'
-import type { Command, EditorState } from 'prosemirror-state'
+import { type Command, type EditorState, TextSelection } from 'prosemirror-state'
 import type { EditorSchema } from './schema'
 
 export type BlockName =
@@ -113,6 +113,11 @@ export function setBlock(schema: EditorSchema, name: BlockName): Command {
     const after = tr.selection.$to
     if (after.parent.type === nodes.doc || tr.doc.lastChild === made)
       tr.insert(tr.doc.content.size, nodes.paragraph.create())
+    // A table is written from its first cell, which is behind the table, its row and itself.
+    if (name === 'table')
+      tr.doc.descendants((node, pos) => {
+        if (node === made) tr.setSelection(TextSelection.create(tr.doc, pos + 3))
+      })
     dispatch?.(tr.scrollIntoView())
     return true
   }
