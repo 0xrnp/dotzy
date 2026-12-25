@@ -420,6 +420,58 @@ describe('useFireworks', () => {
     expect(done).toHaveBeenCalledTimes(2)
   })
 
+  it('is over in time in a tab that nobody looks at', async () => {
+    const done = vi.fn()
+    render(<Publish words="it is online" done={done} />)
+    fireEvent.click(screen.getByRole('button'))
+    await pass(1)
+    // Such a tab gets no frames.
+    const held: FrameRequestCallback[] = []
+    const frames = vi.spyOn(window, 'requestAnimationFrame').mockImplementation((frame) => {
+      return held.push(frame)
+    })
+    await pass(8)
+    expect(done).not.toHaveBeenCalled()
+    await pass(12)
+    const [isDone, isThere] = [done.mock.calls.length, over()]
+    frames.mockRestore()
+    for (const frame of held) frame(performance.now())
+    expect(isDone).toBe(1)
+    expect(isThere).toBeNull()
+  })
+
+  it('plays anew when the phone is turned, and not when only its address bar goes', async () => {
+    let resized = () => {}
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(tell: () => void) {
+          resized = tell
+        }
+        observe() {}
+        disconnect() {}
+      },
+    )
+    const done = vi.fn()
+    const start = vi.spyOn(Sky.prototype, 'start')
+    render(<Publish words="it is online" done={done} />)
+    fireEvent.click(screen.getByRole('button'))
+    await pass(8)
+    sizeOf(240, 140)
+    act(resized)
+    await pass(0.5)
+    expect(start).toHaveBeenCalledTimes(1)
+    sizeOf(140, 240)
+    act(resized)
+    await pass(0.5)
+    expect(start).toHaveBeenCalledTimes(2)
+    // The new show has all of its time.
+    await pass(9)
+    expect(done).not.toHaveBeenCalled()
+    await pass(10)
+    expect(done).toHaveBeenCalledTimes(1)
+  })
+
   it('shows the words without movement, and nothing at all when there are none', async () => {
     const done = vi.fn()
     const launch = vi.spyOn(Sky.prototype, 'launch')

@@ -3,6 +3,11 @@ import { FireworksStage, type Script } from './stage'
 
 /** Milliseconds that a picture stands for visitors who want no movement. */
 const LOOK = 3000
+/**
+ * Milliseconds after which a show is over in any case. It takes 13 seconds at the most, but a tab
+ * that nobody looks at gets no frames, and whoever waits for the promise must not wait for that.
+ */
+const LONGEST = 16_000
 /** Longer than `--dz-move-burst`. */
 const FADE = 700
 /** What screen readers say has to come into an element that they know already. */
@@ -36,6 +41,10 @@ export function playOver(
 
     let isOver = false
     let timer: ReturnType<typeof setTimeout> | undefined
+    const endIn = (time: number) => {
+      clearTimeout(timer)
+      timer = setTimeout(end, time)
+    }
     const speak = setTimeout(() => {
       said.textContent = script.words
     }, SOON)
@@ -55,6 +64,7 @@ export function playOver(
     const stage = new FireworksStage(box, canvas, {
       motion,
       follows: false,
+      onPlay: () => endIn(LONGEST),
       onEnd: () => {
         if (motion === 'lively') end()
       },
@@ -62,6 +72,6 @@ export function playOver(
     shows.set(home, end)
     stage.refresh(revision)
     stage.play(script)
-    if (motion !== 'lively' || !stage.draws) timer = setTimeout(end, LOOK)
+    endIn(motion === 'lively' && stage.draws ? LONGEST : LOOK)
   })
 }

@@ -33,7 +33,11 @@ export interface Script {
 
 interface Options {
   motion: Motion
-  /** The box can change its size, and then the words have to be read again. */
+  /**
+   * The box is a part of the page: it plays while it is in sight, and again for every new size.
+   * What lies over the page waits for nothing, and plays again only when it gets another width: the
+   * address bar of a phone changes the height at any time.
+   */
   follows: boolean
   /** A show begins, the first one or one more. */
   onPlay?: () => void
@@ -78,12 +82,13 @@ export class FireworksStage {
     this.#resize = new ResizeObserver(() => {
       const { width, height, density } = this.#paper ?? {}
       const { clientWidth, clientHeight } = box
+      if (clientWidth === width && !options.follows) return
       if (clientWidth === width && clientHeight === height && sharpnessOf(box) === density) return
       this.#paper = null
       if (this.#state === 'waiting') this.wake()
       else this.#restart()
     })
-    if (options.follows) this.#resize.observe(box)
+    this.#resize.observe(box)
     this.#visibility = new IntersectionObserver((entries) => {
       this.#visible = entries.at(-1)?.isIntersecting ?? true
       this.wake()
