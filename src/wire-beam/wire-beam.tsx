@@ -82,28 +82,39 @@ export function WireBeam({
     color,
     options,
   }
-  const latest = useRef(beam)
-  latest.current = beam
+  const latest = useRef({ beam, motion, revision })
+  latest.current = { beam, motion, revision }
 
   useEffect(() => {
     if (!sheet.current || !canvas.current) return
     const element = sheet.current
-    const around = element.offsetParent ?? element.parentElement
-    if (!(around instanceof HTMLElement)) return
-    const stage = stageOf(around)
+    const sheetOf = { element, canvas: canvas.current }
     const key = {}
-    held.current = { stage, key }
-    stage.join(key, { element, canvas: canvas.current }, latest.current)
+    const join = () => {
+      const around = element.offsetParent
+      if (held.current || !(around instanceof HTMLElement)) return
+      const stage = stageOf(around)
+      const { beam, motion, revision } = latest.current
+      held.current = { stage, key }
+      stage.join(key, sheetOf, beam)
+      stage.setMotion(motion)
+      stage.refresh(revision)
+    }
+    join()
+    // A page that hides it does not say which box it is in. It gets a size when it is shown.
+    const shown = held.current ? null : new ResizeObserver(join)
+    shown?.observe(element)
     return () => {
+      shown?.disconnect()
+      held.current?.stage.leave(key)
       held.current = null
-      stage.leave(key)
     }
   }, [])
 
   useEffect(() => held.current?.stage.setMotion(motion), [motion])
   useEffect(() => held.current?.stage.refresh(revision), [revision])
   // After every render, because refs do not say when they hold another element.
-  useEffect(() => held.current?.stage.show(held.current.key, latest.current))
+  useEffect(() => held.current?.stage.show(held.current.key, latest.current.beam))
 
   return (
     <span

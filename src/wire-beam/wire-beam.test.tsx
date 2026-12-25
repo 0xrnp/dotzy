@@ -13,6 +13,7 @@ type Place = [left: number, top: number, width: number, height: number]
 /** The test browser knows no places, so the elements get them here, by their id. */
 const places: Record<string, Place> = {}
 let measured = 0
+let hidden = false
 let wires: readonly Wire[] = []
 
 beforeEach(() => {
@@ -24,7 +25,15 @@ beforeEach(() => {
     view: [0, 0, 120, 60],
   })
   measured = 0
+  hidden = false
   wires = []
+  // The nearest box that is positioned, as in a browser, and nothing while the page hides it.
+  Object.defineProperty(HTMLElement.prototype, 'offsetParent', {
+    configurable: true,
+    get(this: HTMLElement) {
+      return hidden ? null : this.parentElement?.closest('[data-box]')
+    },
+  })
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
     measured++
     const place = places[this.id]
@@ -148,6 +157,41 @@ describe('WireBeam', () => {
     rerender(<Boxes beams={beams} extra={false} />)
     await pass(1)
     expect(wires[0]?.track?.length).toBe(0)
+  })
+
+  it('finds its box when a section around it was hidden at first', async () => {
+    const shown: (() => void)[] = []
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(tell: () => void) {
+          shown.push(tell)
+        }
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    )
+    hidden = true
+    render(
+      <div data-box="">
+        <b id="a" />
+        <b id="b" />
+        <section>
+          <WireBeam from="a" to="b" fromSide="right" toSide="left" />
+        </section>
+      </div>,
+    )
+    await pass(1)
+    hidden = false
+    act(() => {
+      for (const tell of shown) tell()
+    })
+    await pass(1.5)
+    expect(endsOf(wires[0])).toEqual([
+      [103, 20],
+      [397, 220],
+    ])
   })
 
   it('has a wire back beside it with both', async () => {
