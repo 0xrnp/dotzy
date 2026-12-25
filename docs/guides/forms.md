@@ -57,7 +57,7 @@ export function Account() {
           ? undefined
           : { again: 'The two passwords differ.' }
       }
-      onSubmit={(values) => console.log(values.get('handle'))}
+      onSubmit={async (values) => console.log(values.get('handle'))}
       submitLabel="create account"
     >
       {(errors) => (
@@ -142,7 +142,7 @@ import { Button, Field, Form } from 'dotwork'
 export function Post() {
   return (
     <Form
-      onSubmit={(values) => {
+      onSubmit={async (values) => {
         const draft = values.get('as') === 'draft'
         console.log(draft ? 'kept' : 'published')
       }}
@@ -173,7 +173,7 @@ export function Signup() {
     <FormSteps
       label="sign up"
       submitLabel="finish"
-      onSubmit={(values) => console.log(Object.fromEntries(values))}
+      onSubmit={async (values) => console.log(Object.fromEntries(values))}
       steps={[
         { id: 'you', label: 'you', children: <Field label="name" name="name" required /> },
         { id: 'site', label: 'site', children: <Field label="address" name="address" required /> },

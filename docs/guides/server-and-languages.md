@@ -49,13 +49,14 @@ export function App() {
 }
 ```
 
-A component of your own writes them the same way with `useLocale`:
+A component of your own can write them the same way. `useDotwork` has the
+`locale` of the provider:
 
 ```tsx
-import { useLocale } from 'dotwork'
+import { useDotwork } from 'dotwork'
 
 export function Price({ rupees }: { rupees: number }) {
-  const locale = useLocale()
+  const { locale = 'en-IN' } = useDotwork()
   return <span>{new Intl.NumberFormat(locale).format(rupees)}</span>
 }
 ```
@@ -78,7 +79,7 @@ export function Formulaire() {
         failedLabel="non envoyé, réessayer"
         summaryTitle={(left) => `${left} à corriger`}
         changedLabel="modifié"
-        onSubmit={(values) => console.log(values)}
+        onSubmit={async (values) => console.log(values)}
       >
         <Field label="nom" name="name" required requiredLabel="obligatoire" />
       </Form>
