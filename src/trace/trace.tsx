@@ -209,7 +209,7 @@ function countInside(span: Span): number {
   const open = [...span.children]
   for (let one = open.pop(); one; one = open.pop()) {
     count++
-    open.push(...one.children)
+    for (const child of one.children) open.push(child)
   }
   return count
 }

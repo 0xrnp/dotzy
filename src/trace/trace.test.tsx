@@ -306,6 +306,15 @@ describe('Trace', () => {
     expect(press).toHaveBeenCalledTimes(2)
   })
 
+  it('counts what is folded, however much it is', () => {
+    const crowd = Array.from({ length: 300_000 }, (_, i): TraceSpan => {
+      const time = { start: 0, end: 1 }
+      return { id: `${i}`, parent: i ? '0' : undefined, label: 'root', ...time }
+    })
+    render(<Trace label="Request" spans={crowd} folded={['0']} />)
+    expect(row('root').textContent).toContain('299999 inside')
+  })
+
   it('stays as the page says when the page decides', async () => {
     const change = vi.fn()
     const select = vi.fn()
