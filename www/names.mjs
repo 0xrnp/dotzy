@@ -44,6 +44,7 @@ export const OTHER_NAMES = {
   kanban: ['board', 'trello', 'drag and drop'],
   kbd: ['keyboard', 'shortcut', 'hotkey'],
   markdown: ['streaming', 'react-markdown', 'mdx', 'ai answer', 'gfm'],
+  marquee: ['ticker', 'logo wall', 'infinite scroll', 'logos', 'testimonials'],
   menu: ['dropdown', 'actions', 'popup'],
   'navigation-menu': ['navbar', 'mega menu'],
   'not-found': ['404', 'error page'],

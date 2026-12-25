@@ -1,0 +1,131 @@
+@layer dotzy {
+  .dz-marquee {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+  }
+  .dz-marquee[data-orientation="vertical"] {
+    align-items: end;
+    height: 240px;
+  }
+  /*
+   * Both ends dissolve into dots, which grow until they are one area. What scrolls says how much
+   * there is beyond an end, and its dots move out of the way with the last of it.
+   */
+  .dz-marquee-view {
+    --dz-marquee-dots: 48px;
+    --dz-marquee-from: calc(var(--dz-marquee-before, 0px) - var(--dz-marquee-dots));
+    --dz-marquee-to: calc(var(--dz-marquee-after, 0px) - var(--dz-marquee-dots));
+    flex: 1;
+    min-width: 0;
+    overflow: auto hidden;
+    outline: none;
+    /* What gets the focus stands clear of the dots. */
+    scroll-padding: var(--dz-marquee-dots);
+    scrollbar-width: none;
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='6'%3E%3Ccircle cx='3' cy='3' r='0.55'/%3E%3Ccircle cx='9' cy='3' r='0.95'/%3E%3Ccircle cx='15' cy='3' r='1.4'/%3E%3Ccircle cx='21' cy='3' r='1.85'/%3E%3Ccircle cx='27' cy='3' r='2.3'/%3E%3Ccircle cx='33' cy='3' r='2.8'/%3E%3Ccircle cx='39' cy='3' r='3.4'/%3E%3Ccircle cx='45' cy='3' r='4.3'/%3E%3C/svg%3E")
+      var(--dz-marquee-from) 0 / 48px 6px repeat-y,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='6'%3E%3Ccircle cx='45' cy='3' r='0.55'/%3E%3Ccircle cx='39' cy='3' r='0.95'/%3E%3Ccircle cx='33' cy='3' r='1.4'/%3E%3Ccircle cx='27' cy='3' r='1.85'/%3E%3Ccircle cx='21' cy='3' r='2.3'/%3E%3Ccircle cx='15' cy='3' r='2.8'/%3E%3Ccircle cx='9' cy='3' r='3.4'/%3E%3Ccircle cx='3' cy='3' r='4.3'/%3E%3C/svg%3E")
+      right var(--dz-marquee-to) top 0 / 48px 6px repeat-y,
+      linear-gradient(#000 0 0) var(--dz-marquee-before, 0px) 0 /
+      calc(100% - var(--dz-marquee-before, 0px) - var(--dz-marquee-after, 0px)) 100% no-repeat;
+  }
+  .dz-marquee[data-orientation="vertical"] > .dz-marquee-view {
+    align-self: stretch;
+    --dz-marquee-dots: 24px;
+    overflow: hidden auto;
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='24'%3E%3Ccircle cx='3' cy='3' r='0.7'/%3E%3Ccircle cx='3' cy='9' r='1.6'/%3E%3Ccircle cx='3' cy='15' r='2.7'/%3E%3Ccircle cx='3' cy='21' r='4.3'/%3E%3C/svg%3E")
+      0 var(--dz-marquee-from) / 6px 24px repeat-x,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='24'%3E%3Ccircle cx='3' cy='21' r='0.7'/%3E%3Ccircle cx='3' cy='15' r='1.6'/%3E%3Ccircle cx='3' cy='9' r='2.7'/%3E%3Ccircle cx='3' cy='3' r='4.3'/%3E%3C/svg%3E")
+      left 0 bottom var(--dz-marquee-to) / 6px 24px repeat-x,
+      linear-gradient(#000 0 0) 0 var(--dz-marquee-before, 0px) / 100%
+      calc(100% - var(--dz-marquee-before, 0px) - var(--dz-marquee-after, 0px)) no-repeat;
+  }
+  /* The mask would take an outline of the row itself. */
+  .dz-marquee:has(> .dz-marquee-view:focus-visible) {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 2px;
+  }
+  .dz-marquee-track {
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+  }
+  .dz-marquee-set {
+    display: flex;
+    flex: none;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* The space is part of each item, so that a copy follows at the same distance. */
+  .dz-marquee-set > * {
+    flex: none;
+    margin-inline-end: var(--dz-marquee-gap);
+  }
+  .dz-marquee[data-orientation="vertical"] .dz-marquee-track {
+    flex-direction: column;
+    width: auto;
+  }
+  .dz-marquee[data-orientation="vertical"] .dz-marquee-set {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dz-marquee[data-orientation="vertical"] .dz-marquee-set > * {
+    margin-inline-end: 0;
+    margin-block-end: var(--dz-marquee-gap);
+  }
+
+  /* It ends exactly where the first copy began, and starts again there. */
+  .dz-marquee[data-running] > .dz-marquee-view {
+    overflow: hidden;
+  }
+  .dz-marquee[data-running] .dz-marquee-track {
+    animation: dz-marquee-across var(--dz-marquee-time) linear infinite;
+    will-change: transform;
+  }
+  .dz-marquee[data-running]:dir(rtl) .dz-marquee-track {
+    animation-name: dz-marquee-across-rtl;
+  }
+  .dz-marquee[data-running][data-orientation="vertical"] .dz-marquee-track {
+    animation-name: dz-marquee-down;
+  }
+  .dz-marquee[data-running] .dz-marquee-track[data-reverse] {
+    animation-direction: reverse;
+  }
+  .dz-marquee[data-running] > .dz-marquee-view[data-away] > .dz-marquee-track {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .dz-marquee[data-running] > .dz-marquee-view:hover > .dz-marquee-track {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes dz-marquee-across {
+    to {
+      transform: translateX(calc(-1 * var(--dz-marquee-length)));
+    }
+  }
+  @keyframes dz-marquee-across-rtl {
+    to {
+      transform: translateX(var(--dz-marquee-length));
+    }
+  }
+  @keyframes dz-marquee-down {
+    to {
+      transform: translateY(calc(-1 * var(--dz-marquee-length)));
+    }
+  }
+
+  /* Beside the row and always there, because it says that this can be stopped. */
+  .dz-marquee > .dz-dot-turn {
+    position: static;
+    flex: none;
+    opacity: 1;
+  }
+}
