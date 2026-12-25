@@ -1,0 +1,358 @@
+@layer dotwork {
+  .dw-cal {
+    --dw-cal-color: var(--dw-accent);
+    --dw-cal-lane: 26px;
+    --dw-cal-hour: 44px;
+    --dw-cal-scale: 58px;
+    width: 100%;
+    min-width: 0;
+  }
+  .dw-cal-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    align-items: center;
+  }
+  .dw-cal-title {
+    flex: 1 1 12em;
+    margin: 0;
+    font-size: 1.0625em;
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-cal-turn {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .dw-cal-turn > button:not(.dw-button) {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: var(--dw-control);
+    padding: 0;
+    border: 0;
+    border-radius: var(--dw-radius);
+    background: none;
+    color: var(--dw-ink);
+    cursor: pointer;
+  }
+  .dw-cal-turn .dw-icon:dir(rtl) {
+    scale: -1 1;
+  }
+  .dw-cal-view {
+    width: 170px;
+  }
+  /* The two words say what they are, so their name is only read out. */
+  .dw-cal-view .dw-field-head {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .dw-cal-view .dw-field-messages {
+    display: none;
+  }
+  .dw-cal-wire {
+    height: 12px;
+    margin: 4px 0 8px;
+  }
+  .dw-cal :is(ul, li) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The next month comes from where it is. */
+  .dw-cal-page {
+    --dw-cal-from: 28px;
+    transition:
+      translate var(--dw-move-glide),
+      opacity var(--dw-move-glide);
+  }
+  .dw-cal-page[data-turned="back"] {
+    --dw-cal-from: -28px;
+  }
+  .dw-cal-page:dir(rtl) {
+    --dw-cal-from: -28px;
+  }
+  .dw-cal-page[data-turned="back"]:dir(rtl) {
+    --dw-cal-from: 28px;
+  }
+  @starting-style {
+    .dw-cal-page[data-turned] {
+      translate: var(--dw-cal-from) 0;
+      opacity: 0;
+    }
+  }
+
+  .dw-cal-weekdays,
+  .dw-cal-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .dw-cal-weekdays {
+    padding-bottom: 4px;
+    color: var(--dw-quiet);
+    font-size: 0.8em;
+  }
+  .dw-cal-weekdays > span {
+    padding-inline-start: 9px;
+  }
+  .dw-cal-row {
+    row-gap: 2px;
+  }
+  .dw-cal-day {
+    display: contents;
+  }
+  .dw-cal-cell {
+    grid-row: 1 / -1;
+    min-width: 0;
+    padding: 5px 8px;
+    border-top: 1px solid var(--dw-line);
+    border-inline-end: 1px solid var(--dw-line);
+  }
+  .dw-cal-day:first-child > .dw-cal-cell {
+    border-inline-start: 1px solid var(--dw-line);
+  }
+  .dw-cal-month > .dw-cal-row:last-child .dw-cal-cell {
+    border-bottom: 1px solid var(--dw-line);
+  }
+  .dw-cal-number {
+    display: inline-block;
+    min-width: 26px;
+    padding: 0 4px;
+    border: 1px solid transparent;
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .dw-cal-month .dw-cal-number {
+    margin-inline-start: -4px;
+  }
+  .dw-cal-cell[data-outside] {
+    color: var(--dw-faint);
+  }
+  .dw-cal-cell[data-today] .dw-cal-number {
+    border-color: var(--dw-accent);
+    font-weight: var(--dw-weight-strong);
+  }
+  /* The date above the events, in a row of its own. */
+  .dw-cal-row::before {
+    grid-row: 1;
+    grid-column: 1;
+    height: 34px;
+    content: "";
+  }
+
+  .dw-cal-event {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    padding-inline: 11px 6px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: var(--dw-radius);
+    background: none;
+    color: var(--dw-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+    font-size: 0.8em;
+    line-height: 1.45;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  /* A strip of dots in the colour of the event. It gets wider under the pointer. */
+  .dw-cal-event::before {
+    position: absolute;
+    inset-block: 3px;
+    inset-inline-start: 2px;
+    width: 4px;
+    background: var(--dw-cal-color);
+    mask: var(--dw-fill-lit);
+    transition: width var(--dw-move-pop);
+    content: "";
+  }
+  .dw-cal-event:hover {
+    background: var(--dw-raised);
+  }
+  .dw-cal-event:is(:hover, [aria-expanded="true"])::before {
+    width: 8px;
+  }
+  .dw-cal-time {
+    color: var(--dw-quiet);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .dw-cal-event:is([data-look="bar"], [data-look="line"]) {
+    margin-inline: 3px;
+  }
+  .dw-cal-event[data-look="bar"] {
+    border-color: var(--dw-edge);
+    background: var(--dw-ground);
+  }
+  .dw-cal-event[data-look="bar"]:hover {
+    background: var(--dw-raised);
+  }
+  /* Open where it goes on in another week. */
+  .dw-cal-event[data-look="bar"][data-before] {
+    margin-inline-start: 0;
+    border-inline-start: 0;
+  }
+  .dw-cal-event[data-look="bar"][data-after] {
+    margin-inline-end: 0;
+    border-inline-end: 0;
+  }
+  .dw-cal-rest {
+    margin-inline: 3px;
+    padding: 0;
+    padding-inline-start: 11px;
+    border: 0;
+    border-radius: var(--dw-radius);
+    background: none;
+    color: var(--dw-quiet);
+    font: inherit;
+    font-variation-settings: inherit;
+    font-size: 0.8em;
+    text-align: start;
+    cursor: pointer;
+  }
+  .dw-cal-rest:hover {
+    background: var(--dw-raised);
+    color: var(--dw-ink);
+  }
+
+  .dw-cal-event:focus-visible,
+  .dw-cal-rest:focus-visible,
+  .dw-cal-turn > button:not(.dw-button):focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: -2px;
+  }
+
+  .dw-cal-weeks > .dw-cal-row {
+    margin-inline-start: var(--dw-cal-scale);
+  }
+  .dw-cal-weekday {
+    color: var(--dw-quiet);
+    font-weight: normal;
+  }
+  .dw-cal-scroll {
+    height: 520px;
+    border-top: 1px solid var(--dw-line);
+  }
+  .dw-cal-hours {
+    position: relative;
+    height: calc(24 * var(--dw-cal-hour));
+  }
+  .dw-cal-scale {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: repeat(24, 1fr);
+  }
+  .dw-cal-scale > span {
+    position: relative;
+    color: var(--dw-quiet);
+    font-size: 0.75em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .dw-cal-scale > span:not(:first-child) {
+    margin-top: -0.5em;
+  }
+  .dw-cal-scale > span:not(:first-child)::after {
+    position: absolute;
+    top: 0.5em;
+    inset-inline: 58px 0;
+    border-top: 1px solid var(--dw-line);
+    content: "";
+  }
+  .dw-cal-columns {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: var(--dw-cal-scale) 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .dw-cal-column {
+    position: relative;
+    border-inline-end: 1px solid var(--dw-line);
+  }
+  .dw-cal-column:first-child {
+    border-inline-start: 1px solid var(--dw-line);
+  }
+  .dw-cal-event[data-look="block"] {
+    position: absolute;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 6px;
+    align-content: flex-start;
+    padding-block: 2px;
+    border-color: var(--dw-edge);
+    background: var(--dw-ground);
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .dw-cal-event[data-look="block"]:hover {
+    background: var(--dw-raised);
+  }
+  .dw-cal-event[data-look="block"][data-before] {
+    border-top: 0;
+  }
+  .dw-cal-event[data-look="block"][data-after] {
+    border-bottom: 0;
+  }
+  .dw-cal-now {
+    position: absolute;
+    inset-inline: 0;
+    height: 12px;
+    margin-top: -6px;
+    pointer-events: none;
+  }
+
+  .dw-cal-date {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    padding: 14px 0 6px;
+    border-bottom: 1px solid var(--dw-line);
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-cal-today {
+    color: var(--dw-quiet);
+    font-weight: normal;
+  }
+  .dw-cal-event[data-look="row"] {
+    display: block;
+    width: 100%;
+    min-height: var(--dw-control);
+    padding-block: 8px;
+    font-size: 0.9375em;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .dw-cal-event[data-look="row"] > .dw-cal-time {
+    display: block;
+    font-size: 0.875em;
+  }
+  .dw-cal-nothing {
+    margin: 0;
+    padding: 16px 0;
+    color: var(--dw-quiet);
+  }
+  .dw-cal-plain > li {
+    padding: 6px 0;
+  }
+  .dw-cal-more ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dw-cal-more li {
+    padding-top: 10px;
+  }
+  .dw-cal-when {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+  }
+}
