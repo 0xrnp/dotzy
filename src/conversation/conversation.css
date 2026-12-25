@@ -13,6 +13,8 @@
     min-height: 0;
   }
   .dz-conversation-list {
+    /* The area grows with what is in it. A wide table or code scrolls by itself instead. */
+    contain: inline-size;
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -27,7 +29,7 @@
     min-width: 0;
   }
   .dz-message-content {
-    max-width: 68ch;
+    max-width: min(68ch, 100%);
     min-width: 0;
     font-family: var(--dz-font-prose);
     font-variation-settings: var(--dz-font-prose-settings);
