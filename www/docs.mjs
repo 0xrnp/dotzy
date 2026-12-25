@@ -41,6 +41,18 @@ export function readComponents() {
   )
 }
 
+/** `rule`, `rule-2`, `rule-3`, for words that come again. */
+function namer() {
+  const taken = new Set()
+  return (text) => {
+    const base = slugOf(text)
+    let id = base
+    for (let n = 2; taken.has(id); n++) id = `${base}-${n}`
+    taken.add(id)
+    return id
+  }
+}
+
 const slugOf = (text) =>
   text
     .toLowerCase()
@@ -61,6 +73,7 @@ export function readGuides(folders = [join(root, 'docs/guides'), join(root, 'www
       const field = (name) =>
         new RegExp(`^${name}: *(.*)$`, 'm').exec(head)?.[1].replace(/^(['"])(.*)\1$/, '$2')
       const body = text.replace(/^\s*# (.*)\n/, '')
+      const idOf = namer()
       const bare = body.replace(/^```[\s\S]*?^```/gm, '')
       found.set(slug, {
         slug,
@@ -71,12 +84,21 @@ export function readGuides(folders = [join(root, 'docs/guides'), join(root, 'www
         body,
         headings: [...bare.matchAll(/^(##|###) (.*)$/gm)].map(([, marks, words]) => {
           const said = words.replace(/[`*]|\[([^\]]*)\]\([^)]*\)/g, '$1')
-          return { id: slugOf(said), text: said, level: marks.length }
+          return { id: idOf(said), text: said, level: marks.length }
         }),
       })
     }
   }
   return [...found.values()].sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
+}
+
+/** Gives the headings of a guide the ids that its contents and its links use. */
+const withIds = (headings) => () => (tree) => {
+  tree.children
+    .filter(({ type, depth }) => type === 'heading' && (depth === 2 || depth === 3))
+    .forEach((heading, i) => {
+      heading.data = { hProperties: { id: headings[i]?.id } }
+    })
 }
 
 /** Without what only works on the site: imports and components on lines of their own. */
@@ -176,7 +198,7 @@ export function docs() {
       )
       const made = await compile(
         { value: body, path: join(root, 'www/guides', `${slug}.${format}`) },
-        { format, remarkPlugins: [remarkGfm] },
+        { format, remarkPlugins: [remarkGfm, withIds(headings)] },
       )
       return `${made}\nexport const guide = ${JSON.stringify({ title, note, headings })}`
     },
