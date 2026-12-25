@@ -27,7 +27,7 @@ export interface SolarSystemProps extends Omit<ComponentPropsWithoutRef<'figure'
   bodies?: readonly SolarBody[] | undefined
   /** What is in the middle. */
   center?: string | undefined
-  /** Shows all names all the time, and not only the one that is pointed at. */
+  /** Shows every name for which there is room, and not only the one that is pointed at. */
   names?: boolean | undefined
   /** Id of the body that the view is with, when the page keeps it. `null` for none. */
   selected?: string | null | undefined
@@ -36,8 +36,9 @@ export interface SolarSystemProps extends Omit<ComponentPropsWithoutRef<'figure'
   /** How fast it moves: 2 is twice as fast, and 0 stands. It moves in `lively` motion only. */
   speed?: number | undefined
   /**
-   * Begins with the planets where they are on this day, from 1800 to 2050. Their mean longitudes
-   * are used, which are within 24 degrees for Mercury, 11 for Mars and 6 for the others.
+   * Begins with our planets where they are on this day, from 1800 to 2050. These are the mean
+   * longitudes that JPL gives for approximate positions (ssd.jpl.nasa.gov). The true place is up
+   * to about 24 degrees away for Mercury, 11 for Mars and 6 for the others.
    */
   date?: Date | string | number | undefined
   /** Colour of the light: the one in the middle, and the orbit that is pointed at. */
@@ -75,6 +76,7 @@ export function SolarSystem({
   const id = useId()
   const view = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
+  const middle = useRef<HTMLParagraphElement>(null)
   const buttons = useRef(new Map<string, HTMLElement>())
   const stage = useRef<SystemStage | null>(null)
   const { motion, revision } = useDotzy()
@@ -110,6 +112,7 @@ export function SolarSystem({
     names,
     chosen: chosen?.id ?? null,
     buttons: buttons.current,
+    center: middle.current,
   })
   const first = useRef({ scene, motion })
 
@@ -161,7 +164,9 @@ export function SolarSystem({
             </svg>
           )}
         </span>
-        <p className="dz-hidden">{center}</p>
+        <p ref={middle} className="dz-solar-center">
+          <span className="dz-solar-name">{center}</span>
+        </p>
         <ul>
           {inOrder.map((body, i) => {
             const open = body.id === chosen?.id

@@ -63,7 +63,7 @@ export const solarPlanets: readonly SolarBody[] = [
     size: 11.2,
     distance: 5.2,
     days: 4331,
-    color: 'series3',
+    color: 'series5',
     moons: 4,
     content: 'More than twice as heavy as all the other planets together.',
   },

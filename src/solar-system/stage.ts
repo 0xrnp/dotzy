@@ -4,7 +4,7 @@ import { Turn, turnByHand, turnByKey } from '../dot-globe/turn'
 import { Board } from '../engine/board'
 import type { Palette } from '../engine/palette'
 import { type Motion, type Tone, Wire } from '../engine/wire'
-import { type Pen, Picture, placeOf, project, reachOf, sizeOf, type View } from './picture'
+import { type Pen, Picture, placeOf, project, reachOf, sizeOf, sunOf, type View } from './picture'
 import { FIRST, fitIn } from './still'
 import type { Planet } from './system'
 
@@ -28,10 +28,13 @@ export interface SystemScene {
   names: boolean
   chosen: string | null
   buttons: ReadonlyMap<string, HTMLElement>
+  /** The name of the middle. */
+  center: HTMLElement | null
 }
 
 interface Label extends Name {
-  id: string
+  /** `null` for the middle, which cannot be chosen. */
+  id: string | null
   button: HTMLElement
   text: HTMLElement | null
   said: string
@@ -79,6 +82,7 @@ export class SystemStage {
   #motion: Motion
   #scene: SystemScene | null = null
   #labels = new Map<string, Label>()
+  #middle: Label | null = null
   #width = 0
   #height = 0
   #time = 0
@@ -87,7 +91,10 @@ export class SystemStage {
   #focused: string | null = null
   #lit = new Map<string, number>()
 
-  /** What the view looks at, in pixels from the sun, where that is on the screen, and how near. */
+  /**
+   * What the view looks at, in pixels from the sun, how far that is on the screen from where the sun
+   * rests, and how near. All rest at 0, so that the sun does not lag behind a hand that tilts it.
+   */
   #atX = new Follow(0)
   #atY = new Follow(0)
   #onX = new Follow(0)
@@ -165,36 +172,24 @@ export class SystemStage {
     this.#labels = new Map()
     for (const { id } of scene.planets) {
       const button = scene.buttons.get(id)
-      if (!button) continue
-      const before = old.get(id)
-      old.delete(id)
-      if (before?.button === button) {
-        this.#labels.set(id, before)
-        continue
-      }
-      const text = button.querySelector<HTMLElement>('span')
-      if (before?.text) this.#resize.unobserve(before.text)
-      if (text) this.#resize.observe(text)
-      this.#labels.set(id, {
-        id,
-        button,
-        text,
-        x: 0,
-        y: 0,
-        front: false,
-        width: 0,
-        height: 0,
-        away: 0,
-        side: null,
-        rests: 0,
-        said: '',
-      })
+      if (button) this.#labels.set(id, this.#labelOf(id, button, old.get(id)))
     }
-    for (const { text } of old.values()) if (text) this.#resize.unobserve(text)
+    const middle = this.#middle
+    this.#middle = scene.center && this.#labelOf(null, scene.center, middle ?? undefined)
+    for (const [id, { text }] of old)
+      if (text && this.#labels.get(id)?.text !== text) this.#resize.unobserve(text)
     // What has moved since another day does not count any more.
     if (this.#scene && this.#scene.day !== scene.day) this.#time = 0
     this.#scene = scene
     this.#measure()
+  }
+
+  #labelOf(id: string | null, button: HTMLElement, old: Label | undefined): Label {
+    if (old?.button === button) return old
+    const text = button.querySelector<HTMLElement>('span')
+    if (text) this.#resize.observe(text)
+    const nowhere = { x: 0, y: 0, front: false, width: 0, height: 0, away: 0, rests: 0 }
+    return { id, button, text, ...nowhere, side: null, said: '' }
   }
 
   destroy(): void {
@@ -259,7 +254,8 @@ export class SystemStage {
     this.#height = height
     if (first) {
       // A narrow box is as high as it is wide, so more of it is used when it is seen from above.
-      if (width < NARROW) this.#turn.by(0, 0.3)
+      // It tilts there from the picture that the server sent.
+      if (width < NARROW) this.#turn.to(FIRST.yaw, FIRST.pitch + 0.3)
     }
     // At once, or the system would swim after a window that gets another size.
     this.#look(0, first || this.#scene?.chosen == null)
@@ -267,7 +263,7 @@ export class SystemStage {
   }
 
   #measure(): void {
-    for (const label of this.#labels.values()) {
+    for (const label of [...this.#labels.values(), ...(this.#middle ? [this.#middle] : [])]) {
       label.width = label.text?.offsetWidth ?? 0
       label.height = label.text?.offsetHeight ?? 0
     }
@@ -278,12 +274,13 @@ export class SystemStage {
   #now(scene: SystemScene): View {
     const { yaw, pitch } = this.#turn
     const zoom = this.#zoom.value
+    const rest = fitIn(this.#width, this.#height, pitch)
     return {
       eye: this.#eye,
       seen: `${yaw} ${pitch}`,
-      radius: this.#radius(),
-      x: this.#onX.value - this.#atX.value * zoom,
-      y: this.#onY.value - this.#atY.value * zoom,
+      radius: rest.radius,
+      x: rest.x + this.#onX.value - this.#atX.value * zoom,
+      y: rest.y + this.#onY.value - this.#atY.value * zoom,
       zoom,
       time: this.#time,
       planets: scene.planets,
@@ -301,16 +298,18 @@ export class SystemStage {
     this.#eye.look(this.#turn.yaw, this.#turn.pitch)
     const chosen = this.#scene?.planets.find(({ id }) => id === this.#scene?.chosen)
     const { x, y } = fitIn(width, height, this.#turn.pitch)
-    let goals = [0, 0, x, y, 1, 0]
+    let goals = [0, 0, 0, 0, 1, 0]
     if (chosen) {
       const radius = this.#radius()
-      const { x, y, near } = project(this.#eye, placeOf(chosen, this.#time), radius)
+      const at = project(this.#eye, placeOf(chosen, this.#time), radius)
       const narrow = width < NARROW
       const wanted = Math.min(width * 0.13, height * (narrow ? 0.13 : 0.19))
       // Room for rings and moons.
       const wide = reachOf(chosen, 1) > 1.8 ? 1.45 : 1
-      const zoom = Math.min(4.5, Math.max(1.5, wanted / wide / (sizeOf(chosen, radius) * near)))
-      goals = [x, y, width * (narrow ? 0.5 : 0.27), height * (narrow ? 0.29 : 0.5), zoom, 1]
+      const zoom = Math.min(4.5, Math.max(1.5, wanted / wide / (sizeOf(chosen, radius) * at.near)))
+      const left = width * (narrow ? 0.5 : 0.27)
+      const top = height * (narrow ? 0.29 : 0.5)
+      goals = [at.x, at.y, left - x, top - y, zoom, 1]
     }
     let moving = false
     const all = [this.#atX, this.#atY, this.#onX, this.#onY, this.#zoom, this.#alone]
@@ -377,10 +376,20 @@ export class SystemStage {
       if (asked) order.unshift(label)
       else order.push(label)
     }
+    const middle = this.#middle
+    if (middle) {
+      middle.x = x
+      middle.y = y
+      // Beside the light around it.
+      middle.away = sunOf(radius) * zoom ** 0.6 * 1.75
+      middle.front = scene.names && scene.chosen === null
+      this.#write(middle, 0)
+      order.push(middle)
+    }
     settle(order, { width, height, dt, wires: () => [] })
     for (const { button, side, front, id } of order) {
       // Somebody points at it, so its name is shown even if there is no good place for it.
-      const asked = id === this.#pointed || id === this.#focused
+      const asked = id !== null && (id === this.#pointed || id === this.#focused)
       const shown = side ?? (front && asked ? 'right' : 'none')
       if (button.dataset.side !== shown) button.dataset.side = shown
     }

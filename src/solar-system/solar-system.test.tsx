@@ -185,7 +185,8 @@ describe('the view', () => {
     ['lively', { speed: 0 }],
   ] as const)('stands in %s with %o, and still glides to a body', async (motion, props) => {
     show(props, motion)
-    await pass(0.5)
+    // A narrow one first tilts to where more of it is seen, once.
+    await pass(1.2)
     const before = placeOf('Mill')
     await pass(1)
     expect(placeOf('Mill')).toBe(before)
@@ -194,6 +195,14 @@ describe('the view', () => {
     expect(placeOf('Mill')).not.toBe(before)
     fireEvent.click(button('Back'))
     await pass(3)
+    expect(placeOf('Mill')).toBe(before)
+  })
+
+  it('keeps up with a tilt, and stands as soon as that ends', async () => {
+    show({}, 'calm')
+    await pass(0.7)
+    const before = placeOf('Mill')
+    await pass(1)
     expect(placeOf('Mill')).toBe(before)
   })
 

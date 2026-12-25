@@ -37,6 +37,15 @@
     height: 100%;
     pointer-events: none;
   }
+  .dz-solar-center {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    font-size: 0.875em;
+    line-height: 24px;
+    pointer-events: none;
+  }
   .dz-solar-dots path {
     fill: none;
     stroke-linecap: round;
@@ -109,6 +118,10 @@
   }
   .dz-solar-view:not([data-placed]) .dz-solar-name {
     position: static;
+  }
+  /* Before scripts run only screen readers get it, because nobody knows where the sun is. */
+  .dz-solar-view:not([data-placed]) .dz-solar-center {
+    opacity: 0;
   }
   .dz-solar-said {
     position: absolute;
