@@ -4,10 +4,13 @@ import type { Cloud, DrawDot } from '../dot-morph/swarm'
 import { forget, wake } from '../engine/loop'
 import { type Palette, readPalette } from '../engine/palette'
 import type { Motion, Tone } from '../engine/wire'
-import { Sky } from './sky'
+import { Flashes, Sky } from './sky'
 
 /** Dots of the words, at the most, so that there is always room for the bursts beside them. */
 const MOST_LETTERS = 1500
+/** People see all skies of a page at once, so these share how often something may flash. */
+const flashes = new Flashes()
+const seconds = () => performance.now() / 1000
 /** The share of the sky that words may fill. The rest is for the fireworks. */
 const ROOM = { width: 0.94, height: 0.56, narrow: 0.72 }
 
@@ -42,7 +45,7 @@ export class FireworksStage {
   readonly #box: HTMLElement
   readonly #canvas: HTMLCanvasElement
   readonly #sheet: Sheet
-  readonly #sky = new Sky()
+  readonly #sky = new Sky(flashes, seconds)
   readonly #options: Options
   readonly #resize: ResizeObserver
   readonly #visibility: IntersectionObserver
@@ -183,6 +186,7 @@ export class FireworksStage {
   destroy(): void {
     this.#gone = true
     forget(this)
+    this.#sky.clear()
     this.#resize.disconnect()
     this.#visibility.disconnect()
     document.fonts?.removeEventListener('loadingdone', this.#fonts)

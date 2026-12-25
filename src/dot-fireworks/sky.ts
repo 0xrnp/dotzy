@@ -75,10 +75,43 @@ interface Rocket {
   /** When it left, and when it goes off. */
   start: number
   end: number
+  /** The same moment on the clock of all skies. */
+  booked: number
   color: number
   /** Seconds since it left its last ember. */
   since: number
   goesOff: () => void
+}
+
+/** When bursts went off and will go off, for all skies that one person sees at the same time. */
+export class Flashes {
+  #booked: number[] = []
+  #last = Number.NEGATIVE_INFINITY
+
+  /** The first free time from `soon` on, or null when that is more than `patience` later. */
+  book(now: number, soon: number, patience: number): number | null {
+    this.#booked = this.#booked.filter((at) => at > now - APART).sort((a, b) => a - b)
+    let time = soon
+    for (const at of this.#booked) if (Math.abs(at - time) < APART) time = at + APART
+    if (time - soon > patience) return null
+    this.#booked.push(time)
+    return time
+  }
+
+  cancel(time: number): void {
+    const at = this.#booked.indexOf(time)
+    if (at >= 0) this.#booked.splice(at, 1)
+  }
+
+  /**
+   * True when a burst may go off right now. A sky that stood still for a while comes back later
+   * than it had booked, so the list alone is not enough.
+   */
+  go(now: number): boolean {
+    if (Math.abs(now - this.#last) < APART) return false
+    this.#last = now
+    return true
+  }
 }
 
 interface Look {
@@ -103,19 +136,20 @@ export class Sky {
   #count = 0
   #time = 0
   #rockets: Rocket[] = []
-  /** When the bursts to come go off, and the last ones that did. */
-  #bursts: number[] = []
   #plan: { at: number; act: () => void }[] = []
   #born = 1
   #moving = false
+  readonly #flashes: Flashes
+  readonly #clock: () => number
+
+  /** Skies on one page share `flashes`, and then also a clock in seconds. */
+  constructor(flashes = new Flashes(), clock?: () => number) {
+    this.#flashes = flashes
+    this.#clock = clock ?? (() => this.#time)
+  }
 
   get length(): number {
     return this.#count
-  }
-
-  /** The times of all bursts so far and to come. */
-  get bursts(): readonly number[] {
-    return this.#bursts
   }
 
   set look(look: Look) {
@@ -123,10 +157,10 @@ export class Sky {
   }
 
   clear(): void {
+    for (const { booked } of this.#rockets) this.#flashes.cancel(booked)
     this.#count = 0
     this.#rockets = []
     this.#plan = []
-    this.#bursts = []
   }
 
   /** Plans one show, from now on. */
@@ -140,7 +174,11 @@ export class Sky {
       const x = (i % 2 === 0 ? 0.08 : 0.58) + this.#random() * 0.34
       const y = low ? 0.2 + this.#random() * 0.3 : 0.12 + this.#random() * 0.16
       this.#later(at, () =>
-        this.launch(kind, x * width, y * height, { small: words !== null && !low }),
+        // On a busy page some of these stay away, so that the words come in time.
+        this.launch(kind, x * width, y * height, {
+          small: words !== null && !low,
+          patience: PATIENCE,
+        }),
       )
     }
     if (!words || words.x.length === 0) {
@@ -152,11 +190,15 @@ export class Sky {
     const before = Math.min(2, bursts)
     for (let i = 0; i < before; i++) extra(now + i * 0.45, i)
     const begins = now + before * 0.45 + 0.25
-    const written = begins + parts.length * 0.42 + CLIMB + 1.3
+    // They all find their times now, so that it is known when the last one is there.
+    const stand = { until: 0 }
+    const last = parts.reduce(
+      (end, part, i) => Math.max(end, this.#carry(words, part, begins + i * 0.42, stand)),
+      begins,
+    )
+    const written = last + 1.3
     const letsGo = written + HOLD
-    parts.forEach((part, i) => {
-      this.#later(begins + i * 0.42, () => this.#carry(words, part, letsGo))
-    })
+    stand.until = letsGo
     const after = Math.max(0, bursts - before)
     const during = Math.floor(after / 2)
     for (let i = 0; i < during; i++) extra(written - 0.4 + (i * (HOLD - 1.2)) / during, i + before)
@@ -178,7 +220,8 @@ export class Sky {
     const within = (n: number, end: number) =>
       exact ? n : Math.max(size * 0.85, Math.min(end - size * 0.85, n))
     const [x, y] = [within(atX, width), within(atY, height)]
-    return this.#climb(x, y, color, patience, () => this.burst(kind, x, y, size, color))
+    const goesOff = () => this.burst(kind, x, y, size, color)
+    return this.#climb(x, y, color, this.#time, patience, goesOff) !== null
   }
 
   /** A rocket for a press. It comes soon or not at all. */
@@ -306,8 +349,9 @@ export class Sky {
   draw(dot: DrawDot): void {
     const d = this.#dots
     const time = this.#time
-    for (const { x, y, color } of this.#rockets)
-      dot(x, y, this.#look.gap * 0.42, 1, color & 255, (color >> 8) & 255, (color >> 16) & 255)
+    for (const { x, y, color, start } of this.#rockets)
+      if (time >= start)
+        dot(x, y, this.#look.gap * 0.42, 1, color & 255, (color >> 8) & 255, (color >> 16) & 255)
     for (let at = 0; at < this.#count * EACH; at += EACH) {
       const kind = d[at + KIND] ?? 0
       const age = d[at + AGE] ?? 0
@@ -364,16 +408,25 @@ export class Sky {
     this.#plan.push({ at, act })
   }
 
-  /** Sends a rocket up and finds it a time to go off that is far enough from all others. */
-  #climb(x: number, y: number, color: number, patience: number, goesOff: () => void): boolean {
+  /**
+   * Sends a rocket up at `leaves`, or later, so that it goes off far enough from all others. Gives
+   * the time at which it does, or null when that is too late.
+   */
+  #climb(
+    x: number,
+    y: number,
+    color: number,
+    leaves: number,
+    patience: number,
+    goesOff: () => void,
+  ): number | null {
     const { width, height } = this.#look
-    const now = this.#time
-    const soon = now + CLIMB * (0.55 + 0.45 * smooth((height - y) / height))
-    this.#bursts = this.#bursts.filter((at) => at > now - APART).sort((a, b) => a - b)
-    let end = soon
-    for (const at of this.#bursts) if (Math.abs(at - end) < APART) end = at + APART
-    if (end - soon > patience) return false
-    this.#bursts.push(end)
+    const climbs = CLIMB * (0.55 + 0.45 * smooth((height - y) / height))
+    const now = this.#clock()
+    const ahead = now - this.#time
+    const booked = this.#flashes.book(now, leaves + climbs + ahead, patience)
+    if (booked === null) return null
+    const end = booked - ahead
     const lean = (this.#random() - 0.5) * width * 0.14
     this.#rockets.push({
       x: x + lean,
@@ -383,25 +436,27 @@ export class Sky {
       toX: x,
       toY: y,
       // One that has to wait waits on the ground, so that it does not hang in the air.
-      start: end - (soon - now),
+      start: end - climbs,
       end,
+      booked,
       color,
       since: 0,
       goesOff,
     })
-    return true
+    return end
   }
 
   #rise(): void {
     const { gap } = this.#look
     const time = this.#time
-    const there = this.#rockets.filter(({ end }) => end <= time)
-    this.#rockets = this.#rockets.filter(({ end }) => end > time)
+    const now = this.#clock()
+    const there = this.#rockets.filter(({ end }) => end <= time && this.#flashes.go(now))
+    if (there.length > 0) this.#rockets = this.#rockets.filter((one) => !there.includes(one))
     for (const { goesOff } of there) goesOff()
     for (const rocket of this.#rockets) {
       const { start, end, fromX, fromY, toX, toY } = rocket
       if (time < start) continue
-      const left = 1 - (time - start) / (end - start)
+      const left = Math.max(0, 1 - (time - start) / (end - start))
       // Fast at first and slower and slower, as something thrown up into the air.
       const x = toX + (fromX - toX) * left * left
       const y = toY + (fromY - toY) * left * left
@@ -427,13 +482,13 @@ export class Sky {
     }
   }
 
-  /** One rocket brings the sparks for a part of the words. */
-  #carry(words: Cloud, part: Uint32Array, letsGo: number): void {
+  /** One rocket brings the sparks for a part of the words. Gives the time at which it goes off. */
+  #carry(words: Cloud, part: Uint32Array, leaves: number, stand: { until: number }): number {
     const { colors, gap, width } = this.#look
     const x = part.reduce((sum, i) => sum + (words.x[i] ?? 0), 0) / part.length
     const y = part.reduce((sum, i) => sum + (words.y[i] ?? 0), 0) / part.length
     const color = colors[Math.floor(this.#random() * colors.length)] ?? 0
-    this.#climb(x, y, color, Number.POSITIVE_INFINITY, () => {
+    const end = this.#climb(x, y, color, leaves, Number.POSITIVE_INFINITY, () => {
       const size = Math.max(60, Math.min(170, width * 0.16))
       const fast = Float32Array.from(part, () => 0)
       const down = fast.slice()
@@ -451,11 +506,12 @@ export class Sky {
       this.#room(part.length)
       from.forEach((spark, i) => {
         const home = part[to[i] ?? 0] ?? 0
-        const at = this.#letter(words, home, x, y, fast[spark] ?? 0, down[spark] ?? 0, letsGo)
+        const at = this.#letter(words, home, x, y, fast[spark] ?? 0, down[spark] ?? 0, stand.until)
         this.#dots[at + RADIUS] = gap * 0.32
         this.#paint(at + RED, color)
       })
     })
+    return end ?? leaves
   }
 
   /** A direction in space as it is seen from the ground: dense at the edge, some to the front. */

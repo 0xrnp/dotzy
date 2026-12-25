@@ -6,7 +6,7 @@ import { fakeCanvases, pass, sizeOf, stop } from '../dot-board/canvas.test.helpe
 import type { Cloud } from '../dot-morph/swarm'
 import { Dotzy } from '../look/provider'
 import { DotFireworks, useFireworks } from '.'
-import { KINDS, Sky } from './sky'
+import { Flashes, KINDS, Sky } from './sky'
 
 const LOOK = { width: 900, height: 500, gap: 6, colors: [0xff0000, 0x00ff00, 0x0000ff] }
 
@@ -82,6 +82,23 @@ describe('the sky', () => {
     expect(taken).toBeLessThan(40)
     expect(wentOff.length).toBeGreaterThan(8)
     expect(mostInASecond(wentOff)).toBeLessThanOrEqual(3)
+  })
+
+  it('brings all of its words before it lets them go, however busy the page is', () => {
+    const flashes = new Flashes()
+    let now = 0
+    const skies = Array.from({ length: 4 }, () => new Sky(flashes, () => now))
+    for (const sky of skies) {
+      sky.look = LOOK
+      sky.start({ words, bursts: 8 })
+    }
+    const most = skies.map(() => 0)
+    for (; now < 40; now += 1 / 60)
+      skies.forEach((sky, i) => {
+        sky.step(1 / 60)
+        most[i] = Math.max(most[i] ?? 0, inLetters(sky))
+      })
+    for (const letters of most) expect(letters).toBeGreaterThan(390)
   })
 
   it('has bursts that slow down in the air and fall', () => {
@@ -187,6 +204,31 @@ describe('DotFireworks', () => {
     expect(twice).toHaveBeenCalledTimes(1)
     await pass(30)
     expect(endless).not.toHaveBeenCalled()
+  })
+
+  it('shares its limit of flashes with every other sky of the page', async () => {
+    const wentOff: number[] = []
+    const { burst } = Sky.prototype
+    vi.spyOn(Sky.prototype, 'burst').mockImplementation(function (this: Sky, ...how) {
+      wentOff.push(performance.now() / 1000)
+      burst.apply(this, how)
+    })
+    render(
+      <>
+        <DotFireworks shows="endless" />
+        <DotFireworks shows="endless" />
+        <DotFireworks shows="endless" />
+      </>,
+    )
+    await pass(3)
+    // One that was stopped comes back with rockets that nobody has counted on.
+    const [button] = screen.getAllByRole('button')
+    if (button) fireEvent.click(button)
+    await pass(2.3)
+    if (button) fireEvent.click(button)
+    await pass(12)
+    expect(wentOff.length).toBeGreaterThan(15)
+    expect(mostInASecond(wentOff)).toBeLessThanOrEqual(3)
   })
 
   it('can be stopped in the air, and goes on from there', async () => {
