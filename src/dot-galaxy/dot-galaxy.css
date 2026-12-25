@@ -1,0 +1,146 @@
+@layer dotzy {
+  .dz-dot-galaxy {
+    /* Dark enough for a light ground, and light enough for a dark one. */
+    --dz-galaxy-core: light-dark(#a35c00, #ffd27a);
+    --dz-galaxy-young: light-dark(#2459b8, #8fb6ff);
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    container-type: inline-size;
+  }
+  .dz-dot-galaxy-view {
+    position: relative;
+    isolation: isolate;
+    contain: inline-size;
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+    cursor: grab;
+    /* A finger that goes up or down scrolls the page. */
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  @container (width < 560px) {
+    .dz-dot-galaxy-view {
+      aspect-ratio: 1;
+    }
+  }
+  .dz-dot-galaxy-view[data-turning] {
+    cursor: grabbing;
+  }
+  .dz-dot-galaxy-view[data-found]:not([data-turning]) {
+    cursor: pointer;
+  }
+  .dz-dot-galaxy-dots {
+    position: absolute;
+    inset: 0;
+    /* A box that has become smaller must not be held open by its dots. */
+    contain: strict;
+    pointer-events: none;
+  }
+  .dz-dot-galaxy-dots > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .dz-dot-galaxy-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .dz-dot-galaxy-view:focus-visible,
+  .dz-dot-galaxy-stars:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -2px;
+  }
+  .dz-dot-galaxy-name {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    will-change: transform;
+  }
+  /* A line of dots from the star to its name, as on a map of the sky. */
+  .dz-dot-galaxy-name::before {
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--dz-galaxy-away, 2px) + 4px);
+    width: 26px;
+    height: 2px;
+    background: radial-gradient(circle, var(--dz-ink) 0.9px, transparent 1.2px) 0 0 / 4.4px 2px;
+    content: "";
+    transform: rotate(-38deg);
+    transform-origin: calc(-1 * var(--dz-galaxy-away, 2px) - 4px) 50%;
+  }
+  .dz-dot-galaxy-name > span {
+    position: absolute;
+    bottom: 13px;
+    left: calc(27px + var(--dz-galaxy-away, 2px) * 0.8);
+    padding: 0 4px;
+    /* The stars step back behind a name. */
+    background: color-mix(in srgb, var(--dz-ground) 76%, transparent);
+    font-size: 0.875em;
+    line-height: 22px;
+    white-space: nowrap;
+  }
+  .dz-dot-galaxy-name[data-open] > span {
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-dot-galaxy-name[data-side^="left"]::before {
+    right: calc(var(--dz-galaxy-away, 2px) + 4px);
+    left: auto;
+    transform: rotate(38deg);
+    transform-origin: calc(100% + var(--dz-galaxy-away, 2px) + 4px) 50%;
+  }
+  .dz-dot-galaxy-name[data-side^="left"] > span {
+    right: calc(27px + var(--dz-galaxy-away, 2px) * 0.8);
+    left: auto;
+  }
+  .dz-dot-galaxy-name[data-side="right-below"]::before {
+    transform: rotate(38deg);
+  }
+  .dz-dot-galaxy-name[data-side="left-below"]::before {
+    transform: rotate(-38deg);
+  }
+  .dz-dot-galaxy-name[data-side$="below"] > span {
+    top: 13px;
+    bottom: auto;
+  }
+  .dz-dot-galaxy-said {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    gap: 6px;
+    width: min(46%, 24em);
+    max-height: 100%;
+    padding: 16px var(--dz-pad);
+    overflow: auto;
+    border: 1px solid var(--dz-edge);
+    background: var(--dz-ground);
+    cursor: auto;
+    -webkit-user-select: text;
+    user-select: text;
+    animation: dz-dot-galaxy-in var(--dz-move-reflow) backwards;
+  }
+  .dz-dot-galaxy-said > strong {
+    font-weight: var(--dz-weight-strong);
+  }
+  @container (width < 560px) {
+    .dz-dot-galaxy-said {
+      right: 0;
+      width: auto;
+      max-height: 50%;
+      /* Room for the button that stops it. */
+      margin-inline-end: 44px;
+    }
+  }
+  @keyframes dz-dot-galaxy-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

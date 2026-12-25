@@ -29,6 +29,7 @@ export const OTHER_NAMES = {
   dock: ['mac dock', 'magnify', 'taskbar', 'app launcher'],
   donut: ['pie chart'],
   'dot-fireworks': ['celebration', 'confetti', 'launch', 'birthday'],
+  'dot-galaxy': ['space', 'stars', 'universe', 'milky way', 'contributors'],
   'dot-globe': ['earth', 'world', 'globe', '3d'],
   'dot-loader': ['spinner', 'loading'],
   'dot-map': ['world map'],
