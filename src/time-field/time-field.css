@@ -16,6 +16,13 @@
   .dw-time-input::-webkit-calendar-picker-indicator {
     display: none;
   }
+  /* Firefox has no name for its button, so the end of the input is cut off with the button in it. */
+  @supports (-moz-appearance: none) {
+    .dw-time-input {
+      margin-right: -40px;
+      clip-path: inset(0 40px 0 0);
+    }
+  }
   /* Safari dims a locked time a second time. */
   .dw-time-input:disabled::-webkit-datetime-edit {
     color: var(--dw-quiet);
