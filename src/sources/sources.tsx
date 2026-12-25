@@ -18,15 +18,15 @@ import { useLive } from '../look/use-live'
 import { type Numbered, useNumbered } from '../side-note/numbered'
 import '../side-note/numbered.css'
 import { readable } from '../thinking/visible'
-import { linkTo, siteOf } from './address'
+import { placeOf, webLink } from './address'
 import './sources.css'
 
 export interface AnswerSource {
   id: string
   title: string
-  /** Only addresses that start with http become a link. A model can write anything here. */
+  /** Only a whole address with http or https becomes a link. A model can write anything here. */
   url?: string | undefined
-  /** Where it is from. The name in the address when left out. */
+  /** Where it is from. The name in the address stands before it, so that nobody is misled. */
   site?: string | undefined
   /** The words the answer leans on. */
   excerpt?: string | undefined
@@ -142,9 +142,9 @@ export function Sources({
             <ol className="dw-sources-list">
               {items.map((source, i) => {
                 const number = i + 1
-                const href = linkTo(source.url)
+                const href = webLink(source.url)
                 const title = readable(source.title || words.untitled)
-                const site = readable(source.site ?? '') || siteOf(href)
+                const site = placeOf(href, readable(source.site ?? ''))
                 // Without scripts the places are not counted, and nothing opens the list.
                 const places = live ? (list.uses[source.id] ?? []) : []
                 return (
@@ -233,7 +233,7 @@ export function SourceMark({ id }: SourceMarkProps) {
   const { list, reveal } = shared
   const place = Math.max(0, list.uses[id]?.indexOf(key) ?? 0)
   const title = readable(source.title || words.untitled)
-  const site = readable(source.site ?? '') || siteOf(linkTo(source.url))
+  const site = placeOf(webLink(source.url), readable(source.site ?? ''))
   const onClick = (event: MouseEvent) => {
     // In a new tab the page starts anew, so there is nothing to open here.
     if (!event.metaKey && !event.ctrlKey && !event.shiftKey) reveal(number)

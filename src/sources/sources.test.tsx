@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { Dotwork } from '../look/provider'
 import { SourceMark, Sources } from '.'
-import { linkTo, siteOf } from './address'
+import { linkTo, siteOf, webLink } from './address'
 
 const many = Array.from({ length: 9 }, (_, i) => ({
   id: `s${i}`,
@@ -96,7 +96,10 @@ describe('Sources', () => {
     }
     expect(linkTo('')).toBeUndefined()
     expect(siteOf('https://%%%')).toBeUndefined()
-    render(<Sources sources={[{ id: 'a', title: 'Bad', url: 'javascript:alert(1)' }]} />)
+    const urls = ['javascript:alert(1)', '//evil.example/x', '/\\evil.example', '/logout', 'notes']
+    urls.push('https:evil', 'https://%%%', 'java\u0001script:x', 'ftp://a.example')
+    for (const url of urls) expect(webLink(url)).toBeUndefined()
+    render(<Sources sources={urls.map((url) => ({ id: url, title: 'Bad', url }))} />)
     expect(screen.queryByRole('link', { name: 'Bad' })).toBeNull()
   })
 
@@ -109,5 +112,57 @@ describe('Sources', () => {
     const source = { id: 'a', title: 'A\u202Etitle', site: 'b\u200Bc', excerpt: 'd\u2066e' }
     render(<Sources sources={[source]} />)
     expect(screen.getByRole('listitem').textContent).toMatch(/A\\u202Etitle.*b\\u200Bc.*d\\u2066e/)
+  })
+
+  it('keeps the spaces inside an address, and leaves out what a browser does', () => {
+    expect(webLink(' https://a.example/My File.pdf\n')).toBe('https://a.example/My File.pdf')
+    expect(webLink('https://a.example/?q=hello world')).toBe('https://a.example/?q=hello world')
+    expect(webLink('htt\nps://a.exa\tmple/')).toBe('https://a.example/')
+    expect(linkTo('\u0000 /my file ')).toBe('/my file')
+  })
+
+  it('always says where a link really goes, beside what the source says', async () => {
+    const source = { title: 'B', url: 'https://nature.example@www.evil.example/x' }
+    render(
+      <Dotwork>
+        <Sources
+          sources={[
+            { ...source, id: 'a', site: 'nature.example' },
+            { ...source, id: 'b', site: 'evil.example' },
+            { id: 'c', title: 'C', site: 'A book' },
+          ]}
+        >
+          <SourceMark id="a" />
+        </Sources>
+      </Dotwork>,
+    )
+    expect(
+      screen
+        .getAllByRole('listitem')
+        .map((item) => item.querySelector('.dw-sources-about')?.textContent),
+    ).toEqual(['B evil.example, nature.example', 'B evil.example', 'C A book'])
+    await userEvent.tab()
+    await waitFor(() =>
+      expect(document.querySelector('[data-dw-portal]')?.textContent).toBe(
+        'Bevil.example, nature.example',
+      ),
+    )
+  })
+
+  it('has opened the list before the browser goes to a source in it', () => {
+    render(
+      <Sources sources={many}>
+        <SourceMark id="s8" />
+      </Sources>,
+    )
+    const mark = screen.getByRole('link', { name: 'Source 9: Page 8' })
+    let hidden: boolean | undefined
+    // The browser goes there right after the last one who hears of the click.
+    const look = () => {
+      hidden = target(mark)?.hidden
+    }
+    addEventListener('click', look, { once: true })
+    mark.click()
+    expect(hidden).toBe(false)
   })
 })
