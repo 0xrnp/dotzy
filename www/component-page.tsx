@@ -69,7 +69,7 @@ function Props({ name, about, props, element }: ComponentInfo['components'][numb
       ) : null}
       {element ? (
         <p>
-          Every other prop goes to its <code>{element}</code>.
+          {props.length > 0 ? 'Every other' : 'Every'} prop goes to its <code>{element}</code>.
         </p>
       ) : null}
     </section>

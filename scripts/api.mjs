@@ -124,6 +124,23 @@ function read(project) {
         }
       })
 
+  const index = checker.getSymbolOfSourceFile(join(root, 'src/index.ts'))
+  const exported = new Set(checker.getExportsOfModule(index).map(({ name }) => name))
+
+  /** The value and not the name of a constant that a page cannot see. A long one is left out. */
+  const valueOf = (node) => {
+    if (node.kind !== SyntaxKind.Identifier || exported.has(node.text)) return textOf(node)
+    let symbol = checker.getSymbolAtLocation(node)
+    if (symbol && symbol.flags & SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol)
+    const value = symbol?.valueDeclaration?.resolve(project)
+    if (value?.kind === SyntaxKind.FunctionDeclaration) return undefined
+    // Another prop, such as `busyLabel = children`.
+    if (value?.kind !== SyntaxKind.VariableDeclaration) return textOf(node)
+    const text =
+      value.initializer && textOf(value.initializer).replace(/ (as const|satisfies .*)$/, '')
+    return text && text.length <= 60 && !text.includes('\n') ? text : undefined
+  }
+
   /** `{ size = 'medium' }` in the first parameter. */
   const defaultsOf = (symbol) => {
     const elements =
@@ -133,9 +150,28 @@ function read(project) {
         .filter(({ initializer }) => initializer)
         .map(({ name, propertyName, initializer }) => [
           (propertyName ?? name).text,
-          textOf(initializer),
+          valueOf(initializer),
         ]),
     )
+  }
+
+  /** What takes the props that are not listed, such as `<div>`, or the type of its events. */
+  const elementOf = (props, declared) => {
+    const event = props.find(({ name }) => name === 'onAuxClick')
+    // Without `...rest` the types would promise what the code does not do.
+    const takes = declared.parameters?.[0]?.name
+    const passes = !takes?.elements || takes.elements.some(({ dotDotDotToken }) => dotDotDotToken)
+    if (!event || !passes) return undefined
+    // `interface CardProps extends Omit<ComponentPropsWithoutRef<'section'>, 'title'>`
+    const given = declared.parameters?.[0]?.type
+    const tag =
+      given &&
+      new RegExp(
+        `(?:interface|type) ${textOf(given).replace(/\\W.*/s, '')}\\b[^{]*?ComponentProps\\w*<'(\\w+)'>`,
+      ).exec(declared.getSourceFile().text)?.[1]
+    if (tag) return `<${tag}>`
+    const type = checker.typeToString(checker.getTypeOfSymbol(event))
+    return /<((?:HTML|SVG)\w*Element)/.exec(type)?.[1]
   }
 
   const demoOf = (folder) => {
@@ -161,7 +197,6 @@ function read(project) {
   }
 
   const folders = new Map()
-  const index = checker.getSymbolOfSourceFile(join(root, 'src/index.ts'))
   for (const entry of checker.getExportsOfModule(index)) {
     const symbol = entry.flags & SymbolFlags.Alias ? checker.getAliasedSymbol(entry) : entry
     const declared = symbol.declarations[0].resolve(project)
@@ -191,15 +226,11 @@ function read(project) {
     const props =
       signature.parameters.length > 0 ? checker.getParameterType(signature, 0) : undefined
     const all = props ? checker.getPropertiesOfType(props) : []
-    const ref = all.find(({ name }) => name === 'ref')
     components.push({
       name: entry.name,
       about,
       props: props ? members(props, defaultsOf(symbol)) : [],
-      /** Name of the element that takes everything else, such as `HTMLButtonElement`. */
-      element: all.some(({ name }) => name === 'onAuxClick')
-        ? /HTML\w*Element/.exec(ref ? checker.typeToString(checker.getTypeOfSymbol(ref)) : '')?.[0]
-        : undefined,
+      element: elementOf(all, declared),
     })
   }
   return [...folders.values()].sort((a, b) => (a.demo?.order ?? 1e6) - (b.demo?.order ?? 1e6))

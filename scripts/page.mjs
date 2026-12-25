@@ -27,7 +27,8 @@ function propsOf({ name, about, props, element }) {
     parts.push(
       `Its words, for another language: ${words.map((prop) => `\`${prop.name}\` (${code(prop.default)})`).join(', ')}.\n`,
     )
-  if (element) parts.push(`Every other prop goes to its \`${element}\`.\n`)
+  if (element)
+    parts.push(`${props.length > 0 ? 'Every other' : 'Every'} prop goes to its \`${element}\`.\n`)
   return parts.join('\n')
 }
 
