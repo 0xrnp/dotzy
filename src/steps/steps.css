@@ -101,7 +101,8 @@
   }
   .dw-steps ol[data-direction="vertical"] .dw-steps-link {
     width: 22px;
-    min-height: 22px;
+    /* Not `min-height`, or 100cqh is 0 in Chrome and the wire is gone. */
+    flex-basis: 22px;
   }
   /* A wire is drawn left to right, so a vertical one is turned. */
   .dw-steps ol[data-direction="vertical"] .dw-steps-link > .dw-wire {

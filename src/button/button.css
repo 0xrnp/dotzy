@@ -1,5 +1,7 @@
 @layer dotwork {
   .dw-button {
+    /* Each keeps its label to itself. A browser takes seconds to search hundreds of the same name. */
+    anchor-scope: --dw-button-label;
     position: relative;
     display: inline-grid;
     align-items: center;
