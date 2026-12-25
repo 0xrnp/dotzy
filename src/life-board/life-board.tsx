@@ -308,7 +308,7 @@ export function LifeBoard({
         variant="quiet"
         className="dw-life-action"
         onClick={() => {
-          setRunning(false)
+          if (running) setRunning(false)
           setChosen(null)
           start(new Uint8Array(across * down))
         }}

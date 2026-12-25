@@ -135,6 +135,13 @@ describe('LifeBoard', () => {
     expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy()
   })
 
+  it('says nothing about running when a board at rest is cleared', () => {
+    const onRunningChange = vi.fn()
+    show({ onRunningChange })
+    press('Clear')
+    expect(onRunningChange).not.toHaveBeenCalled()
+  })
+
   it('offers the patterns that fit, and puts the chosen one on the board', async () => {
     const { container } = show({ defaultPattern: 'Huge' })
     expect(line(container)).toContain('0 alive')
