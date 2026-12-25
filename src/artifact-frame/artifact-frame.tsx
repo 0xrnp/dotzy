@@ -100,6 +100,7 @@ export interface ArtifactFrameProps
   code?: string | undefined
   /** Colours the code, as in `CodeBlock`. */
   language?: string | undefined
+  /** The preview or the code. The code is there when a version has some. */
   view?: ArtifactView | undefined
   defaultView?: ArtifactView | undefined
   onViewChange?: ((view: ArtifactView) => void) | undefined
@@ -112,6 +113,7 @@ export interface ArtifactFrameProps
   href?: string | undefined
   /** Opens it in your own way, instead of `href`. */
   onOpen?: ((version: ArtifactVersion | undefined) => void) | undefined
+  /** Shows a button to close the frame. Closing it is yours. */
   onClose?: (() => void) | undefined
   /** Called when the preview throws while it renders. */
   onPreviewError?: ((error: unknown) => void) | undefined
