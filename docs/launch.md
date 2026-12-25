@@ -78,6 +78,9 @@ Put the example of the README in `src/App.tsx`, then `npm run dev` and
 
 ## 3. Put the website on Cloudflare Pages
 
+In `www/released.ts` set `RELEASED = true`, then commit and push. Until then, the
+website says beside every install command that nothing is released yet.
+
 Once, by hand, from your own machine:
 
 ```sh
