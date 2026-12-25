@@ -1,4 +1,4 @@
-export { type DiffFile, type DiffLine, type DiffPart, partsOf } from './diff'
+export { type DiffFile, type DiffLine, type DiffNote, type DiffPart, partsOf } from './diff'
 export {
   type DiffChoice,
   type DiffDecision,

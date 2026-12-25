@@ -1,9 +1,13 @@
 import {
   type ComponentPropsWithoutRef,
   type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
   type ReactNode,
   useCallback,
   useEffect,
+  useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -13,6 +17,8 @@ import '../code-block/code-block.css'
 import type { Tone } from '../engine/wire'
 import { Icon } from '../look/icon'
 import { Status } from '../status'
+import { exact, readable } from '../thinking/visible'
+import { useQuestions } from '../tool-call/questions'
 import { type DiffFile, type DiffPart, partsOf } from './diff'
 import { PartView } from './part'
 import './diff-review.css'
@@ -41,7 +47,10 @@ export interface DiffReviewLabels {
   undo: string
   acceptFile: string
   refuseFile: string
-  acceptRest: string
+  /** On the button for all parts that are still open. It says how many that are. */
+  acceptRest: (parts: number) => string
+  /** Beside it: the folded files that it would accept too. */
+  inFolded: (paths: readonly string[]) => string
   accepted: string
   refused: string
   /** Of a part without a decision. Only read out. */
@@ -54,10 +63,26 @@ export interface DiffReviewLabels {
   /** Names a part for screen readers. */
   part: (path: string, place: number, count: number) => string
   lines: (from: number, to: number) => string
-  /** For a file that only moved, or that is not text. */
+  /** For a change that says nothing at all. */
   noLines: string
   size: (added: number, removed: number) => string
   moved: (was: string) => string
+  copied: (from: string) => string
+  /** With its mode when the diff has one, such as `100755` for a file that can be run. */
+  newFile: (mode: string | undefined) => string
+  deletedFile: string
+  binaryFile: string
+  mode: (from: string, to: string) => string
+  /** In place of the lines, when the change takes all of them out. */
+  emptied: string
+  /** How many lines came without a sign, so that nobody knows what they stand for. */
+  unsigned: (lines: number) => string
+  /** For lines that all end with a carriage return. */
+  windowsEnds: string
+  /** For lines of which only some do. */
+  mixedEnds: string
+  /** After the last line of a file that ends without a line break. */
+  noLineBreak: string
   keys: ReactNode
 }
 
@@ -68,7 +93,8 @@ const LABELS: DiffReviewLabels = {
   undo: 'Undo',
   acceptFile: 'Accept file',
   refuseFile: 'Refuse file',
-  acceptRest: 'Accept the rest',
+  acceptRest: (parts) => (parts > 0 ? `Accept the rest (${parts})` : 'Accept the rest'),
+  inFolded: (paths) => `Also in folded files: ${paths.join(', ')}`,
   accepted: 'Accepted',
   refused: 'Refused',
   open: 'not decided',
@@ -82,6 +108,16 @@ const LABELS: DiffReviewLabels = {
   noLines: 'No lines to show',
   size: (added, removed) => `${added} added, ${removed} removed`,
   moved: (was) => `was ${was}`,
+  copied: (from) => `copy of ${from}`,
+  newFile: (mode) => (mode && mode !== '100644' ? `new file, mode ${mode}` : 'new file'),
+  deletedFile: 'file deleted',
+  binaryFile: 'not text, so its change cannot be shown',
+  mode: (from, to) => `mode ${from} to ${to}`,
+  emptied: 'nothing is left in the file',
+  unsigned: (lines) => count(lines, 'line without a sign', 'lines without a sign'),
+  windowsEnds: 'Windows line endings',
+  mixedEnds: 'line endings differ',
+  noLineBreak: 'no line break at the end',
   keys: 'Arrow keys go through the parts, A accepts, R refuses, U takes it back',
 }
 
@@ -113,6 +149,8 @@ export interface DiffReviewProps
 interface Read {
   id: string
   file: DiffFile
+  /** The places of its parts, by which the page knows them while their text still grows. */
+  places: readonly string[]
   parts: readonly DiffPart[]
   added: number
   removed: number
@@ -152,6 +190,7 @@ export function DiffReview({
 }: DiffReviewProps) {
   const words = useMemo(() => ({ ...LABELS, ...labels }), [labels])
   const root = useRef<HTMLElement>(null)
+  const foldedId = useId()
   const [own, setOwn] = useState(defaultDecisions)
   const decisions = given ?? own
   const [work, setWork] = useState<Readonly<Record<string, 'saving' | 'failed'>>>({})
@@ -162,10 +201,25 @@ export function DiffReview({
   const read = useRead(files)
   const parts = useMemo(() => read.flatMap((file) => file.parts), [read])
   const seen = useMemo(
-    () => read.flatMap((file) => (folded.has(file.id) ? [] : file.parts)),
+    () => read.flatMap(({ id, places }) => (folded.has(id) ? [] : places)),
     [read, folded],
   )
-  const stop = seen.some(({ id }) => id === current) ? current : seen[0]?.id
+  const partIn = useMemo(
+    () => new Map(read.flatMap(({ places, parts }) => parts.map((part, i) => [places[i], part]))),
+    [read],
+  )
+  const stop = current !== undefined && seen.includes(current) ? current : seen[0]
+  const questions = useQuestions()
+  useLayoutEffect(() => {
+    const ids = (parts: readonly DiffPart[]) => parts.map(({ id }) => id)
+    questions.show([
+      [REST, ids(parts)],
+      ...read.map((file) => [fileQuestion(file.id), ids(file.parts)] as const),
+      ...read.flatMap(({ places, parts }) =>
+        places.map((place, i) => [place, [parts[i]?.id]] as const),
+      ),
+    ])
+  }, [questions, read, parts])
 
   const tally = { accepted: 0, refused: 0 }
   for (const { id } of parts) {
@@ -245,44 +299,62 @@ export function DiffReview({
     [write],
   )
 
-  const focus = useCallback((id: string | undefined, scroll: boolean) => {
-    if (id === undefined) return
-    setCurrent(id)
+  const focus = useCallback((place: string | undefined, scroll: boolean) => {
+    if (place === undefined) return
+    setCurrent(place)
     for (const part of root.current?.querySelectorAll<HTMLElement>('[data-part]') ?? []) {
-      if (part.dataset.part !== id) continue
+      if (part.dataset.part !== place) continue
       part.focus({ preventScroll: true })
       if (scroll) part.scrollIntoView({ block: 'nearest' })
     }
   }, [])
 
   const decideOne = useCallback(
-    (id: string, decision: DiffDecision | null) => {
+    (
+      place: string,
+      id: string,
+      decision: DiffDecision | null,
+      event: MouseEvent | KeyboardEvent,
+    ) => {
+      if (!questions.counts(place, event)) return
       // The button that was pressed goes, and its part keeps the focus where it is.
-      focus(id, false)
+      focus(place, false)
       void decide([id], decision)
     },
-    [decide, focus],
+    [decide, focus, questions],
+  )
+  const enter = useCallback(
+    (place: string, event: PointerEvent) => questions.enter(place, event),
+    [questions],
   )
 
   const press = (event: KeyboardEvent<HTMLElement>) => {
     onKeyDown?.(event)
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
     const target = event.target instanceof HTMLElement ? event.target : null
+    // A button that is held down would be pressed again and again.
+    if (event.repeat && event.key === 'Enter' && target?.closest('.dw-button')) {
+      event.preventDefault()
+      return
+    }
     const part = target?.closest<HTMLElement>('[data-part]')
-    const id = part?.dataset.part
-    const at = seen.findIndex((one) => one.id === id)
-    if (!part || at < 0) return
+    const place = part?.dataset.part ?? ''
+    const at = seen.indexOf(place)
+    const id = partIn.get(place)?.id
+    if (!part || at < 0 || id === undefined) return
     const key = event.key.toLowerCase()
     const go = (index: number) => {
       event.preventDefault()
-      focus(seen[Math.min(seen.length - 1, Math.max(0, index))]?.id, true)
+      focus(seen[Math.min(seen.length - 1, Math.max(0, index))], true)
     }
     const choose = (decision: DiffDecision) => {
-      if (disabled || work[id ?? ''] === 'saving') return
+      if (disabled || work[id] === 'saving') return
       event.preventDefault()
-      void decide([id ?? ''], decision)
-      const next = seen.slice(at + 1).find((one) => !decisions[one.id])
-      focus(next?.id ?? id, next !== undefined)
+      // The same answer again would make a page do it again.
+      if (decisions[id] === decision || !questions.counts(place, event)) return
+      void decide([id], decision)
+      const next = seen.slice(at + 1).find((one) => !decisions[partIn.get(one)?.id ?? ''])
+      focus(next ?? place, next !== undefined)
     }
     switch (key) {
       case 'arrowdown':
@@ -307,15 +379,18 @@ export function DiffReview({
         choose('refused')
         break
       case 'u':
-        if (disabled || !decisions[id ?? ''] || work[id ?? ''] === 'saving') return
+        if (disabled || !decisions[id] || work[id] === 'saving') return
         event.preventDefault()
-        decideOne(id ?? '', null)
+        decideOne(place, id, null, event)
     }
   }
 
   const openOf = (list: readonly DiffPart[]) =>
     list.filter(({ id }) => !decisions[id] && work[id] !== 'saving').map(({ id }) => id)
   const undecided = openOf(parts)
+  const outOfSight = read
+    .filter((file) => folded.has(file.id) && openOf(file.parts).length > 0)
+    .map(({ file }) => exact(file.path))
 
   return (
     <section
@@ -331,7 +406,7 @@ export function DiffReview({
       }}
     >
       <div className="dw-review-head">
-        <span className="dw-review-label">{label}</span>
+        <span className="dw-review-label">{readable(label)}</span>
         {parts.length > 0 ? (
           <>
             <span className="dw-review-quiet">{words.files(read.length)}</span>
@@ -349,20 +424,30 @@ export function DiffReview({
             size="small"
             disabled={undecided.length === 0}
             focusableWhenDisabled
-            onClick={() => void decide(undecided, 'accepted')}
+            aria-describedby={outOfSight.length > 0 ? foldedId : undefined}
+            onPointerEnter={(event) => enter(REST, event)}
+            onClick={(event) => {
+              if (questions.counts(REST, event)) void decide(undecided, 'accepted')
+            }}
           >
-            {words.acceptRest}
+            {words.acceptRest(undecided.length)}
           </Button>
+        )}
+        {disabled || outOfSight.length === 0 ? null : (
+          <span id={foldedId} className="dw-review-quiet dw-review-folded">
+            {words.inFolded(outOfSight)}
+          </span>
         )}
       </div>
       {disabled || parts.length < 2 ? null : <p className="dw-review-keys">{words.keys}</p>}
       {read.length === 0 ? <p className="dw-review-empty">{empty}</p> : null}
-      {read.map(({ id, file, parts, added, removed }) => {
+      {read.map(({ id, file, places, parts, added, removed }) => {
+        const path = exact(file.path)
         const isFolded = folded.has(id)
         const open = openOf(parts)
-        const mine = parts.some((part) => part.id === stop) || isFolded
+        const mine = (stop !== undefined && places.includes(stop)) || isFolded
         return (
-          <section key={id} className="dw-review-file" aria-label={file.path}>
+          <section key={id} className="dw-review-file" aria-label={path}>
             <div className="dw-review-name">
               <button
                 type="button"
@@ -377,15 +462,20 @@ export function DiffReview({
                 }
               >
                 <Icon name={isFolded ? 'right' : 'down'} />
-                <span className="dw-review-path">{file.path}</span>
+                <bdi dir="ltr" className="dw-review-path">
+                  {path}
+                </bdi>
               </button>
               <span className="dw-review-size">
                 <span className="dw-hidden">{words.size(added, removed)}</span>
                 <ins aria-hidden="true">+{added}</ins> <del aria-hidden="true">−{removed}</del>
-                {file.was ? <span> {words.moved(file.was)}</span> : null}
+                {file.was ? <span> {words.moved(exact(file.was))}</span> : null}
               </span>
               {disabled || parts.length < 2 ? null : (
-                <span className="dw-review-acts">
+                <span
+                  className="dw-review-acts"
+                  onPointerEnter={(event) => enter(fileQuestion(id), event)}
+                >
                   {(['accepted', 'refused'] as const).map((decision) => (
                     <Button
                       key={decision}
@@ -394,8 +484,10 @@ export function DiffReview({
                       tabIndex={mine ? 0 : -1}
                       disabled={open.length === 0}
                       focusableWhenDisabled
-                      aria-label={`${decision === 'accepted' ? words.acceptFile : words.refuseFile}: ${file.path}`}
-                      onClick={() => void decide(open, decision)}
+                      aria-label={`${decision === 'accepted' ? words.acceptFile : words.refuseFile}: ${path}`}
+                      onClick={(event) => {
+                        if (questions.counts(fileQuestion(id), event)) void decide(open, decision)
+                      }}
                     >
                       {decision === 'accepted' ? words.acceptFile : words.refuseFile}
                     </Button>
@@ -407,18 +499,21 @@ export function DiffReview({
               ? null
               : parts.map((part, i) => (
                   <PartView
-                    key={part.id}
+                    // Not its id, which is another one with every line that comes.
+                    key={places[i]}
                     part={part}
-                    path={file.path}
+                    at={places[i] ?? ''}
+                    path={path}
                     place={i + 1}
                     count={parts.length}
                     language={file.language}
                     state={stateOf(decisions[part.id], work[part.id])}
-                    current={part.id === stop}
+                    current={places[i] === stop}
                     disabled={disabled}
                     color={color}
                     words={words}
                     decide={decideOne}
+                    enter={enter}
                   />
                 ))}
           </section>
@@ -431,21 +526,36 @@ export function DiffReview({
   )
 }
 
+const REST = 'rest'
+const fileQuestion = (id: string) => `file ${id}`
+
 /** Reads a file again only when its change is another one, as while an agent still writes. */
 function useRead(files: readonly DiffFile[]): readonly Read[] {
   const known = useRef<ReadonlyMap<string, Read>>(new Map())
   return useMemo(() => {
     const next = new Map<string, Read>()
+    const times = new Map<string, number>()
     for (const file of files) {
-      const id = file.id ?? file.path
+      // An agent can change the same file twice, and each change needs its own answer.
+      const name = file.id ?? file.path
+      let id = name
+      let time = times.get(name) ?? 1
+      while (next.has(id)) id = `${name} ${++time}`
+      times.set(name, time)
       const before = known.current.get(id)
-      if (before && before.file.diff === file.diff && before.file.path === file.path) {
+      if (
+        before &&
+        before.file.diff === file.diff &&
+        before.file.path === file.path &&
+        before.file.was === file.was
+      ) {
         next.set(id, { ...before, file })
         continue
       }
-      const parts = partsOf(file)
+      const parts = partsOf({ ...file, id })
       const sum = (key: 'added' | 'removed') => parts.reduce((n, part) => n + part[key], 0)
-      next.set(id, { id, file, parts, added: sum('added'), removed: sum('removed') })
+      const places = parts.map((_, i) => `${i} ${id}`)
+      next.set(id, { id, file, places, parts, added: sum('added'), removed: sum('removed') })
     }
     known.current = next
     return [...next.values()]

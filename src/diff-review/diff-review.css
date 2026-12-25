@@ -21,6 +21,10 @@
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
+  .dw-review-folded {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
   .dw-review-rest.dw-button {
     margin-inline-start: auto;
   }
@@ -28,11 +32,6 @@
   .dw-review-head > .dw-button,
   .dw-review-acts > .dw-button {
     top: 3px;
-  }
-  /* Buttons share one anchor name. With hundreds of them the browser takes many seconds to find
-     the right one, unless each keeps its name to itself. */
-  .dw-review .dw-button {
-    anchor-scope: --dw-button-label;
   }
   .dw-review-keys {
     margin: 0;
@@ -178,6 +177,10 @@
   .dw-review-block {
     display: block;
     content-visibility: auto;
+  }
+  /* Each word in its place, also between words that are read from the right. */
+  .dw-review-lines [data-kind] {
+    unicode-bidi: isolate;
   }
   /* A long line goes on under its own words, not under its number. */
   .dw-review-lines .dw-snippet-line {

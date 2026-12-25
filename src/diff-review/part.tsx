@@ -1,9 +1,10 @@
-import { type CSSProperties, memo, useMemo } from 'react'
+import { type CSSProperties, type MouseEvent, memo, type PointerEvent, useMemo } from 'react'
 import { Button } from '../button'
 import type { Tone } from '../engine/wire'
 import { highlightCode } from '../highlight'
 import { Status } from '../status'
-import type { DiffPart } from './diff'
+import { exact } from '../thinking/visible'
+import type { DiffNote, DiffPart } from './diff'
 import type { DiffReviewLabels, PartState } from './diff-review'
 
 interface Piece {
@@ -19,7 +20,7 @@ function piecesOf(text: string, language: string | undefined): Piece[][] {
   for (const token of language ? highlightCode(text, language) : [{ text, kind: 'plain' }]) {
     token.text.split('\n').forEach((part, i) => {
       if (i > 0) lines.push([])
-      if (part) lines.at(-1)?.push({ text: part, kind: token.kind, at })
+      if (part) lines.at(-1)?.push({ text: exact(part), kind: token.kind, at })
       at += part.length + 1
     })
     at -= 1
@@ -35,13 +36,63 @@ const BLOCK = 80
 /** Pixels of one line, for the scrollbar. The browser corrects it once it has drawn them. */
 const LINE = 24
 
+/** How the lines end: all as on Windows, or some of them. */
+function endsOf({ lines }: DiffPart): 'cr' | 'mixed' | undefined {
+  // The last one of a file can do without.
+  const ended = lines.filter(({ last, cr }) => cr || !last)
+  const returns = ended.filter(({ cr }) => cr).length
+  return returns === 0 ? undefined : returns === ended.length ? 'cr' : 'mixed'
+}
+
+function wordsOf(note: DiffNote, words: DiffReviewLabels): string {
+  switch (note.kind) {
+    case 'new':
+      return words.newFile(note.mode)
+    case 'deleted':
+      return words.deletedFile
+    case 'binary':
+      return words.binaryFile
+    case 'mode':
+      return words.mode(exact(note.from), exact(note.to))
+    case 'moved':
+      return words.moved(exact(note.from))
+    case 'copied':
+      return words.copied(exact(note.from))
+    case 'other':
+      return exact(note.text)
+  }
+}
+
+/** Which lines these are, and all that a look at them does not tell. */
+function aboutOf(part: DiffPart, words: DiffReviewLabels): string[] {
+  const { lines, notes, from, to } = part
+  const unsigned = lines.filter((line) => line.unsigned).length
+  const ends = endsOf(part)
+  const isGone = notes.some(({ kind }) => kind === 'deleted')
+  const place =
+    lines.length === 0
+      ? notes.length === 0 && words.noLines
+      : from === 0
+        ? !isGone && words.emptied
+        : words.lines(from, to)
+  return [
+    place,
+    ...notes.map((note) => wordsOf(note, words)),
+    unsigned > 0 && words.unsigned(unsigned),
+    ends === 'cr' ? words.windowsEnds : ends === 'mixed' && words.mixedEnds,
+  ].filter((word) => typeof word === 'string')
+}
+
 const Lines = memo(function Lines({
   part,
   language,
+  words,
 }: {
   part: DiffPart
   language: string | undefined
+  words: DiffReviewLabels
 }) {
+  const isMixed = endsOf(part) === 'mixed'
   const blocks = useMemo(() => {
     const pieces = piecesOf(part.lines.map(({ text }) => text).join('\n'), language)
     const all = part.lines.map((line, i) => ({ ...line, key: i, pieces: pieces[i] ?? [] }))
@@ -60,7 +111,7 @@ const Lines = memo(function Lines({
           className="dw-review-block"
           style={{ containIntrinsicBlockSize: `auto ${lines.length * LINE}px` }}
         >
-          {lines.map(({ key, change, number, pieces }) => {
+          {lines.map(({ key, change, number, pieces, cr, last, unsigned }) => {
             const Line = change ? ELEMENTS[change] : 'span'
             return (
               <Line
@@ -68,13 +119,15 @@ const Lines = memo(function Lines({
                 className="dw-snippet-line"
                 // CSS draws both from here, so that they are never part of a selection.
                 data-number={number ?? ''}
-                data-sign={change ? SIGNS[change] : ' '}
+                data-sign={change ? SIGNS[change] : unsigned ? '?' : ' '}
               >
                 {pieces.map(({ text, kind, at }) => (
                   <span key={at} data-kind={kind}>
                     {text}
                   </span>
                 ))}
+                {cr && isMixed ? <span data-kind="comment">{exact('\r')}</span> : null}
+                {last ? <span data-kind="comment"> {words.noLineBreak}</span> : null}
                 {'\n'}
               </Line>
             )
@@ -87,6 +140,8 @@ const Lines = memo(function Lines({
 
 export interface PartViewProps {
   part: DiffPart
+  /** Its place in the review, which stays while its text grows. */
+  at: string
   path: string
   place: number
   count: number
@@ -97,11 +152,19 @@ export interface PartViewProps {
   disabled: boolean
   color: Tone | undefined
   words: DiffReviewLabels
-  decide: (id: string, decision: 'accepted' | 'refused' | null) => void
+  decide: (
+    at: string,
+    id: string,
+    decision: 'accepted' | 'refused' | null,
+    event: MouseEvent,
+  ) => void
+  /** The pointer came to the buttons. */
+  enter: (at: string, event: PointerEvent) => void
 }
 
 export const PartView = memo(function PartView({
   part,
+  at,
   path,
   place,
   count,
@@ -112,10 +175,12 @@ export const PartView = memo(function PartView({
   color,
   words,
   decide,
+  enter,
 }: PartViewProps) {
   const { decision, saving, failed } = state
   const size = words.size(part.added, part.removed)
-  const lines = part.lines.length > 0 ? words.lines(part.from, part.to) : words.noLines
+  const about = aboutOf(part, words).join(', ')
+  const near = exact(part.near)
   const tabIndex = current ? 0 : -1
   const said = failed ? words.failed : saving ? words.saving : decision ? words[decision] : null
   return (
@@ -123,19 +188,24 @@ export const PartView = memo(function PartView({
     <div
       role="group"
       className="dw-review-part"
-      data-part={part.id}
+      data-part={at}
       data-decision={decision ?? undefined}
       tabIndex={tabIndex}
-      aria-label={[words.part(path, place, count), lines, size, said ?? words.open]
+      aria-label={[words.part(path, place, count), about, size, said ?? words.open]
         .filter(Boolean)
         .join(', ')}
     >
       <div className="dw-review-bar">
         <span className="dw-review-where">
-          {lines}
-          {part.near ? <span className="dw-review-near"> {part.near}</span> : null}
+          <bdi>{about}</bdi>
+          {near ? (
+            <span className="dw-review-near">
+              {' '}
+              <bdi dir="ltr">{near}</bdi>
+            </span>
+          ) : null}
         </span>
-        <span className="dw-review-acts">
+        <span className="dw-review-acts" onPointerEnter={(event) => enter(at, event)}>
           {said ? (
             <Status
               className="dw-review-said"
@@ -152,7 +222,7 @@ export const PartView = memo(function PartView({
               variant="quiet"
               size="small"
               tabIndex={tabIndex}
-              onClick={() => decide(part.id, null)}
+              onClick={(event) => decide(at, part.id, null, event)}
             >
               {words.undo}
             </Button>
@@ -162,7 +232,7 @@ export const PartView = memo(function PartView({
                 variant="quiet"
                 size="small"
                 tabIndex={tabIndex}
-                onClick={() => decide(part.id, 'accepted')}
+                onClick={(event) => decide(at, part.id, 'accepted', event)}
               >
                 {words.accept}
               </Button>
@@ -170,7 +240,7 @@ export const PartView = memo(function PartView({
                 variant="quiet"
                 size="small"
                 tabIndex={tabIndex}
-                onClick={() => decide(part.id, 'refused')}
+                onClick={(event) => decide(at, part.id, 'refused', event)}
               >
                 {words.refuse}
               </Button>
@@ -178,7 +248,7 @@ export const PartView = memo(function PartView({
           )}
         </span>
       </div>
-      {part.lines.length > 0 ? <Lines part={part} language={language} /> : null}
+      {part.lines.length > 0 ? <Lines part={part} language={language} words={words} /> : null}
     </div>
   )
 })
