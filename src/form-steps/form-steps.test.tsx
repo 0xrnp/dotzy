@@ -1,10 +1,11 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { useState } from 'react'
+import { useActionState, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Field } from '../field'
+import type { FormErrors } from '../form'
 import { type FormStep, FormSteps, type FormStepsProps } from '.'
 
 const steps: FormStep[] = [
@@ -36,6 +37,11 @@ function Page() {
       <View step={step} />
     </>
   )
+}
+
+function Served({ answer }: { answer: () => Promise<FormErrors> }) {
+  const [errors, act] = useActionState(answer, {})
+  return <View steps={steps.slice(2)} action={act} errors={errors} />
 }
 
 const box = (name: string) => screen.getByRole<HTMLInputElement>('textbox', { name, hidden: true })
@@ -272,5 +278,16 @@ describe('FormSteps', () => {
     act(() => container.querySelector('form')?.reset())
     expect(title()).toBe('Step 3 of 3: end')
     expect(asks()).toBe(true)
+  })
+
+  it('does not ask once a function given as its action has taken it', async () => {
+    const answers: FormErrors[] = [{ note: 'Too short.' }, {}]
+    render(<Served answer={async () => answers.shift() ?? {}} />)
+    await userEvent.type(box('note'), 'a')
+    await press('Send')
+    await waitFor(() => expect(summary()).toBeTruthy())
+    expect(asks()).toBe(true)
+    await press(/^Not sent/)
+    await waitFor(() => expect(asks()).toBe(false))
   })
 })

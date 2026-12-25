@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { createPortal } from 'react-dom'
+import { useActionState, useState } from 'react'
+import { createPortal, useFormStatus } from 'react-dom'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { Calendar } from '../calendar'
@@ -39,6 +40,20 @@ const Signup = ({ children, ...rest }: FormProps) => (
     )}
   </Form>
 )
+
+/** As a page does with a function that runs on its server. */
+function Served({ answer }: { answer: (values: FormData) => Promise<FormErrors> }) {
+  const [errors, act] = useActionState((_: FormErrors, values: FormData) => answer(values), {})
+  return <Signup action={act} errors={errors} />
+}
+
+const Pending = () => <p>{useFormStatus().pending ? 'works' : 'rests'}</p>
+
+/** Keeps the errors itself. */
+function Keeping({ answers }: { answers: FormErrors[] }) {
+  const [errors, setErrors] = useState<FormErrors>({})
+  return <Signup errors={errors} onSubmit={async () => setErrors(answers.shift() ?? {})} />
+}
 
 describe('Form', () => {
   it('gives what was filled in, shows the work on its button and sends once', async () => {
@@ -353,5 +368,85 @@ describe('Form', () => {
     await userEvent.click(button())
     await userEvent.click(await screen.findByRole('link'))
     expect(document.activeElement?.getAttribute('aria-label')).toContain('selected')
+  })
+
+  it('runs a function given as its action once, shows the work, and keeps what was typed', async () => {
+    const works: ReturnType<typeof deferred<FormErrors>>[] = []
+    const answer = vi.fn((_: FormData) => {
+      const work = deferred<FormErrors>()
+      works.push(work)
+      return work.promise
+    })
+    const finish = (n: number, errors: FormErrors) => act(async () => works[n]?.resolve(errors))
+    const { container } = render(<Served answer={answer} />)
+    const reset = vi.fn()
+    container.querySelector('form')?.addEventListener('reset', reset)
+    await userEvent.type(email(), 'a')
+    await userEvent.click(button())
+    expect(button().getAttribute('aria-busy')).toBe('true')
+    await userEvent.click(button())
+    await userEvent.type(email(), '{Enter}')
+    expect(answer).toHaveBeenCalledTimes(1)
+    expect(answer.mock.lastCall?.[0].get('email')).toBe('a')
+    await finish(0, { email: 'Taken.' })
+    expect(links().map((link) => link.textContent)).toEqual(['email: Taken.'])
+    expect(button(/^Not sent/).getAttribute('aria-busy')).toBeNull()
+
+    // The same words again are another answer.
+    await userEvent.type(email(), 'b')
+    expect(email().getAttribute('aria-invalid')).not.toBe('true')
+    await userEvent.type(email(), '{Enter}')
+    await finish(1, { email: 'Taken.' })
+    expect(email().getAttribute('aria-invalid')).toBe('true')
+    screen.getByRole('region', { name: '1 thing to put right' })
+
+    await userEvent.type(email(), 'c{Enter}')
+    await finish(2, {})
+    expect(summary()).toBeNull()
+    expect(screen.getByRole('status').textContent).toBe('Sent')
+    expect(email().value).toBe('abc')
+    expect(reset).not.toHaveBeenCalled()
+    expect(answer).toHaveBeenCalledTimes(3)
+  })
+
+  it('runs an action that has nothing to wait for, also from another button', async () => {
+    const seen = vi.fn((_: FormData) => {})
+    render(
+      <Signup action={seen}>
+        <button type="submit" name="as" value="draft">
+          keep a draft
+        </button>
+      </Signup>,
+    )
+    await userEvent.type(email(), 'a')
+    await userEvent.click(button('keep a draft'))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Sent'))
+    expect(seen.mock.calls.map(([values]) => values.get('as'))).toEqual(['draft'])
+  })
+
+  it('tells its fields that an action works, as React does', async () => {
+    const work = deferred<void>()
+    render(
+      <Signup action={() => work.promise}>
+        <Pending />
+      </Signup>,
+    )
+    await userEvent.type(email(), 'a')
+    await userEvent.click(button())
+    expect(screen.getByText('works')).toBeTruthy()
+    await act(async () => work.resolve())
+    expect(screen.getByText('rests')).toBeTruthy()
+  })
+
+  it('takes new errors of the page for a new answer, also in the same words', async () => {
+    render(<Keeping answers={[{ email: 'Taken.' }, { email: 'Taken.' }]} />)
+    await userEvent.type(email(), 'a{Enter}')
+    await waitFor(() => expect(links()).toHaveLength(1))
+    await userEvent.type(email(), 'b')
+    expect(email().getAttribute('aria-invalid')).not.toBe('true')
+    await userEvent.type(email(), '{Enter}')
+    await waitFor(() => expect(email().getAttribute('aria-invalid')).toBe('true'))
+    await userEvent.type(email(), 'c{Enter}')
+    await waitFor(() => expect(summary()).toBeNull())
   })
 })

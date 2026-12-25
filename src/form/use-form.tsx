@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useTransition,
 } from 'react'
 import { flushSync } from 'react-dom'
 import { Button, type ButtonTask } from '../button'
@@ -22,7 +23,12 @@ export interface FormTask {
 
 /** What every form takes, whatever is in it. */
 export interface FormWork
-  extends Omit<ComponentProps<'form'>, 'className' | 'children' | 'onSubmit'> {
+  extends Omit<ComponentProps<'form'>, 'action' | 'className' | 'children' | 'onSubmit'> {
+  /**
+   * Where the browser sends the form, or a function such as that of `useActionState`, which gives
+   * back what is wrong as `errors`. Unlike in a plain form, what was filled in stays.
+   */
+  action?: ComponentProps<'form'>['action']
   /**
    * Sends what was filled in, as `action` would get it. Return nothing when it is saved, or what is
    * wrong by field name. A name that no field has, such as `form`, is for the form as a whole.
@@ -66,6 +72,8 @@ export interface FormStage {
   part?: (() => FormPart | undefined) | undefined
   /** Puts what a link of the summary leads to on the page. */
   reveal?: ((target: HTMLElement) => void) | undefined
+  /** Called as all of it is sent. What it gives back is called when that was accepted. */
+  sending?: (() => () => void) | undefined
 }
 
 const NOTHING: FormErrors = {}
@@ -82,6 +90,13 @@ function titleFor(left: number) {
   return left === 1 ? '1 thing to put right' : `${left} things to put right`
 }
 
+/** What a function given as `action` works on. The submit event starts it, so React knows of it. */
+interface Act {
+  values: FormData
+  started: boolean
+  done: () => void
+}
+
 /** Ends the work of the button when the form itself has said why. */
 class Refused extends Error {}
 
@@ -89,6 +104,7 @@ class Refused extends Error {}
 export function useForm(
   {
     onSubmit,
+    action,
     check,
     errors: given = NOTHING,
     onSubmitError,
@@ -106,7 +122,7 @@ export function useForm(
     onBlur,
     ...rest
   }: Omit<FormWork, 'actions'>,
-  { part, reveal }: FormStage = {},
+  { part, reveal, sending }: FormStage = {},
 ) {
   const live = useLive()
   const [problems, setProblems] = useState(() => listed(given))
@@ -122,12 +138,16 @@ export function useForm(
   const found = useRef<{ problems: Problem[]; values: FormData }>(undefined)
   const takesFocus = useRef(false)
   const answered = useRef(asked(NOTHING))
+  /** The errors that the page had when the form was sent. Others are an answer, whatever they say. */
+  const old = useRef<FormErrors>(undefined)
+  const act = useRef<Act>(undefined)
+  const [acting, startActing] = useTransition()
 
   const errors = Object.fromEntries(
     problems.filter(({ changed }) => !changed).map(({ name, message }) => [name, message]),
   )
-  const latest = useRef({ check, errors })
-  latest.current = { check, errors }
+  const latest = useRef({ check, errors, given })
+  latest.current = { check, errors, given }
 
   const show = (next: Problem[], values: FormData) => {
     found.current = { problems: next, values }
@@ -148,12 +168,20 @@ export function useForm(
   useEffect(() => {
     const form = button.current?.form
     const now = asked(given)
-    if (!form || answered.current === now) return
+    const again = old.current !== undefined && old.current !== given && isWrong(given)
+    // While an action works, what it has answered is not known yet.
+    if (!form || act.current || (answered.current === now && !again)) return
     answered.current = now
+    old.current = undefined
     show(problemsOf(form, given), new FormData(form))
     // A page that opens with errors does not jump to them.
-    if (now === first) takesFocus.current = false
+    if (now === first && !again) takesFocus.current = false
   })
+  useEffect(() => {
+    if (acting || !act.current?.started) return
+    act.current.done()
+    act.current = undefined
+  }, [acting])
 
   // Runs after what was touched has drawn its new value.
   useEffect(() => {
@@ -185,7 +213,7 @@ export function useForm(
   const send = async ({ signal }: ButtonTask) => {
     const from = pressed.current ?? button.current
     const form = button.current?.form
-    if (!form || !from || !onSubmit) return
+    if (!form || !from) return
     sender.current = from
     // Focus leaves the field where Enter was pressed, so that it checks itself like any other.
     flushSync(() => from.focus())
@@ -196,13 +224,32 @@ export function useForm(
       show(wrong, values)
       throw new Refused()
     }
-    const answer = await onSubmit(values, { signal })
+    const accept = sending?.()
+    let answer: FormErrors | undefined
+    if (onSubmit) {
+      try {
+        answer = (await onSubmit(values, { signal })) ?? undefined
+      } catch (error) {
+        old.current = given
+        throw error
+      }
+    } else {
+      await new Promise<void>((done) => {
+        act.current = { values, started: false, done }
+      })
+      answer = latest.current.given
+      answered.current = asked(answer)
+    }
     if (answer && isWrong(answer)) {
       show(problemsOf(form, answer), values)
       throw new Refused()
     }
+    if (onSubmit) old.current = given
+    accept?.()
     clear()
   }
+
+  const run = onSubmit || typeof action === 'function' ? send : undefined
 
   /** Checks one part, and lets the next have its turn. */
   const pass = (form: HTMLFormElement, from: HTMLElement | null, now: FormPart) => {
@@ -224,32 +271,41 @@ export function useForm(
     // A form in a dialog that this one opens is not this form.
     if (event.target !== event.currentTarget) return
     const { submitter } = event.nativeEvent
-    const now = part?.()
-    if (now) {
+    const here = part?.()
+    if (here) {
       event.preventDefault()
-      pass(event.currentTarget, submitter, now)
+      pass(event.currentTarget, submitter, here)
       return
     }
-    if (!onSubmit) {
+    if (!run || (!onSubmit && submitter?.hasAttribute('formaction'))) {
       const form = event.currentTarget
       const values = new FormData(form, submitter)
       const wrong = problemsIn(form, { more: check?.(values), said: errors })
       sender.current = submitter
-      if (wrong.length === 0) return
+      if (wrong.length === 0) {
+        old.current = given
+        return
+      }
       event.preventDefault()
       show(wrong, values)
       return
     }
     event.preventDefault()
     // A press of its own button has started the work already. Every other way goes through it too.
-    if (submitter === button.current) return
-    pressed.current = submitter
-    button.current?.click()
-    pressed.current = null
+    if (submitter !== button.current) {
+      pressed.current = submitter
+      button.current?.click()
+      pressed.current = null
+    }
+    const now = act.current
+    if (typeof action !== 'function' || !now || now.started) return
+    now.started = true
+    startActing(() => action(now.values))
   }
 
   const formProps: Omit<ComponentProps<'form'>, 'className'> = {
     ...rest,
+    action,
     // Until scripts run, the browser checks the fields and says what is wrong.
     noValidate: noValidate || live,
     onSubmit: submit,
@@ -297,7 +353,7 @@ export function useForm(
       <Button
         ref={button}
         type="submit"
-        run={onSubmit ? send : undefined}
+        run={run}
         busyLabel={busyLabel}
         doneLabel={doneLabel}
         failedLabel={failedLabel}

@@ -65,7 +65,6 @@ export function FormSteps({
   stateLabels,
   actions,
   check,
-  onSubmit,
   onInput,
   ...work
 }: FormStepsProps) {
@@ -106,14 +105,6 @@ export function FormSteps({
       ...work,
       check: (values) =>
         Object.assign({}, ...steps.map((step) => step.check?.(values)), check?.(values)),
-      onSubmit: onSubmit
-        ? async (values, task) => {
-            const now = typed.current
-            const answer = (await onSubmit(values, task)) ?? undefined
-            if (!Object.values(answer ?? {}).some(Boolean)) setSent(now)
-            return answer
-          }
-        : undefined,
       onInput: (event) => {
         onInput?.(event)
         // A search in a list that opens over the page is no answer.
@@ -128,6 +119,10 @@ export function FormSteps({
           ? undefined
           : { element: partOf(id), check: current?.check, pass: () => go(steps[at + 1]?.id) },
       reveal: (target) => flushSync(() => go(stepOf(target))),
+      sending: () => {
+        const now = typed.current
+        return () => setSent(now)
+      },
     },
   )
 
