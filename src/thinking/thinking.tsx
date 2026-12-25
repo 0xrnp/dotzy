@@ -13,6 +13,7 @@ import type { Tone } from '../engine/wire'
 import { ScrollArea } from '../scroll-area'
 import { JumpButton, useFollow } from '../scroll-area/follow'
 import { Fold } from './fold'
+import { useTook } from './took'
 import './thinking.css'
 
 export type ThinkingState = 'thinking' | 'done' | 'stopped' | 'failed'
@@ -59,9 +60,6 @@ const SIGNALS: Record<ThinkingState, Signal> = {
   failed: 'failed',
 }
 
-const known = (time: number | undefined) =>
-  time !== undefined && Number.isFinite(time) ? time : undefined
-
 /** What a model thought before it answered. */
 export function Thinking({
   className,
@@ -92,19 +90,8 @@ export function Thinking({
     else if (!isRead.current()) setUnfolded(false)
   }, [busy])
 
-  const [seen, setSeen] = useState<{ from: number; took?: number }>()
-  useLayoutEffect(() => {
-    if (!busy) return
-    const from = Date.now()
-    setSeen({ from })
-    return () => setSeen({ from, took: Date.now() - from })
-  }, [busy])
-  const since = known(startedAt) ?? seen?.from
-  const began = known(startedAt)
-  const measured =
-    seen?.took === undefined ? undefined : seen.from + seen.took - (began ?? seen.from)
-  const took = Math.max(0, known(duration) ?? measured ?? Number.NaN)
-  const time = Number.isNaN(took) ? undefined : words.duration(took)
+  const { since, took } = useTook(busy, startedAt, duration)
+  const time = took === undefined ? undefined : words.duration(took)
 
   // Only that it began and how it ended. The thought itself is there to be read, not read out. One
   // that was over before this page came is no news.

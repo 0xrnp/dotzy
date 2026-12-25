@@ -6,7 +6,8 @@
   .dw-fold-line {
     display: flex;
     gap: 14px;
-    align-items: center;
+    /* A long title takes more lines, and the wire stays beside the first. */
+    align-items: flex-start;
     /* As wide as the text of a message, so the time stays near what it is about. */
     max-width: 68ch;
     min-height: 36px;
@@ -72,6 +73,7 @@
     width: auto;
     min-width: 36px;
     height: 18px;
+    margin-top: 9px;
   }
   /* A wire fills from its left. On a page that reads the other way it has to be turned. */
   .dw-fold-line:dir(rtl) > .dw-fold-wire {
@@ -79,6 +81,7 @@
   }
   .dw-fold-time {
     flex: none;
+    padding: 6px 0;
     color: var(--dw-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;

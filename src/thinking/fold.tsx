@@ -1,5 +1,5 @@
 import { Collapsible } from '@base-ui/react/collapsible'
-import type { ComponentPropsWithoutRef, ReactNode, Ref } from 'react'
+import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
 import { Wire } from '../wire'
@@ -14,7 +14,6 @@ export interface FoldProps extends Omit<ComponentPropsWithoutRef<'div'>, 'title'
   color?: Tone | undefined
   open: boolean
   onOpenChange: (open: boolean) => void
-  trigger?: Ref<HTMLButtonElement> | undefined
   /** Stands below the line, open or not. */
   after?: ReactNode
   /** Without any, the line has nothing to open. */
@@ -31,7 +30,6 @@ export function Fold({
   color,
   open,
   onOpenChange,
-  trigger,
   after,
   children,
   className,
@@ -47,7 +45,7 @@ export function Fold({
     >
       <div className="dw-fold-line">
         {opens ? (
-          <Collapsible.Trigger ref={trigger} className="dw-fold-title dw-fold-trigger">
+          <Collapsible.Trigger className="dw-fold-title dw-fold-trigger">
             <span className="dw-fold-words">{title}</span>
             <span className="dw-fold-mark" aria-hidden="true" />
           </Collapsible.Trigger>
