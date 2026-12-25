@@ -183,18 +183,18 @@ export const caseOf = (shape: WallClockShape): Case | null =>
   shape === 'cuckoo' ? house() : shape === 'watch' ? watch() : null
 
 const BIRD = [
-  '......####.....',
-  '.....######....',
-  '.....###.##ooo.',
-  '.....#######oo.',
-  '#.....#####....',
-  '##..########...',
-  '#####...#####..',
-  '.####....####..',
-  '..####...####..',
-  '...#########...',
-  '.....#####.....',
-  '......o.o......',
+  '.......####...',
+  '......######..',
+  '......##.###..',
+  '......######ov',
+  '#......####...',
+  '##.....#####..',
+  '.##...#######.',
+  '..##.########.',
+  '...##########.',
+  '....#########.',
+  '......######..',
+  '.......o..o...',
 ]
 
 /** The bird on its board, and the two halves of its door. Each half turns on its outer side. */
@@ -213,9 +213,10 @@ export function cuckoo() {
   const bird = parts('#')
   return {
     /** Room around the bird, or the frame of its door would shine through it. */
-    room: [dots(9, [...bird, ...parts('o')])],
+    room: [dots(9, [...bird, ...parts('o'), ...parts('v')])],
     bird: [dots(2.9, bird)],
-    beak: [dots(2.9, parts('o')), dots(2.8, board)],
+    // Smaller at its end, so that it is a point.
+    beak: [dots(2.5, parts('o')), dots(1.5, parts('v')), dots(2.8, board)],
     right: [dots(2.9, door)],
     left: [
       dots(
