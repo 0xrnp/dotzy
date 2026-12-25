@@ -3,13 +3,7 @@ import { Field } from '@base-ui/react/field'
 import { Fieldset } from '@base-ui/react/fieldset'
 import { Radio } from '@base-ui/react/radio'
 import { RadioGroup } from '@base-ui/react/radio-group'
-import {
-  type ComponentProps,
-  type CSSProperties,
-  type ReactNode,
-  useRef,
-  useState,
-} from 'react'
+import { type ComponentProps, type CSSProperties, type ReactNode, useRef, useState } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
 import { useDirection } from '../form/direction'
 import { useTell } from '../form/tell'
