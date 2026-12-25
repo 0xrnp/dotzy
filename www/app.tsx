@@ -45,6 +45,9 @@ export function App({ first }: { first: View }) {
   const saved = useSavedTheme()
   const { view, loading } = useRouter(first)
   const hasSidebar = view.kind !== 'home' && view.kind !== 'missing'
+  // One file answers every wrong address, so it cannot know which part of the site was asked for.
+  const section =
+    view.kind === 'missing' ? undefined : LINKS.find(({ href }) => view.path.startsWith(href))?.href
   const search = (
     <SiteSearch
       pages={searched}
@@ -60,7 +63,7 @@ export function App({ first }: { first: View }) {
         className="www-header"
         name="dotwork"
         links={LINKS}
-        current={LINKS.find(({ href }) => view.path.startsWith(href))?.href}
+        current={section}
         renderLink={renderLink}
         search={search}
         theme={<ThemePicker {...saved.picker} />}

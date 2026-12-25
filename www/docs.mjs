@@ -91,16 +91,9 @@ const guideMarkdown = ({ title, note, body }) => {
 /** Files beside the pages, for agents: their path and their text. */
 export function readFiles(components, guides) {
   const start = readFileSync(join(root, 'docs/start.md'), 'utf8')
-  const map = llmsOf(
-    start,
-    components.map((page) => ({ ...page, folder: page.slug })),
-    (slug) => `${ADDRESS}/components/${slug}.md`,
-  )
-  const list = guides.map(
-    ({ slug, title, note }) => `- [${title}](${ADDRESS}/guides/${slug}.md): ${note}`,
-  )
+  const link = (kind) => (page) => ({ ...page, link: `${ADDRESS}/${kind}/${page.slug}.md` })
   return new Map([
-    ['/llms.txt', `${map}\n# Guides\n\n${list.join('\n')}\n`],
+    ['/llms.txt', llmsOf(start, guides.map(link('guides')), components.map(link('components')))],
     ...components.map((page) => [`/components/${page.slug}.md`, pageOf(page)]),
     ...guides.map((guide) => [`/guides/${guide.slug}.md`, guideMarkdown(guide)]),
   ])
