@@ -1,0 +1,279 @@
+@layer dotzy {
+  .dz-bell {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: var(--dz-control);
+    height: var(--dz-control);
+    margin: 0;
+    padding: 0 0 6px;
+    border: 0;
+    border-radius: var(--dz-radius);
+    background: none;
+    color: var(--dz-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+    cursor: pointer;
+  }
+  .dz-bell:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 2px;
+  }
+  .dz-bell-sign {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    transform-origin: 50% 12%;
+  }
+  .dz-bell-sign[data-rings] {
+    animation: dz-bell-rings var(--dz-move-burst);
+  }
+  @keyframes dz-bell-rings {
+    20% {
+      transform: rotate(18deg);
+    }
+    45% {
+      transform: rotate(-14deg);
+    }
+    70% {
+      transform: rotate(8deg);
+    }
+  }
+  .dz-bell-count {
+    position: absolute;
+    top: 2px;
+    inset-inline-start: 54%;
+    min-width: 18px;
+    padding: 0 4px;
+    background: var(--dz-accent);
+    color: var(--dz-ground);
+    font-size: 0.75em;
+    font-weight: var(--dz-weight-strong);
+    font-variant-numeric: tabular-nums;
+    line-height: 18px;
+    text-align: center;
+  }
+  .dz-bell-wire.dz-wire {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 12px;
+  }
+
+  .dz-centre-positioner {
+    z-index: 50;
+  }
+  .dz-centre {
+    display: flex;
+    flex-direction: column;
+    width: 420px;
+    max-width: var(--available-width);
+    max-height: min(640px, var(--available-height));
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    color: var(--dz-ink);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--dz-move-snap),
+      transform var(--dz-move-settle);
+  }
+  .dz-centre:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 2px;
+  }
+  .dz-centre[data-starting-style],
+  .dz-centre[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  .dz-centre-head {
+    display: grid;
+    flex: none;
+    padding: 10px 16px 0;
+    border-bottom: 1px solid var(--dz-line);
+  }
+  /* The button stands beside the title, which belongs to the control. */
+  .dz-centre-head > * {
+    grid-area: 1 / 1;
+  }
+  .dz-centre-head > .dz-button {
+    justify-self: end;
+    align-self: start;
+    min-height: 24px;
+  }
+  /* Nothing can be wrong with this choice, so it needs no room to say so. */
+  .dz-centre-head .dz-field-messages {
+    display: none;
+  }
+  .dz-centre-list {
+    flex: 1;
+    min-height: 0;
+    padding: 0 0 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .dz-centre-list ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dz-centre-day {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 12px 16px 4px;
+    background: var(--dz-raised);
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    font-weight: normal;
+  }
+  .dz-centre-day::first-letter {
+    text-transform: uppercase;
+  }
+  /* What is far away is not laid out, which keeps a long list quick. */
+  .dz-centre-row {
+    --dz-centre-color: var(--dz-accent);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 32px;
+    gap: 0 8px;
+    align-items: start;
+    padding-block: 8px;
+    padding-inline: 16px 8px;
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 60px;
+  }
+  .dz-centre-row:is([data-signal="failed"], [data-signal="down"]) {
+    --dz-centre-color: var(--dz-hot);
+  }
+  .dz-centre-row[data-signal="strained"] {
+    --dz-centre-color: var(--dz-strain);
+  }
+  /* A strand of dots along what is new. */
+  .dz-centre-row::before {
+    position: absolute;
+    inset-block: 6px;
+    inset-inline-start: 6px;
+    width: 4px;
+    background: var(--dz-centre-color);
+    mask: var(--dz-fill-lit);
+    opacity: 0;
+    transition: opacity var(--dz-move-settle);
+    content: "";
+  }
+  .dz-centre-row[data-unread]::before {
+    opacity: 1;
+  }
+  .dz-centre-row:has(.dz-centre-press:hover) {
+    background: var(--dz-line);
+  }
+  .dz-centre-text {
+    min-width: 0;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .dz-centre-title {
+    display: block;
+    color: var(--dz-quiet);
+  }
+  .dz-centre-row[data-unread] .dz-centre-title {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-centre-press {
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-variation-settings: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  /* The whole row is the target of its title. */
+  .dz-centre-press::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+  .dz-centre-press:focus-visible {
+    outline: none;
+  }
+  .dz-centre-press:focus-visible::after {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -2px;
+  }
+  .dz-centre-description {
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+  }
+  .dz-centre-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    width: fit-content;
+    margin-top: 4px;
+  }
+  /* In front of the title, which is stretched over the row. */
+  .dz-centre-actions,
+  .dz-centre-mark {
+    position: relative;
+  }
+  .dz-centre-time {
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.66;
+    white-space: nowrap;
+  }
+  .dz-centre-mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin: -5px 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--dz-radius);
+    background: none;
+    color: var(--dz-quiet);
+    cursor: pointer;
+  }
+  .dz-centre-mark:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -2px;
+  }
+  .dz-centre-row[data-unread] .dz-centre-mark {
+    color: var(--dz-centre-color);
+  }
+  .dz-centre-error {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    padding: 12px 16px;
+  }
+  .dz-centre-error > p {
+    margin: 0;
+  }
+  .dz-centre-error-wire.dz-wire {
+    width: 100%;
+    height: 14px;
+  }
+  .dz-centre-waiting {
+    display: grid;
+    gap: 20px;
+    padding: 16px;
+  }
+  .dz-centre-empty {
+    padding: 20px 16px 28px;
+  }
+  .dz-centre-more {
+    margin: 10px 16px 6px;
+  }
+}

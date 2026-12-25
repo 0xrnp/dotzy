@@ -50,6 +50,7 @@ export const OTHER_NAMES = {
   menu: ['dropdown', 'actions', 'popup'],
   'navigation-menu': ['navbar', 'mega menu'],
   'not-found': ['404', 'error page'],
+  'notification-centre': ['inbox', 'bell', 'notification center', 'alerts', 'activity feed'],
   'number-field': ['stepper', 'number input', 'spinbutton'],
   'one-time-code': ['otp', 'pin', '2fa', 'verification code'],
   pagination: ['pager', 'pages'],
