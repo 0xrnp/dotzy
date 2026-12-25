@@ -98,6 +98,7 @@ export function Page({ save }: { save: (values: FormData) => Promise<void> }) {
         <Select label="time zone" name="zone" options={zones} defaultValue="Asia/Kolkata" />
         <SegmentedControl
           label="week starts"
+          name="week"
           options={[
             { value: 'mon', label: 'Monday' },
             { value: 'sun', label: 'Sunday' },
@@ -113,5 +114,3 @@ export function Page({ save }: { save: (values: FormData) => Promise<void> }) {
 }
 ```
 
-`SegmentedControl` has no `name`: keep its value with `onValueChange` when it has
-to be sent, or use `RadioGroup` with `name`.
