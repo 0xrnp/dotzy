@@ -1,3 +1,4 @@
+import { tonesOf } from '../dot-morph/tones'
 import type { Tone } from '../engine/wire'
 
 /** What is in a box, as dots where its words, pictures and edges are. */
@@ -18,8 +19,6 @@ const CLOSEST = 5
 const MOST_WORDS = 700
 /** An area that is covered less than this gets no dot. */
 const COVERED = 0.09
-/** Colours at the most, each a number in one byte. */
-const MOST_TONES = 250
 
 type Ink = CanvasRenderingContext2D
 
@@ -162,17 +161,6 @@ function cellsOf(box: HTMLElement, gap: number): Cell[] | null {
       })
     }
   return found
-}
-
-/** A tone for each dot, in steps that are as fine as there is room for in `tones`. */
-function tonesOf(cells: readonly Cell[]): Tone[] {
-  for (let step = 4; ; step *= 2) {
-    const near = (n: number) => Math.min(255, Math.round(n / step) * step)
-    const tones = cells.map(
-      ({ red, green, blue }) => `rgb(${near(red)} ${near(green)} ${near(blue)})`,
-    )
-    if (step > 200 || new Set(tones).size <= MOST_TONES) return tones
-  }
 }
 
 /** Reads what a box shows into dots. `color` paints all of them alike. */

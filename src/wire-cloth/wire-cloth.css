@@ -1,0 +1,43 @@
+@layer dotzy {
+  .dz-wire-cloth {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    font-weight: 800;
+    container-type: inline-size;
+  }
+  .dz-wire-cloth-view {
+    position: relative;
+    isolation: isolate;
+    contain: inline-size;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    cursor: grab;
+    /* A finger that goes up or down scrolls the page. */
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .dz-wire-cloth-view[data-held] {
+    cursor: grabbing;
+  }
+  @container (width < 480px) {
+    .dz-wire-cloth-view {
+      aspect-ratio: 5 / 4;
+    }
+  }
+  .dz-wire-cloth-dots {
+    position: absolute;
+    inset: 0;
+    /* A box that has become smaller must not be held open by its dots. */
+    contain: strict;
+    pointer-events: none;
+  }
+  .dz-wire-cloth-dots > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
