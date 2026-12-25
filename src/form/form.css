@@ -1,0 +1,81 @@
+@layer dotwork {
+  .dw-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .dw-form-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 24px;
+  }
+  .dw-form-failure {
+    flex-basis: 100%;
+    min-width: 0;
+    color: var(--dw-strain);
+    overflow-wrap: anywhere;
+  }
+  .dw-form-failure:not(:empty) {
+    margin-bottom: 8px;
+  }
+
+  /* Its wire is the focus mark. */
+  .dw-form-summary {
+    min-width: 0;
+    margin-bottom: 10px;
+    outline: none;
+    overflow-wrap: anywhere;
+  }
+  .dw-form-summary > .dw-form-wire {
+    height: 16px;
+    margin-bottom: 4px;
+  }
+  .dw-form-title {
+    margin: 0;
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-form-problems {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dw-form-problems a {
+    display: inline-block;
+    margin-inline-end: 10px;
+    padding-block: 2px;
+    color: var(--dw-strain);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .dw-form-problems a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .dw-form-problems a:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 2px;
+  }
+  .dw-form-problems [data-changed] a {
+    color: var(--dw-quiet);
+    text-decoration-line: none;
+  }
+  .dw-form-changed {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    font-size: 0.875em;
+  }
+  .dw-form-changed > .dw-icon {
+    width: 16px;
+    height: 16px;
+  }
+  @media (forced-colors: active) {
+    .dw-form-summary:focus-visible {
+      outline: 2px solid;
+    }
+  }
+}
