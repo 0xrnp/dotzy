@@ -12,6 +12,7 @@ import type { Tone } from '../engine/wire'
 import { inDevelopment } from '../look/dev'
 import { useDotzy } from '../look/provider'
 import { isOn, type LatLon, project, type Region, WORLD } from './geography'
+import { describeInEnglish, itemsOf } from './shared'
 import { MapStage } from './stage'
 import './dot-map.css'
 
@@ -57,39 +58,13 @@ export interface DotMapProps extends Omit<ComponentPropsWithoutRef<'figure'>, 'c
   describe?: ((place: DotMapPlace, connections: readonly DotMapConnection[]) => string) | undefined
 }
 
-const WORDS: Record<Signal, string> = {
-  idle: '',
-  lit: '',
-  live: 'working',
-  busy: 'busy',
-  done: 'done',
-  strained: 'strained',
-  failed: 'failed',
-  down: 'down',
-  open: 'not connected',
-}
-
-function describeInEnglish(
-  { signal = 'idle' }: DotMapPlace,
-  connections: readonly DotMapConnection[],
-): string {
-  const list = connections
-    .map(({ label, signal }) => (WORDS[signal] ? `${label} (${WORDS[signal]})` : label))
-    .join(', ')
-  return [WORDS[signal] && `Is ${WORDS[signal]}.`, list && `Connected to ${list}.`]
-    .filter(Boolean)
-    .join(' ')
-}
-
-const NO_PLACES: readonly DotMapPlace[] = []
-const NO_ROUTES: readonly DotMapRoute[] = []
 const keyOf = ({ from, to }: DotMapRoute) => JSON.stringify([from, to])
 
 /** A map of dots, with places and the wires between them. */
 export function DotMap({
   label,
-  places = NO_PLACES,
-  routes = NO_ROUTES,
+  places: givenPlaces,
+  routes: givenRoutes,
   region = WORLD,
   color,
   onPlacePress,
@@ -111,6 +86,8 @@ export function DotMap({
   const [south, west, north, east] = region
   const map = useMemo(() => project([south, west, north, east]), [south, west, north, east])
 
+  const places = itemsOf(givenPlaces)
+  const routes = itemsOf(givenRoutes)
   const known = new Map(places.map((place) => [place.id, place]))
   const drawn = routes.filter(({ from, to }) => from !== to && known.has(from) && known.has(to))
   const missing = routes

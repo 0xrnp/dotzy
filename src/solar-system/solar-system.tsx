@@ -38,7 +38,8 @@ export interface SolarSystemProps extends Omit<ComponentPropsWithoutRef<'figure'
   /**
    * Begins with our planets where they are on this day, from 1800 to 2050. These are the mean
    * longitudes that JPL gives for approximate positions (ssd.jpl.nasa.gov). The true place is up
-   * to about 24 degrees away for Mercury, 11 for Mars and 6 for the others.
+   * to about 24 degrees away for Mercury, 11 for Mars and 6 for the others. A text with a time needs
+   * its zone, such as `2026-12-25T18:00Z`, or a server and a browser take it for different times.
    */
   date?: Date | string | number | undefined
   /** Colour of the light: the one in the middle, and the orbit that is pointed at. */

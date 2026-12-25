@@ -13,6 +13,10 @@ import type { Pattern, Wave, World } from './world'
 const PATTERNS = { net: Net, stars: Stars, snow: Snow, flow: Flow }
 export type ParticlePattern = keyof typeof PATTERNS
 
+/** A net for a name that is none, such as one that comes from an address. */
+const patternOf = (name: ParticlePattern): Pattern =>
+  new (Object.hasOwn(PATTERNS, name) ? PATTERNS[name] : Net)()
+
 /** More would be too many to draw sixty times a second on a phone. */
 const MOST = 400
 const MOST_SPEED = 5
@@ -55,7 +59,7 @@ export class ParticleStage {
   constructor(box: HTMLElement, canvas: HTMLCanvasElement, look: ParticleLook, motion: Motion) {
     this.#canvas = canvas
     this.#look = look
-    this.#pattern = new PATTERNS[look.pattern]()
+    this.#pattern = patternOf(look.pattern)
     // The board draws once for each wire, so one that is never seen stands for all the dots.
     this.#board = new Board(canvas, {
       wires: [new Wire()],
@@ -78,7 +82,7 @@ export class ParticleStage {
 
   setLook(look: ParticleLook): void {
     if (look.pattern !== this.#look.pattern) {
-      this.#pattern = new PATTERNS[look.pattern]()
+      this.#pattern = patternOf(look.pattern)
       this.#count = -1
     }
     this.#look = look

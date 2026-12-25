@@ -53,6 +53,10 @@ export function landAt(lat: number, lon: number): number {
   return across(row) * (1 - y + row) + across(row + 1) * (y - row)
 }
 
+/** A place without a latitude and a longitude is nowhere, and does not take the page down. */
+export const isPlace = (at: LatLon | undefined): at is LatLon =>
+  Array.isArray(at) && Number.isFinite(at[0]) && Number.isFinite(at[1])
+
 const RAD = Math.PI / 180
 /** Miller's projection: the north is not as large as in Mercator's, nor as flat as without one. */
 const up = (lat: number) => (1.25 * Math.asinh(Math.tan(0.8 * lat * RAD))) / RAD
@@ -77,7 +81,9 @@ export function project([south, west, north, east]: Region): Projection {
   return {
     wide,
     height: (top - up(south)) * stretch,
-    toMap: ([lat, lon]) => {
+    toMap: (at) => {
+      if (!isPlace(at)) return [Number.NaN, Number.NaN]
+      const [lat, lon] = at
       const from = (((lon - west) % 360) + 360) % 360
       // Just west of the edge is nearer than all the way around.
       return [(from > (wide + 360) / 2 ? from - 360 : from) / wide, (top - up(lat)) * stretch]

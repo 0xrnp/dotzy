@@ -244,7 +244,8 @@ export class MapStage {
       const [a, b] = [this.#spots.get(from), this.#spots.get(to)]
       const line = this.#lines.get(key)
       if (!line || !a || !b) continue
-      line.track = makeTrack(arc([a.x, a.y], [b.x, b.y]))
+      const known = Number.isFinite(a.x + a.y + b.x + b.y)
+      line.track = known ? makeTrack(arc([a.x, a.y], [b.x, b.y])) : NOTHING
       line.wire.track = line.grown === 1 ? line.track : NOTHING
     }
     this.#placeNames(scene, columns, rows, gap)

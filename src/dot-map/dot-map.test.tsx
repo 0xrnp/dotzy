@@ -159,6 +159,20 @@ describe('DotMap', () => {
     expect(html).toContain('Osaka')
   })
 
+  it('takes what a page without types may pass', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const press = vi.fn()
+    const lost = [{ id: 'a', label: 'Lost' }, { id: 'b', label: 'Half', at: [3] }, null] as never
+    const routes = [{ from: 'a', to: 'b' }, null] as never
+    const { rerender } = render(
+      <DotMap label="m" places={lost} routes={routes} onPlacePress={press} />,
+    )
+    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+    expect(screen.queryByRole('button')).toBeNull()
+    rerender(<DotMap label="m" places={null as never} routes={null as never} />)
+    expect(screen.queryByRole('listitem')).toBeNull()
+  })
+
   it('makes only what can be seen a button, and still says the rest', () => {
     render(
       <DotMap
@@ -205,6 +219,21 @@ describe('the drawing', () => {
     expect(ink[sahara]).toBeGreaterThan(0.05)
     expect(ink[osaka]).toBeGreaterThan((ink[sahara] ?? 0) * 2)
     expect(ink[osaka + 1]).toBe(0)
+  })
+
+  it('draws the others when a place is nowhere', async () => {
+    const wrong = vi.fn()
+    vi.stubGlobal('reportError', wrong)
+    setup()
+    const places = [
+      { id: 'a', label: 'Lost' },
+      { id: 'b', label: 'Here', at: [22, 10] },
+    ] as never
+    render(<DotMap label="m" places={places} routes={[{ from: 'a', to: 'b', signal: 'live' }]} />)
+    await pass(3)
+    expect(nameOf('Here')?.dataset.side).toMatch(/right|left|above|below/)
+    expect(nameOf('Lost')?.dataset.side).toBe('outside')
+    expect(wrong).not.toHaveBeenCalled()
   })
 
   it('gives a place that takes the spot of another its own dot and name', async () => {

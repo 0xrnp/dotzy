@@ -223,6 +223,13 @@ describe('Particles', () => {
     expect(wrong).not.toHaveBeenCalled()
   })
 
+  it.each(['swirl', 'toString', null])('takes a net for the pattern %s', async (pattern) => {
+    const { marks } = watch()
+    show({ pattern: pattern as never }, 'off')
+    await pass(0.2)
+    expect(marks().length).toBeGreaterThan(20)
+  })
+
   it('shows its children without scripts, and hides the dots from assistive technology', () => {
     expect(renderToString(<Particles>words</Particles>)).toBe(
       '<div class="dz-particles"><span class="dz-particles-dots" aria-hidden="true"><canvas></canvas></span>words</div>',

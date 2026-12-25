@@ -273,6 +273,19 @@ describe('the view', () => {
     expect(button('Stall').dataset.side).not.toBe('none')
   })
 
+  it('takes what a page without types may pass', async () => {
+    const wrong = vi.fn()
+    vi.stubGlobal('reportError', wrong)
+    const odd = (value: unknown) => value as never
+    for (const bodies of [null, 'text', {}, [null, 4, {}]]) show({ bodies: odd(bodies) }).unmount()
+    for (const date of [null, {}, true, Symbol('day'), 10n, '', new Date('none')])
+      show({ date: odd(date) }).unmount()
+    await pass(1)
+    expect(wrong).not.toHaveBeenCalled()
+    // Not the first day of 1970, which is what a clock makes of nothing.
+    expect([null, true, 10n].map((date) => timeOf(odd(date)))).toEqual([null, null, null])
+  })
+
   it('begins again from another day', async () => {
     const page = (date: string) => (
       <Dotzy motion="calm">

@@ -1,4 +1,4 @@
-import type { LatLon } from '../dot-map/geography'
+import { isPlace, type LatLon } from '../dot-map/geography'
 import type { Point } from '../engine/geometry'
 
 /** To the right, up, and towards the eye. The ground is 1 away from the middle. */
@@ -8,8 +8,9 @@ const RAD = Math.PI / 180
 const GOLDEN = Math.PI * (3 - Math.sqrt(5))
 
 /** A place that is on the earth. `null` for numbers that are no place, so that nothing breaks. */
-export function toVector([lat, lon]: LatLon): Vector | null {
-  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null
+export function toVector(at: LatLon): Vector | null {
+  if (!isPlace(at)) return null
+  const [lat, lon] = at
   const up = Math.min(90, Math.max(-90, lat)) * RAD
   const across = Math.cos(up)
   return [across * Math.sin(lon * RAD), Math.sin(up), across * Math.cos(lon * RAD)]

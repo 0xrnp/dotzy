@@ -362,6 +362,22 @@ describe('the world', () => {
     expect(fireEvent.keyDown(view(), { key: 'ArrowRight', metaKey: true })).toBe(true)
   })
 
+  it('takes what a page without types may pass', async () => {
+    const wrong = vi.fn()
+    vi.stubGlobal('reportError', wrong)
+    const odd = (value: unknown) => value as never
+    const { change } = show({
+      places: odd([{ id: 'a', label: 'Lost' }, { id: 'b', label: 'Half', at: [3] }, null]),
+      routes: odd([{ from: 'a', to: 'b' }, null]),
+    })
+    await pass(0.5)
+    expect(sideOf('Lost')).toBe('nowhere')
+    expect(sideOf('Half')).toBe('nowhere')
+    act(() => change({ places: odd(null), routes: odd(null) }))
+    await pass(0.5)
+    expect(wrong).not.toHaveBeenCalled()
+  })
+
   it('takes places that make no sense, and none at all', async () => {
     const wrong = vi.fn()
     vi.stubGlobal('reportError', wrong)

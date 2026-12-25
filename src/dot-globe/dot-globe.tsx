@@ -1,7 +1,7 @@
 import { Button as BaseButton } from '@base-ui/react/button'
 import { type ComponentPropsWithoutRef, useEffect, useId, useLayoutEffect, useRef } from 'react'
 import type { DotMapConnection, DotMapPlace, DotMapRoute } from '../dot-map'
-import type { Signal } from '../engine/signal'
+import { describeInEnglish, itemsOf } from '../dot-map/shared'
 import type { Tone } from '../engine/wire'
 import { inDevelopment } from '../look/dev'
 import { useDotzy } from '../look/provider'
@@ -36,39 +36,13 @@ export interface DotGlobeProps extends Omit<ComponentPropsWithoutRef<'figure'>, 
   turnLabel?: string | undefined
 }
 
-const WORDS: Record<Signal, string> = {
-  idle: '',
-  lit: '',
-  live: 'working',
-  busy: 'busy',
-  done: 'done',
-  strained: 'strained',
-  failed: 'failed',
-  down: 'down',
-  open: 'not connected',
-}
-
-function describeInEnglish(
-  { signal = 'idle' }: DotGlobePlace,
-  connections: readonly DotMapConnection[],
-): string {
-  const list = connections
-    .map(({ label, signal }) => (WORDS[signal] ? `${label} (${WORDS[signal]})` : label))
-    .join(', ')
-  return [WORDS[signal] && `Is ${WORDS[signal]}.`, list && `Connected to ${list}.`]
-    .filter(Boolean)
-    .join(' ')
-}
-
-const NO_PLACES: readonly DotGlobePlace[] = []
-const NO_ROUTES: readonly DotMapRoute[] = []
 const keyOf = ({ from, to }: DotMapRoute) => JSON.stringify([from, to])
 
 /** The world as a ball of dots that turns, with places and the wires between them. */
 export function DotGlobe({
   label,
-  places = NO_PLACES,
-  routes = NO_ROUTES,
+  places,
+  routes: givenRoutes,
   color,
   focus,
   turning = true,
@@ -86,8 +60,9 @@ export function DotGlobe({
   const { motion, revision } = useDotzy()
 
   // Of places and routes that are there twice, the first counts.
+  const routes = itemsOf(givenRoutes)
   const known = new Map<string, DotGlobePlace>()
-  for (const place of places) if (!known.has(place.id)) known.set(place.id, place)
+  for (const place of itemsOf(places)) if (!known.has(place.id)) known.set(place.id, place)
   const drawn = new Map<string, DotMapRoute>()
   for (const route of routes) {
     const { from, to } = route

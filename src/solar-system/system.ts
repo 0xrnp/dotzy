@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { itemsOf } from '../dot-map/shared'
 import { largest, smallest } from '../engine/geometry'
 import type { Tone } from '../engine/wire'
 
@@ -140,7 +141,7 @@ const good = (n: number | undefined): n is number =>
 /** Of bodies with the same id only the first counts. */
 export function known(bodies: readonly SolarBody[]): SolarBody[] {
   const found = new Map<string, SolarBody>()
-  for (const body of bodies) if (body && !found.has(body.id)) found.set(body.id, body)
+  for (const body of itemsOf(bodies)) if (!found.has(body.id)) found.set(body.id, body)
   return [...found.values()]
 }
 
@@ -158,7 +159,7 @@ export function arrange(bodies: readonly SolarBody[], date: number | null): Plan
     // Half of it is the true order of size, and half is an even step. With true distances the inner
     // planets would be one dot.
     const even = bodies.length > 1 ? rank / (bodies.length - 1) : 0.6
-    const true_ = most > least ? ((logs[at] ?? 0) - least) / (most - least) : even
+    const squeezed = most > least ? ((logs[at] ?? 0) - least) / (most - least) : even
     const turn = good(days) ? days : 365.25 * distance ** 1.5
     const place = LONGITUDES[id]
     let start = (rank * 137.5 + 40) * RAD
@@ -169,7 +170,7 @@ export function arrange(bodies: readonly SolarBody[], date: number | null): Plan
     }
     planets.push({
       id,
-      orbit: 0.2 + 0.8 * (0.5 * even + 0.5 * true_),
+      orbit: 0.2 + 0.8 * (0.5 * even + 0.5 * squeezed),
       size: Math.min(20, good(size) ? size : 1) ** 0.42,
       days: Math.max(0.01, turn),
       start,
@@ -183,7 +184,8 @@ export function arrange(bodies: readonly SolarBody[], date: number | null): Plan
 
 /** Milliseconds, or `null` for a date that is none. */
 export function timeOf(date: Date | string | number | undefined): number | null {
-  if (date === undefined) return null
+  // A clock takes `null` for the first day of 1970, and throws on some others.
+  if (!(date instanceof Date || typeof date === 'string' || typeof date === 'number')) return null
   const time = new Date(date).getTime()
   return Number.isFinite(time) ? time : null
 }
