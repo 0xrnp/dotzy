@@ -95,7 +95,11 @@ outlines of the components away:
 @import "tailwindcss";
 ```
 
-Your utility classes then win over the look, and the look wins over the reset.
+The line only counts if that file is loaded before any style of Dotwork, because
+the first one to name a layer sets its place. Import it first, above the imports
+of `Dotwork`, of its components and of its style sheets: at the top of
+`main.tsx` in Vite, or of `app/layout.tsx` in Next.js. Your utility classes then
+win over the look, and the look wins over the reset.
 
 ## Theming
 

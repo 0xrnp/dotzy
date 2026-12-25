@@ -34,7 +34,8 @@ const PARTS = {
 
 const START = `Put <Dotwork> from components/dotwork/look/provider around the page, once: it gives the theme, and popups and messages need it.
 The look uses the font Recursive. Load it, or set --dw-font to a font of your own.
-With Tailwind 4, write \`@layer theme, base, dotwork, components, utilities;\` above \`@import "tailwindcss";\`, or Tailwind's reset takes the outlines away.`
+With Tailwind 4, write \`@layer theme, base, dotwork, components, utilities;\` above \`@import "tailwindcss";\`, or Tailwind's reset takes the outlines away.
+Import that CSS file first, above any import of Dotwork or its components: the line does nothing if their styles load before it.`
 
 /** Everything a file takes from elsewhere, as written. */
 export function importsOf(file, text) {
