@@ -156,7 +156,7 @@ export function ComponentPage({
   const { title, note, code, example, components, functions, types } = info
   return (
     <article className="www-page">
-      <h1 tabIndex={-1}>{title}</h1>
+      <h1>{title}</h1>
       <p className="www-note">{written(note)}</p>
       <PageTools path={path} />
       <div className="www-demo">

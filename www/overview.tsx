@@ -14,7 +14,7 @@ const rows = (of: typeof pages) =>
 export function ComponentsPage() {
   return (
     <div className="www-page">
-      <h1 tabIndex={-1}>Components</h1>
+      <h1>Components</h1>
       <p className="www-note">
         {count} pages, by what they are for. Each has a live example, its code and every prop.
       </p>
@@ -31,7 +31,7 @@ export function ComponentsPage() {
 export function GuidesPage() {
   return (
     <div className="www-page">
-      <h1 tabIndex={-1}>Guides</h1>
+      <h1>Guides</h1>
       <p className="www-note">Start here, then pick what you are building.</p>
       <List className="www-list" items={rows(guides)} renderLink={renderLink} />
     </div>

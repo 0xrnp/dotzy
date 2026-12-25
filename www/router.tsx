@@ -208,7 +208,11 @@ export function useRouter(first: View) {
     if (part) part.scrollIntoView()
     else scrollTo(0, y ?? 0)
     // Without a new document, nothing else tells a screen reader that the page is another one.
-    document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true })
+    const title = document.querySelector<HTMLElement>('main h1')
+    if (!title) return
+    // Only what can be focused takes the focus.
+    title.tabIndex = -1
+    title.focus({ preventScroll: true })
   }, [view])
 
   return { view, loading }
