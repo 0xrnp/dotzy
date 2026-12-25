@@ -1,0 +1,42 @@
+@layer dotzy {
+  /* A long word breaks, and a table and code scroll by themselves. */
+  .dz-markdown {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+  /* Boxes and drawings, which `Prose` leaves to whoever puts them there. */
+  .dz-markdown :where(.dz-snippet, .dz-callout, .dz-equation) {
+    margin-block: 1.5em;
+  }
+  .dz-markdown :where(li, blockquote, .dz-callout-body) > :where(:last-child) {
+    margin-bottom: 0;
+  }
+  .dz-markdown > :where(:first-child) {
+    margin-top: 0;
+  }
+  .dz-markdown > :where(:last-child) {
+    margin-bottom: 0;
+  }
+  .dz-markdown-html {
+    white-space: pre-wrap;
+  }
+  .dz-markdown-task {
+    display: flex;
+    gap: 8px;
+    /* The box stands where other lists have their sign. */
+    margin-inline-start: -24px;
+    list-style: none;
+  }
+  .dz-markdown-tick {
+    margin-top: calc((1lh - 18px) / 2);
+  }
+  .dz-markdown-task-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .dz-markdown-wait {
+    width: min(180px, 40%);
+    height: 20px;
+    margin-block: 1em;
+  }
+}

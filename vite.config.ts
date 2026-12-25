@@ -20,7 +20,15 @@ export const ON_A_SERVER = [
   'heading/text',
   'highlight/highlight',
   'look/theme',
+  'markdown/address',
+  'markdown/draw',
+  'markdown/markdown',
+  'markdown/math',
+  'markdown/parse',
+  'markdown/pending',
+  'markdown/sheet',
   'mdx/mdx',
+  'sources/address',
   'theme-picker/saved-theme-script',
 ]
 
@@ -128,7 +136,13 @@ export default defineConfig({
       cssFileName: 'styles',
     },
     rolldownOptions: {
-      external: [/^react($|\/)/, /^react-dom($|\/)/, /^@base-ui\//, /^@daypicker\//],
+      external: [
+        /^react($|\/)/,
+        /^react-dom($|\/)/,
+        /^@base-ui\//,
+        /^@daypicker\//,
+        /^(mdast-util|micromark-extension)-/,
+      ],
       // One file for each of ours, so that an app leaves out what it does not use.
       output: {
         banner: ({ fileName }) => {
