@@ -1,6 +1,6 @@
 import { type Cells, NOTHING, parse } from './picture'
 
-export type SparkName = 'heart' | 'z' | 'drop' | 'spark' | 'dirt' | 'note'
+export type SparkName = 'heart' | 'z' | 'drop' | 'spark' | 'dirt' | 'crumbs' | 'note'
 
 interface Drawing {
   cells: Cells
@@ -55,9 +55,16 @@ const DRAWINGS: Readonly<Record<SparkName, Drawing>> = {
   dirt: {
     cells: parse('#'),
     plain: true,
-    seconds: 0.55,
-    count: 4,
-    path: (t, turn) => [-(4 + turn * 7) * t, -(9 + turn * 9) * t + (15 + turn * 5) * t * t],
+    seconds: 0.6,
+    count: 5,
+    path: (t, turn) => [-(2 + turn * 8) * t, -(26 + ((turn * 4) % 3) * 6) * t * (1 - t)],
+  },
+  crumbs: {
+    cells: parse('#'),
+    plain: true,
+    seconds: 0.4,
+    count: 3,
+    path: (t, turn) => [(turn * 8 - 2) * t, -(12 + turn * 6) * t * (1 - t)],
   },
   note: {
     cells: parse(`
