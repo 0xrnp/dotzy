@@ -37,7 +37,10 @@ export interface BurstProps extends Omit<ComponentPropsWithoutRef<'span'>, 'colo
   when: boolean
 }
 
-/** Sends out a ring of dots around its children when something succeeded. */
+/**
+ * Sends out a ring of dots around its children when something succeeded. For a big moment there is
+ * `useFireworks`, which plays over the whole page.
+ */
 export function Burst({ when, color, className, children, ...rest }: BurstProps) {
   const [ref, burst] = useBurst<HTMLSpanElement>({ color })
   const before = useRef(when)
