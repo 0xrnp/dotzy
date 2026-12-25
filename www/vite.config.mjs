@@ -7,5 +7,21 @@ export default defineConfig({
   root: import.meta.dirname,
   plugins: [docs(), react()],
   server: { fs: { allow: [resolve(import.meta.dirname, '..')] } },
-  build: { outDir: 'dist', emptyOutDir: true, manifest: true },
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    manifest: true,
+    rolldownOptions: {
+      output: {
+        // Without these a page would ask for a hundred small files.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules\/(\.pnpm\/)?(react|react-dom|scheduler)[@/]/ },
+            { name: 'shared', test: /node_modules|\/src\//, minShareCount: 12 },
+            { name: 'often', test: /node_modules|\/src\//, minShareCount: 4 },
+          ],
+        },
+      },
+    },
+  },
 })
