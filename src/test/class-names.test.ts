@@ -18,7 +18,8 @@ const folders = readdirSync('src', { withFileTypes: true })
     const classes = new Set(code.match(NAMES))
     // The names a rule begins with. Inside a component's own box it may change a shared one.
     const styled = new Set(Array.from(styles.matchAll(FIRST), ([, first]) => first))
-    return { name, code, classes, styled, uses: (other: string) => code.includes(`'../${other}`) }
+    const used = new Set(Array.from(code.matchAll(/'\.\.\/([\w-]+)/g), ([, folder]) => folder))
+    return { name, classes, styled, uses: (other: string) => used.has(other) }
   })
 
 /** Shared by all, from `src/look/tokens.css`. */
