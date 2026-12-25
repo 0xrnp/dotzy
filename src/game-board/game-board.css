@@ -1,0 +1,215 @@
+@layer dotwork {
+  .dw-game {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+  }
+  /* As wide as the board, and never narrower than its controls need. */
+  .dw-game-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    width: var(--dw-game-width);
+    min-width: min(200px, 100%);
+    max-width: 100%;
+  }
+  .dw-game-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+    align-items: baseline;
+    min-height: 1.55em;
+    color: var(--dw-quiet);
+    font-variant-numeric: tabular-nums;
+  }
+  .dw-game-line b {
+    color: var(--dw-ink);
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-game-state {
+    margin-inline-start: auto;
+    color: var(--dw-ink);
+  }
+  .dw-game-score {
+    display: inline-block;
+    animation: dw-game-score var(--dw-move-spring);
+  }
+  @keyframes dw-game-score {
+    from {
+      scale: 1.7;
+      color: var(--dw-accent);
+    }
+  }
+  .dw-game-field {
+    position: relative;
+    justify-self: center;
+    width: max-content;
+    max-width: 100%;
+    overflow: hidden;
+    /* A board reads from the left, in every language. */
+    direction: ltr;
+    border: 1px solid var(--dw-ink);
+    border-radius: var(--dw-radius);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+  .dw-game-field:focus-visible {
+    overflow: visible;
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 3px;
+  }
+  /* A swipe steers only while the game runs. Before and after, it scrolls the page. */
+  .dw-game[data-running] .dw-game-field,
+  .dw-game-field[data-draws] {
+    touch-action: none;
+  }
+  .dw-game-field[data-draws] {
+    cursor: crosshair;
+  }
+  .dw-game-field[data-open] {
+    border-style: dashed;
+    border-color: var(--dw-faint);
+  }
+  /* Without scripts there is no canvas to draw on, and the grid is still there. */
+  .dw-game-field[style] {
+    background:
+      radial-gradient(
+        circle closest-side,
+        color-mix(in srgb, var(--dw-ink) 24%, transparent) 20%,
+        transparent 32%
+      )
+      0 0 / var(--dw-game-dot, 20px) var(--dw-game-dot, 20px);
+  }
+  .dw-game-dots,
+  .dw-game-dots > canvas {
+    display: block;
+  }
+  .dw-game-cursor {
+    position: absolute;
+    border: 1px solid var(--dw-ink);
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      left var(--dw-move-snap),
+      top var(--dw-move-snap);
+  }
+  .dw-game-field:focus-visible > .dw-game-cursor {
+    visibility: visible;
+  }
+  .dw-game-wire.dw-wire {
+    height: 18px;
+  }
+  .dw-game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    align-items: flex-start;
+  }
+  .dw-game-start {
+    min-width: 8.5em;
+  }
+  .dw-game-start[data-variant="quiet"] {
+    justify-items: start;
+  }
+  .dw-game-note,
+  .dw-game-hint {
+    margin: 0;
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+  }
+  .dw-game-hint[data-for="touch"] {
+    display: none;
+  }
+  .dw-game-pad {
+    display: none;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: end;
+    direction: ltr;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .dw-game-pad[data-always] {
+    display: flex;
+  }
+  @media (pointer: coarse) {
+    .dw-game-pad {
+      display: flex;
+    }
+    .dw-game-hint[data-for="keys"] {
+      display: none;
+    }
+    .dw-game-hint[data-for="touch"] {
+      display: block;
+    }
+  }
+  .dw-game-arrows {
+    display: grid;
+    grid-template-areas: ". up ." "left down right";
+    grid-template-columns: repeat(3, minmax(52px, 68px));
+    grid-auto-rows: 52px;
+    gap: 6px;
+  }
+  .dw-game-key {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid var(--dw-edge);
+    border-radius: var(--dw-radius);
+    background: none;
+    color: var(--dw-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+    touch-action: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dw-game-key[data-key="up"] {
+    grid-area: up;
+  }
+  .dw-game-key[data-key="left"] {
+    grid-area: left;
+  }
+  .dw-game-key[data-key="down"] {
+    grid-area: down;
+  }
+  .dw-game-key[data-key="right"] {
+    grid-area: right;
+  }
+  .dw-game-key[data-key="action"] {
+    flex: 1;
+    max-width: 120px;
+    min-height: 68px;
+    margin-inline-start: auto;
+  }
+  /* It fills with dots at once, and they drain away after. */
+  .dw-game-key::before {
+    position: absolute;
+    inset: 3px;
+    background: var(--dw-accent);
+    mask: var(--dw-fill);
+    content: "";
+    opacity: 0;
+    transition: opacity var(--dw-move-burst);
+  }
+  .dw-game-key:active::before {
+    opacity: 0.55;
+    transition-duration: 0s;
+  }
+  .dw-game-key:active {
+    border-color: var(--dw-ink);
+  }
+  .dw-game-key:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 2px;
+  }
+  .dw-game-key > * {
+    position: relative;
+  }
+}
