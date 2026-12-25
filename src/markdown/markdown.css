@@ -17,6 +17,10 @@
   .dz-markdown > :where(:last-child) {
     margin-bottom: 0;
   }
+  /* Each quote is larger than the text around it, so one in another would grow and grow. */
+  .dz-markdown .dz-quote .dz-quote > blockquote {
+    font-size: 1em;
+  }
   .dz-markdown-html {
     white-space: pre-wrap;
   }

@@ -42,7 +42,7 @@ export interface Block {
   open: boolean
   /** A list whose next items are the next block, so that one more item is all there is to read. */
   goesOn: boolean
-  /** Ids of its headings, with `idPrefix`. */
+  /** Ids of its headings, for those that do not find one themselves. */
   ids?: ReadonlyMap<MarkdownNode, string> | undefined
 }
 
@@ -325,8 +325,7 @@ export class Reader {
             sameTargets(other.targets, block.targets),
         ) ?? block,
     )
-    let blocks = [...settle(finished, news), ...kept]
-    if (options.idPrefix !== undefined) blocks = withIds(blocks, options.idPrefix)
+    const blocks = withIds([...settle(finished, news), ...kept], options.idPrefix)
     this.#known = seen
     this.#finished = blocks.slice(0, finished.length)
     this.#result = { blocks, notes: notesOf(blocks) }
@@ -434,18 +433,25 @@ function withoutLastAddress(node: MarkdownNode) {
   leaf.children = [...leaf.children.slice(0, -1), words]
 }
 
-function withIds(blocks: readonly Block[], prefix: string): Block[] {
+/** `Heading` looks through the page for each id that is taken, so it does not get a hundred of one. */
+const SAME_WORDS = 20
+
+/** With a prefix every heading gets its id here. Without one `Heading` finds it, on the whole page. */
+function withIds(blocks: readonly Block[], prefix: string | undefined): readonly Block[] {
   const taken = new Set<string>()
+  const counts = new Map<string, number>()
   return blocks.map((block) => {
     if (block.headings.size === 0) return block
     const ids = new Map<MarkdownNode, string>()
     for (const [heading, slug] of block.headings) {
-      let id = `${prefix}${slug}`
-      for (let n = 2; taken.has(id); n++) id = `${prefix}${slug}-${n}`
-      taken.add(id)
-      ids.set(heading, id)
+      let n = (counts.get(slug) ?? 0) + 1
+      const idOf = () => `${prefix ?? ''}${slug}${n > 1 ? `-${n}` : ''}`
+      while (taken.has(idOf())) n += 1
+      counts.set(slug, n)
+      taken.add(idOf())
+      if (prefix !== undefined || n > SAME_WORDS) ids.set(heading, idOf())
     }
-    const same = block.ids && [...ids].every(([heading, id]) => block.ids?.get(heading) === id)
+    const same = [...ids].every(([heading, id]) => block.ids?.get(heading) === id)
     return same ? block : { ...block, ids }
   })
 }

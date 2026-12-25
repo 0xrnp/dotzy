@@ -71,7 +71,7 @@ interface Scene {
 }
 
 /** Deeper than anyone reads. What is in there is shown as it was written. */
-const DEEPEST = 60
+const DEEPEST = 30
 
 const ALERTS = {
   note: 'idle',

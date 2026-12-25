@@ -332,7 +332,7 @@ describe('while it streams', () => {
   })
 
   it('keeps the element and the focus in what is finished', () => {
-    const start = '- a\n\n  ```ts\n  b\n  ```\n- [c](/d)\n'
+    const start = '- [c](/d)\n- a\n\n  ```ts\n  b\n  ```\n'
     const { container, rerender } = render(<Markdown streaming>{start}</Markdown>)
     const copy = screen.getByRole('button', { name: 'Copy' })
     copy.focus()

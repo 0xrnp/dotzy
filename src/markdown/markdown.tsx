@@ -48,7 +48,7 @@ export interface MarkdownProps
 
 /**
  * Markdown, drawn with the components of this library. It trusts nothing in the text. Without
- * `streaming` it holds no state, so on a server it is drawn there and sends no parser to the browser.
+ * `streaming` it holds no state, so it can be drawn by a server alone.
  */
 export function Markdown({ streaming, ...props }: MarkdownProps) {
   return streaming === undefined ? (
