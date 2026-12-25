@@ -39,13 +39,14 @@
   }
   /*
    * Red and yellow already mean damage and strain. The other colours only say "look here", so they
-   * are the ink itself against text that is a little fainter. Set --dw-ansi-green and its like to
-   * have more of them.
+   * are the ink itself against text that is a little fainter. That text is mixed from two text
+   * colours, so it can be read in every theme. Set --dw-ansi-green and its like to have more of
+   * them.
    */
   .dw-terminal-lines {
     margin: 0;
     padding: 6px 8px 6px 0;
-    color: color-mix(in oklab, var(--dw-ink) 76%, var(--dw-ground));
+    color: color-mix(in oklab, var(--dw-ink) 35%, var(--dw-quiet));
     font-family: var(--dw-font-code);
     font-size: 0.8125em;
     font-variation-settings:

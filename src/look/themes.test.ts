@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { globSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { themeNames } from './theme'
 
@@ -36,30 +36,70 @@ function colors(theme: string, side: 'light' | 'dark') {
   )
 }
 
+const sides = themeNames.flatMap((name) => [[name, 'light'] as const, [name, 'dark'] as const])
+/** How much of the first colour a `color-mix` in a style sheet takes. */
+const share = (file: string, found: RegExp) =>
+  Number(found.exec(readFileSync(file, 'utf8'))?.[1]) / 100
+
 describe('themes', () => {
-  it.each(themeNames.flatMap((name) => [[name, 'light'] as const, [name, 'dark'] as const]))(
-    '%s %s has every colour, and its text can be read',
-    (name, side) => {
-      const palette = colors(name, side)
-      expect(palette.size).toBe(16)
-      for (const [key, color] of palette) {
-        if (['ground', 'raised', 'line', 'faint'].includes(key)) continue
-        const surface = (name: string) => palette.get(name) ?? ''
-        const under = new Map([
-          ['the page', surface('ground')],
-          ['what floats', surface('raised')],
-        ])
-        if (key === 'ink') under.set('what is hovered', surface('line'))
-        if (code.includes(key)) {
-          under.set(
-            'an added line',
-            mix(surface('good'), surface('ground'), Number(added?.[1]) / 100),
-          )
-        }
-        for (const [name, behind] of under) {
-          expect(contrast(color, behind), `${key} on ${name}`).toBeGreaterThanOrEqual(4.5)
-        }
+  it.each(sides)('%s %s has every colour, and its text can be read', (name, side) => {
+    const palette = colors(name, side)
+    expect(palette.size).toBe(16)
+    for (const [key, color] of palette) {
+      if (['ground', 'raised', 'line', 'faint'].includes(key)) continue
+      const surface = (name: string) => palette.get(name) ?? ''
+      const under = new Map([
+        ['the page', surface('ground')],
+        ['what floats', surface('raised')],
+      ])
+      if (key === 'ink') under.set('what is hovered', surface('line'))
+      if (code.includes(key)) {
+        under.set(
+          'an added line',
+          mix(surface('good'), surface('ground'), Number(added?.[1]) / 100),
+        )
       }
-    },
-  )
+      for (const [name, behind] of under) {
+        expect(contrast(color, behind), `${key} on ${name}`).toBeGreaterThanOrEqual(4.5)
+      }
+    }
+  })
+
+  it.each(sides)('%s %s can be read on its fills and in a terminal', (name, side) => {
+    const palette = colors(name, side)
+    const color = (key: string) => palette.get(key) ?? ''
+    // What is chosen or highlighted writes in the page's own colour.
+    for (const fill of ['accent', 'hot', 'strain']) {
+      expect(contrast(color('ground'), color(fill)), `ground on ${fill}`).toBeGreaterThanOrEqual(
+        4.5,
+      )
+    }
+    // The terminal mixes in oklab. Between two colours that pass, every mix passes.
+    for (const end of ['ink', 'quiet']) {
+      expect(contrast(color(end), color('raised')), end).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it.each(sides)('%s %s shows its focus and the edge of an empty box', (name, side) => {
+    const palette = colors(name, side)
+    const color = (key: string) => palette.get(key) ?? ''
+    const quiet = share(
+      'src/one-time-code/one-time-code.css',
+      /solid color-mix\(in srgb, var\(--dw-quiet\) (\d+)%/,
+    )
+    const edge = mix(color('quiet'), color('ground'), quiet)
+    for (const behind of ['ground', 'raised']) {
+      expect(contrast(color('accent'), color(behind)), `focus on ${behind}`).toBeGreaterThanOrEqual(
+        3,
+      )
+      expect(contrast(edge, color(behind)), `edge on ${behind}`).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it('writes no placeholder in the colour of what is disabled', () => {
+    const faint = globSync('src/*/*.css').filter((file) =>
+      /::placeholder[^{}]*\{[^}]*--dw-faint/.test(readFileSync(file, 'utf8')),
+    )
+    expect(faint).toEqual([])
+  })
 })
