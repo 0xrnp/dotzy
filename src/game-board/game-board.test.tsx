@@ -449,6 +449,47 @@ describe('GameBoard', () => {
     expect(onRunningChange).not.toHaveBeenCalled()
   })
 
+  it('waits with the dot of a finger until it lifts or goes sideways', () => {
+    vi.spyOn(GameStage.prototype, 'cellAt').mockImplementation((x, y) => ({
+      column: Math.floor(x / 20),
+      row: Math.floor(y / 20),
+    }))
+    const onPointer = vi.fn()
+    const { board } = setup({ onPointer })
+    const drawn = () => onPointer.mock.calls.map(([at, first]) => [at.column, at.row, first])
+
+    // Up or down scrolls the page. Also where there is nothing to scroll, nothing is drawn.
+    point(board(), 'pointerDown', 10, 100)
+    point(board(), 'pointerMove', 14, 60)
+    point(board(), 'pointerMove', 90, 60)
+    point(board(), 'pointerUp', 90, 60)
+    point(board(), 'pointerDown', 10, 100)
+    point(board(), 'pointerCancel', 10, 100)
+    expect(drawn()).toEqual([])
+
+    point(board(), 'pointerDown', 10, 10)
+    point(board(), 'pointerMove', 14, 8)
+    expect(drawn()).toEqual([])
+    point(board(), 'pointerUp', 14, 8)
+    expect(drawn()).toEqual([[0, 0, true]])
+
+    onPointer.mockClear()
+    point(board(), 'pointerDown', 10, 10)
+    point(board(), 'pointerMove', 25, 12)
+    point(board(), 'pointerMove', 30, 50)
+    point(board(), 'pointerUp', 30, 50)
+    expect(drawn()).toEqual([
+      [0, 0, true],
+      [1, 0, false],
+      [1, 1, false],
+      [1, 2, false],
+    ])
+
+    onPointer.mockClear()
+    point(board(), 'pointerDown', 10, 10, { pointerType: 'pen' })
+    expect(drawn()).toEqual([[0, 0, true]])
+  })
+
   it('steers with large buttons, at the press and from a keyboard', async () => {
     const { pressed } = setup({ actionLabel: 'Jump', defaultRunning: true })
     fireEvent.pointerDown(screen.getByRole('button', { name: 'Up' }), { button: 0 })

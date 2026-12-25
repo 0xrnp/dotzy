@@ -83,6 +83,7 @@ export interface GameBoardProps
   onRestart?: (() => void) | undefined
   /**
    * Called for every dot a press or a drag passes, `first` at the press. Swipes then steer nothing.
+   * Up and down scroll the page, so a finger's first dot waits until it lifts or goes sideways.
    */
   onPointer?: ((at: GamePointer, first: boolean) => void) | undefined
   /** Called for every key at once, also while it rests. Return `true` to keep the key from the game. */
@@ -170,6 +171,8 @@ const ARROWS: Record<(typeof DIRECTIONS)[number], IconName> = {
 }
 /** Pixels a finger moves before it is a swipe. */
 const SWIPE = 22
+/** Pixels a finger wobbles in a tap, on a board that draws. */
+const SLOP = 10
 /** Seconds before the first step after a start, to get ready. */
 const READY = 0.25
 /** Milliseconds after the end in which a press does not start again, as it was meant for the game. */
@@ -190,8 +193,8 @@ interface Play {
   pressed: GameKey[]
   held: Set<GameKey>
   pointer: GamePointer | null
-  /** Where the swipe began, and whether it has steered. */
-  swipe: { x: number; y: number; done: boolean } | null
+  /** Where the swipe began, whether it has steered, and a finger's dot that is not drawn yet. */
+  swipe: { x: number; y: number; done: boolean; wait: GamePointer | null } | null
 }
 
 const rateOf = (rate: number) => (rate > 0 ? Math.min(60, Math.max(0.5, rate)) : 8)
@@ -563,9 +566,12 @@ export function GameBoard({
     if (event.button !== 0 || !event.isPrimary) return
     event.currentTarget.setPointerCapture?.(event.pointerId)
     const state = play.current
-    state.swipe = { x: event.clientX, y: event.clientY, done: false }
+    state.swipe = { x: event.clientX, y: event.clientY, done: false, wait: null }
     state.pointer = point(event, true)
-    if (state.pointer && onPointer) onPointer(state.pointer, true)
+    if (!state.pointer || !onPointer) return
+    // A finger may be on its way to scroll the page.
+    if (event.pointerType === 'touch') state.swipe.wait = state.pointer
+    else onPointer(state.pointer, true)
   }
 
   const pointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -575,27 +581,44 @@ export function GameBoard({
     const at = point(event, swipe !== null)
     state.pointer = at
     if (!swipe) return
+    const [x, y] = [event.clientX - swipe.x, event.clientY - swipe.y]
+    const far = Math.max(Math.abs(x), Math.abs(y))
     if (onPointer) {
+      const { wait } = swipe
+      if (wait) {
+        if (far < SLOP) return
+        // Up and down are for the page, also where it has nothing to scroll.
+        if (Math.abs(y) >= Math.abs(x)) {
+          state.swipe = null
+          state.pointer = null
+          return
+        }
+        swipe.wait = null
+        onPointer(wait, true)
+      }
       if (!at) return
-      const passed = before ? cellsTo(before, at) : [at]
+      const from = wait ?? before
+      const passed = from ? cellsTo(from, at) : [at]
       for (const cell of passed) onPointer({ ...cell, down: true }, false)
       return
     }
-    const [x, y] = [event.clientX - swipe.x, event.clientY - swipe.y]
-    if (Math.max(Math.abs(x), Math.abs(y)) < SWIPE) return
+    if (far < SWIPE) return
     // From here on, so that one finger can turn again without being lifted.
-    state.swipe = { x: event.clientX, y: event.clientY, done: true }
+    state.swipe = { x: event.clientX, y: event.clientY, done: true, wait: null }
     // Over a board that does not run, a finger is on its way to scroll the page.
     if (event.pointerType === 'touch' && !latest.current.running) return
     press(Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : y > 0 ? 'down' : 'up')
   }
 
   const pointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    if (!event.isPrimary) return
     const state = play.current
     const { swipe } = state
     state.swipe = null
     if (state.pointer) state.pointer = { ...state.pointer, down: false }
-    if (!swipe || swipe.done || onPointer || !event.isPrimary) return
+    // A tap: the dot that waited is drawn now.
+    if (swipe?.wait) onPointer?.(swipe.wait, true)
+    if (!swipe || swipe.done || onPointer) return
     if (state.pointer) {
       stage.current?.ripple(state.pointer.column, state.pointer.row)
       stage.current?.show(0.12)

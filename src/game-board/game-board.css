@@ -63,12 +63,15 @@
     outline-offset: 3px;
   }
   /* A swipe steers only while the game runs. Before and after, it scrolls the page. */
-  .dw-game[data-running] .dw-game-field,
-  .dw-game-field[data-draws] {
-    touch-action: none;
-  }
   .dw-game-field[data-draws] {
     cursor: crosshair;
+  }
+  .dw-game[data-running] .dw-game-field {
+    touch-action: none;
+  }
+  /* On a board that draws, up and down scroll the page, also while it runs. */
+  .dw-game .dw-game-field[data-draws] {
+    touch-action: pan-y;
   }
   .dw-game-field[data-open] {
     border-style: dashed;
