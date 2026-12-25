@@ -106,6 +106,8 @@ export function VoiceInput({
   const wire = useRef<VoiceWire | null>(null)
   const heard = useRef<() => number>(() => 0)
   const task = useRef<AbortController | null>(null)
+  /** A start that the page went on from, before it was answered. */
+  const passed = useRef<AbortController | null>(null)
   const now = useRef({ motion, level })
   now.current = { motion, level }
 
@@ -119,7 +121,9 @@ export function VoiceInput({
 
   // The page has moved on from here, so what went wrong before is old.
   useEffect(() => {
-    if (given !== 'idle') setOwn(null)
+    if (given === 'idle') return
+    setOwn(null)
+    passed.current = task.current
   }, [given])
 
   useLayoutEffect(() => {
@@ -142,7 +146,6 @@ export function VoiceInput({
   useEffect(() => wire.current?.refresh(revision), [revision])
   useEffect(() => wire.current?.show(state, lit && !disabled, color), [state, lit, disabled, color])
 
-  const measured = level !== undefined || Boolean(stream)
   const unmeasured = level === undefined
   const [silent, setSilent] = useState(false)
   useEffect(() => {
@@ -156,7 +159,8 @@ export function VoiceInput({
       return loud
     }
     const timer = setInterval(() => {
-      if (!measured) return
+      // Silence is only news from something that can hear.
+      if (unmeasured && !meter?.isAwake()) return
       // It may be out of sight, where nobody draws and so nobody asks.
       heard.current()
       if (quiet < 0) {
@@ -170,9 +174,10 @@ export function VoiceInput({
       meter?.stop()
       setSilent(false)
     }
-  }, [listening, stream, unmeasured, measured])
+  }, [listening, stream, unmeasured])
 
   const start = async () => {
+    task.current?.abort()
     const mine = new AbortController()
     task.current = mine
     setOwn(null)
@@ -199,7 +204,7 @@ export function VoiceInput({
       task.current = null
       setOwn(null)
       onStop?.()
-    } else if (!task.current) void start()
+    } else if (!task.current || task.current === passed.current) void start()
   }
 
   const label = listening ? words.stop : state === 'asking' ? words.cancel : words.start

@@ -10,15 +10,23 @@ export function loudness(wave: Float32Array): number {
   return decibels > QUIET ? Math.min(1, (decibels - QUIET) / (LOUD - QUIET)) : 0
 }
 
+export interface Listener {
+  level: () => number
+  /** Whether it measures. A browser may keep it asleep, and then every level is 0. */
+  isAwake: () => boolean
+  stop: () => void
+}
+
 /**
  * Measures how loud a stream is. It keeps nothing, plays nothing, and leaves the stream open, which
  * is the page's to stop.
  */
-export function listen(stream: MediaStream): { level: () => number; stop: () => void } | null {
+export function listen(stream: MediaStream): Listener | null {
   let context: AudioContext | undefined
   const stop = () => void context?.close().catch(() => {})
   try {
-    context = new AudioContext()
+    const running = new AudioContext()
+    context = running
     const meter = context.createAnalyser()
     meter.fftSize = 1024
     // Throws for a stream without sound.
@@ -31,6 +39,7 @@ export function listen(stream: MediaStream): { level: () => number; stop: () => 
         meter.getFloatTimeDomainData(wave)
         return loudness(wave)
       },
+      isAwake: () => running.state === 'running',
       stop,
     }
   } catch {

@@ -219,4 +219,73 @@ describe('VoiceInput', () => {
     expect(loudness(wave(0.03))).toBeGreaterThan(0.3)
     expect(loudness(wave(1))).toBe(1)
   })
+
+  it.each([
+    ['asleep', 'suspended', /^Listening/],
+    ['awake', 'running', /^Nothing heard yet/],
+  ])('says that a stream is silent only if it can tell: %s', async (_, state, words) => {
+    vi.useFakeTimers()
+    // As a browser measures a stream. The state says whether it does.
+    vi.stubGlobal(
+      'AudioContext',
+      class {
+        state = state
+        createAnalyser = () => ({ fftSize: 0, getFloatTimeDomainData: () => {} })
+        createMediaStreamSource = () => ({ connect: () => {} })
+        resume = async () => {}
+        close = async () => {}
+      },
+    )
+    render(<VoiceInput state="listening" stream={{} as MediaStream} />)
+    await pass(8)
+    expect(said()).toMatch(words)
+  })
+
+  it('says nothing about silence when the stream cannot be measured', async () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('AudioContext', undefined)
+    render(<VoiceInput state="listening" stream={{} as MediaStream} />)
+    await pass(8)
+    expect(said()).toBe('Listening')
+  })
+
+  it('starts again after the page went on without an answer to the first start', async () => {
+    const signals: AbortSignal[] = []
+    const onStart = vi.fn((task: { signal: AbortSignal }) => {
+      signals.push(task.signal)
+      return new Promise(() => {})
+    })
+    const { rerender, unmount } = render(<VoiceInput onStart={onStart} />)
+    await userEvent.click(button())
+    rerender(<VoiceInput onStart={onStart} state="listening" />)
+    expect(signals[0]?.aborted).toBe(false)
+    rerender(<VoiceInput onStart={onStart} />)
+    await userEvent.click(button())
+    expect(onStart).toHaveBeenCalledTimes(2)
+    expect(button().textContent).toBe('Cancel')
+    expect(signals.map(({ aborted }) => aborted)).toEqual([true, false])
+    unmount()
+    expect(signals[1]?.aborted).toBe(true)
+  })
+
+  it('takes no answer and no error of a start that was cancelled', async () => {
+    const answers: { settle: () => void; fail: (error: Error) => void }[] = []
+    const onStartError = vi.fn()
+    const onStart = () =>
+      new Promise<void>((settle, fail) => {
+        answers.push({ settle, fail })
+      })
+    render(<VoiceInput onStart={onStart} onStartError={onStartError} />)
+    await userEvent.click(button())
+    await userEvent.click(button())
+    await act(async () => answers[0]?.fail(new Error('aborted')))
+    expect([button().textContent, said()]).toEqual(['Speak', ''])
+    expect(onStartError).not.toHaveBeenCalled()
+    await userEvent.click(button())
+    await userEvent.click(button())
+    await userEvent.click(button())
+    // The second one answers while the third one asks.
+    await act(async () => answers[1]?.settle())
+    expect(button().textContent).toBe('Cancel')
+  })
 })
