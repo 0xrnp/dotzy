@@ -146,7 +146,7 @@ export function Sources({
                 const title = readable(source.title || words.untitled)
                 const site = placeOf(href, readable(source.site ?? ''))
                 // Without scripts the places are not counted, and nothing opens the list.
-                const places = live ? (list.uses[source.id] ?? []) : []
+                const places = live ? (list.uses.get(source.id) ?? []) : []
                 return (
                   <li
                     // Not its id, which a page may have forgotten. A number has only one source.
@@ -237,7 +237,7 @@ export function SourceMark({ id, className, ...rest }: SourceMarkProps) {
   }
 
   const { list, reveal } = shared
-  const place = Math.max(0, list.uses[id]?.indexOf(key) ?? 0)
+  const place = Math.max(0, list.uses.get(id)?.indexOf(key) ?? 0)
   const title = readable(source.title || words.untitled)
   const site = placeOf(webLink(source.url), readable(source.site ?? ''))
   const onClick = (event: MouseEvent) => {

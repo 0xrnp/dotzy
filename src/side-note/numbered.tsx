@@ -16,18 +16,23 @@ import { useLive } from '../look/use-live'
 export interface Numbered<Item extends { id: string }> {
   items: readonly Item[]
   /** The places in the text that point at each item, in the order they appeared. */
-  uses: Readonly<Record<string, readonly string[]>>
+  uses: ReadonlyMap<string, readonly string[]>
   prefix: string
   register: (id: string, key: string) => () => void
 }
 
 export function useNumbered<Item extends { id: string }>(items: readonly Item[]): Numbered<Item> {
   const prefix = useId()
-  const [uses, setUses] = useState<Record<string, string[]>>({})
+  const [uses, setUses] = useState<ReadonlyMap<string, readonly string[]>>(new Map())
   const register = useCallback((id: string, key: string) => {
-    setUses((all) => ({ ...all, [id]: [...(all[id] ?? []), key] }))
+    setUses((all) => new Map(all).set(id, [...(all.get(id) ?? []), key]))
     return () =>
-      setUses((all) => ({ ...all, [id]: (all[id] ?? []).filter((each) => each !== key) }))
+      setUses((all) =>
+        new Map(all).set(
+          id,
+          (all.get(id) ?? []).filter((each) => each !== key),
+        ),
+      )
   }, [])
   return useMemo(() => ({ items, uses, prefix, register }), [items, uses, prefix, register])
 }
@@ -54,7 +59,7 @@ export function useMarkOf<Item extends { id: string }>(
   return {
     item,
     number: index + 1,
-    anchor: anchorId(list.prefix, id, Math.max(0, list.uses[id]?.indexOf(key) ?? 0)),
+    anchor: anchorId(list.prefix, id, Math.max(0, list.uses.get(id)?.indexOf(key) ?? 0)),
     target: itemId(list.prefix, id),
   }
 }
@@ -86,7 +91,7 @@ export function NumberedList<Item extends { id: string }>({
       <ol>
         {list.items.map((item, i) => {
           // Without scripts the places are not counted, and the first one is certain.
-          const places = live ? (list.uses[item.id] ?? []) : ['first']
+          const places = live ? (list.uses.get(item.id) ?? []) : ['first']
           return (
             <li key={item.id} id={itemId(list.prefix, item.id)} tabIndex={-1}>
               {render(item)}{' '}
