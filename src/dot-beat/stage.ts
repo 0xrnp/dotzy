@@ -4,7 +4,7 @@ import { type Palette, readPalette } from '../engine/palette'
 import type { Motion, Tone } from '../engine/wire'
 import { Bars } from './bars'
 import { Brush } from './brush'
-import { type Beat, type Ear, fade, quiet, type Sound } from './ear'
+import { type Beat, type Ear, fade, quiet, type Sound, strike } from './ear'
 import { Rings } from './rings'
 import { Sky } from './sky'
 import type { View } from './view'
@@ -96,9 +96,7 @@ export class BeatStage {
     const now = performance.now()
     if (!this.#lively || now - this.#poked < 334) return
     this.#poked = now
-    this.#sound.beat = Math.max(0.8, this.#sound.beat)
-    this.#sound.flash = this.#sound.beat
-    this.#sound.beats++
+    strike(this.#sound, 0.8)
     this.wake()
   }
 

@@ -31,6 +31,10 @@ export interface Sound {
   flash: number
   /** Is another number after every beat. */
   beats: number
+  /** The same for the flashes, for a light that runs through the picture. */
+  flashes: number
+  /** Seconds since the last of them. */
+  dark: number
 }
 
 export const quiet = (): Sound => ({
@@ -41,7 +45,19 @@ export const quiet = (): Sound => ({
   beat: 0,
   flash: 0,
   beats: 0,
+  flashes: 0,
+  dark: Number.POSITIVE_INFINITY,
 })
+
+/** A beat begins, and a flash with it if the last one is long enough ago. */
+export function strike(sound: Sound, strength: number): void {
+  sound.beat = Math.max(sound.beat, strength)
+  sound.beats++
+  if (sound.dark * FLASHES <= 1) return
+  sound.flash = strength
+  sound.flashes++
+  sound.dark = 0
+}
 
 /** What stays of a sound when its source is gone, so that nothing stops in the air. */
 export function fade(sound: Sound, dt: number): void {
@@ -54,6 +70,7 @@ export function fade(sound: Sound, dt: number): void {
   sound.level = less(sound.level)
   sound.beat = less(sound.beat)
   sound.flash = less(sound.flash)
+  sound.dark += dt
 }
 
 export interface Beat {
@@ -72,7 +89,6 @@ export class Ear {
   readonly #spectrum: Float32Array<ArrayBuffer>
   readonly #finder = new BeatFinder()
   #loudest = LEAST
-  #flashed = Number.NEGATIVE_INFINITY
 
   constructor(node: AudioNode) {
     this.#node = node
@@ -116,6 +132,7 @@ export class Ear {
     const strength = this.#finder.hear(this.#spectrum, width, time)
     sound.beat *= Math.exp(-dt * 6.5)
     sound.flash *= Math.exp(-dt * 5)
+    sound.dark += dt
     const decibels = 20 * Math.log10(volume)
     const level = volume > 0 ? Math.min(1, Math.max(0, (decibels + 60) / 48)) : 0
     sound.level += (level - sound.level) * (1 - Math.exp(-dt * 3))
@@ -123,12 +140,7 @@ export class Ear {
     if (sound.beat < 0.004) sound.beat = 0
     if (sound.flash < 0.004) sound.flash = 0
     if (strength === 0) return null
-    sound.beat = Math.max(sound.beat, strength)
-    sound.beats++
-    if (time - this.#flashed > 1 / FLASHES) {
-      sound.flash = strength
-      this.#flashed = time
-    }
+    strike(sound, strength)
     return { strength, tempo: this.#finder.tempo }
   }
 

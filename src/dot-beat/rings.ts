@@ -1,5 +1,6 @@
 import type { Brush } from './brush'
 import { BANDS, type Sound } from './ear'
+import { Glow } from './glow'
 import { chance, clamp, type View } from './view'
 
 /** Seconds of sound that are on their way from the middle to the edge. */
@@ -46,6 +47,8 @@ export class Rings implements View {
   #waves: { age: number; strength: number }[] = []
   #sparks: Spark[] = []
   #beats = 0
+  #flashes = 0
+  readonly #glow = new Glow()
   #count = 0
   readonly #average = new Float32Array(BANDS)
 
@@ -65,10 +68,12 @@ export class Rings implements View {
     this.#angle = Float32Array.from(angles)
     this.#far = Float32Array.from(fars)
     this.#band = Float32Array.from(bands)
+    this.#glow.fit(count)
   }
 
   step(sound: Sound, dt: number): boolean {
     this.#clock += dt
+    this.#glow.tick(dt)
     this.#turned = (this.#turned + dt * 0.3 * sound.level) % (2 * Math.PI)
     while (this.#clock > DELAY / STEPS) {
       this.#clock -= DELAY / STEPS
@@ -80,6 +85,9 @@ export class Rings implements View {
     if (sound.beats !== this.#beats) {
       this.#beats = sound.beats
       this.#speed += 1.9 * sound.beat
+    }
+    if (sound.flashes !== this.#flashes) {
+      this.#flashes = sound.flashes
       if (this.#waves.length < MOST_WAVES) this.#waves.push({ age: 0, strength: sound.beat })
     }
     const pull = (sound.low * 0.1 - this.#swell) * 260 - this.#speed * 15
@@ -132,7 +140,7 @@ export class Rings implements View {
     }
   }
 
-  draw(sound: Sound, brush: Brush): void {
+  draw(_: Sound, brush: Brush): void {
     const x = this.#width / 2
     const y = this.#height / 2
     const gap = this.#gap
@@ -149,13 +157,14 @@ export class Rings implements View {
       const angle = (this.#angle[dot] ?? 0) + this.#turned
       // Fuller in the middle, so that it looks round and not flat.
       const rest = 0.15 + 0.07 * (1 - far * far)
-      const wide = gap * Math.min(0.5, rest + 0.33 * loud + 0.1 * push)
+      const light = this.#glow.at(dot, clamp(Math.max(loud, push * 0.55)))
+      const wide = gap * Math.min(0.5, rest + 0.35 * light)
       brush.dot(
         x + Math.cos(angle) * out,
         y + Math.sin(angle) * out,
         wide,
-        0.34 + 0.6 * loud + 0.2 * push,
-        loud * 1.5 + sound.flash * push,
+        0.34 + 0.62 * light,
+        light * 1.5,
       )
     }
     this.#outside(x, y, brush)

@@ -1,5 +1,6 @@
 import type { Brush } from './brush'
 import type { Sound } from './ear'
+import { Glow } from './glow'
 import { bandAt, clamp, type View } from './view'
 
 /** Rows under the ground, where the bars are seen again as in water. */
@@ -25,7 +26,11 @@ export class Bars implements View {
   /** Where the light of the last beat is, in rows from the ground. */
   #wave = Number.POSITIVE_INFINITY
   #strength = 0
-  #beats = 0
+  #flashes = 0
+  /** Of every column, how high it stands. */
+  readonly #stands = new Glow()
+  /** Of every dot over the ground. */
+  readonly #glow = new Glow()
 
   resize(width: number, height: number): void {
     const gap = Math.min(10, Math.max(6, width / 90))
@@ -38,18 +43,23 @@ export class Bars implements View {
     this.#top = new Float32Array(this.#columns)
     this.#speed = new Float32Array(this.#columns)
     this.#held = new Float32Array(this.#columns)
+    this.#stands.fit(this.#columns)
+    this.#glow.fit(this.#columns * this.#rows)
   }
 
   step(sound: Sound, dt: number): boolean {
-    if (sound.beats !== this.#beats) {
-      this.#beats = sound.beats
+    this.#stands.tick(dt)
+    this.#glow.tick(dt)
+    if (sound.flashes !== this.#flashes) {
+      this.#flashes = sound.flashes
       this.#wave = 0
       this.#strength = sound.flash
     }
     this.#wave += dt * 60
     let moves = this.#wave < this.#rows + 6
     for (let column = 0; column < this.#columns; column++) {
-      const high = bandAt(sound.bands, column / (this.#columns - 1)) * (this.#rows - 2)
+      const loud = this.#stands.at(column, bandAt(sound.bands, column / (this.#columns - 1)))
+      const high = loud * (this.#rows - 2)
       this.#high[column] = high
       let top = this.#top[column] ?? 0
       let speed = this.#speed[column] ?? 0
@@ -77,18 +87,21 @@ export class Bars implements View {
       const high = this.#high[column] ?? 0
       const top = this.#top[column] ?? 0
       for (let row = 0; row < this.#rows; row++) {
-        const on = clamp(high - row)
         const away = (row - this.#wave) / 2.2
         const light = this.#strength * Math.exp(-away * away) * (1 - row / this.#rows)
+        const on = this.#glow.at(
+          row * this.#columns + column,
+          clamp(Math.max(high - row, light * 0.6)),
+        )
         const up = row / this.#rows
         // The lowest row is the ground, that is there also in silence.
         const rest = row === 0 ? 0.24 : 0.12
         brush.dot(
           x,
           this.#ground - (row + 0.5) * gap,
-          gap * (rest + on * (0.42 - 0.09 * up - rest) + 0.1 * light),
-          rest * 2 + on * (0.92 - rest * 2) + light * 0.5,
-          on * (0.35 + up * 1.6) + light,
+          gap * (rest + on * (0.42 - 0.09 * up - rest)),
+          rest * 2 + on * (0.92 - rest * 2),
+          on * (0.35 + up * 1.6),
         )
       }
       if (top > 0.4) brush.dot(x, this.#ground - (top + 0.9) * gap, gap * 0.36, clamp(top / 2), 1)

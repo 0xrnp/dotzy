@@ -17,6 +17,10 @@
     width: 100%;
     height: 100%;
   }
+  /* The dots behind the sign would make it hard to see. */
+  .dz-dot-beat-view > .dz-dot-turn {
+    background: radial-gradient(closest-side, var(--dz-ground) 70%, transparent);
+  }
   .dz-dot-beat-foot {
     display: flex;
     flex-wrap: wrap;

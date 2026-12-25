@@ -1,5 +1,6 @@
 import type { Brush } from './brush'
 import type { Sound } from './ear'
+import { Glow } from './glow'
 import { bandAt, chance, clamp, type View } from './view'
 
 /** Rows of the land, from the nearest to the farthest. */
@@ -42,6 +43,9 @@ export class Sky implements View {
   #swell = 0
   #bounce = 0
   #beats = 0
+  #flashes = 0
+  /** The sun, the stars, and after them the farthest row. */
+  readonly #glow = new Glow()
   /** Where the light of the last beat is, as a share of the way from the horizon to here. */
   #light = 2
   #strength = 0
@@ -51,6 +55,7 @@ export class Sky implements View {
   constructor() {
     for (let row = 0; row < ROWS; row++) this.#rise(row, null)
     this.#last = ROWS - 1
+    this.#glow.fit(2 + ACROSS)
   }
 
   resize(width: number, height: number): void {
@@ -61,9 +66,13 @@ export class Sky implements View {
   }
 
   step(sound: Sound, dt: number): boolean {
+    this.#glow.tick(dt)
     if (sound.beats !== this.#beats) {
       this.#beats = sound.beats
       this.#bounce += 1.6 * sound.beat
+    }
+    if (sound.flashes !== this.#flashes) {
+      this.#flashes = sound.flashes
       this.#light = 0
       this.#strength = sound.flash
     }
@@ -77,8 +86,10 @@ export class Sky implements View {
       this.#rise(this.#last, this.#fresh)
     }
     for (let i = 0; i < ACROSS; i++) {
-      const now = bandAt(sound.bands, (sideOf(i) - 0.1) / 0.85)
-      this.#fresh[i] = Math.max(now, (this.#fresh[i] ?? 0) * Math.exp(-dt * 5))
+      const at = (sideOf(i) - 0.1) / 0.85
+      // One clear tone is a hill, and not a needle that cuts the sun.
+      const beside = bandAt(sound.bands, at - 0.035) + bandAt(sound.bands, at + 0.035)
+      this.#fresh[i] = this.#glow.at(2 + i, 0.5 * bandAt(sound.bands, at) + 0.25 * beside)
     }
     this.#bounce += ((sound.low * 0.08 - this.#swell) * 240 - this.#bounce * 14) * dt
     this.#swell += this.#bounce * dt
@@ -103,8 +114,13 @@ export class Sky implements View {
 
   draw(sound: Sound, brush: Brush): void {
     this.#ground(sound.bands, brush, null)
-    this.#sun(1 + this.#swell, clamp(sound.low * 0.7 + sound.flash * 0.6), brush, null)
-    this.#stars(sound.high, brush)
+    this.#sun(
+      1 + this.#swell,
+      this.#glow.at(0, clamp(sound.low * 0.7 + sound.flash * 0.6)),
+      brush,
+      null,
+    )
+    this.#stars(this.#glow.at(1, sound.high), brush)
   }
 
   gauge(level: number, brush: Brush): void {
