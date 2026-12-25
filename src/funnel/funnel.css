@@ -1,0 +1,105 @@
+@layer dotzy {
+  .dz-funnel-body {
+    position: relative;
+    display: grid;
+    grid-template-columns: fit-content(32%) minmax(0, 1fr) auto;
+    column-gap: 20px;
+    margin-top: 16px;
+  }
+  .dz-funnel-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-rows: var(--dz-funnel-step);
+    grid-auto-rows: var(--dz-funnel-between);
+    align-items: center;
+  }
+  .dz-funnel-row > * {
+    min-width: 0;
+    transition:
+      color var(--dz-move-settle),
+      opacity var(--dz-move-settle);
+  }
+  .dz-funnel-name > span {
+    display: -webkit-box;
+    max-height: var(--dz-funnel-step);
+    overflow: hidden;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .dz-funnel-track {
+    display: grid;
+    justify-items: center;
+    height: 100%;
+  }
+  .dz-funnel-bar {
+    min-width: 4px;
+    height: 100%;
+    background: var(--dz-funnel-tone, var(--dz-accent));
+    mask: var(--dz-fill);
+    transition:
+      width var(--dz-move-reflow),
+      opacity var(--dz-move-settle);
+  }
+  .dz-funnel-bar[data-missing] {
+    border: 1.5px dotted var(--dz-quiet);
+    background: none;
+    mask: none;
+  }
+  .dz-funnel-slope {
+    height: 100%;
+    background: var(--dz-funnel-tone, var(--dz-accent));
+    mask: var(--dz-fill);
+    opacity: 0.3;
+    transition:
+      clip-path var(--dz-move-reflow),
+      opacity var(--dz-move-settle);
+  }
+  /* What rains through it is the brightest. */
+  .dz-funnel-body[data-flows] .dz-funnel-bar:not([data-missing]) {
+    opacity: 0.6;
+  }
+  .dz-funnel-body[data-flows] .dz-funnel-slope {
+    opacity: 0.22;
+  }
+  .dz-funnel-row > .dz-funnel-track > .dz-funnel-bar[data-back] {
+    opacity: 0.35;
+  }
+  .dz-funnel-value {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--dz-weight-strong);
+    text-align: end;
+  }
+  .dz-funnel-on,
+  .dz-funnel-lost {
+    color: var(--dz-quiet);
+    font-size: 0.8125em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+  }
+  .dz-funnel-lost {
+    text-align: end;
+  }
+  :is(.dz-funnel-name, .dz-funnel-value)[data-back] {
+    color: var(--dz-quiet);
+  }
+  .dz-funnel-rain {
+    position: relative;
+    grid-column: 2;
+    pointer-events: none;
+  }
+  .dz-funnel-rain > canvas {
+    position: absolute;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .dz-funnel-foot {
+    min-height: 3em;
+    margin: 14px 0 0;
+    color: var(--dz-quiet);
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,11 +1,21 @@
 @layer dotzy {
   .dz-plot {
+    position: relative;
     width: 100%;
     min-width: 0;
     margin: 0;
   }
   .dz-plot > figcaption {
     color: var(--dz-quiet);
+  }
+  .dz-plot > figcaption[data-turn] {
+    padding-inline-end: 44px;
+  }
+  /* Beside the name, where it is over none of the values. */
+  .dz-plot > .dz-dot-turn {
+    top: -9px;
+    bottom: auto;
+    z-index: 1;
   }
   .dz-plot-empty {
     display: grid;

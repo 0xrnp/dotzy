@@ -40,6 +40,7 @@ export const OTHER_NAMES = {
   'file-upload': ['dropzone', 'drag and drop', 'attachment'],
   form: ['validation', 'submit'],
   'form-steps': ['stepper', 'wizard', 'multi step form', 'onboarding'],
+  funnel: ['conversion', 'drop off', 'pipeline stages'],
   heatmap: ['matrix'],
   hero: ['landing page', 'header'],
   'hover-card': ['preview', 'popup'],

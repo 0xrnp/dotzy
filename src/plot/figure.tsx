@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, CSSProperties, ReactNode, Ref } from 'react'
+import { Turn, type TurnProps } from '../dot-morph/turn'
 import { Wire } from '../wire'
 import './plot.css'
 
@@ -15,6 +16,8 @@ export interface PlotFigureProps extends Omit<ComponentPropsWithoutRef<'figure'>
   loading: boolean
   loadingText: string
   emptyText: ReactNode
+  /** The button that stops what moves by itself, when something does. */
+  turn?: TurnProps | null | undefined
   children: ReactNode
   ref?: Ref<HTMLElement> | undefined
 }
@@ -28,6 +31,7 @@ export function PlotFigure({
   loading,
   loadingText,
   emptyText,
+  turn,
   className,
   children,
   ...rest
@@ -39,7 +43,10 @@ export function PlotFigure({
       aria-labelledby={id}
       aria-busy={loading || undefined}
     >
-      <figcaption id={id}>{label}</figcaption>
+      <figcaption id={id} data-turn={turn ? '' : undefined}>
+        {label}
+      </figcaption>
+      {turn ? <Turn {...turn} /> : null}
       {empty ? (
         <div
           className="dz-plot-empty"
