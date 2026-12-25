@@ -1,0 +1,205 @@
+// Everything the website knows about the library, read when it is built: a page for each component
+// from its types and its demo, and a page for each guide. New ones appear by themselves.
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { basename, extname, join, resolve } from 'node:path'
+import { compile } from '@mdx-js/mdx'
+import remarkGfm from 'remark-gfm'
+import { readApi } from '../scripts/api.mjs'
+import { llmsOf, pageOf } from '../scripts/page.mjs'
+import { groupOf } from '../site/groups.ts'
+
+export const ADDRESS = 'https://dots.0xrnp.in'
+const root = resolve(import.meta.dirname, '..')
+
+/** The provider draws nothing by itself, so its example is written here and not in `src`. */
+const PROVIDER = {
+  title: 'Dotwork',
+  order: 130,
+  note: 'Goes around the page, once. It gives everything in it the colours, light or dark, and the amount of movement.',
+  code: '<Dotwork theme="ink" mode="system" motion="lively">…</Dotwork>',
+  example: readFileSync(join(root, 'www/provider.demo.tsx'), 'utf8')
+    .split('\nexport default')[0]
+    .replace(/^import .* from '\.\.\/site\/demo'\n/m, '')
+    .replace("'../src'", "'dotwork'"),
+  uses: [],
+}
+
+/** Folders with a page, in the order of the demo site. */
+export function readComponents() {
+  const pages = readApi().flatMap((page) => {
+    if (page.demo) return [{ ...page, slug: page.folder }]
+    return page.folder === 'look' ? [{ ...page, slug: 'dotwork', demo: PROVIDER }] : []
+  })
+  const places = [...new Set(pages.map(({ demo }) => groupOf(demo.order)))]
+  const place = ({ demo }) => places.indexOf(groupOf(demo.order))
+  // The provider comes before the component that chooses for it.
+  return pages.sort(
+    (a, b) =>
+      place(a) - place(b) ||
+      a.demo.order - b.demo.order ||
+      Number(b.slug === 'dotwork') - Number(a.slug === 'dotwork'),
+  )
+}
+
+const slugOf = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-|-$/g, '')
+
+/** Those of the site first, then every file in `docs/guides`. One with the same name wins there. */
+export function readGuides(folders = [join(root, 'docs/guides'), join(root, 'www/guides')]) {
+  const found = new Map()
+  for (const folder of folders) {
+    if (!existsSync(folder)) continue
+    for (const file of readdirSync(folder)) {
+      const slug = basename(file, extname(file))
+      if (!/\.mdx?$/.test(file) || found.has(slug)) continue
+      const [, head = '', text] = /^(?:---\n([\s\S]*?)\n---\n)?([\s\S]*)$/.exec(
+        readFileSync(join(folder, file), 'utf8'),
+      )
+      const field = (name) =>
+        new RegExp(`^${name}: *(.*)$`, 'm').exec(head)?.[1].replace(/^(['"])(.*)\1$/, '$2')
+      const body = text.replace(/^\s*# (.*)\n/, '')
+      const bare = body.replace(/^```[\s\S]*?^```/gm, '')
+      found.set(slug, {
+        slug,
+        title: field('title') ?? /^\s*# (.*)$/m.exec(text)?.[1] ?? slug,
+        note: field('description') ?? '',
+        order: Number(field('order') ?? 100),
+        format: file.endsWith('x') ? 'mdx' : 'md',
+        body,
+        headings: [...bare.matchAll(/^(##|###) (.*)$/gm)].map(([, marks, words]) => {
+          const said = words.replace(/[`*]|\[([^\]]*)\]\([^)]*\)/g, '$1')
+          return { id: slugOf(said), text: said, level: marks.length }
+        }),
+      })
+    }
+  }
+  return [...found.values()].sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
+}
+
+const guideMarkdown = ({ title, note, body }) =>
+  [`# ${title}`, note, body.replace(/^(import|export) .*\n/gm, '').trim(), '']
+    .filter((part, i) => part || i === 3)
+    .join('\n\n')
+
+/** Files beside the pages, for agents: their path and their text. */
+export function readFiles(components, guides) {
+  const start = readFileSync(join(root, 'docs/start.md'), 'utf8')
+  const map = llmsOf(
+    start,
+    components.map((page) => ({ ...page, folder: page.slug })),
+    (slug) => `${ADDRESS}/components/${slug}.md`,
+  )
+  const list = guides.map(
+    ({ slug, title, note }) => `- [${title}](${ADDRESS}/guides/${slug}.md): ${note}`,
+  )
+  return new Map([
+    ['/llms.txt', `${map}\n# Guides\n\n${list.join('\n')}\n`],
+    ...components.map((page) => [`/components/${page.slug}.md`, pageOf(page)]),
+    ...guides.map((guide) => [`/guides/${guide.slug}.md`, guideMarkdown(guide)]),
+  ])
+}
+
+const NAME = 'virtual:dotwork/'
+
+/** Gives the site `virtual:dotwork/pages` and what each page needs, loaded with that page. */
+export function docs() {
+  let read
+  const all = () => {
+    read ??= { components: readComponents(), guides: readGuides() }
+    return read
+  }
+  const list = () => {
+    const { components, guides } = all()
+    const pages = [
+      ...guides.map(({ slug, title, note }) => ({
+        kind: 'guide',
+        href: `/guides/${slug}`,
+        title,
+        note,
+        group: 'Guides',
+        words: [],
+      })),
+      ...components.map(({ slug, demo, components, functions }) => ({
+        kind: 'component',
+        href: `/components/${slug}`,
+        title: demo.title,
+        note: demo.note,
+        group: groupOf(demo.order),
+        words: [
+          ...new Set([
+            ...components.map(({ name }) => name),
+            ...functions.map(({ name }) => name),
+            ...components.flatMap(({ props }) => props.map(({ name }) => name)),
+          ]),
+        ].filter((name) => !['className', 'style', 'children', demo.title].includes(name)),
+      })),
+    ]
+    const loads = [
+      ...components.map(({ slug, folder }) => {
+        const demo =
+          slug === 'dotwork'
+            ? '/provider.demo.tsx'
+            : join(root, 'src', folder, `${folder}.demo.tsx`)
+        return `'/components/${slug}': () => Promise.all([import('${demo}'), import('${NAME}component/${slug}')])`
+      }),
+      ...guides.map(({ slug }) => `'/guides/${slug}': () => import('${NAME}guide/${slug}')`),
+    ]
+    return `export const pages = ${JSON.stringify(pages)}\nexport const loads = {\n${loads.join(',\n')}\n}`
+  }
+  return {
+    name: 'dotwork-docs',
+    enforce: 'pre',
+    resolveId: (id) => (id.startsWith(NAME) ? `\0${id}` : undefined),
+    async load(id) {
+      if (!id.startsWith(`\0${NAME}`)) return
+      const [kind, slug] = id.slice(NAME.length + 1).split('/')
+      if (kind === 'pages') return list()
+      if (kind === 'component') {
+        const { demo, components, functions, types } = all().components.find(
+          (page) => page.slug === slug,
+        )
+        const own = new Set(components.map(({ name }) => `${name}Props`))
+        const { example, code, title, note } = demo
+        return `export default ${JSON.stringify({
+          title,
+          note,
+          code,
+          example,
+          components,
+          functions,
+          types: types.filter(({ name }) => !own.has(name)),
+        })}`
+      }
+      const { body, format, title, note, headings } = all().guides.find(
+        (guide) => guide.slug === slug,
+      )
+      const made = await compile(
+        { value: body, path: join(root, 'www/guides', `${slug}.${format}`) },
+        { format, remarkPlugins: [remarkGfm] },
+      )
+      return `${made}\nexport const guide = ${JSON.stringify({ title, note, headings })}`
+    },
+    configureServer(server) {
+      const again = (file) => {
+        if (!/\/(src|docs|www\/guides)\//.test(file)) return
+        read = undefined
+        for (const [id, module] of server.moduleGraph.idToModuleMap)
+          if (id.startsWith(`\0${NAME}`)) server.moduleGraph.invalidateModule(module)
+      }
+      for (const event of ['change', 'add', 'unlink']) server.watcher.on(event, again)
+      server.watcher.add([join(root, 'docs'), join(root, 'www/guides')])
+      server.middlewares.use((request, response, next) => {
+        const path = request.url?.split('?')[0] ?? ''
+        if (!/\.(md|txt)$/.test(path)) return next()
+        const { components, guides } = all()
+        const text = readFiles(components, guides).get(path)
+        if (text === undefined) return next()
+        response.setHeader('Content-Type', 'text/plain; charset=utf-8')
+        response.end(text)
+      })
+    },
+  }
+}

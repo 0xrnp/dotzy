@@ -1,5 +1,7 @@
 node_modules
 dist
 site/dist
+www/dist
+www/.server
 *.tsbuildinfo
 .DS_Store

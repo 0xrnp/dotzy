@@ -55,11 +55,13 @@
   },
   "scripts": {
     "dev": "vite site",
+    "dev:www": "vite www",
     "themes": "node scripts/themes.mjs",
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/types.mjs && node scripts/docs.mjs",
     "prepack": "pnpm build",
     "registry": "node scripts/registry.mjs",
     "build:site": "vite build site",
+    "build:www": "node www/build.mjs",
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit --emitDeclarationOnly false",

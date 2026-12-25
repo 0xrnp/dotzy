@@ -14,5 +14,5 @@
     "noEmit": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "site", "*.config.ts"]
+  "include": ["src", "site", "www", "*.config.ts"]
 }

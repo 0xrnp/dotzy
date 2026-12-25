@@ -1,0 +1,195 @@
+import type { ComponentInfo, LoadedGuide } from 'virtual:dotwork/pages'
+import { type GuideInfo, loads, type PageInfo, pages } from 'virtual:dotwork/pages'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { Demo } from '../site/demo'
+import { type LinkProps, type RenderLink, Wire } from '../src'
+
+/** The pages of each group, in the order of the site. */
+export const byGroup = [...new Set(pages.map(({ group }) => group))].map((group) => ({
+  group,
+  found: pages.filter((page) => page.group === group),
+}))
+
+/** An address with everything that is needed to draw it. */
+export type View = { path: string; title: string; note: string } & (
+  | { kind: 'home' | 'components' | 'guides' | 'missing' }
+  | { kind: 'component'; page: PageInfo; info: ComponentInfo; Demo: Demo['Demo'] }
+  | { kind: 'guide'; page: PageInfo; guide: GuideInfo; Body: LoadedGuide['default'] }
+)
+
+export const TAGLINE = 'React components drawn with dots'
+
+/** `/components/button/` and `/components/button.html` are the same page. */
+const clean = (path: string) => path.replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/'
+
+export async function open(address: string): Promise<View> {
+  const path = clean(address)
+  if (path === '/')
+    return {
+      kind: 'home',
+      path,
+      title: TAGLINE,
+      note: 'React components drawn with dots. A wire shows every state: it flows, runs, frays or breaks.',
+    }
+  if (path === '/components')
+    return {
+      kind: 'components',
+      path,
+      title: 'Components',
+      note: 'Every component of Dotwork, by what it is for.',
+    }
+  if (path === '/guides')
+    return {
+      kind: 'guides',
+      path,
+      title: 'Guides',
+      note: 'How to install Dotwork, give it your colours and build with it.',
+    }
+  const page = pages.find(({ href }) => href === path)
+  const loaded = await loads[path]?.()
+  if (!page || !loaded)
+    return { kind: 'missing', path, title: 'Not found', note: 'There is no page here.' }
+  const { title, note } = page
+  if ('guide' in loaded)
+    return { kind: 'guide', path, title, note, page, guide: loaded.guide, Body: loaded.default }
+  const [demo, info] = loaded
+  return {
+    kind: 'component',
+    path,
+    title,
+    note,
+    page,
+    info: info.default,
+    Demo: demo.default.Demo,
+  }
+}
+
+let go = (href: string) => location.assign(href)
+/** Goes to a page of this site without loading everything again. */
+export const navigate = (href: string) => go(href)
+
+/** What makes a link to a page of this site quick. The browser follows it too, without scripts. */
+function followed({ onClick, onPointerEnter, ...props }: LinkProps): LinkProps {
+  return {
+    ...props,
+    onPointerEnter: (event) => {
+      onPointerEnter?.(event)
+      // By the time it is pressed, the page is here. If not, pressing it tries again.
+      loads[clean(props.href)]?.().catch(() => {})
+    },
+    onClick: (event) => {
+      onClick?.(event)
+      const elsewhere =
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0
+      if (event.defaultPrevented || elsewhere) return
+      event.preventDefault()
+      navigate(props.href)
+    },
+  }
+}
+
+const isPage = (href: string) => href.startsWith('/') && !/\.\w+$/.test(href)
+
+/** For every `renderLink`. Files and links to elsewhere stay ordinary links. */
+export const renderLink: RenderLink = (props) => (
+  <a {...(isPage(props.href) ? followed(props) : props)} />
+)
+
+export const Link = (props: LinkProps) => renderLink(props)
+
+const UNDER = { taper: false, swell: 0.6, sag: 5, gap: 6, every: 70 } as const
+
+/** Looks like a button because it is the next step, and is a link because it goes somewhere. */
+export function ButtonLink({ href, children }: { href: string; children: string }) {
+  const [near, setNear] = useState(false)
+  return (
+    <Link
+      href={href}
+      className="dw-button"
+      onPointerEnter={() => setNear(true)}
+      onPointerLeave={() => setNear(false)}
+      onFocus={() => setNear(true)}
+      onBlur={() => setNear(false)}
+    >
+      <span className="dw-button-label">{children}</span>
+      <Wire className="dw-button-wire" signal={near ? 'lit' : 'idle'} options={UNDER} />
+    </Link>
+  )
+}
+
+const placeOf = (state: unknown) =>
+  typeof state === 'object' && state && 'y' in state && typeof state.y === 'number'
+    ? state.y
+    : undefined
+
+/** Follows links and the back button. `loading` is true while a page is on its way. */
+export function useRouter(first: View) {
+  const [view, setView] = useState(first)
+  const [loading, setLoading] = useState(false)
+  /** Only the last page that was asked for may appear. */
+  const asked = useRef(0)
+  /** Where to be on the page once it is drawn: a height, or the top or a part of it. */
+  const arrive = useRef<{ y: number | undefined } | null>(null)
+
+  const show = useCallback(async (address: string, y: number | undefined, before: () => void) => {
+    const turn = ++asked.current
+    setLoading(true)
+    try {
+      const next = await open(address)
+      if (turn !== asked.current) return
+      before()
+      arrive.current = { y }
+      setView(next)
+    } catch {
+      // The site was built again since this page was opened, or the network is gone.
+      if (turn === asked.current) location.assign(address)
+      return
+    }
+    setLoading(false)
+  }, [])
+
+  useEffect(() => {
+    history.scrollRestoration = 'manual'
+    const start = placeOf(history.state)
+    if (start !== undefined) scrollTo(0, start)
+    go = (href) => {
+      const url = new URL(href, location.href)
+      show(url.pathname, undefined, () => {
+        history.replaceState({ y: scrollY }, '')
+        history.pushState(null, '', url)
+      })
+    }
+    const back = ({ state }: PopStateEvent) => {
+      show(location.pathname, placeOf(state), () => {})
+    }
+    const keep = () => history.replaceState({ y: scrollY }, '')
+    addEventListener('popstate', back)
+    addEventListener('scrollend', keep)
+    return () => {
+      removeEventListener('popstate', back)
+      removeEventListener('scrollend', keep)
+    }
+  }, [show])
+
+  useEffect(() => {
+    document.title = titleOf(view)
+    document.querySelector('meta[name="description"]')?.setAttribute('content', view.note)
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute('href', new URL(view.path, 'https://dots.0xrnp.in').href)
+    if (!arrive.current) return
+    const { y } = arrive.current
+    arrive.current = null
+    const part =
+      y === undefined && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    if (part) part.scrollIntoView()
+    else scrollTo(0, y ?? 0)
+    // Without a new document, nothing else tells a screen reader that the page is another one.
+    document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true })
+  }, [view])
+
+  return { view, loading }
+}
+
+export const titleOf = ({ kind, title }: View) =>
+  kind === 'home' ? `Dotwork: ${title}` : `${title} · Dotwork`

@@ -1,0 +1,145 @@
+/* The layout of the website. How things look comes from the components. */
+body {
+  margin: 0;
+}
+html {
+  scroll-padding-top: 20px;
+}
+.www {
+  --www-gap: clamp(28px, 4vw, 64px);
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding-inline: max(4vw, 16px);
+  line-height: 1.55;
+}
+.www-header,
+.www-line,
+.www-body,
+.www-footer {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+.www-line.dw-wire {
+  display: block;
+  height: 10px;
+}
+
+/* Beside the page: every other page. */
+.www-body[data-sidebar] {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: var(--www-gap);
+}
+.www-side {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  height: 100dvh;
+  padding-block: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.www-side .dw-sidebar-link {
+  min-height: 34px;
+}
+/* Folded, a hundred first letters would say nothing. */
+.www-side .dw-sidebar-button {
+  display: none;
+}
+.www-open {
+  justify-self: start;
+}
+@media (max-width: 899px) {
+  .www-body[data-sidebar] {
+    display: block;
+  }
+  .www-side {
+    display: none;
+  }
+}
+
+/* One page. */
+.www-body > main {
+  min-width: 0;
+  padding-block: 32px 48px;
+}
+.www-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.www-page > * {
+  min-width: 0;
+}
+.www-page h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+}
+.www main h1:focus {
+  outline: none;
+}
+.www-page p {
+  max-width: 68ch;
+  margin: 0;
+}
+.www-page .www-note {
+  margin-top: -12px;
+  color: var(--dw-quiet);
+}
+.www-page section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+.www-page h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.www-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+}
+.www-tools a {
+  color: var(--dw-ink);
+  text-underline-offset: 4px;
+}
+.www-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: center;
+  padding-block: 28px;
+  border-block: 1px solid var(--dw-line);
+}
+
+/* Props. */
+.www-props :is(th, td) {
+  vertical-align: top;
+  padding-block: 10px;
+}
+.www-props td {
+  min-width: 9em;
+}
+.www-props td:nth-child(2) {
+  min-width: 15em;
+}
+.www-props code {
+  overflow-wrap: anywhere;
+}
+.www-props th code {
+  overflow-wrap: normal;
+}
+.www-props td:nth-child(n + 3),
+.www-texts,
+.www-required {
+  color: var(--dw-quiet);
+}
+.www-required {
+  display: block;
+  font-size: 0.875em;
+  font-weight: normal;
+}
