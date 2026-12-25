@@ -40,13 +40,13 @@
     border-color: var(--dw-hot);
     color: var(--dw-hot);
   }
-  .dw-tree-joint[data-mark="wrong"]::after {
+  .dw-tree-joint .dw-icon {
     position: absolute;
     top: 50%;
-    left: calc(100% + 6px);
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 0;
-    content: "✕";
+    left: calc(100% + 4px);
+    width: 16px;
+    height: 16px;
+    stroke-width: 3;
+    translate: 0 -50%;
   }
 }

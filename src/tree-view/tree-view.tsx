@@ -1,3 +1,4 @@
+import { Icon } from '../look/icon'
 import { Diagram, type DiagramLink } from '../picture/diagram'
 import { linkLook, type Mark, type Marks, readMarks } from '../picture/marks'
 import { legendOf, markText, type PictureProps, Shell } from '../picture/picture'
@@ -172,7 +173,9 @@ export function TreeView({ frames, step, markLabels, describe, words, ...rest }:
                 data-mark={markOf(id)}
                 data-path={path.includes(id) || undefined}
                 data-end={node.end || undefined}
-              />
+              >
+                {markOf(id) === 'wrong' ? <Icon name="close" /> : null}
+              </span>
             ) : (
               <span className="dw-picture-box" data-mark={markOf(id)}>
                 <span>{node.value}</span>

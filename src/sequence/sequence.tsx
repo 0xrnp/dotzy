@@ -1,3 +1,4 @@
+import { Icon } from '../look/icon'
 import { Diagram, type DiagramLink, type DiagramNode } from '../picture/diagram'
 import { type LinkLook, linkLook, MARK_WORDS, type Mark } from '../picture/marks'
 import { type PictureProps, Shell } from '../picture/picture'
@@ -131,6 +132,7 @@ export function Sequence({ actors, frames, step, describe, words, ...rest }: Seq
         >
           {event.kind === 'wait' ? <span className="dw-sequence-bar dw-fill" /> : null}
           <span>{event.text}</span>
+          {event.kind === 'message' && (event.lost || event.failed) ? <Icon name="close" /> : null}
         </span>
       ),
     })),

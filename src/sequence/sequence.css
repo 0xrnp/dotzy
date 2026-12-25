@@ -34,8 +34,15 @@
     color: var(--dw-hot);
   }
   /* The colour alone would say nothing to many people. */
-  .dw-sequence-text[data-bad]::after {
-    content: " ✕";
+  .dw-sequence-text[data-bad] {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .dw-sequence-text .dw-icon {
+    width: 14px;
+    height: 14px;
+    stroke-width: 3;
   }
   .dw-sequence-text[data-kind="note"] {
     max-width: 22ch;
