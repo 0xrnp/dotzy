@@ -1,0 +1,153 @@
+@layer dotwork {
+  .dw-planlist {
+    width: 100%;
+    min-width: 0;
+  }
+  .dw-planlist:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 4px;
+  }
+  .dw-planlist-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+    align-items: center;
+    justify-content: space-between;
+    max-width: calc(68ch + 26px);
+    padding-bottom: 10px;
+  }
+  .dw-planlist-label {
+    font-weight: var(--dw-weight-strong);
+    overflow-wrap: anywhere;
+  }
+  .dw-planlist-progress {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The node and the wire say these to the eye, so a step without news takes one line. */
+  .dw-planlist
+    li:is([data-state="done"], [data-state="running"], [data-state="waiting"])
+    .dw-steps-state {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .dw-planlist li {
+    position: relative;
+  }
+  /* Chrome takes 100cqh for 0 in a link that is only as high as its `min-height`. */
+  .dw-planlist ol[data-direction="vertical"] .dw-steps-link {
+    flex-basis: 24px;
+    min-height: 0;
+  }
+  .dw-planlist .dw-steps-label {
+    font-weight: normal;
+  }
+  .dw-planlist li[data-state="running"] .dw-steps-label {
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-planlist-line {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    justify-content: space-between;
+    max-width: 68ch;
+  }
+  .dw-planlist-title {
+    min-width: 0;
+  }
+  .dw-planlist s {
+    text-decoration-thickness: 1px;
+  }
+  .dw-planlist-change {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    font-weight: normal;
+  }
+  .dw-planlist-was {
+    display: block;
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    font-weight: normal;
+    text-decoration-thickness: 1px;
+  }
+  .dw-planlist-more {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 28px;
+    margin-block: -2px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--dw-radius);
+    background: none;
+    color: var(--dw-quiet);
+    cursor: pointer;
+  }
+  .dw-planlist-more:is(:hover, [data-popup-open]) {
+    color: var(--dw-ink);
+  }
+  .dw-planlist-more:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: -2px;
+  }
+  .dw-planlist-field {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    max-width: 68ch;
+  }
+  /* The wire under it is the focus mark. */
+  .dw-planlist-input {
+    width: 100%;
+    min-height: 26px;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    color: var(--dw-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+  }
+  .dw-planlist-input::placeholder {
+    color: var(--dw-quiet);
+  }
+  .dw-planlist-wire.dw-wire {
+    height: 12px;
+  }
+  .dw-planlist-add {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    max-width: calc(68ch + 26px);
+    /* In line with the words of the steps. */
+    padding-inline-start: 32px;
+  }
+  .dw-planlist-empty {
+    margin: 0;
+    padding: 4px 0 12px;
+    color: var(--dw-quiet);
+  }
+  /* A step that joins the plan comes in from the side. */
+  .dw-planlist li {
+    transition:
+      opacity var(--dw-move-settle),
+      translate var(--dw-move-settle);
+  }
+  @starting-style {
+    .dw-planlist li {
+      opacity: 0;
+      translate: 8px 0;
+    }
+  }
+  @media (forced-colors: active) {
+    .dw-planlist-input:focus-visible {
+      outline: 2px solid;
+    }
+  }
+}
