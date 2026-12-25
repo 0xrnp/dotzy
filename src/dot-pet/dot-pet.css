@@ -1,0 +1,43 @@
+@layer dotzy {
+  .dz-dot-pet {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    line-height: 0;
+    vertical-align: bottom;
+  }
+  /* The way it walks belongs to the page. Only the animal itself can be pressed. */
+  .dz-dot-pet[data-walks] {
+    display: block;
+    width: 100%;
+    pointer-events: none;
+  }
+  .dz-dot-pet-body {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+  button.dz-dot-pet-body {
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dz-dot-pet-body:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 4px;
+  }
+  /* It stands on the lower edge. Hearts rise over the upper one, and take no presses. */
+  .dz-dot-pet-body > :is(canvas, svg) {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: block;
+    fill: none;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+}
