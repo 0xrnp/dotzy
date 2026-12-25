@@ -113,12 +113,13 @@ export function Neighbours({ path }: { path: string }) {
   const isComponent = pages[at]?.kind === 'component'
   return (
     <PostNav
+      className="www-more"
       label="More pages"
       previous={pages[at - 1]}
       next={pages[at + 1]}
       // The ones that follow it, and round to the start of the group.
       related={isComponent ? [...own.slice(place + 1), ...own.slice(0, place)].slice(0, 6) : []}
-      relatedLabel={`More for: ${pages[at]?.group}`}
+      relatedLabel={`More in ${pages[at]?.group}`}
       renderLink={renderLink}
     />
   )

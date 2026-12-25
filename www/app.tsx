@@ -14,6 +14,7 @@ import {
   useSavedTheme,
   Wire,
 } from '../src'
+import { Icon } from '../src/look/icon'
 import { byGroup, navigate, renderLink, useRouter, type View } from './router'
 import './www.css'
 
@@ -100,6 +101,7 @@ function Side({ current }: { current: string }) {
   return (
     <>
       <SidebarTrigger handle={drawer} className="www-open">
+        <Icon name="menu" />
         All pages
       </SidebarTrigger>
       <div ref={box} className="www-side">

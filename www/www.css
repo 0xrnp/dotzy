@@ -46,8 +46,12 @@ html {
 .www-side .dw-sidebar-button {
   display: none;
 }
-.www-open {
-  justify-self: start;
+.www .www-open {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 1em;
 }
 @media (max-width: 899px) {
   .www-body[data-sidebar] {
@@ -148,6 +152,10 @@ html {
 :is(.www-page p, .www-props td:nth-child(2), .www-list) code {
   padding: 0 4px;
   background: var(--dw-raised);
+}
+
+.www-more {
+  margin-top: 40px;
 }
 
 /* The first page. */
