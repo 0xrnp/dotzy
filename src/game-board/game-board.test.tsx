@@ -404,6 +404,24 @@ describe('GameBoard', () => {
     expect(pressed()).toEqual(['up'])
   })
 
+  it('brings a board that cannot be seen into view when it is started', () => {
+    const see = fakeSight()
+    const scroll = vi.spyOn(HTMLElement.prototype, 'scrollIntoView')
+    const { board } = setup()
+    see(true)
+    press('Start')
+    press('Pause')
+    expect(scroll).not.toHaveBeenCalled()
+    see(false)
+    press('Resume')
+    expect(scroll.mock.contexts).toEqual([board()])
+    expect(scroll).toHaveBeenCalledWith({
+      block: 'nearest',
+      inline: 'nearest',
+      behavior: 'instant',
+    })
+  })
+
   it('draws with the pointer instead, over every dot that it passes', () => {
     const cells = [
       { column: 0, row: 0 },

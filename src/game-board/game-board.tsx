@@ -313,6 +313,11 @@ export function GameBoard({
 
   const start = useCallback(() => {
     Object.assign(play.current, { auto: false, begun: true, ended: false, due: -READY })
+    // A game holds still while it cannot be seen. At once, because a smooth scroll passes
+    // places where too little of it shows, and that would pause it again.
+    if (!play.current.seen) {
+      field.current?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+    }
     setRunning(true)
     stage.current?.wake()
   }, [setRunning])
