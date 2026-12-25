@@ -1,8 +1,10 @@
 import { Field } from '@base-ui/react/field'
 import { Popover } from '@base-ui/react/popover'
-import { DayPicker, type Matcher } from '@daypicker/react'
+import { DayButton, type DayButtonProps, DayPicker, type Matcher } from '@daypicker/react'
 import { type ComponentProps, type ReactNode, useId, useMemo, useRef, useState } from 'react'
-import { joined, Messages } from '../field/parts'
+import { Head, joined, Messages, useHeld } from '../field/parts'
+import { HeldInput } from '../form/held-input'
+import { useTell } from '../form/tell'
 import { Icon } from '../look/icon'
 import { useLocale } from '../look/locale'
 import { useDotwork } from '../look/provider'
@@ -33,6 +35,8 @@ export interface DatePickerProps
   clearable?: boolean | undefined
   description?: ReactNode
   error?: string | undefined
+  required?: boolean | undefined
+  requiredLabel?: ReactNode
   /** Submits the day as YYYY-MM-DD under this name. */
   name?: string | undefined
   className?: string | undefined
@@ -69,10 +73,23 @@ const CLASSES = {
   focused: 'dw-date-focused',
 }
 
+function Day({ onKeyDown, ...rest }: DayButtonProps) {
+  return (
+    <DayButton
+      {...rest}
+      onKeyDown={(event) => {
+        // With one of these an arrow belongs to the browser, such as the one that goes back.
+        if (!(event.altKey || event.ctrlKey || event.metaKey)) onKeyDown?.(event)
+      }}
+    />
+  )
+}
+
 const PARTS = {
   Chevron: ({ orientation }: { orientation?: 'up' | 'down' | 'left' | 'right' }) => (
     <Icon name={orientation ?? 'right'} />
   ),
+  DayButton: Day,
 }
 
 export function DatePicker({
@@ -88,6 +105,8 @@ export function DatePicker({
   description,
   error,
   disabled = false,
+  required = false,
+  requiredLabel,
   name,
   form,
   className,
@@ -101,10 +120,12 @@ export function DatePicker({
   'aria-describedby': describedBy,
   ...rest
 }: DatePickerProps) {
-  const [valueState, setValueState] = useState(defaultValue)
-  const value = valueProp === undefined ? valueState : valueProp
+  const [value, setHeld, ref] = useHeld(valueProp, defaultValue)
+  const day = value ? toIsoDay(value) : ''
+  const { input, changed } = useTell(day)
   const setValue = (next: Date | null) => {
-    if (valueProp === undefined) setValueState(next)
+    changed()
+    setHeld(next)
     onValueChange?.(next)
   }
   const [open, setOpen] = useState(false)
@@ -118,6 +139,7 @@ export function DatePicker({
   const labelId = `${generated}label`
   const valueId = `${generated}value`
   const messagesId = `${generated}messages`
+  const requiredId = `${generated}required`
   const message = disabled ? undefined : error || undefined
   const trigger = useRef<HTMLButtonElement>(null)
   const popup = useRef<HTMLDivElement>(null)
@@ -130,13 +152,16 @@ export function DatePicker({
 
   return (
     <Field.Root
+      ref={ref}
       className={className ? `dw-date ${className}` : 'dw-date'}
       disabled={disabled}
       invalid={Boolean(message)}
     >
-      <label className="dw-field-label dw-date-label" id={labelId} htmlFor={id}>
-        {label}
-      </label>
+      <Head required={required} requiredLabel={requiredLabel}>
+        <label className="dw-field-label dw-date-label" id={labelId} htmlFor={id}>
+          {label}
+        </label>
+      </Head>
       <Popover.Root open={open} onOpenChange={(next) => setOpen(next)}>
         <div className="dw-date-field">
           <Popover.Trigger
@@ -146,7 +171,11 @@ export function DatePicker({
             disabled={disabled}
             aria-labelledby={`${labelId} ${valueId}`}
             // The field knows its own controls only, and this one is a popover's button.
-            aria-describedby={joined(describedBy, (description || message) && messagesId)}
+            aria-describedby={joined(
+              required && requiredId,
+              describedBy,
+              (description || message) && messagesId,
+            )}
             className="dw-date-trigger"
           >
             <span id={valueId} data-empty={value ? undefined : true}>
@@ -171,6 +200,15 @@ export function DatePicker({
             signal={message ? 'strained' : open ? 'lit' : 'idle'}
             value={message && open ? 1 : undefined}
             options={WIRE}
+          />
+          <HeldInput
+            ref={input}
+            name={name}
+            form={form}
+            disabled={disabled}
+            required={required}
+            value={day}
+            onFocus={() => trigger.current?.focus()}
           />
         </div>
         <Popover.Portal container={portal}>
@@ -226,18 +264,14 @@ export function DatePicker({
           </Popover.Positioner>
         </Popover.Portal>
       </Popover.Root>
+      {required ? (
+        <span id={requiredId} hidden>
+          {requiredLabel ?? 'required'}
+        </span>
+      ) : null}
       <div id={messagesId}>
         <Messages description={description} message={message} />
       </div>
-      {name ? (
-        <input
-          type="hidden"
-          name={name}
-          form={form}
-          disabled={disabled}
-          value={value ? toIsoDay(value) : ''}
-        />
-      ) : null}
     </Field.Root>
   )
 }

@@ -12,6 +12,7 @@
     margin-top: 0;
   }
   .dw-date-field {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;

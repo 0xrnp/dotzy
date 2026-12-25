@@ -1,6 +1,7 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { Form } from '../form'
 import { descriptionOf } from '../test/description'
 import { DatePicker } from '.'
 import { toIsoDay, weekStart } from './dates'
@@ -15,7 +16,7 @@ afterEach(() => {
 const day = (date: number) => new Date(2026, 2, date)
 const trigger = () => screen.getByRole('button', { name: /^Start/ })
 const dayButton = (name: RegExp) => screen.getByRole<HTMLButtonElement>('button', { name })
-const submitted = () => document.querySelector<HTMLInputElement>('input[type="hidden"]')?.value
+const submitted = () => document.querySelector<HTMLInputElement>('input[name]')?.value
 
 describe('DatePicker', () => {
   it('is chosen and cleared by keyboard', async () => {
@@ -109,7 +110,7 @@ describe('DatePicker', () => {
     render(<DatePicker label="Start" name="start" disabled />)
     await userEvent.click(trigger())
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(document.querySelector<HTMLInputElement>('input[type="hidden"]')?.disabled).toBe(true)
+    expect(document.querySelector<HTMLInputElement>('input[name]')?.disabled).toBe(true)
   })
 
   it('is described by its help text, or by the error in its place', () => {
@@ -131,5 +132,47 @@ describe('DatePicker', () => {
     rerender(<DatePicker label="Start" error="This day has passed." disabled />)
     expect(screen.queryByText('This day has passed.')).toBeNull()
     expect(trigger().hasAttribute('aria-describedby')).toBe(false)
+  })
+
+  it('tells a form of a change once, and goes back on reset', async () => {
+    const heard = vi.fn()
+    const { container } = render(
+      <form onInput={heard}>
+        <DatePicker label="Start" locale="en-GB" name="start" defaultValue={day(10)} />
+      </form>,
+    )
+    await userEvent.click(trigger())
+    await userEvent.click(dayButton(/ 11 March/))
+    expect(submitted()).toBe('2026-03-11')
+    expect(heard).toHaveBeenCalledTimes(1)
+    act(() => container.querySelector('form')?.reset())
+    expect(submitted()).toBe('2026-03-10')
+    expect(trigger().textContent).toBe('10 Mar 2026')
+    expect(heard).toHaveBeenCalledTimes(1)
+  })
+
+  it('is listed by a form while it is required and empty, and the link leads to it', async () => {
+    const send = vi.fn()
+    render(
+      <Form onSubmit={send}>
+        <DatePicker label="Start" name="start" required />
+      </Form>,
+    )
+    expect(descriptionOf(trigger())).toBe('required')
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+    expect(send).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole('link', { name: /^Start: / }))
+    expect(document.activeElement).toBe(trigger())
+  })
+
+  it('leaves arrows with Alt, Ctrl or Cmd to the browser', async () => {
+    render(<DatePicker label="Start" locale="en-GB" defaultValue={day(10)} />)
+    await userEvent.click(trigger())
+    const ten = dayButton(/ 10 March/)
+    await waitFor(() => expect(document.activeElement).toBe(ten))
+    for (const held of ['altKey', 'ctrlKey', 'metaKey']) {
+      expect(fireEvent.keyDown(ten, { key: 'ArrowLeft', [held]: true })).toBe(true)
+    }
+    expect(fireEvent.keyDown(ten, { key: 'ArrowLeft' })).toBe(false)
   })
 })
