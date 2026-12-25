@@ -1,0 +1,25 @@
+@layer dotzy {
+  .dz-dot-wave {
+    /* Dark enough for a light ground, and light enough for a dark one. */
+    --dz-wave-light: light-dark(#a35c00, #ffd27a);
+    --dz-wave-water: light-dark(#4a6a94, #8ba6c9);
+    position: relative;
+    /* Its own stack, so that the sea is behind the children and in front of the page. */
+    isolation: isolate;
+    min-width: 0;
+  }
+  .dz-dot-wave-dots {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* A box that has become smaller must not be held open by its dots. */
+    contain: strict;
+    pointer-events: none;
+  }
+  .dz-dot-wave-dots > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}

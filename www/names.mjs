@@ -37,6 +37,7 @@ export const OTHER_NAMES = {
   'dot-morph': ['particle text', 'shape morph', 'text effect', 'animated logo'],
   'dot-pet': ['cat', 'dog', 'bird', 'frog', 'mascot', 'pixel art'],
   'dot-reveal': ['scroll animation', 'appear', 'fade in', 'text effect', 'entrance', 'dissolve'],
+  'dot-wave': ['sea', 'ocean', 'water', 'hero background', 'waves'],
   'dot-weather': ['rain', 'snow', 'storm', 'lightning', 'fog', 'clouds', 'forecast', 'background'],
   dotzy: ['provider', 'theme', 'dark mode', 'root'],
   drawer: ['sheet', 'bottom sheet', 'side panel', 'offcanvas'],
