@@ -1,8 +1,8 @@
 // Runs at the end of `pnpm build`. Writes a page of Markdown for each component into the package,
 // from its types and its demo, and `llms.txt` that leads there. With `--check` it writes nothing and
 // fails when a prop has no explanation.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { basename, join, resolve } from 'node:path'
 import { groupOf } from '../site/groups.ts'
 import { readApi, WORDS } from './api.mjs'
 
@@ -90,12 +90,32 @@ const pages = api.filter(({ demo }) => demo)
 mkdirSync(out, { recursive: true })
 for (const page of pages) writeFileSync(join(out, `${page.folder}.md`), pageOf(page))
 
+mkdirSync(join(out, 'guides'), { recursive: true })
+const guides = globSync('docs/guides/*.md', { cwd: root })
+  .map((path) => {
+    const text = readFileSync(join(root, path), 'utf8')
+    const field = (name) => new RegExp(`^${name}: (.+)$`, 'm').exec(text)[1]
+    const file = basename(path)
+    writeFileSync(join(out, 'guides', file), text)
+    return {
+      file,
+      title: field('title'),
+      note: field('description'),
+      order: Number(field('order')),
+    }
+  })
+  .sort((a, b) => a.order - b.order)
+
 const groups = Map.groupBy(pages, ({ demo }) => groupOf(demo.order))
 const start = readFileSync(join(root, 'docs/start.md'), 'utf8').trim()
 writeFileSync(
   join(root, 'dist/llms.txt'),
   [
     start,
+    '',
+    '# Guides',
+    '',
+    ...guides.map(({ file, title, note }) => `- [${title}](docs/guides/${file}): ${note}`),
     '',
     '# Components',
     '',
@@ -109,4 +129,4 @@ writeFileSync(
     '',
   ].join('\n'),
 )
-console.log(`${pages.length} pages of docs`)
+console.log(`${pages.length} pages of docs and ${guides.length} guides`)
