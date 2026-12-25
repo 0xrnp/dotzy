@@ -1,15 +1,38 @@
 {
   "name": "dotwork",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "React components drawn with dots. Every state is a wire you can read.",
+  "keywords": [
+    "react",
+    "react-components",
+    "ui",
+    "component-library",
+    "design-system",
+    "dots",
+    "canvas",
+    "accessibility",
+    "base-ui",
+    "shadcn-registry",
+    "diagrams",
+    "data-visualization"
+  ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xrnp/dotwork.git"
+  },
+  "homepage": "https://dots.0xrnp.in",
+  "bugs": {
+    "url": "https://github.com/0xrnp/dotwork/issues"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css"
   ],
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": {
@@ -22,12 +45,18 @@
     "./*": {
       "types": "./dist/*/index.d.ts",
       "default": "./dist/*/index.js"
-    }
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
     "dev": "vite site",
     "themes": "node scripts/themes.mjs",
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/types.mjs && node scripts/docs.mjs",
+    "prepack": "pnpm build",
     "build:site": "vite build site",
     "lint": "biome check .",
     "format": "biome check --write .",
