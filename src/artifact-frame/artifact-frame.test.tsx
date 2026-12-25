@@ -23,6 +23,21 @@ function Broken({ id }: { id: string | undefined }) {
   if (id === 'b') throw new Error('no')
   return <p>made: {id}</p>
 }
+/** Draws itself again when it hears of an error, with another element. */
+function Chat({ id, told }: { id: string; told: (error: unknown) => void }) {
+  const [errors, setErrors] = useState(0)
+  return (
+    <ArtifactFrame
+      title={`${errors} told`}
+      onPreviewError={(error) => {
+        told(error)
+        setErrors((count) => count + 1)
+      }}
+    >
+      <Broken id={id} />
+    </ArtifactFrame>
+  )
+}
 
 describe('ArtifactFrame', () => {
   it('shows the newest version, and goes through the others', async () => {
@@ -161,5 +176,67 @@ describe('ArtifactFrame', () => {
       await user.click(copy)
       expect(await navigator.clipboard.readText()).toBe(code)
     }
+  })
+
+  it('tries a preview again when the page gives another one', () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const page = (id: string) => (
+      <ArtifactFrame title="Card">
+        <Broken id={id} />
+      </ArtifactFrame>
+    )
+    const { rerender } = render(page('b'))
+    expect(screen.getByText(/does not run/)).toBeTruthy()
+    rerender(page('a'))
+    expect(screen.getByText('made: a')).toBeTruthy()
+    log.mockRestore()
+  })
+
+  it('tells the page once of a preview that stays broken, though that draws it again', () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const told = vi.fn()
+    const { rerender } = render(<Chat id="b" told={told} />)
+    expect(told).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('heading').textContent).toBe('1 told')
+    rerender(<Chat id="a" told={told} />)
+    expect(screen.getByText('made: a')).toBeTruthy()
+    rerender(<Chat id="b" told={told} />)
+    expect(told).toHaveBeenCalledTimes(2)
+    log.mockRestore()
+  })
+
+  it('follows the code while it is written, and is not busy around the words about it', () => {
+    const grown: (() => void)[] = []
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(told: () => void) {
+          grown.push(told)
+        }
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    )
+    const frame = (state: 'streaming' | 'done') => (
+      <ArtifactFrame title="Card" code="one" state={state} defaultView="code">
+        text
+      </ArtifactFrame>
+    )
+    const { rerender, unmount } = render(frame('streaming'))
+    const view = screen.getByRole('region', { name: 'Code' })
+    Object.defineProperties(view, { scrollHeight: { value: 900 }, clientHeight: { value: 200 } })
+    act(() => {
+      for (const told of grown) told()
+    })
+    expect(view.scrollTop).toBe(700)
+    const news = [...document.querySelectorAll('.dw-artifact > [role=status]')]
+    expect(news).toHaveLength(2)
+    expect(news.every((status) => status.closest('[aria-busy]') === null)).toBe(true)
+    expect(document.querySelector('[aria-busy]')?.textContent).toContain('one')
+    rerender(frame('done'))
+    expect(document.querySelector('[aria-busy]')).toBeNull()
+    unmount()
+    vi.unstubAllGlobals()
   })
 })

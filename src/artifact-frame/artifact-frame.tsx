@@ -213,7 +213,6 @@ export function ArtifactFrame({
           ...style,
         } as CSSProperties
       }
-      aria-busy={state === 'streaming' || undefined}
     >
       <div className="dw-artifact-head">
         <Heading id={name} className="dw-artifact-title">
@@ -281,6 +280,7 @@ export function ArtifactFrame({
 
       <BaseTabs.Root
         className="dw-artifact-body"
+        aria-busy={state === 'streaming' || undefined}
         value={view}
         onValueChange={(next: ArtifactView) => look(next)}
       >
