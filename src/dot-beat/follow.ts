@@ -29,6 +29,7 @@ const PATIENCE = 4
 
 const isElement = (heard: Heard): heard is HTMLMediaElement => heard instanceof HTMLMediaElement
 const isNode = (heard: Heard): heard is AudioNode => 'context' in heard
+const isStream = (heard: Heard): heard is MediaStream => 'getTracks' in heard
 
 /** Hears something until the returned function is called, and tells how that goes. */
 export function follow(heard: Heard, tell: Tell): () => void {
@@ -44,6 +45,11 @@ export function follow(heard: Heard, tell: Tell): () => void {
     ear?.close()
     ear = null
     if (state !== next) say(next)
+  }
+
+  if (!isElement(heard) && !isNode(heard) && !isStream(heard)) {
+    say('closed')
+    return () => {}
   }
 
   let release: (() => void) | null = null

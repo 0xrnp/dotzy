@@ -98,7 +98,7 @@ const TROUBLES = new Set(['elsewhere', 'closed', 'refused', 'missing', 'broken',
 const READS = 1500
 
 const heardOf = (source: DotBeatSource | null | undefined): Heard | null =>
-  !source ? null : 'current' in source ? source.current : source
+  typeof source !== 'object' || !source ? null : 'current' in source ? source.current : source
 
 /** Music as dots. It hears a player, a microphone or a song of the visitor, and finds the beat. */
 export function DotBeat({

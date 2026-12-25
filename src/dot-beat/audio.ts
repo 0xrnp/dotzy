@@ -92,10 +92,10 @@ export function isElsewhere(element: HTMLMediaElement): boolean {
 
 /**
  * The sound of a player on the page. From here on the player sounds through the audio of the page,
- * so it is only taken when that is awake, stays joined to the speakers, and is never put to sleep.
+ * so take it only when that is awake and it is not from elsewhere. It stays joined to the speakers,
+ * and is never put to sleep.
  */
 export function hearElement(element: HTMLMediaElement): AudioNode {
-  if (isElsewhere(element)) throw new HearingError('elsewhere')
   const old = known.get(element)
   if (old && old.context.state !== 'closed') return old
   const context = pageAudio()

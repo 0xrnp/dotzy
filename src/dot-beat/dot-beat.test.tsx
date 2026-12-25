@@ -102,6 +102,17 @@ describe('a player of the page', () => {
   })
 })
 
+it.each([{}, 'song.mp3', 7, { getTracks: () => [] }])(
+  'stands a source that is none: %s',
+  (source) => {
+    vi.spyOn(FakeAudio.prototype, 'createMediaStreamSource').mockImplementation(() => {
+      throw new DOMException('no sound', 'InvalidStateError')
+    })
+    render(<DotBeat source={source as unknown as MediaStream} />)
+    expect(screen.getByRole('img')).toBeTruthy()
+  },
+)
+
 describe('the microphone', () => {
   it('is asked for only by a press, and let go by the next', async () => {
     const { ask, tracks, yes } = fakeMicrophone()
