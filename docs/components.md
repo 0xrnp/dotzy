@@ -18,6 +18,7 @@ is the shadcn/ui list as read on 24 Dec 2026 (66 entries and its AI section).
 | Your own site    | Hero, ProjectList, PostList, Activity, Experience, SiteHeader, SiteFooter, SiteSearch, ThemePicker, useSavedTheme, PostNav, ShareLinks, Subscribe, Quotes, Pricing                                                                              |
 | Explaining       | Player, ArrayView, TreeView, GraphView, GridView, LinkedListView, Sequence, StateMachine                                                                                                                                                        |
 | Canvas           | Canvas with pan, zoom, groups and links that find their way, CanvasControls, CanvasMinimap, SchemaMap                                                                                                                                           |
+| Made of dots     | DotDisplay, DotClock, DotImage, DotMap, DotField, DotLoader, ProgressRing, Gauge, Burst, useBurst                                                                                                                                               |
 | Wires themselves | Wire (also the spinner), WireText                                                                                                                                                                                                               |
 
 ## Left out on purpose
