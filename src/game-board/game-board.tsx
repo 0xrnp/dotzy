@@ -192,6 +192,8 @@ interface Play {
   overAt: number
   pressed: GameKey[]
   held: Set<GameKey>
+  /** The keys that are down, by their place, as two of them can stand for one. */
+  places: Map<string, GameKey>
   pointer: GamePointer | null
   /** Where the swipe began, whether it has steered, and a finger's dot that is not drawn yet. */
   swipe: { x: number; y: number; done: boolean; wait: GamePointer | null } | null
@@ -299,6 +301,7 @@ export function GameBoard({
     overAt: 0,
     pressed: [],
     held: new Set(),
+    places: new Map(),
     pointer: null,
     swipe: null,
   })
@@ -426,6 +429,7 @@ export function GameBoard({
     const state = play.current
     const leave = () => {
       state.held.clear()
+      state.places.clear()
       if (latest.current.pauseOnLeave) setRunning(false)
     }
     const observer = new IntersectionObserver(
@@ -456,7 +460,17 @@ export function GameBoard({
       if (!(relatedTarget instanceof Node && box?.contains(relatedTarget))) leave()
     }
     box?.addEventListener('focusout', blur)
+    // On all of it, because the keyboard may have gone to another of its controls by now.
+    const release = (event: globalThis.KeyboardEvent) => {
+      const place = event.code || event.key
+      const key = state.places.get(place)
+      if (!key) return
+      state.places.delete(place)
+      if (![...state.places.values()].includes(key)) state.held.delete(key)
+    }
+    box?.addEventListener('keyup', release)
     return () => {
+      box?.removeEventListener('keyup', release)
       box?.removeEventListener('focusout', blur)
       observer.disconnect()
       document.removeEventListener('visibilitychange', tab)
@@ -521,6 +535,11 @@ export function GameBoard({
     field.current?.focus({ preventScroll: true })
   }
 
+  const hold = (event: KeyboardEvent, key: GameKey) => {
+    play.current.places.set(event.code || event.key, key)
+    play.current.held.add(key)
+  }
+
   // On the board and its own buttons only, so that sliders and fields beside it keep their keys.
   const keyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
@@ -528,7 +547,7 @@ export function GameBoard({
     const direction = KEYS[event.key] ?? KEYS[event.code]
     if (direction) {
       event.preventDefault()
-      play.current.held.add(direction)
+      hold(event, direction)
       press(direction, event.repeat)
       return
     }
@@ -542,7 +561,7 @@ export function GameBoard({
     if (!onBoard || (event.key !== 'Enter' && event.key !== ' ')) return
     event.preventDefault()
     if (event.key === ' ') {
-      play.current.held.add('action')
+      hold(event, 'action')
       if (!event.repeat && onPress?.('action') === true) return
       if (actionLabel !== undefined && latest.current.running) {
         if (!event.repeat) queue('action')
@@ -550,11 +569,6 @@ export function GameBoard({
       }
     }
     if (!event.repeat) toggle()
-  }
-
-  const keyUp = (event: KeyboardEvent<HTMLElement>) => {
-    const key = event.key === ' ' ? 'action' : (KEYS[event.key] ?? KEYS[event.code])
-    if (key) play.current.held.delete(key)
   }
 
   const point = (event: PointerEvent<HTMLDivElement>, down: boolean): GamePointer | null => {
@@ -637,7 +651,6 @@ export function GameBoard({
         data-key={key}
         aria-label={name}
         onKeyDown={keyDown}
-        onKeyUp={keyUp}
         // At the press and not at the release, and the keyboard stays where it was.
         onPointerDown={(event) => {
           if (event.button === 0) press(key)
@@ -705,7 +718,6 @@ export function GameBoard({
           data-draws={onPointer ? '' : undefined}
           style={live ? undefined : { width: gap * across + 2, aspectRatio: `${across} / ${down}` }}
           onKeyDown={keyDown}
-          onKeyUp={keyUp}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           onPointerDown={pointerDown}
@@ -755,7 +767,6 @@ export function GameBoard({
                 className="dw-game-start"
                 variant={running && !over ? 'quiet' : 'solid'}
                 onKeyDown={keyDown}
-                onKeyUp={keyUp}
                 // Safari takes the keyboard away from the board at a press, which would pause.
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={startByHand}

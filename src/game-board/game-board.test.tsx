@@ -130,6 +130,26 @@ describe('GameBoard', () => {
     expect(steps.at(-1)?.keys.held.has('right')).toBe(false)
   })
 
+  it('holds a key by its place, until it is let go on the board or a control of it', async () => {
+    const onKeyUp = vi.fn()
+    const { steps, board } = setup({
+      defaultRunning: true,
+      actions: <button type="button">more</button>,
+      onKeyUp,
+    })
+    const held = () => [...(steps.at(-1)?.keys.held ?? [])]
+    key(board(), 'ArrowRight', { code: 'ArrowRight' })
+    key(board(), 'd', { code: 'KeyD' })
+    await pass(0.15)
+    fireEvent.keyUp(board(), { key: 'd', code: 'KeyD' })
+    expect(held()).toEqual(['right'])
+    const more = screen.getByRole('button', { name: 'more' })
+    act(() => more.focus())
+    fireEvent.keyUp(more, { key: 'ArrowRight', code: 'ArrowRight' })
+    expect(held()).toEqual([])
+    expect(onKeyUp).toHaveBeenCalledTimes(2)
+  })
+
   it('starts and pauses with Enter, P and the space bar, once for a held key', async () => {
     const { board, onRunningChange } = setup()
     key(board(), 'Enter')
