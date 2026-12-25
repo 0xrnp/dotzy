@@ -10,6 +10,8 @@
     display: block;
     fill: currentColor;
     overflow: visible;
+    /* Out of sight it rests: Safari draws each of its dots again in every frame. */
+    content-visibility: auto;
   }
   .dw-dot-loader circle {
     scale: 0.42;
