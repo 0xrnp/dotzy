@@ -88,14 +88,18 @@ export function Suggestions({
 
   // New questions often take the place of the one that was pressed. The focus stays in the row.
   const lost = useRef(false)
+  /** The focus is in the row. When its questions go, it stays there until someone moves it. */
+  const [isHeld, setHeld] = useState(false)
   const ids = JSON.stringify(chips.map(([id]) => id))
   // biome-ignore lint/correctness/useExhaustiveDependencies: `ids` says when there are other chips
   useLayoutEffect(() => {
-    if (!lost.current) return
+    const isInRow = row.current !== null && row.current === document.activeElement
+    if (!lost.current && !isInRow) return
     lost.current = false
     // The row still stands where the old questions were.
     if (row.current) row.current.scrollLeft = 0
-    row.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus({ preventScroll: true })
+    const chip = row.current?.querySelector<HTMLElement>('[tabindex="0"]')
+    ;(chip ?? row.current)?.focus({ preventScroll: true })
   }, [ids])
 
   const pick = async (id: string, item: Suggestion) => {
@@ -142,7 +146,8 @@ export function Suggestions({
     buttons[(to + buttons.length) % buttons.length]?.focus()
   }
 
-  if (chips.length === 0) return null
+  const isEmpty = chips.length === 0
+  if (isEmpty && !isHeld) return null
   const signalOf = (id: string): Signal => {
     if (work?.id === id) return work.failed ? 'failed' : 'busy'
     return lit === id && !busy && !disabled ? 'lit' : 'idle'
@@ -151,11 +156,22 @@ export function Suggestions({
   return (
     <fieldset
       {...rest}
-      className={className ? `dw-suggestions ${className}` : 'dw-suggestions'}
+      className={
+        // Out of sight, and without a place on the page.
+        isEmpty ? 'dw-hidden' : className ? `dw-suggestions ${className}` : 'dw-suggestions'
+      }
       aria-label={label}
       onKeyDown={move}
+      onFocus={(event) => {
+        rest.onFocus?.(event)
+        setHeld(true)
+      }}
+      onBlur={(event) => {
+        rest.onBlur?.(event)
+        if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false)
+      }}
     >
-      <div ref={row} className="dw-suggestions-row">
+      <div ref={row} className="dw-suggestions-row" tabIndex={isEmpty ? -1 : undefined}>
         {chips.map(([id, item]) => (
           <Chip
             key={id}

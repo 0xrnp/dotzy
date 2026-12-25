@@ -114,4 +114,25 @@ describe('Suggestions', () => {
     render(<Suggestions items={['Pay\u202E001']} onPick={() => {}} />)
     expect(chip('Pay\\u202E001')).toBeTruthy()
   })
+
+  it('keeps the place of the keyboard when the page takes the questions away', async () => {
+    const page = (texts: string[]) => (
+      <>
+        <Suggestions items={texts} onPick={() => {}} />
+        <button type="button">after</button>
+      </>
+    )
+    const { rerender } = render(page(['One', 'Two']))
+    await userEvent.click(chip('One'))
+    rerender(page([]))
+    expect(document.activeElement).not.toBe(document.body)
+    expect(screen.queryByRole('button', { name: 'One' })).toBeNull()
+    // New ones take the focus over, if it is still there.
+    rerender(page(['Three']))
+    expect(document.activeElement).toBe(chip('Three'))
+    rerender(page([]))
+    await userEvent.tab()
+    expect(document.activeElement).toBe(chip('after'))
+    expect(screen.queryByRole('group')).toBeNull()
+  })
 })
