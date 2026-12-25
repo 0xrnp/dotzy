@@ -1,0 +1,105 @@
+@layer dotwork {
+  .dw-json {
+    width: 100%;
+    min-width: 0;
+  }
+  .dw-json-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    align-items: end;
+  }
+  .dw-json-tools > .dw-find {
+    flex: 1 1 280px;
+    min-width: 0;
+  }
+  .dw-json-tools > .dw-button {
+    margin-bottom: 26px;
+  }
+  .dw-json-tree {
+    position: relative;
+    font-family: var(--dw-font-code);
+    font-size: 0.875em;
+    /* The rows are kept in place by hand. */
+    overflow-anchor: none;
+  }
+  .dw-json-row {
+    display: flex;
+    width: 100%;
+    min-height: 28px;
+    border-radius: var(--dw-radius);
+    outline: 0;
+    cursor: default;
+  }
+  [data-placed] > .dw-json-row {
+    position: absolute;
+    left: 0;
+  }
+  .dw-json-row:is(:hover, [data-found]) {
+    background: var(--dw-raised);
+  }
+  .dw-json-row[aria-expanded] {
+    cursor: pointer;
+  }
+  .dw-json-row:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: -2px;
+  }
+  /* One strand of dots for each level that is open around it. */
+  .dw-json-rails {
+    flex: none;
+    width: calc(var(--dw-json-level) * 20px);
+    background: var(--dw-faint);
+    mask: radial-gradient(circle at 12px 2px, #000 0.9px, transparent 1.3px) 0 0 / 20px 4px;
+  }
+  .dw-json-toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 28px;
+    transition: rotate var(--dw-move-snap);
+  }
+  .dw-json-toggle > .dw-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .dw-json-toggle[data-open="true"] {
+    rotate: 90deg;
+  }
+  .dw-json-text {
+    flex: 1;
+    min-width: 0;
+    padding: 3px 8px 3px 2px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  .dw-json-name {
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-json-name[data-index],
+  .dw-json-quiet {
+    color: var(--dw-quiet);
+    font-weight: normal;
+  }
+  .dw-json-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    align-items: baseline;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--dw-line);
+  }
+  .dw-json-path {
+    flex: 1 1 14em;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--dw-quiet);
+    font-family: var(--dw-font-code);
+    font-size: 0.875em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
