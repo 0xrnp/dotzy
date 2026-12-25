@@ -62,7 +62,8 @@ export interface Style {
   renderMath: ((tex: string, display: boolean) => ReactNode) | undefined
   headingLevel: number
   idPrefix: string | undefined
-  words: MarkdownLabels
+  /** Functions only where the page gave them: a server cannot hand its own to the browser. */
+  words: Omit<MarkdownLabels, 'footnote' | 'back'> & Partial<MarkdownLabels>
 }
 
 interface Scene {
@@ -89,9 +90,12 @@ const elementOf = (tag: Tag, { components }: Style): ElementType =>
   components[tag] ?? OURS[tag] ?? tag
 const HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const
 
-/** `id` in an address, whatever the label is made of. */
+/**
+ * `id` in an address, whatever the label is made of. Its own start keeps `constructor` and its like
+ * apart from what every object has.
+ */
 export const noteId = (label: string) =>
-  label.replace(/[^a-z\d-]/g, (sign) => `_${sign.codePointAt(0)?.toString(16)}`)
+  `${label.replace(/[^a-z\d-]/g, (sign) => `_${sign.codePointAt(0)?.toString(16)}`)}`
 
 export const drawBlock = (block: Block, style: Style): ReactNode =>
   draw(block.node, { block, style }, block.at)

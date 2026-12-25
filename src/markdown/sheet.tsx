@@ -8,22 +8,19 @@ import {
   drawNote,
   isLoose,
   type ListItem,
-  type MarkdownLabels,
   noteId,
   type Style,
 } from './draw'
 import type { MarkdownProps } from './markdown'
 import type { Block, Parsed, ParseOptions } from './parse'
 
-const LABELS: MarkdownLabels = {
+const LABELS: Style['words'] = {
   note: 'Note',
   tip: 'Tip',
   important: 'Important',
   warning: 'Warning',
   caution: 'Caution',
   footnotes: 'Footnotes',
-  footnote: (number) => `Footnote ${number}`,
-  back: (number, place) => `Back to the text, footnote ${number}, place ${place}`,
   done: 'Done',
   open: 'Not done',
   picture: (words, site) => (words ? `${words} (picture on ${site})` : `Picture on ${site}`),
