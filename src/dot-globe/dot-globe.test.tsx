@@ -9,7 +9,7 @@ import { Dotzy } from '../look/provider'
 import { DotGlobe, type DotGlobePlace, type DotGlobeProps } from '.'
 import { type Name, settle } from './names'
 import { arch, ball, clear, Eye, facing, toVector, type Vector, visible } from './sphere'
-import { shortWay, Turn, turnByKey } from './turn'
+import { shortWay, Turn, turnByHand, turnByKey } from './turn'
 
 const places: DotGlobePlace[] = [
   { id: 'osa', label: 'Osaka', at: [34.7, 135.5], signal: 'live' },
@@ -112,6 +112,58 @@ describe('Turn', () => {
     expect(turnByKey(turn, { ...key, key: 'a' })).toBe(false)
     expect(turnByKey(turn, key)).toBe(true)
     expect(turn.goal.yaw).toBeGreaterThan(0)
+  })
+})
+
+describe('turnByHand', () => {
+  const setup = (mine?: (target: EventTarget | null) => boolean) => {
+    const element = document.createElement('div')
+    const turn = new Turn(0, 0, [-1, 1])
+    const end = turnByHand(element, turn, { radius: () => 100, changed: () => {}, mine })
+    const at = (pointerId: number, clientX: number, clientY: number, buttons = 1) => ({
+      pointerId,
+      clientX,
+      clientY,
+      buttons,
+      button: 0,
+    })
+    return { element, turn, end, at }
+  }
+
+  it('lets go when the button was released somewhere else', () => {
+    const { element, turn, at } = setup()
+    fireEvent.pointerDown(element, at(1, 0, 0))
+    fireEvent.pointerMove(element, at(1, 3, 0))
+    // Too short for a drag, so nobody told that the button went up outside.
+    fireEvent.pointerMove(element, at(1, 60, 0, 0))
+    expect(turn.held).toBe(false)
+    fireEvent.pointerMove(element, at(1, 90, 0))
+    expect(turn.yaw).toBe(0)
+  })
+
+  it('begins again with a new press', () => {
+    const { element, turn, at } = setup()
+    fireEvent.pointerDown(element, at(1, 0, 0))
+    fireEvent.pointerDown(element, at(2, 50, 0))
+    fireEvent.pointerMove(element, at(1, 40, 0))
+    expect(turn.yaw).toBe(0)
+    fireEvent.pointerMove(element, at(2, 70, 0))
+    expect(turn.yaw).toBeCloseTo(-0.2)
+    fireEvent.pointerUp(element, at(2, 70, 0, 0))
+    expect(turn.held).toBe(false)
+    expect(element.dataset.turning).toBeUndefined()
+  })
+
+  it('goes back when the browser takes a finger to scroll', () => {
+    const { element, turn, at } = setup()
+    turn.to(0.5, 0.3)
+    fireEvent.pointerDown(element, at(1, 0, 0))
+    fireEvent.pointerMove(element, at(1, 2, 14))
+    expect(turn.pitch).toBeCloseTo(0.14)
+    fireEvent.pointerCancel(element, at(1, 2, 14, 0))
+    for (let i = 0; i < 40; i++) turn.step(0.05, 'lively')
+    // To where it was going before the finger came.
+    expect([turn.yaw, turn.pitch]).toEqual([expect.closeTo(0.5), expect.closeTo(0.3)])
   })
 })
 
@@ -287,7 +339,7 @@ describe('the world', () => {
     const before = placeOf('Lisbon')
     const lisbon = screen.getByRole('button', { name: 'Lisbon' })
     fireEvent.pointerDown(lisbon, { pointerId: 1, button: 0, clientX: 200, clientY: 200 })
-    fireEvent.pointerMove(view(), { pointerId: 1, clientX: 230, clientY: 200 })
+    fireEvent.pointerMove(view(), { pointerId: 1, buttons: 1, clientX: 230, clientY: 200 })
     fireEvent.pointerUp(view(), { pointerId: 1, clientX: 230, clientY: 200 })
     fireEvent.click(lisbon, { detail: 1 })
     expect(press).not.toHaveBeenCalled()

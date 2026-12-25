@@ -147,12 +147,11 @@ export class SystemStage {
       onStep: (dt, now) => this.#step(dt, now),
     })
     this.#ends = [
-      turnByHand(
-        view,
-        this.#turn,
-        () => this.#radius(),
-        () => this.#board.wake(),
-      ),
+      turnByHand(view, this.#turn, {
+        radius: () => this.#radius(),
+        changed: () => this.#board.wake(),
+        mine: (target) => !(target instanceof Element && target.closest('.dz-solar-said')),
+      }),
       this.#listen(),
     ]
     this.show(scene)

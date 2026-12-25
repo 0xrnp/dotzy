@@ -160,15 +160,13 @@ export class GlobeStage {
         this.#attended = attended
         this.#board.wake()
       }),
-      turnByHand(
-        view,
-        this.#turn,
-        () => this.#radius,
-        () => {
+      turnByHand(view, this.#turn, {
+        radius: () => this.#radius,
+        changed: () => {
           this.#waits = WAITS
           this.#board.wake()
         },
-      ),
+      }),
     ]
     this.show(scene)
   }

@@ -206,6 +206,24 @@ describe('the view', () => {
     expect(placeOf('Mill')).toBe(before)
   })
 
+  it('turns by hand, but not by a press on what it says', async () => {
+    show({ selected: 'mill' }, 'calm')
+    await pass(3)
+    const drag = (on: Element, by: number) => {
+      const at = { pointerId: 1, button: 0, buttons: 1, clientY: 50 }
+      fireEvent.pointerDown(on, { ...at, clientX: 100 })
+      fireEvent.pointerMove(on, { ...at, clientX: 100 + by })
+      fireEvent.pointerUp(on, { ...at, buttons: 0, clientX: 100 + by })
+    }
+    const before = placeOf('Stall')
+    drag(screen.getByRole('link', { name: 'rye' }), 60)
+    await pass(1)
+    expect(placeOf('Stall')).toBe(before)
+    drag(screen.getByRole('group', { name: 'Turn it with the arrow keys' }), 60)
+    await pass(1)
+    expect(placeOf('Stall')).not.toBe(before)
+  })
+
   it('shows all names when the page wants that', async () => {
     show({ names: true })
     await pass(1)

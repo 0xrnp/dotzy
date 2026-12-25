@@ -104,19 +104,31 @@ export class Turn {
 export function turnByHand(
   element: HTMLElement,
   turn: Turn,
-  /** Pixels for one radian. */
-  radius: () => number,
-  changed: () => void,
+  {
+    radius,
+    changed,
+    mine = () => true,
+  }: {
+    /** Pixels for one radian. */
+    radius: () => number
+    changed: () => void
+    /** Whether a press on this turns it. What is written over it may want to be selected. */
+    mine?: ((target: EventTarget | null) => boolean) | undefined
+  },
 ): () => void {
   let pointer: number | null = null
+  let before = turn.goal
   let [x, y, time] = [0, 0, 0]
   let speed = { yaw: 0, pitch: 0 }
   let dragged = false
 
   const down = (event: PointerEvent) => {
-    if (pointer !== null || event.button !== 0) return
+    if (event.button !== 0 || !mine(event.target)) return
+    // Also when one is held already, because nobody tells when that is released outside.
+    if (pointer === null) before = turn.goal
     pointer = event.pointerId
     dragged = false
+    delete element.dataset.turning
     ;[x, y, time] = [event.clientX, event.clientY, event.timeStamp]
     speed = { yaw: 0, pitch: 0 }
     turn.hold()
@@ -124,6 +136,10 @@ export function turnByHand(
   }
   const move = (event: PointerEvent) => {
     if (event.pointerId !== pointer) return
+    if (event.buttons === 0) {
+      end(event)
+      return
+    }
     const [dx, dy] = [event.clientX - x, event.clientY - y]
     if (!dragged) {
       if (Math.hypot(dx, dy) < FIRM) return
@@ -148,6 +164,13 @@ export function turnByHand(
     if (event.pointerId !== pointer) return
     pointer = null
     delete element.dataset.turning
+    if (event.type === 'pointercancel') {
+      // The finger scrolls the page, and what it did until the browser knew that was no turn.
+      turn.held = false
+      turn.to(before.yaw, before.pitch)
+      changed()
+      return
+    }
     const rested = event.type !== 'pointerup' || event.timeStamp - time > RESTED
     const limit = (n: number) => Math.min(5, Math.max(-5, n))
     turn.release(rested ? 0 : limit(speed.yaw), rested ? 0 : limit(speed.pitch))
