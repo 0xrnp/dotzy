@@ -16,6 +16,7 @@ const GROUPS: [from: number, name: string][] = [
   [118, 'Canvas'],
   [120, 'Writing'],
   [130, 'Your own site'],
+  [140, 'Made of dots'],
 ]
 
 export const groupOf = (order: number) => GROUPS.findLast(([from]) => from <= order)?.[1]
