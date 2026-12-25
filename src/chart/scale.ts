@@ -22,9 +22,10 @@ export function numberTicks(min: number, max: number, count: number): number[] {
   const step = stepFor(max - min, count)
   const first = Math.ceil(min / step - 1e-9)
   const last = Math.floor(max / step + 1e-9)
-  // Multiplied, because adding steps up turns 0.3 into 0.30000000000000004.
+  // Rounded, because three steps of 0.1 are 0.30000000000000004.
+  const places = Math.min(100, Math.max(0, -Math.floor(Math.log10(step) + 1e-9)))
   return Array.from({ length: Math.max(0, last - first + 1) }, (_, i) =>
-    Number(((first + i) * step).toPrecision(12)),
+    Number(((first + i) * step).toFixed(places)),
   )
 }
 

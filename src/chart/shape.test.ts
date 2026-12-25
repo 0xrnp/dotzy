@@ -5,6 +5,13 @@ import { dateLabel, dateTicks, decimals, numberTicks, spread, valueAxis } from '
 import { clip, type Dots, dash, pointAt, runs, shareAt, smooth, thin, thinTo } from './shape'
 
 describe('number ticks', () => {
+  it('tells large numbers apart that lie close together', () => {
+    const start = 1_798_166_400_001
+    expect(numberTicks(start, start + 29, 4).map((tick) => tick - start)).toEqual([9, 19, 29])
+    expect(numberTicks(0, 0.4, 4)).toEqual([0, 0.1, 0.2, 0.3, 0.4])
+    expect(numberTicks(0, 3e-15, 3)).toEqual([0, 1e-15, 2e-15, 3e-15])
+  })
+
   it('are round, inside the range and free of rounding dust', () => {
     expect(numberTicks(0, 1, 5)).toEqual([0, 0.2, 0.4, 0.6, 0.8, 1])
     expect(numberTicks(-30, 70, 5)).toEqual([-20, 0, 20, 40, 60])
