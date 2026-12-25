@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it, vi } from 'vitest'
+import { ON_A_SERVER } from '../../vite.config'
 import { Markdown } from '.'
 
 const given = vi.hoisted(() => ({ functions: [] as string[] }))
@@ -28,4 +29,23 @@ it('hands no function of its own to the browser, so that it works in a server co
   expect(html).toContain('aria-label="Footnote 1"')
   expect(html).toContain('Back to the text, footnote 1, place 1')
   expect(given.functions).toEqual([])
+})
+
+it('keeps every file that reads a text on the server, and those with state in the browser', () => {
+  const files = import.meta.glob<string>('./*.{ts,tsx}', {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  })
+  const own = Object.keys(files).filter((file) => !/test|demo|index/.test(file))
+  const inBrowser = own.filter((file) =>
+    /\b(?:createContext|use(?:State|Effect|DeferredValue)?)[(<]/.test(files[file] ?? ''),
+  )
+  const listed = ON_A_SERVER.filter((file) => file.startsWith('markdown/'))
+  expect(listed.map((file) => file.replace('markdown/', ''))).toEqual(
+    own
+      .filter((file) => !inBrowser.includes(file))
+      .map((file) => file.replace(/^\.\/|\.tsx?$/g, ''))
+      .sort(),
+  )
 })

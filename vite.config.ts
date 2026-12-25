@@ -22,6 +22,7 @@ export const ON_A_SERVER = [
   'look/theme',
   'markdown/address',
   'markdown/draw',
+  'markdown/limits',
   'markdown/markdown',
   'markdown/math',
   'markdown/parse',
