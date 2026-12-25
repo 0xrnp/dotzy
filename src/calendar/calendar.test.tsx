@@ -224,4 +224,45 @@ describe('Calendar', () => {
     expect(change).not.toHaveBeenCalled()
     expect(document.querySelector<HTMLInputElement>('input[name]')?.disabled).toBe(true)
   })
+
+  it('is sent with a form elsewhere on the page', () => {
+    render(
+      <>
+        <form id="there" />
+        <View form="there" name="stay" defaultValue={day(10)} />
+      </>,
+    )
+    const form = document.querySelector('form') as HTMLFormElement
+    expect(new FormData(form).getAll('stay')).toEqual(['2027-03-10'])
+  })
+
+  it('opens at today, or at the nearest day that can be chosen', () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: day(15) })
+    const { rerender } = render(<View min={new Date(1950, 0, 1)} max={day(1, 11)} />)
+    screen.getByRole('grid', { name: 'March 2027' })
+    rerender(<View key="past" min={new Date(1950, 0, 1)} max={new Date(2009, 4, 1)} />)
+    screen.getByRole('grid', { name: 'May 2009' })
+    rerender(<View key="ahead" min={day(1, 6)} />)
+    screen.getByRole('grid', { name: 'July 2027' })
+    vi.useRealTimers()
+  })
+
+  it.each([
+    ['a list', [day(12)]],
+    ['a function', (date: Date) => date.getTime() === day(12).getTime()],
+  ])('begins a new range behind a day that cannot be chosen, as %s', async (_, disabledDates) => {
+    const change = vi.fn()
+    render(
+      <View range defaultMonth={day(1)} disabledDates={disabledDates} onValueChange={change} />,
+    )
+    await userEvent.click(button(/ 10 March/))
+    await userEvent.hover(button(/ 14 March/))
+    expect(chosen()).toEqual(['2027-03-10'])
+    await userEvent.click(button(/ 14 March/))
+    expect(change).not.toHaveBeenCalled()
+    expect(chosen()).toEqual(['2027-03-14'])
+    screen.getByText('Now choose the last day.')
+    await userEvent.click(button(/ 13 March/))
+    expect(change.mock.calls).toEqual([[[day(13), day(14)]]])
+  })
 })

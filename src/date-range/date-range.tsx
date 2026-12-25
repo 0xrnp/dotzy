@@ -36,7 +36,10 @@ export interface DateRangeFieldProps
   defaultValue?: DayRange | null | undefined
   /** Called when both days are chosen, and with `null` when they are cleared. */
   onValueChange?: ((value: DayRange | null) => void) | undefined
-  /** Ranges to choose with one press, such as `{ label: 'last 7 days', from: -6 }`. */
+  /**
+   * Ranges to choose with one press, such as `{ label: 'last 7 days', from: -6 }`. One that goes
+   * across a day of `disabledDates` cannot be pressed.
+   */
   shortcuts?: readonly DateShortcut[] | undefined
   /** What is on which day: a dot under the day, and read out. */
   marks?: readonly DayMark[] | undefined
@@ -129,10 +132,14 @@ export function DateRangeField({
     onValueChange?.(next)
   }
   const [open, setOpen] = useState(false)
-  const { pending, shown, pointed, pick, point, cancel } = useRangePick(chosen, (next) => {
-    change(next)
-    setOpen(false)
-  })
+  const { pending, shown, pointed, pick, point, cancel } = useRangePick(
+    chosen,
+    (next) => {
+      change(next)
+      setOpen(false)
+    },
+    disabledDates,
+  )
 
   const { portal } = useDotwork()
   const language = useLocale(locale)
@@ -231,7 +238,7 @@ export function DateRangeField({
               {shortcuts.length > 0 ? (
                 <fieldset className="dw-dates-shortcuts" aria-label={shortcutsLabel}>
                   {shortcuts.map((shortcut) => {
-                    const range = daysOf(shortcut, { min, max })
+                    const range = daysOf(shortcut, { min, max, disabledDates })
                     const on = !pending && isSame(range, chosen)
                     return (
                       <button

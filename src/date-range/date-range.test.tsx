@@ -158,4 +158,15 @@ describe('DateRangeField', () => {
     expect(trigger().textContent).toMatch(/^10\W+12/)
     expect(document.querySelector<HTMLInputElement>('input[name]')?.disabled).toBe(true)
   })
+
+  it('has no shortcut across a day that cannot be chosen', async () => {
+    const shortcuts = [
+      { label: 'to it', from: day(8), to: day(12) },
+      { label: 'over it', from: day(8), to: day(14) },
+      { label: 'before it', from: day(8), to: day(11) },
+    ]
+    render(<View shortcuts={shortcuts} disabledDates={[day(12)]} />)
+    await userEvent.click(trigger())
+    expect(shortcuts.map(({ label }) => button(label).disabled)).toEqual([true, true, false])
+  })
 })

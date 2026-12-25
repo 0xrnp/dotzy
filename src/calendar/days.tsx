@@ -35,7 +35,10 @@ export interface DayLimits {
   min?: Date | undefined
   /** The last day that can be chosen. */
   max?: Date | undefined
-  /** Days that cannot be chosen: a list, or a function that is asked about each. */
+  /**
+   * Days that cannot be chosen: a list, or a function that is asked about each. A range cannot go
+   * across one: choosing a day behind it begins a new range there.
+   */
   disabledDates?: readonly Date[] | ((date: Date) => boolean) | undefined
 }
 
@@ -145,6 +148,12 @@ const monthOf = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 1)
 const isBetween = (date: Date, from: Date, count: number) =>
   date >= from && date < new Date(from.getFullYear(), from.getMonth() + count, 1)
 
+/** The nearest day that can be chosen. */
+const within = (date: Date, first: Date | null, last: Date | null) => {
+  if (first && date < first) return first
+  return last && date > last ? last : date
+}
+
 /** The months themselves, for `Calendar` and `DateRangeField`. */
 export function Days({
   chosen,
@@ -176,8 +185,8 @@ export function Days({
   const first = dayOf(min)
   const last = dayOf(max)
 
-  const [turned, setTurned] = useState(() => dayOf(defaultMonth) ?? chosen?.[0] ?? first)
-  const shown = turned ?? (live ? new Date() : null)
+  const [turned, setTurned] = useState(() => dayOf(defaultMonth) ?? chosen?.[0])
+  const shown = turned ?? (live ? within(new Date(), first, last) : null)
   const month = shown && monthOf(shown)
 
   // A choice made elsewhere, such as with a shortcut, is brought into view.

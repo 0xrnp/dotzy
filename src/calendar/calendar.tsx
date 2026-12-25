@@ -116,6 +116,7 @@ export function Calendar(props: CalendarProps) {
     required = false,
     requiredLabel,
     name,
+    form,
     previousMonthLabel,
     nextMonthLabel,
     todayLabel,
@@ -145,7 +146,11 @@ export function Calendar(props: CalendarProps) {
     if (!props.range) props.onValueChange?.(next?.[0] ?? null)
     else if (next) props.onValueChange?.(next)
   }
-  const { pending, shown, pointed, pick, point, cancel } = useRangePick(chosen, change)
+  const { pending, shown, pointed, pick, point, cancel } = useRangePick(
+    chosen,
+    change,
+    disabledDates,
+  )
   const pickOne = (day: Date) => {
     const again = isoOf(day) === from
     if (!(again && required)) change(again ? null : [day, day])
@@ -160,7 +165,7 @@ export function Calendar(props: CalendarProps) {
       ?.closest('fieldset')
       ?.querySelector<HTMLElement>('.dw-date-button[tabindex="0"]')
       ?.focus()
-  const held = { name, disabled, required, onFocus: focusDay }
+  const held = { name, form, disabled, required, onFocus: focusDay }
 
   return (
     <Field.Root
