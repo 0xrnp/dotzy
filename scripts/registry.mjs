@@ -149,7 +149,10 @@ export function registry(url = `${HOME}/r`) {
       type: name === 'engine' || name === 'look' ? 'registry:lib' : 'registry:ui',
       title,
       description,
-      dependencies: [...packages].sort().map((used) => `${used}@${versions[used]}`),
+      // A range, so that `add` leaves a newer version of the user's where it is.
+      dependencies: [...packages]
+        .sort()
+        .map((used) => `${used}@^${versions[used].replace('^', '')}`),
       registryDependencies: [...others].sort().map((other) => `${url}/${other}.json`),
       ...(name === 'look' && { docs: START }),
       files: files.map(([file, { text }]) => ({
