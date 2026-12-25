@@ -73,6 +73,8 @@ export function DotFireworks({
   ...rest
 }: DotFireworksProps) {
   const live = useLive()
+  const [draws, setDraws] = useState(true)
+  /** The words are seen as text, because sparks cannot write them. */
   const [plain, setPlain] = useState(false)
   const [over, setOver] = useState(false)
   const [paused, setPaused] = useState(false)
@@ -91,13 +93,14 @@ export function DotFireworks({
       motion: latest.current.motion,
       follows: true,
       onPlay: () => setOver(false),
+      onWritten: (written) => setPlain(!written),
       onEnd: () => {
         setOver(true)
         latest.current.onEnd?.()
       },
     })
     stage.current = made
-    if (!made.draws) setPlain(true)
+    if (!made.draws) setDraws(false)
     return () => {
       made.destroy()
       stage.current = null
@@ -122,7 +125,7 @@ export function DotFireworks({
   }, [live, words, count, color, palette, after])
 
   const letters = { '--dz-morph-letters': lettersOf(words) } as CSSProperties
-  const hidden = live && !plain
+  const plays = live && draws
   return (
     <div
       {...rest}
@@ -139,7 +142,11 @@ export function DotFireworks({
       }}
     >
       {words ? (
-        <span className={hidden ? 'dz-dot-fireworks-words dz-hidden' : 'dz-dot-fireworks-words'}>
+        <span
+          className={
+            plays && !plain ? 'dz-dot-fireworks-words dz-hidden' : 'dz-dot-fireworks-words'
+          }
+        >
           {words}
         </span>
       ) : null}
@@ -149,7 +156,7 @@ export function DotFireworks({
         </span>
       ) : null}
       {front ? <div className="dz-dot-fireworks-front">{front}</div> : null}
-      {hidden && motion === 'lively' && !over ? (
+      {plays && motion === 'lively' && !over ? (
         <Turn
           paused={paused}
           label={paused ? playLabel : pauseLabel}

@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeCanvases, pass, sizeOf, stop } from '../dot-board/canvas.test.helper'
 import { Dotzy } from '../look/provider'
 import { DotMorph, type DotMorphShape } from '.'
+import { fakeLetters } from './letters.test.helper'
 import { pair } from './pair'
 import { gapFor, readViewBox, wrap } from './shape'
 import { MorphStage } from './stage'
@@ -182,6 +183,19 @@ describe('reading shapes', () => {
     expect(wrap([], wide, 1)).toEqual([])
   })
 
+  it('breaks a word only when it is asked to, first where it has a sign for that', () => {
+    const wide = (text: string) => text.length * 0.6
+    const name = ['Wilhelmina-Alexandrina']
+    expect(wrap(name, wide, 1.3)).toEqual(name)
+    expect(wrap(name, wide, 1.3, 'signs')).toEqual(['Wilhelmina-', 'Alexandrina'])
+    const long = 'a'.repeat(240)
+    const lines = wrap([long], wide, 1.3, 'letters')
+    expect(lines.length).toBeGreaterThan(8)
+    expect(lines.join('').replaceAll('-', '')).toBe(long)
+    // Signs of their own need no hyphen between them.
+    expect(wrap(['\u6f22\u5b57\u6f22\u5b57'], wide, 1, 'letters').join('')).not.toContain('-')
+  })
+
   it('has a view box and a distance for anything it is given', () => {
     expect(readViewBox('0 0 10 20')).toEqual([0, 0, 10, 20])
     expect(readViewBox('1,2,3,4')).toEqual([1, 2, 3, 4])
@@ -322,6 +336,29 @@ describe('the drawing', () => {
     expect(screen.getByText('good bread').className).toContain('dz-hidden')
     act(leave)
     home.remove()
+  })
+
+  it.each([
+    ['a name that has to be broken', 'Congratulations, Wilhelmina-Alexandrina', true],
+    ['a word without an end', 'a'.repeat(240), false],
+    ['more than dots can write', 'a word or two '.repeat(20), false],
+  ])('shows the real words when dots cannot: %s', async (_, text, inDots) => {
+    vi.useFakeTimers()
+    const read = fakeCanvases()
+    fakeLetters()
+    sizeOf(320, 240)
+    const { container, rerender } = render(<DotMorph shapes={[{ text }]} />)
+    await pass(1)
+    const ink = () =>
+      read(container.querySelector('canvas'), 32).reduce((sum, dot) => sum + dot.ink, 0)
+    const words = screen.getByText(text.trim())
+    expect(words.className.includes('dz-hidden')).toBe(inDots)
+    if (inDots) expect(ink()).toBeGreaterThan(5)
+    else expect(ink()).toBe(0)
+    rerender(<DotMorph shapes={[{ text: 'Hi' }]} />)
+    await pass(1)
+    expect(screen.getByText('Hi').className).toContain('dz-hidden')
+    expect(ink()).toBeGreaterThan(5)
   })
 
   it('hides the words once there are dots, and tells the stage of a press and the pointer', () => {

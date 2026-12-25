@@ -26,7 +26,17 @@
     line-height: 1.1;
     text-align: center;
     text-wrap: balance;
+    overflow-wrap: anywhere;
     white-space: pre-line;
+  }
+  /* It stays there instead of dots. The box keeps its size, or there would be room for dots again. */
+  .dz-dot-morph-words[data-alone]:not(.dz-hidden) {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: safe center;
+    overflow: auto;
+    font-size: clamp(16px, calc(120cqi / var(--dz-morph-letters)), 26cqi);
   }
   .dz-dot-morph-dots {
     position: absolute;

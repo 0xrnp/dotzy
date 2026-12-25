@@ -22,6 +22,8 @@ export interface Scene {
 interface Listeners {
   /** The dots can be seen now, and the text under them is no longer needed. */
   onDrawn: () => void
+  /** Dots cannot write this text, so it has to be seen itself. */
+  onWords: () => void
   onSeen: (seen: boolean) => void
 }
 
@@ -249,7 +251,7 @@ export class MorphStage {
   }
 
   /** The dots of a shape, or `null` while its picture is on the way. */
-  #dotsOf({ shape, color }: Scene, paper: Paper): Cloud | null {
+  #dotsOf({ shape, color }: Scene, paper: Paper): Cloud | 'words' | null {
     try {
       let image: HTMLImageElement | null = null
       if ('src' in shape && !this.#failed.has(shape.src)) {
@@ -258,7 +260,7 @@ export class MorphStage {
       }
       const broken = 'src' in shape && image === null
       const cloud = broken ? null : readShape(shape, color, paper, image)
-      if (cloud && cloud.x.length > 0) return cloud
+      if (cloud === 'words' || (cloud && cloud.x.length > 0)) return cloud
     } catch (error) {
       if ('src' in shape) this.#fails(shape.src, 'may not be read by this page')
       else if (inDevelopment()) console.warn('DotMorph: a shape could not be drawn.', error)
@@ -278,6 +280,15 @@ export class MorphStage {
     this.#paper = paper
     const cloud = this.#dotsOf(scene, paper)
     if (!cloud) return
+    if (cloud === 'words') {
+      this.#cloud = NONE
+      this.#swarm.place(NONE)
+      // The dots of the next shape gather again.
+      if (this.#motion !== 'off') this.#start = 'waiting'
+      this.#paint()
+      this.#listeners.onWords()
+      return
+    }
     const known = this.#cloud
     const first = known === NONE
     if (!first && how !== 'place' && same(cloud, known)) return

@@ -55,8 +55,16 @@
     position: fixed;
     inset: 0;
     z-index: 60;
+    display: grid;
+    place-items: center;
+    padding: 16px;
     font-weight: 800;
+    container-type: inline-size;
     pointer-events: none;
+  }
+  .dz-dot-fireworks-over > canvas {
+    position: absolute;
+    inset: 0;
   }
   /* The page steps back a little, or nobody could read words over words. */
   .dz-dot-fireworks-over[data-words] {

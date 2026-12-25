@@ -3,6 +3,7 @@ import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeCanvases, pass, sizeOf, stop } from '../dot-board/canvas.test.helper'
+import { fakeLetters } from '../dot-morph/letters.test.helper'
 import type { Cloud } from '../dot-morph/swarm'
 import { Dotzy } from '../look/provider'
 import { DotFireworks, useFireworks } from '.'
@@ -358,6 +359,19 @@ describe('DotFireworks', () => {
     expect(press).not.toHaveBeenCalled()
   })
 
+  it('shows the real words when sparks cannot write them', async () => {
+    fakeLetters()
+    const long = 'a'.repeat(240)
+    const start = vi.spyOn(Sky.prototype, 'start')
+    const { rerender } = render(<DotFireworks>{long}</DotFireworks>)
+    await pass(1)
+    expect(screen.getByText(long).className).not.toContain('dz-hidden')
+    expect(start).toHaveBeenCalledTimes(1)
+    rerender(<DotFireworks>Hi</DotFireworks>)
+    await pass(1)
+    expect(screen.getByText('Hi').className).toContain('dz-hidden')
+  })
+
   it('survives any number of shows', async () => {
     for (const shows of [Number.NaN, -3, 0.5]) {
       const { unmount } = render(<DotFireworks shows={shows}>Hi</DotFireworks>)
@@ -418,6 +432,16 @@ describe('useFireworks', () => {
     expect(document.querySelectorAll('.dz-dot-fireworks-over')).toHaveLength(1)
     await pass(20)
     expect(done).toHaveBeenCalledTimes(2)
+  })
+
+  it('shows the real words when sparks cannot write them', async () => {
+    fakeLetters()
+    render(<Publish words={'a'.repeat(240)} done={() => {}} />)
+    fireEvent.click(screen.getByRole('button'))
+    await pass(1)
+    expect(screen.getByRole('status').className).not.toContain('dz-hidden')
+    await pass(18)
+    expect(over()).toBeNull()
   })
 
   it('is over in time in a tab that nobody looks at', async () => {

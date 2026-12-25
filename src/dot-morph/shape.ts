@@ -176,12 +176,74 @@ function cloudOf(
   }
 }
 
-/** Parts words into lines so that they can be as large as possible in a box of this shape. */
+/** Letters as people count them, so that an accent or an emoji is never cut in two. */
+const lettersIn = (text: string): string[] =>
+  typeof Intl.Segmenter === 'function'
+    ? Array.from(new Intl.Segmenter().segment(text), ({ segment }) => segment)
+    : Array.from(text)
+
+/** Scripts whose words get a hyphen where they are broken. */
+const HYPHENS = /[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]$/u
+
+/** Where a word may be broken: nowhere, after a sign such as `-` or `/`, or between any letters. */
+type Breaks = 'never' | 'signs' | 'letters'
+
+/** Parts a word into pieces that fit, or that are as short as they may be. */
+function pieces(
+  word: string,
+  widthOf: (text: string) => number,
+  room: number,
+  breaks: Breaks,
+): string[] {
+  const found: string[] = []
+  let line = ''
+  let used = 0
+  for (const part of word.match(/[^-/_.@]+[-/_.@]*|[-/_.@]+/g) ?? []) {
+    const width = widthOf(part)
+    if (used + width <= room) {
+      line += part
+      used += width
+      continue
+    }
+    if (line) found.push(line)
+    line = ''
+    used = 0
+    if (breaks === 'signs') {
+      line = part
+      used = width
+      continue
+    }
+    for (const letter of lettersIn(part)) {
+      const width = widthOf(letter)
+      const sign = HYPHENS.test(line) ? '-' : ''
+      if (line && used + width + widthOf(sign) > room) {
+        found.push(line + (HYPHENS.test(letter) ? sign : ''))
+        line = ''
+        used = 0
+      }
+      line += letter
+      used += width
+    }
+  }
+  return [...found, line]
+}
+
+/**
+ * Parts words into lines so that they can be as large as possible in a box of this shape. A
+ * word that is longer than a line goes on in the next one if it may be broken.
+ */
 export function wrap(
   words: readonly string[],
-  widthOf: (text: string) => number,
+  measure: (text: string) => number,
   shape: number,
+  breaks: Breaks = 'never',
 ): string[] {
+  const known = new Map<string, number>()
+  const widthOf = (text: string) => {
+    const width = known.get(text) ?? measure(text)
+    known.set(text, width)
+    return width
+  }
   const widths = words.map(widthOf)
   const space = widthOf(' ')
   const fill = (room: number): string[] => {
@@ -195,6 +257,13 @@ export function wrap(
         line = ''
         used = 0
       }
+      if (breaks !== 'never' && width > room) {
+        const parts = pieces(word, widthOf, room, breaks)
+        line = parts.pop() ?? ''
+        used = widthOf(line)
+        lines.push(...parts)
+        return
+      }
       used += (line ? space : 0) + width
       line = line ? `${line} ${word}` : word
     })
@@ -206,7 +275,7 @@ export function wrap(
   let largest = 0
   // The narrowest box for each number of lines: more lines never need more width.
   const all = widths.reduce((sum, width) => sum + width + space, 0)
-  for (let count = 1; count <= Math.min(words.length, 12); count++) {
+  for (let count = 1; count <= Math.min(breaks === 'never' ? words.length : 12, 12); count++) {
     let low = 0
     let high = all
     for (let i = 0; i < 14; i++) {
@@ -228,27 +297,44 @@ export function wrap(
 /** Longer text could not be read in dots. */
 const LONGEST = 240
 const MEASURE = 100
+/** The size of the font in dots, at the least, for letters that people can read. */
+const LEGIBLE = 8
+/** The same for scripts with many lines in one letter. */
+const DENSE = 14
+const SIMPLE = /^[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Script=Common}\p{M}]*$/u
 
-function drawText(pen: Pen, text: string, font: Paper['font']): void {
+/** Draws nothing and returns false for text that nobody could read in so few dots. */
+function drawText(pen: Pen, text: string, font: Paper['font']): boolean {
   const { width, height } = pen.canvas
   const fontAt = (size: number) => `${font.style} ${font.weight} ${size}px ${font.family}`
   pen.font = fontAt(MEASURE)
   pen.direction = font.rtl ? 'rtl' : 'ltr'
   pen.textAlign = 'left'
-  const short = text.normalize('NFC').slice(0, LONGEST).trim()
-  const lines = short.includes('\n')
-    ? short.split('\n').map((line) => line.trim())
-    : wrap(short.split(/\s+/), (part) => pen.measureText(part).width / MEASURE, width / height)
-  const sizes = lines.map((line) => pen.measureText(line))
-  const most = (read: (size: TextMetrics) => number) =>
-    sizes.reduce((n, size) => Math.max(n, read(size)), 0)
-  const above = most((size) => size.actualBoundingBoxAscent)
-  const below = most((size) => size.actualBoundingBoxDescent)
-  const lineHeight = above + below + MEASURE * 0.14
-  const widest = most((size) => size.actualBoundingBoxLeft + size.actualBoundingBoxRight)
-  const tall = lineHeight * (lines.length - 1) + above + below
-  if (widest === 0 || tall === 0) return
-  const scale = Math.min(width / widest, height / tall)
+  const all = text.normalize('NFC').trim()
+  if (all.length > LONGEST) return false
+  const fitted = (lines: readonly string[]) => {
+    const sizes = lines.map((line) => pen.measureText(line))
+    const most = (read: (size: TextMetrics) => number) =>
+      sizes.reduce((n, size) => Math.max(n, read(size)), 0)
+    const above = most((size) => size.actualBoundingBoxAscent)
+    const below = most((size) => size.actualBoundingBoxDescent)
+    const lineHeight = above + below + MEASURE * 0.14
+    const widest = most((size) => size.actualBoundingBoxLeft + size.actualBoundingBoxRight)
+    const tall = lineHeight * (lines.length - 1) + above + below
+    const scale = widest === 0 || tall === 0 ? 0 : Math.min(width / widest, height / tall)
+    return { lines, above, lineHeight, tall, scale }
+  }
+  const words = (breaks: Breaks) =>
+    wrap(all.split(/\s+/), (part) => pen.measureText(part).width / MEASURE, width / height, breaks)
+  const least = ((SIMPLE.test(all) ? LEGIBLE : DENSE) * FINE) / MEASURE
+  const kept = all.includes('\n')
+  let best = fitted(kept ? all.split('\n').map((line) => line.trim()) : words('never'))
+  // Nothing in it can be seen, such as a space.
+  if (best.scale === 0) return true
+  if (best.scale < least && !kept) best = fitted(words('signs'))
+  if (best.scale < least && !kept) best = fitted(words('letters'))
+  if (best.scale < least) return false
+  const { lines, above, lineHeight, tall, scale } = best
   pen.font = fontAt(MEASURE * scale)
   const top = (height - tall * scale) / 2
   lines.forEach((line, i) => {
@@ -257,6 +343,7 @@ function drawText(pen: Pen, text: string, font: Paper['font']): void {
     const x = (width - before - after) / 2 + before
     pen.fillText(line, x, top + (lineHeight * i + above) * scale)
   })
+  return true
 }
 
 /** Four numbers, or a box of 24 as most icons have. */
@@ -363,15 +450,16 @@ function readPoints(
 }
 
 /**
- * Reads a shape into dots. Throws when a picture may not be read or a function fails. A picture
- * comes loaded in `image`.
+ * Reads a shape into dots, or says `words` for text that has to be shown as it is, because dots
+ * could not write it so that people can read it. Throws when a picture may not be read or a
+ * function fails. A picture comes loaded in `image`.
  */
 export function readShape(
   shape: DotMorphShape,
   color: Tone | 'own',
   paper: Paper,
   image: HTMLImageElement | null,
-): Cloud | null {
+): Cloud | 'words' | null {
   const tone = color === 'own' ? 'ink' : color
   if ('points' in shape) return readPoints(shape.points, paper, tone)
   // Too many dots become fewer and a little larger ones.
@@ -383,8 +471,9 @@ export function readShape(
     else {
       const pen = penFor(grid)
       if (!pen) return null
-      if ('text' in shape) drawText(pen, shape.text, paper.font)
-      else drawPath(pen, shape.path, shape.viewBox, shape.stroke)
+      if ('text' in shape) {
+        if (!drawText(pen, shape.text, paper.font)) return 'words'
+      } else drawPath(pen, shape.path, shape.viewBox, shape.stroke)
       const { data } = pen.getImageData(0, 0, pen.canvas.width, pen.canvas.height)
       const paint = paper.paint(tone)
       const sizes = cover(data, grid).map((n) => (n < COVERED ? 0 : FULL * Math.sqrt(n)))

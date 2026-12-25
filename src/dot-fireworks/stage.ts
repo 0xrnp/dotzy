@@ -41,6 +41,8 @@ interface Options {
   follows: boolean
   /** A show begins, the first one or one more. */
   onPlay?: () => void
+  /** Sparks can write the words, or they cannot, and then the words have to be seen themselves. */
+  onWritten?: (written: boolean) => void
   onEnd: () => void
 }
 
@@ -234,11 +236,13 @@ export class FireworksStage {
     const small = { ...paper, width, height }
     let gap = gapFor(width, undefined, paper.density)
     let cloud = readShape({ text: words }, color, { ...small, gap }, null)
-    if (cloud && cloud.x.length > MOST_LETTERS) {
+    if (cloud && cloud !== 'words' && cloud.x.length > MOST_LETTERS) {
       gap = gapFor(width, gap * Math.sqrt(cloud.x.length / MOST_LETTERS), paper.density)
-      cloud = readShape({ text: words }, color, { ...small, gap }, null)
+      const fewer = readShape({ text: words }, color, { ...small, gap }, null)
+      if (fewer !== 'words') cloud = fewer
     }
-    if (!cloud) return null
+    this.#options.onWritten?.(cloud !== 'words')
+    if (!cloud || cloud === 'words') return null
     this.#words = { ...cloud, x: cloud.x.map((n) => n + left), y: cloud.y.map((n) => n + top) }
     return this.#words
   }

@@ -110,6 +110,7 @@ export function DotMorph({
       motion: first.current,
       wasThere,
       onDrawn: () => setShown('dots'),
+      onWords: () => setShown('words'),
       onSeen: (seen) => hold({ away: !seen }),
     })
     stage.current = made
@@ -186,6 +187,7 @@ export function DotMorph({
     >
       <span
         className={hidden ? 'dz-dot-morph-words dz-hidden' : 'dz-dot-morph-words'}
+        data-alone={shown === 'words' || undefined}
         aria-live={repeats && !paused ? 'off' : 'polite'}
       >
         {label}

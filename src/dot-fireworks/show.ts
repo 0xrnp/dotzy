@@ -65,6 +65,9 @@ export function playOver(
       motion,
       follows: false,
       onPlay: () => endIn(LONGEST),
+      onWritten: (written) => {
+        said.className = written ? 'dz-hidden' : 'dz-dot-fireworks-words'
+      },
       onEnd: () => {
         if (motion === 'lively') end()
       },
