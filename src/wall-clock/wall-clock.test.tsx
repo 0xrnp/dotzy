@@ -2,7 +2,9 @@ import { act, render, screen } from '@testing-library/react'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { Dotzy } from '../look/provider'
 import { WallClock, type WallClockFace, type WallClockShape } from '.'
+import { caseOf, cuckoo } from './case'
 import { dialOf } from './dial'
 
 const SHAPES: WallClockShape[] = [
@@ -13,6 +15,8 @@ const SHAPES: WallClockShape[] = [
   'arch',
   'flower',
   'sunburst',
+  'cuckoo',
+  'watch',
 ]
 const FACES: WallClockFace[] = ['numbers', 'quarters', 'roman', 'marks', 'dots']
 
@@ -51,6 +55,87 @@ describe('dialOf', () => {
         const tips = spots(hands.second[0]?.path ?? '').map(([, y]) => -y * scale)
         expect(Math.min(...words), `${shape} ${face}`).toBeGreaterThan(Math.max(...tips) - 2)
       }
+  })
+})
+
+describe('caseOf', () => {
+  it.each(['cuckoo', 'watch'] as const)('keeps every dot of a %s in its box', (shape) => {
+    const around = caseOf(shape)
+    if (!around) throw new Error('It has none.')
+    const { width, top, foot, body, trim, weights } = around
+    for (const { size, path } of [...body, ...trim])
+      for (const [x, y] of spots(path)) {
+        expect(Math.abs(x) + size / 2).toBeLessThanOrEqual(width)
+        expect(y - size / 2).toBeGreaterThanOrEqual(-top)
+        expect(y + size / 2).toBeLessThanOrEqual(foot)
+        // Nothing is on the dial, of which the edge has its own dots.
+        expect(Math.hypot(x, y), `${x} ${y}`).toBeGreaterThan(shape === 'cuckoo' ? 77 : 85)
+      }
+    for (const { path } of weights?.dots ?? [])
+      for (const [, y] of spots(path)) expect(y).toBeLessThan(weights?.foot ?? 0)
+  })
+
+  it('has a bird that stands on its board, and a door with two equal halves', () => {
+    const { bird, left, right, feet } = cuckoo()
+    for (const [, y] of spots(bird[0]?.path ?? '')) expect(y).toBeLessThan(feet)
+    expect(spots(left[0]?.path ?? '')).toEqual(spots(right[0]?.path ?? '').map(([x, y]) => [-x, y]))
+  })
+})
+
+describe('the cuckoo', () => {
+  const isOut = () => document.querySelector('.dz-wall-clock-cuckoo')?.hasAttribute('data-out')
+  const nods = () =>
+    document.querySelector<SVGGElement>('.dz-wall-clock-nod')?.style.animationIterationCount
+  const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms))
+
+  it('comes on the hour, as often as it strikes, and goes in again', () => {
+    vi.useFakeTimers({ now: Date.UTC(2026, 11, 24, 14, 59, 58) })
+    render(<WallClock shape="cuckoo" timeZone="UTC" />)
+    wait(1000)
+    expect(isOut()).toBe(false)
+    wait(1000)
+    expect(isOut()).toBe(true)
+    expect(nods()).toBe('3')
+    wait(6000)
+    expect(isOut()).toBe(false)
+  })
+
+  it('does not come for another zone, nor by itself in calm', () => {
+    vi.useFakeTimers({ now: Date.UTC(2026, 11, 24, 14, 0, 20) })
+    const { rerender } = render(<WallClock shape="cuckoo" timeZone="UTC" />)
+    rerender(<WallClock shape="cuckoo" timeZone="Europe/Paris" />)
+    wait(1000)
+    expect(isOut()).toBe(false)
+    vi.setSystemTime(Date.UTC(2026, 11, 24, 14, 59, 58))
+    rerender(
+      <Dotzy motion="calm">
+        <WallClock shape="cuckoo" timeZone="UTC" />
+      </Dotzy>,
+    )
+    wait(4000)
+    expect(isOut()).toBe(false)
+  })
+
+  it.each(['lively', 'off'] as const)('comes when it is called, in %s', (motion) => {
+    vi.useFakeTimers({ now: Date.UTC(2026, 11, 24, 14, 20, 0) })
+    const { unmount } = render(
+      <Dotzy motion={motion}>
+        <WallClock shape="cuckoo" timeZone="UTC" cuckooLabel="Wake it" />
+      </Dotzy>,
+    )
+    act(() => screen.getByRole('button', { name: 'Wake it' }).click())
+    expect(isOut()).toBe(true)
+    wait(3000)
+    expect(isOut()).toBe(false)
+    act(() => screen.getByRole('button').click())
+    unmount()
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('lives in no other clock', () => {
+    render(<WallClock shape="watch" pendulum />)
+    expect(screen.queryByRole('button')).toBeNull()
+    expect(document.querySelector('.dz-wall-clock-pendulum')).toBeNull()
   })
 })
 

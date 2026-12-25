@@ -11,6 +11,8 @@ const shapes: WallClockShape[] = [
   'arch',
   'flower',
   'sunburst',
+  'cuckoo',
+  'watch',
 ]
 const faces: WallClockFace[] = ['numbers', 'quarters', 'roman', 'marks', 'dots']
 
@@ -29,6 +31,8 @@ function WallClockDemo() {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '32px 64px', alignItems: 'start' }}>
         <WallClock shape={shape} face={face} size={300} />
         <WallClock shape="arch" face="roman" pendulum color="good" size={230} />
+        <WallClock shape="cuckoo" face="roman" pendulum color="strain" size={300} />
+        <WallClock shape="watch" face="marks" size={340} />
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0 32px' }}>
         <Select
@@ -60,7 +64,7 @@ export default {
   title: 'WallClock',
   order: 140.5,
   wide: true,
-  note: 'A real clock with hands that tick, in seven shapes and with five faces. Hang a pendulum under it if you like.',
-  code: '<WallClock shape="octagon" face="roman" timeZone="Europe/Lisbon" />\n<WallClock shape="arch" pendulum />',
+  note: 'A real clock with hands that tick, in nine shapes and with five faces. Hang a pendulum under it if you like, or press the house and call its cuckoo.',
+  code: '<WallClock shape="octagon" face="roman" timeZone="Europe/Lisbon" />\n<WallClock shape="cuckoo" pendulum />',
   Demo: WallClockDemo,
 } satisfies Demo

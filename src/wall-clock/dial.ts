@@ -1,7 +1,7 @@
 import { HEIGHT, write } from '../dot-display/font'
 
 export type WallClockShape =
-  'round' | 'square' | 'octagon' | 'oval' | 'arch' | 'flower' | 'sunburst'
+  'round' | 'square' | 'octagon' | 'oval' | 'arch' | 'flower' | 'sunburst' | 'cuckoo' | 'watch'
 
 export type WallClockFace = 'numbers' | 'quarters' | 'roman' | 'marks' | 'dots'
 
@@ -29,7 +29,7 @@ export interface Dial {
   hands: Hands
 }
 
-type Spot = readonly [x: number, y: number]
+export type Spot = readonly [x: number, y: number]
 
 /** Rounded, so that a server and a browser write the same. */
 const round = (n: number) => Math.round(n * 100) / 100
@@ -66,6 +66,8 @@ const EDGES: Record<WallClockShape, (degrees: number) => number> = {
   arch: (degrees) => (degrees <= 90 || degrees >= 270 ? 88 : 88 * square(degrees)),
   flower: (degrees) => 87 + 13 * Math.abs(Math.cos((degrees * 6 * Math.PI) / 180)),
   sunburst: () => 69,
+  cuckoo: () => 74,
+  watch: () => 82,
 }
 
 const GAP = 5
