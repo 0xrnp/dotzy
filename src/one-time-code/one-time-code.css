@@ -21,7 +21,8 @@
     min-width: 24px;
     height: var(--dw-control);
     padding: 0;
-    border: 1px solid var(--dw-edge);
+    /* An empty box is only its edge, so the edge needs 3:1, which `--dw-edge` does not reach. */
+    border: 1px solid color-mix(in srgb, var(--dw-quiet) 82%, var(--dw-ground));
     border-radius: var(--dw-radius);
     background: none;
     color: var(--dw-ink);
