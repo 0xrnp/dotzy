@@ -1,0 +1,58 @@
+@layer dotwork {
+  .dw-life {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+  }
+  .dw-life-action {
+    align-self: center;
+  }
+  .dw-life-empty {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--dw-quiet);
+  }
+  .dw-life-settings {
+    display: flex;
+    flex-wrap: wrap;
+    flex-basis: 100%;
+    gap: 0 24px;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .dw-life-settings .dw-life-pattern {
+    flex: 1 1 190px;
+    min-width: 0;
+    max-width: 260px;
+  }
+  .dw-life-settings .dw-life-speed {
+    flex: 1 1 230px;
+    width: auto;
+    max-width: 270px;
+  }
+  .dw-life-how {
+    max-width: 520px;
+  }
+  .dw-life-cells {
+    position: relative;
+    justify-self: center;
+    width: max-content;
+    direction: ltr;
+    border: 1px solid var(--dw-ink);
+    border-radius: var(--dw-radius);
+  }
+  .dw-life-cells > canvas {
+    display: block;
+  }
+  /* The cell that the words are about. */
+  .dw-life-middle {
+    position: absolute;
+    top: 40%;
+    left: 40%;
+    width: 20%;
+    height: 20%;
+    border: 1px solid var(--dw-ink);
+  }
+}
