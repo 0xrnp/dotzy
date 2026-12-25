@@ -1,11 +1,20 @@
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { savedThemeScript } from '../src/theme-picker/saved-theme-script.ts'
 import { docs } from './docs.mjs'
+
+/** Around the page, where a browser shows what is behind it, the theme is the visitor's as well. */
+const themed = {
+  name: 'dotwork-themed',
+  transformIndexHtml: () => [
+    { tag: 'script', children: savedThemeScript(), injectTo: 'head-prepend' },
+  ],
+}
 
 export default defineConfig({
   root: import.meta.dirname,
-  plugins: [docs(), react()],
+  plugins: [docs(), themed, react()],
   server: { fs: { allow: [resolve(import.meta.dirname, '..')] } },
   build: {
     outDir: 'dist',

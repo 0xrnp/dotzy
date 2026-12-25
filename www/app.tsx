@@ -43,6 +43,13 @@ const searched = pages.map(
 /** The frame around every page. */
 export function App({ first }: { first: View }) {
   const saved = useSavedTheme()
+  const { theme, mode } = saved
+  useEffect(() => {
+    // What is behind the page: the scrollbar, and where it is pulled past its end.
+    const { dataset } = document.documentElement
+    dataset.dwTheme = theme
+    dataset.dwMode = mode
+  }, [theme, mode])
   const { view, loading } = useRouter(first)
   const hasSidebar = view.kind !== 'home' && view.kind !== 'missing'
   // One file answers every wrong address, so it cannot know which part of the site was asked for.
