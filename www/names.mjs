@@ -35,6 +35,7 @@ export const OTHER_NAMES = {
   'dot-map': ['world map'],
   'dot-morph': ['particle text', 'shape morph', 'text effect', 'animated logo'],
   'dot-pet': ['cat', 'dog', 'bird', 'frog', 'mascot', 'pixel art'],
+  'dot-weather': ['rain', 'snow', 'storm', 'lightning', 'fog', 'clouds', 'forecast', 'background'],
   dotzy: ['provider', 'theme', 'dark mode', 'root'],
   drawer: ['sheet', 'bottom sheet', 'side panel', 'offcanvas'],
   empty: ['empty state', 'no results', 'blank slate'],

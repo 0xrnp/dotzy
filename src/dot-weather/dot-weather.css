@@ -1,0 +1,25 @@
+@layer dotzy {
+  .dz-dot-weather {
+    /* Dark enough for a light ground, and light enough for a dark one. */
+    --dz-weather-sun: light-dark(#a35c00, #ffd27a);
+    --dz-weather-water: light-dark(#2459b8, #8fb6ff);
+    position: relative;
+    /* Its own stack, so that the sky is behind the children and in front of the page. */
+    isolation: isolate;
+    min-width: 0;
+  }
+  .dz-dot-weather-dots {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* A box that has become smaller must not be held open by its dots. */
+    contain: strict;
+    pointer-events: none;
+  }
+  .dz-dot-weather-dots > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
