@@ -307,7 +307,10 @@ describe('DotPet', () => {
     point(400, 122)
     await pass(12)
     expect(left()).toBeCloseTo(400 - 37, 0)
-    expect(container.querySelector('canvas')?.style.transform).toBe('')
+    for (let i = 0; i < 12; i++) {
+      expect(container.querySelector('canvas')?.style.transform).toBe('')
+      await pass(0.1)
+    }
   })
 
   it('stays where it is without walks, and while the keyboard is on it', async () => {
