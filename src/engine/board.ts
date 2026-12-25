@@ -43,13 +43,17 @@ export class Board {
   #options: BoardOptions
   #palette: Palette | null = null
   #paletteKey = ''
+  /** Size and sharpness of the last layout. */
+  #drawn = ''
   #visible = true
 
   constructor(canvas: HTMLCanvasElement, options: BoardOptions) {
     this.#canvas = canvas
     this.#ctx = canvas.getContext('2d')
     this.#options = options
-    this.#resize = new ResizeObserver(() => this.layout())
+    this.#resize = new ResizeObserver(() => {
+      if (this.#look() !== this.#drawn) this.layout()
+    })
     this.#visibility = new IntersectionObserver(
       (entries) => {
         this.#visible = entries.at(-1)?.isIntersecting ?? true
@@ -57,7 +61,12 @@ export class Board {
       },
       { rootMargin: '60px' },
     )
-    this.#resize.observe(canvas)
+    try {
+      // Also tells of a zoom or another screen, where the size in CSS stays the same.
+      this.#resize.observe(canvas, { box: 'device-pixel-content-box' })
+    } catch {
+      this.#resize.observe(canvas)
+    }
     this.#visibility.observe(canvas)
     this.layout()
   }
@@ -75,9 +84,14 @@ export class Board {
     this.wake()
   }
 
+  #look(): string {
+    return [this.#canvas.clientWidth, this.#canvas.clientHeight, devicePixelRatio].join()
+  }
+
   layout(): void {
     const { clientWidth: width, clientHeight: height } = this.#canvas
     if (width === 0 || height === 0) return
+    this.#drawn = this.#look()
     const scale = sharpness(width, height, devicePixelRatio)
     this.#canvas.width = Math.floor(width * scale)
     this.#canvas.height = Math.floor(height * scale)
