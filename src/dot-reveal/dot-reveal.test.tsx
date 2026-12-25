@@ -7,6 +7,8 @@ import { fakeCanvases, pass, sizeOf, stop } from '../dot-board/canvas.test.helpe
 import type { Motion } from '../engine/wire'
 import { Dotzy } from '../look/provider'
 import { DotReveal, type DotRevealProps } from '.'
+import { Gather } from './gather'
+import { ghostOf } from './ghost'
 
 /** Tells every box on the page whether it is in sight. */
 let tell: (seen: boolean, ratio?: number) => void
@@ -151,4 +153,58 @@ it('is shown without dots when nothing can be read', () => {
   render(page())
   tell(true)
   expect(state()).toBe('shown')
+})
+
+it('is not taken back by the delay once the keyboard has asked for it', async () => {
+  render(page({ delay: 1 }))
+  tell(true)
+  act(() => screen.getByRole('link').focus())
+  await pass(1.5)
+  expect(state()).toBe('shown')
+})
+
+it('is shown when nothing ever says whether it is in sight', async () => {
+  render(page())
+  await pass(5)
+  expect(state()).toBe('shown')
+})
+
+it('is shown whole when a frame cannot be drawn', async () => {
+  const wrong = vi.fn()
+  vi.stubGlobal('reportError', wrong)
+  vi.spyOn(Gather.prototype, 'draw').mockImplementation(() => {
+    throw new Error('no ink')
+  })
+  render(page())
+  tell(true)
+  await pass(0.3)
+  expect(state()).toBe('shown')
+  expect(maskOf()).toBe('')
+  expect(wrong).toHaveBeenCalled()
+})
+
+it('makes no dots of what is very tall', () => {
+  sizeOf(1000, 20_000)
+  expect(ghostOf(document.body.appendChild(document.createElement('div')), undefined)).toBeNull()
+})
+
+it('draws no words that are only for screen readers', () => {
+  const drawn: string[] = []
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+    canvas: {},
+    scale: () => {},
+    translate: () => {},
+    fillRect: () => {},
+    fillText: (word: string) => drawn.push(word),
+    measureText: () => ({}),
+    getImageData: (_x: number, _y: number, width: number, height: number) => ({
+      data: new Uint8ClampedArray(width * height * 4),
+    }),
+  } as never)
+  Range.prototype.getBoundingClientRect = () => new DOMRect(0, 0, 30, 10)
+  const element = document.body.appendChild(document.createElement('div'))
+  element.innerHTML = '<span style="clip-path: inset(50%)"><b>unseen</b></span><span>seen</span>'
+  ghostOf(element, undefined)
+  expect(drawn).toEqual(['seen'])
+  element.remove()
 })

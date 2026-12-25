@@ -17,6 +17,8 @@ const MOST = 5200
 const CLOSEST = 5
 /** Words that are drawn one by one. A longer text is shown by its lines. */
 const MOST_WORDS = 700
+/** Further apart than this, they make no picture of what is very large. */
+const WIDEST = 14
 /** An area that is covered less than this gets no dot. */
 const COVERED = 0.09
 
@@ -45,6 +47,15 @@ function readable(picture: CanvasImageSource): boolean {
 
 const seen = (color: string) => color !== 'transparent' && !/[,/]\s*0(\.0+)?\)$/.test(color)
 
+/** True for what is only for screen readers, such as `dz-hidden`, and all in it. */
+function clipped(element: Element): boolean {
+  const { clipPath, overflow } = getComputedStyle(element)
+  if (clipPath === 'inset(50%)') return true
+  if (overflow !== 'hidden' && overflow !== 'clip') return false
+  const { width, height } = element.getBoundingClientRect()
+  return width <= 1 || height <= 1
+}
+
 /** Draws the box again, roughly: pictures, edges and words, in the colours that they have. */
 function trace(ink: Ink, box: HTMLElement, scale: number): void {
   const { left, top, width } = box.getBoundingClientRect()
@@ -52,7 +63,14 @@ function trace(ink: Ink, box: HTMLElement, scale: number): void {
   const size = (box.clientWidth / (width || 1)) * scale
   ink.scale(size, size)
   ink.translate(-left, -top)
-  const all = document.createTreeWalker(box, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT)
+  const all = document.createTreeWalker(
+    box,
+    NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+    (node) =>
+      node instanceof Element && clipped(node)
+        ? NodeFilter.FILTER_REJECT
+        : NodeFilter.FILTER_ACCEPT,
+  )
   const range = document.createRange()
   let words = 0
   for (let node = all.nextNode(); node; node = all.nextNode()) {
@@ -174,7 +192,7 @@ export function ghostOf(box: HTMLElement, color: Tone | undefined): Ghost | null
     gap *= Math.sqrt(cells.length / MOST) * 1.02
     cells = cellsOf(box, gap)
   }
-  if (!cells) return null
+  if (!cells || gap > WIDEST) return null
   const own = color === undefined ? tonesOf(cells) : cells.map(() => color)
   const known = new Map([...new Set(own)].map((tone, i) => [tone, i]))
   return {

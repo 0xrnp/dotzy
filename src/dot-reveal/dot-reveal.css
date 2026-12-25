@@ -15,6 +15,11 @@
   @media print {
     .dz-dot-reveal[data-state] > .dz-dot-reveal-content {
       opacity: 1;
+      /* The mask of a movement is in the style of the element itself. */
+      mask-image: none !important;
+    }
+    .dz-dot-reveal-dots {
+      display: none;
     }
   }
   /* The dots are its beginning, so it does not fade as well. */

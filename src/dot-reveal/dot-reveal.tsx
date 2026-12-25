@@ -19,6 +19,9 @@ export interface DotRevealProps extends Omit<ComponentPropsWithoutRef<'div'>, 'c
   color?: Tone | undefined
 }
 
+/** Milliseconds after which it is shown, when nothing says whether it is in sight. */
+const SILENCE = 4000
+
 /** Pixels of it that have to be in sight before it begins, or a part of it for this many milliseconds. */
 const ENOUGH = 90
 const PATIENCE = 700
@@ -69,10 +72,15 @@ export function DotReveal({
     if (!watches || !box.current) return
     let first = true
     let timer: ReturnType<typeof setTimeout> | undefined
+    const silent = setTimeout(() => {
+      setCame(true)
+      setState('shown')
+    }, SILENCE)
     const watch = new IntersectionObserver(
       (entries) => {
         const entry = entries.at(-1)
         clearTimeout(timer)
+        clearTimeout(silent)
         if (!entry?.isIntersecting) {
           // It is below what is seen, so nobody notices that it goes.
           if (first && wasThere) setState('waiting')
@@ -90,6 +98,7 @@ export function DotReveal({
     watch.observe(box.current)
     return () => {
       clearTimeout(timer)
+      clearTimeout(silent)
       watch.disconnect()
     }
   }, [watches, wasThere])
@@ -104,6 +113,8 @@ export function DotReveal({
     }
     const wait = wanted && delay > 0 && motion === 'lively' ? Math.min(60, delay) * 1000 : 0
     const go = () => {
+      // The keyboard may have asked for it while it waited.
+      if (wanted && latest.current.state === 'shown') return
       // Dots fly only for those who want movement. Everybody else gets a change, or none.
       setState(latest.current.motion === 'lively' ? 'moving' : wanted ? 'shown' : 'waiting')
     }
@@ -140,7 +151,27 @@ export function DotReveal({
       end,
     })
     scene.current = made
-    const stage = new SceneStage(box.current, canvas.current, made, motion)
+    // Half of it would stay behind the mask after an error, so then it is all shown.
+    let stage: SceneStage
+    try {
+      stage = new SceneStage(box.current, canvas.current, made, motion)
+    } catch (error) {
+      // What was built of it may still ask for a frame.
+      made.step = () => false
+      setMask(inside, null)
+      end(true)
+      reportError(error)
+      return
+    }
+    const step = stage.step.bind(stage)
+    stage.step = (dt) => {
+      try {
+        return step(dt)
+      } catch (error) {
+        end(true)
+        throw error
+      }
+    }
     return () => {
       stage.destroy()
       scene.current = null
