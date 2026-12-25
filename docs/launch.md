@@ -45,12 +45,12 @@ scoped name `@0xrnp/dotwork`: change `name` in `package.json`, then search for
 every import and install of `dotwork` and change those too:
 
 ```sh
-git grep -nE "['\"\`]dotwork(/[^'\"\`]*)?['\"\`]|(install|add|i) dotwork|node_modules/dotwork"
+git grep -nE "['\"\`]dotwork(/[^'\"\`]*)?['\"\`]|(install|add|i) dotwork|node_modules/dotwork|\bdotwork:"
 ```
 
 That finds imports such as `'dotwork'` and `'dotwork/styles.css'`, install
-commands, and the places in `scripts/api.mjs` and `scripts/guides.mjs` that
-write or expect the name. Run `pnpm check` afterwards.
+commands, the line in `scripts/api.mjs` that writes the examples of the docs and
+the `paths` entry in `scripts/guides.mjs`. Run `pnpm check` afterwards.
 
 1. Have an npm account with two-factor sign-in, then `npm login`.
 2. `npm view dotwork` should still answer 404.
