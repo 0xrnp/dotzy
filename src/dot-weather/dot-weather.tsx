@@ -1,4 +1,4 @@
-import { type ComponentPropsWithoutRef, useEffect, useState } from 'react'
+import { type ComponentPropsWithoutRef, type MouseEvent, useEffect, useState } from 'react'
 import { linesIn, WordWatch } from '../dot-field/words'
 import { within } from '../dot-morph/scene'
 import { StillPicture } from '../dot-morph/still'
@@ -103,6 +103,22 @@ export function DotWeather({
     scene?.pointer.to(at && stage ? stage.inside(at.clientX, at.clientY) : null)
     stage?.wake()
   }
+  // It answers a click with dots and does nothing more, so the keyboard has nothing to miss here.
+  const byHand = {
+    onClick: (event: MouseEvent<HTMLDivElement>) => {
+      onClick?.(event)
+      // Not the keyboard on what is in it, and not the end of selecting words.
+      if (event.detail === 0 || getSelection()?.isCollapsed === false) return
+      const { target, clientX, clientY } = event
+      // A press on a button in front is not a press on the sky.
+      if (target instanceof Element && target.closest('a, button, input, select, textarea, label'))
+        return
+      const { scene, stage } = held.current ?? {}
+      if (!scene || !stage) return
+      scene.press(stage.inside(clientX, clientY))
+      stage.wake()
+    },
+  }
   return (
     <div
       {...rest}
@@ -121,22 +137,7 @@ export function DotWeather({
         onPointerCancel?.(event)
         point(null)
       }}
-      onClick={(event) => {
-        onClick?.(event)
-        // Not the keyboard on what is in it, and not the end of selecting words.
-        if (event.detail === 0 || getSelection()?.isCollapsed === false) return
-        const { target, clientX, clientY } = event
-        // A press on a button in front is not a press on the sky.
-        if (
-          target instanceof Element &&
-          target.closest('a, button, input, select, textarea, label')
-        )
-          return
-        const { scene, stage } = held.current ?? {}
-        if (!scene || !stage) return
-        scene.press(stage.inside(clientX, clientY))
-        stage.wake()
-      }}
+      {...byHand}
     >
       <span className="dz-dot-weather-dots" aria-hidden="true">
         <canvas ref={canvas} />
