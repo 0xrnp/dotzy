@@ -154,6 +154,10 @@
     grid-auto-rows: 52px;
     gap: 6px;
   }
+  /* Alone they sit under the middle of the board, where either thumb reaches them. */
+  .dw-game-arrows:only-child {
+    margin-inline: auto;
+  }
   .dw-game-key {
     position: relative;
     display: grid;
