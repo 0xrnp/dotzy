@@ -30,6 +30,7 @@ export const OTHER_NAMES = {
   donut: ['pie chart'],
   'dot-3d': ['three.js', 'cube', 'torus', 'knot', 'point cloud', 'model'],
   'dot-aquarium': ['fish', 'fish tank', 'sea', 'underwater', 'team'],
+  'dot-beat': ['music visualizer', 'audio', 'equalizer', 'spectrum', 'sound', 'microphone'],
   'dot-fireworks': ['celebration', 'confetti', 'launch', 'birthday'],
   'dot-galaxy': ['space', 'stars', 'universe', 'milky way', 'contributors'],
   'dot-globe': ['earth', 'world', 'globe', '3d'],
