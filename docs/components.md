@@ -17,13 +17,8 @@ is the shadcn/ui list as read on 24 Dec 2026 (66 entries and its AI section).
 | Writing          | Article, Contents, SideNote, Footnotes, Definition, Cite, References, Figure, Equation, CodeBlock, StepThrough, PaperBreakdown, Compare, Quiz, Reveal, Heading, Quote, CodeTabs, Gallery, BeforeAfter, LinkCard, ReadingProgress, mdxComponents |
 | Your own site    | Hero, ProjectList, PostList, Activity, Experience, SiteHeader, SiteFooter, SiteSearch, ThemePicker, useSavedTheme, PostNav, ShareLinks, Subscribe, Quotes, Pricing                                                                              |
 | Explaining       | Player, ArrayView, TreeView, GraphView, GridView, LinkedListView, Sequence, StateMachine                                                                                                                                                        |
+| Canvas           | Canvas with pan, zoom, groups and links that find their way, CanvasControls, CanvasMinimap, SchemaMap                                                                                                                                           |
 | Wires themselves | Wire (also the spinner), WireText                                                                                                                                                                                                               |
-
-## Being built
-
-| Group  | Components                                                                       |
-| ------ | -------------------------------------------------------------------------------- |
-| Canvas | Canvas with pan and zoom, CanvasNode, CanvasGroup, CanvasMinimap, CanvasControls |
 
 ## Left out on purpose
 
