@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
+import { useState } from 'react'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { pass, stop } from '../dot-board/canvas.test.helper'
@@ -21,6 +22,21 @@ const described = () =>
     .map((id) => document.getElementById(id)?.textContent)
     .join(' ')
 const line = (container: HTMLElement) => container.querySelector('.dw-game-line')?.textContent
+
+/** A page that keeps `running` itself, and writes down what it is told. */
+function Kept({ calls }: { calls: unknown[] }) {
+  const [running, setRunning] = useState(true)
+  return (
+    <SnakeGame
+      running={running}
+      onRunningChange={(next) => {
+        calls.push(['running', next])
+        setRunning(next)
+      }}
+      onGameOver={(score) => calls.push(['over', score])}
+    />
+  )
+}
 
 describe('SnakeGame', () => {
   it('is played to its end with arrows, keeps the best, and starts again', async () => {
@@ -108,9 +124,62 @@ describe('SnakeGame', () => {
     await pass(6)
     expect(line(container)).not.toContain('Game over')
 
+    const before = line(container)
     fireEvent.click(screen.getByRole('radio', { name: 'Fast' }))
     expect(onSpeedChange).toHaveBeenCalledWith('fast')
+    expect(before).toContain('Score 1')
+    expect(line(container)).toContain('Score 1')
+  })
+
+  it('goes on with the same game at a new speed', async () => {
+    const onGameOver = vi.fn()
+    const onRunningChange = vi.fn()
+    const { container } = render(
+      <SnakeGame defaultRunning onGameOver={onGameOver} onRunningChange={onRunningChange} />,
+    )
+    await pass(1)
+    expect(line(container)).toBe('Score 1Best 1')
+    fireEvent.click(screen.getByRole('radio', { name: 'Fast' }))
+    expect(line(container)).toContain('Score 1')
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeTruthy()
+    expect(onRunningChange).not.toHaveBeenCalled()
+    expect(onGameOver).not.toHaveBeenCalled()
+  })
+
+  it('counts a game for the slowest speed it was played at', async () => {
+    // After the first bite, the next one straight ahead, so that the score goes to 2.
+    const [columns, rows, length] = [17, 17, 4]
+    const ahead = 8 * columns + 12
+    vi.mocked(Math.random).mockReturnValueOnce((ahead - length) / (columns * rows - length))
+    localStorage.setItem('dotwork-snake:walls-fast', '5')
+
+    const { container } = render(<SnakeGame defaultSpeed="slow" defaultRunning />)
+    await pass(1)
+    expect(line(container)).toBe('Score 1Best 1')
+    fireEvent.click(screen.getByRole('radio', { name: 'Fast' }))
+    await pass(2)
+    expect(line(container)).toContain('Score 2Best 2')
+    expect(localStorage.getItem('dotwork-snake:walls-slow')).toBe('2')
+    expect(localStorage.getItem('dotwork-snake:walls-fast')).toBe('5')
+  })
+
+  it('ends the game when the walls change, and waits for a start', async () => {
+    const calls: unknown[] = []
+    const { container } = render(<Kept calls={calls} />)
+    await pass(1)
+    fireEvent.click(screen.getByRole('switch', { name: 'Walls' }))
+    expect(calls).toEqual([
+      ['over', 1],
+      ['running', false],
+    ])
     expect(line(container)).toBe('Score 0')
+    await pass(1)
+    expect(described()).toContain('column 6,')
+    expect(screen.getByRole('button', { name: 'Start' })).toBeTruthy()
+
+    // A game that nobody has played ends without a word.
+    fireEvent.click(screen.getByRole('switch', { name: 'Walls' }))
+    expect(calls).toHaveLength(2)
   })
 
   it('is faster when fast', async () => {
@@ -120,7 +189,6 @@ describe('SnakeGame', () => {
     await pass(1)
     const slow = column() - start
     fireEvent.click(screen.getByRole('radio', { name: 'Fast' }))
-    press('Start')
     await pass(1)
     expect(column() - start).toBeGreaterThan(slow + 3)
   })

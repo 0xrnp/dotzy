@@ -1,4 +1,4 @@
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
   GameBoard,
   type GameBoardLabels,
@@ -55,13 +55,16 @@ export interface SnakeGameProps
   columns?: number | undefined
   /** Dots from top to bottom, from 6 to 40. */
   rows?: number | undefined
-  /** How fast the snake moves. Give it to keep the speed yourself. */
+  /** How fast the snake moves. Give it to keep the speed yourself. A game goes on through a change. */
   speed?: SnakeSpeed | undefined
   /** Where `speed` starts, when the component keeps it. */
   defaultSpeed?: SnakeSpeed | undefined
   /** Called with the new `speed`. */
   onSpeedChange?: ((speed: SnakeSpeed) => void) | undefined
-  /** The edge ends the game. Without walls the snake comes back on the other side. */
+  /**
+   * The edge ends the game. Without walls the snake comes back on the other side. A change ends the
+   * game that is on.
+   */
   walls?: boolean | undefined
   /** Where `walls` starts, when the component keeps it. */
   defaultWalls?: boolean | undefined
@@ -69,7 +72,10 @@ export interface SnakeGameProps
   onWallsChange?: ((walls: boolean) => void) | undefined
   /** Lets the player choose the speed and the walls. */
   settings?: boolean | undefined
-  /** Where the browser keeps the best score, one for each speed and kind of wall. `null` keeps none. */
+  /**
+   * Where the browser keeps the best score, one for each speed and kind of wall. A game counts for
+   * the slowest speed it was played at. `null` keeps none.
+   */
   storageKey?: string | null | undefined
   /** Called when a game ends. */
   onGameOver?: ((score: number) => void) | undefined
@@ -78,6 +84,8 @@ export interface SnakeGameProps
 
 const RATES: Record<SnakeSpeed, number> = { slow: 6, medium: 9, fast: 13 }
 const SPEEDS = ['slow', 'medium', 'fast'] as const
+const slower = (played: SnakeSpeed | null, chosen: SnakeSpeed) =>
+  played && RATES[played] < RATES[chosen] ? played : chosen
 
 const WORDS = {
   speed: 'Speed',
@@ -121,17 +129,20 @@ interface Game {
   snake: Snake
   /** It has taken a step. */
   moved: boolean
+  /** The slowest speed it has taken a step at. */
+  pace: SnakeSpeed | null
   score: number
   steps: number
   /** How far down the body each swallowed bite is. */
   bites: number[]
-  /** The best score there was before this game. */
+  /** The best score there was for its pace, before this game. */
   toBeat: number
 }
 
 const newGame = (columns: number, rows: number, walls: boolean): Game => ({
   snake: newSnake({ columns, rows, walls }),
   moved: false,
+  pace: null,
   score: 0,
   steps: 0,
   bites: [],
@@ -178,23 +189,13 @@ export function SnakeGame({
   const [record, setRecord] = useState(false)
   /** The best of each way to play, for as long as the page is open. */
   const [bests, setBests] = useState<Partial<Record<string, number>>>({})
-  const mode = `${walls ? 'walls' : 'open'}-${speed}`
+  game.current ??= newGame(across, down, walls)
+  // The slowest speed counts, so that a score cannot be made slowly and kept as a faster best.
+  const pace = slower(game.current.pace, speed)
+  const mode = `${walls ? 'walls' : 'open'}-${pace}`
   const key = storageKey ? `${storageKey}:${mode}` : undefined
   const saved = scoreFrom(useSaved(key))
   const best = Math.max(saved, bests[mode] ?? 0)
-
-  // Another board is another game, and so are other rules.
-  const rules = `${across} ${down} ${walls} ${speed}`
-  const [played, setPlayed] = useState(rules)
-  if (game.current === null || played !== rules) {
-    game.current = newGame(across, down, walls)
-    if (played !== rules) {
-      setPlayed(rules)
-      setEnd(null)
-      setRecord(false)
-      if (running) setRunning(false)
-    }
-  }
 
   const restart = () => {
     game.current = newGame(across, down, walls)
@@ -202,6 +203,19 @@ export function SnakeGame({
     setRecord(false)
     setTurn((turn) => turn + 1)
   }
+
+  // Another board is another game, and so are walls. The one on it ends, and the new one waits.
+  useEffect(() => {
+    const now = game.current
+    if (!now) return
+    const { columns, rows, walls: had } = now.snake
+    if (columns === across && rows === down && had === walls) return
+    if (now.moved && end === null) onGameOver?.(now.score)
+    restart()
+    if (!running) return
+    setRunning(false)
+    onRunningChange?.(false)
+  })
 
   const draw = (board: GameScreen) => {
     const now = game.current
@@ -301,8 +315,13 @@ export function SnakeGame({
         const result = move(now.snake, Math.random)
         if (result === 'wait') return true
         const first = !now.moved
-        if (first) now.toBeat = best
         now.moved = true
+        // At the first step, and when it slows down, there is another best to beat.
+        if (now.pace !== pace) {
+          now.pace = pace
+          now.toBeat = best
+          setRecord(false)
+        }
         if (result === 'died') {
           const [head] = now.snake.body
           if (head) board.ripple(head.column, head.row)
