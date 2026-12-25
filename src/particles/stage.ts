@@ -1,4 +1,5 @@
 import { RING_SECONDS } from '../dot-field/pattern'
+import { linesIn, WordWatch } from '../dot-field/words'
 import { Board } from '../engine/board'
 import { type Motion, type Tone, Wire } from '../engine/wire'
 import { Flow } from './flow'
@@ -6,7 +7,7 @@ import { Net } from './net'
 import { Pen } from './pen'
 import { Snow } from './snow'
 import { Stars } from './stars'
-import { Hush, linesIn } from './words'
+import { Hush } from './words'
 import type { Pattern, Wave, World } from './world'
 
 const PATTERNS = { net: Net, stars: Stars, snow: Snow, flow: Flow }
@@ -16,8 +17,6 @@ export type ParticlePattern = keyof typeof PATTERNS
 const MOST = 400
 const MOST_SPEED = 5
 const MOST_WAVES = 4
-/** Milliseconds between two looks at where the words are, at the least. */
-const READ_EVERY = 250
 /** Seconds that a new pattern has moved already when it is first seen. */
 const BEFORE = 6
 
@@ -35,15 +34,10 @@ const within = (value: number | undefined, most: number, other: number) =>
 
 /** Moving dots behind something. */
 export class ParticleStage {
-  readonly #box: HTMLElement
   readonly #canvas: HTMLCanvasElement
   readonly #board: Board
   readonly #pen = new Pen()
-  readonly #words = new MutationObserver((changes) => {
-    if (changes.some(({ target }) => !this.#canvas.contains(target))) this.#read()
-  })
-  readonly #resize = new ResizeObserver(() => this.#read())
-  readonly #scrolled = () => this.#read()
+  readonly #words: WordWatch
   #look: ParticleLook
   #pattern: Pattern
   #world: World = {
@@ -57,13 +51,8 @@ export class ParticleStage {
   #count = -1
   #waves: Wave[] = []
   #pointer: { x: number; y: number } | null = null
-  #request = 0
-  #timer: ReturnType<typeof setTimeout> | undefined
-  #waits = false
-  #lastRead = Number.NEGATIVE_INFINITY
 
   constructor(box: HTMLElement, canvas: HTMLCanvasElement, look: ParticleLook, motion: Motion) {
-    this.#box = box
     this.#canvas = canvas
     this.#look = look
     this.#pattern = new PATTERNS[look.pattern]()
@@ -81,17 +70,10 @@ export class ParticleStage {
       },
       onStep: (dt, now) => this.#step(dt, now),
     })
-    this.#words.observe(box, {
-      childList: true,
-      characterData: true,
-      subtree: true,
-      // Words are also shown, hidden and moved without another text, as in tabs.
-      attributeFilter: ['hidden', 'open', 'class', 'style'],
+    this.#words = new WordWatch(box, canvas, () => {
+      this.#pen.hush = new Hush(linesIn(box), canvas.getBoundingClientRect())
+      this.#board.wake()
     })
-    this.#resize.observe(box)
-    box.addEventListener('scroll', this.#scrolled, { capture: true, passive: true })
-    // Text has another width once its font is there.
-    void document.fonts?.ready.then(() => this.#read())
   }
 
   setLook(look: ParticleLook): void {
@@ -126,11 +108,7 @@ export class ParticleStage {
   }
 
   destroy(): void {
-    clearTimeout(this.#timer)
-    cancelAnimationFrame(this.#request)
-    this.#box.removeEventListener('scroll', this.#scrolled, { capture: true })
-    this.#words.disconnect()
-    this.#resize.disconnect()
+    this.#words.destroy()
     this.#board.destroy()
   }
 
@@ -157,26 +135,6 @@ export class ParticleStage {
     for (let left = BEFORE; left > 0; left -= 0.05) this.#pattern.step(before, 0.05, 0.05)
     // What still swings or glows comes to rest, or a still picture would move at first.
     for (let i = 0; i < 80 && this.#pattern.step(before, 0, 0.05); i++);
-  }
-
-  /**
-   * Finds the words. Waits a frame, because many things can change at once, and longer after the
-   * last time, because what moves inside changes its style in every frame.
-   */
-  #read(): void {
-    if (this.#waits) return
-    this.#waits = true
-    this.#timer = setTimeout(
-      () => {
-        this.#request = requestAnimationFrame(() => {
-          this.#waits = false
-          this.#lastRead = performance.now()
-          this.#pen.hush = new Hush(linesIn(this.#box), this.#canvas.getBoundingClientRect())
-          this.#board.wake()
-        })
-      },
-      Math.max(0, this.#lastRead + READ_EVERY - performance.now()),
-    )
   }
 
   #step(dt: number, motion: Motion): boolean {

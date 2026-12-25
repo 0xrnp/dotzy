@@ -2,6 +2,7 @@ import { DotBoard } from '../dot-board'
 import { smooth } from '../engine/painters/shared'
 import type { Motion, Tone } from '../engine/wire'
 import { behind, type DotFieldPattern, lift, RING_SECONDS, ringLift } from './pattern'
+import { linesIn, WordWatch } from './words'
 
 /** Pixels around the pointer that answer to it. */
 const REACH = 120
@@ -25,58 +26,12 @@ interface Ring {
   age: number
 }
 
-type Part = Pick<DOMRect, 'left' | 'top' | 'right' | 'bottom'>
-
-/** Where the words in an element can be seen on the screen, line by line. */
-function linesIn(box: HTMLElement): Part[] {
-  const all: Part = {
-    left: Number.NEGATIVE_INFINITY,
-    top: Number.NEGATIVE_INFINITY,
-    right: Number.POSITIVE_INFINITY,
-    bottom: Number.POSITIVE_INFINITY,
-  }
-  const inside = (a: Part, b: Part): Part => ({
-    left: Math.max(a.left, b.left),
-    top: Math.max(a.top, b.top),
-    right: Math.min(a.right, b.right),
-    bottom: Math.min(a.bottom, b.bottom),
-  })
-  const windows = new Map<Element, Part>([[box, all]])
-  /** What scrolls shows only a part of what is in it. */
-  const windowOf = (element: Element | null): Part => {
-    if (!element) return all
-    const known = windows.get(element)
-    if (known) return known
-    const around = windowOf(element.parentElement)
-    const cuts = /auto|scroll|hidden|clip/.test(getComputedStyle(element).overflow)
-    const found = cuts ? inside(around, element.getBoundingClientRect()) : around
-    windows.set(element, found)
-    return found
-  }
-  const range = document.createRange()
-  const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT)
-  const lines: Part[] = []
-  for (let node = walk.nextNode(); node; node = walk.nextNode()) {
-    if (!node.nodeValue?.trim()) continue
-    range.selectNodeContents(node)
-    for (const line of range.getClientRects()) {
-      const seen = inside(line, windowOf(node.parentElement))
-      if (seen.left < seen.right && seen.top < seen.bottom) lines.push(seen)
-    }
-  }
-  return lines
-}
-
 /** A field of dots behind something. */
 export class FieldStage {
   readonly #box: HTMLElement
   readonly #canvas: HTMLCanvasElement
   readonly #board: DotBoard
-  readonly #resize = new ResizeObserver(() => this.#fit())
-  readonly #words = new MutationObserver((changes) => {
-    if (changes.some(({ target }) => target !== this.#canvas)) this.#fit()
-  })
-  readonly #scrolled = () => this.#fit()
+  readonly #words: WordWatch
   #look: FieldLook
   #text = new Uint8Array(0)
   #gap = 1
@@ -87,36 +42,25 @@ export class FieldStage {
   #strength = 0
   #rings: Ring[] = []
   #stale = true
-  #request = 0
 
   constructor(box: HTMLElement, canvas: HTMLCanvasElement, look: FieldLook, motion: Motion) {
     this.#box = box
     this.#canvas = canvas
     this.#look = look
+    this.#words = new WordWatch(box, canvas, () => this.#fit())
     this.#board = new DotBoard(canvas, {
       columns: 1,
       rows: 1,
       gap: CLOSEST,
       motion,
       onStep: (dt, now) => this.#step(dt, now),
-      onScreen: () => this.#fit(),
+      onScreen: () => this.#words.now(),
     })
-    this.#resize.observe(box)
-    this.#words.observe(box, {
-      childList: true,
-      characterData: true,
-      subtree: true,
-      // Words are also shown, hidden and moved without another text, as in tabs.
-      attributeFilter: ['hidden', 'open', 'class', 'style'],
-    })
-    box.addEventListener('scroll', this.#scrolled, { capture: true, passive: true })
-    // Text has another width once its font is there.
-    void document.fonts?.ready.then(() => this.#fit())
   }
 
   setLook(look: FieldLook): void {
     this.#look = look
-    this.#fit()
+    this.#words.now()
   }
 
   setMotion(motion: Motion): void {
@@ -141,10 +85,7 @@ export class FieldStage {
   }
 
   destroy(): void {
-    cancelAnimationFrame(this.#request)
-    this.#box.removeEventListener('scroll', this.#scrolled, { capture: true })
-    this.#resize.disconnect()
-    this.#words.disconnect()
+    this.#words.destroy()
     this.#board.destroy()
   }
 
@@ -153,27 +94,23 @@ export class FieldStage {
     return { x: x - left, y: y - top }
   }
 
-  /** Waits a frame, because many things can change at once. */
   #fit(): void {
-    cancelAnimationFrame(this.#request)
-    this.#request = requestAnimationFrame(() => {
-      const { clientWidth: width, clientHeight: height } = this.#box
-      if (width === 0 || height === 0) return
-      const gap = Math.max(CLOSEST, this.#look.gap)
-      const columns = Math.max(1, Math.floor(width / gap))
-      const rows = Math.max(1, Math.floor(height / gap))
-      this.#board.update({ columns, rows, gap })
-      const { style, offsetWidth, offsetHeight } = this.#canvas
-      this.#gap = offsetWidth / columns || gap
-      // The same room on both sides, on whole pixels so that the dots stay sharp.
-      style.left = `${Math.round((width - offsetWidth) / 2)}px`
-      style.top = `${Math.round((height - offsetHeight) / 2)}px`
-      const { left, top } = this.#canvas.getBoundingClientRect()
-      const grid = { left, top, columns, rows, gap: this.#gap }
-      this.#text = behind(linesIn(this.#box), grid)
-      this.#stale = true
-      this.#board.wake()
-    })
+    const { clientWidth: width, clientHeight: height } = this.#box
+    if (width === 0 || height === 0) return
+    const gap = Math.max(CLOSEST, this.#look.gap)
+    const columns = Math.max(1, Math.floor(width / gap))
+    const rows = Math.max(1, Math.floor(height / gap))
+    this.#board.update({ columns, rows, gap })
+    const { style, offsetWidth, offsetHeight } = this.#canvas
+    this.#gap = offsetWidth / columns || gap
+    // The same room on both sides, on whole pixels so that the dots stay sharp.
+    style.left = `${Math.round((width - offsetWidth) / 2)}px`
+    style.top = `${Math.round((height - offsetHeight) / 2)}px`
+    const { left, top } = this.#canvas.getBoundingClientRect()
+    const grid = { left, top, columns, rows, gap: this.#gap }
+    this.#text = behind(linesIn(this.#box), grid)
+    this.#stale = true
+    this.#board.wake()
   }
 
   #step(dt: number, motion: Motion): boolean {

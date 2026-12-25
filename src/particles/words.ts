@@ -1,43 +1,5 @@
+import type { Part } from '../dot-field/words'
 import { smooth } from '../engine/painters/shared'
-
-export type Part = Pick<DOMRect, 'left' | 'top' | 'right' | 'bottom'>
-
-const inside = (a: Part, b: Part): Part => ({
-  left: Math.max(a.left, b.left),
-  top: Math.max(a.top, b.top),
-  right: Math.min(a.right, b.right),
-  bottom: Math.min(a.bottom, b.bottom),
-})
-
-/** Where the words in an element can be seen on the screen, line by line. */
-export function linesIn(box: HTMLElement): Part[] {
-  const windows = new Map<Element, Part>()
-  /** What scrolls shows only a part of what is in it. */
-  const windowOf = (element: Element): Part => {
-    const known = windows.get(element)
-    if (known) return known
-    const around =
-      element === box || !element.parentElement
-        ? box.getBoundingClientRect()
-        : windowOf(element.parentElement)
-    const cuts = /auto|scroll|hidden|clip/.test(getComputedStyle(element).overflow)
-    const found = cuts ? inside(around, element.getBoundingClientRect()) : around
-    windows.set(element, found)
-    return found
-  }
-  const range = document.createRange()
-  const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT)
-  const lines: Part[] = []
-  for (let node = walk.nextNode(); node; node = walk.nextNode()) {
-    if (!node.nodeValue?.trim() || !node.parentElement) continue
-    range.selectNodeContents(node)
-    for (const line of range.getClientRects()) {
-      const seen = inside(line, windowOf(node.parentElement))
-      if (seen.left < seen.right && seen.top < seen.bottom) lines.push(seen)
-    }
-  }
-  return lines
-}
 
 /** Pixels from one number to the next. */
 const CELL = 8
