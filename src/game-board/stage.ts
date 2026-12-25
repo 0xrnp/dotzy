@@ -32,8 +32,8 @@ export interface GameScreen {
 const QUIET = { size: 0.24, strength: 0.24 }
 const LIT = 0.84
 /** Dots around the start of a ripple that answer to it, and seconds from one to the next. */
-const REACH = 6
-const SPREAD = 0.035
+const REACH = 4
+const SPREAD = 0.04
 const MOST_RIPPLES = 4
 
 const within = (n: number | undefined, most: number, or: number) =>
@@ -116,7 +116,7 @@ export class GameStage implements GameScreen {
           if (far <= REACH) delay[row * board.columns + column] = far * SPREAD
         }
       }
-      board.go({ seconds: 0.32, ease: 'settle', swell: 0.3 })
+      board.go({ seconds: 0.32, ease: 'settle', swell: 0.22 })
       delay.fill(0)
     }
     this.#ripples = []

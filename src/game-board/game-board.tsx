@@ -469,7 +469,7 @@ export function GameBoard({
       setRunning(false)
       setSaid(`${won ? words.won : words.over}. ${ending.current}`)
     } else if (!running && play.current.begun) {
-      setSaid(`${words.paused}. ${description.current?.textContent ?? ''}`)
+      setSaid([words.paused, description.current?.textContent].filter(Boolean).join('. '))
     } else setSaid('')
   }, [over, won, running, words.won, words.over, words.paused, setRunning])
 
@@ -477,9 +477,10 @@ export function GameBoard({
     if (latest.current.running && shownScore !== null) setSaid(`${words.score} ${shownScore}`)
   }, [shownScore, words.score])
 
-  const toggle = () => {
+  /** `meant` is a press of the button, which nobody makes by the way, as they do a key. */
+  const toggle = (meant = false) => {
     if (latest.current.over) {
-      if (performance.now() - play.current.overAt < BREATH) return
+      if (!meant && performance.now() - play.current.overAt < BREATH) return
       play.current.pressed = []
       onRestart?.()
       latest.current.over = false
@@ -502,7 +503,7 @@ export function GameBoard({
   }
 
   const startByHand = () => {
-    toggle()
+    toggle(true)
     field.current?.focus({ preventScroll: true })
   }
 
@@ -698,6 +699,14 @@ export function GameBoard({
         <Wire className="dw-game-wire" signal={signal} color={color} options={WIRE} />
         {live ? (
           <>
+            {pad === false ? null : (
+              <div className="dw-game-pad" data-always={pad || undefined}>
+                <div className="dw-game-arrows">
+                  {DIRECTIONS.map((key) => padButton(key, words[key], <Icon name={ARROWS[key]} />))}
+                </div>
+                {actionLabel === undefined ? null : padButton('action', actionLabel, actionLabel)}
+              </div>
+            )}
             {autoStart && motion !== 'lively' && !begun && words.still ? (
               <p className="dw-game-note">{words.still}</p>
             ) : null}
@@ -715,14 +724,6 @@ export function GameBoard({
               </Button>
               {actions}
             </div>
-            {pad === false ? null : (
-              <div className="dw-game-pad" data-always={pad || undefined}>
-                <div className="dw-game-arrows">
-                  {DIRECTIONS.map((key) => padButton(key, words[key], <Icon name={ARROWS[key]} />))}
-                </div>
-                {actionLabel === undefined ? null : padButton('action', actionLabel, actionLabel)}
-              </div>
-            )}
           </>
         ) : null}
         {words.keys ? (
