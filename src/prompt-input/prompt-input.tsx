@@ -83,6 +83,8 @@ export interface PromptInputProps
   actions?: ReactNode
   /** A longer text can be typed, so nothing is cut off, but not sent. */
   maxLength?: number | undefined
+  /** Stands behind the text, letter under letter. `useMentions` draws its dots there. */
+  marks?: ReactNode
   labels?: Partial<PromptInputLabels> | undefined
 }
 
@@ -109,6 +111,7 @@ export function PromptInput({
   onRemoveAttachment,
   actions,
   maxLength,
+  marks,
   labels,
   disabled = false,
   readOnly = false,
@@ -253,6 +256,7 @@ export function PromptInput({
       ) : null}
       {/* A hidden copy of the text gives the box its height. */}
       <div className="dz-prompt-grow" data-value={value}>
+        {marks}
         <textarea
           enterKeyHint="send"
           {...rest}

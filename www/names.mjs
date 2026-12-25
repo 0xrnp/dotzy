@@ -47,6 +47,7 @@ export const OTHER_NAMES = {
   kbd: ['keyboard', 'shortcut', 'hotkey'],
   markdown: ['streaming', 'react-markdown', 'mdx', 'ai answer', 'gfm'],
   marquee: ['ticker', 'logo wall', 'infinite scroll', 'logos', 'testimonials'],
+  'mention-field': ['mentions', 'at sign', 'slash command', 'hashtag', 'tag people'],
   menu: ['dropdown', 'actions', 'popup'],
   'navigation-menu': ['navbar', 'mega menu'],
   'not-found': ['404', 'error page'],

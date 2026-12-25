@@ -1,0 +1,150 @@
+@layer dotzy {
+  .dz-mention {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+  /* The copy of the text behind it gives the box its height. */
+  .dz-mention-box {
+    display: grid;
+    max-height: 40vh;
+    line-height: 1.5;
+  }
+  .dz-mention-box > * {
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--dz-control);
+    max-height: 40vh;
+    margin: 0;
+    padding: calc((var(--dz-control) - 1.5em) / 2) 0;
+    border: 0;
+    font: inherit;
+    font-variation-settings: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  /* The wire under it is the focus mark. */
+  .dz-mention-text {
+    height: 100%;
+    outline: none;
+    background: none;
+    color: var(--dz-ink);
+    resize: none;
+  }
+  .dz-mention-text::placeholder {
+    color: var(--dz-quiet);
+  }
+  .dz-mention-text:read-only {
+    color: var(--dz-quiet);
+  }
+  .dz-mention-text:disabled {
+    color: var(--dz-quiet);
+    /* An iPhone makes it fainter still. */
+    opacity: 1;
+    cursor: not-allowed;
+  }
+  .dz-mention-marks {
+    overflow: hidden;
+    color: transparent;
+    pointer-events: none;
+    user-select: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  /* A bar beside the text would break its lines elsewhere than in the copy. */
+  .dz-mention-marks + textarea {
+    scrollbar-width: none;
+  }
+  .dz-mention-mark {
+    padding-bottom: 2px;
+    background:
+      radial-gradient(circle, var(--dz-accent) 1px, transparent 1.4px) 0 100% / 4px 4px repeat-x;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .dz-mention > .dz-mention-wire {
+    height: 14px;
+  }
+  .dz-mention[data-disabled] .dz-mention-wire {
+    opacity: 0.45;
+  }
+
+  .dz-mention-positioner {
+    z-index: 50;
+  }
+  .dz-mention-popup {
+    width: max-content;
+    min-width: 180px;
+    max-width: min(340px, var(--available-width));
+    max-height: min(280px, var(--available-height));
+    padding: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    outline: none;
+    background: var(--dz-raised);
+    color: var(--dz-ink);
+    scroll-padding-block: 4px;
+    transition: opacity var(--dz-move-snap);
+  }
+  .dz-mention-popup[data-starting-style],
+  .dz-mention-popup[data-ending-style] {
+    opacity: 0;
+  }
+  .dz-mention-option {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    min-height: 40px;
+    margin: 0;
+    padding: 4px 12px;
+    border: 0;
+    border-radius: max(0px, var(--dz-radius) - 3px);
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-variation-settings: inherit;
+    text-align: start;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    user-select: none;
+  }
+  .dz-mention-option[aria-selected="true"] {
+    background: var(--dz-accent);
+    color: var(--dz-ground);
+  }
+  .dz-mention-option[aria-disabled] {
+    color: var(--dz-faint);
+    cursor: not-allowed;
+  }
+  .dz-mention-leading {
+    flex: none;
+    color: var(--dz-ink);
+  }
+  .dz-mention-name {
+    min-width: 0;
+    line-height: 1.35;
+  }
+  .dz-mention-description {
+    display: block;
+    font-size: 0.875em;
+    opacity: 0.8;
+  }
+  .dz-mention-note {
+    padding: 8px 12px;
+    color: var(--dz-quiet);
+  }
+  @media (forced-colors: active) {
+    .dz-mention-text:focus-visible {
+      outline: 2px solid;
+    }
+  }
+}
