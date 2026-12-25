@@ -323,6 +323,23 @@ describe('humming', () => {
     expect(screen.getByText(/^No tune heard/)).toBeTruthy()
   })
 
+  it('lets the microphone go when it plays, and when there is no sound in it', async () => {
+    const { tracks, yes } = fakeMicrophone()
+    render(<DotTune />)
+    await press('Hum a tune')
+    await act(async () => yes())
+    await press('Play')
+    expect(tracks[0]?.stopped).toBe(true)
+    await press('Stop')
+    vi.spyOn(FakeAudio.prototype, 'createMediaStreamSource').mockImplementation(() => {
+      throw new DOMException('no sound', 'InvalidStateError')
+    })
+    await press('Hum a tune')
+    await act(async () => yes())
+    expect(tracks[1]?.stopped).toBe(true)
+    expect(screen.getByText(/^No tune heard/)).toBeTruthy()
+  })
+
   it('says what is wrong with the microphone, and works without one', async () => {
     const { no } = fakeMicrophone()
     const page = render(<DotTune />)

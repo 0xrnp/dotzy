@@ -171,6 +171,9 @@ interface Drag {
   sent: readonly TuneNote[]
 }
 
+const same = (a: readonly TuneNote[], b: readonly TuneNote[]) =>
+  a.length === b.length && a.every((one, i) => sameNote(one, b[i] ?? one))
+
 const MOVES: Partial<Record<string, readonly [steps: number, rows: number]>> = {
   ArrowLeft: [-1, 0],
   ArrowRight: [1, 0],
@@ -338,11 +341,13 @@ export function DotTune({
     if (!landed) return
     stage.current?.gather(landed.heard, landed.from)
     // Its own version, as soon as the dots are where they belong.
-    const timer = setTimeout(() => begin.current(), 900)
+    const timer = setTimeout(() => {
+      if (!player.current?.plays) begin.current()
+    }, 900)
     return () => clearTimeout(timer)
   }, [landed])
 
-  const { stream } = mic
+  const { stream, stop: letGo } = mic
   useEffect(() => {
     if (!stream) return
     try {
@@ -355,9 +360,11 @@ export function DotTune({
         stage.current?.listen(null)
       }
     } catch {
+      // A stream without sound. Nobody would close it otherwise.
+      letGo()
       setNothing(true)
     }
-  }, [stream, steps])
+  }, [stream, steps, letGo])
 
   const placeOf = ({ clientX, clientY }: { clientX: number; clientY: number }) => {
     const box = canvas.current?.getBoundingClientRect()
@@ -419,10 +426,7 @@ export function DotTune({
     const held = drag.current
     if (held?.pointer !== event.pointerId) return
     // Let go outside the window, or the page has another tune now.
-    const have = latest.current
-    const other =
-      have.length !== held.sent.length || have.some((one, i) => !sameNote(one, held.sent[i] ?? one))
-    if (event.buttons === 0 || other) {
+    if (event.buttons === 0 || !same(latest.current, held.sent)) {
       drag.current = null
       return
     }
@@ -462,7 +466,7 @@ export function DotTune({
   const cancel = () => {
     const held = drag.current
     drag.current = null
-    if (held && held.sent !== held.start) change([...held.start])
+    if (held && held.sent !== held.start && same(latest.current, held.sent)) change([...held.start])
   }
 
   const click = (event: MouseEvent<HTMLElement>) => {
@@ -609,6 +613,8 @@ export function DotTune({
           disabled={tune.length === 0 && !playing}
           focusableWhenDisabled
           onClick={() => {
+            // It would hear itself.
+            mic.stop()
             if (playing) player.current?.stop()
             else start()
           }}
