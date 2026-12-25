@@ -1,0 +1,83 @@
+@layer dotwork {
+  .dw-loop {
+    --dw-loop-item: calc(var(--dw-loop-letters) * 1ch + 20px);
+    --dw-loop-width: max(
+      var(--dw-loop-places) *
+      (var(--dw-loop-item) + 6px) +
+      8px,
+      var(--dw-loop-head) *
+      1ch
+    );
+  }
+  .dw-loop-item {
+    width: var(--dw-loop-item);
+    height: 34px;
+    border: 1px solid var(--dw-edge);
+    background: var(--dw-ground);
+  }
+  .dw-loop-item[data-mark="active"] {
+    border-color: var(--dw-accent);
+  }
+  .dw-loop-item > span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dw-loop-item[data-running]::before {
+    position: absolute;
+    inset: auto 5px 3px;
+    height: 2px;
+    background: radial-gradient(circle, currentColor 1px, transparent 1.4px) 0 0 / 5px 2px;
+    content: "";
+    animation: dw-loop-run 0.4s linear infinite;
+  }
+  :is([data-dw-motion="off"], [data-dw-motion="calm"]) .dw-loop-item::before {
+    animation: none;
+  }
+  @keyframes dw-loop-run {
+    to {
+      background-position-x: 5px;
+    }
+  }
+
+  /* The queues are pipes that are open at both ends. The layout knows the padding and the gaps. */
+  .dw-loop-area {
+    display: block;
+    width: var(--dw-loop-width);
+    height: 48px;
+    border: solid var(--dw-line);
+    border-width: 1px 0;
+  }
+  /* A box without a lid. */
+  .dw-loop-area[data-area="stack"] {
+    width: calc(var(--dw-loop-item) + 14px);
+    height: calc(var(--dw-loop-places) * 40px + 8px);
+    border-width: 0 1px 1px;
+  }
+  /* These have no order, and are not in the hands of the program. */
+  .dw-loop-area[data-area="waiting"] {
+    border: 1.5px dotted var(--dw-line);
+  }
+  .dw-loop-head {
+    color: var(--dw-quiet);
+    line-height: 22px;
+    white-space: nowrap;
+  }
+  /* As high as all of it in the last step, so nothing below moves. */
+  .dw-loop-output {
+    display: grid;
+    width: calc(var(--dw-loop-width) + 45px);
+    min-height: 24px;
+    font-family: var(--dw-font-code);
+    line-height: 24px;
+    white-space: pre-wrap;
+  }
+  .dw-loop-output > span,
+  .dw-loop-output::before {
+    grid-area: 1 / 1;
+  }
+  .dw-loop-output::before {
+    content: attr(data-room);
+    visibility: hidden;
+  }
+}
