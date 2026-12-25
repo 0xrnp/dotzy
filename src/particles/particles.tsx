@@ -37,7 +37,7 @@ export function Particles({
   children,
   onPointerMove,
   onPointerLeave,
-  onPointerDown,
+  onClick,
   onPointerCancel,
   ...rest
 }: ParticlesProps) {
@@ -84,8 +84,10 @@ export function Particles({
         onPointerCancel?.(event)
         stage.current?.point(null)
       }}
-      onPointerDown={(event) => {
-        onPointerDown?.(event)
+      onClick={(event) => {
+        onClick?.(event)
+        // Not the keyboard on what is in it, and not the end of selecting words.
+        if (event.detail === 0 || getSelection()?.isCollapsed === false) return
         stage.current?.press({ x: event.clientX, y: event.clientY })
       }}
     >

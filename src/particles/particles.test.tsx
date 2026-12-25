@@ -161,7 +161,7 @@ describe('Particles', () => {
     await pass(0.3)
     const light = () => marks().reduce((sum, { size, alpha }) => sum + size * alpha, 0)
     const rest = light()
-    fireEvent.pointerDown(screen.getByTestId('box'), { clientX: 300, clientY: 200 })
+    fireEvent.click(screen.getByTestId('box'), { clientX: 300, clientY: 200, detail: 1 })
     await pass(0.3)
     expect(light()).toBeGreaterThan(rest * 1.03)
     await pass(6)
@@ -175,7 +175,7 @@ describe('Particles', () => {
     const press = vi.fn()
     const down = vi.fn()
     render(
-      <Particles className="mine" data-testid="field" onPointerDown={down}>
+      <Particles className="mine" data-testid="field" onClick={down}>
         <button type="button" onClick={press}>
           go
         </button>
