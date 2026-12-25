@@ -58,7 +58,10 @@ const table = tableNodes({
   },
 })
 
-export function makeSchema(images: () => MarkdownImages) {
+export function makeSchema(
+  images: () => MarkdownImages,
+  titleOf: (kind: (typeof ALERT_KINDS)[number]) => string = (kind) => kind,
+) {
   return new Schema({
     nodes: {
       doc: { content: 'block+' },
@@ -85,7 +88,11 @@ export function makeSchema(images: () => MarkdownImages) {
         toDOM: (node) => {
           const kind = ALERT_KINDS.find((each) => each === node.attrs.alert)
           return kind
-            ? ['blockquote', { class: 'dz-editor-alert', 'data-kind': kind }, 0]
+            ? [
+                'blockquote',
+                { class: 'dz-editor-alert', 'data-kind': kind, 'data-title': titleOf(kind) },
+                0,
+              ]
             : ['blockquote', 0]
         },
       },
@@ -162,7 +169,7 @@ export function makeSchema(images: () => MarkdownImages) {
       },
       list_item: {
         content: 'block+',
-        attrs: { checked: { default: null } },
+        attrs: { checked: { default: null, validate: 'boolean|null' } },
         defining: true,
         parseDOM: [
           {

@@ -1,0 +1,171 @@
+@layer dotzy {
+  .dz-editor-toolbar {
+    flex-wrap: wrap;
+    margin-block: 4px;
+  }
+  .dz-editor-mark-strong {
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-editor-mark-em {
+    font-style: italic;
+  }
+  .dz-editor-mark-strike {
+    text-decoration: line-through;
+  }
+  .dz-editor-link {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-block: 4px;
+  }
+  .dz-editor-link .dz-field-input {
+    flex: 1 1 14em;
+    width: auto;
+    border-bottom: 1px solid var(--dz-line);
+  }
+  .dz-editor-box {
+    position: relative;
+    min-width: 0;
+    border-top: 1px solid var(--dz-line);
+  }
+  .dz-editor-content,
+  .dz-editor-still {
+    box-sizing: border-box;
+    min-height: 8em;
+    padding-block: 12px 4px;
+    max-width: none;
+    overflow-wrap: anywhere;
+  }
+  /* The wire under it is the focus mark. */
+  .dz-editor-content {
+    outline: none;
+    caret-color: var(--dz-accent);
+  }
+  .dz-editor[data-disabled] .dz-editor-content {
+    color: var(--dz-quiet);
+    cursor: not-allowed;
+  }
+  .dz-editor-content p {
+    min-height: 1.65em;
+  }
+  .dz-editor-content :is(li, td, th) > p {
+    margin: 0;
+  }
+  .dz-editor-content :is(ul, ol):not([data-loose]) > li p {
+    margin: 0;
+  }
+  .dz-editor-content li[data-checked] {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    list-style: none;
+    margin-inline-start: -1.5em;
+  }
+  .dz-editor-task {
+    flex: 1;
+    min-width: 0;
+  }
+  .dz-editor-tick {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
+    background-color: transparent;
+    cursor: pointer;
+  }
+  .dz-editor-tick[aria-checked="true"] {
+    border-color: var(--dz-accent);
+    background-image: radial-gradient(var(--dz-accent) 1.4px, transparent 1.8px);
+    background-size: 5px 5px;
+    background-position: center;
+  }
+  .dz-editor-content blockquote.dz-editor-alert {
+    border-inline-start-style: dotted;
+    border-inline-start-width: 4px;
+    color: var(--dz-ink);
+  }
+  .dz-editor-alert::before {
+    content: attr(data-title);
+    display: block;
+    font-weight: var(--dz-weight-strong);
+    text-transform: capitalize;
+  }
+  .dz-editor-content pre {
+    border: 1px solid var(--dz-line);
+    background: none;
+    white-space: pre-wrap;
+  }
+  .dz-editor-content pre[data-lang]::before {
+    content: attr(data-lang);
+    display: block;
+    padding-bottom: 6px;
+    color: var(--dz-quiet);
+  }
+  .dz-editor-content pre.dz-editor-raw {
+    border-style: dotted;
+    color: var(--dz-quiet);
+  }
+  .dz-editor-mark {
+    color: var(--dz-quiet);
+    outline: 1px dotted var(--dz-line);
+  }
+  .dz-editor-picture {
+    padding: 0 4px;
+    border: 1px dotted var(--dz-line);
+    color: var(--dz-quiet);
+  }
+  .dz-editor-content table {
+    display: table;
+    width: 100%;
+  }
+  .dz-editor-content :is(th, td) {
+    min-width: 3em;
+    border: 1px solid var(--dz-line);
+  }
+  .dz-editor-content .selectedCell {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -2px;
+  }
+  .dz-editor-content .ProseMirror-selectednode {
+    outline: 2px solid var(--dz-accent);
+  }
+  .dz-editor-bubble,
+  .dz-editor-blocks {
+    position: absolute;
+    z-index: 2;
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+  }
+  .dz-editor-bubble {
+    max-width: 100%;
+  }
+  .dz-editor-blocks {
+    inset-inline: 0;
+    top: 100%;
+    max-width: 18em;
+    max-height: 16em;
+    overflow-y: auto;
+    padding: 4px 0;
+  }
+  .dz-editor-blocks [role="option"],
+  .dz-editor-none {
+    padding: 4px 12px;
+    cursor: pointer;
+  }
+  .dz-editor-none {
+    color: var(--dz-quiet);
+    cursor: default;
+  }
+  .dz-editor-blocks .dz-wire {
+    height: 8px;
+  }
+  @media (forced-colors: active) {
+    .dz-editor-content:focus-visible {
+      outline: 2px solid;
+    }
+  }
+}

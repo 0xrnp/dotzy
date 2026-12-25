@@ -1,6 +1,7 @@
 import { gfmToMarkdown } from 'mdast-util-gfm'
 import { toMarkdown } from 'mdast-util-to-markdown'
 import type { Fragment, Mark, Node } from 'prosemirror-model'
+import { ALERT_KINDS } from './schema'
 
 type Tree = Parameters<typeof toMarkdown>[0]
 type Of<Type extends Tree['type']> = Extract<Tree, { type: Type }>
@@ -138,7 +139,8 @@ function treeOf(node: Node): Flow {
       return { type: 'heading', depth: attrs.level, children: phrasing(node.content) }
     case 'blockquote': {
       const children = flowOf(node)
-      if (!attrs.alert) return { type: 'blockquote', children }
+      // Only a known kind: a clipboard can claim any.
+      if (!ALERT_KINDS.includes(attrs.alert)) return { type: 'blockquote', children }
       const mark: Phrasing = { type: 'html', value: `[!${String(attrs.alert).toUpperCase()}]` }
       const [first, ...others] = children
       return {
