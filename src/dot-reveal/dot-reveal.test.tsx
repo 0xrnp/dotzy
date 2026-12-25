@@ -51,7 +51,8 @@ const page = (props: DotRevealProps = {}, motion: Motion = 'lively') => (
 )
 const box = () => screen.getByTestId('box')
 const state = () => box().dataset.state
-const maskOf = () => (box().firstElementChild as HTMLElement).style.maskImage
+const maskOf = () =>
+  (box().firstElementChild as HTMLElement).style.getPropertyValue('--dz-dot-reveal-mask')
 
 it('waits until it is in sight, flies, and leaves nothing behind', async () => {
   render(page())
@@ -167,6 +168,13 @@ it('is shown when nothing ever says whether it is in sight', async () => {
   render(page())
   await pass(5)
   expect(state()).toBe('shown')
+})
+
+it('keeps its dots for later in a tab that draws no frames yet', async () => {
+  vi.stubGlobal('requestAnimationFrame', () => 1)
+  render(page())
+  await act(() => vi.advanceTimersByTimeAsync(20_000))
+  expect(state()).toBe('waiting')
 })
 
 it('is shown whole when a frame cannot be drawn', async () => {

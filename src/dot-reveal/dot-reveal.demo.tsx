@@ -11,7 +11,8 @@ const picture = `data:image/svg+xml,${encodeURIComponent(
 )}`
 
 function DotRevealDemo() {
-  const [shown, setShown] = useState(true)
+  // Not said until the switch is used, so that they appear when they come into view.
+  const [shown, setShown] = useState<boolean>()
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 40, width: '100%' }}>
       <DotReveal shown={shown}>
@@ -56,7 +57,7 @@ function DotRevealDemo() {
           </Card>
         </DotReveal>
       </div>
-      <Switch checked={shown} onCheckedChange={setShown}>
+      <Switch checked={shown ?? true} onCheckedChange={setShown}>
         shown
       </Switch>
     </div>

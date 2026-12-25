@@ -4,6 +4,7 @@
     min-width: 0;
   }
   .dz-dot-reveal-content {
+    mask-image: var(--dz-dot-reveal-mask, none);
     transition: opacity var(--dz-move-burst);
   }
   /* Without scripts nobody would ever show it, so there it is never hidden. */
@@ -15,8 +16,7 @@
   @media print {
     .dz-dot-reveal[data-state] > .dz-dot-reveal-content {
       opacity: 1;
-      /* The mask of a movement is in the style of the element itself. */
-      mask-image: none !important;
+      mask-image: none;
     }
     .dz-dot-reveal-dots {
       display: none;

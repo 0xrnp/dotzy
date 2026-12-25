@@ -32,7 +32,7 @@ type State = 'shown' | 'waiting' | 'moving'
 function setMask(element: HTMLElement | null, mask: MaskStyle | null): void {
   if (!element) return
   const { style } = element
-  style.maskImage = mask?.image ?? ''
+  style.setProperty('--dz-dot-reveal-mask', mask?.image ?? '')
   style.maskSize = mask?.size ?? ''
   style.maskPosition = mask?.position ?? ''
   style.maskRepeat = mask?.repeat ?? ''
@@ -72,15 +72,22 @@ export function DotReveal({
     if (!watches || !box.current) return
     let first = true
     let timer: ReturnType<typeof setTimeout> | undefined
+    // A busy or hidden page is late as well, so silence only counts once frames were drawn.
+    let frame = 0
     const silent = setTimeout(() => {
-      setCame(true)
-      setState('shown')
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          setCame(true)
+          setState('shown')
+        })
+      })
     }, SILENCE)
     const watch = new IntersectionObserver(
       (entries) => {
         const entry = entries.at(-1)
         clearTimeout(timer)
         clearTimeout(silent)
+        cancelAnimationFrame(frame)
         if (!entry?.isIntersecting) {
           // It is below what is seen, so nobody notices that it goes.
           if (first && wasThere) setState('waiting')
@@ -99,6 +106,7 @@ export function DotReveal({
     return () => {
       clearTimeout(timer)
       clearTimeout(silent)
+      cancelAnimationFrame(frame)
       watch.disconnect()
     }
   }, [watches, wasThere])
