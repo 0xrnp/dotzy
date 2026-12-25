@@ -1,0 +1,84 @@
+@layer dotzy {
+  .dz-dot-aquarium {
+    /* Dark enough for a light ground, and light enough for a dark one. */
+    --dz-aquarium-plant: light-dark(#2c7a44, #86c496);
+    --dz-aquarium-water: light-dark(#2f6f94, #9cc9e4);
+    --dz-aquarium-coral: light-dark(#b8431c, #ff9d7a);
+    --dz-aquarium-gold: light-dark(#94600a, #ffd27a);
+    --dz-aquarium-blue: light-dark(#2459b8, #8fb6ff);
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    container-type: inline-size;
+  }
+  .dz-dot-aquarium-view {
+    position: relative;
+    isolation: isolate;
+    contain: inline-size;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .dz-dot-aquarium-view[data-swims] {
+    cursor: pointer;
+  }
+  @container (width < 560px) {
+    .dz-dot-aquarium-view {
+      aspect-ratio: 1;
+    }
+  }
+  .dz-dot-aquarium-dots {
+    position: absolute;
+    inset: 0;
+    /* A box that has become smaller must not be held open by its dots. */
+    contain: strict;
+    pointer-events: none;
+  }
+  .dz-dot-aquarium-dots > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .dz-dot-aquarium-view > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+  .dz-dot-aquarium-view li {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity var(--dz-move-settle);
+    will-change: transform;
+  }
+  .dz-dot-aquarium-view li[data-shown] {
+    opacity: 1;
+  }
+  .dz-dot-aquarium-view li > span {
+    display: block;
+    padding: 0 4px;
+    /* The water steps back behind a name. */
+    background: color-mix(in srgb, var(--dz-ground) 76%, transparent);
+    font-size: 0.875em;
+    line-height: 22px;
+    white-space: nowrap;
+    transform: translate(calc(-50% + var(--dz-aquarium-aside, 0px)), 0);
+  }
+  .dz-dot-aquarium-view li[data-side="above"] > span {
+    transform: translate(calc(-50% + var(--dz-aquarium-aside, 0px)), -100%);
+  }
+  .dz-dot-aquarium-view > .dz-dot-aquarium-feed {
+    inset-inline-end: 40px;
+  }
+  .dz-dot-aquarium-feed path {
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2.6;
+  }
+}
