@@ -9,6 +9,7 @@ export const OTHER_NAMES = {
   button: ['cta', 'submit', 'loading button'],
   calendar: ['month view', 'day picker'],
   callout: ['alert', 'banner', 'admonition', 'note', 'warning'],
+  candlestick: ['stock chart', 'ohlc', 'trading', 'price chart'],
   canvas: ['flow', 'node editor', 'whiteboard', 'zoom'],
   card: ['panel', 'tile', 'box'],
   carousel: ['slideshow', 'slider'],

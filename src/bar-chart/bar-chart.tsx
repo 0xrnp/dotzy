@@ -13,7 +13,7 @@ import { useLater, useWidth } from '../chart/use-plot'
 import { useLocale } from '../look/locale'
 import { useLive } from '../look/use-live'
 import { PlotData, PlotFigure } from '../plot/figure'
-import { SeriesName, type SignalLabels, wordOf } from '../plot/legend'
+import { Legend, LegendItem, SeriesName, type SignalLabels, wordOf } from '../plot/legend'
 import { PlotMark } from '../plot/mark'
 import { shareWriter, shortWriter, uniqueKeys, writer } from '../plot/read'
 import { Reader, Readout } from '../plot/reader'
@@ -361,14 +361,13 @@ export function BarChart<Row extends object>({
       emptyText={emptyText}
     >
       {named ? (
-        <ul className="dz-plot-legend">
+        <Legend>
           {series.map((one, i) => (
-            <li key={one.key}>
-              <PlotMark index={i} series={one} className="dz-plot-swatch" />
+            <LegendItem key={one.key} index={i} series={one}>
               <SeriesName series={one} labels={signalLabels} />
-            </li>
+            </LegendItem>
           ))}
-        </ul>
+        </Legend>
       ) : null}
       <div
         className="dz-bars-body"
