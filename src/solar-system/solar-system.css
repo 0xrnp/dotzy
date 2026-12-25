@@ -1,6 +1,7 @@
 @layer dotzy {
   .dz-solar {
     /* What the planets look like, dark enough for a light ground and light enough for a dark one. */
+    --dz-solar-sun: light-dark(#a35c00, #ffd27a);
     --dz-solar-venus: light-dark(#8a6512, #ecd9a6);
     --dz-solar-earth: light-dark(#1f5fb0, #7fb4f5);
     --dz-solar-mars: light-dark(#b33a16, #ff8f6e);

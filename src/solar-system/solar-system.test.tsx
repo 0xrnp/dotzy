@@ -74,10 +74,9 @@ describe('the system', () => {
     const colors = pairsOf('src/solar-system/solar-system.css', /--dz-solar-(\w+)/)
     const grounds = pairsOf('src/look/themes.css', /--dz-(ground)/)
     expect(grounds.length).toBeGreaterThan(5)
-    expect(solarPlanets.map(({ color }) => color)).toEqual([
-      'var(--dz-quiet)',
-      ...colors.map(({ id }) => `var(--dz-solar-${id})`),
-    ])
+    expect(['var(--dz-solar-sun)', ...solarPlanets.slice(1).map(({ color }) => color)]).toEqual(
+      colors.map(({ id }) => `var(--dz-solar-${id})`),
+    )
     const bright = (hex: string) => {
       const [r = 0, g = 0, b = 0] = [1, 3, 5].map((i) => {
         const part = Number.parseInt(hex.slice(i, i + 2), 16) / 255

@@ -42,7 +42,10 @@ export interface SolarSystemProps extends Omit<ComponentPropsWithoutRef<'figure'
    * its zone, such as `2026-12-25T18:00Z`, or a server and a browser take it for different times.
    */
   date?: Date | string | number | undefined
-  /** Colour of the light: the one in the middle, and the orbit that is pointed at. */
+  /**
+   * Colour of the light: the one in the middle, and the orbit that is pointed at. Our own sun is
+   * gold, and a system of your own has the accent of the theme.
+   */
   color?: Tone | undefined
   /** The text that assistive technology gets instead of the picture. `place` counts from the middle. */
   describe?: ((body: SolarBody, place: number, all: number) => string) | undefined
@@ -66,7 +69,7 @@ export function SolarSystem({
   onSelectedChange,
   speed = 1,
   date,
-  color = 'accent',
+  color: given,
   describe = describeInEnglish,
   backLabel = 'Back',
   turnLabel = 'Turn it with the arrow keys',
@@ -92,6 +95,7 @@ export function SolarSystem({
   const all = useMemo(() => known(bodies), [bodies])
   const planets = useMemo(() => arrange(all, time), [all, time])
   const belt = bodies === solarPlanets
+  const color = given ?? (belt ? 'var(--dz-solar-sun)' : 'accent')
   const wanted = controlled === undefined ? own : controlled
   const chosen = all.find((body) => body.id === wanted)
   const still = useMemo(
