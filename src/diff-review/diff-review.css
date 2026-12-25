@@ -1,0 +1,202 @@
+@layer dotwork {
+  .dw-review {
+    width: 100%;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .dw-review-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+    align-items: center;
+  }
+  .dw-review-label {
+    font-weight: var(--dw-weight-strong);
+    overflow-wrap: anywhere;
+  }
+  .dw-review-quiet,
+  .dw-review-keys,
+  .dw-review-empty {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+  }
+  .dw-review-rest.dw-button {
+    margin-inline-start: auto;
+  }
+  /* Their words in line with what is beside them, and the wires below. */
+  .dw-review-head > .dw-button,
+  .dw-review-acts > .dw-button {
+    top: 3px;
+  }
+  /* Buttons share one anchor name. With hundreds of them the browser takes many seconds to find
+     the right one, unless each keeps its name to itself. */
+  .dw-review .dw-button {
+    anchor-scope: --dw-button-label;
+  }
+  .dw-review-keys {
+    margin: 0;
+    padding-top: 2px;
+  }
+  .dw-review-empty {
+    margin: 0;
+    padding-block: 8px;
+  }
+  /* Nobody has these keys on a phone. */
+  @media (hover: none) {
+    .dw-review-keys {
+      display: none;
+    }
+  }
+  .dw-review-file {
+    margin-top: 16px;
+    border: 1px solid var(--dw-line);
+    border-radius: var(--dw-radius);
+  }
+  /* The name stays in sight while its parts go by. */
+  .dw-review-name {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    align-items: center;
+    padding: 4px 12px 4px 4px;
+    border-radius: var(--dw-radius);
+    background: var(--dw-ground);
+  }
+  .dw-review-fold {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-width: 0;
+    min-height: 32px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: var(--dw-radius);
+    background: none;
+    color: var(--dw-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .dw-review-fold > svg {
+    flex: none;
+  }
+  .dw-review-fold[aria-expanded="false"]:dir(rtl) > svg {
+    transform: scaleX(-1);
+  }
+  .dw-review-fold:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: -2px;
+  }
+  .dw-review-path {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .dw-review-size {
+    padding-inline-start: 6px;
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .dw-review-size > :is(ins, del) {
+    text-decoration: none;
+  }
+  .dw-review-size > ins {
+    color: var(--dw-good);
+  }
+  .dw-review-acts {
+    display: flex;
+    flex: none;
+    gap: 16px;
+    align-items: center;
+    margin-inline-start: auto;
+  }
+  .dw-review-part {
+    position: relative;
+    border-top: 1px solid var(--dw-line);
+    /* Clear of the name above it, when the keyboard brings it into view. */
+    scroll-margin-block: 48px 12px;
+  }
+  /* Drawn over the lines, which have a ground of their own. */
+  .dw-review-part:focus-visible {
+    outline: 0;
+  }
+  .dw-review-part:focus-visible::after {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--dw-radius);
+    outline: 2px solid var(--dw-accent);
+    outline-offset: -2px;
+    content: "";
+    pointer-events: none;
+  }
+  .dw-review-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    align-items: center;
+    min-height: 40px;
+    padding: 4px 12px 0;
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+  }
+  .dw-review-bar .dw-button {
+    font-size: 1em;
+  }
+  .dw-review-where {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .dw-review-near {
+    margin-inline-start: 8px;
+    font-family: var(--dw-font-code);
+  }
+  .dw-review-said {
+    color: var(--dw-ink);
+  }
+  .dw-review-lines {
+    display: block;
+    padding-bottom: 8px;
+    background: none;
+    direction: ltr;
+    color: var(--dw-ink);
+    text-align: left;
+    font-family: var(--dw-font-code);
+    font-size: 0.9em;
+    line-height: 1.65;
+    tab-size: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  /* What is out of sight costs nothing, and the page can still find words in it. */
+  .dw-review-block {
+    display: block;
+    content-visibility: auto;
+  }
+  /* A long line goes on under its own words, not under its number. */
+  .dw-review-lines .dw-snippet-line {
+    --dw-review-gutter: calc((var(--dw-snippet-digits) + 4) * 1ch);
+    display: block;
+    padding-inline: calc(12px + var(--dw-review-gutter)) 12px;
+    text-indent: calc(var(--dw-review-gutter) * -1);
+  }
+  .dw-review-lines .dw-snippet-line::before {
+    text-indent: 0;
+  }
+  /* What will not be there steps back. */
+  .dw-review-part[data-decision="refused"] > .dw-review-lines {
+    opacity: 0.55;
+  }
+  /* The name takes two rows there. */
+  @container (max-width: 30rem) {
+    .dw-review-part {
+      scroll-margin-top: 88px;
+    }
+  }
+}
