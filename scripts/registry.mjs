@@ -1,7 +1,7 @@
 // Writes a registry for the shadcn CLI from `src/`, so that one component can be copied into a page
 // instead of installing the package. One item for each folder of `src`, and `registry.json`.
 //
-//   node scripts/registry.mjs [--url https://dots.0xrnp.in/r] [--out registry/r]
+//   node scripts/registry.mjs [--url https://dots.0xrnp.in/r] [--out dist/r]
 //
 // Items are copied to `components/dotwork/<folder>/`, the same tree as `src/`, so that the relative
 // imports between folders keep working. What an item needs is read from its imports.
@@ -176,7 +176,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const { values } = parseArgs({
     options: {
       url: { type: 'string', default: `${HOME}/r` },
-      out: { type: 'string', default: join(root, 'registry/r') },
+      out: { type: 'string', default: join(root, 'dist/r') },
     },
   })
   const out = resolve(values.out)

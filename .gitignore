@@ -3,4 +3,3 @@ dist
 site/dist
 *.tsbuildinfo
 .DS_Store
-registry/r

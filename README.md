@@ -128,7 +128,7 @@ Needs Node 22.18 or newer and pnpm.
 pnpm install
 pnpm dev       # the demo site
 pnpm check     # lint, types, tests, build
-pnpm registry  # the source registry, in registry/r
+pnpm registry  # the source registry, in dist/r
 ```
 
 MIT licence.
