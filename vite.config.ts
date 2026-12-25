@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 const src = resolve(import.meta.dirname, 'src')
 const folders = readdirSync(src, { withFileTypes: true })
@@ -146,5 +146,13 @@ export default defineConfig({
     setupFiles: ['src/test/setup.ts'],
     css: false,
     pool: 'vmThreads',
+    // The website has a config of its own, which makes the pages that its tests need.
+    projects: [
+      {
+        extends: true,
+        test: { name: 'dotwork', exclude: [...configDefaults.exclude, 'www/**'] },
+      },
+      'www/vite.config.mjs',
+    ],
   },
 })

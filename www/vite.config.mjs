@@ -16,6 +16,13 @@ export default defineConfig({
   root: import.meta.dirname,
   plugins: [docs(), themed, react()],
   server: { fs: { allow: [resolve(import.meta.dirname, '..')] } },
+  test: {
+    name: 'www',
+    environment: 'happy-dom',
+    setupFiles: ['../src/test/setup.ts'],
+    css: false,
+    pool: 'vmThreads',
+  },
   build: {
     outDir: 'dist',
     emptyOutDir: true,
