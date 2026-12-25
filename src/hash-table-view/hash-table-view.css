@@ -1,0 +1,71 @@
+@layer dotwork {
+  .dw-hash {
+    --dw-hash-key: calc(var(--dw-hash-letters) * 1ch + 20px);
+  }
+  .dw-hash-place,
+  .dw-hash-key {
+    width: var(--dw-hash-key);
+    height: 34px;
+  }
+  .dw-hash-place {
+    display: block;
+    border: 1.5px dotted var(--dw-line);
+    transition: border-color var(--dw-move-settle);
+  }
+  .dw-hash-key {
+    border: 1px solid var(--dw-edge);
+    background: var(--dw-ground);
+  }
+  .dw-hash-key > span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dw-hash-key[data-mark="active"] {
+    border-color: var(--dw-accent);
+  }
+  .dw-hash-key[data-asked] {
+    border-color: transparent;
+    background: none;
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-hash-key[data-nothing] {
+    visibility: hidden;
+  }
+  /* What comes in passes over the others. */
+  .dw-hash [data-node]:has([data-mark="active"]) {
+    z-index: 1;
+  }
+
+  .dw-hash-bucket {
+    display: flex;
+    align-items: center;
+  }
+  .dw-hash-bucket > :first-child {
+    min-width: 2ch;
+    margin-inline-end: 9px;
+    color: var(--dw-quiet);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    transition: color var(--dw-move-settle);
+  }
+  .dw-hash-bucket[data-seen] > :first-child {
+    color: var(--dw-ink);
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-hash-bucket[data-seen]:not([data-taken]) > .dw-hash-place {
+    border-color: var(--dw-accent);
+  }
+  .dw-hash-room {
+    padding: 0 5px;
+    visibility: hidden;
+  }
+  .dw-hash-room,
+  .dw-hash-sum,
+  .dw-hash-head {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    line-height: 22px;
+    white-space: nowrap;
+  }
+}
