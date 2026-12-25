@@ -131,6 +131,10 @@ export function DotFireworks({
       className={className ? `dz-dot-fireworks ${className}` : 'dz-dot-fireworks'}
       onPointerDown={(event) => {
         onPointerDown?.(event)
+        // Also not for a menu that belongs to the front and lies elsewhere in the page.
+        const { target, currentTarget } = event
+        if (!(target instanceof Element) || !currentTarget.contains(target)) return
+        if (target.closest('.dz-dot-fireworks-front, .dz-dot-turn')) return
         stage.current?.press({ x: event.clientX, y: event.clientY })
       }}
     >

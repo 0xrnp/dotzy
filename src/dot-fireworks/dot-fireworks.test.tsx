@@ -201,6 +201,35 @@ describe('DotFireworks', () => {
     expect(onEnd).toHaveBeenCalledTimes(1)
   })
 
+  it('keeps a picture when its size changes while it is stopped, and then plays', async () => {
+    let resized = () => {}
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(tell: () => void) {
+          resized = tell
+        }
+        observe() {}
+        disconnect() {}
+      },
+    )
+    const read = fakeCanvases()
+    const start = vi.spyOn(Sky.prototype, 'start')
+    const { container } = render(<DotFireworks>Hi</DotFireworks>)
+    await pass(2)
+    fireEvent.click(screen.getByRole('button', { name: 'Stop the fireworks' }))
+    await pass(0.1)
+    sizeOf(300, 150)
+    act(resized)
+    await pass(1)
+    const ink = read(container.querySelector('canvas'), 30).reduce((sum, dot) => sum + dot.ink, 0)
+    expect(ink).toBeGreaterThan(20)
+    expect(start).toHaveBeenCalledTimes(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Go on with the fireworks' }))
+    await pass(0.5)
+    expect(start).toHaveBeenCalledTimes(2)
+  })
+
   it.each(['calm', 'off'] as const)(
     'stands still in %s motion, and is over at once',
     async (motion) => {
@@ -269,6 +298,22 @@ describe('DotFireworks', () => {
     })
     expect(press).toHaveBeenCalledWith(100, 50)
     expect(press).toHaveLastReturnedWith(true)
+  })
+
+  it('leaves presses on its own buttons and on what is in front to them', async () => {
+    const press = vi.spyOn(Sky.prototype, 'press')
+    vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue(
+      new DOMRect(0, 0, 240, 120),
+    )
+    render(
+      <DotFireworks shows="endless" front={<button type="button">Again</button>}>
+        Hi
+      </DotFireworks>,
+    )
+    await pass(1)
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Again' }))
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Stop the fireworks' }))
+    expect(press).not.toHaveBeenCalled()
   })
 
   it('survives any number of shows', async () => {

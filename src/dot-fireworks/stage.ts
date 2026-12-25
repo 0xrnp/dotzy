@@ -11,8 +11,11 @@ const MOST_LETTERS = 1500
 /** The share of the sky that words may fill. The rest is for the fireworks. */
 const ROOM = { width: 0.94, height: 0.56, narrow: 0.72 }
 
-/** It waits to be seen, plays, stands still for who wants that, or is over. */
-type State = 'waiting' | 'playing' | 'still' | 'over'
+/**
+ * It waits to be seen, plays, stands still for who wants that, or is over. When it is `held` it is
+ * stopped and has a new size, so it stands still too, and begins anew when it may go on.
+ */
+type State = 'waiting' | 'playing' | 'held' | 'still' | 'over'
 
 export interface Script {
   words: string
@@ -47,7 +50,7 @@ export class FireworksStage {
     this.#sheet.dot(x, y, radius, strength, red, green, blue)
   readonly #fonts = () => {
     this.#words = null
-    if (this.#state === 'over' || this.#state === 'still') this.#stand()
+    if (this.#state !== 'waiting' && this.#state !== 'playing') this.#stand()
   }
   #motion: Motion
   #script: Script | null = null
@@ -104,7 +107,7 @@ export class FireworksStage {
     } else {
       this.#words = null
       this.#dress()
-      if (this.#state === 'still' || this.#state === 'over') this.#stand()
+      if (this.#state !== 'waiting' && this.#state !== 'playing') this.#stand()
     }
   }
 
@@ -158,6 +161,7 @@ export class FireworksStage {
       if (state !== 'playing') return false
     }
     if (this.#state === 'still' || this.#paused) return false
+    if (this.#state === 'held') this.#begin()
     const more = this.#sky.step(dt)
     this.#paint()
     if (more) return true
@@ -240,6 +244,9 @@ export class FireworksStage {
       this.#state = 'over'
       this.#stand()
       this.#end()
+    } else if (this.#paused) {
+      this.#state = 'held'
+      this.#stand()
     } else this.#begin()
     this.wake()
     return this.#state
@@ -249,7 +256,7 @@ export class FireworksStage {
   #stand(): void {
     if (!this.#dress()) return
     const words = this.#read()
-    if (this.#state === 'still') this.#sky.still(words)
+    if (this.#state !== 'over') this.#sky.still(words)
     else {
       this.#sky.clear()
       if (words && this.#script?.stays) this.#sky.write(words)
