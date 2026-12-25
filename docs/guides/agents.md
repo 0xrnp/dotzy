@@ -1,15 +1,26 @@
 ---
 
 title: AI chats and agents
-description: Conversation, PromptInput, AgentRun and Terminal, for chats and for watching an agent work.
+description: Chats, thinking, tool calls that ask first, sources, plans and changes to accept, for tools around a model.
 order: 10
 ---
 
 # AI chats and agents
 
-The AI group has four pieces now: `Conversation`, `PromptInput`, `AgentRun` and
-`Terminal`. They only draw. Calling a model is your own code, on your server,
-where the key stays.
+These pieces only draw. Calling a model is your own code, on your server, where
+the key stays.
+
+| For                                  | Use                                |
+| ------------------------------------ | ---------------------------------- |
+| a chat                               | `Conversation`, `PromptInput`      |
+| next questions, speaking             | `Suggestions`, `VoiceInput`        |
+| what the model thought               | `Thinking`                         |
+| one call of a tool, and asking first | `ToolCall`                         |
+| where an answer comes from           | `Sources` with `SourceMark`        |
+| an agent at work, and its plan       | `AgentRun`, `PlanList`, `Terminal` |
+| changes to accept or refuse          | `DiffReview`                       |
+| something the model made             | `ArtifactFrame`                    |
+| the model, and how full it is        | `ModelPicker`, `TokenMeter`        |
 
 ## A chat
 
@@ -66,6 +77,47 @@ Text is shown as plain text. Give `renderContent` to show Markdown, and only as
 HTML that you have cleaned: a model's answer is not trusted input. Without
 `onStop` the stop button cannot be pressed. Pass the signal on to your request, so
 that it really ends.
+
+## Asking before a tool runs
+
+`onDecision` gets the decision and the input that the reader saw. Send that input
+with it, and refuse on your server when it is not the one you would run. Give each
+call a `key`, because two equal calls in a row cannot be told apart.
+
+```tsx
+import { Thinking, ToolCall } from 'dotwork'
+
+interface Call {
+  id: string
+  name: string
+  input: Record<string, unknown>
+}
+
+export function Answer({ thought, call }: { thought: string; call: Call }) {
+  return (
+    <>
+      <Thinking text={thought} state="done" duration={12_000} />
+      <ToolCall
+        key={call.id}
+        name={call.name}
+        input={call.input}
+        state="approval"
+        onDecision={async (decision, input) => {
+          const answer = await fetch(`/api/calls/${call.id}`, {
+            method: 'POST',
+            body: JSON.stringify({ decision, input }),
+          })
+          if (!answer.ok) throw new Error('not decided')
+        }}
+      />
+    </>
+  )
+}
+```
+
+A press in the first 0.3 seconds does not count, so that nobody approves what has
+just slid under the pointer. A test that presses Approve has to wait that long.
+Characters that hide or turn text around are written out, such as `\u202E`.
 
 ## Watching an agent
 
