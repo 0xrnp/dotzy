@@ -45,7 +45,7 @@ scoped name `@0xrnp/dotwork`: change `name` in `package.json`, then search for
 every import and install of `dotwork` and change those too:
 
 ```sh
-git grep -nE "['\"\`]dotwork(/[^'\"\`]*)?['\"\`]|(install|add|i) dotwork|node_modules/dotwork|\bdotwork:"
+git grep -nE "['\"\`]dotwork(/[^'\"\`]*)?['\"\`]|(install|add|i) dotwork|node_modules/dotwork|[{ ]dotwork:"
 ```
 
 That finds imports such as `'dotwork'` and `'dotwork/styles.css'`, install
