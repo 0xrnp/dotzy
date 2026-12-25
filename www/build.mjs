@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
+import { registry } from '../scripts/registry.mjs'
 import { ADDRESS, readComponents, readFiles, readGuides } from './docs.mjs'
 
 const root = resolve(import.meta.dirname, '..')
@@ -93,11 +94,11 @@ for (const [path, text] of readFiles(components, guides)) write(path, text)
 rmSync(server, { recursive: true })
 rmSync(join(out, '.vite'), { recursive: true })
 
-// The files behind `npx shadcn add`. The script is not there in every checkout.
-const registry = join(root, 'scripts/registry.mjs')
-if (existsSync(registry)) {
-  const { registry: read } = await import(pathToFileURL(registry).href)
-  for (const [name, item] of read(`${ADDRESS}/r`)) write(`r/${name}`, JSON.stringify(item, null, 2))
-}
+// The files behind `npx shadcn add`. Every page offers a command for its own.
+for (const [name, item] of registry(`${ADDRESS}/r`)) write(`r/${name}`, JSON.stringify(item))
+const missing = ['registry', ...components.map(({ folder }) => folder)].filter(
+  (name) => !existsSync(join(out, `r/${name}.json`)),
+)
+if (missing.length > 0) throw new Error(`No file to install from: ${missing.join(', ')}`)
 console.log(`${paths.length} pages in ${out}`)
 process.exit()

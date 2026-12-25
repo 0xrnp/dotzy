@@ -10,6 +10,7 @@ import {
   Table,
   type TableColumn,
 } from '../src'
+import { ReleaseNote } from './release-note'
 import { renderLink } from './router'
 
 /** The comments in the code are written in Markdown, of which only `code` is used. */
@@ -129,18 +130,21 @@ export function Neighbours({ path }: { path: string }) {
 function Install({ folder, components, functions }: ComponentInfo) {
   const names = [...components, ...functions].map(({ name }) => name).join(', ')
   return (
-    <CodeTabs
-      group="install"
-      label="Ways to add it"
-      items={[
-        { label: 'Package', code: `import { ${names} } from 'dotwork'`, lang: 'tsx' },
-        {
-          label: 'Copy the source',
-          code: `npx shadcn@latest add https://dots.0xrnp.in/r/${folder}.json`,
-          lang: 'sh',
-        },
-      ]}
-    />
+    <>
+      <CodeTabs
+        group="install"
+        label="Ways to add it"
+        items={[
+          { label: 'Package', code: `import { ${names} } from 'dotwork'`, lang: 'tsx' },
+          {
+            label: 'Copy the source',
+            code: `npx shadcn@latest add https://dots.0xrnp.in/r/${folder}.json`,
+            lang: 'sh',
+          },
+        ]}
+      />
+      <ReleaseNote />
+    </>
   )
 }
 

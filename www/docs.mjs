@@ -8,6 +8,7 @@ import { readApi } from '../scripts/api.mjs'
 import { llmsOf, pageOf } from '../scripts/page.mjs'
 import { groupOf } from '../site/groups.ts'
 import { OTHER_NAMES } from './names.mjs'
+import { NOT_YET, RELEASED } from './released.ts'
 
 export const ADDRESS = 'https://dots.0xrnp.in'
 const root = resolve(import.meta.dirname, '..')
@@ -105,6 +106,7 @@ const withIds = (headings) => () => (tree) => {
 /** Without what only works on the site: imports and components on lines of their own. */
 const guideMarkdown = ({ title, note, body }) => {
   const plain = body
+    .replace(/^<ReleaseNote \/>$/m, RELEASED ? '' : NOT_YET)
     .split(/(^```[\s\S]*?^```$)/m)
     .map((part, i) => (i % 2 ? part : part.replace(/^(import .*|<[A-Z].*\/>)\n/gm, '')))
     .join('')
@@ -113,7 +115,8 @@ const guideMarkdown = ({ title, note, body }) => {
 
 /** Files beside the pages, for agents: their path and their text. */
 export function readFiles(components, guides) {
-  const start = readFileSync(join(root, 'docs/start.md'), 'utf8')
+  const guide = readFileSync(join(root, 'docs/start.md'), 'utf8')
+  const start = RELEASED ? guide : guide.replace(/^# .*\n/, (title) => `${title}\n${NOT_YET}\n`)
   const link = (kind) => (page) => ({ ...page, link: `${ADDRESS}/${kind}/${page.slug}.md` })
   return new Map([
     ['/llms.txt', llmsOf(start, guides.map(link('guides')), components.map(link('components')))],

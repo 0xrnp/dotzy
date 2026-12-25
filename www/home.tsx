@@ -6,6 +6,7 @@ import button from '../src/button/button.demo'
 import chart from '../src/chart/chart.demo'
 import dotMap from '../src/dot-map/dot-map.demo'
 import { groups, idOf } from './overview'
+import { ReleaseNote } from './release-note'
 import { ButtonLink, Link, renderLink } from './router'
 
 /** Real examples from the pages they lead to. */
@@ -81,6 +82,7 @@ export function Home() {
           },
         ]}
       />
+      <ReleaseNote />
       <section>
         <h2>One wire, every state</h2>
         <dl className="www-signals">
