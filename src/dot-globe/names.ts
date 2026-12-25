@@ -23,6 +23,8 @@ export interface Name {
   side: Side | null
   /** Seconds until it may look for a side again, so that it does not come and go. */
   rests: number
+  /** Where it still can be seen while it fades, and for how many seconds. */
+  fading: { side: Side; left: number } | null
 }
 
 const meets = (a: Box, b: Box) =>
@@ -40,10 +42,14 @@ export function boxOf({ x, y, width, height, away }: Name, side: Side): Box {
 }
 
 const RESTS = 0.4
+/** The time of `--dz-move-settle`, in which a name fades. */
+const FADES = 0.25
 
 /**
  * Finds a side for each name where it covers no other name and no other place. While the globe
- * turns, a name keeps its side for as long as there is room, and does not jump to another.
+ * turns, a name keeps its side for as long as there is room, and does not jump to another. A name
+ * whose place goes away fades, and nothing takes its room before it is gone. One that something
+ * else comes over is gone at once.
  */
 export function settle(
   names: readonly Name[],
@@ -76,6 +82,14 @@ export function settle(
         other.y > box.top - room &&
         other.y < box.top + box.height + room,
     )
+  for (const name of names) {
+    if (name.fading) {
+      name.fading.left -= dt
+      if (name.fading.left <= 0 || name.front) name.fading = null
+    }
+    if (name.side && !name.front) name.fading = { side: name.side, left: FADES }
+    if (name.fading) taken.push(boxOf(name, name.fading.side))
+  }
   for (const name of names) {
     name.rests = Math.max(0, name.rests - dt)
     if (!name.front) {

@@ -202,12 +202,34 @@ describe('settle', () => {
     away: 10,
     side,
     rests: 0,
+    fading: null,
   })
 
   it('puts no name over another one or over a place', () => {
     const names = [name(200, 200), name(215, 204), name(230, 200)]
     settle(names, room)
     expect(new Set(names.map(({ side }) => side)).size).toBeGreaterThan(1)
+  })
+
+  it('keeps the room of a name that fades until that is gone', () => {
+    const leaving = name(200, 200, 'right')
+    const coming = { ...name(200, 206), front: false }
+    settle([leaving, coming], room)
+    leaving.front = false
+    coming.front = true
+    settle([leaving, coming], room)
+    expect(leaving.side).toBeNull()
+    expect(leaving.fading?.side).toBe('right')
+    expect(coming.side).not.toBe('right')
+    for (let i = 0; i < 4; i++) settle([leaving], room)
+    expect(leaving.fading).toBeNull()
+  })
+
+  it('takes a name away at once when another one or a place comes over it', () => {
+    const [first, second] = [name(100, 200, 'right'), name(200, 200, 'left')]
+    settle([first, second], room)
+    expect(first.side).toBe('right')
+    expect([second.side, second.fading]).toEqual([null, null])
   })
 
   it('keeps a side while there is room, then waits before it takes another', () => {

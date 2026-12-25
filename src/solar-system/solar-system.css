@@ -114,8 +114,13 @@
   [data-side="below"] > .dz-solar-name {
     transform: translate(-50%, calc(var(--dz-solar-away) - 3px));
   }
+  [data-fading] > .dz-solar-name {
+    opacity: 0;
+  }
+  /* At once, because something else is there now. */
   [data-side="none"] > .dz-solar-name {
     opacity: 0;
+    transition: none;
   }
   .dz-solar-view:not([data-placed]) .dz-solar-name {
     position: static;

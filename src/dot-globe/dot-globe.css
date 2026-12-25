@@ -133,6 +133,8 @@
     color: transparent;
     background: none;
     text-decoration: none;
+    /* At once, because something else is there now. */
+    transition: none;
   }
   [data-side="crowded"] > .dz-dot-globe-name::after {
     right: auto;

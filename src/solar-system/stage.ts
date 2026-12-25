@@ -187,7 +187,16 @@ export class SystemStage {
     if (old?.button === button) return old
     const text = button.querySelector<HTMLElement>('span')
     if (text) this.#resize.observe(text)
-    const nowhere = { x: 0, y: 0, front: false, width: 0, height: 0, away: 0, rests: 0 }
+    const nowhere = {
+      x: 0,
+      y: 0,
+      front: false,
+      width: 0,
+      height: 0,
+      away: 0,
+      rests: 0,
+      fading: null,
+    }
     return { id, button, text, ...nowhere, side: null, said: '' }
   }
 
@@ -386,14 +395,15 @@ export class SystemStage {
       order.push(middle)
     }
     settle(order, { width, height, dt, wires: () => [] })
-    for (const { button, side, front, id } of order) {
+    for (const { button, side, front, id, fading } of order) {
       // Somebody points at it, so its name is shown even if there is no good place for it.
       const asked = id !== null && (id === this.#pointed || id === this.#focused)
-      const shown = side ?? (front && asked ? 'right' : 'none')
+      const shown = side ?? (front && asked ? 'right' : (fading?.side ?? 'none'))
       if (button.dataset.side !== shown) button.dataset.side = shown
+      button.toggleAttribute('data-fading', fading !== null)
     }
     if (this.#view.dataset.placed === undefined) this.#view.dataset.placed = ''
-    return order.some(({ front, side, rests }) => front && !side && rests > 0)
+    return order.some(({ front, side, rests, fading }) => fading || (front && !side && rests > 0))
   }
 
   #write(label: Label, size: number): void {

@@ -227,6 +227,7 @@ export class GlobeStage {
           front: false,
           side: null,
           rests: 0,
+          fading: null,
           width: 0,
           height: 0,
           away: AWAY,
@@ -471,13 +472,13 @@ export class GlobeStage {
     this.#covered.fill(0)
     for (const spot of spots) this.#write(spot)
     this.#view.dataset.placed = ''
-    return spots.some(({ front, side, rests }) => front && !side && rests > 0)
+    return spots.some(({ front, side, rests, fading }) => fading || (front && !side && rests > 0))
   }
 
   #write(spot: Spot): void {
-    const { element, side, front } = spot
+    const { element, side, front, fading } = spot
     if (!element) return
-    const box = boxOf(spot, side ?? 'right')
+    const box = boxOf(spot, side ?? fading?.side ?? 'right')
     const left = Math.max(0, Math.min(box.left, this.#width - spot.width))
     const state = side ?? (front ? 'crowded' : 'behind')
     const move = `translate(${left.toFixed(1)}px, ${box.top.toFixed(1)}px)`
