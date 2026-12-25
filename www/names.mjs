@@ -50,6 +50,7 @@ export const OTHER_NAMES = {
   form: ['validation', 'submit'],
   'form-steps': ['stepper', 'wizard', 'multi step form', 'onboarding'],
   funnel: ['conversion', 'drop off', 'pipeline stages'],
+  gantt: ['project plan', 'schedule', 'timeline', 'roadmap', 'critical path', 'milestones'],
   heatmap: ['matrix'],
   hero: ['landing page', 'header'],
   'hover-card': ['preview', 'popup'],

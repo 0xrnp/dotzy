@@ -1,0 +1,5 @@
+export { Gantt, type GanttProps } from './gantt'
+export type { GanttTask } from './tasks'
+export type { GanttScale, GanttTime } from './time'
+export type { GanttChange } from './use-changes'
+export type { GanttLabels } from './words'

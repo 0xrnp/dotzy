@@ -1,0 +1,427 @@
+@layer dotzy {
+  .dz-gantt {
+    container-type: inline-size;
+    width: 100%;
+    min-width: 0;
+  }
+  .dz-gantt-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dz-gantt-scale {
+    flex: 0 1 380px;
+    min-width: 0;
+  }
+  /* The words say what they are, so their name is only read out. */
+  .dz-gantt-scale .dz-field-head {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .dz-gantt-scale .dz-field-messages {
+    display: none;
+  }
+  .dz-gantt-rule {
+    height: 12px;
+    margin: 4px 0;
+  }
+  .dz-gantt-empty {
+    margin: 12px 0;
+    color: var(--dz-quiet);
+  }
+
+  .dz-gantt-view {
+    /* `gantt.tsx` measures these, so that the wires are where the bars are. */
+    --dz-gantt-row: 40px;
+    --dz-gantt-middle: 20px;
+    --dz-gantt-names: clamp(200px, 30cqi, 360px);
+    position: relative;
+    max-height: min(70vh, 620px);
+    overflow: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--dz-line) transparent;
+  }
+  .dz-gantt-axis {
+    position: sticky;
+    z-index: 4;
+    top: 0;
+    width: calc(var(--dz-gantt-names) + var(--dz-gantt-length));
+    height: 52px;
+    background: var(--dz-ground);
+    color: var(--dz-quiet);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    line-height: 26px;
+  }
+  .dz-gantt-corner {
+    position: sticky;
+    z-index: 1;
+    inset-inline-start: 0;
+    width: var(--dz-gantt-names);
+    height: 100%;
+    background: var(--dz-ground);
+  }
+  .dz-gantt-cell {
+    position: absolute;
+    top: 26px;
+    inset-inline-start: calc(var(--dz-gantt-names) + var(--dz-gantt-left));
+    width: var(--dz-gantt-width);
+    height: 26px;
+    padding-inline-start: 5px;
+    white-space: nowrap;
+  }
+  .dz-gantt-cell[data-line="coarse"] {
+    top: 0;
+    padding: 0;
+    color: var(--dz-ink);
+  }
+  /* The name of the month stays while its days go by. */
+  .dz-gantt-unit {
+    position: sticky;
+    inset-inline-start: var(--dz-gantt-names);
+    display: inline-block;
+    max-width: 100%;
+    padding-inline: 5px 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dz-gantt-cell[data-quiet] {
+    color: var(--dz-faint);
+  }
+  .dz-gantt-cell[data-today] {
+    outline: 1px solid var(--dz-accent);
+    outline-offset: -2px;
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-gantt-today {
+    position: absolute;
+    top: 28px;
+    inset-inline-start: calc(var(--dz-gantt-names) + var(--dz-gantt-left));
+    padding: 0 6px;
+    translate: -50%;
+    border: 1px solid var(--dz-accent);
+    background: var(--dz-ground);
+    color: var(--dz-ink);
+    line-height: 20px;
+  }
+  .dz-gantt-today:dir(rtl) {
+    translate: 50%;
+  }
+
+  .dz-gantt-sheet {
+    position: relative;
+    width: calc(var(--dz-gantt-names) + var(--dz-gantt-length));
+    height: calc(var(--dz-gantt-row) * var(--dz-gantt-rows));
+    /* A bar that is held at the end must not make the sheet longer than the time. */
+    overflow: clip;
+  }
+  .dz-gantt-back,
+  .dz-gantt-wires {
+    position: absolute;
+    top: calc(var(--dz-gantt-row) * var(--dz-gantt-at));
+    inset-inline-start: var(--dz-gantt-names);
+    height: calc(var(--dz-gantt-row) * var(--dz-gantt-rows));
+    pointer-events: none;
+  }
+  .dz-gantt-wires {
+    z-index: 1;
+    inset-inline-start: calc(var(--dz-gantt-names) + var(--dz-gantt-left));
+    width: var(--dz-gantt-width);
+  }
+  .dz-gantt-wires > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .dz-gantt-weekend,
+  .dz-gantt-line {
+    position: absolute;
+    top: 0;
+    inset-inline-start: var(--dz-gantt-left);
+    height: 100%;
+  }
+  .dz-gantt-weekend {
+    width: var(--dz-gantt-width);
+    background: radial-gradient(circle, var(--dz-line) 0.9px, transparent 1.3px) 0 0 / 6px 6px;
+  }
+  .dz-gantt-line {
+    border-inline-start: 1px dotted var(--dz-line);
+  }
+
+  /* A table for those who hear it. What is seen has places of its own. */
+  .dz-gantt-table,
+  .dz-gantt-table > tbody {
+    display: block;
+    margin: 0;
+    border: 0;
+    outline: 0;
+  }
+  .dz-gantt-row {
+    position: absolute;
+    top: calc(var(--dz-gantt-row) * var(--dz-gantt-at));
+    left: 0;
+    display: block;
+    width: 100%;
+    height: var(--dz-gantt-row);
+    outline: 0;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .dz-gantt-name {
+    position: sticky;
+    z-index: 2;
+    inset-inline-start: 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: var(--dz-gantt-names);
+    height: 100%;
+    padding: 0;
+    padding-inline-end: 12px;
+    border: 0;
+    background: var(--dz-ground);
+    color: var(--dz-ink);
+    font-weight: normal;
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .dz-gantt-row[aria-level="2"] > .dz-gantt-name {
+    padding-inline-start: 24px;
+  }
+  .dz-gantt-row[data-kind="group"] > .dz-gantt-name {
+    gap: 0;
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-gantt-row:hover > .dz-gantt-name {
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .dz-gantt-table:focus:not([data-mouse]) .dz-gantt-row[data-active] > .dz-gantt-name {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -2px;
+  }
+  .dz-gantt-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dz-gantt-word {
+    flex: none;
+    color: var(--dz-quiet);
+    font-size: 13px;
+    font-weight: normal;
+  }
+  .dz-gantt-row[data-kind="group"] .dz-gantt-word {
+    margin-inline-start: 10px;
+  }
+  .dz-gantt-word[data-tone="strain"] {
+    color: var(--dz-strain);
+  }
+  .dz-gantt-word[data-tone="hot"] {
+    color: var(--dz-hot);
+  }
+  .dz-gantt-toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    transition: rotate var(--dz-move-snap);
+  }
+  .dz-gantt-toggle:dir(rtl) {
+    scale: -1 1;
+  }
+  .dz-gantt-toggle[data-open="true"] {
+    rotate: 90deg;
+  }
+  .dz-gantt-toggle:dir(rtl)[data-open="true"] {
+    rotate: -90deg;
+  }
+  .dz-gantt-toggle > .dz-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .dz-gantt-bar,
+  .dz-gantt-mark {
+    position: absolute;
+    top: calc(var(--dz-gantt-middle) - 10px);
+    inset-inline-start: calc(var(--dz-gantt-names) + var(--dz-gantt-left));
+    width: var(--dz-gantt-width);
+    height: 20px;
+    padding: 0;
+    border: 1px solid var(--dz-edge);
+    transition: border-color var(--dz-move-snap);
+  }
+  .dz-gantt-row[data-critical] > .dz-gantt-bar,
+  .dz-gantt-row:hover > .dz-gantt-bar {
+    border-color: var(--dz-ink);
+  }
+  .dz-gantt-row > .dz-gantt-bar[data-tone="strain"] {
+    border-color: var(--dz-strain);
+  }
+  .dz-gantt-row > .dz-gantt-bar[data-tone="hot"] {
+    border-color: var(--dz-hot);
+  }
+  .dz-gantt-mark {
+    display: grid;
+    place-items: center;
+    border: 0;
+    color: var(--dz-done, var(--dz-accent));
+  }
+  .dz-gantt-diamond {
+    display: grid;
+    place-items: center;
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid var(--dz-ink);
+    rotate: 45deg;
+    background: var(--dz-ground);
+  }
+  .dz-gantt-diamond > .dz-dots {
+    width: 11px;
+    height: 11px;
+  }
+  .dz-gantt-mark[data-tone="strain"] > .dz-gantt-diamond {
+    border-color: var(--dz-strain);
+  }
+  .dz-gantt-mark[data-tone="hot"] > .dz-gantt-diamond {
+    border-color: var(--dz-hot);
+  }
+
+  [data-bar="move"] {
+    cursor: grab;
+  }
+  /* A thin bar is still easy to hit. */
+  [data-bar="move"]::before {
+    position: absolute;
+    inset: -6px -3px;
+    content: "";
+  }
+  .dz-gantt-grip {
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    width: 12px;
+    cursor: ew-resize;
+  }
+  .dz-gantt-grip[data-part="start"] {
+    inset-inline-start: -6px;
+  }
+  .dz-gantt-grip[data-part="end"] {
+    inset-inline-end: -6px;
+  }
+  .dz-gantt-row[data-held] > :is(.dz-gantt-bar, .dz-gantt-mark) {
+    z-index: 3;
+    border-color: var(--dz-accent);
+    outline: 1px solid var(--dz-accent);
+    touch-action: none;
+  }
+  .dz-gantt-row[data-held] > .dz-gantt-mark {
+    outline: 0;
+  }
+  .dz-gantt-row[data-held] .dz-gantt-diamond {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 1px;
+  }
+  /* Picked up, its ends stand out and have room for a finger. */
+  .dz-gantt-row[data-held] .dz-gantt-grip {
+    width: 24px;
+  }
+  .dz-gantt-row[data-held] .dz-gantt-grip[data-part="start"] {
+    inset-inline-start: -25px;
+  }
+  .dz-gantt-row[data-held] .dz-gantt-grip[data-part="end"] {
+    inset-inline-end: -25px;
+  }
+  .dz-gantt-row[data-held] .dz-gantt-grip::before {
+    position: absolute;
+    inset-block: 6px;
+    width: 8px;
+    background: var(--dz-accent);
+    mask: var(--dz-fill-lit);
+    content: "";
+  }
+  .dz-gantt-row[data-held] .dz-gantt-grip[data-part="start"]::before {
+    inset-inline-end: 3px;
+  }
+  .dz-gantt-row[data-held] .dz-gantt-grip[data-part="end"]::before {
+    inset-inline-start: 3px;
+  }
+  .dz-gantt-tag {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: calc(100% + 28px);
+    padding: 0 6px;
+    translate: 0 -50%;
+    border: 1px solid var(--dz-edge);
+    background: var(--dz-ground);
+    color: var(--dz-ink);
+    font-size: 13px;
+    line-height: 22px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .dz-gantt-tag[data-side="before"] {
+    inset-inline: auto calc(100% + 28px);
+  }
+  [data-moving="pointer"],
+  [data-moving="pointer"] * {
+    cursor: grabbing;
+  }
+
+  .dz-gantt-loop {
+    margin: 10px 0 0;
+    color: var(--dz-hot);
+  }
+  .dz-gantt-hand {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    align-items: center;
+    min-height: 58px;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+  }
+  .dz-gantt-holds {
+    order: 1;
+    color: var(--dz-ink);
+  }
+  .dz-gantt-steps [data-sign]:is([data-sign="left"], [data-sign="right"]):dir(rtl) > .dz-icon {
+    scale: -1 1;
+  }
+
+  /* No room for names beside the time, so each stands above its bar. */
+  @container (width < 620px) {
+    .dz-gantt-view {
+      --dz-gantt-row: 58px;
+      --dz-gantt-middle: 42px;
+      --dz-gantt-names: 0px;
+    }
+    .dz-gantt-name,
+    .dz-gantt-row[aria-level="2"] > .dz-gantt-name {
+      width: fit-content;
+      max-width: 100cqi;
+      height: 24px;
+      padding-inline: 0 8px;
+      /* Wires between two rows pass above the name. */
+      translate: 0 5px;
+    }
+    .dz-gantt-scale {
+      flex-basis: 100%;
+    }
+    .dz-gantt-scale button {
+      padding-inline: 0;
+      font-size: 0.875em;
+    }
+    .dz-gantt-row[data-kind="group"] {
+      border-top: 1px solid var(--dz-line);
+    }
+  }
+}
