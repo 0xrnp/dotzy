@@ -250,6 +250,8 @@ export class Sea implements Scene {
       const first = Math.ceil(-half / gap) - 1
       const last = Math.floor(half / gap) + 1
       const size = 0.72 + 1.18 * Math.min(1, scale / (height - this.#horizon)) ** 0.9
+      // Dots that touch each other are no dots any more.
+      const most = gap * scale * 0.29
       const far = smooth((scale - 6) / 62)
       let [beforeX, beforeY] = [-1, 0]
       for (let i = first; i <= last; i++) {
@@ -290,7 +292,7 @@ export class Sea implements Scene {
         let large = size * (0.62 + 0.62 * lit)
         if (moon) {
           // The path of the moon is broken into pieces by every wave.
-          const wide = 12 + scale * 0.25
+          const wide = Math.min(12 + scale * 0.25, 20 + width * 0.09)
           const off = (sx - moonX) / wide
           const glint = Math.exp(-off * off * 0.9) * smooth(0.62 + slope * 2.1 + (1 - far) * 0.3)
           if (glint > 0.1 + 0.3 * noise(i * 7.3 + r * 13.7)) {
@@ -300,7 +302,7 @@ export class Sea implements Scene {
           }
         }
         const much = loud ? loud(sx, sy) : 1
-        pen.dot(sx, sy, large, strong * (0.5 + 0.5 * far) * much, tone)
+        pen.dot(sx, sy, Math.min(large, most), strong * (0.5 + 0.5 * far) * much, tone)
       }
     }
   }
