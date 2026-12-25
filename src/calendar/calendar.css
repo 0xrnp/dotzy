@@ -1,0 +1,41 @@
+@layer dotwork {
+  .dw-calendar-body {
+    width: max-content;
+    max-width: 100%;
+  }
+  /* Long words do not make it wider than its months. */
+  .dw-calendar-body > .dw-field-head,
+  .dw-calendar-marks {
+    width: 0;
+    min-width: 100%;
+  }
+  .dw-calendar-wire {
+    height: 14px;
+    margin-top: 2px;
+  }
+  .dw-calendar[data-disabled] .dw-calendar-wire {
+    opacity: 0.45;
+  }
+  .dw-calendar-box {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .dw-calendar-marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 18px;
+    margin: 6px 0 0;
+    padding: 0;
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    list-style: none;
+  }
+  .dw-calendar-marks > li {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+}

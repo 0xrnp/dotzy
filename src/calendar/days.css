@@ -1,0 +1,107 @@
+@layer dotwork {
+  /* The month of `DatePicker`, a little larger, with a wire from the first day to the last. */
+  .dw-days {
+    --dw-date-cell: 40px;
+    width: max-content;
+    max-width: 100%;
+  }
+  /* As high as a month, so nothing moves when it comes. */
+  .dw-days-wait {
+    width: calc(var(--dw-date-cell) * 7);
+    height: calc(var(--dw-date-cell) * 7 + 28px);
+  }
+  .dw-days-months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+  }
+  .dw-days-month {
+    width: calc(var(--dw-date-cell) * 7);
+    grid-template-columns: var(--dw-date-cell) 1fr var(--dw-date-cell);
+  }
+  .dw-days-caption {
+    display: grid;
+    grid-area: 1 / 2;
+    place-content: center;
+    min-height: var(--dw-date-cell);
+  }
+  .dw-days-turn {
+    grid-row: 1;
+  }
+  .dw-days-caption ~ .dw-days-turn {
+    grid-column: 3;
+  }
+  .dw-days-turn:hover:not([aria-disabled]) {
+    color: var(--dw-quiet);
+  }
+
+  .dw-days-day {
+    position: relative;
+  }
+  .dw-days-day .dw-date-button {
+    position: relative;
+  }
+  .dw-days-between::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 8px;
+    background: var(--dw-accent);
+    mask: var(--dw-fill);
+    animation: dw-days-run var(--dw-move-snap);
+    transition: background-color var(--dw-move-settle);
+    content: "";
+    pointer-events: none;
+  }
+  .dw-days-between .dw-date-button {
+    border-color: transparent;
+  }
+  .dw-days-between.dw-date-disabled::after {
+    background: var(--dw-faint);
+  }
+  @keyframes dw-days-run {
+    from {
+      clip-path: inset(0 50%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  /* Not chosen yet: the wire is not lit, and the day pointed at is an outline. */
+  .dw-days[data-pending] .dw-days-between::after {
+    background: var(--dw-faint);
+  }
+  .dw-days-pointed .dw-date-button {
+    border-color: var(--dw-accent);
+    background: none;
+    color: var(--dw-ink);
+  }
+
+  .dw-days-marks {
+    position: absolute;
+    inset: auto 0 6px;
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+  }
+  .dw-days-mark {
+    flex: none;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .dw-date-selected .dw-days-mark {
+    background: var(--dw-ground);
+  }
+  @media (forced-colors: active) {
+    .dw-date-selected .dw-date-button {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+    .dw-days-between::after {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+  }
+}
