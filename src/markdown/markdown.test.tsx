@@ -144,6 +144,16 @@ describe('Markdown', () => {
 })
 
 describe('text that nobody has checked', () => {
+  it('does not load a picture when the function for pictures fails', () => {
+    const images = (address: string) => new URL(address).host === 'a.b'
+    const page = renderToStaticMarkup(
+      <Markdown images={images}>{'![one](/b.png) ![two](https://a.b/c.png)'}</Markdown>,
+    )
+    expect(page).not.toContain('src="/b.png"')
+    expect(page).toContain('one')
+    expect(page).toContain('src="https://a.b/c.png"')
+  })
+
   it('may name a note or a language like something that every object has', () => {
     for (const name of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
       const text = `a[^${name}]\n\n[^${name}]: note\n\n[b][${name}]\n\n[${name}]: /c\n\n\`\`\`${name}\nd\n\`\`\`\n\n> [!${name}]\n> e`

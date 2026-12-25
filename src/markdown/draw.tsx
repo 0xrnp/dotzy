@@ -313,8 +313,16 @@ function draw(node: MarkdownNode, scene: Scene, key: number, depth = 0, inLink =
     const address = safeLink(to.url)
     const site = address && siteOfPicture(address)
     const isWeb = site === 'own' || /^https?:/i.test(address ?? '')
+    const isAllowed = (allows: (url: string) => boolean) => {
+      try {
+        return allows(to.url)
+      } catch {
+        // Such as `new URL(url)` with an address that is not a whole one.
+        return false
+      }
+    }
     const loads =
-      typeof images === 'function' ? images(to.url) : images === 'all' ? isWeb : site === 'own'
+      typeof images === 'function' ? isAllowed(images) : images === 'all' ? isWeb : site === 'own'
     if (loads)
       return make('img', {
         src: address ?? to.url,
