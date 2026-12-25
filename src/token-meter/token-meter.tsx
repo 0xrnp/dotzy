@@ -132,82 +132,88 @@ export function TokenMeter({
   const news = useNews(level, warning)
 
   return (
-    <Meter.Root
-      {...rest}
-      className={className ? `dw-tokens ${className}` : 'dw-tokens'}
-      data-level={level}
-      value={Math.min(total, room || total)}
-      max={room || Math.max(1, total)}
-      getAriaValueText={() =>
-        [warning, reading, most && words.mostIs(most.label)].filter(Boolean).join('. ')
-      }
-    >
-      <div className="dw-tokens-head">
-        <Meter.Label className="dw-tokens-label">{visibleIn(label, readable)}</Meter.Label>
-        <span className="dw-tokens-reading">{reading}</span>
-      </div>
-      <Meter.Track className="dw-tokens-track">
-        {rows.map(({ key, tokens, pattern, color }) =>
-          tokens === 0 ? null : (
-            <span
-              key={key}
-              className="dw-tokens-part"
-              data-pattern={pattern}
-              style={{ flexGrow: tokens, color }}
-            />
-          ),
-        )}
-        {free > 0 ? (
-          <span className="dw-tokens-free" style={{ flexGrow: free }}>
-            <Wire signal={level === 'near' ? 'strained' : busy ? 'busy' : 'idle'} options={WIRE} />
-          </span>
-        ) : null}
-        {level === 'over' ? (
-          <span
-            className="dw-tokens-limit"
-            style={{ '--dw-tokens-limit': `${(room / total) * 100}%` } as CSSProperties}
-          />
-        ) : null}
-      </Meter.Track>
-      {rows.length > 0 ? (
-        <ul className="dw-tokens-list">
-          {rows.map(({ key, label: name, note, tokens, pattern, color }) => (
-            <li key={key}>
+    <>
+      <Meter.Root
+        {...rest}
+        className={className ? `dw-tokens ${className}` : 'dw-tokens'}
+        data-level={level}
+        aria-busy={busy || undefined}
+        value={Math.min(total, room || total)}
+        max={room || Math.max(1, total)}
+        getAriaValueText={() =>
+          [warning, reading, most && words.mostIs(most.label)].filter(Boolean).join('. ')
+        }
+      >
+        <div className="dw-tokens-head">
+          <Meter.Label className="dw-tokens-label">{visibleIn(label, readable)}</Meter.Label>
+          <span className="dw-tokens-reading">{reading}</span>
+        </div>
+        <Meter.Track className="dw-tokens-track">
+          {rows.map(({ key, tokens, pattern, color }) =>
+            tokens === 0 ? null : (
               <span
-                className="dw-tokens-swatch"
-                aria-hidden="true"
+                key={key}
+                className="dw-tokens-part"
                 data-pattern={pattern}
-                style={{ color }}
+                style={{ flexGrow: tokens, color }}
               />
-              <span className="dw-tokens-name">
-                {name}
-                {note ? <span className="dw-tokens-note"> {note}</span> : null}
-                {key === most?.key && rows.length > 1 ? (
-                  <span className="dw-tokens-most"> {words.most}</span>
-                ) : null}
-              </span>
-              <span className="dw-tokens-count">{tokens.toLocaleString(lang)}</span>
-              <span className="dw-tokens-share">{percent(tokens)}</span>
-            </li>
-          ))}
-          {room === 0 ? null : (
-            <li className="dw-tokens-rest">
-              <span className="dw-tokens-swatch" aria-hidden="true" />
-              {/* In a line that is there anyway, so that nothing moves when it warns. */}
-              <span className="dw-tokens-name">
-                {level === 'over' ? null : words.free}
-                {warning ? <strong className="dw-tokens-warning"> {warning}</strong> : null}
-              </span>
-              <span className="dw-tokens-count">{free.toLocaleString(lang)}</span>
-              <span className="dw-tokens-share">{percent(free)}</span>
-            </li>
+            ),
           )}
-        </ul>
-      ) : null}
+          {free > 0 ? (
+            <span className="dw-tokens-free" style={{ flexGrow: free }}>
+              <Wire
+                signal={level === 'near' ? 'strained' : busy ? 'busy' : 'idle'}
+                options={WIRE}
+              />
+            </span>
+          ) : null}
+          {level === 'over' ? (
+            <span
+              className="dw-tokens-limit"
+              style={{ '--dw-tokens-limit': `${(room / total) * 100}%` } as CSSProperties}
+            />
+          ) : null}
+        </Meter.Track>
+        {rows.length > 0 ? (
+          <ul className="dw-tokens-list">
+            {rows.map(({ key, label: name, note, tokens, pattern, color }) => (
+              <li key={key}>
+                <span
+                  className="dw-tokens-swatch"
+                  aria-hidden="true"
+                  data-pattern={pattern}
+                  style={{ color }}
+                />
+                <span className="dw-tokens-name">
+                  {name}
+                  {note ? <span className="dw-tokens-note"> {note}</span> : null}
+                  {key === most?.key && rows.length > 1 ? (
+                    <span className="dw-tokens-most"> {words.most}</span>
+                  ) : null}
+                </span>
+                <span className="dw-tokens-count">{tokens.toLocaleString(lang)}</span>
+                <span className="dw-tokens-share">{percent(tokens)}</span>
+              </li>
+            ))}
+            {room === 0 ? null : (
+              <li className="dw-tokens-rest">
+                <span className="dw-tokens-swatch" aria-hidden="true" />
+                {/* In a line that is there anyway, so that nothing moves when it warns. */}
+                <span className="dw-tokens-name">
+                  {level === 'over' ? null : words.free}
+                  {warning ? <strong className="dw-tokens-warning"> {warning}</strong> : null}
+                </span>
+                <span className="dw-tokens-count">{free.toLocaleString(lang)}</span>
+                <span className="dw-tokens-share">{percent(free)}</span>
+              </li>
+            )}
+          </ul>
+        ) : null}
+      </Meter.Root>
       <span role="status" className="dw-hidden">
         {news}
       </span>
-    </Meter.Root>
+    </>
   )
 }
 

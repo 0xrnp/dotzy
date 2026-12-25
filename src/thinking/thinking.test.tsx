@@ -100,4 +100,10 @@ describe('Thinking', () => {
     render(<Thinking text={'Open invoice\u202Efdp.exe'} state="thinking" />)
     expect(screen.getByText('Open invoice\\u202Efdp.exe')).toBeTruthy()
   })
+
+  it('is not busy around the words that say how it goes', () => {
+    render(<Thinking text="First" state="thinking" />)
+    expect(document.querySelector('[aria-busy]')?.textContent).toContain('First')
+    expect(screen.getByRole('status').closest('[aria-busy]')).toBeNull()
+  })
 })

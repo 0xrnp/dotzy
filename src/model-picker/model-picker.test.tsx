@@ -74,6 +74,7 @@ describe('ModelPicker', () => {
   it('shows the id of a chosen model that is not in the list any more', () => {
     render(<ModelPicker models={models} value="retired-1" />)
     expect(picker().textContent).toBe('retired-1')
+    expect(screen.getByText('This model is no longer offered')).toBeTruthy()
   })
 
   it('goes with a form, also from outside of it', async () => {
@@ -140,5 +141,17 @@ describe('ModelPicker', () => {
     const [item] = await open()
     expect(item?.textContent).toBe('A\\u202Eb. e\\u2066f. g\\u2069h')
     expect(screen.getByRole('group', { name: 'c\\u200Bd' })).toBeTruthy()
+  })
+
+  it('says why the chosen model cannot be used, before anyone opens the list', () => {
+    const { rerender } = render(<ModelPicker models={models} value="next" />)
+    expect(screen.getByText('Ask your admin')).toBeTruthy()
+    rerender(<ModelPicker models={models} value="next" error="Choose another one" />)
+    expect(screen.queryByText('Ask your admin')).toBeNull()
+    // Nobody knows yet what is offered.
+    rerender(<ModelPicker models={[]} value="next" loading />)
+    expect(screen.queryByText(/no longer/)).toBeNull()
+    rerender(<ModelPicker models={models} value={null} />)
+    expect(screen.queryByText(/no longer/)).toBeNull()
   })
 })

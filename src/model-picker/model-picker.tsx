@@ -44,6 +44,8 @@ export interface ModelPickerLabels {
   free: string
   /** Under the list, when a model in it has a price. */
   priceNote: string
+  /** Under the picker, when the chosen model is not in the list. */
+  gone: string
 }
 
 const LABELS: ModelPickerLabels = {
@@ -55,6 +57,7 @@ const LABELS: ModelPickerLabels = {
   price: (input, output) => `${input} in, ${output} out`,
   free: 'free',
   priceNote: 'Prices are for a million tokens',
+  gone: 'This model is no longer offered',
 }
 
 export interface ModelPickerProps
@@ -151,7 +154,10 @@ export function ModelPicker({
   const { byId, groups } = useMemo(() => arrange(models), [models])
   const [value, setValue, root] = useHeld<string | null>(controlled, defaultValue ?? null)
   const [open, setOpen] = useState(false)
-  const message = disabled ? undefined : error || undefined
+  const chosen = value === null ? undefined : byId.get(value)
+  const isGone = value !== null && !chosen && !loading && byId.size > 0
+  const why = isGone ? words.gone : chosen?.unavailable && readable(chosen.unavailable)
+  const message = disabled ? undefined : error || why || undefined
   const nameOf = (id: string) => readable(byId.get(id)?.name || id)
   const searches = search ?? byId.size > AT_A_GLANCE
 

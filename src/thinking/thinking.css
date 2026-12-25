@@ -9,10 +9,6 @@
     position: relative;
     max-width: 68ch;
   }
-  /* It stands at the middle, and would only get the half of the box that is left of it. */
-  .dw-thinking-box > .dw-jump {
-    width: max-content;
-  }
   .dw-thinking-scroll {
     max-height: 13.5em;
   }

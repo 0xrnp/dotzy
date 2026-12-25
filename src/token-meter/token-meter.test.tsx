@@ -63,4 +63,12 @@ describe('TokenMeter', () => {
     expect(rows()[0]).toContain('Fi\\u202Eles 3\\u200B0 files')
     expect(said()).toContain('Fi\\u202Eles uses the most')
   })
+
+  it('says that more is on its way, but not around its warning', () => {
+    const { rerender } = render(<TokenMeter parts={parts(0)} limit={100_000} busy />)
+    expect(meter().getAttribute('aria-busy')).toBe('true')
+    expect(screen.getByRole('status').closest('[role=meter]')).toBeNull()
+    rerender(<TokenMeter parts={parts(0)} limit={100_000} />)
+    expect(meter().getAttribute('aria-busy')).toBeNull()
+  })
 })

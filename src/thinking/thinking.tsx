@@ -107,7 +107,6 @@ export function Thinking({
       {...rest}
       className={className ? `dw-thinking ${className}` : 'dw-thinking'}
       data-state={state}
-      aria-busy={busy || undefined}
       open={open}
       onOpenChange={(next) => {
         setChosen(next)
@@ -193,7 +192,7 @@ function Thought({ label, busy, open, jump, isRead, children }: ThoughtProps) {
   }, [busy])
 
   return (
-    <div className="dw-thinking-box">
+    <div className="dw-thinking-box" aria-busy={busy || undefined}>
       <ScrollArea label={label} className="dw-thinking-scroll">
         <div ref={content} className="dw-thinking-text">
           {children}
