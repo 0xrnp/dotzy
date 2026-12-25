@@ -174,7 +174,11 @@ export function Rating({
             <Fieldset.Legend className="dw-field-label">{label}</Fieldset.Legend>
           </Head>
           <div className="dw-rating-row">
-            <div ref={row} className="dw-rating-stars">
+            <div
+              ref={row}
+              className="dw-rating-stars"
+              style={{ '--dw-rating-max': max } as CSSProperties}
+            >
               {stars.map((star) => (
                 <Radio.Root
                   key={star}
