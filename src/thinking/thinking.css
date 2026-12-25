@@ -1,0 +1,31 @@
+@layer dotwork {
+  .dw-thinking .dw-fold-title {
+    color: var(--dw-quiet);
+  }
+  .dw-thinking[data-state="failed"] .dw-fold-words {
+    color: var(--dw-hot);
+  }
+  .dw-thinking-box {
+    position: relative;
+    max-width: 68ch;
+  }
+  /* It stands at the middle, and would only get the half of the box that is left of it. */
+  .dw-thinking-box > .dw-jump {
+    width: max-content;
+  }
+  .dw-thinking-scroll {
+    max-height: 13.5em;
+  }
+  .dw-thinking-text {
+    padding-inline-end: 12px;
+    color: var(--dw-quiet);
+    font-family: var(--dw-font-prose);
+    font-size: 0.9375em;
+    font-variation-settings: var(--dw-font-prose-settings);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .dw-thinking-plain {
+    white-space: pre-wrap;
+  }
+}
