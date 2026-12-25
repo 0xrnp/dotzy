@@ -67,6 +67,8 @@
   }
   .dw-combobox-input:disabled {
     color: var(--dw-quiet);
+    /* An iPhone makes it fainter still. */
+    opacity: 1;
     cursor: not-allowed;
   }
   .dw-combobox-button {

@@ -41,6 +41,8 @@
   }
   .dw-otp-box:disabled {
     color: var(--dw-quiet);
+    /* An iPhone makes it fainter still. */
+    opacity: 1;
     cursor: not-allowed;
   }
   .dw-otp-body > .dw-otp-wire {
