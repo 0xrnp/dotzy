@@ -62,8 +62,14 @@ export function Diagram({
   // After every render, because the stage itself finds out what is different.
   useLayoutEffect(() => {
     const find = (kind: 'node' | 'label' | 'head') => {
-      const all = sheet.current?.querySelectorAll<HTMLElement>(`[data-${kind}]`) ?? []
-      return new Map([...all].map((element) => [element.dataset[kind] ?? '', element]))
+      // Only our own. What a page puts inside a node may have such names too.
+      const all = [...(sheet.current?.children ?? [])] as HTMLElement[]
+      return new Map(
+        all.flatMap((element) => {
+          const key = element.dataset[kind]
+          return key === undefined ? [] : [[key, element]]
+        }),
+      )
     }
     stage.current?.show({
       place,

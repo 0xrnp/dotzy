@@ -64,8 +64,11 @@
   .dw-diagram-head[data-signal="lit"]:not([data-past]) {
     background: var(--dw-accent);
   }
-  .dw-diagram-head[data-signal="failed"] {
+  .dw-diagram-head:is([data-signal="failed"], [data-signal="down"]) {
     background: var(--dw-hot);
+  }
+  .dw-diagram-head[data-signal="strained"] {
+    background: var(--dw-strain);
   }
   @keyframes dw-diagram-in {
     from {
