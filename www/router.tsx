@@ -194,6 +194,7 @@ export function useRouter(first: View) {
         history.pushState(null, '', url)
       })
     }
+    const keep = () => history.replaceState({ y: scrollY }, '')
     const back = ({ state }: PopStateEvent) => {
       const y = placeOf(state)
       if (clean(location.pathname) !== shown.current)
@@ -205,8 +206,9 @@ export function useRouter(first: View) {
       if (y !== undefined) scrollTo(0, y)
       else if (location.hash) partOf(location.hash)?.scrollIntoView()
       else scrollTo(0, 0)
+      // A new part of the page has no height to come back to yet.
+      keep()
     }
-    const keep = () => history.replaceState({ y: scrollY }, '')
     addEventListener('popstate', back)
     addEventListener('scrollend', keep)
     return () => {
