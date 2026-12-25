@@ -95,4 +95,9 @@ describe('Thinking', () => {
     await userEvent.click(line('Thinking'))
     expect(isOpen('Thinking')).toBe(false)
   })
+
+  it('shows a character that would turn the words around', () => {
+    render(<Thinking text={'Open invoice\u202Efdp.exe'} state="thinking" />)
+    expect(screen.getByText('Open invoice\\u202Efdp.exe')).toBeTruthy()
+  })
 })

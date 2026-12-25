@@ -109,4 +109,9 @@ describe('Suggestions', () => {
     await userEvent.click(chip('One'))
     expect(onPick).not.toHaveBeenCalled()
   })
+
+  it('shows a character that would turn the question around', () => {
+    render(<Suggestions items={['Pay\u202E001']} onPick={() => {}} />)
+    expect(chip('Pay\\u202E001')).toBeTruthy()
+  })
 })

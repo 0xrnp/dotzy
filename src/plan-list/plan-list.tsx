@@ -14,6 +14,7 @@ import { Icon } from '../look/icon'
 import { Menu, type MenuItem } from '../menu'
 import { Status } from '../status'
 import { type StepState, Steps } from '../steps'
+import { readable, visibleIn } from '../thinking/visible'
 import { Wire } from '../wire'
 import { addStep, dropStep, moveStep, renameStep, unique } from './edits'
 import './plan-list.css'
@@ -194,7 +195,7 @@ export function PlanList({
         onSelect: () => {
           if (!next) return
           onChange?.(next)
-          setMoved(words.moved(step.title, index + by + 1, steps.length))
+          setMoved(words.moved(readable(step.title), index + by + 1, steps.length))
         },
       }
     }
@@ -217,7 +218,7 @@ export function PlanList({
           <input
             ref={field}
             className="dw-planlist-input"
-            aria-label={words.newTitle(step.title)}
+            aria-label={words.newTitle(readable(step.title))}
             value={editing.text}
             enterKeyHint="done"
             onFocus={(event) => event.target.select()}
@@ -238,19 +239,18 @@ export function PlanList({
         </span>
       )
     }
+    const title = readable(step.title)
     const can = onChange && (step.state === 'waiting' || step.state === 'dropped')
     return (
       <span className="dw-planlist-line">
         <span className="dw-planlist-title">
-          {step.state === 'dropped' ? <s>{step.title}</s> : step.title}
+          {step.state === 'dropped' ? <s>{title}</s> : title}
           {step.change ? <span className="dw-planlist-change"> {words[step.change]}</span> : null}
           {step.was && step.was !== step.title ? (
-            <del className="dw-planlist-was">{step.was}</del>
+            <del className="dw-planlist-was">{readable(step.was)}</del>
           ) : null}
         </span>
-        {can ? (
-          <More id={step.id} name={words.edit(step.title)} items={actionsOf(step, index)} />
-        ) : null}
+        {can ? <More id={step.id} name={words.edit(title)} items={actionsOf(step, index)} /> : null}
       </span>
     )
   }
@@ -281,7 +281,7 @@ export function PlanList({
             id: step.id,
             label: line(step, i),
             state: STATES[step.state],
-            note: step.note,
+            note: visibleIn(step.note, readable),
           }))}
         />
       ) : (
@@ -374,7 +374,8 @@ function useNews(steps: readonly PlanStep[], words: PlanListLabels) {
     const lines = steps
       .filter(({ id, state }) => known.get(id) !== state)
       .map(
-        ({ id, title, state }) => `${title}, ${known.has(id) ? words.states[state] : words.added}`,
+        ({ id, title, state }) =>
+          `${readable(title)}, ${known.has(id) ? words.states[state] : words.added}`,
       )
     if (lines.length === 0) return
     const planned = steps.filter(({ state }) => state !== 'dropped')

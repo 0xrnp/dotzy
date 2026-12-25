@@ -10,6 +10,7 @@ import {
 } from 'react'
 import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
+import { readable } from '../thinking/visible'
 import { Wire } from '../wire'
 import './suggestions.css'
 
@@ -171,7 +172,7 @@ export function Suggestions({
             onPointerEnter={() => setLit(id)}
             onPointerLeave={() => setLit(undefined)}
           >
-            {item.text}
+            {readable(item.text)}
             <Wire
               className="dw-suggestions-wire"
               signal={signalOf(id)}

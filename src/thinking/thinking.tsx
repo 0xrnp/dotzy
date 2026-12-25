@@ -14,6 +14,7 @@ import { ScrollArea } from '../scroll-area'
 import { JumpButton, useFollow } from '../scroll-area/follow'
 import { Fold } from './fold'
 import { useTook } from './took'
+import { readable } from './visible'
 import './thinking.css'
 
 export type ThinkingState = 'thinking' | 'done' | 'stopped' | 'failed'
@@ -138,7 +139,11 @@ export function Thinking({
     >
       {content === undefined ? null : (
         <Thought label={words[state]} busy={busy} open={open} jump={words.jump} isRead={isRead}>
-          {children === undefined ? <div className="dw-thinking-plain">{text}</div> : children}
+          {children === undefined ? (
+            <div className="dw-thinking-plain">{readable(text ?? '')}</div>
+          ) : (
+            children
+          )}
         </Thought>
       )}
     </Fold>

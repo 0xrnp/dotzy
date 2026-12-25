@@ -13,6 +13,7 @@ import { Button } from '../button'
 import { CodeBlock } from '../code-block'
 import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
+import { highlightCode } from '../highlight'
 import { Icon } from '../look/icon'
 import { Menu } from '../menu'
 import { ScrollArea } from '../scroll-area'
@@ -20,6 +21,7 @@ import { JumpButton, useFollow } from '../scroll-area/follow'
 import { linkTo } from '../sources/address'
 import { Status } from '../status'
 import '../tabs/tabs.css'
+import { exact, readable, visibleIn } from '../thinking/visible'
 import { Wire } from '../wire'
 import { Safe } from './safe'
 import './artifact-frame.css'
@@ -215,7 +217,7 @@ export function ArtifactFrame({
     >
       <div className="dw-artifact-head">
         <Heading id={name} className="dw-artifact-title">
-          {title}
+          {visibleIn(title, readable)}
         </Heading>
         {state === 'done' ? null : (
           <Status signal={SIGNALS[state]} color={color} className="dw-artifact-state">
@@ -268,7 +270,7 @@ export function ArtifactFrame({
 
       {state === 'failed' && (error || onRetry) ? (
         <div className="dw-artifact-error">
-          <span>{error}</span>
+          <span>{visibleIn(error, readable)}</span>
           {onRetry ? (
             <Button variant="quiet" size="small" onClick={onRetry}>
               {words.retry}
@@ -332,7 +334,7 @@ export function ArtifactFrame({
                   // The newest first, because that is what most people look for.
                   items={versions
                     .map((one, i) => ({
-                      label: words.choice(i + 1, one.note),
+                      label: words.choice(i + 1, one.note && readable(one.note)),
                       onSelect: () => go(i),
                     }))
                     .reverse()}
@@ -398,7 +400,7 @@ function Lines({ label, code, language, follows, jump }: LinesProps) {
     <>
       <ScrollArea label={label} className="dw-artifact-lines">
         <div ref={content}>
-          <CodeBlock code={later} language={language} lineNumbers />
+          <CodeBlock code={later} language={language} lineNumbers highlight={coloured(language)} />
         </div>
       </ScrollArea>
       <JumpButton shown={away} onClick={follow}>
@@ -407,6 +409,13 @@ function Lines({ label, code, language, follows, jump }: LinesProps) {
     </>
   )
 }
+
+/** Only what is drawn changes. The copy button takes the code as it is. */
+const coloured = (language: string | undefined) => (code: string) =>
+  (language ? highlightCode(code, language) : [{ text: code, kind: 'plain' }]).map((token) => ({
+    ...token,
+    text: exact(token.text),
+  }))
 
 /** How it ended, for people who cannot see it. One that was ready before they came is no news. */
 function useNews(state: ArtifactState, words: Record<ArtifactState, string>) {

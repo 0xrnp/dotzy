@@ -126,4 +126,19 @@ describe('ModelPicker', () => {
     rerender(<ModelPicker models={[]} />)
     expect(screen.getByText('No models to choose from')).toBeTruthy()
   })
+
+  it('shows characters that hide or turn the words about a model around', async () => {
+    const odd = {
+      id: 'a',
+      name: 'A\u202Eb',
+      group: 'c\u200Bd',
+      goodAt: 'e\u2066f',
+      unavailable: 'g\u2069h',
+    }
+    render(<ModelPicker models={[odd]} value="a" />)
+    expect(picker().textContent).toBe('A\\u202Eb')
+    const [item] = await open()
+    expect(item?.textContent).toBe('A\\u202Eb. e\\u2066f. g\\u2069h')
+    expect(screen.getByRole('group', { name: 'c\\u200Bd' })).toBeTruthy()
+  })
 })

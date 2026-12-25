@@ -156,4 +156,18 @@ describe('PlanList', () => {
     render(<PlanList label="Plan" steps={[...plan, { id: 'a', title: 'Again', state: 'done' }]} />)
     expect(screen.getAllByRole('listitem')).toHaveLength(4)
   })
+
+  it('shows characters that hide or turn the words of a step around', () => {
+    const step: PlanStep = {
+      id: 'a',
+      title: 'Read\u202Eit',
+      was: 'Re\u200Bad',
+      note: 'no\u2066te',
+      state: 'waiting',
+    }
+    render(<PlanList label="Plan" steps={[step]} />)
+    expect(screen.getByRole('listitem').textContent).toBe(
+      'Read\\u202EitRe\\u200Bad: waitingno\\u2066te',
+    )
+  })
 })

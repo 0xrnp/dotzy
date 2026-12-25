@@ -11,6 +11,7 @@ import { cssColor } from '../engine/palette'
 import type { Tone } from '../engine/wire'
 import { useLocale } from '../look/locale'
 import { shortTokens } from '../model-picker/tokens'
+import { readable, visibleIn } from '../thinking/visible'
 import { Wire } from '../wire'
 import './token-meter.css'
 
@@ -85,9 +86,11 @@ function read(parts: readonly TokenPart[]) {
     const key = again === 0 ? part.id : `${part.id} ${again}`
     const tokens = count(part.tokens)
     total += tokens
-    if (tokens > (most?.tokens ?? 0)) most = { key, label: part.label, tokens }
+    const label = readable(part.label)
+    if (tokens > (most?.tokens ?? 0)) most = { key, label, tokens }
     const color = part.color ? cssColor(part.color) : `var(--dw-series-${(i % PATTERNS) + 1})`
-    return { ...part, key, tokens, pattern: (i % PATTERNS) + 1, color }
+    const note = part.note && readable(part.note)
+    return { ...part, label, note, key, tokens, pattern: (i % PATTERNS) + 1, color }
   })
   return { rows, total, most }
 }
@@ -140,7 +143,7 @@ export function TokenMeter({
       }
     >
       <div className="dw-tokens-head">
-        <Meter.Label className="dw-tokens-label">{label}</Meter.Label>
+        <Meter.Label className="dw-tokens-label">{visibleIn(label, readable)}</Meter.Label>
         <span className="dw-tokens-reading">{reading}</span>
       </div>
       <Meter.Track className="dw-tokens-track">

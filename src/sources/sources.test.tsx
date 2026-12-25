@@ -104,4 +104,10 @@ describe('Sources', () => {
     render(<Sources sources={[]}>Just an answer</Sources>)
     expect(screen.queryByRole('heading')).toBeNull()
   })
+
+  it('shows characters that hide or turn the words of a source around', () => {
+    const source = { id: 'a', title: 'A\u202Etitle', site: 'b\u200Bc', excerpt: 'd\u2066e' }
+    render(<Sources sources={[source]} />)
+    expect(screen.getByRole('listitem').textContent).toMatch(/A\\u202Etitle.*b\\u200Bc.*d\\u2066e/)
+  })
 })

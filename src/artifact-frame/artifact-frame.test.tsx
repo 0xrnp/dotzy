@@ -146,4 +146,20 @@ describe('ArtifactFrame', () => {
     )
     expect(screen.getByRole('link', { name: 'Open' }).getAttribute('href')).toBe('/letter')
   })
+
+  it('shows characters that hide in the code, and copies it as it is', async () => {
+    const user = userEvent.setup()
+    const code = 'if (admin\u202E) go()'
+    render(
+      <ArtifactFrame title={'Ca\u200Brd'} code={code} language="ts" defaultView="code">
+        text
+      </ArtifactFrame>,
+    )
+    expect(screen.getByRole('heading').textContent).toBe('Ca\\u200Brd')
+    expect(screen.getByRole('tabpanel').textContent).toContain('if (admin\\u202E) go()')
+    for (const copy of screen.getAllByRole('button', { name: 'Copy' })) {
+      await user.click(copy)
+      expect(await navigator.clipboard.readText()).toBe(code)
+    }
+  })
 })

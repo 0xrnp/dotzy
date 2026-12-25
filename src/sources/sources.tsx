@@ -17,6 +17,7 @@ import { Icon } from '../look/icon'
 import { useLive } from '../look/use-live'
 import { type Numbered, useNumbered } from '../side-note/numbered'
 import '../side-note/numbered.css'
+import { readable } from '../thinking/visible'
 import { linkTo, siteOf } from './address'
 import './sources.css'
 
@@ -142,8 +143,8 @@ export function Sources({
               {items.map((source, i) => {
                 const number = i + 1
                 const href = linkTo(source.url)
-                const title = source.title || words.untitled
-                const site = source.site || siteOf(href)
+                const title = readable(source.title || words.untitled)
+                const site = readable(source.site ?? '') || siteOf(href)
                 // Without scripts the places are not counted, and nothing opens the list.
                 const places = live ? (list.uses[source.id] ?? []) : []
                 return (
@@ -167,7 +168,7 @@ export function Sources({
                       )}
                       {site ? <span className="dw-sources-site"> {site}</span> : null}
                       {source.excerpt ? (
-                        <span className="dw-sources-excerpt">{source.excerpt}</span>
+                        <span className="dw-sources-excerpt">{readable(source.excerpt)}</span>
                       ) : null}
                     </div>
                     <span className="dw-sources-back">
@@ -231,8 +232,8 @@ export function SourceMark({ id }: SourceMarkProps) {
 
   const { list, reveal } = shared
   const place = Math.max(0, list.uses[id]?.indexOf(key) ?? 0)
-  const title = source.title || words.untitled
-  const site = source.site || siteOf(linkTo(source.url))
+  const title = readable(source.title || words.untitled)
+  const site = readable(source.site ?? '') || siteOf(linkTo(source.url))
   const onClick = (event: MouseEvent) => {
     // In a new tab the page starts anew, so there is nothing to open here.
     if (!event.metaKey && !event.ctrlKey && !event.shiftKey) reveal(number)
@@ -254,7 +255,9 @@ export function SourceMark({ id }: SourceMarkProps) {
       >
         <p className="dw-sources-card-title">{title}</p>
         {site ? <p className="dw-sources-card-site">{site}</p> : null}
-        {source.excerpt ? <p className="dw-sources-card-excerpt">{source.excerpt}</p> : null}
+        {source.excerpt ? (
+          <p className="dw-sources-card-excerpt">{readable(source.excerpt)}</p>
+        ) : null}
       </HoverCard>
     </span>
   )

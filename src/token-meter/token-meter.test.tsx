@@ -56,4 +56,11 @@ describe('TokenMeter', () => {
     expect(said()).toBe('80K tokens. Files uses the most')
     expect(within(screen.getByRole('list')).queryByText('Free')).toBeNull()
   })
+
+  it('shows characters that hide or turn the name of a part around', () => {
+    const part = { id: 'a', label: 'Fi\u202Eles', note: '3\u200B0 files', tokens: 5 }
+    render(<TokenMeter parts={[part]} limit={10} />)
+    expect(rows()[0]).toContain('Fi\\u202Eles 3\\u200B0 files')
+    expect(said()).toContain('Fi\\u202Eles uses the most')
+  })
 })

@@ -5,6 +5,7 @@ import { Messages, useHeld } from '../field/parts'
 import { Icon } from '../look/icon'
 import { useLocale } from '../look/locale'
 import { useDotwork } from '../look/provider'
+import { readable } from '../thinking/visible'
 import { Wire } from '../wire'
 import { shortTokens } from './tokens'
 import '../select/select.css'
@@ -151,7 +152,7 @@ export function ModelPicker({
   const [value, setValue, root] = useHeld<string | null>(controlled, defaultValue ?? null)
   const [open, setOpen] = useState(false)
   const message = disabled ? undefined : error || undefined
-  const nameOf = (id: string) => byId.get(id)?.name || id
+  const nameOf = (id: string) => readable(byId.get(id)?.name || id)
   const searches = search ?? byId.size > AT_A_GLANCE
 
   const { contains } = Base.useFilter()
@@ -192,11 +193,11 @@ export function ModelPicker({
         className="dw-select-item dw-model"
       >
         <span className="dw-model-about">
-          <Base.ItemText className="dw-model-name">{model.name || model.id}</Base.ItemText>
+          <Base.ItemText className="dw-model-name">{nameOf(model.id)}</Base.ItemText>
           {model.goodAt ? (
             <span className="dw-model-good">
               <span className="dw-hidden">. </span>
-              {model.goodAt}
+              {readable(model.goodAt)}
             </span>
           ) : null}
           {known.length > 0 ? (
@@ -212,7 +213,7 @@ export function ModelPicker({
           {why ? (
             <span className="dw-model-why">
               <span className="dw-hidden">. </span>
-              {why}
+              {readable(why)}
             </span>
           ) : null}
         </span>
@@ -290,7 +291,9 @@ export function ModelPicker({
                   {groups.map(([group, members]) => (
                     <Base.Group key={group}>
                       {group ? (
-                        <Base.GroupLabel className="dw-model-group">{group}</Base.GroupLabel>
+                        <Base.GroupLabel className="dw-model-group">
+                          {readable(group)}
+                        </Base.GroupLabel>
                       ) : null}
                       {members.map(item)}
                     </Base.Group>
