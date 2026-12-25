@@ -46,7 +46,8 @@ const bowOf = (curve: number) => (Number.isFinite(curve) ? Math.min(4, Math.max(
 
 /**
  * A wire between any two elements. Put it into the positioned box that both are in. It follows them
- * when they move, and never takes a press.
+ * when they move, and never takes a press. The box may be scaled or zoomed, but not rotated: there
+ * the wire misses its elements and does not follow them.
  */
 export function WireBeam({
   from,

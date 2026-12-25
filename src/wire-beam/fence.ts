@@ -4,13 +4,13 @@
  * That costs nothing while everything is still.
  */
 export class Fence {
-  readonly #root: Element
+  readonly #root: HTMLElement
   readonly #element: Element
   readonly #moved: () => void
   #observer: IntersectionObserver | null = null
   #place = ''
 
-  constructor(root: Element, element: Element, moved: () => void) {
+  constructor(root: HTMLElement, element: Element, moved: () => void) {
     this.#root = root
     this.#element = element
     this.#moved = moved
@@ -20,15 +20,17 @@ export class Fence {
   set(): void {
     const outer = this.#root.getBoundingClientRect()
     const { left, top, right, bottom } = this.#element.getBoundingClientRect()
-    const { clientLeft, clientTop, clientWidth, clientHeight } = this.#root
+    const { clientLeft, clientTop, clientWidth, clientHeight, offsetWidth } = this.#root
+    // A margin counts in the pixels of the box, which may be shown larger or smaller.
+    const scale = outer.width / (offsetWidth || 1) || 1
     // What cuts off or scrolls its content is as large as the part inside its border.
     const cuts = getComputedStyle(this.#root).overflow !== 'visible'
-    const x = cuts ? outer.left + clientLeft : outer.left
-    const y = cuts ? outer.top + clientTop : outer.top
-    const width = cuts ? clientWidth : outer.width
-    const height = cuts ? clientHeight : outer.height
+    const x = cuts ? outer.left + clientLeft * scale : outer.left
+    const y = cuts ? outer.top + clientTop * scale : outer.top
+    const width = cuts ? clientWidth * scale : outer.width
+    const height = cuts ? clientHeight * scale : outer.height
     const margin = [top - y, x + width - right, y + height - bottom, left - x]
-      .map((far) => `${-Math.floor(far)}px`)
+      .map((far) => `${-Math.floor(far / scale + 0.01)}px`)
       .join(' ')
     if (margin === this.#place) return
     this.#place = margin
