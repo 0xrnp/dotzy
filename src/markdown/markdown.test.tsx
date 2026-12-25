@@ -345,6 +345,15 @@ describe('while it streams', () => {
     expect(container.querySelectorAll('ul')).toHaveLength(1)
   })
 
+  it('keeps an item from its first word on', () => {
+    const { container, rerender } = render(<Markdown streaming>{'- a\n- b'}</Markdown>)
+    const item = container.querySelectorAll('li')[1]
+    for (const text of ['- a\n- b c\n', '- a\n- b c\n- d\n- e'])
+      rerender(<Markdown streaming>{text}</Markdown>)
+    expect(container.querySelectorAll('li')[1]).toBe(item)
+    expect(item?.textContent).toBe('b c')
+  })
+
   it('says that it is busy, and announces nothing', () => {
     const { container } = render(<Markdown streaming>a</Markdown>)
     expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
