@@ -55,13 +55,13 @@ export function RadioGroup<V extends string = string>({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `dw-radio-group ${className}` : 'dw-radio-group'}
+      className={className ? `dz-radio-group ${className}` : 'dz-radio-group'}
       name={name}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Fieldset.Root
-        className="dw-choices"
+        className="dz-choices"
         data-direction={rows ? 'column' : direction}
         data-rows={rows || undefined}
         render={
@@ -77,10 +77,10 @@ export function RadioGroup<V extends string = string>({
         }
       >
         <Head required={required} requiredLabel={requiredLabel}>
-          <Fieldset.Legend className="dw-field-label">{label}</Fieldset.Legend>
+          <Fieldset.Legend className="dz-field-label">{label}</Fieldset.Legend>
         </Head>
         {options.map((option) => (
-          <Field.Item key={option.value} className="dw-radio-item">
+          <Field.Item key={option.value} className="dz-radio-item">
             <Choice
               label={option.label}
               description={option.description}
@@ -89,7 +89,7 @@ export function RadioGroup<V extends string = string>({
                   {...aria}
                   value={option.value}
                   disabled={option.disabled ?? false}
-                  className="dw-pick dw-radio"
+                  className="dz-pick dz-radio"
                   data-round=""
                 >
                   <Radio.Indicator keepMounted>

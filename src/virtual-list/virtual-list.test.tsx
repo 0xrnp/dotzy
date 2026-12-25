@@ -378,6 +378,6 @@ describe('VirtualList', () => {
     render(list({ onFocus, id: 'mine', className: 'own' }))
     act(() => screen.getByRole('button', { name: 'line 1' }).focus())
     expect(onFocus).toHaveBeenCalledTimes(1)
-    expect(document.querySelector('#mine')?.className).toBe('dw-virtual own')
+    expect(document.querySelector('#mine')?.className).toBe('dz-virtual own')
   })
 })

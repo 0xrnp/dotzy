@@ -43,7 +43,7 @@ describe('Steps', () => {
   it('colours what runs and what is done', () => {
     render(<Steps label="release" items={items} color="good" style={{ margin: 3 }} />)
     const { style } = screen.getByRole('list', { name: 'release' })
-    expect(style.getPropertyValue('--dw-steps-color')).toBe('var(--dw-good)')
+    expect(style.getPropertyValue('--dz-steps-color')).toBe('var(--dz-good)')
     expect(style.margin).toBe('3px')
   })
 })

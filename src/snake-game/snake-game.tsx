@@ -160,7 +160,7 @@ export function SnakeGame({
   defaultWalls = true,
   onWallsChange,
   settings = true,
-  storageKey = 'dotwork-snake',
+  storageKey = 'dotzy-snake',
   onGameOver,
   running: ownRunning,
   defaultRunning = false,
@@ -255,9 +255,9 @@ export function SnakeGame({
 
   const fresh = !game.current.moved
   const chosen: ReactNode = settings ? (
-    <div className="dw-snake-settings">
+    <div className="dz-snake-settings">
       <SegmentedControl<SnakeSpeed>
-        className="dw-snake-speed"
+        className="dz-snake-speed"
         label={words.speed}
         value={speed}
         options={SPEEDS.map((value) => ({ value, label: words[value] }))}
@@ -281,7 +281,7 @@ export function SnakeGame({
   return (
     <GameBoard
       {...rest}
-      className={className ? `dw-snake ${className}` : 'dw-snake'}
+      className={className ? `dz-snake ${className}` : 'dz-snake'}
       columns={across}
       rows={down}
       rate={RATES[speed]}

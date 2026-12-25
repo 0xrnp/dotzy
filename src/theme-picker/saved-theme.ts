@@ -21,7 +21,7 @@ export interface SavedThemeOptions {
 
 export interface SavedTheme extends ThemeChoice {
   save: (choice: Partial<ThemeChoice>) => void
-  /** Spread onto `<Dotwork>`. */
+  /** Spread onto `<Dotzy>`. */
   provider: ThemeChoice & { suppressHydrationWarning: true }
   /** Spread onto `<ThemePicker>`. */
   picker: {
@@ -56,9 +56,9 @@ function parse(text: string | null): Partial<ThemeChoice> {
  *
  * ```tsx
  * const saved = useSavedTheme({ defaults: { theme: 'petrol' } })
- * <Dotwork {...saved.provider}>
+ * <Dotzy {...saved.provider}>
  *   <ThemePicker {...saved.picker} />
- * </Dotwork>
+ * </Dotzy>
  * ```
  *
  * A server cannot know the choice, so its HTML has the defaults. `savedThemeScript` corrects that

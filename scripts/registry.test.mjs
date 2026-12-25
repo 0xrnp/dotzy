@@ -7,7 +7,7 @@ import { HOME, importsOf, packageOf, registry, TARGET } from './registry.mjs'
 const url = 'http://registry.test/r'
 const files = registry(url)
 const items = new Map(
-  [...files.values()].flatMap((item) => (item.name === 'dotwork' ? [] : [[item.name, item]])),
+  [...files.values()].flatMap((item) => (item.name === 'dotzy' ? [] : [[item.name, item]])),
 )
 const nameOf = (address) => address.slice(url.length + 1, -'.json'.length)
 

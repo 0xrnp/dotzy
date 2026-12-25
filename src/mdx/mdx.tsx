@@ -108,18 +108,18 @@ const blockquote = ({ node: _, cite, ...rest }: Md<'blockquote'>) => <Quote {...
 const table = ({ node: _, ...rest }: Md<'table'>) => <WideTable {...rest} />
 
 const hr = ({ node: _, className, ...rest }: Md<'hr'>) => (
-  <hr {...rest} className={classes('dw-mdx-rule', className)} />
+  <hr {...rest} className={classes('dz-mdx-rule', className)} />
 )
 const a = ({ node: _, className, children, ...rest }: Md<'a'>) => (
-  <a {...rest} className={classes('dw-mdx-link', className)}>
+  <a {...rest} className={classes('dz-mdx-link', className)}>
     {children}
   </a>
 )
 const ul = ({ node: _, className, ...rest }: Md<'ul'>) => (
-  <ul {...rest} className={classes('dw-mdx-list', className)} />
+  <ul {...rest} className={classes('dz-mdx-list', className)} />
 )
 const ol = ({ node: _, className, ...rest }: Md<'ol'>) => (
-  <ol {...rest} className={classes('dw-mdx-list', className)} />
+  <ol {...rest} className={classes('dz-mdx-list', className)} />
 )
 const li = ({ node: _, ...rest }: Md<'li'>) => <li {...rest} />
 const code = ({ node: _, ...rest }: Md<'code'>) => <code {...rest} />

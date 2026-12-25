@@ -19,7 +19,7 @@ const row = (text: string) => {
   if (!found) throw new Error(`${text} is not shown`)
   return found
 }
-const path = () => document.querySelector('.dw-json-path')?.textContent
+const path = () => document.querySelector('.dz-json-path')?.textContent
 const focusFirst = () => act(() => row('4 keys').focus())
 
 afterEach(() => vi.restoreAllMocks())
@@ -285,7 +285,7 @@ describe('JsonView', () => {
     const { setData, prevented } = copy()
     expect(setData).toHaveBeenCalledExactlyOnceWith('text/plain', 'Heron')
     expect(prevented).toBe(true)
-    expect(document.querySelector('.dw-json > [role="status"]')?.textContent).toBe('Copied')
+    expect(document.querySelector('.dz-json > [role="status"]')?.textContent).toBe('Copied')
     document.getSelection()?.selectAllChildren(row('name'))
     expect(copy().prevented).toBe(false)
     document.getSelection()?.removeAllRanges()

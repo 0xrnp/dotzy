@@ -1,61 +1,61 @@
-@layer dotwork {
-  .dw-theme-button {
+@layer dotzy {
+  .dz-theme-button {
     display: inline-flex;
     gap: 10px;
     align-items: center;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
     margin: 0;
     padding: 0;
     border: 0;
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     font-variation-settings: inherit;
     white-space: nowrap;
     cursor: pointer;
     position: relative;
   }
-  .dw-theme-button:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-theme-button:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 4px;
   }
 
-  .dw-theme-button > .dw-theme-wire {
+  .dz-theme-button > .dz-theme-wire {
     position: absolute;
     bottom: 0;
     left: 0;
     height: 10px;
   }
 
-  .dw-theme-sample {
+  .dz-theme-sample {
     display: flex;
     flex: none;
     gap: 4px;
   }
-  .dw-theme-sample > span {
+  .dz-theme-sample > span {
     width: 8px;
     height: 8px;
-    border-radius: min(var(--dw-radius), 2px);
-    background: var(--dw-accent);
+    border-radius: min(var(--dz-radius), 2px);
+    background: var(--dz-accent);
   }
-  .dw-theme-sample > :nth-child(2) {
-    background: var(--dw-string);
+  .dz-theme-sample > :nth-child(2) {
+    background: var(--dz-string);
   }
-  .dw-theme-sample > :nth-child(3) {
-    background: var(--dw-type);
+  .dz-theme-sample > :nth-child(3) {
+    background: var(--dz-type);
   }
 
-  .dw-popover.dw-theme-popup {
+  .dz-popover.dz-theme-popup {
     width: 264px;
     padding: 0;
   }
   /* One strip, like the card of a paint maker. */
-  .dw-theme-list {
+  .dz-theme-list {
     display: grid;
-    border-radius: max(0px, var(--dw-radius) - 1px) max(0px, var(--dw-radius) - 1px) 0 0;
+    border-radius: max(0px, var(--dz-radius) - 1px) max(0px, var(--dz-radius) - 1px) 0 0;
     overflow: hidden;
   }
-  .dw-theme-option {
+  .dz-theme-option {
     display: flex;
     gap: 10px;
     align-items: center;
@@ -63,37 +63,37 @@
     margin: 0;
     padding: 0 14px;
     border: 0;
-    background: var(--dw-ground);
-    color: var(--dw-ink);
+    background: var(--dz-ground);
+    color: var(--dz-ink);
     font: inherit;
     font-variation-settings: inherit;
     text-align: start;
     cursor: pointer;
   }
-  .dw-theme-option[data-checked] {
-    font-weight: var(--dw-weight-strong);
+  .dz-theme-option[data-checked] {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-theme-option:hover {
-    background: var(--dw-raised);
+  .dz-theme-option:hover {
+    background: var(--dz-raised);
   }
-  .dw-theme-option:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-theme-option:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -3px;
   }
-  .dw-theme-option > .dw-theme-sample {
+  .dz-theme-option > .dz-theme-sample {
     margin-inline-start: auto;
   }
-  .dw-theme-mode {
+  .dz-theme-mode {
     padding: 12px 14px 14px;
-    border-top: 1px solid var(--dw-line);
+    border-top: 1px solid var(--dz-line);
   }
   /* Nothing can go wrong here, so there is no room for a message. */
-  .dw-theme-mode .dw-field-messages {
+  .dz-theme-mode .dz-field-messages {
     display: none;
   }
   @media (forced-colors: active) {
-    .dw-theme-option,
-    .dw-theme-sample > span {
+    .dz-theme-option,
+    .dz-theme-sample > span {
       forced-color-adjust: none;
     }
   }

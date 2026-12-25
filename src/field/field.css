@@ -1,73 +1,73 @@
-@layer dotwork {
-  .dw-field {
+@layer dotzy {
+  .dz-field {
     display: flex;
     flex-direction: column;
     width: 100%;
     min-width: 0;
   }
-  .dw-field-head {
+  .dz-field-head {
     display: flex;
     gap: 12px;
     justify-content: space-between;
     align-items: baseline;
   }
-  .dw-field-label {
-    font-weight: var(--dw-weight-strong);
+  .dz-field-label {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-field-required,
-  .dw-field-description {
-    color: var(--dw-quiet);
+  .dz-field-required,
+  .dz-field-description {
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
   /* The wire under it is the focus mark. */
-  .dw-field-input {
+  .dz-field-input {
     box-sizing: border-box;
     width: 100%;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
     padding: 6px 0;
     border: 0;
     outline: none;
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     font-variation-settings: inherit;
   }
-  textarea.dw-field-input {
+  textarea.dz-field-input {
     resize: vertical;
   }
-  .dw-field-input::placeholder {
-    color: var(--dw-quiet);
+  .dz-field-input::placeholder {
+    color: var(--dz-quiet);
   }
-  .dw-field-input:disabled {
-    color: var(--dw-quiet);
+  .dz-field-input:disabled {
+    color: var(--dz-quiet);
     /* An iPhone makes it fainter still. */
     opacity: 1;
     cursor: not-allowed;
   }
-  .dw-field > .dw-field-wire {
+  .dz-field > .dz-field-wire {
     height: 14px;
   }
-  .dw-field[data-disabled] .dw-field-wire {
+  .dz-field[data-disabled] .dz-field-wire {
     opacity: 0.45;
   }
-  .dw-field-messages {
+  .dz-field-messages {
     display: grid;
     min-height: 1.55em;
     overflow-wrap: anywhere;
   }
-  .dw-field-messages > * {
+  .dz-field-messages > * {
     grid-area: 1 / 1;
     min-width: 0;
   }
-  .dw-field-description[data-replaced] {
+  .dz-field-description[data-replaced] {
     visibility: hidden;
   }
-  .dw-field-error {
-    color: var(--dw-strain);
+  .dz-field-error {
+    color: var(--dz-strain);
     font-size: 0.875em;
   }
   @media (forced-colors: active) {
-    .dw-field-input:focus-visible {
+    .dz-field-input:focus-visible {
       outline: 2px solid;
     }
   }

@@ -196,7 +196,7 @@ describe('EventCalendar', () => {
 
   it('marks the time now with a line that rests, because nothing is at work', () => {
     render(calendar({ defaultView: 'week' }))
-    expect(document.querySelector('.dw-cal-now')?.getAttribute('data-signal')).toBe('lit')
+    expect(document.querySelector('.dz-cal-now')?.getAttribute('data-signal')).toBe('lit')
   })
 
   it('stays where the page keeps it', async () => {
@@ -279,7 +279,7 @@ describe('EventCalendar', () => {
     const many = Array.from({ length: 5 }, (_, i) => event(`e${i}`, at(14, 9 + i)))
     render(calendar({ events: many, maxPerDay: Number.POSITIVE_INFINITY }))
     expect(eventsOn('Wednesday 14 October')).toHaveLength(5)
-    const row = dayOf('Wednesday 14 October').closest<HTMLElement>('.dw-cal-row')
+    const row = dayOf('Wednesday 14 October').closest<HTMLElement>('.dz-cal-row')
     expect(row?.style.gridTemplateRows).toContain('repeat(5,')
   })
 
@@ -319,7 +319,7 @@ describe('EventCalendar', () => {
   it('shows every event on a server, but puts none on a day there', () => {
     const html = renderToString(calendar({ defaultDate: at(14) }))
     expect(html).toContain('late')
-    expect(html).not.toContain('dw-cal-page')
+    expect(html).not.toContain('dz-cal-page')
   })
 
   it('takes two events with one id, and a date that is none', () => {

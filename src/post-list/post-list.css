@@ -1,57 +1,57 @@
-@layer dotwork {
-  .dw-posts {
+@layer dotzy {
+  .dz-posts {
     width: 100%;
     min-width: 0;
-    container: dw-posts / inline-size;
+    container: dz-posts / inline-size;
   }
-  .dw-posts-tools {
+  .dz-posts-tools {
     display: flex;
     flex-wrap: wrap;
     gap: 20px 40px;
     align-items: end;
     margin-bottom: 40px;
   }
-  .dw-posts-tools > .dw-field {
+  .dz-posts-tools > .dz-field {
     max-width: 280px;
   }
   /* A search has no messages to leave room for. */
-  .dw-posts-tools .dw-field-messages {
+  .dz-posts-tools .dz-field-messages {
     display: none;
   }
 
-  .dw-posts-year + .dw-posts-year {
+  .dz-posts-year + .dz-posts-year {
     margin-top: 52px;
   }
-  .dw-posts-heading {
+  .dz-posts-heading {
     margin: 0 0 8px;
     font-size: 1.125em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     font-variant-numeric: tabular-nums;
     line-height: 1.5;
   }
-  .dw-posts-year > ul {
+  .dz-posts-year > ul {
     display: grid;
     gap: 26px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .dw-post {
+  .dz-post {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 24px;
     align-items: baseline;
   }
-  .dw-post-date,
-  .dw-post-about {
-    color: var(--dw-quiet);
+  .dz-post-date,
+  .dz-post-about {
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-post-date {
+  .dz-post-date {
     white-space: nowrap;
   }
-  .dw-post-about {
+  .dz-post-about {
     display: flex;
     flex-wrap: wrap;
     grid-area: 1 / 2;
@@ -60,16 +60,16 @@
     margin: 0;
   }
   /* Room for two figures, so that the tags before it line up too. */
-  .dw-post-time {
+  .dz-post-time {
     min-width: 6ch;
     text-align: end;
   }
-  .dw-post-text {
+  .dz-post-text {
     grid-column: 1 / -1;
     min-width: 0;
   }
   /* A bare name. Colour sets it apart from its summary, so it needs no weight. */
-  .dw-post-title {
+  .dz-post-title {
     margin: 0;
     font-size: 1.0625em;
     font-weight: inherit;
@@ -77,62 +77,62 @@
     text-wrap: pretty;
     overflow-wrap: anywhere;
   }
-  .dw-post-link {
-    color: var(--dw-ink);
+  .dz-post-link {
+    color: var(--dz-ink);
     text-decoration: underline 1px transparent;
     text-underline-offset: 4px;
-    transition: text-decoration-color var(--dw-move-snap);
+    transition: text-decoration-color var(--dz-move-snap);
   }
-  .dw-post-link:hover {
+  .dz-post-link:hover {
     text-decoration-color: currentColor;
   }
-  .dw-post-link:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-post-link:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 3px;
     border-radius: 2px;
   }
-  .dw-post-summary {
+  .dz-post-summary {
     max-width: 38rem;
     margin: 2px 0 0;
-    color: var(--dw-quiet);
-    font-family: var(--dw-font-prose, var(--dw-font));
-    font-variation-settings: var(--dw-font-prose-settings, normal);
+    color: var(--dz-quiet);
+    font-family: var(--dz-font-prose, var(--dz-font));
+    font-variation-settings: var(--dz-font-prose-settings, normal);
     line-height: 1.55;
     overflow-wrap: anywhere;
   }
-  .dw-post-series {
+  .dz-post-series {
     margin: 2px 0 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-posts-empty {
+  .dz-posts-empty {
     margin: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
-  .dw-posts-empty > p {
+  .dz-posts-empty > p {
     margin: 0 0 16px;
   }
 
-  @container dw-posts (width >= 40rem) {
-    .dw-post {
+  @container dz-posts (width >= 40rem) {
+    .dz-post {
       grid-template-columns: 4.5rem minmax(0, 1fr) auto;
     }
-    .dw-post-text {
+    .dz-post-text {
       grid-column: 2;
     }
-    .dw-post-about {
+    .dz-post-about {
       grid-column: 3;
     }
   }
-  @container dw-posts (width >= 56rem) {
-    .dw-posts-year {
+  @container dz-posts (width >= 56rem) {
+    .dz-posts-year {
       display: grid;
       grid-template-columns: 12rem minmax(0, 1fr);
       gap: 0 28px;
     }
   }
   @media print {
-    .dw-posts-tools {
+    .dz-posts-tools {
       display: none;
     }
   }

@@ -50,7 +50,7 @@ export function Plane({ color, css, onPick, saturationLabel, brightnessLabel }: 
   return (
     <div
       dir="ltr"
-      className="dw-color-plane"
+      className="dz-color-plane"
       onPointerDown={(event) => {
         if (event.button !== 0) return
         // The press would take the focus away again.
@@ -63,16 +63,16 @@ export function Plane({ color, css, onPick, saturationLabel, brightnessLabel }: 
         if (event.currentTarget.hasPointerCapture(event.pointerId)) point(event)
       }}
     >
-      <div className="dw-color-plane-dots" style={{ backgroundColor: `hsl(${hue} 100% 50%)` }} />
+      <div className="dz-color-plane-dots" style={{ backgroundColor: `hsl(${hue} 100% 50%)` }} />
       <div
-        className="dw-color-mark"
+        className="dz-color-mark"
         style={{ left: `${s * 100}%`, bottom: `${v * 100}%`, backgroundColor: css }}
       >
         <input
           {...shared}
           type="range"
           ref={across}
-          className="dw-hidden"
+          className="dz-hidden"
           aria-label={saturationLabel}
           value={percent(s)}
           onChange={(event: ChangeEvent<HTMLInputElement>) =>
@@ -83,7 +83,7 @@ export function Plane({ color, css, onPick, saturationLabel, brightnessLabel }: 
         <input
           {...shared}
           type="range"
-          className="dw-hidden"
+          className="dz-hidden"
           tabIndex={-1}
           aria-label={brightnessLabel}
           aria-orientation="vertical"

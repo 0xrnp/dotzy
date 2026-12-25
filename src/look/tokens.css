@@ -1,91 +1,91 @@
 /* One layer for everything, so an app's own CSS always wins. */
-@layer dotwork {
+@layer dotzy {
   /*
-   * Set any of these on `:root`, or on one part of a page. `--dw-live`, `--dw-busy` and `--dw-done`
+   * Set any of these on `:root`, or on one part of a page. `--dz-live`, `--dz-busy` and `--dz-done`
    * can be set too: the colours of what works, runs and is finished. Without them it is the accent.
    */
   :where(:root) {
     /* The shape of filled areas: bars, meters, placeholders. `round` keeps every dot whole. */
-    --dw-fill: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 4px 4px round;
+    --dz-fill: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 4px 4px round;
     /* The same dots, swollen, for the part that a wave of light passes. */
-    --dw-fill-lit: radial-gradient(circle, #000 1.6px, transparent 2px) 0 0 / 4px 4px round;
-    --dw-font: Recursive, ui-monospace, Menlo, monospace;
-    --dw-font-settings: "MONO" 1, "CASL" 0.45, "CRSV" 1;
+    --dz-fill-lit: radial-gradient(circle, #000 1.6px, transparent 2px) 0 0 / 4px 4px round;
+    --dz-font: Recursive, ui-monospace, Menlo, monospace;
+    --dz-font-settings: "MONO" 1, "CASL" 0.45, "CRSV" 1;
     /* For reading more than a line or two, and for code. */
-    --dw-font-prose: Recursive, ui-sans-serif, system-ui, sans-serif;
-    --dw-font-prose-settings: "MONO" 0, "CASL" 0.3, "CRSV" 0.5;
-    --dw-font-code: Recursive, ui-monospace, Menlo, monospace;
-    --dw-font-size: 16px;
-    --dw-weight-strong: 650;
-    --dw-radius: 0px;
-    --dw-control: 46px;
-    --dw-pad: 20px;
+    --dz-font-prose: Recursive, ui-sans-serif, system-ui, sans-serif;
+    --dz-font-prose-settings: "MONO" 0, "CASL" 0.3, "CRSV" 0.5;
+    --dz-font-code: Recursive, ui-monospace, Menlo, monospace;
+    --dz-font-size: 16px;
+    --dz-weight-strong: 650;
+    --dz-radius: 0px;
+    --dz-control: 46px;
+    --dz-pad: 20px;
   }
 
   /*
-   * Movement, named by what it is for. Use as `transition: transform var(--dw-move-settle)`.
+   * Movement, named by what it is for. Use as `transition: transform var(--dz-move-settle)`.
    * They become 0s when motion is off, so a component needs no rule of its own for that.
    */
-  :where(:root, [data-dw-motion]) {
+  :where(:root, [data-dz-motion]) {
     /* A small control answering a press. */
-    --dw-move-snap: 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dz-move-snap: 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
     /* The usual change of state. */
-    --dw-move-settle: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dz-move-settle: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     /* Things making room for each other. */
-    --dw-move-reflow: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dz-move-reflow: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     /* A large surface crossing the screen. */
-    --dw-move-glide: 0.3s cubic-bezier(0.3, 0.7, 0.1, 1);
+    --dz-move-glide: 0.3s cubic-bezier(0.3, 0.7, 0.1, 1);
     /* A confirmation with a little life in it. */
-    --dw-move-pop: 0.28s cubic-bezier(0.34, 1.45, 0.64, 1);
+    --dz-move-pop: 0.28s cubic-bezier(0.34, 1.45, 0.64, 1);
     /* A small part that flies to its place, and a little past it. */
-    --dw-move-spring: 0.4s cubic-bezier(0.3, 2, 0.5, 1);
+    --dz-move-spring: 0.4s cubic-bezier(0.3, 2, 0.5, 1);
     /* What leaves and fades. */
-    --dw-move-burst: 0.6s cubic-bezier(0.2, 0.55, 0.45, 1);
+    --dz-move-burst: 0.6s cubic-bezier(0.2, 0.55, 0.45, 1);
     /* The short wait before a second part follows the first. */
-    --dw-move-beat: 0.05s;
+    --dz-move-beat: 0.05s;
   }
-  :where([data-dw-motion="off"]) {
-    --dw-move-snap: 0s;
-    --dw-move-settle: 0s;
-    --dw-move-reflow: 0s;
-    --dw-move-glide: 0s;
-    --dw-move-pop: 0s;
-    --dw-move-spring: 0s;
-    --dw-move-burst: 0s;
-    --dw-move-beat: 0s;
+  :where([data-dz-motion="off"]) {
+    --dz-move-snap: 0s;
+    --dz-move-settle: 0s;
+    --dz-move-reflow: 0s;
+    --dz-move-glide: 0s;
+    --dz-move-pop: 0s;
+    --dz-move-spring: 0s;
+    --dz-move-burst: 0s;
+    --dz-move-beat: 0s;
   }
   @media (prefers-reduced-motion: reduce) {
-    :where(:root, [data-dw-motion]) {
-      --dw-move-snap: 0s;
-      --dw-move-settle: 0s;
-      --dw-move-reflow: 0s;
-      --dw-move-glide: 0s;
-      --dw-move-pop: 0s;
-      --dw-move-spring: 0s;
-      --dw-move-burst: 0s;
-      --dw-move-beat: 0s;
+    :where(:root, [data-dz-motion]) {
+      --dz-move-snap: 0s;
+      --dz-move-settle: 0s;
+      --dz-move-reflow: 0s;
+      --dz-move-glide: 0s;
+      --dz-move-pop: 0s;
+      --dz-move-spring: 0s;
+      --dz-move-burst: 0s;
+      --dz-move-beat: 0s;
     }
   }
 
   /* For a sign that a style sheet adds by itself. Everything else uses `Icon`. */
   :where(:root) {
-    --dw-sign-check:
+    --dz-sign-check:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.75'%3E%3Cpath d='m1.5 6.5 3 3 6-7'/%3E%3C/svg%3E")
       center / contain no-repeat;
-    --dw-sign-cross:
+    --dz-sign-cross:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.75'%3E%3Cpath d='m2 2 8 8M10 2l-8 8'/%3E%3C/svg%3E")
       center / contain no-repeat;
   }
 
-  :where(:root, [data-dw-theme]) {
+  :where(:root, [data-dz-theme]) {
     /* The edge of what floats over the page or can be pressed. Stronger than `line`. */
-    --dw-edge: color-mix(in srgb, var(--dw-faint) 72%, var(--dw-ground));
+    --dz-edge: color-mix(in srgb, var(--dz-faint) 72%, var(--dz-ground));
     /* The colours that tell lines and bars apart. */
-    --dw-series-1: var(--dw-accent);
-    --dw-series-2: var(--dw-function);
-    --dw-series-3: var(--dw-string);
-    --dw-series-4: var(--dw-type);
-    --dw-series-5: var(--dw-number);
+    --dz-series-1: var(--dz-accent);
+    --dz-series-2: var(--dz-function);
+    --dz-series-3: var(--dz-string);
+    --dz-series-4: var(--dz-type);
+    --dz-series-5: var(--dz-number);
   }
 
   /*
@@ -94,60 +94,60 @@
    */
   @media (forced-colors: active) {
     :where(:root),
-    [data-dw],
-    [data-dw-theme] {
-      --dw-ground: Canvas;
-      --dw-raised: Canvas;
-      --dw-ink: CanvasText;
-      --dw-quiet: CanvasText;
-      --dw-accent: Highlight;
-      --dw-hot: CanvasText;
-      --dw-strain: CanvasText;
-      --dw-good: CanvasText;
-      --dw-keyword: CanvasText;
-      --dw-string: CanvasText;
-      --dw-function: CanvasText;
-      --dw-number: CanvasText;
-      --dw-type: CanvasText;
+    [data-dz],
+    [data-dz-theme] {
+      --dz-ground: Canvas;
+      --dz-raised: Canvas;
+      --dz-ink: CanvasText;
+      --dz-quiet: CanvasText;
+      --dz-accent: Highlight;
+      --dz-hot: CanvasText;
+      --dz-strain: CanvasText;
+      --dz-good: CanvasText;
+      --dz-keyword: CanvasText;
+      --dz-string: CanvasText;
+      --dz-function: CanvasText;
+      --dz-number: CanvasText;
+      --dz-type: CanvasText;
     }
   }
 
   /* A size includes its edge. Many pages say so for everything, but not all of them. */
-  :where([data-dw]),
-  :where([class^="dw-"], [class*=" dw-"]),
-  :where([class^="dw-"], [class*=" dw-"]) :where(*),
-  :where([class^="dw-"], [class*=" dw-"])::before,
-  :where([class^="dw-"], [class*=" dw-"])::after {
+  :where([data-dz]),
+  :where([class^="dz-"], [class*=" dz-"]),
+  :where([class^="dz-"], [class*=" dz-"]) :where(*),
+  :where([class^="dz-"], [class*=" dz-"])::before,
+  :where([class^="dz-"], [class*=" dz-"])::after {
     box-sizing: border-box;
   }
 
   /* Code, in the theme's own colours. */
-  .dw-syntax [data-kind="keyword"] {
-    color: var(--dw-keyword);
+  .dz-syntax [data-kind="keyword"] {
+    color: var(--dz-keyword);
   }
-  .dw-syntax [data-kind="string"] {
-    color: var(--dw-string);
+  .dz-syntax [data-kind="string"] {
+    color: var(--dz-string);
   }
-  .dw-syntax [data-kind="function"] {
-    color: var(--dw-function);
+  .dz-syntax [data-kind="function"] {
+    color: var(--dz-function);
   }
-  .dw-syntax [data-kind="number"] {
-    color: var(--dw-number);
+  .dz-syntax [data-kind="number"] {
+    color: var(--dz-number);
   }
-  .dw-syntax [data-kind="type"] {
-    color: var(--dw-type);
+  .dz-syntax [data-kind="type"] {
+    color: var(--dz-type);
   }
-  .dw-syntax :is([data-kind="comment"], [data-kind="punctuation"]) {
-    color: var(--dw-comment);
+  .dz-syntax :is([data-kind="comment"], [data-kind="punctuation"]) {
+    color: var(--dz-comment);
   }
 
   /* An area filled with dots. Set its colour with `color`. */
-  .dw-fill {
+  .dz-fill {
     background: currentColor;
-    mask: var(--dw-fill);
+    mask: var(--dz-fill);
   }
 
-  .dw-icon {
+  .dz-icon {
     flex: none;
     width: 20px;
     height: 20px;
@@ -157,7 +157,7 @@
   }
 
   /* A box or a circle to choose with. Empty, or filled with dots. */
-  .dw-pick {
+  .dz-pick {
     box-sizing: border-box;
     display: grid;
     flex: none;
@@ -165,44 +165,44 @@
     height: 18px;
     padding: 0;
     border: 1.5px solid;
-    border-radius: min(var(--dw-radius), 4px);
-    transition: scale var(--dw-move-pop);
+    border-radius: min(var(--dz-radius), 4px);
+    transition: scale var(--dz-move-pop);
   }
-  .dw-pick[data-round] {
+  .dz-pick[data-round] {
     border-radius: 50%;
   }
 
-  .dw-pick:active:not([data-disabled]) {
+  .dz-pick:active:not([data-disabled]) {
     scale: 0.86;
   }
 
   /* The dots in a box or a circle. They have the size of a wire's strand and stand on its grid. */
-  .dw-dots {
+  .dz-dots {
     display: block;
     width: 15px;
     height: 15px;
     fill: currentColor;
     overflow: visible;
   }
-  .dw-dots > * {
-    translate: var(--dw-from);
+  .dz-dots > * {
+    translate: var(--dz-from);
     scale: 0;
     transform-box: fill-box;
     transform-origin: center;
     transition:
-      translate var(--dw-move-snap),
-      scale var(--dw-move-snap);
+      translate var(--dz-move-snap),
+      scale var(--dz-move-snap);
   }
-  [data-checked] > .dw-dots > *,
-  [data-indeterminate] > .dw-dots > [data-middle] {
+  [data-checked] > .dz-dots > *,
+  [data-indeterminate] > .dz-dots > [data-middle] {
     translate: 0 0;
     scale: 1;
     transition:
-      translate var(--dw-move-spring) var(--dw-move-beat),
-      scale var(--dw-move-pop);
+      translate var(--dz-move-spring) var(--dz-move-beat),
+      scale var(--dz-move-pop);
   }
   /* It waits on the outline. Only a change moves it, so a page that opens with choices is quiet. */
-  .dw-dots > .dw-dots-ring {
+  .dz-dots > .dz-dots-ring {
     visibility: hidden;
     scale: 1;
     opacity: 1;
@@ -213,26 +213,26 @@
     stroke-dasharray: 0 1;
     transition: none;
   }
-  [data-checked] > .dw-dots > .dw-dots-ring {
+  [data-checked] > .dz-dots > .dz-dots-ring {
     visibility: visible;
     scale: 1.75;
     opacity: 0;
     stroke-width: 1;
     transition:
       visibility 0s,
-      scale var(--dw-move-burst),
-      opacity var(--dw-move-burst),
-      stroke-width var(--dw-move-burst);
+      scale var(--dz-move-burst),
+      opacity var(--dz-move-burst),
+      stroke-width var(--dz-move-burst);
   }
 
-  :where([data-dw]) {
-    background: var(--dw-ground);
-    color: var(--dw-ink);
-    font-family: var(--dw-font);
-    font-size: var(--dw-font-size);
-    font-variation-settings: var(--dw-font-settings);
+  :where([data-dz]) {
+    background: var(--dz-ground);
+    color: var(--dz-ink);
+    font-family: var(--dz-font);
+    font-size: var(--dz-font-size);
+    font-variation-settings: var(--dz-font-settings);
   }
-  .dw-hidden {
+  .dz-hidden {
     position: absolute;
     width: 1px;
     height: 1px;

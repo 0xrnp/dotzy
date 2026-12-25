@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { pass, stop } from '../dot-board/canvas.test.helper'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { GameBoard, type GameBoardProps, type GameInput, type GameKey } from '.'
 import { cellsTo, countOf, GameStage } from './stage'
 
@@ -347,9 +347,9 @@ describe('GameBoard', () => {
       const see = fakeSight()
       const onRunningChange = vi.fn()
       render(
-        <Dotwork motion={motion}>
+        <Dotzy motion={motion}>
           <GameBoard autoStart onRunningChange={onRunningChange} />
-        </Dotwork>,
+        </Dotzy>,
       )
       see(true)
       expect(onRunningChange).not.toHaveBeenCalled()
@@ -577,9 +577,9 @@ describe('GameBoard', () => {
     const see = fakeSight()
     const onRunningChange = vi.fn()
     const game = (motion: 'lively' | 'off') => (
-      <Dotwork motion={motion}>
+      <Dotzy motion={motion}>
         <GameBoard autoStart onRunningChange={onRunningChange} />
-      </Dotwork>
+      </Dotzy>
     )
     const { rerender } = render(game('lively'))
     see(true)
@@ -655,7 +655,7 @@ describe('GameBoard', () => {
 
   it('has the grid and no dead buttons in the HTML of a server', () => {
     const html = renderToString(<GameBoard label="Spark chase" className="mine" />)
-    expect(html).toContain('dw-game mine')
+    expect(html).toContain('dz-game mine')
     expect(html).toContain('Spark chase')
     expect(html).toContain('aspect-ratio')
     expect(html).not.toContain('<button')

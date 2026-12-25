@@ -1,16 +1,16 @@
-@layer dotwork {
-  .dw-checkbox,
-  .dw-checkbox-group {
+@layer dotzy {
+  .dz-checkbox,
+  .dz-checkbox-group {
     min-width: 0;
   }
-  .dw-checkbox-group {
+  .dz-checkbox-group {
     width: 100%;
   }
-  .dw-checkbox > .dw-field-messages {
+  .dz-checkbox > .dz-field-messages {
     min-height: 0;
   }
   /* A fieldset element is not used, but its parts still need their own reset. */
-  .dw-choices {
+  .dz-choices {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -18,7 +18,7 @@
     padding: 0;
     border: 0;
   }
-  .dw-choice {
+  .dz-choice {
     display: flex;
     align-items: flex-start;
     gap: 12px;
@@ -27,38 +27,38 @@
     padding: 4px 0;
     cursor: pointer;
   }
-  .dw-choice-text {
+  .dz-choice-text {
     display: flex;
     flex-direction: column;
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .dw-choice-description {
-    color: var(--dw-quiet);
+  .dz-choice-description {
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-choice:has([data-disabled]) {
-    color: var(--dw-quiet);
+  .dz-choice:has([data-disabled]) {
+    color: var(--dz-quiet);
     cursor: not-allowed;
   }
-  .dw-checkbox-all {
-    border-bottom: 1px solid var(--dw-line);
+  .dz-checkbox-all {
+    border-bottom: 1px solid var(--dz-line);
     margin-bottom: 2px;
   }
-  .dw-checkbox-box {
+  .dz-checkbox-box {
     margin-top: calc((1lh - 18px) / 2);
     outline: 0;
-    border-color: var(--dw-ink);
+    border-color: var(--dz-ink);
   }
-  .dw-checkbox-box:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-checkbox-box:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-checkbox-box[data-invalid] {
-    border-color: var(--dw-strain);
+  .dz-checkbox-box[data-invalid] {
+    border-color: var(--dz-strain);
   }
-  .dw-checkbox-box[data-disabled] {
-    border-color: var(--dw-faint);
-    color: var(--dw-faint);
+  .dz-checkbox-box[data-disabled] {
+    border-color: var(--dz-faint);
+    color: var(--dz-faint);
   }
 }

@@ -1,4 +1,4 @@
-import { loads, pages } from 'virtual:dotwork/pages'
+import { loads, pages } from 'virtual:dotzy/pages'
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { type LinkProps, type RenderLink, Wire } from '../src'
 
@@ -43,8 +43,8 @@ export async function open(address: string): Promise<View> {
       path,
       title: guides ? 'Guides' : 'Components',
       note: guides
-        ? 'How to install Dotwork, give it your colours and build with it.'
-        : 'Every component of Dotwork, by what it is for.',
+        ? 'How to install Dotzy, give it your colours and build with it.'
+        : 'Every component of Dotzy, by what it is for.',
       page: guides ? <GuidesPage /> : <ComponentsPage />,
     }
   }
@@ -127,15 +127,15 @@ export function ButtonLink({
   return (
     <Link
       href={href}
-      className="dw-button"
+      className="dz-button"
       data-variant={quiet ? 'quiet' : 'solid'}
       onPointerEnter={() => setNear(true)}
       onPointerLeave={() => setNear(false)}
       onFocus={() => setNear(true)}
       onBlur={() => setNear(false)}
     >
-      <span className="dw-button-label">{children}</span>
-      <Wire className="dw-button-wire" signal={near ? 'lit' : 'idle'} options={UNDER} />
+      <span className="dz-button-label">{children}</span>
+      <Wire className="dz-button-wire" signal={near ? 'lit' : 'idle'} options={UNDER} />
     </Link>
   )
 }
@@ -241,4 +241,4 @@ export function useRouter(first: View) {
 }
 
 export const titleOf = ({ kind, title }: View) =>
-  kind === 'home' ? `Dotwork: ${title}` : `${title} · Dotwork`
+  kind === 'home' ? `Dotzy: ${title}` : `${title} · Dotzy`

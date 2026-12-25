@@ -3,26 +3,26 @@ import userEvent from '@testing-library/user-event'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { savedThemeScript, ThemePicker, type ThemePickerProps, useSavedTheme } from '.'
 
-const KEY = 'dotwork-theme'
+const KEY = 'dotzy-theme'
 const DEFAULTS = { theme: 'petrol', mode: 'dark' } as const
 
 function Site({ storageKey, script }: { storageKey?: string; script?: string }) {
   const saved = useSavedTheme({ defaults: DEFAULTS, storageKey })
   return (
-    <Dotwork {...saved.provider} data-testid="site">
+    <Dotzy {...saved.provider} data-testid="site">
       {script ? <script>{script}</script> : null}
       <ThemePicker {...saved.picker} />
       <button type="button" onClick={() => saved.save({ mode: 'light' })}>
         lights on
       </button>
-    </Dotwork>
+    </Dotzy>
   )
 }
 const site = () => screen.getByTestId('site').dataset
-const shown = () => `${site().dwTheme} ${site().dwMode}`
+const shown = () => `${site().dzTheme} ${site().dzMode}`
 const stored = (key = KEY) => JSON.parse(localStorage.getItem(key) ?? 'null')
 const open = () => userEvent.click(screen.getByRole('button', { name: 'Theme' }))
 const closed = () => waitFor(() => expect(screen.queryByRole('radio', { name: 'Nord' })).toBeNull())
@@ -63,7 +63,7 @@ describe('ThemePicker', () => {
     const { container } = render(<Site />)
     await open()
     await userEvent.click(screen.getByRole('radio', { name: 'Off' }))
-    expect(container.querySelector('[data-dw]')?.getAttribute('data-dw-motion')).toBe('off')
+    expect(container.querySelector('[data-dz]')?.getAttribute('data-dz-motion')).toBe('off')
     await userEvent.keyboard('{Enter}')
     await userEvent.click(document.body)
     await waitFor(() => expect(stored()).toMatchObject({ motion: 'off' }))
@@ -92,7 +92,7 @@ describe('ThemePicker', () => {
     )
     await userEvent.click(screen.getByRole('button', { name: 'Farben' }))
     const mine = screen.getByRole('radio', { name: 'Meins' })
-    expect(mine.dataset).toMatchObject({ dwTheme: 'my-own', dwMode: 'system' })
+    expect(mine.dataset).toMatchObject({ dzTheme: 'my-own', dzMode: 'system' })
     expect(screen.queryByRole('radio', { name: 'Nord' })).toBeNull()
     await userEvent.click(mine)
     await userEvent.click(document.body)
@@ -148,22 +148,22 @@ describe('savedThemeScript', () => {
 
   it('puts the saved choice on the page, and leaves the page alone without one', () => {
     const root = document.documentElement
-    root.dataset.dwTheme = 'petrol'
+    root.dataset.dzTheme = 'petrol'
     run(savedThemeScript())
-    expect(root.dataset.dwTheme).toBe('petrol')
+    expect(root.dataset.dzTheme).toBe('petrol')
     localStorage.setItem(KEY, '{"theme":"nord","mode":"midnight"}')
     run(savedThemeScript())
-    expect(root.dataset.dwTheme).toBe('nord')
-    expect(root.dataset.dwMode).toBeUndefined()
+    expect(root.dataset.dzTheme).toBe('nord')
+    expect(root.dataset.dzMode).toBeUndefined()
     localStorage.setItem('mine', '{"mode":"light","motion":"off"}')
     run(savedThemeScript({ storageKey: 'mine' }))
-    expect(root.dataset.dwMode).toBe('light')
-    expect(root.dataset.dwMotion).toBe('off')
+    expect(root.dataset.dzMode).toBe('light')
+    expect(root.dataset.dzMotion).toBe('off')
     localStorage.setItem(KEY, '{broken')
     expect(() => run(savedThemeScript())).not.toThrow()
-    delete root.dataset.dwTheme
-    delete root.dataset.dwMode
-    delete root.dataset.dwMotion
+    delete root.dataset.dzTheme
+    delete root.dataset.dzMode
+    delete root.dataset.dzMotion
   })
 
   it('cannot be ended early by a key', () => {
@@ -172,8 +172,8 @@ describe('savedThemeScript', () => {
     expect(code).not.toContain('<')
     localStorage.setItem(key, '{"theme":"iris"}')
     run(code)
-    expect(document.documentElement.dataset.dwTheme).toBe('iris')
-    delete document.documentElement.dataset.dwTheme
+    expect(document.documentElement.dataset.dzTheme).toBe('iris')
+    delete document.documentElement.dataset.dzTheme
   })
 
   it('lets React take over a corrected page without a complaint', async () => {

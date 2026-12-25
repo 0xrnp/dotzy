@@ -1,52 +1,52 @@
-@layer dotwork {
-  .dw-sortable {
+@layer dotzy {
+  .dz-sortable {
     width: 100%;
     min-width: 0;
   }
-  .dw-sortable-area {
+  .dz-sortable-area {
     position: relative;
   }
-  .dw-sortable-list {
+  .dz-sortable-list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .dw-sortable-row {
+  .dz-sortable-row {
     position: relative;
     display: flex;
     gap: 8px;
     align-items: center;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
     /* The edge is always there, so that a held row is as high as before. */
     border: 1px solid transparent;
-    border-radius: var(--dw-radius);
-    transition: translate var(--dw-move-reflow);
+    border-radius: var(--dz-radius);
+    transition: translate var(--dz-move-reflow);
   }
-  .dw-sortable-row:not(:last-child) {
-    border-bottom-color: var(--dw-line);
+  .dz-sortable-row:not(:last-child) {
+    border-bottom-color: var(--dz-line);
   }
-  .dw-sortable-row[data-held] {
-    border-color: var(--dw-edge);
-    background: var(--dw-raised);
+  .dz-sortable-row[data-held] {
+    border-color: var(--dz-edge);
+    background: var(--dz-raised);
   }
-  .dw-sortable-row[data-held="pointer"] {
+  .dz-sortable-row[data-held="pointer"] {
     transition: none;
   }
-  .dw-sortable-content {
+  .dz-sortable-content {
     flex: 1;
     min-width: 0;
     padding: 8px 8px 8px 0;
     overflow-wrap: anywhere;
   }
-  .dw-sortable-wire {
+  .dz-sortable-wire {
     position: absolute;
     inset-inline: 0;
     bottom: -7px;
     height: 12px;
   }
-  .dw-sortable-empty {
+  .dz-sortable-empty {
     margin: 0;
     padding: 16px 4px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
 }

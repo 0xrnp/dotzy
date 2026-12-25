@@ -3,7 +3,7 @@ import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fakeCanvases, pass, sizeOf, stop } from '../dot-board/canvas.test.helper'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { DotClock, DotDisplay } from '.'
 import { compose, fitSize, plan, widthOf } from './display'
 import { HEIGHT, hasSign, wrap, write } from './font'
@@ -104,7 +104,7 @@ describe('DotDisplay', () => {
       </h2>,
     )
     expect(screen.getByRole('heading', { name: 'Gate 14' })).toBeTruthy()
-    expect(document.querySelector('.dw-dot-display.mine canvas')).toBeTruthy()
+    expect(document.querySelector('.dz-dot-display.mine canvas')).toBeTruthy()
   })
 
   it('writes its text in dots, and another text after it', async () => {
@@ -147,7 +147,7 @@ describe('DotDisplay', () => {
     const read = reader(40)
     render(<DotDisplay>The next tram leaves in 12 minutes</DotDisplay>)
     await pass(4)
-    const box = document.querySelector('.dw-dot-display-box') ?? document.body
+    const box = document.querySelector('.dz-dot-display-box') ?? document.body
     fireEvent.pointerEnter(box)
     await pass(0.2)
     const held = read()
@@ -206,13 +206,13 @@ describe('DotClock', () => {
     vi.useFakeTimers({ now: Date.UTC(2026, 11, 24, 18, 19, 7) })
     const said = (locale: string, hour12?: boolean) => {
       const { container, unmount } = render(
-        <Dotwork locale={locale}>
+        <Dotzy locale={locale}>
           <DotClock timeZone="Asia/Kolkata" hour12={hour12} />
-        </Dotwork>,
+        </Dotzy>,
       )
       const { textContent, dateTime } = container.querySelector('time') ?? {}
-      const width = container.querySelector<HTMLElement>('.dw-dot-display-panel')?.style
-      const dots = width?.getPropertyValue('--dw-dot-width')
+      const width = container.querySelector<HTMLElement>('.dz-dot-display-panel')?.style
+      const dots = width?.getPropertyValue('--dz-dot-width')
       unmount()
       return { text: textContent?.replaceAll('\u202f', ' '), dateTime, dots }
     }

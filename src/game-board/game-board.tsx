@@ -16,7 +16,7 @@ import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
 import { Icon, type IconName } from '../look/icon'
 import { useLocale } from '../look/locale'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import { Wire } from '../wire'
 import { cellsTo, countOf, type GameCell, type GameScreen, GameStage } from './stage'
@@ -247,7 +247,7 @@ export function GameBoard({
   const [focused, setFocused] = useState(false)
   const [said, setSaid] = useState('')
   const live = useLive()
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const locale = useLocale()
   const [root, width] = useWidth<HTMLDivElement>()
   const gap = width > 0 ? Math.max(2, Math.min(largest, (width - 2) / across)) : largest
@@ -653,7 +653,7 @@ export function GameBoard({
       <button
         key={key}
         type="button"
-        className="dw-game-key"
+        className="dz-game-key"
         data-key={key}
         aria-label={name}
         onKeyDown={keyDown}
@@ -687,20 +687,20 @@ export function GameBoard({
     <div
       {...rest}
       ref={root}
-      className={className ? `dw-game ${className}` : 'dw-game'}
+      className={className ? `dz-game ${className}` : 'dz-game'}
       data-running={running || undefined}
       data-over={over || undefined}
       style={style}
     >
       <div
-        className="dw-game-body"
-        style={{ '--dw-game-width': `${gap * across + 2}px` } as CSSProperties}
+        className="dz-game-body"
+        style={{ '--dz-game-width': `${gap * across + 2}px` } as CSSProperties}
       >
-        <div className="dw-game-line">
+        <div className="dz-game-line">
           {shownScore === null ? null : (
             <span>
               {words.score}{' '}
-              <b key={shownScore} className="dw-game-score">
+              <b key={shownScore} className="dz-game-score">
                 {shownScore}
               </b>
             </span>
@@ -711,7 +711,7 @@ export function GameBoard({
             </span>
           )}
           {info ? <span>{info}</span> : null}
-          <span className="dw-game-state">{state}</span>
+          <span className="dz-game-state">{state}</span>
         </div>
         <div
           ref={field}
@@ -719,7 +719,7 @@ export function GameBoard({
           tabIndex={live ? 0 : undefined}
           aria-label={label}
           aria-describedby={`${id}keys ${id}state`}
-          className="dw-game-field"
+          className="dz-game-field"
           data-open={open || undefined}
           data-draws={onPointer ? '' : undefined}
           style={live ? undefined : { width: gap * across + 2, aspectRatio: `${across} / ${down}` }}
@@ -738,12 +738,12 @@ export function GameBoard({
           }}
           onContextMenu={(event) => event.preventDefault()}
         >
-          <span className="dw-game-dots" aria-hidden="true">
+          <span className="dz-game-dots" aria-hidden="true">
             <canvas ref={canvas} />
           </span>
           {cursor ? (
             <span
-              className="dw-game-cursor"
+              className="dz-game-cursor"
               aria-hidden="true"
               style={{
                 left: `${(cursor.column / across) * 100}%`,
@@ -754,23 +754,23 @@ export function GameBoard({
             />
           ) : null}
         </div>
-        <Wire className="dw-game-wire" signal={signal} color={color} options={WIRE} />
+        <Wire className="dz-game-wire" signal={signal} color={color} options={WIRE} />
         {live ? (
           <>
             {pad === false ? null : (
-              <div className="dw-game-pad" data-always={pad || undefined}>
-                <div className="dw-game-arrows">
+              <div className="dz-game-pad" data-always={pad || undefined}>
+                <div className="dz-game-arrows">
                   {DIRECTIONS.map((key) => padButton(key, words[key], <Icon name={ARROWS[key]} />))}
                 </div>
                 {actionLabel === undefined ? null : padButton('action', actionLabel, actionLabel)}
               </div>
             )}
             {autoStart && motion !== 'lively' && !begun && words.still ? (
-              <p className="dw-game-note">{words.still}</p>
+              <p className="dz-game-note">{words.still}</p>
             ) : null}
-            <div className="dw-game-controls">
+            <div className="dz-game-controls">
               <Button
-                className="dw-game-start"
+                className="dz-game-start"
                 variant={running && !over ? 'quiet' : 'solid'}
                 onKeyDown={keyDown}
                 // Safari takes the keyboard away from the board at a press, which would pause.
@@ -784,18 +784,18 @@ export function GameBoard({
           </>
         ) : null}
         {words.keys ? (
-          <p className="dw-game-hint" data-for="keys" id={`${id}keys`}>
+          <p className="dz-game-hint" data-for="keys" id={`${id}keys`}>
             {words.keys}
           </p>
         ) : null}
         {words.touch ? (
-          <p className="dw-game-hint" data-for="touch">
+          <p className="dz-game-hint" data-for="touch">
             {words.touch}
           </p>
         ) : null}
       </div>
-      <span ref={description} id={`${id}state`} className="dw-hidden" />
-      <span role="status" className="dw-hidden">
+      <span ref={description} id={`${id}state`} className="dz-hidden" />
+      <span role="status" className="dz-hidden">
         {said}
       </span>
     </div>

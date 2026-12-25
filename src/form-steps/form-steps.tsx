@@ -168,7 +168,7 @@ export function FormSteps({
     const { activeElement } = document
     // Whoever is somewhere else on the page stays there.
     if (activeElement && activeElement !== document.body && !form?.contains(activeElement)) return
-    box.current?.querySelector<HTMLElement>(`[${PART}]:not([hidden]) .dw-form-steps-title`)?.focus()
+    box.current?.querySelector<HTMLElement>(`[${PART}]:not([hidden]) .dz-form-steps-title`)?.focus()
   }, [])
   useEffect(() => {
     if (shown.current === id) return
@@ -189,7 +189,7 @@ export function FormSteps({
     state: stateOf(step, i),
     label:
       i < at || (wrong.has(step.id) && i !== at) ? (
-        <button type="button" className="dw-form-steps-go" onClick={() => go(step.id)}>
+        <button type="button" className="dz-form-steps-go" onClick={() => go(step.id)}>
           {step.label}
         </button>
       ) : (
@@ -201,7 +201,7 @@ export function FormSteps({
   return (
     <form
       {...formProps}
-      className={className ? `dw-form dw-form-steps ${className}` : 'dw-form dw-form-steps'}
+      className={className ? `dz-form dz-form-steps ${className}` : 'dz-form dz-form-steps'}
       onClickCapture={(event) => {
         formProps.onClickCapture?.(event)
         const isSubmit = event.target instanceof Element && event.target.closest('[type="submit"]')
@@ -225,42 +225,42 @@ export function FormSteps({
       }}
     >
       <Steps
-        className="dw-form-steps-list"
+        className="dz-form-steps-list"
         label={label}
         items={items}
         stateLabels={{ ...STATES, ...stateLabels }}
       />
       {summary}
-      <div ref={box} className="dw-form-steps-parts">
+      <div ref={box} className="dz-form-steps-parts">
         {steps.map((step, i) => (
           <section
             key={step.id}
             {...{ [PART]: step.id }}
-            className="dw-form-steps-part"
+            className="dz-form-steps-part"
             data-moved={i === at ? moved : undefined}
             // The others stay on the page, with everything in them.
             hidden={i !== at}
           >
-            <Title tabIndex={-1} className="dw-form-steps-title">
-              <span className="dw-hidden">{placeText(i + 1, steps.length)}: </span>
+            <Title tabIndex={-1} className="dz-form-steps-title">
+              <span className="dz-hidden">{placeText(i + 1, steps.length)}: </span>
               {step.title ?? step.label}
             </Title>
             {step.description ? (
-              <p className="dw-form-steps-description">{step.description}</p>
+              <p className="dz-form-steps-description">{step.description}</p>
             ) : null}
             {typeof step.children === 'function' ? step.children(errors) : step.children}
           </section>
         ))}
       </div>
-      <div className="dw-form-end">
+      <div className="dz-form-end">
         {failure}
         {last ? null : (
-          <Button ref={next} type={live ? 'submit' : 'button'} className="dw-form-steps-next">
+          <Button ref={next} type={live ? 'submit' : 'button'} className="dz-form-steps-next">
             {nextLabel}
           </Button>
         )}
         {/* Stays, so that going back does not stop what is being sent. */}
-        <div className="dw-form-steps-send" hidden={!last}>
+        <div className="dz-form-steps-send" hidden={!last}>
           {button}
         </div>
         {at > 0 ? (

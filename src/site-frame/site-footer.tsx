@@ -22,13 +22,13 @@ export function SiteFooter({
   ...rest
 }: SiteFooterProps) {
   return (
-    <footer {...rest} className={className ? `dw-site-footer ${className}` : 'dw-site-footer'}>
-      <div className="dw-site-words">{children}</div>
+    <footer {...rest} className={className ? `dz-site-footer ${className}` : 'dz-site-footer'}>
+      <div className="dz-site-words">{children}</div>
       {links.length > 0 ? (
         <nav aria-label={linksLabel}>
-          <ul className="dw-site-links">
+          <ul className="dz-site-links">
             {links.map(({ href, label }) => (
-              <li key={href}>{renderLink({ href, className: 'dw-site-link', children: label })}</li>
+              <li key={href}>{renderLink({ href, className: 'dz-site-link', children: label })}</li>
             ))}
           </ul>
         </nav>

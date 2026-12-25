@@ -1,5 +1,5 @@
-@layer dotwork {
-  .dw-graph {
+@layer dotzy {
+  .dz-graph {
     position: relative;
     width: 100%;
     margin: 0;
@@ -7,38 +7,38 @@
     direction: ltr;
     scroll-padding-inline: 48px;
     scrollbar-width: thin;
-    scrollbar-color: var(--dw-line) transparent;
+    scrollbar-color: var(--dz-line) transparent;
   }
-  .dw-graph:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-graph:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-graph canvas {
+  .dz-graph canvas {
     position: absolute;
     top: 0;
     left: 0;
     pointer-events: none;
   }
-  .dw-graph > ul {
+  .dz-graph > ul {
     position: relative;
     margin: 0;
     padding: 0;
     list-style: none;
-    transition: height var(--dw-move-reflow);
+    transition: height var(--dz-move-reflow);
   }
   /* Before scripts run the names are a plain list, not a pile in one corner. */
-  .dw-graph > ul:not([data-placed]) {
+  .dz-graph > ul:not([data-placed]) {
     display: flex;
     flex-wrap: wrap;
   }
-  .dw-graph > ul[data-placed] > li {
+  .dz-graph > ul[data-placed] > li {
     position: absolute;
     top: 0;
     left: 0;
     width: max-content;
   }
 
-  .dw-graph-name {
+  .dz-graph-name {
     position: relative;
     display: flex;
     align-items: center;
@@ -47,48 +47,48 @@
     padding: 0 9px;
     border: 0;
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     font-variation-settings: inherit;
     text-align: start;
     text-decoration: none 1px;
     text-underline-offset: 5px;
-    animation: dw-graph-in var(--dw-move-reflow) backwards;
+    animation: dz-graph-in var(--dz-move-reflow) backwards;
     transition:
-      color var(--dw-move-settle),
-      font-weight var(--dw-move-settle);
+      color var(--dz-move-settle),
+      font-weight var(--dz-move-settle);
   }
   /* Names without trouble step back, so the damage stands out. */
-  .dw-graph .dw-graph-name[data-disabled],
-  .dw-graph:has([data-signal="failed"], [data-signal="down"], [data-signal="strained"])
-    .dw-graph-name {
-    color: var(--dw-quiet);
+  .dz-graph .dz-graph-name[data-disabled],
+  .dz-graph:has([data-signal="failed"], [data-signal="down"], [data-signal="strained"])
+    .dz-graph-name {
+    color: var(--dz-quiet);
   }
-  .dw-graph button.dw-graph-name {
+  .dz-graph button.dz-graph-name {
     cursor: pointer;
   }
-  .dw-graph button.dw-graph-name:hover:not([data-disabled]) {
-    color: var(--dw-ink);
+  .dz-graph button.dz-graph-name:hover:not([data-disabled]) {
+    color: var(--dz-ink);
     text-decoration-line: underline;
   }
-  .dw-graph button.dw-graph-name[data-disabled] {
+  .dz-graph button.dz-graph-name[data-disabled] {
     cursor: not-allowed;
   }
   /* Makes the target 44px high without making the block or the focus ring that high. */
-  .dw-graph-name::after {
+  .dz-graph-name::after {
     position: absolute;
     inset: -7px 0;
     content: "";
   }
-  .dw-graph .dw-graph-name:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-graph .dz-graph-name:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-graph .dw-graph-name[aria-current] {
+  .dz-graph .dz-graph-name[aria-current] {
     text-decoration: underline 2px;
   }
 
-  .dw-graph-label {
+  .dz-graph-label {
     position: relative;
     max-width: 28ch;
     overflow: hidden;
@@ -99,75 +99,75 @@
     white-space: nowrap;
   }
   /* Holds the width of the heaviest weight, so a failure never moves a name. */
-  .dw-graph-label::after {
+  .dz-graph-label::after {
     display: block;
     height: 0;
     content: attr(data-label);
-    font-weight: calc(var(--dw-weight-strong) + 200);
+    font-weight: calc(var(--dz-weight-strong) + 200);
     visibility: hidden;
   }
-  .dw-graph-note {
+  .dz-graph-note {
     position: absolute;
     top: 24px;
     left: 9px;
     max-width: calc(100% + 34px);
     overflow: hidden;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 13px;
     font-weight: 500;
     line-height: 1.25;
     text-overflow: ellipsis;
     white-space: nowrap;
-    animation: dw-graph-note var(--dw-move-settle) backwards;
+    animation: dz-graph-note var(--dz-move-settle) backwards;
   }
 
-  .dw-graph [data-signal="strained"] > .dw-graph-name {
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+  .dz-graph [data-signal="strained"] > .dz-graph-name {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-graph [data-signal="strained"] .dw-graph-note {
-    color: var(--dw-strain);
+  .dz-graph [data-signal="strained"] .dz-graph-note {
+    color: var(--dz-strain);
   }
-  .dw-graph [data-signal="down"] > .dw-graph-name {
-    color: var(--dw-ink);
-    font-weight: calc(var(--dw-weight-strong) + 100);
+  .dz-graph [data-signal="down"] > .dz-graph-name {
+    color: var(--dz-ink);
+    font-weight: calc(var(--dz-weight-strong) + 100);
   }
-  .dw-graph [data-signal="down"] .dw-graph-note {
-    color: var(--dw-hot);
+  .dz-graph [data-signal="down"] .dz-graph-note {
+    color: var(--dz-hot);
   }
-  .dw-graph-name::before {
+  .dz-graph-name::before {
     position: absolute;
     inset: 0;
-    border-radius: min(var(--dw-radius), 6px);
-    background: var(--dw-hot);
+    border-radius: min(var(--dz-radius), 6px);
+    background: var(--dz-hot);
     content: "";
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform var(--dw-move-settle);
+    transition: transform var(--dz-move-settle);
   }
-  .dw-graph [data-signal="failed"] > .dw-graph-name,
-  .dw-graph [data-signal="failed"] > button.dw-graph-name:hover:not([data-disabled]) {
-    color: var(--dw-ground);
-    font-weight: calc(var(--dw-weight-strong) + 200);
+  .dz-graph [data-signal="failed"] > .dz-graph-name,
+  .dz-graph [data-signal="failed"] > button.dz-graph-name:hover:not([data-disabled]) {
+    color: var(--dz-ground);
+    font-weight: calc(var(--dz-weight-strong) + 200);
   }
-  .dw-graph [data-signal="failed"] > .dw-graph-name::before {
+  .dz-graph [data-signal="failed"] > .dz-graph-name::before {
     transform: none;
   }
-  .dw-graph [data-signal="failed"] .dw-graph-note {
+  .dz-graph [data-signal="failed"] .dz-graph-note {
     top: 32px;
-    color: var(--dw-hot);
+    color: var(--dz-hot);
   }
   /* Below the focus ring. */
-  .dw-graph [data-signal] > .dw-graph-name:focus-visible .dw-graph-note {
+  .dz-graph [data-signal] > .dz-graph-name:focus-visible .dz-graph-note {
     top: 35px;
   }
 
-  @keyframes dw-graph-in {
+  @keyframes dz-graph-in {
     from {
       opacity: 0;
     }
   }
-  @keyframes dw-graph-note {
+  @keyframes dz-graph-note {
     from {
       opacity: 0;
       transform: translateY(-4px);

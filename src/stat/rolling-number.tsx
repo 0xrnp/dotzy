@@ -35,8 +35,8 @@ export function RollingNumber({ value, format, locale, className, ...rest }: Rol
     flush()
     places += 1
     parts.unshift(
-      <span key={`digit ${places}`} className="dw-roll-place">
-        <span className="dw-roll-strip" style={{ '--dw-digit': digit } as CSSProperties}>
+      <span key={`digit ${places}`} className="dz-roll-place">
+        <span className="dz-roll-strip" style={{ '--dz-digit': digit } as CSSProperties}>
           {digits.map((each) => (
             <span key={each}>{each}</span>
           ))}
@@ -47,9 +47,9 @@ export function RollingNumber({ value, format, locale, className, ...rest }: Rol
   flush()
 
   return (
-    <span {...rest} className={className ? `dw-roll ${className}` : 'dw-roll'}>
-      <span className="dw-hidden">{text}</span>
-      <span className="dw-roll-shown" aria-hidden="true">
+    <span {...rest} className={className ? `dz-roll ${className}` : 'dz-roll'}>
+      <span className="dz-hidden">{text}</span>
+      <span className="dz-roll-shown" aria-hidden="true">
         {parts}
       </span>
     </span>

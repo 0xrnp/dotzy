@@ -1,63 +1,63 @@
-@layer dotwork {
-  .dw-before-after {
+@layer dotzy {
+  .dz-before-after {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 24px;
     width: 100%;
     min-width: 0;
   }
-  .dw-before-after-side,
-  .dw-before-after-slider {
+  .dz-before-after-side,
+  .dz-before-after-slider {
     grid-area: 1 / 1 / 2 / 3;
     min-width: 0;
   }
-  .dw-before-after-first {
-    clip-path: inset(0 calc(100% - var(--dw-before-after-at)) 0 0);
+  .dz-before-after-first {
+    clip-path: inset(0 calc(100% - var(--dz-before-after-at)) 0 0);
   }
-  .dw-before-after-second {
-    clip-path: inset(0 0 0 var(--dw-before-after-at));
+  .dz-before-after-second {
+    clip-path: inset(0 0 0 var(--dz-before-after-at));
   }
-  .dw-before-after-side > :is(img, svg, video) {
+  .dz-before-after-side > :is(img, svg, video) {
     display: block;
     width: 100%;
     height: auto;
   }
-  .dw-before-after-name {
+  .dz-before-after-name {
     padding-top: 6px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     overflow-wrap: anywhere;
   }
-  .dw-before-after-second + .dw-before-after-name {
+  .dz-before-after-second + .dz-before-after-name {
     text-align: right;
   }
   /* The picture does not turn around in a script that does, so its names must not either. */
-  .dw-before-after:dir(rtl) > .dw-before-after-name {
+  .dz-before-after:dir(rtl) > .dz-before-after-name {
     grid-area: 2 / 2;
     text-align: left;
   }
-  .dw-before-after:dir(rtl) > .dw-before-after-second + .dw-before-after-name {
+  .dz-before-after:dir(rtl) > .dz-before-after-second + .dz-before-after-name {
     grid-area: 2 / 1;
     text-align: right;
   }
-  .dw-before-after-slider {
+  .dz-before-after-slider {
     position: relative;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
     /* The edge is easier to hold than it looks, and must not stand out at both ends. */
     overflow: clip;
   }
-  .dw-before-after-control {
+  .dz-before-after-control {
     position: absolute;
     inset: 0 -1px;
   }
-  .dw-before-after-slider,
-  .dw-before-after-control {
+  .dz-before-after-slider,
+  .dz-before-after-control {
     /* Left is always `before`. */
     direction: ltr;
     pointer-events: none;
   }
-  .dw-before-after-edge {
+  .dz-before-after-edge {
     width: 44px;
     height: 100%;
     outline: none;
@@ -68,32 +68,32 @@
     container-type: size;
   }
   /* The wire needs a ground of its own, because a picture can have any colour. */
-  .dw-before-after-edge::before {
+  .dz-before-after-edge::before {
     content: "";
     position: absolute;
     inset: 0 17px;
-    background: var(--dw-ground);
+    background: var(--dz-ground);
   }
-  .dw-before-after-edge::after {
+  .dz-before-after-edge::after {
     content: "";
     position: absolute;
     inset: 0;
     width: 4px;
     height: 32px;
     margin: auto;
-    outline: 5px solid var(--dw-ground);
-    background: var(--dw-faint);
-    transition: background-color var(--dw-move-snap);
+    outline: 5px solid var(--dz-ground);
+    background: var(--dz-faint);
+    transition: background-color var(--dz-move-snap);
   }
-  .dw-before-after-edge:is(:hover, [data-dragging])::after,
-  .dw-before-after-edge:has(:focus-visible)::after {
-    background: var(--dw-accent);
+  .dz-before-after-edge:is(:hover, [data-dragging])::after,
+  .dz-before-after-edge:has(:focus-visible)::after {
+    background: var(--dz-accent);
   }
-  .dw-before-after-edge:has(:focus-visible)::before {
-    outline: 2px solid var(--dw-accent);
+  .dz-before-after-edge:has(:focus-visible)::before {
+    outline: 2px solid var(--dz-accent);
   }
   /* A wire is drawn left to right, so this one is turned. */
-  .dw-before-after-wire.dw-wire {
+  .dz-before-after-wire.dz-wire {
     position: absolute;
     top: 0;
     left: 27px;
@@ -104,34 +104,34 @@
   }
   /* Nothing can be dragged, so both show, one under the other. */
   @media (scripting: none) {
-    .dw-before-after {
+    .dz-before-after {
       display: block;
     }
-    .dw-before-after-side {
+    .dz-before-after-side {
       clip-path: none;
     }
-    .dw-before-after > .dw-before-after-side + .dw-before-after-name {
+    .dz-before-after > .dz-before-after-side + .dz-before-after-name {
       display: block;
       margin-bottom: 16px;
       text-align: start;
     }
-    .dw-before-after-slider {
+    .dz-before-after-slider {
       display: none;
     }
   }
   @media print {
-    .dw-before-after {
+    .dz-before-after {
       display: block;
     }
-    .dw-before-after-side {
+    .dz-before-after-side {
       clip-path: none;
     }
-    .dw-before-after > .dw-before-after-side + .dw-before-after-name {
+    .dz-before-after > .dz-before-after-side + .dz-before-after-name {
       display: block;
       margin-bottom: 16px;
       text-align: start;
     }
-    .dw-before-after-slider {
+    .dz-before-after-slider {
       display: none;
     }
   }

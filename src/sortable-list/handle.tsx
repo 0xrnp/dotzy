@@ -38,7 +38,7 @@ export function Handle({
       <button
         type="button"
         data-sort-handle
-        className="dw-grip"
+        className="dz-grip"
         aria-label={label}
         aria-describedby={helpId}
         aria-pressed={held !== null}
@@ -52,10 +52,10 @@ export function Handle({
           sorting.toggle(name)
         }}
       >
-        <span className="dw-grip-dots" />
+        <span className="dz-grip-dots" />
       </button>
       {held?.by === 'keys' ? (
-        <span className="dw-grip-steps">
+        <span className="dz-grip-steps">
           {steps.map(({ label: step, icon, by }) => (
             <button
               key={icon}

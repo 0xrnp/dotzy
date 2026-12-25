@@ -1,21 +1,21 @@
-@layer dotwork {
-  .dw-source-list li::marker {
+@layer dotzy {
+  .dz-source-list li::marker {
     content: "[" counter(list-item) "]  ";
   }
-  .dw-source-note {
+  .dz-source-note {
     display: block;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
-  .dw-source-list cite a {
+  .dz-source-list cite a {
     color: inherit;
     text-underline-offset: 3px;
   }
-  .dw-source-preview {
+  .dz-source-preview {
     margin: 0 0 4px;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-source-preview-by {
+  .dz-source-preview-by {
     margin: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
 }

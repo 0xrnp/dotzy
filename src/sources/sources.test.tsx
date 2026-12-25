@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { SourceMark, Sources } from '.'
 import { linkTo, siteOf, webLink } from './address'
 
@@ -29,15 +29,15 @@ describe('Sources', () => {
 
   it('shows the source to someone who comes with the keyboard', async () => {
     render(
-      <Dotwork>
+      <Dotzy>
         <Sources sources={[{ id: 'a', title: 'A guide', excerpt: 'Slowly, at the root.' }]}>
           <SourceMark id="a" />
         </Sources>
-      </Dotwork>,
+      </Dotzy>,
     )
     await userEvent.tab()
     await waitFor(() =>
-      expect(document.querySelector('[data-dw-portal]')?.textContent).toBe(
+      expect(document.querySelector('[data-dz-portal]')?.textContent).toBe(
         'A guideSlowly, at the root.',
       ),
     )
@@ -124,7 +124,7 @@ describe('Sources', () => {
   it('always says where a link really goes, beside what the source says', async () => {
     const source = { title: 'B', url: 'https://nature.example@www.evil.example/x' }
     render(
-      <Dotwork>
+      <Dotzy>
         <Sources
           sources={[
             { ...source, id: 'a', site: 'nature.example' },
@@ -134,16 +134,16 @@ describe('Sources', () => {
         >
           <SourceMark id="a" />
         </Sources>
-      </Dotwork>,
+      </Dotzy>,
     )
     expect(
       screen
         .getAllByRole('listitem')
-        .map((item) => item.querySelector('.dw-sources-about')?.textContent),
+        .map((item) => item.querySelector('.dz-sources-about')?.textContent),
     ).toEqual(['B evil.example, nature.example', 'B evil.example', 'C A book'])
     await userEvent.tab()
     await waitFor(() =>
-      expect(document.querySelector('[data-dw-portal]')?.textContent).toBe(
+      expect(document.querySelector('[data-dz-portal]')?.textContent).toBe(
         'Bevil.example, nature.example',
       ),
     )

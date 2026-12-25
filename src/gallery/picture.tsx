@@ -17,7 +17,7 @@ export function Picture({ alt, ...rest }: ComponentPropsWithoutRef<'img'> & { al
         onLoad={() => setWaiting(false)}
         onError={() => setWaiting(false)}
       />
-      {waiting ? <Skeleton className="dw-gallery-wait" height="100%" /> : null}
+      {waiting ? <Skeleton className="dz-gallery-wait" height="100%" /> : null}
     </>
   )
 }

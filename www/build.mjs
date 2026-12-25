@@ -41,10 +41,10 @@ function partsOf(path) {
   if (path === '/') return ['home.tsx']
   if (path === '/404') return ['src/not-found/index.ts']
   if (!slug) return ['overview.tsx']
-  if (kind === 'guides') return ['guide-page.tsx', `dotwork/guide/${slug}`]
+  if (kind === 'guides') return ['guide-page.tsx', `dotzy/guide/${slug}`]
   const { folder } = components.find((page) => page.slug === slug)
-  const demo = slug === 'dotwork' ? 'provider.demo.tsx' : `/${folder}/${folder}.demo.tsx`
-  return ['component-page.tsx', demo, `dotwork/component/${slug}`]
+  const demo = slug === 'dotzy' ? 'provider.demo.tsx' : `/${folder}/${folder}.demo.tsx`
+  return ['component-page.tsx', demo, `dotzy/component/${slug}`]
 }
 
 const already = needs('index.html')

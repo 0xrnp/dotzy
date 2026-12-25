@@ -1,125 +1,125 @@
-@layer dotwork {
-  /* Without --dw-font-prose it is the wire font without its mono axis. */
-  .dw-prose {
+@layer dotzy {
+  /* Without --dz-font-prose it is the wire font without its mono axis. */
+  .dz-prose {
     max-width: 68ch;
     min-width: 0;
-    font-family: var(--dw-font-prose, var(--dw-font));
-    font-variation-settings: var(--dw-font-prose-settings, "MONO" 0, "CASL" 0.2, "CRSV" 0.5);
+    font-family: var(--dz-font-prose, var(--dz-font));
+    font-variation-settings: var(--dz-font-prose-settings, "MONO" 0, "CASL" 0.2, "CRSV" 0.5);
     line-height: 1.65;
     overflow-wrap: break-word;
   }
-  .dw-prose > :first-child {
+  .dz-prose > :first-child {
     margin-top: 0;
   }
-  .dw-prose > :last-child {
+  .dz-prose > :last-child {
     margin-bottom: 0;
   }
-  .dw-prose :where(p, ul, ol, blockquote, pre, table, figure) {
+  .dz-prose :where(p, ul, ol, blockquote, pre, table, figure) {
     margin: 0 0 1em;
   }
-  .dw-prose :where(h1, h2, h3, h4, h5, h6) {
+  .dz-prose :where(h1, h2, h3, h4, h5, h6) {
     margin: 1.6em 0 0.5em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     line-height: 1.25;
   }
-  .dw-prose :where(h1) {
+  .dz-prose :where(h1) {
     font-size: 1.75em;
   }
-  .dw-prose :where(h2) {
+  .dz-prose :where(h2) {
     font-size: 1.375em;
   }
-  .dw-prose :where(h3) {
+  .dz-prose :where(h3) {
     font-size: 1.125em;
   }
-  .dw-prose :where(h4, h5, h6) {
+  .dz-prose :where(h4, h5, h6) {
     font-size: 1em;
   }
-  .dw-prose :where(ul, ol) {
+  .dz-prose :where(ul, ol) {
     padding-inline-start: 1.5em;
   }
-  .dw-prose :where(li) {
+  .dz-prose :where(li) {
     margin: 0.25em 0;
   }
-  .dw-prose :where(li > ul, li > ol) {
+  .dz-prose :where(li > ul, li > ol) {
     margin: 0;
   }
-  .dw-prose :where(blockquote) {
+  .dz-prose :where(blockquote) {
     padding-inline-start: 1em;
-    border-inline-start: 2px solid var(--dw-line);
-    color: var(--dw-quiet);
+    border-inline-start: 2px solid var(--dz-line);
+    color: var(--dz-quiet);
   }
-  .dw-prose :where(blockquote > :last-child) {
+  .dz-prose :where(blockquote > :last-child) {
     margin-bottom: 0;
   }
-  .dw-prose :where(code, pre, kbd, samp) {
-    font-family: var(--dw-font-code, var(--dw-font));
+  .dz-prose :where(code, pre, kbd, samp) {
+    font-family: var(--dz-font-code, var(--dz-font));
     font-variation-settings:
       "MONO" 1,
       "CASL" 0,
       "CRSV" 0;
     font-size: 0.9em;
   }
-  .dw-prose :where(:not(pre) > code) {
+  .dz-prose :where(:not(pre) > code) {
     padding: 0 4px;
-    border-radius: min(var(--dw-radius), 4px);
-    background: var(--dw-raised);
+    border-radius: min(var(--dz-radius), 4px);
+    background: var(--dz-raised);
     overflow-wrap: anywhere;
   }
-  .dw-prose :where(pre) {
+  .dz-prose :where(pre) {
     overflow-x: auto;
-    padding: 12px var(--dw-pad);
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
+    padding: 12px var(--dz-pad);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
     line-height: 1.5;
   }
-  .dw-prose :where(pre code) {
+  .dz-prose :where(pre code) {
     font-size: 1em;
   }
   /* A wide table scrolls by itself, because Markdown gives nothing to wrap it in. */
-  .dw-prose :where(table) {
+  .dz-prose :where(table) {
     display: block;
     width: max-content;
     max-width: 100%;
     overflow-x: auto;
     border-collapse: collapse;
   }
-  .dw-prose :where(th, td) {
-    padding: 6px var(--dw-pad) 6px 4px;
-    border-bottom: 1px solid var(--dw-line);
+  .dz-prose :where(th, td) {
+    padding: 6px var(--dz-pad) 6px 4px;
+    border-bottom: 1px solid var(--dz-line);
     text-align: start;
     vertical-align: top;
   }
-  .dw-prose :where(th) {
-    color: var(--dw-quiet);
-    font-weight: var(--dw-weight-strong);
+  .dz-prose :where(th) {
+    color: var(--dz-quiet);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-prose :where(a) {
+  .dz-prose :where(a) {
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .dw-prose :where(a:hover) {
+  .dz-prose :where(a:hover) {
     text-decoration-thickness: 2px;
   }
-  .dw-prose :where(a, pre, table):focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-prose :where(a, pre, table):focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-prose :where(img, video, svg) {
+  .dz-prose :where(img, video, svg) {
     max-width: 100%;
     height: auto;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
   }
-  .dw-prose :where(figure) {
+  .dz-prose :where(figure) {
     margin-inline: 0;
   }
-  .dw-prose :where(figcaption) {
-    color: var(--dw-quiet);
+  .dz-prose :where(figcaption) {
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-prose :where(hr) {
+  .dz-prose :where(hr) {
     margin: 2em 0;
     border: 0;
-    border-top: 1px solid var(--dw-line);
+    border-top: 1px solid var(--dz-line);
   }
 }

@@ -89,7 +89,7 @@ function Row<Item>({ item, index, id, count, top, found, render }: RowProps<Item
   const content = useMemo(() => render(item, index), [render, item, index])
   return (
     <li
-      className="dw-virtual-row"
+      className="dz-virtual-row"
       data-key={id}
       data-first={index === 0 || undefined}
       data-found={found || undefined}
@@ -164,7 +164,7 @@ export function VirtualList<Item>({
   }, [wanted])
 
   return (
-    <div {...rest} className={className ? `dw-virtual ${className}` : 'dw-virtual'}>
+    <div {...rest} className={className ? `dz-virtual ${className}` : 'dz-virtual'}>
       {searchBy ? (
         <FindBar
           query={query}
@@ -183,7 +183,7 @@ export function VirtualList<Item>({
       ) : null}
       <ScrollArea
         label={label}
-        className="dw-virtual-area"
+        className="dz-virtual-area"
         style={{ maxHeight: height }}
         onKeyDown={virtual.onKeyDown}
       >
@@ -191,7 +191,7 @@ export function VirtualList<Item>({
           ref={(element) => {
             list.current = element
           }}
-          className="dw-virtual-list"
+          className="dz-virtual-list"
           data-placed={live || undefined}
           data-dividers={dividers || undefined}
           style={live ? { height: rows.total } : undefined}
@@ -211,7 +211,7 @@ export function VirtualList<Item>({
             />
           ))}
         </ul>
-        {items.length === 0 ? <p className="dw-virtual-empty">{emptyText}</p> : null}
+        {items.length === 0 ? <p className="dz-virtual-empty">{emptyText}</p> : null}
       </ScrollArea>
       <JumpButton
         shown={away}

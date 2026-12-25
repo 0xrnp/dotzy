@@ -72,33 +72,33 @@ interface DaysProps extends DayLimits, DayWords {
 
 /** The names of `DatePicker`, so that both have one look. */
 const CLASSES = {
-  root: 'dw-date-calendar dw-days',
-  months: 'dw-days-months',
-  month: 'dw-date-month dw-days-month',
-  month_caption: 'dw-date-caption dw-days-caption',
-  caption_label: 'dw-date-title',
-  button_previous: 'dw-date-previous dw-days-turn',
-  button_next: 'dw-date-next dw-days-turn',
-  month_grid: 'dw-date-grid',
-  weekdays: 'dw-date-weekdays',
-  weekday: 'dw-date-weekday',
-  weeks: 'dw-date-weeks',
-  week: 'dw-date-week',
-  day: 'dw-date-day dw-days-day',
-  day_button: 'dw-date-button',
-  today: 'dw-date-today',
-  selected: 'dw-date-selected',
-  disabled: 'dw-date-disabled',
-  hidden: 'dw-date-hidden',
-  outside: 'dw-date-outside',
-  focused: 'dw-date-focused',
+  root: 'dz-date-calendar dz-days',
+  months: 'dz-days-months',
+  month: 'dz-date-month dz-days-month',
+  month_caption: 'dz-date-caption dz-days-caption',
+  caption_label: 'dz-date-title',
+  button_previous: 'dz-date-previous dz-days-turn',
+  button_next: 'dz-date-next dz-days-turn',
+  month_grid: 'dz-date-grid',
+  weekdays: 'dz-date-weekdays',
+  weekday: 'dz-date-weekday',
+  weeks: 'dz-date-weeks',
+  week: 'dz-date-week',
+  day: 'dz-date-day dz-days-day',
+  day_button: 'dz-date-button',
+  today: 'dz-date-today',
+  selected: 'dz-date-selected',
+  disabled: 'dz-date-disabled',
+  hidden: 'dz-date-hidden',
+  outside: 'dz-date-outside',
+  focused: 'dz-date-focused',
 }
 const RANGE_CLASSES = {
   ...CLASSES,
-  selected: 'dw-days-chosen',
-  range_start: 'dw-date-selected dw-days-end',
-  range_middle: 'dw-days-between',
-  range_end: 'dw-date-selected dw-days-end',
+  selected: 'dz-days-chosen',
+  range_start: 'dz-date-selected dz-days-end',
+  range_middle: 'dz-days-between',
+  range_end: 'dz-date-selected dz-days-end',
 }
 
 /** Each once, however often it is given. */
@@ -106,14 +106,14 @@ export const distinct = (marks: readonly DayMark[]) => [
   ...new Map(marks.map((mark) => [`${mark.label} ${mark.color}`, mark])).values(),
 ]
 
-const POINTED = { pointed: 'dw-days-pointed' }
+const POINTED = { pointed: 'dz-days-pointed' }
 
 const Marks = createContext<ReadonlyMap<string, readonly DayMark[]>>(new Map())
 /** More would touch each other. The words have all of them. */
 const MOST = 4
 
 export const MarkDot = ({ color = 'accent' }: { color?: Tone | undefined }) => (
-  <i className="dw-days-mark" style={{ color: cssColor(color) }} />
+  <i className="dz-days-mark" style={{ color: cssColor(color) }} />
 )
 
 function DayButton({ day, modifiers, children, onKeyDown, ...rest }: DayButtonProps) {
@@ -135,7 +135,7 @@ function DayButton({ day, modifiers, children, onKeyDown, ...rest }: DayButtonPr
     >
       {children}
       {marks.length > 0 ? (
-        <span className="dw-days-marks" aria-hidden="true">
+        <span className="dz-days-marks" aria-hidden="true">
           {marks.slice(0, MOST).map(({ label, color }) => (
             <MarkDot key={`${label} ${color}`} color={color} />
           ))}
@@ -217,7 +217,7 @@ export function Days({
     return all
   }, [marks])
 
-  if (!month) return <div className="dw-days dw-days-wait" />
+  if (!month) return <div className="dz-days dz-days-wait" />
 
   const blocked: Matcher[] = disabled ? [true] : []
   if (first) blocked.push({ before: first })

@@ -131,15 +131,15 @@ export function Contents({
     <nav
       {...rest}
       aria-label={label}
-      className={className ? `dw-toc ${className}` : 'dw-toc'}
+      className={className ? `dz-toc ${className}` : 'dz-toc'}
       data-live={live || undefined}
       data-open={open || undefined}
     >
-      <p className="dw-toc-label">{label}</p>
+      <p className="dz-toc-label">{label}</p>
       {live ? (
         <button
           type="button"
-          className="dw-toc-toggle"
+          className="dz-toc-toggle"
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => setOpen(!open)}
@@ -148,7 +148,7 @@ export function Contents({
           <Icon name={open ? 'minus' : 'plus'} />
         </button>
       ) : null}
-      <div id={listId} className="dw-toc-body">
+      <div id={listId} className="dz-toc-body">
         <ol>
           {headings.map((heading) => (
             <li key={heading.id} data-depth={heading.level - top}>

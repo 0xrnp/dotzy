@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { Menubar, type MenubarMenu } from '.'
 
 const item = (name: string) => screen.getByRole('menuitem', { name })
@@ -9,9 +9,9 @@ const focused = (name: string) => waitFor(() => expect(item(name)).toBe(document
 
 function setup(menus: MenubarMenu[]) {
   render(
-    <Dotwork>
+    <Dotzy>
       <Menubar menus={menus} />
-    </Dotwork>,
+    </Dotzy>,
   )
 }
 

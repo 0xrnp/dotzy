@@ -104,22 +104,22 @@ export function SortableList<Item>({
     { label: words.down, icon: 'down', by: [1, 0] },
   ]
   return (
-    <div {...rest} className={className ? `dw-sortable ${className}` : 'dw-sortable'}>
+    <div {...rest} className={className ? `dz-sortable ${className}` : 'dz-sortable'}>
       <div
         ref={sorting.root}
-        className="dw-sortable-area"
+        className="dz-sortable-area"
         data-sort-root
         data-sorting={sorting.held?.by}
       >
-        <div ref={sorting.slot} className="dw-sort-slot" aria-hidden="true" />
-        <ul className="dw-sortable-list" aria-label={label} data-sort-list={LIST}>
+        <div ref={sorting.slot} className="dz-sort-slot" aria-hidden="true" />
+        <ul className="dz-sortable-list" aria-label={label} data-sort-list={LIST}>
           {items.map((item, i) => {
             const name = names[i] ?? ''
             const held = sorting.held?.key === name
             return (
               <li
                 key={name}
-                className="dw-sortable-row"
+                className="dz-sortable-row"
                 data-sort-row={name}
                 data-held={held ? sorting.held?.by : undefined}
                 onPointerDown={(event) => sorting.press(event, name)}
@@ -132,18 +132,18 @@ export function SortableList<Item>({
                   disabled={disabled}
                   steps={steps}
                 />
-                <div className="dw-sortable-content">{renderItem(item, i)}</div>
-                {held ? <Wire className="dw-sortable-wire" signal="lit" options={WIRE} /> : null}
+                <div className="dz-sortable-content">{renderItem(item, i)}</div>
+                {held ? <Wire className="dz-sortable-wire" signal="lit" options={WIRE} /> : null}
               </li>
             )
           })}
         </ul>
       </div>
-      {items.length === 0 ? <p className="dw-sortable-empty">{emptyText}</p> : null}
+      {items.length === 0 ? <p className="dz-sortable-empty">{emptyText}</p> : null}
       <span id={help} hidden>
         {words.help}
       </span>
-      <span className="dw-hidden" aria-live="assertive">
+      <span className="dz-hidden" aria-live="assertive">
         {sorting.news}
       </span>
     </div>

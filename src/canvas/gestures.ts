@@ -30,18 +30,18 @@ const STRIDE = 80
 const TYPES = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])'
 
 /** Controls and other things that lie over the canvas have their own keys and presses. */
-const isOver = (target: Element) => target.closest('[data-dw-over]') !== null
+const isOver = (target: Element) => target.closest('[data-dz-over]') !== null
 
 function stopAt(target: Element | null): Stop | null {
-  const id = target?.closest<HTMLElement>('[data-dw-node]')?.dataset.dwNode
+  const id = target?.closest<HTMLElement>('[data-dz-node]')?.dataset.dzNode
   if (id !== undefined) return nodeStop(id)
-  const group = target?.closest<HTMLElement>('[data-dw-group]')?.dataset.dwGroup
+  const group = target?.closest<HTMLElement>('[data-dz-group]')?.dataset.dzGroup
   return group === undefined ? null : groupStop(group)
 }
 
 /** The part of a stop that takes the focus. */
 const gripOf = (element: HTMLElement) =>
-  element.querySelector<HTMLElement>(':scope > [data-dw-grip]') ?? element
+  element.querySelector<HTMLElement>(':scope > [data-dz-grip]') ?? element
 
 /** Turns pointers, wheels and keys on the canvas into movement. */
 export function listen(root: HTMLElement, stage: Stage, handlers: GestureHandlers): () => void {
@@ -133,7 +133,7 @@ export function listen(root: HTMLElement, stage: Stage, handlers: GestureHandler
       }
       const stop = stopAt(target)
       const inner = target.closest('a, button, input, select, textarea')
-      const isGrip = inner?.matches('[data-dw-grip], [data-dw-group]') ?? true
+      const isGrip = inner?.matches('[data-dz-grip], [data-dz-group]') ?? true
       const pans = button === 1 || (button === 0 && (space || !stop))
       if (pans) event.preventDefault()
       if (pans && button === 0) root.focus({ preventScroll: true })
@@ -216,20 +216,20 @@ export function listen(root: HTMLElement, stage: Stage, handlers: GestureHandler
     'click',
     ({ target, shiftKey, ctrlKey, metaKey }) => {
       if (!(target instanceof Element) || isOver(target)) return
-      const group = target.closest<HTMLElement>('[data-dw-group]')?.dataset.dwGroup
+      const group = target.closest<HTMLElement>('[data-dz-group]')?.dataset.dzGroup
       if (group !== undefined) {
         handlers.toggle(group)
         return
       }
-      const node = target.closest<HTMLElement>('[data-dw-node]')
+      const node = target.closest<HTMLElement>('[data-dz-node]')
       if (!node) {
         stage.calm()
         handlers.clear()
         return
       }
       const inner = target.closest('a, button, input, select, textarea, label')
-      if (inner && node.contains(inner) && !inner.matches('[data-dw-grip]')) return
-      handlers.press(node.dataset.dwNode ?? '', shiftKey || ctrlKey || metaKey)
+      if (inner && node.contains(inner) && !inner.matches('[data-dz-grip]')) return
+      handlers.press(node.dataset.dzNode ?? '', shiftKey || ctrlKey || metaKey)
     },
     options,
   )

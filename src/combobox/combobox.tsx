@@ -3,7 +3,7 @@ import { Field } from '@base-ui/react/field'
 import { type ReactNode, useRef, useState } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
 import { Icon } from '../look/icon'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import './combobox.css'
 
@@ -91,7 +91,7 @@ export function Combobox(props: ComboboxProps) {
     requiredLabel,
     multiple = false,
   } = props
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const [picked, setPicked, ref] = useHeld<Picked>(
     props.value,
     props.defaultValue ?? (props.multiple ? [] : null),
@@ -134,7 +134,7 @@ export function Combobox(props: ComboboxProps) {
 
   const input = (
     <Base.Input
-      className="dw-combobox-input"
+      className="dz-combobox-input"
       placeholder={chosen.length > 0 && multiple ? '' : placeholder}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
@@ -144,7 +144,7 @@ export function Combobox(props: ComboboxProps) {
   return (
     <Field.Root
       ref={ref}
-      className={className ? `dw-combobox ${className}` : 'dw-combobox'}
+      className={className ? `dz-combobox ${className}` : 'dz-combobox'}
       name={name}
       disabled={disabled}
       invalid={Boolean(message)}
@@ -176,16 +176,16 @@ export function Combobox(props: ComboboxProps) {
         required={required}
       >
         <Head required={required} requiredLabel={requiredLabel}>
-          <Field.Label className="dw-field-label">{label}</Field.Label>
+          <Field.Label className="dz-field-label">{label}</Field.Label>
         </Head>
-        <Base.InputGroup className="dw-combobox-group">
+        <Base.InputGroup className="dz-combobox-group">
           {multiple ? (
-            <Base.Chips className="dw-combobox-chips">
+            <Base.Chips className="dz-combobox-chips">
               {chosen.map((value) => (
-                <Base.Chip key={value} className="dw-combobox-chip" aria-label={labelOf(value)}>
-                  <span className="dw-combobox-chip-text">{labelOf(value)}</span>
+                <Base.Chip key={value} className="dz-combobox-chip" aria-label={labelOf(value)}>
+                  <span className="dz-combobox-chip-text">{labelOf(value)}</span>
                   <Base.ChipRemove
-                    className="dw-combobox-button"
+                    className="dz-combobox-button"
                     aria-label={removeLabel(labelOf(value))}
                   >
                     <Icon name="close" />
@@ -198,40 +198,40 @@ export function Combobox(props: ComboboxProps) {
             input
           )}
           {!multiple && chosen.length > 0 && !disabled ? (
-            <Base.Clear className="dw-combobox-button" aria-label={clearLabel}>
+            <Base.Clear className="dz-combobox-button" aria-label={clearLabel}>
               <Icon name="close" />
             </Base.Clear>
           ) : null}
-          <Base.Trigger className="dw-combobox-button" aria-label={openLabel}>
+          <Base.Trigger className="dz-combobox-button" aria-label={openLabel}>
             <Icon name="down" />
           </Base.Trigger>
         </Base.InputGroup>
         <Wire
-          className="dw-combobox-wire"
+          className="dz-combobox-wire"
           signal={message ? 'strained' : loading ? 'busy' : open || focused ? 'lit' : 'idle'}
           value={message && (open || focused) ? 1 : undefined}
           options={WIRE}
         />
         <Base.Portal container={portal}>
           {/* Offset past the wire, which says that options are loading. */}
-          <Base.Positioner className="dw-combobox-positioner" sideOffset={16} collisionPadding={8}>
-            <Base.Popup className="dw-combobox-popup" aria-busy={loading || undefined}>
+          <Base.Positioner className="dz-combobox-positioner" sideOffset={16} collisionPadding={8}>
+            <Base.Popup className="dz-combobox-popup" aria-busy={loading || undefined}>
               <Base.Status>
-                {loading ? <div className="dw-combobox-note">{loadingText}</div> : null}
+                {loading ? <div className="dz-combobox-note">{loadingText}</div> : null}
               </Base.Status>
               <Base.Empty>
-                {loading ? null : <div className="dw-combobox-note">{emptyText}</div>}
+                {loading ? null : <div className="dz-combobox-note">{emptyText}</div>}
               </Base.Empty>
-              <Base.List className="dw-combobox-list">
+              <Base.List className="dz-combobox-list">
                 {(value: string) => (
                   <Base.Item
                     key={value}
                     value={value}
                     disabled={byValue.get(value)?.disabled ?? false}
-                    className="dw-combobox-item"
+                    className="dz-combobox-item"
                   >
                     <span>{value === fresh ? addLabel(value) : labelOf(value)}</span>
-                    <Base.ItemIndicator className="dw-combobox-mark">
+                    <Base.ItemIndicator className="dz-combobox-mark">
                       <Icon name="check" />
                     </Base.ItemIndicator>
                   </Base.Item>

@@ -11,7 +11,7 @@ import {
 } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
 import { Icon } from '../look/icon'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Tooltip } from '../tooltip'
 import { Wire } from '../wire'
 import { type SidebarHandle, useNarrow } from './handle'
@@ -101,7 +101,7 @@ function Panel({ items, current, renderLink, collapsed, onFollow }: PanelProps) 
   const link = (item: SidebarItem, top: boolean, within = false) => {
     const element = renderLink({
       href: item.href,
-      className: 'dw-sidebar-link',
+      className: 'dz-sidebar-link',
       'aria-current': item.href === current ? 'page' : within ? 'true' : undefined,
       onClick: (event: MouseEvent) => {
         if (!(event.metaKey || event.ctrlKey || event.shiftKey)) onFollow?.()
@@ -109,15 +109,15 @@ function Panel({ items, current, renderLink, collapsed, onFollow }: PanelProps) 
       children: (
         <>
           {item.icon || collapsed || (icons && top) ? (
-            <span className="dw-sidebar-icon" aria-hidden="true">
+            <span className="dz-sidebar-icon" aria-hidden="true">
               {item.icon ?? (collapsed ? item.label.slice(0, 1) : null)}
             </span>
           ) : null}
-          <span className={collapsed ? 'dw-hidden' : 'dw-sidebar-label'}>{item.label}</span>
+          <span className={collapsed ? 'dz-hidden' : 'dz-sidebar-label'}>{item.label}</span>
           {item.badge !== undefined && item.badge !== null ? (
             <>
-              <span className="dw-hidden">, </span>
-              <span className="dw-sidebar-badge">{item.badge}</span>
+              <span className="dz-hidden">, </span>
+              <span className="dz-sidebar-badge">{item.badge}</span>
             </>
           ) : null}
         </>
@@ -133,13 +133,13 @@ function Panel({ items, current, renderLink, collapsed, onFollow }: PanelProps) 
   }
 
   return (
-    <div className="dw-sidebar-list" ref={list}>
-      <span className="dw-sidebar-rail" aria-hidden="true">
+    <div className="dz-sidebar-list" ref={list}>
+      <span className="dz-sidebar-rail" aria-hidden="true">
         <Wire signal="idle" options={RAIL} />
       </span>
       {mark ? (
         <span
-          className="dw-sidebar-rail dw-sidebar-mark"
+          className="dz-sidebar-rail dz-sidebar-mark"
           aria-hidden="true"
           style={{ translate: `0 ${mark.top}px`, height: mark.height }}
         >
@@ -147,9 +147,9 @@ function Panel({ items, current, renderLink, collapsed, onFollow }: PanelProps) 
         </span>
       ) : null}
       {items.map((group) => (
-        <div key={group.label ?? group.items[0]?.href} className="dw-sidebar-group">
+        <div key={group.label ?? group.items[0]?.href} className="dz-sidebar-group">
           {group.label ? (
-            <span className={collapsed ? 'dw-hidden' : 'dw-sidebar-heading'}>{group.label}</span>
+            <span className={collapsed ? 'dz-hidden' : 'dz-sidebar-heading'}>{group.label}</span>
           ) : null}
           <ul aria-label={group.label}>
             {group.items.map((item) => (
@@ -160,7 +160,7 @@ function Panel({ items, current, renderLink, collapsed, onFollow }: PanelProps) 
                   collapsed && item.children?.some((child) => child.href === current),
                 )}
                 {item.children && !collapsed ? (
-                  <ul className="dw-sidebar-children" data-icons={icons || undefined}>
+                  <ul className="dz-sidebar-children" data-icons={icons || undefined}>
                     {item.children.map((child) => (
                       <li key={child.href}>{link(child, false)}</li>
                     ))}
@@ -193,7 +193,7 @@ export function Sidebar({
   className,
   ...rest
 }: SidebarProps) {
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const narrow = useNarrow(handle?.query)
   const [kept, setKept] = useState(defaultCollapsed)
   const small = collapsed ?? kept
@@ -203,16 +203,16 @@ export function Sidebar({
     return (
       <Base.Root handle={handle.dialog} open={open} onOpenChange={onOpenChange}>
         <Base.Portal container={portal}>
-          <Base.Backdrop className="dw-sidebar-backdrop" />
-          <Base.Popup className="dw-sidebar-drawer">
-            <Base.Title className="dw-hidden">{label}</Base.Title>
-            <Base.Close className="dw-sidebar-button dw-sidebar-close" aria-label={closeLabel}>
+          <Base.Backdrop className="dz-sidebar-backdrop" />
+          <Base.Popup className="dz-sidebar-drawer">
+            <Base.Title className="dz-hidden">{label}</Base.Title>
+            <Base.Close className="dz-sidebar-button dz-sidebar-close" aria-label={closeLabel}>
               <Icon name="close" />
             </Base.Close>
             <nav
               {...rest}
               aria-label={label}
-              className={className ? `dw-sidebar ${className}` : 'dw-sidebar'}
+              className={className ? `dz-sidebar ${className}` : 'dz-sidebar'}
             >
               {header}
               <Panel {...panel} collapsed={false} onFollow={() => handle.dialog.close()} />
@@ -229,13 +229,13 @@ export function Sidebar({
       {...rest}
       aria-label={label}
       data-collapsed={small || undefined}
-      className={className ? `dw-sidebar ${className}` : 'dw-sidebar'}
+      className={className ? `dz-sidebar ${className}` : 'dz-sidebar'}
     >
       {header && !small ? header : null}
       <Panel {...panel} collapsed={small} />
       <button
         type="button"
-        className="dw-sidebar-button"
+        className="dz-sidebar-button"
         aria-label={toggle}
         aria-expanded={!small}
         onClick={() => {

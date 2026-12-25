@@ -1,104 +1,104 @@
-@layer dotwork {
-  .dw-toc {
+@layer dotzy {
+  .dz-toc {
     min-width: 0;
     font-size: 0.875em;
     line-height: 1.4;
   }
-  .dw-toc-label {
+  .dz-toc-label {
     margin: 0 0 8px;
-    color: var(--dw-quiet);
-    font-weight: var(--dw-weight-strong);
+    color: var(--dz-quiet);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-toc[data-live] .dw-toc-label {
+  .dz-toc[data-live] .dz-toc-label {
     display: block;
   }
-  .dw-toc-toggle {
+  .dz-toc-toggle {
     display: none;
     box-sizing: border-box;
     width: 100%;
-    min-height: var(--dw-control);
-    padding: 0 var(--dw-pad);
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
+    min-height: var(--dz-control);
+    padding: 0 var(--dz-pad);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     text-align: start;
     cursor: pointer;
     align-items: center;
     justify-content: space-between;
   }
-  .dw-toc-body ol {
+  .dz-toc-body ol {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .dw-toc-body li[data-depth="1"] {
+  .dz-toc-body li[data-depth="1"] {
     padding-inline-start: 14px;
   }
-  .dw-toc-body li[data-depth="2"],
-  .dw-toc-body li[data-depth="3"] {
+  .dz-toc-body li[data-depth="2"],
+  .dz-toc-body li[data-depth="3"] {
     padding-inline-start: 28px;
   }
-  .dw-toc-body a {
+  .dz-toc-body a {
     display: block;
     min-height: 24px;
     padding-block: 4px;
     padding-inline-start: 14px;
-    border-inline-start: 2px dotted var(--dw-edge);
-    color: var(--dw-quiet);
+    border-inline-start: 2px dotted var(--dz-edge);
+    color: var(--dz-quiet);
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-  .dw-toc-body a:hover {
-    color: var(--dw-ink);
+  .dz-toc-body a:hover {
+    color: var(--dz-ink);
     text-decoration: underline;
   }
-  .dw-toc-body a[aria-current] {
-    border-inline-start: 4px dotted var(--dw-accent);
+  .dz-toc-body a[aria-current] {
+    border-inline-start: 4px dotted var(--dz-accent);
     padding-inline-start: 12px;
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-toc :is(a, button):focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-toc :is(a, button):focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
 
   /* Narrow screens get a disclosure. Without scripts the list simply shows. */
   @media screen and (max-width: 760px) {
-    .dw-toc[data-live] .dw-toc-label {
+    .dz-toc[data-live] .dz-toc-label {
       display: none;
     }
-    .dw-toc[data-live] .dw-toc-toggle {
+    .dz-toc[data-live] .dz-toc-toggle {
       display: flex;
     }
-    .dw-toc[data-live] .dw-toc-body {
+    .dz-toc[data-live] .dz-toc-body {
       display: none;
       margin-top: 8px;
     }
-    .dw-toc[data-live][data-open] .dw-toc-body {
+    .dz-toc[data-live][data-open] .dz-toc-body {
       display: block;
     }
   }
   /* The same inside an article that is narrow on a wide screen. */
-  @container dw-article (width < 70rem) {
-    .dw-toc[data-live] .dw-toc-label {
+  @container dz-article (width < 70rem) {
+    .dz-toc[data-live] .dz-toc-label {
       display: none;
     }
-    .dw-toc[data-live] .dw-toc-toggle {
+    .dz-toc[data-live] .dz-toc-toggle {
       display: flex;
     }
-    .dw-toc[data-live] .dw-toc-body {
+    .dz-toc[data-live] .dz-toc-body {
       display: none;
       margin-top: 8px;
     }
-    .dw-toc[data-live][data-open] .dw-toc-body {
+    .dz-toc[data-live][data-open] .dz-toc-body {
       display: block;
     }
   }
   @media print {
-    .dw-toc {
+    .dz-toc {
       display: none;
     }
   }

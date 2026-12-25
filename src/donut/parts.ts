@@ -61,7 +61,7 @@ export function readParts(
     .map(({ part, key, value }, look) => ({ key, label: part.label, value, look, part }))
   if (only) {
     shown.push({
-      key: 'dw-other',
+      key: 'dz-other',
       label: small.length === 1 ? only.part.label : otherLabel(small.length),
       value: small.reduce((sum, { value }) => sum + value, 0),
       look: OTHER,
@@ -85,8 +85,8 @@ const COLORS: readonly (Tone | undefined)[] = [
   'series3',
   'series4',
   'series5',
-  'var(--dw-keyword)',
-  'var(--dw-quiet)',
+  'var(--dz-keyword)',
+  'var(--dz-quiet)',
 ]
 
 export function colorOf({ part, look }: Slice): Tone | undefined {

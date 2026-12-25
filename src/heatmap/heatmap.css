@@ -1,58 +1,58 @@
-@layer dotwork {
-  .dw-heatmap {
-    --dw-heatmap-place: 28px;
+@layer dotzy {
+  .dz-heatmap {
+    --dz-heatmap-place: 28px;
     width: 100%;
     min-width: 0;
     margin: 0;
   }
-  .dw-heatmap > figcaption {
-    color: var(--dw-quiet);
+  .dz-heatmap > figcaption {
+    color: var(--dz-quiet);
   }
-  .dw-heatmap-busy {
+  .dz-heatmap-busy {
     height: 12px;
   }
-  .dw-heatmap-busy > .dw-wire {
+  .dz-heatmap-busy > .dz-wire {
     height: 100%;
   }
-  .dw-heatmap-box {
+  .dz-heatmap-box {
     direction: ltr;
     width: 100%;
     overflow: auto hidden;
-    scroll-padding-left: var(--dw-heatmap-side);
+    scroll-padding-left: var(--dz-heatmap-side);
     scrollbar-width: thin;
-    scrollbar-color: var(--dw-line) transparent;
+    scrollbar-color: var(--dz-line) transparent;
   }
-  .dw-heatmap-grid {
+  .dz-heatmap-grid {
     position: relative;
-    min-width: calc(var(--dw-heatmap-side) + var(--dw-heatmap-least));
+    min-width: calc(var(--dz-heatmap-side) + var(--dz-heatmap-least));
   }
-  .dw-heatmap table {
+  .dz-heatmap table {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
     font-size: 0.8125em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-heatmap :is(th, td) {
+  .dz-heatmap :is(th, td) {
     padding: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-weight: 400;
-    transition: color var(--dw-move-snap);
+    transition: color var(--dz-move-snap);
   }
-  .dw-heatmap tr > :first-child {
+  .dz-heatmap tr > :first-child {
     position: sticky;
     left: 0;
     z-index: 1;
-    width: var(--dw-heatmap-side);
-    background: var(--dw-ground);
+    width: var(--dz-heatmap-side);
+    background: var(--dz-ground);
     text-align: start;
     white-space: nowrap;
   }
-  .dw-heatmap th[data-picked] {
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+  .dz-heatmap th[data-picked] {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-heatmap th[scope="col"] {
+  .dz-heatmap th[scope="col"] {
     position: relative;
     height: 26px;
     vertical-align: bottom;
@@ -60,13 +60,13 @@
     white-space: nowrap;
   }
   /* A name may be wider than its column. The names beside it are then left out. */
-  .dw-heatmap-name {
+  .dz-heatmap-name {
     position: absolute;
     bottom: 6px;
     left: 50%;
     translate: -50% 0;
   }
-  [data-upright] > .dw-heatmap-name {
+  [data-upright] > .dz-heatmap-name {
     position: static;
     display: inline-block;
     max-height: 140px;
@@ -78,34 +78,34 @@
     text-overflow: ellipsis;
     writing-mode: vertical-rl;
   }
-  .dw-heatmap tbody td {
+  .dz-heatmap tbody td {
     position: relative;
-    height: var(--dw-heatmap-place);
+    height: var(--dz-heatmap-place);
     cursor: crosshair;
   }
   /* More is larger as well as brighter, so colour is never the only thing to go by. */
-  .dw-heatmap-mark {
+  .dz-heatmap-mark {
     display: block;
     width: 22px;
     height: 22px;
     margin: auto;
-    scale: max(0.16, var(--dw-heatmap-share));
-    border-radius: min(var(--dw-radius), 2px);
+    scale: max(0.16, var(--dz-heatmap-share));
+    border-radius: min(var(--dz-radius), 2px);
     background: color-mix(
       in srgb,
-      var(--dw-heatmap-tone, var(--dw-accent)) calc(55% + 45% * var(--dw-heatmap-share)),
-      var(--dw-ground)
+      var(--dz-heatmap-tone, var(--dz-accent)) calc(55% + 45% * var(--dz-heatmap-share)),
+      var(--dz-ground)
     );
     transition:
-      scale var(--dw-move-reflow),
-      background-color var(--dw-move-reflow);
+      scale var(--dz-move-reflow),
+      background-color var(--dz-move-reflow);
   }
   /* Nothing is still a value. A missing one has no dot at all. */
-  .dw-heatmap-mark[data-none] {
+  .dz-heatmap-mark[data-none] {
     scale: 0.09;
-    background: var(--dw-quiet);
+    background: var(--dz-quiet);
   }
-  .dw-heatmap tbody td::after {
+  .dz-heatmap tbody td::after {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -113,21 +113,21 @@
     height: 28px;
     box-sizing: border-box;
     translate: -50% -50%;
-    border: 2px solid var(--dw-ink);
-    border-radius: min(var(--dw-radius), 4px);
+    border: 2px solid var(--dz-ink);
+    border-radius: min(var(--dz-radius), 4px);
     opacity: 0;
     scale: 0.4;
     transition:
-      scale var(--dw-move-pop),
-      opacity var(--dw-move-snap);
+      scale var(--dz-move-pop),
+      opacity var(--dz-move-snap);
     content: "";
     pointer-events: none;
   }
-  .dw-heatmap tbody td[data-picked]::after {
+  .dz-heatmap tbody td[data-picked]::after {
     opacity: 1;
     scale: 1;
   }
-  .dw-heatmap-input {
+  .dz-heatmap-input {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -137,70 +137,70 @@
     background: none;
     pointer-events: none;
   }
-  .dw-heatmap-input:focus-visible {
+  .dz-heatmap-input:focus-visible {
     outline: none;
   }
-  .dw-heatmap-box:has(> .dw-heatmap-grid > .dw-heatmap-input:focus-visible) {
-    outline: 2px solid var(--dw-accent);
+  .dz-heatmap-box:has(> .dz-heatmap-grid > .dz-heatmap-input:focus-visible) {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 6px;
   }
-  .dw-heatmap-input::-webkit-slider-thumb {
+  .dz-heatmap-input::-webkit-slider-thumb {
     appearance: none;
     width: 0;
     height: 0;
   }
-  .dw-heatmap-input::-moz-range-thumb {
+  .dz-heatmap-input::-moz-range-thumb {
     width: 0;
     height: 0;
     border: 0;
   }
-  .dw-heatmap-foot {
+  .dz-heatmap-foot {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 24px;
     align-items: center;
     justify-content: space-between;
     margin-top: 10px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-heatmap-foot > :first-child {
+  .dz-heatmap-foot > :first-child {
     min-height: 1.5em;
     overflow-wrap: anywhere;
   }
-  .dw-heatmap-scale {
+  .dz-heatmap-scale {
     display: flex;
     gap: 2px;
     align-items: center;
   }
-  .dw-heatmap-scale > :last-child {
+  .dz-heatmap-scale > :last-child {
     margin-right: 8px;
   }
-  .dw-heatmap-scale > span {
+  .dz-heatmap-scale > span {
     display: grid;
     align-content: center;
     width: 26px;
     height: 26px;
   }
-  .dw-heatmap-empty {
+  .dz-heatmap-empty {
     display: grid;
     justify-items: center;
     padding: 48px 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     text-align: center;
   }
-  .dw-heatmap-empty > .dw-wire {
+  .dz-heatmap-empty > .dz-wire {
     width: min(260px, 100%);
     height: 44px;
   }
   @media print {
-    .dw-heatmap-mark {
+    .dz-heatmap-mark {
       print-color-adjust: exact;
     }
   }
   @media (forced-colors: active) {
-    .dw-heatmap-mark {
+    .dz-heatmap-mark {
       forced-color-adjust: none;
     }
   }

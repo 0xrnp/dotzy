@@ -1,8 +1,8 @@
-@layer dotwork {
-  .dw-run {
+@layer dotzy {
+  .dz-run {
     /* Kept here so that the approval, which swaps the two, can still read them. */
-    --dw-run-ink: var(--dw-ink);
-    --dw-run-ground: var(--dw-ground);
+    --dz-run-ink: var(--dz-ink);
+    --dz-run-ground: var(--dz-ground);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -10,7 +10,7 @@
     min-width: 0;
     max-height: 100%;
   }
-  .dw-run-head {
+  .dz-run-head {
     display: flex;
     flex-wrap: wrap;
     gap: 2px 20px;
@@ -18,46 +18,46 @@
     align-items: center;
     padding-bottom: 6px;
   }
-  .dw-run-label {
-    font-weight: var(--dw-weight-strong);
+  .dz-run-label {
+    font-weight: var(--dz-weight-strong);
     overflow-wrap: anywhere;
   }
-  .dw-run-summary {
+  .dz-run-summary {
     display: flex;
     flex-wrap: wrap;
     gap: 0 16px;
     align-items: center;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-run[data-state="approval"] .dw-status {
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+  .dz-run[data-state="approval"] .dz-status {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-run[data-state="failed"] .dw-status {
-    color: var(--dw-hot);
+  .dz-run[data-state="failed"] .dz-status {
+    color: var(--dz-hot);
   }
-  .dw-run-scroll {
+  .dz-run-scroll {
     flex: 0 1 auto;
     min-height: 0;
   }
   /* The room below is where the wire of the running step hangs. */
-  .dw-run-content {
+  .dz-run-content {
     padding: 0 12px 36px 0;
   }
-  .dw-run-list {
+  .dz-run-list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .dw-run-start {
+  .dz-run-start {
     position: relative;
     height: 18px;
   }
 
   /* From the node of a row to the node of the next, whatever is open in between. */
-  .dw-run-rail {
+  .dz-run-rail {
     position: absolute;
     top: 18px;
     left: 0;
@@ -66,77 +66,77 @@
     container-type: size;
     pointer-events: none;
   }
-  .dw-run-start > .dw-run-rail {
+  .dz-run-start > .dz-run-rail {
     top: 0;
     height: 36px;
   }
   /* A wire is drawn left to right, so each one is turned about the middle of its left end. */
-  .dw-run-rail > .dw-run-wire {
+  .dz-run-rail > .dz-run-wire {
     position: absolute;
     height: 20px;
     margin-top: -10px;
     transform-origin: 0 50%;
   }
-  .dw-run-node {
+  .dz-run-node {
     position: absolute;
     box-sizing: border-box;
     width: 10px;
     height: 10px;
     margin: -5px 0 0 -5px;
-    border: 2px solid var(--dw-ink);
-    border-radius: var(--dw-radius);
-    background: var(--dw-done, var(--dw-accent));
+    border: 2px solid var(--dz-ink);
+    border-radius: var(--dz-radius);
+    background: var(--dz-done, var(--dz-accent));
   }
-  .dw-run-row[data-state="waiting"] > .dw-run-node {
-    border-color: var(--dw-faint);
+  .dz-run-row[data-state="waiting"] > .dz-run-node {
+    border-color: var(--dz-faint);
     background: none;
   }
-  .dw-run-row[data-state="running"] > .dw-run-node {
+  .dz-run-row[data-state="running"] > .dz-run-node {
     background: none;
   }
-  .dw-run-row[data-state="failed"] > .dw-run-node {
-    border-color: var(--dw-hot);
-    background: var(--dw-hot);
+  .dz-run-row[data-state="failed"] > .dz-run-node {
+    border-color: var(--dz-hot);
+    background: var(--dz-hot);
   }
-  .dw-run-row[data-state="stopped"] > .dw-run-node {
+  .dz-run-row[data-state="stopped"] > .dz-run-node {
     border-style: dotted;
     background: none;
   }
-  .dw-run-row[data-kind="think"] > .dw-run-node {
+  .dz-run-row[data-kind="think"] > .dz-run-node {
     scale: 0.7;
   }
   /* A ring around a node: there is more in it. */
-  .dw-run-row[data-kind="fold"] > .dw-run-node {
+  .dz-run-row[data-kind="fold"] > .dz-run-node {
     width: 6px;
     height: 6px;
     margin: -3px 0 0 -3px;
-    outline: 2px solid var(--dw-accent);
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
 
-  .dw-run-row {
+  .dz-run-row {
     position: relative;
     min-height: 36px;
-    padding-left: calc(18px * (var(--dw-run-lanes) + var(--dw-run-indent)) + 8px);
+    padding-left: calc(18px * (var(--dz-run-lanes) + var(--dz-run-indent)) + 8px);
   }
-  .dw-run-line {
+  .dz-run-line {
     display: flex;
     gap: 12px;
     align-items: baseline;
     line-height: 24px;
   }
-  .dw-run-words,
-  .dw-run-toggle {
+  .dz-run-words,
+  .dz-run-toggle {
     min-width: 0;
     padding: 6px 0;
     overflow-wrap: anywhere;
   }
-  .dw-run-toggle {
+  .dz-run-toggle {
     display: flex;
     gap: 10px;
     align-items: baseline;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
     color: inherit;
     font: inherit;
@@ -145,20 +145,20 @@
     text-align: start;
     cursor: pointer;
   }
-  .dw-run-toggle:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-run-toggle:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
   /* A plus that loses its upright when the step is open. */
-  .dw-run-mark {
+  .dz-run-mark {
     position: relative;
     flex: none;
     width: 9px;
     height: 9px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
-  .dw-run-mark::before,
-  .dw-run-mark::after {
+  .dz-run-mark::before,
+  .dz-run-mark::after {
     content: "";
     position: absolute;
     top: 4px;
@@ -166,59 +166,59 @@
     width: 9px;
     height: 1.5px;
     background: currentColor;
-    transition: rotate var(--dw-move-settle);
+    transition: rotate var(--dz-move-settle);
   }
-  .dw-run-mark::after {
+  .dz-run-mark::after {
     rotate: 90deg;
   }
-  [aria-expanded="true"] > .dw-run-mark::after {
+  [aria-expanded="true"] > .dz-run-mark::after {
     rotate: 0deg;
   }
-  .dw-run-row[data-now] .dw-run-title,
-  .dw-run-row[data-kind="agent"] .dw-run-title,
-  .dw-run-row[data-kind="message"] .dw-run-title {
-    font-weight: var(--dw-weight-strong);
+  .dz-run-row[data-now] .dz-run-title,
+  .dz-run-row[data-kind="agent"] .dz-run-title,
+  .dz-run-row[data-kind="message"] .dz-run-title {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-run-row[data-kind="think"] .dw-run-title,
-  .dw-run-row[data-kind="fold"] .dw-run-toggle,
-  .dw-run-row[data-state="waiting"] .dw-run-title {
-    color: var(--dw-quiet);
+  .dz-run-row[data-kind="think"] .dz-run-title,
+  .dz-run-row[data-kind="fold"] .dz-run-toggle,
+  .dz-run-row[data-state="waiting"] .dz-run-title {
+    color: var(--dz-quiet);
   }
-  .dw-run-word {
+  .dz-run-word {
     margin-left: 1ch;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-run-row[data-kind="fold"] .dw-run-word {
+  .dz-run-row[data-kind="fold"] .dz-run-word {
     margin-left: 0;
     font-size: 1em;
   }
-  .dw-run-row[data-state="failed"] .dw-run-word,
-  .dw-run-row[data-kind="fold"] .dw-run-word {
-    color: var(--dw-hot);
+  .dz-run-row[data-state="failed"] .dz-run-word,
+  .dz-run-row[data-kind="fold"] .dz-run-word {
+    color: var(--dz-hot);
   }
-  .dw-run-toggle:hover .dw-run-title,
-  .dw-run-row[data-kind="fold"] .dw-run-toggle:hover {
+  .dz-run-toggle:hover .dz-run-title,
+  .dz-run-row[data-kind="fold"] .dz-run-toggle:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  .dw-run-leader {
+  .dz-run-leader {
     flex: 1;
     min-width: 0;
-    border-bottom: 1px dotted var(--dw-line);
+    border-bottom: 1px dotted var(--dz-line);
   }
-  .dw-run-time {
+  .dz-run-time {
     flex: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-run-row[data-now] .dw-run-time {
-    color: var(--dw-ink);
+  .dz-run-row[data-now] .dz-run-time {
+    color: var(--dz-ink);
   }
-  .dw-run-detail {
+  .dz-run-detail {
     padding-bottom: 12px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     line-height: 1.55;
     white-space: pre-wrap;
@@ -226,60 +226,60 @@
   }
 
   /* The two colours change places, so nothing else on the page looks like it. */
-  .dw-run-ask {
-    --dw-ink: var(--dw-run-ground);
-    --dw-ground: var(--dw-run-ink);
-    --dw-accent: var(--dw-run-ground);
-    --dw-live: var(--dw-run-ground);
-    --dw-busy: var(--dw-run-ground);
-    --dw-done: var(--dw-run-ground);
+  .dz-run-ask {
+    --dz-ink: var(--dz-run-ground);
+    --dz-ground: var(--dz-run-ink);
+    --dz-accent: var(--dz-run-ground);
+    --dz-live: var(--dz-run-ground);
+    --dz-busy: var(--dz-run-ground);
+    --dz-done: var(--dz-run-ground);
     display: flex;
     flex-direction: column;
     gap: 4px;
     margin: 6px 0 12px;
-    padding: 14px var(--dw-pad) 6px;
-    border-radius: var(--dw-radius);
-    background: var(--dw-ground);
-    color: var(--dw-ink);
+    padding: 14px var(--dz-pad) 6px;
+    border-radius: var(--dz-radius);
+    background: var(--dz-ground);
+    color: var(--dz-ink);
     overflow-wrap: anywhere;
   }
-  .dw-run-ask-label {
+  .dz-run-ask-label {
     font-size: 0.875em;
   }
-  .dw-run-ask > strong {
+  .dz-run-ask > strong {
     font-size: 1.125em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-run-ask .dw-run-detail {
+  .dz-run-ask .dz-run-detail {
     padding: 0;
     color: inherit;
   }
-  .dw-run-ask-buttons {
+  .dz-run-ask-buttons {
     display: flex;
     flex-wrap: wrap;
     gap: 0 24px;
     align-items: center;
     margin-top: 10px;
   }
-  .dw-run-ask .dw-button[data-disabled]:not([aria-busy]) {
+  .dz-run-ask .dz-button[data-disabled]:not([aria-busy]) {
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     opacity: 0.7;
   }
-  .dw-run-empty {
+  .dz-run-empty {
     margin: 0;
     padding: 12px 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
 
   /* Only the step that has just begun comes in, so opening a long fold costs nothing. */
-  .dw-run-row[data-now] > :not(.dw-run-rail) {
+  .dz-run-row[data-now] > :not(.dz-run-rail) {
     transition:
-      opacity var(--dw-move-settle),
-      translate var(--dw-move-settle);
+      opacity var(--dz-move-settle),
+      translate var(--dz-move-settle);
   }
   @starting-style {
-    .dw-run-row[data-now] > :not(.dw-run-rail) {
+    .dz-run-row[data-now] > :not(.dz-run-rail) {
       opacity: 0;
       translate: 0 6px;
     }

@@ -43,7 +43,7 @@ const routes = [
   { value: 'curve', label: 'curve' },
 ] as const
 
-const chosen = { background: 'var(--dw-accent)', color: 'var(--dw-ground)' }
+const chosen = { background: 'var(--dz-accent)', color: 'var(--dz-ground)' }
 
 function CanvasDemo() {
   const canvas = useRef<CanvasHandle>(null)
@@ -63,7 +63,7 @@ function CanvasDemo() {
               {label}
             </strong>
             <br />
-            <small style={{ color: 'var(--dw-quiet)' }}>{does}</small>
+            <small style={{ color: 'var(--dz-quiet)' }}>{does}</small>
           </div>
         )}
         style={{ height: 420 }}

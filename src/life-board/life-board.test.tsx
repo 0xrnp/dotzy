@@ -16,7 +16,7 @@ const patterns = [
 const board = () => screen.getByRole('application', { name: 'Game of life' })
 const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
 const key = (name: string) => fireEvent.keyDown(board(), { key: name })
-const line = (container: HTMLElement) => container.querySelector('.dw-game-line')?.textContent
+const line = (container: HTMLElement) => container.querySelector('.dz-game-line')?.textContent
 const said = () => screen.getAllByRole('status').map((one) => one.textContent)
 
 const show = (props: Partial<Parameters<typeof LifeBoard>[0]> = {}) =>
@@ -229,7 +229,7 @@ describe('LifeBoard', () => {
 
   it('explains the rules in a player, which is made only once that is opened', () => {
     const { container } = show()
-    expect(container.querySelector('.dw-player')).toBeNull()
+    expect(container.querySelector('.dz-player')).toBeNull()
     press('How it works')
     expect(screen.getByRole('group', { name: 'Rules of life' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Step forward' })).toBeTruthy()
@@ -242,7 +242,7 @@ describe('LifeBoard', () => {
 
   it('renders on a server, without buttons that do nothing', () => {
     const html = renderToString(<LifeBoard className="mine" explain={false} />)
-    expect(html).toContain('dw-life mine')
+    expect(html).toContain('dz-life mine')
     expect(html).toContain('Game of life')
     expect(html).not.toContain('<button')
   })

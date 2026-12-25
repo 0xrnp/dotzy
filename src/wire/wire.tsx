@@ -2,7 +2,7 @@ import { type ComponentPropsWithoutRef, useEffect, useRef } from 'react'
 import { Board } from '../engine/board'
 import type { Signal } from '../engine/signal'
 import { Wire as EngineWire, type Tone, type WireOptions } from '../engine/wire'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import './wire.css'
 
 export interface WireProps extends Omit<ComponentPropsWithoutRef<'span'>, 'children'> {
@@ -34,7 +34,7 @@ export function Wire({
 }: WireProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const held = useRef<{ wire: EngineWire; board: Board } | null>(null)
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const optionsKey = JSON.stringify(options ?? {})
   const latest = useRef({ motion, signal, value, color })
   latest.current = { motion, signal, value, color }
@@ -75,7 +75,7 @@ export function Wire({
       {...rest}
       aria-hidden="true"
       data-signal={signal}
-      className={className ? `dw-wire ${className}` : 'dw-wire'}
+      className={className ? `dz-wire ${className}` : 'dz-wire'}
     >
       <canvas ref={canvas} />
     </span>

@@ -25,12 +25,12 @@ const mix = (a: string, b: string, share: number) =>
         .padStart(2, '0')
     })
     .join('')}`
-const added = /var\(--dw-good\) (\d+)%/.exec(readFileSync('src/code-block/code-block.css', 'utf8'))
+const added = /var\(--dz-good\) (\d+)%/.exec(readFileSync('src/code-block/code-block.css', 'utf8'))
 const code = ['ink', 'quiet', 'keyword', 'string', 'function', 'number', 'type', 'comment']
 
 function colors(theme: string, side: 'light' | 'dark') {
-  const block = css.split(`[data-dw-theme="${theme}"]) {`)[1]?.split('}')[0] ?? ''
-  const found = [...block.matchAll(/--dw-(\w+): light-dark\((#\w{6}), (#\w{6})\)/g)]
+  const block = css.split(`[data-dz-theme="${theme}"]) {`)[1]?.split('}')[0] ?? ''
+  const found = [...block.matchAll(/--dz-(\w+): light-dark\((#\w{6}), (#\w{6})\)/g)]
   return new Map(
     found.map(([, key = '', light = '', dark = '']) => [key, side === 'light' ? light : dark]),
   )
@@ -85,7 +85,7 @@ describe('themes', () => {
     const color = (key: string) => palette.get(key) ?? ''
     const quiet = share(
       'src/one-time-code/one-time-code.css',
-      /solid color-mix\(in srgb, var\(--dw-quiet\) (\d+)%/,
+      /solid color-mix\(in srgb, var\(--dz-quiet\) (\d+)%/,
     )
     const edge = mix(color('quiet'), color('ground'), quiet)
     for (const behind of ['ground', 'raised']) {
@@ -98,7 +98,7 @@ describe('themes', () => {
 
   it('writes no placeholder in the colour of what is disabled', () => {
     const faint = globSync('src/*/*.css').filter((file) =>
-      /::placeholder[^{}]*\{[^}]*--dw-faint/.test(readFileSync(file, 'utf8')),
+      /::placeholder[^{}]*\{[^}]*--dz-faint/.test(readFileSync(file, 'utf8')),
     )
     expect(faint).toEqual([])
   })
@@ -108,7 +108,7 @@ describe('themes', () => {
     const painted = readFileSync('src/engine/palette.ts', 'utf8')
       .split('const VARIABLES')[1]
       ?.split('}')[0]
-    const names = [...(painted ?? '').matchAll(/'(--dw-\w+)'/g)].map((found) => found[1])
+    const names = [...(painted ?? '').matchAll(/'(--dz-\w+)'/g)].map((found) => found[1])
     expect(names.length).toBeGreaterThan(5)
     for (const name of names) expect(forced, name).toContain(`${name}: `)
   })

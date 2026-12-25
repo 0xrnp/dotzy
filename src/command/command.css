@@ -1,11 +1,11 @@
-@layer dotwork {
-  .dw-command-backdrop {
+@layer dotzy {
+  .dz-command-backdrop {
     position: fixed;
     inset: 0;
     z-index: 40;
-    background: color-mix(in srgb, var(--dw-ground) 72%, transparent);
+    background: color-mix(in srgb, var(--dz-ground) 72%, transparent);
   }
-  .dw-command {
+  .dz-command {
     position: fixed;
     top: 12vh;
     left: 50%;
@@ -15,24 +15,24 @@
     width: min(560px, calc(100vw - 24px));
     max-height: min(520px, 76vh);
     translate: -50% 0;
-    border: 1px solid var(--dw-edge);
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
-    color: var(--dw-ink);
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    color: var(--dz-ink);
     transition:
-      opacity var(--dw-move-snap),
-      transform var(--dw-move-settle);
+      opacity var(--dz-move-snap),
+      transform var(--dz-move-settle);
   }
-  .dw-command[data-starting-style],
-  .dw-command[data-ending-style] {
+  .dz-command[data-starting-style],
+  .dz-command[data-ending-style] {
     opacity: 0;
     transform: translateY(8px);
   }
-  .dw-command-input {
+  .dz-command-input {
     flex: none;
     min-width: 0;
-    height: calc(var(--dw-control) + 8px);
-    padding: 0 var(--dw-pad);
+    height: calc(var(--dz-control) + 8px);
+    padding: 0 var(--dz-pad);
     border: 0;
     outline: 0;
     background: none;
@@ -40,19 +40,19 @@
     font: inherit;
     font-variation-settings: inherit;
   }
-  .dw-command-input::placeholder {
-    color: var(--dw-quiet);
+  .dz-command-input::placeholder {
+    color: var(--dz-quiet);
   }
-  .dw-command-wire {
+  .dz-command-wire {
     flex: none;
     height: 14px;
     margin-top: -8px;
     opacity: 0.5;
   }
-  .dw-command-input:focus-visible ~ .dw-command-wire {
+  .dz-command-input:focus-visible ~ .dz-command-wire {
     opacity: 1;
   }
-  .dw-command-list {
+  .dz-command-list {
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -60,69 +60,69 @@
     scroll-padding-block: 32px 6px;
     outline: 0;
   }
-  .dw-command-list[data-empty] {
+  .dz-command-list[data-empty] {
     padding: 0;
   }
-  .dw-command-empty {
-    padding: 14px var(--dw-pad);
-    color: var(--dw-quiet);
+  .dz-command-empty {
+    padding: 14px var(--dz-pad);
+    color: var(--dz-quiet);
   }
-  .dw-command-heading {
-    padding: 10px calc(var(--dw-pad) - 6px) 4px;
-    color: var(--dw-quiet);
+  .dz-command-heading {
+    padding: 10px calc(var(--dz-pad) - 6px) 4px;
+    color: var(--dz-quiet);
     font-size: 0.85em;
   }
-  .dw-command-item {
+  .dz-command-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    min-height: var(--dw-control);
-    padding: 6px calc(var(--dw-pad) - 6px);
-    border-radius: var(--dw-radius);
+    min-height: var(--dz-control);
+    padding: 6px calc(var(--dz-pad) - 6px);
+    border-radius: var(--dz-radius);
     cursor: pointer;
     user-select: none;
   }
-  .dw-command-item[data-highlighted] {
-    background: var(--dw-accent);
-    color: var(--dw-ground);
+  .dz-command-item[data-highlighted] {
+    background: var(--dz-accent);
+    color: var(--dz-ground);
   }
-  .dw-command-item[data-disabled] {
+  .dz-command-item[data-disabled] {
     cursor: not-allowed;
-    color: var(--dw-faint);
+    color: var(--dz-faint);
   }
-  .dw-command-item[data-highlighted][data-disabled] {
-    background: var(--dw-line);
-    color: var(--dw-quiet);
+  .dz-command-item[data-highlighted][data-disabled] {
+    background: var(--dz-line);
+    color: var(--dz-quiet);
   }
-  .dw-command-label {
+  .dz-command-label {
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .dw-command-key {
+  .dz-command-key {
     flex: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font: inherit;
     font-size: 0.85em;
   }
-  .dw-command-item[data-highlighted] .dw-command-key {
+  .dz-command-item[data-highlighted] .dz-command-key {
     color: inherit;
   }
-  .dw-command-close {
+  .dz-command-close {
     flex: none;
     align-self: flex-end;
     min-height: 32px;
-    padding: 0 var(--dw-pad);
+    padding: 0 var(--dz-pad);
     border: 0;
     background: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font: inherit;
     font-variation-settings: inherit;
     font-size: 0.85em;
     cursor: pointer;
   }
-  .dw-command-close:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-command-close:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -4px;
   }
 }

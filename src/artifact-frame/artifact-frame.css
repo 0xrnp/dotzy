@@ -1,16 +1,16 @@
-@layer dotwork {
-  .dw-artifact {
+@layer dotzy {
+  .dz-artifact {
     display: flex;
     flex-direction: column;
     width: 100%;
     min-width: 0;
-    height: var(--dw-artifact-height);
+    height: var(--dz-artifact-height);
     min-height: 240px;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
     container-type: inline-size;
   }
-  .dw-artifact-head {
+  .dz-artifact-head {
     display: flex;
     flex: none;
     flex-wrap: wrap;
@@ -18,30 +18,30 @@
     align-items: center;
     padding: 10px 10px 4px 16px;
   }
-  .dw-artifact-title {
+  .dz-artifact-title {
     min-width: 0;
     margin: 0;
     font-size: 1em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     line-height: 1.5;
     overflow-wrap: anywhere;
   }
-  .dw-artifact-state {
-    color: var(--dw-quiet);
+  .dz-artifact-state {
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-artifact-actions {
+  .dz-artifact-actions {
     display: flex;
     gap: 18px;
     align-items: center;
     margin-inline-start: auto;
   }
   /* Their words in line with the title, and the wires below. */
-  .dw-artifact-actions > .dw-button {
+  .dz-artifact-actions > .dz-button {
     top: 3px;
     text-decoration: none;
   }
-  .dw-artifact-sign {
+  .dz-artifact-sign {
     display: grid;
     flex: none;
     place-items: center;
@@ -49,37 +49,37 @@
     height: 30px;
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     cursor: pointer;
   }
-  .dw-artifact-sign[aria-disabled] {
-    color: var(--dw-faint);
+  .dz-artifact-sign[aria-disabled] {
+    color: var(--dz-faint);
     cursor: not-allowed;
   }
-  .dw-artifact :is(.dw-artifact-sign, .dw-artifact-version, .dw-artifact-ready):focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-artifact :is(.dz-artifact-sign, .dz-artifact-version, .dz-artifact-ready):focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-artifact-error {
+  .dz-artifact-error {
     display: flex;
     flex: none;
     flex-wrap: wrap;
     gap: 2px 20px;
     align-items: baseline;
     padding: 4px 16px;
-    color: var(--dw-hot);
+    color: var(--dz-hot);
     font-size: 0.875em;
     overflow-wrap: anywhere;
   }
-  .dw-artifact-body {
+  .dz-artifact-body {
     display: flex;
     flex: 1;
     flex-direction: column;
     min-height: 0;
   }
-  .dw-artifact-bar {
+  .dz-artifact-bar {
     display: flex;
     flex: none;
     flex-wrap: wrap;
@@ -87,9 +87,9 @@
     align-items: center;
     justify-content: space-between;
     padding-inline: 12px 6px;
-    border-bottom: 1px solid var(--dw-line);
+    border-bottom: 1px solid var(--dz-line);
   }
-  .dw-artifact-versions {
+  .dz-artifact-versions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -97,92 +97,92 @@
     margin-inline-start: auto;
     font-size: 0.875em;
   }
-  .dw-artifact-versions > .dw-artifact-sign:dir(rtl) {
+  .dz-artifact-versions > .dz-artifact-sign:dir(rtl) {
     transform: scaleX(-1);
   }
-  .dw-artifact-version,
-  .dw-artifact-ready {
+  .dz-artifact-version,
+  .dz-artifact-ready {
     min-height: 30px;
     padding: 0 4px;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font: inherit;
     font-variant-numeric: tabular-nums;
     font-variation-settings: inherit;
     white-space: nowrap;
     cursor: pointer;
   }
-  .dw-artifact-version:is(:hover, [data-popup-open]) {
-    color: var(--dw-ink);
+  .dz-artifact-version:is(:hover, [data-popup-open]) {
+    color: var(--dz-ink);
   }
-  .dw-artifact-ready {
+  .dz-artifact-ready {
     margin-inline-end: 4px;
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
-  .dw-artifact-preview,
-  .dw-artifact-code {
+  .dz-artifact-preview,
+  .dz-artifact-code {
     position: relative;
     flex: 1;
     min-height: 0;
   }
-  .dw-artifact-preview {
+  .dz-artifact-preview {
     overflow: auto;
     overscroll-behavior: contain;
     padding: 16px;
   }
-  .dw-artifact-preview[hidden],
-  .dw-artifact-code[hidden] {
+  .dz-artifact-preview[hidden],
+  .dz-artifact-code[hidden] {
     display: none;
   }
-  .dw-artifact-preview:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-artifact-preview:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-artifact-preview:has(> iframe:only-child) {
+  .dz-artifact-preview:has(> iframe:only-child) {
     padding: 0;
   }
-  .dw-artifact-preview > iframe:only-child {
+  .dz-artifact-preview > iframe:only-child {
     display: block;
     width: 100%;
     height: 100%;
     border: 0;
   }
-  .dw-artifact-broken {
+  .dz-artifact-broken {
     margin: 0;
-    color: var(--dw-hot);
+    color: var(--dz-hot);
   }
-  .dw-artifact-lines {
+  .dz-artifact-lines {
     height: 100%;
   }
   /* The frame has the name, the copy button and the edge. */
-  .dw-artifact .dw-snippet {
+  .dz-artifact .dz-snippet {
     border: 0;
   }
-  .dw-artifact .dw-snippet-head {
+  .dz-artifact .dz-snippet-head {
     display: none;
   }
   /* The box around it scrolls both ways, so its bar is in sight. */
-  .dw-artifact .dw-snippet pre {
+  .dz-artifact .dz-snippet pre {
     width: max-content;
     min-width: 100%;
     overflow: visible;
   }
   /* The state has a row with room for it, so that nothing moves when it goes. */
   @container (max-width: 30rem) {
-    .dw-artifact-head {
+    .dz-artifact-head {
       column-gap: 6px;
       padding-inline-end: 4px;
     }
-    .dw-artifact-title {
+    .dz-artifact-title {
       flex-basis: 100%;
     }
-    .dw-artifact-actions {
+    .dz-artifact-actions {
       gap: 8px;
     }
   }

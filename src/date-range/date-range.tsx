@@ -16,7 +16,7 @@ import { Head, joined, Messages, useHeld } from '../field/parts'
 import { HeldInput } from '../form/held-input'
 import { useTell } from '../form/tell'
 import { useLocale } from '../look/locale'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import { type DateShortcut, daysOf, isSame } from './shortcuts'
 import '../date-picker/date-picker.css'
@@ -141,7 +141,7 @@ export function DateRangeField({
     disabledDates,
   )
 
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const language = useLocale(locale)
   const written = useMemo(
     () => new Intl.DateTimeFormat(language, { dateStyle: 'medium', calendar: 'gregory' }),
@@ -164,12 +164,12 @@ export function DateRangeField({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `dw-date dw-dates ${className}` : 'dw-date dw-dates'}
+      className={className ? `dz-date dz-dates ${className}` : 'dz-date dz-dates'}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Head required={required} requiredLabel={requiredLabel}>
-        <label className="dw-field-label" id={labelId} htmlFor={id}>
+        <label className="dz-field-label" id={labelId} htmlFor={id}>
           {label}
         </label>
       </Head>
@@ -180,7 +180,7 @@ export function DateRangeField({
           if (!next) cancel()
         }}
       >
-        <div ref={field} className="dw-date-field">
+        <div ref={field} className="dz-date-field">
           <Popover.Trigger
             {...rest}
             id={id}
@@ -192,7 +192,7 @@ export function DateRangeField({
               describedBy,
               (description || message) && messagesId,
             )}
-            className="dw-date-trigger"
+            className="dz-date-trigger"
           >
             <span
               id={valueId}
@@ -206,7 +206,7 @@ export function DateRangeField({
           {clearable && chosen && !disabled ? (
             <button
               type="button"
-              className="dw-date-clear"
+              className="dz-date-clear"
               aria-labelledby={`${valueId}clear ${labelId}`}
               onClick={() => {
                 change(null)
@@ -217,7 +217,7 @@ export function DateRangeField({
             </button>
           ) : null}
           <Wire
-            className="dw-date-wire"
+            className="dz-date-wire"
             signal={message ? 'strained' : open ? 'lit' : 'idle'}
             value={message && open ? 1 : undefined}
             options={WIRE}
@@ -227,21 +227,21 @@ export function DateRangeField({
         </div>
         <Popover.Portal container={portal}>
           <Popover.Positioner
-            className="dw-date-positioner"
+            className="dz-date-positioner"
             sideOffset={6}
             align="start"
             collisionPadding={8}
           >
             <Popover.Popup
               ref={popup}
-              className="dw-date-popup dw-dates-popup"
+              className="dz-date-popup dz-dates-popup"
               aria-labelledby={labelId}
               initialFocus={() =>
-                popup.current?.querySelector<HTMLElement>('.dw-date-button[tabindex="0"]') ?? true
+                popup.current?.querySelector<HTMLElement>('.dz-date-button[tabindex="0"]') ?? true
               }
             >
               {shortcuts.length > 0 ? (
-                <fieldset className="dw-dates-shortcuts" aria-label={shortcutsLabel}>
+                <fieldset className="dz-dates-shortcuts" aria-label={shortcutsLabel}>
                   {shortcuts.map((shortcut) => {
                     const range = daysOf(shortcut, { min, max, disabledDates })
                     const on = !pending && isSame(range, chosen)
@@ -249,7 +249,7 @@ export function DateRangeField({
                       <button
                         key={shortcut.label}
                         type="button"
-                        className="dw-dates-shortcut"
+                        className="dz-dates-shortcut"
                         aria-pressed={on}
                         disabled={!range}
                         onClick={() => {
@@ -260,7 +260,7 @@ export function DateRangeField({
                       >
                         {shortcut.label}
                         <Wire
-                          className="dw-dates-shortcut-wire"
+                          className="dz-dates-shortcut-wire"
                           signal={on ? 'lit' : 'idle'}
                           options={SHORT}
                         />
@@ -289,7 +289,7 @@ export function DateRangeField({
                 firstLabel={firstLabel}
                 lastLabel={lastLabel}
               />
-              <div role="status" className="dw-dates-hint">
+              <div role="status" className="dz-dates-hint">
                 {pending ? pickLastText : pickFirstText}
               </div>
             </Popover.Popup>

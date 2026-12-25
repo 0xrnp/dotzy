@@ -1,5 +1,5 @@
-@layer dotwork {
-  .dw-date {
+@layer dotzy {
+  .dz-date {
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -7,139 +7,139 @@
     min-width: 0;
   }
   /* Takes no room until there is something to say. */
-  .dw-date .dw-field-messages:not(:has(.dw-field-description, .dw-field-error)) {
+  .dz-date .dz-field-messages:not(:has(.dz-field-description, .dz-field-error)) {
     min-height: 0;
     margin-top: 0;
   }
-  .dw-date-field {
+  .dz-date-field {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
   }
-  .dw-date-trigger {
+  .dz-date-trigger {
     min-width: 0;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
     padding: 0;
     border: 0;
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     font-variation-settings: inherit;
     text-align: start;
     cursor: pointer;
   }
-  .dw-date-trigger [data-empty] {
-    color: var(--dw-quiet);
+  .dz-date-trigger [data-empty] {
+    color: var(--dz-quiet);
   }
-  .dw-date-trigger:disabled {
+  .dz-date-trigger:disabled {
     cursor: not-allowed;
   }
-  .dw-date-trigger:disabled span {
-    color: var(--dw-faint);
+  .dz-date-trigger:disabled span {
+    color: var(--dz-faint);
   }
-  .dw-date-clear {
+  .dz-date-clear {
     min-width: 24px;
     min-height: 32px;
     padding: 0 4px;
     border: 0;
     background: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font: inherit;
     font-variation-settings: inherit;
     font-size: 0.85em;
     cursor: pointer;
   }
-  .dw-date-trigger:focus-visible,
-  .dw-date-clear:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-date-trigger:focus-visible,
+  .dz-date-clear:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-date-wire {
+  .dz-date-wire {
     grid-column: 1 / -1;
     height: 12px;
     margin-top: -4px;
   }
-  .dw-date[data-disabled] .dw-date-wire {
+  .dz-date[data-disabled] .dz-date-wire {
     opacity: 0.45;
   }
-  .dw-date-positioner {
+  .dz-date-positioner {
     z-index: 30;
     max-width: var(--available-width);
     max-height: var(--available-height);
     overflow: auto;
   }
-  .dw-date-popup {
+  .dz-date-popup {
     padding: 8px;
-    border: 1px solid var(--dw-edge);
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
-    color: var(--dw-ink);
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    color: var(--dz-ink);
     outline: 0;
-    transition: opacity var(--dw-move-snap);
+    transition: opacity var(--dz-move-snap);
   }
-  .dw-date-popup[data-starting-style],
-  .dw-date-popup[data-ending-style] {
+  .dz-date-popup[data-starting-style],
+  .dz-date-popup[data-ending-style] {
     opacity: 0;
   }
 
-  .dw-date-calendar {
-    --dw-date-cell: 36px;
-    width: calc(var(--dw-date-cell) * 7);
+  .dz-date-calendar {
+    --dz-date-cell: 36px;
+    width: calc(var(--dz-date-cell) * 7);
   }
-  .dw-date-month {
+  .dz-date-month {
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
   }
-  .dw-date-caption {
+  .dz-date-caption {
     text-align: center;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-date-previous,
-  .dw-date-next {
+  .dz-date-previous,
+  .dz-date-next {
     display: grid;
     place-items: center;
-    width: var(--dw-date-cell);
-    height: var(--dw-date-cell);
+    width: var(--dz-date-cell);
+    height: var(--dz-date-cell);
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     cursor: pointer;
   }
-  .dw-date-previous[aria-disabled="true"],
-  .dw-date-next[aria-disabled="true"] {
-    color: var(--dw-faint);
+  .dz-date-previous[aria-disabled="true"],
+  .dz-date-next[aria-disabled="true"] {
+    color: var(--dz-faint);
     opacity: 0.5;
     cursor: not-allowed;
   }
-  .dw-date-grid {
+  .dz-date-grid {
     grid-column: 1 / -1;
     width: 100%;
     table-layout: fixed;
     border-collapse: collapse;
   }
-  .dw-date-weekday {
+  .dz-date-weekday {
     height: 28px;
     padding: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.8em;
     font-weight: normal;
   }
-  .dw-date-day {
-    width: var(--dw-date-cell);
-    height: var(--dw-date-cell);
+  .dz-date-day {
+    width: var(--dz-date-cell);
+    height: var(--dz-date-cell);
     padding: 1px;
     text-align: center;
   }
-  .dw-date-button {
+  .dz-date-button {
     width: 100%;
     height: 100%;
     padding: 0;
     border: 1px solid transparent;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
     color: inherit;
     font: inherit;
@@ -147,37 +147,37 @@
     font-size: 0.9em;
     cursor: pointer;
   }
-  .dw-date-button:where(:hover:not(:disabled)) {
-    border-color: var(--dw-faint);
+  .dz-date-button:where(:hover:not(:disabled)) {
+    border-color: var(--dz-faint);
   }
-  .dw-date-today .dw-date-button {
-    border-color: var(--dw-quiet);
-    font-weight: var(--dw-weight-strong);
+  .dz-date-today .dz-date-button {
+    border-color: var(--dz-quiet);
+    font-weight: var(--dz-weight-strong);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .dw-date-selected .dw-date-button {
-    background: var(--dw-accent);
-    color: var(--dw-ground);
-    font-weight: var(--dw-weight-strong);
+  .dz-date-selected .dz-date-button {
+    background: var(--dz-accent);
+    color: var(--dz-ground);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-date-disabled .dw-date-button {
-    color: var(--dw-faint);
+  .dz-date-disabled .dz-date-button {
+    color: var(--dz-faint);
     text-decoration: none;
     cursor: not-allowed;
     opacity: 0.75;
   }
-  .dw-date-selected:where(.dw-date-disabled) .dw-date-button {
-    background: var(--dw-line);
-    color: var(--dw-quiet);
+  .dz-date-selected:where(.dz-date-disabled) .dz-date-button {
+    background: var(--dz-line);
+    color: var(--dz-quiet);
   }
-  .dw-date-hidden {
+  .dz-date-hidden {
     visibility: hidden;
   }
-  .dw-date-previous:focus-visible,
-  .dw-date-next:focus-visible,
-  .dw-date-button:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-date-previous:focus-visible,
+  .dz-date-next:focus-visible,
+  .dz-date-button:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 1px;
   }
 }

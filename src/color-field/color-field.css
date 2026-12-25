@@ -1,93 +1,93 @@
-@layer dotwork {
-  .dw-color-group {
+@layer dotzy {
+  .dz-color-group {
     position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
   }
-  .dw-color-input {
+  .dz-color-input {
     flex: 1;
     min-width: 0;
   }
-  .dw-color-open {
+  .dz-color-open {
     display: grid;
     flex: none;
     place-items: center;
     min-width: 28px;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
     cursor: pointer;
   }
-  .dw-color-open:disabled {
+  .dz-color-open:disabled {
     cursor: not-allowed;
   }
-  .dw-color-open:focus-visible {
+  .dz-color-open:focus-visible {
     outline: none;
   }
-  .dw-color-chip {
+  .dz-color-chip {
     display: block;
     width: 26px;
     height: 26px;
-    border: 1px solid var(--dw-edge);
-    border-radius: var(--dw-radius);
-    transition: scale var(--dw-move-pop);
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    transition: scale var(--dz-move-pop);
   }
-  .dw-color-chip[data-empty] {
+  .dz-color-chip[data-empty] {
     border-style: dotted;
   }
-  .dw-color[data-disabled] .dw-color-chip {
+  .dz-color[data-disabled] .dz-color-chip {
     opacity: 0.6;
   }
-  .dw-color-open:is(:focus-visible, [data-popup-open]) > .dw-color-chip {
-    outline: 2px solid var(--dw-accent);
+  .dz-color-open:is(:focus-visible, [data-popup-open]) > .dz-color-chip {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  :is(.dw-color-open, .dw-color-swatch):active:not(:disabled) > .dw-color-chip {
+  :is(.dz-color-open, .dz-color-swatch):active:not(:disabled) > .dz-color-chip {
     scale: 0.86;
   }
-  .dw-color-contrast {
+  .dz-color-contrast {
     display: flex;
     gap: 10px;
     align-items: center;
     min-height: 30px;
     margin-bottom: 4px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-color-sample {
+  .dz-color-sample {
     flex: none;
     padding: 2px 8px;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
-    font-weight: var(--dw-weight-strong);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
+    font-weight: var(--dz-weight-strong);
   }
 
-  .dw-color-positioner {
+  .dz-color-positioner {
     z-index: 30;
     max-width: var(--available-width);
     max-height: var(--available-height);
     overflow: auto;
   }
-  .dw-color-popup {
+  .dz-color-popup {
     display: grid;
     gap: 12px;
     width: 292px;
     max-width: 100%;
     padding: 14px 14px 4px;
-    border: 1px solid var(--dw-edge);
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
-    color: var(--dw-ink);
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    color: var(--dz-ink);
     outline: 0;
-    transition: opacity var(--dw-move-snap);
+    transition: opacity var(--dz-move-snap);
   }
-  .dw-color-popup:is([data-starting-style], [data-ending-style]) {
+  .dz-color-popup:is([data-starting-style], [data-ending-style]) {
     opacity: 0;
   }
-  .dw-color-swatches {
+  .dz-color-swatches {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 10px;
@@ -96,57 +96,57 @@
     padding: 0;
     border: 0;
   }
-  .dw-color-swatch {
+  .dz-color-swatch {
     display: grid;
     gap: 3px;
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
     cursor: pointer;
   }
-  .dw-color-swatch:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-color-swatch:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-color-swatch-wire {
+  .dz-color-swatch-wire {
     width: 26px;
     height: 8px;
   }
 
   /* The colours themselves, as dots. Black and white here are what a colour is mixed with. */
-  .dw-color-plane {
+  .dz-color-plane {
     position: relative;
     height: 156px;
     cursor: crosshair;
     touch-action: none;
     user-select: none;
   }
-  .dw-color-plane-dots {
+  .dz-color-plane-dots {
     position: absolute;
     inset: 0;
     background-image:
       linear-gradient(to top, black, transparent), linear-gradient(to right, white, transparent);
     mask: radial-gradient(circle, #000 2.4px, transparent 2.8px) 0 0 / 6px 6px round;
   }
-  .dw-color-mark {
+  .dz-color-mark {
     position: absolute;
     width: 18px;
     height: 18px;
-    border: 2px solid var(--dw-ink);
-    border-radius: var(--dw-radius);
-    outline: 2px solid var(--dw-raised);
+    border: 2px solid var(--dz-ink);
+    border-radius: var(--dz-radius);
+    outline: 2px solid var(--dz-raised);
     translate: -50% 50%;
     pointer-events: none;
   }
-  .dw-color-mark:has(:focus-visible) {
-    outline: 2px solid var(--dw-accent);
+  .dz-color-mark:has(:focus-visible) {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 3px;
   }
-  .dw-color-hue {
+  .dz-color-hue {
     height: 36px;
   }
-  .dw-color-hue-dots {
+  .dz-color-hue-dots {
     position: absolute;
     inset: 6px -8px;
     background: linear-gradient(to right in hsl longer hue, red, red);

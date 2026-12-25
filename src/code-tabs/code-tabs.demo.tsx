@@ -2,10 +2,10 @@ import type { Demo } from '../../site/demo'
 import { CodeTabs } from '.'
 
 const add = [
-  { label: 'npm', lang: 'sh', code: 'npm install dotwork' },
-  { label: 'pnpm', lang: 'sh', code: 'pnpm add dotwork' },
-  { label: 'yarn', lang: 'sh', code: 'yarn add dotwork' },
-  { label: 'bun', lang: 'sh', code: 'bun add dotwork' },
+  { label: 'npm', lang: 'sh', code: 'npm install dotzy' },
+  { label: 'pnpm', lang: 'sh', code: 'pnpm add dotzy' },
+  { label: 'yarn', lang: 'sh', code: 'yarn add dotzy' },
+  { label: 'bun', lang: 'sh', code: 'bun add dotzy' },
 ]
 const start = [
   { label: 'npm', lang: 'sh', code: 'npm create vite@latest notes\ncd notes\nnpm run dev' },
@@ -53,6 +53,6 @@ export default {
   order: 121.2,
   wide: true,
   note: 'Choose pnpm once, and every snippet of that group follows, here and on the next visit. The box keeps its height.',
-  code: '<CodeTabs group="package-manager" items={[{ label: "npm", code: "npm install dotwork", lang: "sh" }]} />',
+  code: '<CodeTabs group="package-manager" items={[{ label: "npm", code: "npm install dotzy", lang: "sh" }]} />',
   Demo: CodeTabsDemo,
 } satisfies Demo

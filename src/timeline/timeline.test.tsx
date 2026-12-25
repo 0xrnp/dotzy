@@ -13,7 +13,7 @@ const ahead = () =>
   screen
     .getAllByRole('listitem')
     .filter((item) => item.hasAttribute('data-ahead'))
-    .map((item) => item.querySelector('.dw-timeline-title')?.textContent)
+    .map((item) => item.querySelector('.dz-timeline-title')?.textContent)
 
 afterEach(() => vi.useRealTimers())
 
@@ -117,7 +117,7 @@ describe('Timeline', () => {
     )
     const colors = screen
       .getAllByRole('listitem')
-      .map((item) => item.querySelector('span')?.style.getPropertyValue('--dw-timeline-color'))
-    expect(colors).toEqual(['', 'var(--dw-good)'])
+      .map((item) => item.querySelector('span')?.style.getPropertyValue('--dz-timeline-color'))
+    expect(colors).toEqual(['', 'var(--dz-good)'])
   })
 })

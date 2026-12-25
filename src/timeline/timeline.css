@@ -1,61 +1,61 @@
-@layer dotwork {
-  .dw-timeline {
+@layer dotzy {
+  .dz-timeline {
     width: 100%;
     min-width: 0;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .dw-timeline > li {
+  .dz-timeline > li {
     display: grid;
     grid-template-columns: 24px minmax(0, 1fr);
     gap: 12px;
   }
-  .dw-timeline-rail {
+  .dz-timeline-rail {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
-  .dw-timeline-node {
+  .dz-timeline-node {
     flex: none;
     box-sizing: border-box;
     width: 12px;
     height: 12px;
     margin: 6px 0;
-    --dw-timeline-tone: var(--dw-timeline-color, var(--dw-accent));
-    border: 2px solid var(--dw-timeline-tone);
-    border-radius: var(--dw-radius);
-    background: var(--dw-timeline-tone);
+    --dz-timeline-tone: var(--dz-timeline-color, var(--dz-accent));
+    border: 2px solid var(--dz-timeline-tone);
+    border-radius: var(--dz-radius);
+    background: var(--dz-timeline-tone);
   }
-  [data-ahead] > .dw-timeline-rail > .dw-timeline-node {
-    border-color: var(--dw-faint);
+  [data-ahead] > .dz-timeline-rail > .dz-timeline-node {
+    border-color: var(--dz-faint);
     background: none;
   }
-  [data-signal="done"] > .dw-timeline-rail > .dw-timeline-node {
-    --dw-timeline-tone: var(--dw-timeline-color, var(--dw-done, var(--dw-accent)));
+  [data-signal="done"] > .dz-timeline-rail > .dz-timeline-node {
+    --dz-timeline-tone: var(--dz-timeline-color, var(--dz-done, var(--dz-accent)));
   }
-  [data-signal="busy"] > .dw-timeline-rail > .dw-timeline-node {
-    --dw-timeline-tone: var(--dw-timeline-color, var(--dw-busy, var(--dw-accent)));
+  [data-signal="busy"] > .dz-timeline-rail > .dz-timeline-node {
+    --dz-timeline-tone: var(--dz-timeline-color, var(--dz-busy, var(--dz-accent)));
     background: none;
   }
-  [data-signal="live"] > .dw-timeline-rail > .dw-timeline-node {
-    --dw-timeline-tone: var(--dw-timeline-color, var(--dw-live, var(--dw-accent)));
+  [data-signal="live"] > .dz-timeline-rail > .dz-timeline-node {
+    --dz-timeline-tone: var(--dz-timeline-color, var(--dz-live, var(--dz-accent)));
     background: none;
   }
-  [data-signal="strained"] > .dw-timeline-rail > .dw-timeline-node {
-    border-color: var(--dw-strain);
-    background: var(--dw-strain);
+  [data-signal="strained"] > .dz-timeline-rail > .dz-timeline-node {
+    border-color: var(--dz-strain);
+    background: var(--dz-strain);
   }
-  :is([data-signal="failed"], [data-signal="down"]) > .dw-timeline-rail > .dw-timeline-node {
-    border-color: var(--dw-hot);
-    background: var(--dw-hot);
+  :is([data-signal="failed"], [data-signal="down"]) > .dz-timeline-rail > .dz-timeline-node {
+    border-color: var(--dz-hot);
+    background: var(--dz-hot);
   }
-  [data-signal="open"] > .dw-timeline-rail > .dw-timeline-node {
-    border-color: var(--dw-faint);
+  [data-signal="open"] > .dz-timeline-rail > .dz-timeline-node {
+    border-color: var(--dz-faint);
     border-style: dotted;
     background: none;
   }
-  .dw-timeline-link {
+  .dz-timeline-link {
     position: relative;
     flex: 1;
     width: 24px;
@@ -63,7 +63,7 @@
     container-type: size;
   }
   /* A wire is drawn left to right, so it is turned to run down, or up when the newest is first. */
-  .dw-timeline-link > .dw-wire {
+  .dz-timeline-link > .dz-wire {
     position: absolute;
     top: 0;
     left: 0;
@@ -72,42 +72,42 @@
     transform-origin: 0 0;
     transform: translateX(24px) rotate(90deg);
   }
-  [data-newest-first] .dw-timeline-link > .dw-wire {
+  [data-newest-first] .dz-timeline-link > .dz-wire {
     transform: translateY(100cqh) rotate(-90deg);
   }
 
-  .dw-timeline-text {
+  .dz-timeline-text {
     min-width: 0;
     padding-bottom: 28px;
     overflow-wrap: anywhere;
   }
-  .dw-timeline > li:last-child > .dw-timeline-text {
+  .dz-timeline > li:last-child > .dz-timeline-text {
     padding-bottom: 0;
   }
-  .dw-timeline-title {
-    font-weight: var(--dw-weight-strong);
+  .dz-timeline-title {
+    font-weight: var(--dz-weight-strong);
   }
-  [data-ahead] .dw-timeline-title {
-    color: var(--dw-quiet);
+  [data-ahead] .dz-timeline-title {
+    color: var(--dz-quiet);
   }
-  .dw-timeline-when {
+  .dz-timeline-when {
     display: flex;
     flex-wrap: wrap;
     gap: 0 16px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  [data-signal="strained"] .dw-timeline-word {
-    color: var(--dw-strain);
+  [data-signal="strained"] .dz-timeline-word {
+    color: var(--dz-strain);
   }
-  :is([data-signal="failed"], [data-signal="down"]) .dw-timeline-word {
-    color: var(--dw-hot);
+  :is([data-signal="failed"], [data-signal="down"]) .dz-timeline-word {
+    color: var(--dz-hot);
   }
-  .dw-timeline-content {
+  .dz-timeline-content {
     margin-top: 6px;
   }
-  .dw-timeline-empty {
+  .dz-timeline-empty {
     margin: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
 }

@@ -1,30 +1,30 @@
-@property --dw-tabs-before {
+@property --dz-tabs-before {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
-@property --dw-tabs-after {
+@property --dz-tabs-after {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
-@keyframes dw-tabs-before {
+@keyframes dz-tabs-before {
   to {
-    --dw-tabs-before: 28px;
+    --dz-tabs-before: 28px;
   }
 }
-@keyframes dw-tabs-after {
+@keyframes dz-tabs-after {
   from {
-    --dw-tabs-after: 28px;
+    --dz-tabs-after: 28px;
   }
 }
 
-@layer dotwork {
-  .dw-tabs {
+@layer dotzy {
+  .dz-tabs {
     width: 100%;
     min-width: 0;
   }
-  .dw-tabs-list {
+  .dz-tabs-list {
     position: relative;
     display: flex;
     gap: 0 24px;
@@ -36,55 +36,55 @@
   }
   /* The row fades out where there is more, instead of cutting a word in two. */
   @supports (animation-timeline: scroll()) {
-    .dw-tabs-list {
+    .dz-tabs-list {
       mask: linear-gradient(
         to right,
         transparent,
-        #000 var(--dw-tabs-before),
-        #000 calc(100% - var(--dw-tabs-after)),
+        #000 var(--dz-tabs-before),
+        #000 calc(100% - var(--dz-tabs-after)),
         transparent
       );
       animation:
-        dw-tabs-before linear both,
-        dw-tabs-after linear both;
+        dz-tabs-before linear both,
+        dz-tabs-after linear both;
       animation-timeline: scroll(self inline);
       animation-range:
         0 28px,
         calc(100% - 28px) 100%;
     }
   }
-  .dw-tabs-tab {
+  .dz-tabs-tab {
     flex: none;
     min-width: 24px;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
     padding: 0 4px;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font: inherit;
     font-variation-settings: inherit;
     white-space: nowrap;
     cursor: pointer;
   }
-  .dw-tabs-tab:hover,
-  .dw-tabs-tab[data-active] {
-    color: var(--dw-ink);
+  .dz-tabs-tab:hover,
+  .dz-tabs-tab[data-active] {
+    color: var(--dz-ink);
   }
-  .dw-tabs-tab[data-active] {
-    font-weight: var(--dw-weight-strong);
+  .dz-tabs-tab[data-active] {
+    font-weight: var(--dz-weight-strong);
   }
   /* Inside the tab, because the scrolling row clips anything outside it. */
-  .dw-tabs-tab:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-tabs-tab:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-tabs-tab[data-disabled] {
-    color: var(--dw-faint);
+  .dz-tabs-tab[data-disabled] {
+    color: var(--dz-faint);
     text-decoration: line-through;
     cursor: not-allowed;
   }
-  .dw-tabs-indicator {
+  .dz-tabs-indicator {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -92,25 +92,25 @@
     height: 10px;
     translate: var(--active-tab-left);
     transition:
-      translate var(--dw-move-reflow),
-      width var(--dw-move-reflow);
+      translate var(--dz-move-reflow),
+      width var(--dz-move-reflow);
   }
-  .dw-tabs-indicator > .dw-tabs-wire {
+  .dz-tabs-indicator > .dz-tabs-wire {
     height: 100%;
   }
-  .dw-tabs-panel {
+  .dz-tabs-panel {
     padding-top: 14px;
     overflow-wrap: anywhere;
   }
-  .dw-tabs-panel:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-tabs-panel:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  [data-dw-motion="off"] .dw-tabs-list {
+  [data-dz-motion="off"] .dz-tabs-list {
     scroll-behavior: auto;
   }
   @media (prefers-reduced-motion: reduce) {
-    .dw-tabs-list {
+    .dz-tabs-list {
       scroll-behavior: auto;
     }
   }

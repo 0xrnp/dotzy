@@ -214,10 +214,10 @@ export function PlanList({
   const line = (step: PlanStep, index: number) => {
     if (editing?.id === step.id) {
       return (
-        <span className="dw-planlist-field">
+        <span className="dz-planlist-field">
           <input
             ref={field}
-            className="dw-planlist-input"
+            className="dz-planlist-input"
             aria-label={words.newTitle(readable(step.title))}
             value={editing.text}
             enterKeyHint="done"
@@ -235,19 +235,19 @@ export function PlanList({
               }
             }}
           />
-          <Wire className="dw-planlist-wire" signal="lit" options={WIRE} />
+          <Wire className="dz-planlist-wire" signal="lit" options={WIRE} />
         </span>
       )
     }
     const title = readable(step.title)
     const can = onChange && (step.state === 'waiting' || step.state === 'dropped')
     return (
-      <span className="dw-planlist-line">
-        <span className="dw-planlist-title">
+      <span className="dz-planlist-line">
+        <span className="dz-planlist-title">
           {step.state === 'dropped' ? <s>{title}</s> : title}
-          {step.change ? <span className="dw-planlist-change"> {words[step.change]}</span> : null}
+          {step.change ? <span className="dz-planlist-change"> {words[step.change]}</span> : null}
           {step.was && step.was !== step.title ? (
-            <del className="dw-planlist-was">{readable(step.was)}</del>
+            <del className="dz-planlist-was">{readable(step.was)}</del>
           ) : null}
         </span>
         {can ? <More id={step.id} name={words.edit(title)} items={actionsOf(step, index)} /> : null}
@@ -260,12 +260,12 @@ export function PlanList({
       {...rest}
       ref={root}
       tabIndex={-1}
-      className={className ? `dw-planlist ${className}` : 'dw-planlist'}
+      className={className ? `dz-planlist ${className}` : 'dz-planlist'}
     >
-      <div className="dw-planlist-head">
-        <span className="dw-planlist-label">{label}</span>
+      <div className="dz-planlist-head">
+        <span className="dz-planlist-label">{label}</span>
         {planned.length > 0 ? (
-          <Status signal={signal} color={color} className="dw-planlist-progress">
+          <Status signal={signal} color={color} className="dz-planlist-progress">
             {words.progress(done, planned.length)}
           </Status>
         ) : null}
@@ -285,14 +285,14 @@ export function PlanList({
           }))}
         />
       ) : (
-        <p className="dw-planlist-empty">{empty}</p>
+        <p className="dz-planlist-empty">{empty}</p>
       )}
       {onChange ? (
-        <div className="dw-planlist-add">
-          <span className="dw-planlist-field">
+        <div className="dz-planlist-add">
+          <span className="dz-planlist-field">
             <input
               ref={adder}
-              className="dw-planlist-input"
+              className="dz-planlist-input"
               aria-label={words.add}
               placeholder={words.add}
               value={draft}
@@ -307,17 +307,17 @@ export function PlanList({
                 add()
               }}
             />
-            <Wire className="dw-planlist-wire" signal={adding ? 'lit' : 'idle'} options={WIRE} />
+            <Wire className="dz-planlist-wire" signal={adding ? 'lit' : 'idle'} options={WIRE} />
           </span>
           <Button variant="quiet" size="small" disabled={draft.trim() === ''} onClick={add}>
             {words.addButton}
           </Button>
         </div>
       ) : null}
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {news}
       </span>
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {moved}
       </span>
     </div>
@@ -331,7 +331,7 @@ function More({ id, name, items }: { id: string; name: string; items: MenuItem[]
     // The step begins, and someone was about to change it. The focus stays with the plan.
     return () => {
       const used = element === document.activeElement || element?.ariaExpanded === 'true'
-      if (used) element?.closest<HTMLElement>('.dw-planlist')?.focus({ preventScroll: true })
+      if (used) element?.closest<HTMLElement>('.dz-planlist')?.focus({ preventScroll: true })
     }
   }, [])
   return (
@@ -342,7 +342,7 @@ function More({ id, name, items }: { id: string; name: string; items: MenuItem[]
         <button
           ref={button}
           type="button"
-          className="dw-planlist-more"
+          className="dz-planlist-more"
           data-step={id}
           aria-label={name}
         >

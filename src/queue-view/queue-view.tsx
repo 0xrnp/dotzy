@@ -182,21 +182,21 @@ export function QueueView({
   }
   const boxes = (count: number) =>
     Array.from({ length: count }, (_, i) => `place ${i}`).map((key) => (
-      <span key={key} className="dw-queue-place" />
+      <span key={key} className="dz-queue-place" />
     ))
   const nodes: DiagramNode[] = [
     {
       id: QUEUE,
       content: (
-        <span className="dw-queue-pipe" data-full={isFull || undefined}>
-          {limit === undefined ? <span className="dw-queue-open" /> : boxes(places.queue)}
+        <span className="dz-queue-pipe" data-full={isFull || undefined}>
+          {limit === undefined ? <span className="dz-queue-open" /> : boxes(places.queue)}
         </span>
       ),
     },
     {
       id: headKey(QUEUE),
       content: (
-        <span className="dw-queue-head">
+        <span className="dz-queue-head">
           {say.queue}
           <small>{say.waiting(queue.length, limit)}</small>
           {isFull ? <strong>{say.full}</strong> : null}
@@ -208,11 +208,11 @@ export function QueueView({
     },
     ...(used.dead.size > 0
       ? [
-          { id: DEAD, content: <span className="dw-queue-pipe">{boxes(places.dead)}</span> },
+          { id: DEAD, content: <span className="dz-queue-pipe">{boxes(places.dead)}</span> },
           {
             id: headKey(DEAD),
             content: (
-              <span className="dw-queue-head">
+              <span className="dz-queue-head">
                 {say.dead}
                 {dead.length > places.dead ? (
                   <small>{say.more(dead.length - places.dead)}</small>
@@ -225,11 +225,11 @@ export function QueueView({
     ...[...producers, ...workers].flatMap((name): DiagramNode[] => {
       const room = lengthiest(name)
       return [
-        { id: slotKey(name), content: <span className="dw-queue-place" /> },
+        { id: slotKey(name), content: <span className="dz-queue-place" /> },
         {
           id: nameKey(name),
           content: (
-            <span className="dw-queue-name" data-mark={marks.get(name)}>
+            <span className="dz-queue-name" data-mark={marks.get(name)}>
               {name}
             </span>
           ),
@@ -239,7 +239,7 @@ export function QueueView({
               {
                 id: noteKey(name),
                 content: (
-                  <span className="dw-queue-note" data-room={room}>
+                  <span className="dz-queue-note" data-room={room}>
                     <span>{notes[name]}</span>
                   </span>
                 ),
@@ -253,7 +253,7 @@ export function QueueView({
       content: (
         <span
           ref={travel.ref(item)}
-          className="dw-queue-item dw-picture-box"
+          className="dz-queue-item dz-picture-box"
           data-mark={marks.get(item)}
           data-working={(spot.in === 'hands' && !sides.has(spot.of)) || undefined}
         >
@@ -296,12 +296,12 @@ export function QueueView({
   return (
     <Shell
       {...rest}
-      className={className ? `dw-queue ${className}` : 'dw-queue'}
+      className={className ? `dz-queue ${className}` : 'dz-queue'}
       style={
         {
           ...style,
-          '--dw-queue-letters': letters,
-          '--dw-queue-places': places.queue,
+          '--dz-queue-letters': letters,
+          '--dz-queue-places': places.queue,
         } as CSSProperties
       }
       caption={played ? undefined : frame.caption}

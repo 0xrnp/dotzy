@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { CodeBlock } from '.'
 
 const lines = (container: HTMLElement) => [
-  ...container.querySelectorAll<HTMLElement>('.dw-snippet-line'),
+  ...container.querySelectorAll<HTMLElement>('.dz-snippet-line'),
 ]
 const change = ' const a = 1\n-const b = 2\n+const b = 3\n+const c = 4\n done()\n'
 

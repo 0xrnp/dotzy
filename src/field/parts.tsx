@@ -30,10 +30,10 @@ export function Head({
   requiredLabel?: ReactNode
 }) {
   return (
-    <div className="dw-field-head">
+    <div className="dz-field-head">
       {children}
       {required ? (
-        <span className="dw-field-required" aria-hidden="true">
+        <span className="dz-field-required" aria-hidden="true">
           {requiredLabel}
         </span>
       ) : null}
@@ -50,21 +50,21 @@ export function Messages({
   message: string | undefined
 }) {
   return (
-    <div className="dw-field-messages">
+    <div className="dz-field-messages">
       {message ? (
         description ? (
-          <div className="dw-field-description" data-replaced="" aria-hidden="true">
+          <div className="dz-field-description" data-replaced="" aria-hidden="true">
             {description}
           </div>
         ) : null
       ) : description ? (
-        <Field.Description render={<div />} className="dw-field-description">
+        <Field.Description render={<div />} className="dz-field-description">
           {description}
         </Field.Description>
       ) : null}
-      <div className="dw-field-live" aria-live="polite">
+      <div className="dz-field-live" aria-live="polite">
         {message ? (
-          <Field.Error match className="dw-field-error">
+          <Field.Error match className="dz-field-error">
             {message}
           </Field.Error>
         ) : null}
@@ -91,15 +91,15 @@ export function Choice({
   const labelId = useId()
   const descriptionId = useId()
   return (
-    <Field.Label className="dw-choice">
+    <Field.Label className="dz-choice">
       {control({
         'aria-labelledby': labelId,
         ...(description ? { 'aria-describedby': descriptionId } : {}),
       })}
-      <span className="dw-choice-text">
+      <span className="dz-choice-text">
         <span id={labelId}>{label}</span>
         {description ? (
-          <span id={descriptionId} className="dw-choice-description">
+          <span id={descriptionId} className="dz-choice-description">
             {description}
           </span>
         ) : null}

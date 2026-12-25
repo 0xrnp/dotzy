@@ -1,6 +1,6 @@
 import { PreviewCard as Base } from '@base-ui/react/preview-card'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import './hover-card.css'
 
 export interface HoverCardProps
@@ -38,18 +38,18 @@ export function HoverCard({
   className,
   ...rest
 }: HoverCardProps) {
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   return (
     <Base.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       <Base.Trigger
-        className="dw-hover-card-link"
+        className="dz-hover-card-link"
         delay={delay}
         closeDelay={closeDelay}
         render={trigger}
       />
       <Base.Portal container={portal}>
         <Base.Positioner
-          className="dw-hover-card-positioner"
+          className="dz-hover-card-positioner"
           side={side}
           align={align}
           sideOffset={8}
@@ -57,7 +57,7 @@ export function HoverCard({
         >
           <Base.Popup
             {...rest}
-            className={className ? `dw-hover-card ${className}` : 'dw-hover-card'}
+            className={className ? `dz-hover-card ${className}` : 'dz-hover-card'}
           >
             {children}
           </Base.Popup>

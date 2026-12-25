@@ -34,7 +34,7 @@ export function Footnotes({
       {children}
       <NumberedList
         list={list}
-        className={className ? `dw-notes-list ${className}` : 'dw-notes-list'}
+        className={className ? `dz-notes-list ${className}` : 'dz-notes-list'}
         heading={label}
         headingLevel={headingLevel}
         backLabel={backLabel}
@@ -59,12 +59,12 @@ export function FootnoteRef({
   const mark = useMarkOf(Context, id)
   if (!mark)
     return (
-      <sup className="dw-mark dw-mark-missing">
+      <sup className="dz-mark dz-mark-missing">
         [{missingLabel}: {id}]
       </sup>
     )
   return (
-    <sup className="dw-mark">
+    <sup className="dz-mark">
       <a id={mark.anchor} href={`#${mark.target}`} aria-label={label(mark.number)}>
         {mark.number}
       </a>

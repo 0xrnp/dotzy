@@ -9,7 +9,7 @@ it('takes every time from the movement presets', () => {
     .flatMap((file) => {
       // Something that never ends has no preset, so it has to say itself when it stops.
       const css = readFileSync(file, 'utf8')
-      const stops = css.includes('[data-dw-motion="off"]')
+      const stops = css.includes('[data-dz-motion="off"]')
       return [...css.matchAll(/(?:transition|animation)[\w-]*:[^;]*;/g)]
         .map(([rule]) => rule)
         .filter((rule) => /(?<![\w.])(?!0m?s)[\d.]+m?s\b/.test(rule))

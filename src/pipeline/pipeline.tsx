@@ -104,7 +104,7 @@ function Elapsed({
 
 const Mark = ({ state }: { state: StepState }) => (
   <span
-    className="dw-pick dw-pipeline-mark"
+    className="dz-pick dz-pipeline-mark"
     data-state={state}
     data-checked={state === 'done' || undefined}
     aria-hidden="true"
@@ -173,11 +173,11 @@ export function Pipeline({
     const needs = known.length > 0 ? words.needs(known.join(', ')) : ''
     const inside = (
       <>
-        <span className="dw-pipeline-label" data-text={job.label}>
+        <span className="dz-pipeline-label" data-text={job.label}>
           {job.label}
         </span>
-        <span className="dw-hidden">, </span>
-        <span className="dw-pipeline-state">
+        <span className="dz-hidden">, </span>
+        <span className="dz-pipeline-state">
           {words.states[state]}
           {state === 'running' ? (
             <Elapsed since={startedAt} format={format} />
@@ -187,8 +187,8 @@ export function Pipeline({
         </span>
         {note ? (
           <>
-            <span className="dw-hidden">, </span>
-            <span className="dw-pipeline-note">
+            <span className="dz-hidden">, </span>
+            <span className="dz-pipeline-note">
               <span>{note}</span>
             </span>
           </>
@@ -204,7 +204,7 @@ export function Pipeline({
           <>
             {onJobPress ? (
               <BaseButton
-                className="dw-pipeline-job"
+                className="dz-pipeline-job"
                 data-state={state}
                 aria-current={current}
                 aria-describedby={needs ? `${id}-${i}` : undefined}
@@ -213,11 +213,11 @@ export function Pipeline({
                 {inside}
               </BaseButton>
             ) : (
-              <span className="dw-pipeline-job" data-state={state} aria-current={current}>
+              <span className="dz-pipeline-job" data-state={state} aria-current={current}>
                 {inside}
               </span>
             )}
-            <span id={`${id}-${i}`} className="dw-hidden" hidden={Boolean(onJobPress)}>
+            <span id={`${id}-${i}`} className="dz-hidden" hidden={Boolean(onJobPress)}>
               {needs}
             </span>
           </>
@@ -230,8 +230,8 @@ export function Pipeline({
     <figure
       {...rest}
       aria-label={label}
-      className={className ? `dw-pipeline ${className}` : 'dw-pipeline'}
-      style={color ? ({ '--dw-pipeline-work': cssColor(color), ...style } as CSSProperties) : style}
+      className={className ? `dz-pipeline ${className}` : 'dz-pipeline'}
+      style={color ? ({ '--dz-pipeline-work': cssColor(color), ...style } as CSSProperties) : style}
     >
       <Diagram
         label={label}
@@ -241,7 +241,7 @@ export function Pipeline({
         empty={empty}
         spoken
       />
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {failed.length > 0
           ? failed.map((job) => `${job.label}: ${words.states.failed}.`).join(' ')
           : passed

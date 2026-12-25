@@ -16,7 +16,7 @@ export interface QuoteProps
 export function Quote({ className, children, source, href, ...rest }: QuoteProps) {
   const name = source ?? href
   return (
-    <figure {...rest} className={className ? `dw-quote ${className}` : 'dw-quote'}>
+    <figure {...rest} className={className ? `dz-quote ${className}` : 'dz-quote'}>
       <blockquote cite={href}>{children}</blockquote>
       {name ? <figcaption>{href ? <a href={href}>{name}</a> : name}</figcaption> : null}
     </figure>

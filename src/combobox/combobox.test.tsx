@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { Combobox, type ComboboxOption } from '.'
 
 const options = [
@@ -17,7 +17,7 @@ const gone = () => waitFor(() => expect(screen.queryByRole('listbox')).toBeNull(
 function setup(children: React.ReactNode) {
   const submit = vi.fn()
   render(
-    <Dotwork>
+    <Dotzy>
       <form
         onSubmit={(event) => {
           event.preventDefault()
@@ -28,7 +28,7 @@ function setup(children: React.ReactNode) {
         <button type="submit">send</button>
         <button type="reset">reset</button>
       </form>
-    </Dotwork>,
+    </Dotzy>,
   )
   return {
     send: async () => {
@@ -43,7 +43,7 @@ function Async({ onQuery }: { onQuery: (query: string) => void }) {
   const [found, setFound] = useState<ComboboxOption[]>([])
   const [loading, setLoading] = useState(false)
   return (
-    <Dotwork>
+    <Dotzy>
       <Combobox
         label="Region"
         multiple
@@ -56,7 +56,7 @@ function Async({ onQuery }: { onQuery: (query: string) => void }) {
           setLoading(query === 'x')
         }}
       />
-    </Dotwork>
+    </Dotzy>
   )
 }
 
@@ -68,7 +68,7 @@ describe('Combobox', () => {
     )
     await userEvent.type(input(), 'fra')
     expect(names()).toEqual(['Frankfurt'])
-    expect(screen.getByRole('listbox').closest('[data-dw-portal]')).not.toBeNull()
+    expect(screen.getByRole('listbox').closest('[data-dz-portal]')).not.toBeNull()
     await userEvent.keyboard('{Enter}')
     await gone()
     expect(onValueChange).toHaveBeenCalledWith('fra')

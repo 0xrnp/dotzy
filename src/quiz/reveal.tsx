@@ -54,7 +54,7 @@ export function Reveal({
     <details
       {...rest}
       ref={details}
-      className={className ? `dw-reveal ${className}` : 'dw-reveal'}
+      className={className ? `dz-reveal ${className}` : 'dz-reveal'}
       open={open}
       onToggle={(event) => {
         onToggle?.(event)
@@ -68,13 +68,13 @@ export function Reveal({
       }}
     >
       <summary>
-        <span className="dw-reveal-words">
-          <span className="dw-reveal-prompt">{prompt}</span>
-          <span className="dw-reveal-action">{open ? hideLabel : showLabel}</span>
+        <span className="dz-reveal-words">
+          <span className="dz-reveal-prompt">{prompt}</span>
+          <span className="dz-reveal-action">{open ? hideLabel : showLabel}</span>
         </span>
         <Icon name={open ? 'minus' : 'plus'} />
       </summary>
-      <div className="dw-reveal-answer">{children}</div>
+      <div className="dz-reveal-answer">{children}</div>
     </details>
   )
 }

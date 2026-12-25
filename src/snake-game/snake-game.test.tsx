@@ -21,7 +21,7 @@ const described = () =>
     .split(' ')
     .map((id) => document.getElementById(id)?.textContent)
     .join(' ')
-const line = (container: HTMLElement) => container.querySelector('.dw-game-line')?.textContent
+const line = (container: HTMLElement) => container.querySelector('.dz-game-line')?.textContent
 
 /** A page that keeps `running` itself, and writes down what it is told. */
 function Kept({ calls }: { calls: unknown[] }) {
@@ -48,7 +48,7 @@ describe('SnakeGame', () => {
     key('ArrowRight')
     await pass(1.2)
     expect(line(container)).toBe('Score 1Best 1')
-    expect(localStorage.getItem('dotwork-snake:walls-medium')).toBe('1')
+    expect(localStorage.getItem('dotzy-snake:walls-medium')).toBe('1')
     expect(screen.getByRole('status').textContent).toBe('Score 1')
 
     await pass(3)
@@ -91,7 +91,7 @@ describe('SnakeGame', () => {
     expect(localStorage).toHaveLength(0)
     first.unmount()
 
-    localStorage.setItem('dotwork-snake:walls-medium', '1')
+    localStorage.setItem('dotzy-snake:walls-medium', '1')
     twice()
     const second = render(<SnakeGame defaultRunning />)
     await pass(4)
@@ -100,20 +100,20 @@ describe('SnakeGame', () => {
   })
 
   it('does not write a lower score over the best', async () => {
-    localStorage.setItem('dotwork-snake:walls-medium', '5')
+    localStorage.setItem('dotzy-snake:walls-medium', '5')
     const { container } = render(<SnakeGame defaultRunning />)
     await pass(1)
     expect(line(container)).toBe('Score 1Best 5')
-    expect(localStorage.getItem('dotwork-snake:walls-medium')).toBe('5')
+    expect(localStorage.getItem('dotzy-snake:walls-medium')).toBe('5')
   })
 
   it('takes a stored best that is no number as none', () => {
-    localStorage.setItem('dotwork-snake:walls-medium', '12.5')
+    localStorage.setItem('dotzy-snake:walls-medium', '12.5')
     expect(line(render(<SnakeGame />).container)).toBe('Score 0')
   })
 
   it('keeps a best for each way to play, and starts anew when the rules change', async () => {
-    localStorage.setItem('dotwork-snake:open-medium', '7')
+    localStorage.setItem('dotzy-snake:open-medium', '7')
     const onWallsChange = vi.fn()
     const onSpeedChange = vi.fn()
     const { container } = render(
@@ -159,7 +159,7 @@ describe('SnakeGame', () => {
     const [columns, rows, length] = [17, 17, 4]
     const ahead = 8 * columns + 12
     vi.mocked(Math.random).mockReturnValueOnce((ahead - length) / (columns * rows - length))
-    localStorage.setItem('dotwork-snake:walls-fast', '5')
+    localStorage.setItem('dotzy-snake:walls-fast', '5')
 
     const { container } = render(<SnakeGame defaultSpeed="slow" defaultRunning />)
     await pass(1)
@@ -167,8 +167,8 @@ describe('SnakeGame', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Fast' }))
     await pass(2)
     expect(line(container)).toContain('Score 2Best 2')
-    expect(localStorage.getItem('dotwork-snake:walls-slow')).toBe('2')
-    expect(localStorage.getItem('dotwork-snake:walls-fast')).toBe('5')
+    expect(localStorage.getItem('dotzy-snake:walls-slow')).toBe('2')
+    expect(localStorage.getItem('dotzy-snake:walls-fast')).toBe('5')
   })
 
   it('ends the game when the walls change, and waits for a start', async () => {
@@ -218,7 +218,7 @@ describe('SnakeGame', () => {
 
   it('renders on a server', () => {
     const html = renderToString(<SnakeGame label="Schlange" className="mine" />)
-    expect(html).toContain('dw-game dw-snake mine')
+    expect(html).toContain('dz-game dz-snake mine')
     expect(html).toContain('Schlange')
     expect(html).not.toContain('<button')
   })

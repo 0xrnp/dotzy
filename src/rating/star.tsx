@@ -29,11 +29,11 @@ export type Lit = 0 | 0.5 | 1
 /** A star made of dots. `order` is its place in the row: a change runs along it. */
 export const Star = ({ lit, order }: { lit: Lit; order: number }) => (
   <svg
-    className="dw-rating-star"
+    className="dz-rating-star"
     viewBox="-15 -15 30 30"
     aria-hidden="true"
     data-lit={lit}
-    style={{ '--dw-order': order } as CSSProperties}
+    style={{ '--dz-order': order } as CSSProperties}
   >
     {SPOTS.map(([x, y]) => (
       <circle key={`${x} ${y}`} cx={x} cy={y} r="1.5" data-lit={lit === 1 || (lit > 0 && x <= 0)} />

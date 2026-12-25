@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { Sentence } from '.'
 
 const arriving = (root: Element) =>
-  [...root.querySelectorAll('.dw-sentence-new')].map((word) => word.textContent)
+  [...root.querySelectorAll('.dz-sentence-new')].map((word) => word.textContent)
 const live = (root: Element) => root.querySelectorAll('[aria-live="polite"]')
 
 describe('Sentence', () => {
@@ -27,7 +27,7 @@ describe('Sentence', () => {
     )
     expect(arriving(container)).toEqual(['the', 'mail', 'server'])
     expect(
-      [...container.querySelectorAll<HTMLElement>('.dw-sentence-new')].map(
+      [...container.querySelectorAll<HTMLElement>('.dz-sentence-new')].map(
         (word) => word.style.animationDelay,
       ),
     ).toEqual(['0ms', '22ms', '44ms'])

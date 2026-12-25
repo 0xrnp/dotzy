@@ -45,16 +45,16 @@ export function EventButton<E extends CalendarEvent>({
     <button
       {...rest}
       type="button"
-      className="dw-cal-event"
+      className="dz-cal-event"
       data-look={look}
       data-before={before || undefined}
       data-after={after || undefined}
       aria-label={`${span.event.title}, ${write.when(span)}`}
       style={{ ...own, ...style }}
     >
-      {time && look !== 'block' ? <span className="dw-cal-time">{time} </span> : null}
+      {time && look !== 'block' ? <span className="dz-cal-time">{time} </span> : null}
       {span.event.title}
-      {time && look === 'block' ? <span className="dw-cal-time"> {time}</span> : null}
+      {time && look === 'block' ? <span className="dz-cal-time"> {time}</span> : null}
     </button>
   )
 }
@@ -88,18 +88,18 @@ export function DayRow<E extends CalendarEvent>({
 }: DayRowProps<E>) {
   return (
     <ul
-      className="dw-cal-row"
-      style={{ gridTemplateRows: `auto repeat(${room}, var(--dw-cal-lane)) 6px` }}
+      className="dz-cal-row"
+      style={{ gridTemplateRows: `auto repeat(${room}, var(--dz-cal-lane)) 6px` }}
     >
       {Array.from({ length: 7 }, (_, at) => first + at).map((day, at) => (
-        <li key={day} className="dw-cal-day">
+        <li key={day} className="dz-cal-day">
           <div
-            className="dw-cal-cell"
+            className="dz-cal-cell"
             style={{ gridColumn: at + 1 }}
             data-today={day === today || undefined}
             data-outside={outside?.(day) || undefined}
           >
-            <span className="dw-hidden">
+            <span className="dz-hidden">
               {day === today ? `${words.today}, ` : null}
               {write.full(dayAt(day))}
             </span>

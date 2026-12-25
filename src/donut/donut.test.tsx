@@ -101,7 +101,7 @@ describe('Donut', () => {
 
   it('shows a part when the pointer is on its name', async () => {
     const { container } = render(donut())
-    const names = container.querySelectorAll('.dw-donut-list > li')
+    const names = container.querySelectorAll('.dz-donut-list > li')
     await userEvent.hover(names[1] as Element)
     expect(screen.getByText('web, 25%')).toBeTruthy()
   })

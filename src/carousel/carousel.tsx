@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react'
 import { Icon } from '../look/icon'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import './carousel.css'
 
@@ -23,7 +23,7 @@ export interface CarouselProps
   className?: string | undefined
   /** Names the carousel. */
   label: string
-  /** One fills the view. Set `--dw-carousel-item` to a width to show several. */
+  /** One fills the view. Set `--dz-carousel-item` to a width to show several. */
   items: readonly CarouselItem[]
   previousLabel?: string | undefined
   nextLabel?: string | undefined
@@ -52,7 +52,7 @@ export function Carousel({
   empty = 'Nothing to show',
   ...rest
 }: CarouselProps) {
-  const { motion } = useDotwork()
+  const { motion } = useDotzy()
   const view = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLUListElement>(null)
   const [shown, setShown] = useState({ first: 0, last: 0 })
@@ -129,30 +129,30 @@ export function Carousel({
       aria-roledescription="carousel"
       {...rest}
       aria-label={label}
-      className={className ? `dw-carousel ${className}` : 'dw-carousel'}
+      className={className ? `dz-carousel ${className}` : 'dz-carousel'}
     >
       {count === 0 ? (
-        <p className="dw-carousel-empty">{empty}</p>
+        <p className="dz-carousel-empty">{empty}</p>
       ) : (
         <>
           <ScrollArea.Root>
             <ScrollArea.Viewport
               ref={view}
-              className="dw-carousel-view"
+              className="dz-carousel-view"
               role="group"
               aria-label={label}
               onKeyDown={onKeyDown}
             >
-              <ul ref={list} className="dw-carousel-items">
+              <ul ref={list} className="dz-carousel-items">
                 {items.map(({ id, content }) => (
                   <li key={id}>{content}</li>
                 ))}
               </ul>
             </ScrollArea.Viewport>
           </ScrollArea.Root>
-          <div className="dw-carousel-bar">
+          <div className="dz-carousel-bar">
             <Button
-              className="dw-carousel-button"
+              className="dz-carousel-button"
               aria-label={previousLabel}
               disabled={first === 0}
               focusableWhenDisabled
@@ -161,7 +161,7 @@ export function Carousel({
               <Icon name="arrow-left" />
             </Button>
             <Button
-              className="dw-carousel-button"
+              className="dz-carousel-button"
               aria-label={nextLabel}
               disabled={last === count - 1}
               focusableWhenDisabled
@@ -169,8 +169,8 @@ export function Carousel({
             >
               <Icon name="arrow-right" />
             </Button>
-            <Wire className="dw-carousel-wire" value={(last + 1) / count} options={WIRE} />
-            <span className="dw-carousel-position" aria-live="polite">
+            <Wire className="dz-carousel-wire" value={(last + 1) / count} options={WIRE} />
+            <span className="dz-carousel-position" aria-live="polite">
               {position(first + 1, last + 1, count)}
             </span>
           </div>

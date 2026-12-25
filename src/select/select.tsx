@@ -3,7 +3,7 @@ import { Select as Base } from '@base-ui/react/select'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
 import { Icon } from '../look/icon'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import './select.css'
 
@@ -55,7 +55,7 @@ export function Select<V extends string = string>({
   className,
   ...rest
 }: SelectProps<V>) {
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const message = disabled ? undefined : error || undefined
   const [open, setOpen] = useState(false)
   const [chosen, setChosen, ref] = useHeld<V | null>(value, defaultValue ?? null)
@@ -63,7 +63,7 @@ export function Select<V extends string = string>({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `dw-select ${className}` : 'dw-select'}
+      className={className ? `dz-select ${className}` : 'dz-select'}
       disabled={disabled}
       invalid={Boolean(message)}
     >
@@ -81,15 +81,15 @@ export function Select<V extends string = string>({
         name={name}
       >
         <Head required={required} requiredLabel={requiredLabel}>
-          <Base.Label className="dw-field-label">{label}</Base.Label>
+          <Base.Label className="dz-field-label">{label}</Base.Label>
         </Head>
-        <Base.Trigger {...rest} className="dw-select-trigger">
-          <Base.Value className="dw-select-value" placeholder={placeholder} />
-          <Base.Icon className="dw-select-icon" aria-hidden="true">
+        <Base.Trigger {...rest} className="dz-select-trigger">
+          <Base.Value className="dz-select-value" placeholder={placeholder} />
+          <Base.Icon className="dz-select-icon" aria-hidden="true">
             <Icon name="down" />
           </Base.Icon>
           <Wire
-            className="dw-select-wire"
+            className="dz-select-wire"
             signal={message ? 'strained' : open ? 'lit' : 'idle'}
             value={message && open ? 1 : undefined}
             options={WIRE}
@@ -97,24 +97,24 @@ export function Select<V extends string = string>({
         </Base.Trigger>
         <Base.Portal container={portal}>
           <Base.Positioner
-            className="dw-select-positioner"
+            className="dz-select-positioner"
             alignItemWithTrigger={false}
             sideOffset={6}
             collisionPadding={8}
           >
-            <Base.Popup className="dw-select-popup">
-              {options.length === 0 ? <div className="dw-select-empty">{emptyText}</div> : null}
-              <Base.List className="dw-select-list">
+            <Base.Popup className="dz-select-popup">
+              {options.length === 0 ? <div className="dz-select-empty">{emptyText}</div> : null}
+              <Base.List className="dz-select-list">
                 {options.map((option) => (
                   <Base.Item
                     key={option.value}
                     value={option.value}
                     label={option.label}
                     disabled={option.disabled ?? false}
-                    className="dw-select-item"
+                    className="dz-select-item"
                   >
                     <Base.ItemText>{option.label}</Base.ItemText>
-                    <Base.ItemIndicator className="dw-select-mark">
+                    <Base.ItemIndicator className="dz-select-mark">
                       <Icon name="check" />
                     </Base.ItemIndicator>
                   </Base.Item>

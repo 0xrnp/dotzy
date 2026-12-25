@@ -1,7 +1,7 @@
 import { Autocomplete } from '@base-ui/react/autocomplete'
 import { Dialog } from '@base-ui/react/dialog'
 import { type ComponentProps, useMemo, useRef, useState } from 'react'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import { useHotkey } from './hotkey'
 import { type CommandGroup, type CommandItem, search } from './search'
@@ -61,18 +61,18 @@ export function Command({
     return true
   })
 
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const input = useRef<HTMLInputElement>(null)
 
   return (
     <Dialog.Root open={open} onOpenChange={(next) => setOpen(next)}>
       <Dialog.Portal container={portal}>
-        <Dialog.Backdrop className="dw-command-backdrop" />
+        <Dialog.Backdrop className="dz-command-backdrop" />
         <Dialog.Popup
           initialFocus={input}
           aria-label={label}
           {...rest}
-          className={className ? `dw-command ${className}` : 'dw-command'}
+          className={className ? `dz-command ${className}` : 'dz-command'}
         >
           <Menu
             items={items}
@@ -86,7 +86,7 @@ export function Command({
               void item.onSelect()
             }}
           />
-          <Dialog.Close className="dw-command-close">{closeLabel}</Dialog.Close>
+          <Dialog.Close className="dz-command-close">{closeLabel}</Dialog.Close>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
@@ -125,27 +125,27 @@ function Menu({ items, input, label, placeholder, emptyText, resultsText, onRun 
     >
       <Autocomplete.Input
         ref={input}
-        className="dw-command-input"
+        className="dz-command-input"
         aria-label={label}
         placeholder={placeholder}
       />
       <Wire
-        className="dw-command-wire"
+        className="dz-command-wire"
         signal={count ? 'idle' : 'open'}
         value={count ? 1 : undefined}
         options={WIRE}
       />
-      <Autocomplete.Status className="dw-hidden">
+      <Autocomplete.Status className="dz-hidden">
         {count ? resultsText(count) : null}
       </Autocomplete.Status>
       <Autocomplete.Empty>
-        {count ? null : <div className="dw-command-empty">{emptyText}</div>}
+        {count ? null : <div className="dz-command-empty">{emptyText}</div>}
       </Autocomplete.Empty>
-      <Autocomplete.List className="dw-command-list">
+      <Autocomplete.List className="dz-command-list">
         {(group: CommandGroup) => (
-          <Autocomplete.Group key={group.value} items={group.items} className="dw-command-group">
+          <Autocomplete.Group key={group.value} items={group.items} className="dz-command-group">
             {group.value ? (
-              <Autocomplete.GroupLabel className="dw-command-heading">
+              <Autocomplete.GroupLabel className="dz-command-heading">
                 {group.value}
               </Autocomplete.GroupLabel>
             ) : null}
@@ -155,11 +155,11 @@ function Menu({ items, input, label, placeholder, emptyText, resultsText, onRun 
                   key={item.id}
                   value={item}
                   disabled={item.disabled ?? false}
-                  className="dw-command-item"
+                  className="dz-command-item"
                   onClick={() => onRun(item)}
                 >
-                  <span className="dw-command-label">{item.label}</span>
-                  {item.shortcut ? <kbd className="dw-command-key">{item.shortcut}</kbd> : null}
+                  <span className="dz-command-label">{item.label}</span>
+                  {item.shortcut ? <kbd className="dz-command-key">{item.shortcut}</kbd> : null}
                 </Autocomplete.Item>
               )}
             </Autocomplete.Collection>

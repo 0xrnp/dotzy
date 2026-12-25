@@ -1,7 +1,7 @@
 import { Button as BaseButton } from '@base-ui/react/button'
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react'
 import type { Signal } from '../engine/signal'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import '../button/button.css'
 import './hold-button.css'
@@ -72,7 +72,7 @@ export function HoldButton({
   onBlur,
   ...rest
 }: HoldButtonProps) {
-  const still = useDotwork().motion === 'off'
+  const still = useDotzy().motion === 'off'
   const [phase, setPhase] = useState<Phase>('idle')
   const [share, setShare] = useState(0)
   const [touched, setTouched] = useState(false)
@@ -190,7 +190,7 @@ export function HoldButton({
     <>
       <BaseButton
         {...rest}
-        className={className ? `dw-button dw-hold-button ${className}` : 'dw-button dw-hold-button'}
+        className={className ? `dz-button dz-hold-button ${className}` : 'dz-button dz-hold-button'}
         data-variant={variant}
         data-phase={phase}
         aria-busy={phase === 'busy' || undefined}
@@ -246,19 +246,19 @@ export function HoldButton({
         }}
       >
         {labels.map(([name, label]) => (
-          <span key={name} className="dw-button-label" aria-hidden={name !== phase || undefined}>
+          <span key={name} className="dz-button-label" aria-hidden={name !== phase || undefined}>
             {label}
           </span>
         ))}
         <Wire
-          className="dw-button-wire"
+          className="dz-button-wire"
           signal={signal}
           value={signal === 'down' ? filled : undefined}
           rate={still ? 0 : holding ? 1000 / duration : filled === 0 ? BACK_RATE : 0}
           options={WIRE}
         />
       </BaseButton>
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {phase === 'asking'
           ? againLabel
           : phase === 'done'

@@ -1,26 +1,26 @@
-@layer dotwork {
-  .dw-aside {
-    counter-increment: dw-aside;
+@layer dotzy {
+  .dz-aside {
+    counter-increment: dz-aside;
   }
-  .dw-aside-mark {
+  .dz-aside-mark {
     position: relative;
     padding: 0 2px;
-    color: var(--dw-accent);
+    color: var(--dz-accent);
     font-size: 0.75em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     vertical-align: super;
     line-height: 0;
   }
-  .dw-aside-ref::before,
-  .dw-aside-note::before {
-    content: "[" counter(dw-aside, lower-alpha) "]";
+  .dz-aside-ref::before,
+  .dz-aside-note::before {
+    content: "[" counter(dz-aside, lower-alpha) "]";
   }
   /* The mark is text with a word joiner before it, so it stays on the line of its word. */
-  .dw-aside-ref::before {
-    content: "\2060[" counter(dw-aside, lower-alpha) "]";
+  .dz-aside-ref::before {
+    content: "\2060[" counter(dz-aside, lower-alpha) "]";
   }
   /* Over the mark, because a line may always break before a button. At least 24px to press. */
-  .dw-aside-toggle {
+  .dz-aside-toggle {
     position: absolute;
     inset: 50% auto auto 50%;
     width: 26px;
@@ -31,21 +31,21 @@
     transform: translate(-50%, -50%);
     cursor: pointer;
   }
-  .dw-aside-toggle:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-aside-toggle:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-aside[data-open] .dw-aside-ref {
+  .dz-aside[data-open] .dz-aside-ref {
     text-decoration: underline;
   }
-  .dw-aside-note {
+  .dz-aside-note {
     display: block;
     margin-block: 8px;
     padding: 8px 12px;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
-    color: var(--dw-quiet);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-style: normal;
     font-weight: normal;
@@ -54,28 +54,28 @@
     text-indent: 0;
     overflow-wrap: anywhere;
   }
-  .dw-aside-note::before {
+  .dz-aside-note::before {
     margin-inline-end: 6px;
-    color: var(--dw-accent);
+    color: var(--dz-accent);
   }
-  .dw-aside[data-live]:not([data-open]) > .dw-aside-note {
+  .dz-aside[data-live]:not([data-open]) > .dz-aside-note {
     display: none;
   }
 
-  @container dw-notes (width >= 60rem) {
-    .dw-aside-toggle {
+  @container dz-notes (width >= 60rem) {
+    .dz-aside-toggle {
       display: none;
     }
-    .dw-aside[data-open] .dw-aside-ref {
+    .dz-aside[data-open] .dz-aside-ref {
       text-decoration: none;
     }
-    .dw-aside > .dw-aside-note,
-    .dw-aside[data-live]:not([data-open]) > .dw-aside-note {
+    .dz-aside > .dz-aside-note,
+    .dz-aside[data-live]:not([data-open]) > .dz-aside-note {
       display: block;
       float: right;
       clear: right;
-      width: var(--dw-notes-width, 14rem);
-      margin: 4px calc(-1 * (var(--dw-notes-width, 14rem) + var(--dw-notes-gap, 2rem))) 12px 0;
+      width: var(--dz-notes-width, 14rem);
+      margin: 4px calc(-1 * (var(--dz-notes-width, 14rem) + var(--dz-notes-gap, 2rem))) 12px 0;
       padding: 0;
       border: 0;
       background: none;
@@ -84,14 +84,14 @@
 
   /* Paper cannot be pressed, so every note is printed. */
   @media print {
-    .dw-aside-toggle {
+    .dz-aside-toggle {
       display: none;
     }
-    .dw-aside[data-open] .dw-aside-ref {
+    .dz-aside[data-open] .dz-aside-ref {
       text-decoration: none;
     }
-    .dw-aside > .dw-aside-note,
-    .dw-aside[data-live]:not([data-open]) > .dw-aside-note {
+    .dz-aside > .dz-aside-note,
+    .dz-aside[data-live]:not([data-open]) > .dz-aside-note {
       display: block;
     }
   }

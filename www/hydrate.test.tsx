@@ -1,4 +1,4 @@
-import { pages } from 'virtual:dotwork/pages'
+import { pages } from 'virtual:dotzy/pages'
 import { act } from '@testing-library/react'
 import { hydrateRoot } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
@@ -13,7 +13,7 @@ const addresses = [
   '/components',
   '/guides',
   ...guides,
-  ...['button', 'command', 'date-picker', 'dotwork', 'site-frame'].map(
+  ...['button', 'command', 'date-picker', 'dotzy', 'site-frame'].map(
     (name) => `/components/${name}`,
   ),
 ]

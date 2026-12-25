@@ -181,20 +181,20 @@ export function LogView({
     const fields = fieldsOf(line)
     const isOpen = open.has(id)
     return (
-      <div className="dw-log-line" data-level={level}>
+      <div className="dz-log-line" data-level={level}>
         {when && !Number.isNaN(when.getTime()) ? (
           // A server has another time zone. A new element takes the place of what it wrote.
           <time key={String(live)} dateTime={when.toISOString()} suppressHydrationWarning>
             {(formatTime ?? clock)(when)}
           </time>
         ) : null}
-        {level ? <span className="dw-log-level">{words.level[level] ?? level}</span> : null}
-        <div className="dw-log-text">
+        {level ? <span className="dz-log-level">{words.level[level] ?? level}</span> : null}
+        <div className="dz-log-text">
           {text}
           {fields.length > 0 ? (
             <button
               type="button"
-              className="dw-log-fold"
+              className="dz-log-fold"
               aria-expanded={isOpen}
               tabIndex={focused === null || focused === id ? 0 : -1}
               onClick={() => fold(line, !isOpen)}
@@ -207,7 +207,7 @@ export function LogView({
             </button>
           ) : null}
           {isOpen && fields.length > 0 ? (
-            <dl className="dw-log-fields">
+            <dl className="dz-log-fields">
               {fields.map(([name, value]) => (
                 <div key={name}>
                   <dt>{name}</dt>
@@ -223,10 +223,10 @@ export function LogView({
 
   const switches = LOG_LEVELS.filter((level) => counts.has(level) || !levels.includes(level))
   return (
-    <div {...rest} className={className ? `dw-log ${className}` : 'dw-log'}>
+    <div {...rest} className={className ? `dz-log ${className}` : 'dz-log'}>
       {switches.length > 0 ? (
-        <fieldset className="dw-log-levels">
-          <legend className="dw-hidden">{words.levels}</legend>
+        <fieldset className="dz-log-levels">
+          <legend className="dz-hidden">{words.levels}</legend>
           {switches.map((level) => (
             <Toggle
               key={level}
@@ -234,7 +234,7 @@ export function LogView({
               onPressedChange={(on) => change(level, on)}
             >
               {words.level[level]}{' '}
-              <span className="dw-log-count">{number(counts.get(level) ?? 0)}</span>
+              <span className="dz-log-count">{number(counts.get(level) ?? 0)}</span>
             </Toggle>
           ))}
         </fieldset>

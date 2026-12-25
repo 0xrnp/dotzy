@@ -132,7 +132,7 @@ describe('HashTableView', () => {
   it('draws only some of a very large table', () => {
     const buckets = Array.from({ length: 4096 }, (_, i) => (i % 2 ? i : null))
     const { container } = render(view([frame({ buckets, key: 'k', hash: 4000 })]))
-    expect(container.querySelectorAll('.dw-hash-bucket')).toHaveLength(32)
+    expect(container.querySelectorAll('.dz-hash-bucket')).toHaveLength(32)
     expect(read()[1]).toBe('2048 keys in 4096 buckets')
     expect(read().at(-1)).toBe('4064 more buckets')
   })
@@ -144,7 +144,7 @@ describe('HashTableView', () => {
       const heads = [...container.querySelectorAll('[data-head]')].map((head) =>
         head.getAttribute('data-head'),
       )
-      const sum = container.querySelector('.dw-hash-sum')?.textContent
+      const sum = container.querySelector('.dz-hash-sum')?.textContent
       const found = { text: read().slice(0, 2), heads, sum }
       unmount()
       return found

@@ -1,7 +1,7 @@
 import { Toggle } from '@base-ui/react/toggle'
 import { type ComponentPropsWithoutRef, useCallback, useEffect, useRef, useState } from 'react'
 import type { Tone } from '../engine/wire'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import { ImageStage } from './stage'
 import './dot-image.css'
@@ -47,7 +47,7 @@ export function DotImage({
   const [shown, setShown] = useState<'waiting' | 'dots' | 'plain'>('waiting')
   const [whole, setWhole] = useState(false)
   const press = useRef<{ x: number; y: number } | null>(null)
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const latest = useRef({ look: { columns, color }, whole, motion })
   latest.current = { look: { columns, color }, whole, motion }
 
@@ -82,7 +82,7 @@ export function DotImage({
 
   return (
     <span
-      className={className ? `dw-dot-image ${className}` : 'dw-dot-image'}
+      className={className ? `dz-dot-image ${className}` : 'dz-dot-image'}
       data-shown={live && !(wasThere && shown === 'waiting') ? shown : undefined}
       onPointerMove={({ clientX, clientY }) => stage.current?.point({ x: clientX, y: clientY })}
       onPointerLeave={() => stage.current?.point(null)}
@@ -103,13 +103,13 @@ export function DotImage({
         }}
       />
       {live ? (
-        <span className="dw-dot-image-dots" aria-hidden="true">
+        <span className="dz-dot-image-dots" aria-hidden="true">
           <canvas ref={canvas} />
         </span>
       ) : null}
       {reveal === 'press' && shown === 'dots' ? (
         <Toggle
-          className="dw-dot-image-press"
+          className="dz-dot-image-press"
           aria-label={revealLabel}
           pressed={whole}
           onPressedChange={setWhole}

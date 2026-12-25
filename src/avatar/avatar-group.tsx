@@ -34,7 +34,7 @@ export function AvatarGroup({
   const shown = people.slice(0, max)
   const hidden = people.slice(shown.length)
   return (
-    <ul {...rest} className={className ? `dw-avatar-group ${className}` : 'dw-avatar-group'}>
+    <ul {...rest} className={className ? `dz-avatar-group ${className}` : 'dz-avatar-group'}>
       {shown.map(({ id, ...person }) => (
         <li key={id ?? person.name}>
           <Avatar {...person} size={size} signalLabels={signalLabels} />
@@ -43,7 +43,7 @@ export function AvatarGroup({
       {hidden.length > 0 ? (
         <li>
           <span
-            className="dw-avatar-more"
+            className="dz-avatar-more"
             role="img"
             aria-label={moreLabel(hidden)}
             style={{ minWidth: size, height: size, fontSize: size * 0.34 }}

@@ -112,25 +112,25 @@ export function Sequence({ actors, frames, step, describe, words, ...rest }: Seq
   const nodes: DiagramNode[] = [
     ...actors.map(({ id }) => ({
       id: lifeKey(id),
-      content: <span className="dw-sequence-life" />,
+      content: <span className="dz-sequence-life" />,
     })),
     ...actors.map(({ id, label = id }) => ({
       id: actorKey(id),
-      content: <span className="dw-picture-box dw-sequence-actor">{label}</span>,
+      content: <span className="dz-picture-box dz-sequence-actor">{label}</span>,
     })),
     // Later events are there but cannot be seen, so the picture has its full height from the start.
     ...all.map(({ event, step }, i) => ({
       id: textKey(i),
       content: (
         <span
-          className={event.kind === 'note' ? 'dw-picture-box dw-sequence-text' : 'dw-sequence-text'}
+          className={event.kind === 'note' ? 'dz-picture-box dz-sequence-text' : 'dz-sequence-text'}
           data-kind={event.kind}
           data-when={step > at ? 'later' : step === at ? 'now' : undefined}
           data-mark={event.kind === 'message' ? undefined : event.mark}
           data-bad={(event.kind === 'message' && (event.lost || event.failed)) || undefined}
           data-side={event.kind === 'wait' && event.on === last ? 'left' : undefined}
         >
-          {event.kind === 'wait' ? <span className="dw-sequence-bar dw-fill" /> : null}
+          {event.kind === 'wait' ? <span className="dz-sequence-bar dz-fill" /> : null}
           <span>{event.text}</span>
           {event.kind === 'message' && (event.lost || event.failed) ? <Icon name="close" /> : null}
         </span>
@@ -183,9 +183,9 @@ export function Sequence({ actors, frames, step, describe, words, ...rest }: Seq
         }
         focus={focus}
       />
-      {describe ? <p className="dw-hidden">{describe(frame)}</p> : null}
+      {describe ? <p className="dz-hidden">{describe(frame)}</p> : null}
       {describe ? null : (
-        <ol className="dw-hidden">
+        <ol className="dz-hidden">
           {told
             .map(({ event }, i) => ({ key: textKey(i), text: tell(event) }))
             .map(({ key, text }) => (

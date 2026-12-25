@@ -8,7 +8,7 @@ import { ReleaseNote } from '/release-note.tsx'
 
 <ReleaseNote />
 
-Dotwork needs React 19. There are two ways to add it, and both draw the same.
+Dotzy needs React 19. There are two ways to add it, and both draw the same.
 
 | | Package | Copied source |
 | --- | --- | --- |
@@ -19,15 +19,15 @@ Dotwork needs React 19. There are two ways to add it, and both draw the same.
 ## The package
 
 ```sh
-npm install dotwork
+npm install dotzy
 ```
 
-Import the styles once, and put `<Dotwork>` around the page, once. It gives
+Import the styles once, and put `<Dotzy>` around the page, once. It gives
 everything in it the theme, and popups and messages need it too.
 
 ```tsx
-import { Button, Dotwork } from 'dotwork'
-import 'dotwork/styles.css'
+import { Button, Dotzy } from 'dotzy'
+import 'dotzy/styles.css'
 
 /** Your own work. The button stays busy until it ends. */
 async function save() {
@@ -36,15 +36,15 @@ async function save() {
 
 export default function App() {
   return (
-    <Dotwork theme="ink" mode="system">
+    <Dotzy theme="ink" mode="system">
       <Button run={save}>save changes</Button>
-    </Dotwork>
+    </Dotzy>
   )
 }
 ```
 
 An app only gets the components it uses. To load fewer styles as well, take
-`dotwork/base.css` and one file for each component, such as `dotwork/button.css`.
+`dotzy/base.css` and one file for each component, such as `dotzy/button.css`.
 
 ## Copy the source
 
@@ -55,11 +55,11 @@ npx shadcn@latest add https://dots.0xrnp.in/r/button.json
 ```
 
 Every component page has its own command under "Add it to your page". The files go
-to `components/dotwork`, one folder for each component. The provider comes along:
+to `components/dotzy`, one folder for each component. The provider comes along:
 
 ```tsx
-import { Button } from '@/components/dotwork/button'
-import { Dotwork } from '@/components/dotwork/look/provider'
+import { Button } from '@/components/dotzy/button'
+import { Dotzy } from '@/components/dotzy/look/provider'
 ```
 
 The project needs a `components.json`. If it has none, run `npx shadcn@latest init`
@@ -67,13 +67,13 @@ first. With Tailwind 4, put this line above `@import "tailwindcss"`, or Tailwind
 reset takes the outlines away:
 
 ```css
-@layer theme, base, dotwork, components, utilities;
+@layer theme, base, dotzy, components, utilities;
 ```
 
 ## The font
 
 The look uses the font Recursive, which comes with neither of them. Load it with
-all its axes, or set `--dw-font` to a font of your own.
+all its axes, or set `--dz-font` to a font of your own.
 
 ```html
 <link

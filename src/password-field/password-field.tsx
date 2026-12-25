@@ -77,15 +77,15 @@ export function PasswordField({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `dw-field dw-password ${className}` : 'dw-field dw-password'}
+      className={className ? `dz-field dz-password ${className}` : 'dz-field dz-password'}
       name={name}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Head required={required} requiredLabel={requiredLabel}>
-        <Field.Label className="dw-field-label">{label}</Field.Label>
+        <Field.Label className="dz-field-label">{label}</Field.Label>
       </Head>
-      <div className="dw-password-group" ref={hideOnSubmit}>
+      <div className="dz-password-group" ref={hideOnSubmit}>
         <Field.Control
           autoCapitalize="none"
           autoCorrect="off"
@@ -93,7 +93,7 @@ export function PasswordField({
           {...rest}
           {...(value === undefined ? { defaultValue } : { value })}
           type={shown ? 'text' : 'password'}
-          className="dw-field-input dw-password-input"
+          className="dz-field-input dz-password-input"
           autoComplete={autoComplete}
           required={required}
           onValueChange={(next, details) => {
@@ -111,7 +111,7 @@ export function PasswordField({
         />
         <button
           type="button"
-          className="dw-password-toggle"
+          className="dz-password-toggle"
           aria-label={showLabel}
           aria-pressed={shown}
           disabled={disabled}
@@ -121,7 +121,7 @@ export function PasswordField({
         </button>
       </div>
       <Wire
-        className="dw-field-wire"
+        className="dz-field-wire"
         // Lit while the field has the focus. Then how far it is lit says how strong the password is,
         // and never not at all.
         signal={message ? 'strained' : focused && rated === undefined ? 'lit' : 'idle'}
@@ -134,10 +134,10 @@ export function PasswordField({
         }
         options={WIRE}
       />
-      <div className="dw-password-notes">
+      <div className="dz-password-notes">
         <Messages description={description} message={message} />
         {strength ? (
-          <span className="dw-password-strength" aria-live="polite">
+          <span className="dz-password-strength" aria-live="polite">
             {level ? `${strengthLabel}: ${level}` : null}
           </span>
         ) : null}

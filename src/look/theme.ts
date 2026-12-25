@@ -59,6 +59,6 @@ export type Theme = ThemeName | (string & {})
 
 export function colorStyle(colors: Partial<ThemeTokens>): CSSProperties {
   return Object.fromEntries(
-    Object.entries(colors).map(([token, color]) => [`--dw-${token}`, color]),
+    Object.entries(colors).map(([token, color]) => [`--dz-${token}`, color]),
   ) as CSSProperties
 }

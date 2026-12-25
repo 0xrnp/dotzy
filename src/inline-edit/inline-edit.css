@@ -1,28 +1,28 @@
-@layer dotwork {
+@layer dotzy {
   /* Room for the two buttons is always kept, so that no line breaks anew when they come. */
-  .dw-inline-row {
+  .dz-inline-row {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 64px;
     gap: 8px;
     align-items: start;
   }
-  .dw-inline-cell {
+  .dz-inline-cell {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     margin: 0;
     font: inherit;
   }
   /* The text and the field are the same box, so nothing moves when one becomes the other. */
-  .dw-inline-text {
+  .dz-inline-text {
     display: block;
     grid-area: 1 / 1;
     width: 100%;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
     margin: 0;
     padding: 6px 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
     color: inherit;
     font: inherit;
@@ -32,75 +32,75 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
-  button.dw-inline-text {
+  button.dz-inline-text {
     cursor: text;
   }
-  .dw-inline-text:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-inline-text:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-inline-text > [data-empty] {
-    color: var(--dw-quiet);
+  .dz-inline-text > [data-empty] {
+    color: var(--dz-quiet);
   }
-  .dw-inline-size {
+  .dz-inline-size {
     visibility: hidden;
   }
   /* The wire under it is the focus mark. */
-  .dw-inline-input,
-  .dw-inline-input:focus-visible {
+  .dz-inline-input,
+  .dz-inline-input:focus-visible {
     overflow: hidden;
     outline: none;
     resize: none;
   }
-  .dw-inline-input::placeholder {
-    color: var(--dw-quiet);
+  .dz-inline-input::placeholder {
+    color: var(--dz-quiet);
   }
-  .dw-inline[data-disabled] .dw-inline-text {
-    color: var(--dw-quiet);
+  .dz-inline[data-disabled] .dz-inline-text {
+    color: var(--dz-quiet);
   }
 
-  .dw-inline-actions {
+  .dz-inline-actions {
     display: flex;
     gap: 4px;
     align-items: center;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
   }
-  .dw-inline-button {
+  .dz-inline-button {
     display: grid;
     place-items: center;
     width: 30px;
     height: 30px;
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     cursor: pointer;
-    transition: scale var(--dw-move-pop);
+    transition: scale var(--dz-move-pop);
   }
-  .dw-inline-button:hover {
-    color: var(--dw-ink);
+  .dz-inline-button:hover {
+    color: var(--dz-ink);
   }
-  .dw-inline-button:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-inline-button:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-inline-button:active {
+  .dz-inline-button:active {
     scale: 0.86;
   }
-  .dw-inline-button[aria-disabled] {
-    color: var(--dw-faint);
+  .dz-inline-button[aria-disabled] {
+    color: var(--dz-faint);
     cursor: default;
   }
 
-  .dw-inline-wire {
-    transition: opacity var(--dw-move-snap);
+  .dz-inline-wire {
+    transition: opacity var(--dz-move-snap);
   }
-  .dw-inline:not([data-editing], [data-invalid], :hover, :focus-within) > .dw-inline-wire {
+  .dz-inline:not([data-editing], [data-invalid], :hover, :focus-within) > .dz-inline-wire {
     opacity: 0.45;
   }
   @media (forced-colors: active) {
-    .dw-inline-input:focus-visible {
+    .dz-inline-input:focus-visible {
       outline: 2px solid;
     }
   }

@@ -19,7 +19,7 @@ function DotFieldDemo() {
         <h3 style={{ margin: 0, fontSize: 'clamp(30px, 5vw, 56px)', lineHeight: 1.1 }}>
           Tide tables for small boats
         </h3>
-        <p style={{ maxWidth: '34em', margin: '16px 0 28px', color: 'var(--dw-quiet)' }}>
+        <p style={{ maxWidth: '34em', margin: '16px 0 28px', color: 'var(--dz-quiet)' }}>
           Know when to leave and when to be back, for four hundred harbours, on paper or on your
           phone. Works without a signal.
         </p>

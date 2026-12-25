@@ -4,7 +4,7 @@ import { type ComponentProps, type ReactNode, useId, useMemo, useRef, useState }
 import { Head, Messages, useHeld } from '../field/parts'
 import { Icon } from '../look/icon'
 import { useLocale } from '../look/locale'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import { clockOf, showsHalves } from './clock'
 import { Picker } from './picker'
@@ -87,7 +87,7 @@ export function TimeField({
   // As in `Field`, nothing is said about a time until the field has been left once.
   const [left, setLeft] = useState(false)
   const [open, setOpen] = useState(false)
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const group = useRef<HTMLDivElement>(null)
   const [halves, setHalves] = useState<boolean>()
   const locale = useLocale()
@@ -124,13 +124,13 @@ export function TimeField({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `dw-field dw-time ${className}` : 'dw-field dw-time'}
+      className={className ? `dz-field dz-time ${className}` : 'dz-field dz-time'}
       name={name}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Head required={required} requiredLabel={requiredLabel}>
-        <Field.Label id={labelId} className="dw-field-label">
+        <Field.Label id={labelId} className="dz-field-label">
           {label}
         </Field.Label>
       </Head>
@@ -142,12 +142,12 @@ export function TimeField({
           setOpen(next)
         }}
       >
-        <div ref={group} className="dw-time-group">
+        <div ref={group} className="dz-time-group">
           {/* The browser's own time input shows 12 or 24 hours as the visitor has it. */}
           <Field.Control
             {...rest}
             type="time"
-            className="dw-field-input dw-time-input"
+            className="dz-field-input dz-time-input"
             value={time ?? ''}
             min={min}
             max={max}
@@ -179,7 +179,7 @@ export function TimeField({
           />
           <Popover.Trigger
             id={openId}
-            className="dw-time-open"
+            className="dz-time-open"
             aria-label={openLabel}
             aria-labelledby={`${openId} ${labelId}`}
             disabled={disabled || readOnly}
@@ -190,7 +190,7 @@ export function TimeField({
         <Popover.Portal container={portal}>
           {/* Offset past the wire, which stays lit while this is open. */}
           <Popover.Positioner
-            className="dw-time-positioner"
+            className="dz-time-positioner"
             anchor={group}
             align="end"
             sideOffset={16}
@@ -198,7 +198,7 @@ export function TimeField({
           >
             <Popover.Popup
               ref={popup}
-              className="dw-time-popup"
+              className="dz-time-popup"
               aria-labelledby={`${openId} ${labelId}`}
               initialFocus={() =>
                 popup.current?.querySelector<HTMLElement>('input:checked') ??
@@ -230,7 +230,7 @@ export function TimeField({
         </Popover.Portal>
       </Popover.Root>
       <Wire
-        className="dw-field-wire"
+        className="dz-field-wire"
         signal={message ? 'strained' : focused || open ? 'lit' : 'idle'}
         value={message && (focused || open) ? 1 : undefined}
         options={WIRE}

@@ -1,86 +1,86 @@
-@layer dotwork {
-  .dw-sources {
+@layer dotzy {
+  .dz-sources {
     width: 100%;
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .dw-sources-unknown {
-    color: var(--dw-quiet);
+  .dz-sources-unknown {
+    color: var(--dz-quiet);
   }
-  .dw-sources-end {
+  .dz-sources-end {
     margin-top: 20px;
-    font-family: var(--dw-font);
+    font-family: var(--dz-font);
     font-size: 0.875em;
-    font-variation-settings: var(--dw-font-settings);
+    font-variation-settings: var(--dz-font-settings);
   }
-  .dw-sources-heading {
+  .dz-sources-heading {
     margin: 0 0 4px;
     font-size: 1em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-sources-list {
+  .dz-sources-list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .dw-sources-list > li {
+  .dz-sources-list > li {
     display: grid;
     grid-template-columns: 3ch minmax(0, 1fr) auto;
     align-items: baseline;
     padding: 5px 0;
-    border-top: 1px dotted var(--dw-line);
+    border-top: 1px dotted var(--dz-line);
     line-height: 1.5;
     scroll-margin-block: 16px;
   }
-  .dw-sources-list > li[hidden] {
+  .dz-sources-list > li[hidden] {
     display: none;
   }
-  .dw-sources-list > li:target {
-    outline: 1px solid var(--dw-accent);
+  .dz-sources-list > li:target {
+    outline: 1px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-sources-number {
-    color: var(--dw-accent);
+  .dz-sources-number {
+    color: var(--dz-accent);
     font-variant-numeric: tabular-nums;
   }
-  a.dw-sources-title {
+  a.dz-sources-title {
     padding-block: 2px;
     color: inherit;
-    text-decoration-color: var(--dw-faint);
+    text-decoration-color: var(--dz-faint);
     text-underline-offset: 3px;
   }
-  a.dw-sources-title:hover {
+  a.dz-sources-title:hover {
     text-decoration-color: currentColor;
   }
-  a.dw-sources-title:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  a.dz-sources-title:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-sources-site,
-  .dw-sources-excerpt {
-    color: var(--dw-quiet);
+  .dz-sources-site,
+  .dz-sources-excerpt {
+    color: var(--dz-quiet);
   }
-  .dw-sources-excerpt {
+  .dz-sources-excerpt {
     display: block;
   }
   /* Its room is there before the first mark is, so that the words beside it stay where they are. */
-  .dw-sources-back {
+  .dz-sources-back {
     align-self: start;
     min-width: 24px;
     text-align: end;
   }
-  .dw-sources-end > .dw-button {
+  .dz-sources-end > .dz-button {
     margin-top: 8px;
   }
-  .dw-sources-card-title {
+  .dz-sources-card-title {
     margin: 0;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-sources-card-site {
+  .dz-sources-card-site {
     margin: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
-  .dw-sources-card-excerpt {
+  .dz-sources-card-excerpt {
     margin: 6px 0 0;
   }
 }

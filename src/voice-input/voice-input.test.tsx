@@ -2,7 +2,7 @@ import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fakeCanvases, pass, sizeOf, stop } from '../dot-board/canvas.test.helper'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { VoiceInput } from '.'
 import { loudness } from './listen'
 
@@ -127,9 +127,9 @@ describe('VoiceInput', () => {
     sizeOf(COLUMNS * 4)
     const read = fakeCanvases()
     render(
-      <Dotwork motion="off">
+      <Dotzy motion="off">
         <VoiceInput state="listening" level={0.5} />
-      </Dotwork>,
+      </Dotzy>,
     )
     await pass(1)
     expect(new Set(heights(read))).toEqual(new Set([2]))

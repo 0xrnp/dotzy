@@ -1,47 +1,47 @@
-@layer dotwork {
-  .dw-game {
+@layer dotzy {
+  .dz-game {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
     min-width: 0;
   }
   /* As wide as the board, and never narrower than its controls need. */
-  .dw-game-body {
+  .dz-game-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
-    width: var(--dw-game-width);
+    width: var(--dz-game-width);
     min-width: min(200px, 100%);
     max-width: 100%;
   }
-  .dw-game-line {
+  .dz-game-line {
     display: flex;
     flex-wrap: wrap;
     gap: 2px 20px;
     align-items: baseline;
     min-height: 1.55em;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-variant-numeric: tabular-nums;
   }
-  .dw-game-line b {
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+  .dz-game-line b {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-game-state {
+  .dz-game-state {
     margin-inline-start: auto;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
   }
-  .dw-game-score {
+  .dz-game-score {
     display: inline-block;
-    animation: dw-game-score var(--dw-move-spring);
+    animation: dz-game-score var(--dz-move-spring);
   }
-  @keyframes dw-game-score {
+  @keyframes dz-game-score {
     from {
       scale: 1.7;
-      color: var(--dw-accent);
+      color: var(--dz-accent);
     }
   }
-  .dw-game-field {
+  .dz-game-field {
     position: relative;
     justify-self: center;
     width: max-content;
@@ -49,85 +49,85 @@
     overflow: hidden;
     /* A board reads from the left, in every language. */
     direction: ltr;
-    border: 1px solid var(--dw-ink);
-    border-radius: var(--dw-radius);
+    border: 1px solid var(--dz-ink);
+    border-radius: var(--dz-radius);
     touch-action: manipulation;
     user-select: none;
     -webkit-touch-callout: none;
     -webkit-tap-highlight-color: transparent;
     cursor: pointer;
   }
-  .dw-game-field:focus-visible {
+  .dz-game-field:focus-visible {
     overflow: visible;
-    outline: 2px solid var(--dw-accent);
+    outline: 2px solid var(--dz-accent);
     outline-offset: 3px;
   }
   /* A swipe steers only while the game runs. Before and after, it scrolls the page. */
-  .dw-game-field[data-draws] {
+  .dz-game-field[data-draws] {
     cursor: crosshair;
   }
-  .dw-game[data-running] .dw-game-field {
+  .dz-game[data-running] .dz-game-field {
     touch-action: none;
   }
   /* On a board that draws, up and down scroll the page, also while it runs. */
-  .dw-game .dw-game-field[data-draws] {
+  .dz-game .dz-game-field[data-draws] {
     touch-action: pan-y;
   }
-  .dw-game-field[data-open] {
+  .dz-game-field[data-open] {
     border-style: dashed;
-    border-color: var(--dw-faint);
+    border-color: var(--dz-faint);
   }
   /* Without scripts there is no canvas to draw on, and the grid is still there. */
-  .dw-game-field[style] {
+  .dz-game-field[style] {
     background:
       radial-gradient(
         circle closest-side,
-        color-mix(in srgb, var(--dw-ink) 24%, transparent) 20%,
+        color-mix(in srgb, var(--dz-ink) 24%, transparent) 20%,
         transparent 32%
       )
-      0 0 / var(--dw-game-dot, 20px) var(--dw-game-dot, 20px);
+      0 0 / var(--dz-game-dot, 20px) var(--dz-game-dot, 20px);
   }
-  .dw-game-dots,
-  .dw-game-dots > canvas {
+  .dz-game-dots,
+  .dz-game-dots > canvas {
     display: block;
   }
-  .dw-game-cursor {
+  .dz-game-cursor {
     position: absolute;
-    border: 1px solid var(--dw-ink);
+    border: 1px solid var(--dz-ink);
     pointer-events: none;
     visibility: hidden;
     transition:
-      left var(--dw-move-snap),
-      top var(--dw-move-snap);
+      left var(--dz-move-snap),
+      top var(--dz-move-snap);
   }
-  .dw-game-field:focus-visible > .dw-game-cursor {
+  .dz-game-field:focus-visible > .dz-game-cursor {
     visibility: visible;
   }
-  .dw-game-wire.dw-wire {
+  .dz-game-wire.dz-wire {
     height: 18px;
   }
-  .dw-game-controls {
+  .dz-game-controls {
     display: flex;
     flex-wrap: wrap;
     gap: 0 20px;
     align-items: flex-start;
   }
-  .dw-game-start {
+  .dz-game-start {
     min-width: 8.5em;
   }
-  .dw-game-start[data-variant="quiet"] {
+  .dz-game-start[data-variant="quiet"] {
     justify-items: start;
   }
-  .dw-game-note,
-  .dw-game-hint {
+  .dz-game-note,
+  .dz-game-hint {
     margin: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-game-hint[data-for="touch"] {
+  .dz-game-hint[data-for="touch"] {
     display: none;
   }
-  .dw-game-pad {
+  .dz-game-pad {
     display: none;
     gap: 16px;
     justify-content: space-between;
@@ -136,21 +136,21 @@
     user-select: none;
     -webkit-touch-callout: none;
   }
-  .dw-game-pad[data-always] {
+  .dz-game-pad[data-always] {
     display: flex;
   }
   @media (pointer: coarse) {
-    .dw-game-pad {
+    .dz-game-pad {
       display: flex;
     }
-    .dw-game-hint[data-for="keys"] {
+    .dz-game-hint[data-for="keys"] {
       display: none;
     }
-    .dw-game-hint[data-for="touch"] {
+    .dz-game-hint[data-for="touch"] {
       display: block;
     }
   }
-  .dw-game-arrows {
+  .dz-game-arrows {
     display: grid;
     grid-template-areas: ". up ." "left down right";
     grid-template-columns: repeat(3, minmax(52px, 68px));
@@ -158,65 +158,65 @@
     gap: 6px;
   }
   /* Alone they sit under the middle of the board, where either thumb reaches them. */
-  .dw-game-arrows:only-child {
+  .dz-game-arrows:only-child {
     margin-inline: auto;
   }
-  .dw-game-key {
+  .dz-game-key {
     position: relative;
     display: grid;
     place-items: center;
     min-width: 0;
     padding: 0;
-    border: 1px solid var(--dw-edge);
-    border-radius: var(--dw-radius);
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     font-variation-settings: inherit;
     touch-action: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .dw-game-key[data-key="up"] {
+  .dz-game-key[data-key="up"] {
     grid-area: up;
   }
-  .dw-game-key[data-key="left"] {
+  .dz-game-key[data-key="left"] {
     grid-area: left;
   }
-  .dw-game-key[data-key="down"] {
+  .dz-game-key[data-key="down"] {
     grid-area: down;
   }
-  .dw-game-key[data-key="right"] {
+  .dz-game-key[data-key="right"] {
     grid-area: right;
   }
-  .dw-game-key[data-key="action"] {
+  .dz-game-key[data-key="action"] {
     flex: 1;
     max-width: 120px;
     min-height: 68px;
     margin-inline-start: auto;
   }
   /* It fills with dots at once, and they drain away after. */
-  .dw-game-key::before {
+  .dz-game-key::before {
     position: absolute;
     inset: 3px;
-    background: var(--dw-accent);
-    mask: var(--dw-fill);
+    background: var(--dz-accent);
+    mask: var(--dz-fill);
     content: "";
     opacity: 0;
-    transition: opacity var(--dw-move-burst);
+    transition: opacity var(--dz-move-burst);
   }
-  .dw-game-key:active::before {
+  .dz-game-key:active::before {
     opacity: 0.55;
     transition-duration: 0s;
   }
-  .dw-game-key:active {
-    border-color: var(--dw-ink);
+  .dz-game-key:active {
+    border-color: var(--dz-ink);
   }
-  .dw-game-key:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-game-key:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-game-key > * {
+  .dz-game-key > * {
     position: relative;
   }
 }

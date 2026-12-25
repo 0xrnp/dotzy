@@ -1,17 +1,17 @@
-@layer dotwork {
-  .dw-sentence {
+@layer dotzy {
+  .dz-sentence {
     overflow-wrap: break-word;
   }
   /* Copying the sentence must not copy it twice. */
-  .dw-sentence-said {
+  .dz-sentence-said {
     user-select: none;
   }
   /* `top`, not `transform`, so the words stay inline and wrap as ordinary text. */
-  .dw-sentence-new {
+  .dz-sentence-new {
     position: relative;
-    animation: dw-sentence-rise var(--dw-move-reflow) backwards;
+    animation: dz-sentence-rise var(--dz-move-reflow) backwards;
   }
-  @keyframes dw-sentence-rise {
+  @keyframes dz-sentence-rise {
     from {
       top: 0.35em;
       opacity: 0;

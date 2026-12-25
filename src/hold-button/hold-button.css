@@ -1,12 +1,12 @@
-@layer dotwork {
+@layer dotzy {
   /* A long touch would otherwise select the label or open a callout. */
-  .dw-hold-button {
+  .dz-hold-button {
     touch-action: manipulation;
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
   }
-  .dw-button.dw-hold-button[data-variant="quiet"][data-phase="failed"] {
-    color: var(--dw-hot);
+  .dz-button.dz-hold-button[data-variant="quiet"][data-phase="failed"] {
+    color: var(--dz-hot);
   }
 }

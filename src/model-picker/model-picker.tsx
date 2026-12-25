@@ -4,7 +4,7 @@ import { type ComponentProps, Fragment, type ReactNode, useMemo, useState } from
 import { Messages, useHeld } from '../field/parts'
 import { Icon } from '../look/icon'
 import { useLocale } from '../look/locale'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { readable } from '../thinking/visible'
 import { Wire } from '../wire'
 import { shortTokens } from './tokens'
@@ -149,7 +149,7 @@ export function ModelPicker({
   ...rest
 }: ModelPickerProps) {
   const words = { ...LABELS, ...labels }
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const locale = useLocale()
   const { byId, groups } = useMemo(() => arrange(models), [models])
   const [value, setValue, root] = useHeld<string | null>(controlled, defaultValue ?? null)
@@ -196,34 +196,34 @@ export function ModelPicker({
           .filter(Boolean)
           .join(' ')}
         disabled={why !== undefined}
-        className="dw-select-item dw-model"
+        className="dz-select-item dz-model"
       >
-        <span className="dw-model-about">
-          <Base.ItemText className="dw-model-name">{nameOf(model.id)}</Base.ItemText>
+        <span className="dz-model-about">
+          <Base.ItemText className="dz-model-name">{nameOf(model.id)}</Base.ItemText>
           {model.goodAt ? (
-            <span className="dw-model-good">
-              <span className="dw-hidden">. </span>
+            <span className="dz-model-good">
+              <span className="dz-hidden">. </span>
               {readable(model.goodAt)}
             </span>
           ) : null}
           {known.length > 0 ? (
-            <span className="dw-model-facts">
+            <span className="dz-model-facts">
               {known.map((fact) => (
                 <span key={fact}>
-                  <span className="dw-hidden">. </span>
+                  <span className="dz-hidden">. </span>
                   {fact}
                 </span>
               ))}
             </span>
           ) : null}
           {why ? (
-            <span className="dw-model-why">
-              <span className="dw-hidden">. </span>
+            <span className="dz-model-why">
+              <span className="dz-hidden">. </span>
               {readable(why)}
             </span>
           ) : null}
         </span>
-        <Base.ItemIndicator className="dw-select-mark">
+        <Base.ItemIndicator className="dz-select-mark">
           <Icon name="check" />
         </Base.ItemIndicator>
       </Base.Item>
@@ -233,7 +233,7 @@ export function ModelPicker({
   return (
     <Field.Root
       ref={root}
-      className={className ? `dw-select dw-model-picker ${className}` : 'dw-select dw-model-picker'}
+      className={className ? `dz-select dz-model-picker ${className}` : 'dz-select dz-model-picker'}
       data-tight={hideLabel || undefined}
       disabled={disabled}
       invalid={Boolean(message)}
@@ -252,16 +252,16 @@ export function ModelPicker({
           name={name}
           form={form}
         >
-          <Base.Label className={hideLabel ? 'dw-hidden' : 'dw-field-label'}>{label}</Base.Label>
-          <Base.Trigger {...rest} className="dw-select-trigger">
-            <Base.Value className="dw-select-value" placeholder={placeholder}>
+          <Base.Label className={hideLabel ? 'dz-hidden' : 'dz-field-label'}>{label}</Base.Label>
+          <Base.Trigger {...rest} className="dz-select-trigger">
+            <Base.Value className="dz-select-value" placeholder={placeholder}>
               {(id: string | null) => (id === null ? placeholder : nameOf(id))}
             </Base.Value>
-            <Base.Icon className="dw-select-icon" aria-hidden="true">
+            <Base.Icon className="dz-select-icon" aria-hidden="true">
               <Icon name="down" />
             </Base.Icon>
             <Wire
-              className="dw-select-wire"
+              className="dz-select-wire"
               signal={message ? 'strained' : loading ? 'busy' : open ? 'lit' : 'idle'}
               value={message && open ? 1 : undefined}
               options={WIRE}
@@ -269,35 +269,35 @@ export function ModelPicker({
           </Base.Trigger>
           <Base.Portal container={portal}>
             <Base.Positioner
-              className="dw-select-positioner"
+              className="dz-select-positioner"
               align="start"
               alignItemWithTrigger={false}
               sideOffset={6}
               collisionPadding={8}
             >
               <Base.Popup
-                className="dw-select-popup dw-model-popup"
+                className="dz-select-popup dz-model-popup"
                 aria-busy={loading || undefined}
               >
                 {searches ? (
                   <>
                     <Base.Input
-                      className="dw-model-search"
+                      className="dz-model-search"
                       aria-label={words.search}
                       placeholder={words.search}
                     />
-                    <Wire className="dw-model-wire" signal="lit" options={WIRE} />
-                    <Base.Empty className="dw-select-empty">{words.noMatch}</Base.Empty>
+                    <Wire className="dz-model-wire" signal="lit" options={WIRE} />
+                    <Base.Empty className="dz-select-empty">{words.noMatch}</Base.Empty>
                   </>
                 ) : null}
                 {loading || byId.size === 0 ? (
-                  <div className="dw-select-empty">{loading ? words.loading : words.noModels}</div>
+                  <div className="dz-select-empty">{loading ? words.loading : words.noModels}</div>
                 ) : null}
-                <Base.List className="dw-select-list dw-model-list">
+                <Base.List className="dz-select-list dz-model-list">
                   {groups.map(([group, members]) => (
                     <Base.Group key={group}>
                       {group ? (
-                        <Base.GroupLabel className="dw-model-group">
+                        <Base.GroupLabel className="dz-model-group">
                           {readable(group)}
                         </Base.GroupLabel>
                       ) : null}
@@ -306,7 +306,7 @@ export function ModelPicker({
                   ))}
                 </Base.List>
                 {models.some(({ price }) => price) ? (
-                  <div className="dw-model-note">{words.priceNote}</div>
+                  <div className="dz-model-note">{words.priceNote}</div>
                 ) : null}
               </Base.Popup>
             </Base.Positioner>

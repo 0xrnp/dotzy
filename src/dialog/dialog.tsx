@@ -1,7 +1,7 @@
 import { Dialog as Base } from '@base-ui/react/dialog'
 import { type ComponentProps, type ReactElement, type ReactNode, useRef } from 'react'
 import { Icon } from '../look/icon'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import './dialog.css'
 
 export interface DialogProps
@@ -46,7 +46,7 @@ export function Dialog({
   children,
   ...rest
 }: DialogProps) {
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const actions = useRef<Base.Root.Actions>(null)
   const close = () => actions.current?.close()
 
@@ -66,25 +66,25 @@ export function Dialog({
     >
       {trigger ? <Base.Trigger render={trigger} /> : null}
       <Base.Portal container={portal}>
-        <Base.Backdrop className="dw-dialog-backdrop" />
-        <Base.Popup {...rest} className={className ? `dw-dialog ${className}` : 'dw-dialog'}>
-          <Base.Title className="dw-dialog-title" data-closable={dismissible || undefined}>
+        <Base.Backdrop className="dz-dialog-backdrop" />
+        <Base.Popup {...rest} className={className ? `dz-dialog ${className}` : 'dz-dialog'}>
+          <Base.Title className="dz-dialog-title" data-closable={dismissible || undefined}>
             {title}
           </Base.Title>
-          <div className="dw-dialog-body" ref={reachScroll}>
+          <div className="dz-dialog-body" ref={reachScroll}>
             {description ? (
-              <Base.Description className="dw-dialog-description">{description}</Base.Description>
+              <Base.Description className="dz-dialog-description">{description}</Base.Description>
             ) : null}
             {children}
           </div>
           {footer ? (
-            <div className="dw-dialog-footer">
+            <div className="dz-dialog-footer">
               {typeof footer === 'function' ? footer(close) : footer}
             </div>
           ) : null}
           {/* Last in the DOM, so focus starts on the content and not on this. */}
           {dismissible ? (
-            <Base.Close className="dw-dialog-close" aria-label={closeLabel}>
+            <Base.Close className="dz-dialog-close" aria-label={closeLabel}>
               <Icon name="close" />
             </Base.Close>
           ) : null}

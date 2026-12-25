@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { Trace, type TraceProps, type TraceSpan } from '.'
 import { clipRows, criticalPath, openRows, pathOver, readSpans } from './spans'
 
@@ -16,15 +16,15 @@ const spans: TraceSpan[] = [
 const path = (list: TraceSpan[]) =>
   criticalPath(readSpans(list)).map(({ id, from, to }) => `${id} ${from}-${to}`)
 const names = () =>
-  screen.getAllByRole('treeitem').map((row) => row.querySelector('.dw-trace-label')?.textContent)
+  screen.getAllByRole('treeitem').map((row) => row.querySelector('.dz-trace-label')?.textContent)
 const active = () => {
   const id = screen.getByRole('tree').getAttribute('aria-activedescendant')
-  return document.getElementById(id ?? '')?.querySelector('.dw-trace-label')?.textContent
+  return document.getElementById(id ?? '')?.querySelector('.dz-trace-label')?.textContent
 }
 const row = (label: string) => {
   const found = screen
     .getAllByRole('treeitem')
-    .find((one) => one.querySelector('.dw-trace-label')?.textContent === label)
+    .find((one) => one.querySelector('.dz-trace-label')?.textContent === label)
   if (!found) throw new Error(`no row "${label}"`)
   return found
 }
@@ -40,7 +40,7 @@ const many = Array.from(
   }),
 )
 const toggle = (label: string) => {
-  const found = row(label).querySelector('.dw-trace-toggle')
+  const found = row(label).querySelector('.dz-trace-toggle')
   if (!found) throw new Error(`no toggle in "${label}"`)
   return found
 }
@@ -239,9 +239,9 @@ describe('what a page can get wrong', () => {
 describe('Trace', () => {
   it('is a tree in the order things began, with their times in words', () => {
     render(
-      <Dotwork locale="en">
+      <Dotzy locale="en">
         <Trace label="Request" spans={spans} />
-      </Dotwork>,
+      </Dotzy>,
     )
     screen.getByRole('tree', { name: 'Request' })
     expect(names()).toEqual([
@@ -377,7 +377,7 @@ describe('Trace', () => {
   describe('with a height', () => {
     const page = (props: Partial<TraceProps> = {}) => (
       <>
-        <style>{'.dw-trace-view { --dw-trace-row: 20px }'}</style>
+        <style>{'.dz-trace-view { --dz-trace-row: 20px }'}</style>
         <Trace label="Request" spans={many} {...props} />
       </>
     )

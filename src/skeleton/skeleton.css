@@ -1,54 +1,54 @@
-@layer dotwork {
-  .dw-skeleton {
+@layer dotzy {
+  .dz-skeleton {
     display: grid;
     gap: 0.6em;
     width: 100%;
     max-width: 100%;
   }
-  .dw-skeleton-bar {
+  .dz-skeleton-bar {
     position: relative;
     display: block;
     height: 0.9em;
   }
-  .dw-skeleton-bar::before {
+  .dz-skeleton-bar::before {
     position: absolute;
     inset: 0;
-    background: color-mix(in srgb, var(--dw-ink) 18%, transparent);
-    mask: var(--dw-fill);
+    background: color-mix(in srgb, var(--dz-ink) 18%, transparent);
+    mask: var(--dz-fill);
     content: "";
   }
   /*
    * A wave passes through the dots. They swell and light up where it is, on the same grid. It starts
    * at the edge of the window, so it crosses several placeholders as one.
    */
-  .dw-skeleton-bar::after {
+  .dz-skeleton-bar::after {
     position: absolute;
     inset: 0;
-    background: color-mix(in srgb, var(--dw-ink) 62%, transparent);
+    background: color-mix(in srgb, var(--dz-ink) 62%, transparent);
     mask:
-      linear-gradient(105deg, transparent 28%, #000 50%, transparent 60%) var(--dw-skeleton-x, 0px)
+      linear-gradient(105deg, transparent 28%, #000 50%, transparent 60%) var(--dz-skeleton-x, 0px)
       0 / 640px 100%,
-      var(--dw-fill-lit);
+      var(--dz-fill-lit);
     mask-composite: intersect;
-    animation: dw-skeleton-wave 2.1s linear infinite;
+    animation: dz-skeleton-wave 2.1s linear infinite;
     content: "";
   }
   /* A last line that stops short reads as text. */
-  .dw-skeleton-bar:last-child:not(:first-child) {
+  .dz-skeleton-bar:last-child:not(:first-child) {
     width: 60%;
   }
-  [data-dw-motion="off"] .dw-skeleton-bar::after {
+  [data-dz-motion="off"] .dz-skeleton-bar::after {
     content: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .dw-skeleton-bar::after {
+    .dz-skeleton-bar::after {
       content: none;
     }
   }
-  @keyframes dw-skeleton-wave {
+  @keyframes dz-skeleton-wave {
     to {
       mask-position:
-        calc(var(--dw-skeleton-x, 0px) + 640px) 0,
+        calc(var(--dz-skeleton-x, 0px) + 640px) 0,
         0 0;
     }
   }

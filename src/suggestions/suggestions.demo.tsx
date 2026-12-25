@@ -31,7 +31,7 @@ function SuggestionsDemo() {
         }}
         onPickError={() => {}}
       />
-      <span style={{ color: 'var(--dw-quiet)', minHeight: '1.55em' }}>
+      <span style={{ color: 'var(--dz-quiet)', minHeight: '1.55em' }}>
         {asked ? `You asked: ${asked}` : null}
       </span>
       <Suggestions

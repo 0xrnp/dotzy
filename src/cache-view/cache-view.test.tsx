@@ -114,7 +114,7 @@ describe('CacheView', () => {
     )
     expect(read()).toEqual(['Laden will a', 'Speicher, 1 belegt', 'leer', 'a'])
     rerender(view([frame({ slots: Array.from({ length: 5000 }, (_, i) => i) })]))
-    expect(container.querySelectorAll('.dw-cache-key').length).toBeLessThan(30)
+    expect(container.querySelectorAll('.dz-cache-key').length).toBeLessThan(30)
     expect(read()[0]).toBe('cache, 5000 of 5000')
     rerender(view([frame({})]))
     expect(read()).toEqual(['cache, 0 of 0'])

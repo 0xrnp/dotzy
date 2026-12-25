@@ -28,7 +28,7 @@ placeholder or a tooltip is not a label. A button with only a drawing needs
 `aria-label`.
 
 ```tsx
-import { Button, Field, Tooltip } from 'dotwork'
+import { Button, Field, Tooltip } from 'dotzy'
 
 export function Row() {
   return (
@@ -50,7 +50,7 @@ export function Row() {
 beside it.
 
 ```tsx
-import { Status } from 'dotwork'
+import { Status } from 'dotzy'
 
 export function Health() {
   return <Status signal="failed">payments are down</Status>

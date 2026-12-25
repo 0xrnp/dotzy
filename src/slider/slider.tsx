@@ -61,28 +61,28 @@ export function Slider({
         }}
         locale={useLocale(locale)}
         {...(typeof format === 'object' ? { format } : {})}
-        className={className ? `dw-slider ${className}` : 'dw-slider'}
+        className={className ? `dz-slider ${className}` : 'dz-slider'}
       >
-        <div className="dw-slider-head">
+        <div className="dz-slider-head">
           <BaseSlider.Label>{label}</BaseSlider.Label>
-          <BaseSlider.Value className="dw-slider-value">
+          <BaseSlider.Value className="dz-slider-value">
             {([formatted = ''], [value = min]) => read(formatted, value)}
           </BaseSlider.Value>
         </div>
         <BaseSlider.Control
           ref={ref}
-          className="dw-slider-control"
+          className="dz-slider-control"
           render={(props, { values: [value = min] }) => (
             <div {...props}>
-              <BaseSlider.Track ref={track} className="dw-slider-track">
+              <BaseSlider.Track ref={track} className="dz-slider-track">
                 <Wire
-                  className="dw-slider-wire"
+                  className="dz-slider-wire"
                   value={max > min ? (value - min) / (max - min) : 0}
                   rate={AT_ONCE}
                   options={WIRE}
                   style={direction === 'rtl' ? MIRRORED : undefined}
                 />
-                <BaseSlider.Thumb className="dw-slider-thumb" getAriaValueText={read} />
+                <BaseSlider.Thumb className="dz-slider-thumb" getAriaValueText={read} />
               </BaseSlider.Track>
             </div>
           )}

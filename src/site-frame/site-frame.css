@@ -1,50 +1,50 @@
-@layer dotwork {
-  .dw-site-header {
+@layer dotzy {
+  .dz-site-header {
     position: relative;
     width: 100%;
     min-width: 0;
-    container: dw-site-header / inline-size;
+    container: dz-site-header / inline-size;
   }
-  .dw-site-skip {
+  .dz-site-skip {
     position: absolute;
     top: 4px;
     left: 0;
     z-index: 30;
     padding: 8px 14px;
-    border-radius: var(--dw-radius);
-    background: var(--dw-accent);
-    color: var(--dw-ground);
-    font-weight: var(--dw-weight-strong);
+    border-radius: var(--dz-radius);
+    background: var(--dz-accent);
+    color: var(--dz-ground);
+    font-weight: var(--dz-weight-strong);
     text-decoration: none;
   }
   /* Out of sight until the keyboard gets to it, which it does first. */
-  .dw-site-skip:not(:focus) {
+  .dz-site-skip:not(:focus) {
     width: 1px;
     height: 1px;
     padding: 0;
     overflow: hidden;
     clip-path: inset(50%);
   }
-  .dw-site-skip:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-site-skip:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
 
-  .dw-site-bar {
+  .dz-site-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 32px;
     align-items: center;
-    min-height: calc(var(--dw-control) + 24px);
+    min-height: calc(var(--dz-control) + 24px);
   }
-  .dw-site-name {
+  .dz-site-name {
     padding-block: 6px;
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-  .dw-site-panel {
+  .dz-site-panel {
     display: flex;
     flex: 1;
     flex-wrap: wrap;
@@ -52,7 +52,7 @@
     align-items: center;
     justify-content: space-between;
   }
-  .dw-site-links {
+  .dz-site-links {
     display: flex;
     flex-wrap: wrap;
     gap: 0 20px;
@@ -60,99 +60,99 @@
     padding: 0;
     list-style: none;
   }
-  .dw-site-link {
+  .dz-site-link {
     display: flex;
     align-items: center;
-    min-height: var(--dw-control);
-    color: var(--dw-quiet);
+    min-height: var(--dz-control);
+    color: var(--dz-quiet);
     text-decoration: none;
     position: relative;
-    transition: color var(--dw-move-snap);
+    transition: color var(--dz-move-snap);
   }
-  .dw-site-link:hover,
-  .dw-site-link[aria-current] {
-    color: var(--dw-ink);
+  .dz-site-link:hover,
+  .dz-site-link[aria-current] {
+    color: var(--dz-ink);
   }
-  .dw-site-link[aria-current] {
-    font-weight: var(--dw-weight-strong);
+  .dz-site-link[aria-current] {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-site-wire.dw-wire {
+  .dz-site-wire.dz-wire {
     position: absolute;
     bottom: 0;
     left: 0;
     height: 10px;
   }
-  :is(.dw-site-name, .dw-site-link, .dw-site-menu, .dw-site-find):focus-visible {
-    outline: 2px solid var(--dw-accent);
+  :is(.dz-site-name, .dz-site-link, .dz-site-menu, .dz-site-find):focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 4px;
     border-radius: 2px;
   }
 
   /* Bare words, so that they stand on the edges of the page like everything else. */
-  .dw-site-menu,
-  .dw-site-find {
-    min-height: var(--dw-control);
+  .dz-site-menu,
+  .dz-site-find {
+    min-height: var(--dz-control);
     margin: 0;
     padding: 0;
     border: 0;
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     font-variation-settings: inherit;
     white-space: nowrap;
     cursor: pointer;
   }
-  .dw-site-menu {
+  .dz-site-menu {
     display: none;
   }
-  .dw-site-find {
+  .dz-site-find {
     position: relative;
     display: flex;
     gap: 12px;
     align-items: center;
   }
   /* The hint is words beside a word here, not a drawing of keys. */
-  .dw-site-find .dw-kbd-key {
+  .dz-site-find .dz-kbd-key {
     min-width: 0;
     padding: 0 1px;
     border: 0;
   }
 
-  @container dw-site-header (width < 44rem) {
-    .dw-site-menu {
+  @container dz-site-header (width < 44rem) {
+    .dz-site-menu {
       display: flex;
       gap: 10px;
       align-items: center;
     }
-    .dw-site-menu ~ .dw-site-search {
+    .dz-site-menu ~ .dz-site-search {
       order: 1;
     }
     /* The name, or the menu when there is none, and everything else at the other end. */
-    .dw-site-header[data-live] .dw-site-bar > :first-child {
+    .dz-site-header[data-live] .dz-site-bar > :first-child {
       margin-right: auto;
     }
-    .dw-site-menu ~ .dw-site-panel {
+    .dz-site-menu ~ .dz-site-panel {
       display: none;
       order: 2;
       flex: 0 0 100%;
       padding: 8px 0 24px;
     }
-    .dw-site-menu[aria-expanded="true"] ~ .dw-site-panel {
+    .dz-site-menu[aria-expanded="true"] ~ .dz-site-panel {
       display: flex;
     }
-    .dw-site-menu ~ .dw-site-panel > nav {
+    .dz-site-menu ~ .dz-site-panel > nav {
       flex: 0 0 100%;
     }
-    .dw-site-menu ~ .dw-site-panel .dw-site-links {
+    .dz-site-menu ~ .dz-site-panel .dz-site-links {
       display: grid;
     }
     /* A key is of no use on a phone. */
-    .dw-site-find > .dw-kbd {
+    .dz-site-find > .dz-kbd {
       display: none;
     }
   }
 
-  .dw-site-footer {
+  .dz-site-footer {
     display: flex;
     flex-wrap: wrap;
     gap: 12px 40px;
@@ -160,17 +160,17 @@
     justify-content: space-between;
     width: 100%;
     padding-block: 28px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
-  .dw-site-words {
+  .dz-site-words {
     min-width: 0;
     max-width: 38rem;
   }
-  .dw-site-words > p {
+  .dz-site-words > p {
     margin: 0;
   }
   @media print {
-    .dw-site-header {
+    .dz-site-header {
       display: none;
     }
   }

@@ -1,6 +1,6 @@
 # Whole pages
 
-Each goes inside the one `<Dotwork>`. The library does not lay out your page:
+Each goes inside the one `<Dotzy>`. The library does not lay out your page:
 `SiteHeader`, `SiteFooter` and `Sidebar` run to the edge of what holds them, so
 put the whole page in a column with a `maxWidth` and padding. Lay out with CSS grid or
 flex, using `minmax(min(16rem, 100%), 1fr)` columns so that nothing overflows on a
@@ -9,7 +9,7 @@ phone.
 ## Portfolio
 
 ```tsx
-import { Hero, type Project, ProjectList, SiteFooter, SiteHeader, Button } from 'dotwork'
+import { Hero, type Project, ProjectList, SiteFooter, SiteHeader, Button } from 'dotzy'
 
 const projects: Project[] = [{ title: 'tidewatch', summary: 'Tides offline.', tags: ['web'] }]
 
@@ -35,7 +35,7 @@ export function Page() {
 Numbers first, then what needs attention, then the chart and the table.
 
 ```tsx
-import { Callout, Chart, DataTable, Stat, Status } from 'dotwork'
+import { Callout, Chart, DataTable, Stat, Status } from 'dotzy'
 
 const days = [
   { day: 'Mon', orders: 120 },
@@ -89,7 +89,7 @@ tables to two or three short columns, or look at them on a phone.
 One `Form` for each thing that is saved on its own.
 
 ```tsx
-import { Field, Form, SegmentedControl, Select, Switch } from 'dotwork'
+import { Field, Form, SegmentedControl, Select, Switch } from 'dotzy'
 
 const zones = [{ value: 'Asia/Kolkata', label: 'India' }]
 
@@ -121,5 +121,5 @@ export function Page({ save }: { save: (values: FormData) => Promise<void> }) {
 ## Article
 
 A post with contents, code, side notes and a quiz is in the blog guide:
-`node_modules/dotwork/dist/docs/guides/blog.md`, or
+`node_modules/dotzy/dist/docs/guides/blog.md`, or
 `https://dots.0xrnp.in/docs/guides/blog.md`.

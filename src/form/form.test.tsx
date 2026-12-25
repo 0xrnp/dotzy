@@ -327,7 +327,7 @@ describe('Form', () => {
     await userEvent.click(button())
     await waitFor(() => expect(links()).toHaveLength(1))
     expect(links()[0]?.textContent).toMatch(new RegExp(`^${label}.*: Not that\\.$`))
-    const beside = screen.getByText('Not that.', { selector: '.dw-field-error' })
+    const beside = screen.getByText('Not that.', { selector: '.dz-field-error' })
     expect(beside.closest('fieldset > *')?.textContent).toContain(label)
   })
 

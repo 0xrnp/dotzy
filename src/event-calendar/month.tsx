@@ -28,8 +28,8 @@ export function Month<E extends CalendarEvent>({
     : weeks.flatMap(({ pieces }) => pieces).reduce((all, { lane }) => Math.max(all, lane + 1), 1)
   const week = Array.from({ length: 7 }, (_, at) => first + at)
   return (
-    <div className="dw-cal-month">
-      <div className="dw-cal-weekdays" aria-hidden="true">
+    <div className="dz-cal-month">
+      <div className="dz-cal-weekdays" aria-hidden="true">
         {week.map((day) => (
           <span key={day}>{write.weekday(dayAt(day))}</span>
         ))}
@@ -45,7 +45,7 @@ export function Month<E extends CalendarEvent>({
             room={room}
             outside={(day) => dayAt(day).getMonth() !== month}
             head={(day) => (
-              <span className="dw-cal-number" aria-hidden="true">
+              <span className="dz-cal-number" aria-hidden="true">
                 {write.day(dayAt(day))}
               </span>
             )}
@@ -56,7 +56,7 @@ export function Month<E extends CalendarEvent>({
               return (
                 <button
                   type="button"
-                  className="dw-cal-rest"
+                  className="dz-cal-rest"
                   aria-haspopup="dialog"
                   aria-label={`${words.more(count)}, ${write.full(dayAt(day))}`}
                   style={{ gridColumn: at + 1, gridRow: room + 1 }}

@@ -73,8 +73,8 @@ export function ProgressRing({
   return (
     <Base.Root
       {...rest}
-      className={className ? `dw-ring ${className}` : 'dw-ring'}
-      style={{ '--dw-ring-size': `${size}px`, ...style } as CSSProperties}
+      className={className ? `dz-ring ${className}` : 'dz-ring'}
+      style={{ '--dz-ring-size': `${size}px`, ...style } as CSSProperties}
       data-signal={shown}
       data-inside={inside || undefined}
       value={value ?? null}
@@ -82,15 +82,15 @@ export function ProgressRing({
       locale={useLocale(locale)}
       getAriaValueText={(formatted) => words(formatted || null)}
     >
-      <Base.Label className="dw-ring-label">{label}</Base.Label>
-      <span className="dw-ring-words" aria-hidden="true">
+      <Base.Label className="dz-ring-label">{label}</Base.Label>
+      <span className="dz-ring-words" aria-hidden="true">
         <Base.Value>
           {(formatted, raw) => {
             const percent = raw === null ? null : formatted
             if (!inside) return words(percent)
             return (
               <>
-                {percent ? <span className="dw-ring-number">{percent}</span> : null}
+                {percent ? <span className="dz-ring-number">{percent}</span> : null}
                 {word || !percent ? <span>{word ?? workingLabel}</span> : null}
               </>
             )

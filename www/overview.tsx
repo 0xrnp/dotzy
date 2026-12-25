@@ -1,4 +1,4 @@
-import { pages } from 'virtual:dotwork/pages'
+import { pages } from 'virtual:dotzy/pages'
 import { Heading, List } from '../src'
 import { written } from './component-page'
 import { byGroup, renderLink } from './router'

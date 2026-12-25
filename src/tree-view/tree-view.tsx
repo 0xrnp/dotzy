@@ -169,7 +169,7 @@ export function TreeView({ frames, step, markLabels, describe, words, ...rest }:
           content:
             node.value === undefined ? (
               <span
-                className="dw-tree-joint"
+                className="dz-tree-joint"
                 data-mark={markOf(id)}
                 data-path={path.includes(id) || undefined}
                 data-end={node.end || undefined}
@@ -177,7 +177,7 @@ export function TreeView({ frames, step, markLabels, describe, words, ...rest }:
                 {markOf(id) === 'wrong' ? <Icon name="close" /> : null}
               </span>
             ) : (
-              <span className="dw-picture-box" data-mark={markOf(id)}>
+              <span className="dz-picture-box" data-mark={markOf(id)}>
                 <span>{node.value}</span>
                 {node.note ? <small>{node.note}</small> : null}
               </span>
@@ -194,8 +194,8 @@ export function TreeView({ frames, step, markLabels, describe, words, ...rest }:
         }}
         focus={last === undefined ? (frame.marks?.active ?? []).map(String) : [last]}
       />
-      {describe ? <p className="dw-hidden">{describe(frame)}</p> : null}
-      {describe ? null : <div className="dw-hidden">{tell(null) ?? say.empty}</div>}
+      {describe ? <p className="dz-hidden">{describe(frame)}</p> : null}
+      {describe ? null : <div className="dz-hidden">{tell(null) ?? say.empty}</div>}
     </Shell>
   )
 }

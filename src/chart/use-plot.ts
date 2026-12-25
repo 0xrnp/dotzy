@@ -1,5 +1,5 @@
 import { type RefObject, startTransition, useEffect, useRef, useState } from 'react'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { LinePlot, type PlotFrame, type PlotOptions } from './plot'
 
 type Fixed = Pick<PlotOptions, 'pad' | 'weight'>
@@ -10,7 +10,7 @@ export function usePlot(
   frame: PlotFrame,
   { pad, weight }: Fixed,
 ): RefObject<LinePlot | null> {
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const plot = useRef<LinePlot | null>(null)
   const latest = useRef({ frame, motion })
   latest.current = { frame, motion }

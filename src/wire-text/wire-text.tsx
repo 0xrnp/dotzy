@@ -1,7 +1,7 @@
 import { type ComponentPropsWithoutRef, useEffect, useRef } from 'react'
 import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { TextStage } from './stage'
 import './wire-text.css'
 
@@ -28,7 +28,7 @@ export function WireText({
   const box = useRef<HTMLSpanElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const stage = useRef<TextStage | null>(null)
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const first = useRef({ motion, signal, color })
 
   useEffect(() => {
@@ -73,9 +73,9 @@ export function WireText({
   }, [children])
 
   return (
-    <Element {...rest} className={className ? `dw-wire-text ${className}` : 'dw-wire-text'}>
-      <span className="dw-hidden">{children}</span>
-      <span ref={box} className="dw-wire-text-box" aria-hidden="true">
+    <Element {...rest} className={className ? `dz-wire-text ${className}` : 'dz-wire-text'}>
+      <span className="dz-hidden">{children}</span>
+      <span ref={box} className="dz-wire-text-box" aria-hidden="true">
         <canvas
           ref={canvas}
           onPointerMove={(event) => {

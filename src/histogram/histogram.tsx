@@ -14,7 +14,7 @@ import { useWidth } from '../chart/use-plot'
 import { cssColor } from '../engine/palette'
 import type { Tone } from '../engine/wire'
 import { useLocale } from '../look/locale'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import { Wire } from '../wire'
 import { type Bin, readBins } from './bins'
@@ -91,7 +91,7 @@ export function Histogram({
   const id = useId()
   const live = useLive()
   const locale = useLocale()
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const canvas = useRef<HTMLCanvasElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const drawn = useRef<Leads | null>(null)
@@ -194,36 +194,36 @@ export function Histogram({
   return (
     <figure
       {...rest}
-      className={className ? `dw-histogram ${className}` : 'dw-histogram'}
+      className={className ? `dz-histogram ${className}` : 'dz-histogram'}
       style={
-        color ? ({ '--dw-histogram-tone': cssColor(color), ...style } as CSSProperties) : style
+        color ? ({ '--dz-histogram-tone': cssColor(color), ...style } as CSSProperties) : style
       }
       aria-labelledby={id}
       aria-busy={loading || undefined}
     >
       <figcaption id={id}>{label}</figcaption>
-      <div className="dw-histogram-body">
+      <div className="dz-histogram-body">
         {marks.length > 0 ? (
-          <ul className="dw-histogram-names" data-fits={fits || undefined}>
+          <ul className="dz-histogram-names" data-fits={fits || undefined}>
             {marks.map(({ key, name, text }, i) => (
               <li key={key} style={fits ? { left: lefts[i], width: room } : undefined}>
-                <span className="dw-histogram-name">{name}</span> <strong>{text}</strong>
+                <span className="dz-histogram-name">{name}</span> <strong>{text}</strong>
               </li>
             ))}
           </ul>
         ) : null}
-        <div className="dw-histogram-y" aria-hidden="true">
+        <div className="dz-histogram-y" aria-hidden="true">
           {model?.y.ticks.map((tick) => (
             <span key={tick} style={{ top: toY(tick) }}>
               {numbers.count.format(tick)}
             </span>
           ))}
         </div>
-        <div ref={plot} className="dw-histogram-plot" style={{ height }}>
+        <div ref={plot} className="dz-histogram-plot" style={{ height }}>
           {model?.y.ticks.map((tick) => (
             <div
               key={tick}
-              className="dw-histogram-rule"
+              className="dz-histogram-rule"
               data-zero={tick === 0 || undefined}
               style={{ top: toY(tick) }}
             />
@@ -231,7 +231,7 @@ export function Histogram({
           {bins.map((one, i) => (
             <div
               key={one.key}
-              className="dw-histogram-bar"
+              className="dz-histogram-bar"
               data-open={one.open || undefined}
               data-back={(index !== null && i > index) || undefined}
               data-picked={i === index || undefined}
@@ -241,14 +241,14 @@ export function Histogram({
                 height: one.count === 0 ? 0 : Math.max(2, height - toY(one.count)),
               }}
             >
-              <div className={one.open ? 'dw-histogram-fill' : 'dw-histogram-fill dw-fill'} />
+              <div className={one.open ? 'dz-histogram-fill' : 'dz-histogram-fill dz-fill'} />
             </div>
           ))}
           {marks.map(({ key, at }) => (
-            <span key={key} className="dw-histogram-cut" style={{ left: `${at * 100}%` }} />
+            <span key={key} className="dz-histogram-cut" style={{ left: `${at * 100}%` }} />
           ))}
           <span
-            className="dw-histogram-leads"
+            className="dz-histogram-leads"
             style={{ inset: `${-BEND}px ${-PAD}px ${-PAD}px` }}
             aria-hidden="true"
           >
@@ -257,7 +257,7 @@ export function Histogram({
           {live && shown ? (
             // A label, because a press anywhere in it is a press on the input.
             <label
-              className="dw-histogram-inspect"
+              className="dz-histogram-inspect"
               onPointerMove={point}
               onPointerDown={point}
               onPointerLeave={() => {
@@ -272,7 +272,7 @@ export function Histogram({
               <input
                 ref={input}
                 type="range"
-                className="dw-histogram-input"
+                className="dz-histogram-input"
                 min={0}
                 max={last}
                 step={1}
@@ -286,7 +286,7 @@ export function Histogram({
             </label>
           ) : null}
           {model === null ? (
-            <div className="dw-histogram-empty">
+            <div className="dz-histogram-empty">
               {loading ? (
                 <Wire signal="busy" options={BUSY} />
               ) : (
@@ -297,17 +297,17 @@ export function Histogram({
               )}
             </div>
           ) : loading ? (
-            <Wire className="dw-histogram-busy" signal="busy" options={BUSY} />
+            <Wire className="dz-histogram-busy" signal="busy" options={BUSY} />
           ) : null}
         </div>
-        <div className="dw-histogram-x" aria-hidden="true">
+        <div className="dz-histogram-x" aria-hidden="true">
           {ticksX.map(({ value, at }) => (
             <span key={value} style={{ left: `${at * 100}%` }}>
               {read(value)}
             </span>
           ))}
         </div>
-        <div className="dw-histogram-foot" aria-hidden="true">
+        <div className="dz-histogram-foot" aria-hidden="true">
           <span>
             {bin
               ? `${rangeOf(bin)}: ${numbers.count.format(bin.count)}, ${shareOf(bin)}`
@@ -319,7 +319,7 @@ export function Histogram({
         </div>
       </div>
       {model === null ? null : (
-        <div className="dw-hidden">
+        <div className="dz-hidden">
           <table>
             <caption>{label}</caption>
             <thead>
@@ -341,7 +341,7 @@ export function Histogram({
           </table>
         </div>
       )}
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {loading ? loadingText : null}
       </span>
     </figure>

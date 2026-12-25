@@ -1,53 +1,53 @@
-@layer dotwork {
-  .dw-tag-field-box {
+@layer dotzy {
+  .dz-tag-field-box {
     position: relative;
     flex: none;
     width: 100%;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
     /* All of them can be seen, and the page scrolls. */
     max-height: none;
     overflow: visible;
   }
-  .dw-tag-field-list {
+  .dz-tag-field-list {
     display: contents;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .dw-tag-field-tag {
+  .dz-tag-field-tag {
     padding-inline: 8px 0;
-    animation: dw-tag-field-in var(--dw-move-pop);
+    animation: dz-tag-field-in var(--dz-move-pop);
   }
-  .dw-tag-field-tag > .dw-combobox-chip-text {
+  .dz-tag-field-tag > .dz-combobox-chip-text {
     padding-block: 2px;
     overflow-wrap: anywhere;
     white-space: normal;
   }
-  .dw-tag-field-tag[data-locked] {
+  .dz-tag-field-tag[data-locked] {
     padding: 2px 8px;
   }
-  .dw-tag-field-tag > .dw-combobox-button {
+  .dz-tag-field-tag > .dz-combobox-button {
     place-items: center;
   }
-  .dw-tag-field-tag[data-known] {
-    animation: dw-tag-field-known var(--dw-move-burst);
+  .dz-tag-field-tag[data-known] {
+    animation: dz-tag-field-known var(--dz-move-burst);
   }
-  .dw-tag-field[data-disabled] .dw-tag-field-tag {
-    color: var(--dw-quiet);
+  .dz-tag-field[data-disabled] .dz-tag-field-tag {
+    color: var(--dz-quiet);
   }
-  @keyframes dw-tag-field-in {
+  @keyframes dz-tag-field-in {
     from {
       scale: 0.8;
       opacity: 0;
     }
   }
   /* There already: it fills with light and lets it go. */
-  @keyframes dw-tag-field-known {
+  @keyframes dz-tag-field-known {
     0%,
     30% {
-      border-color: var(--dw-accent);
-      background: var(--dw-accent);
-      color: var(--dw-ground);
+      border-color: var(--dz-accent);
+      background: var(--dz-accent);
+      color: var(--dz-ground);
       scale: 1.06;
     }
   }

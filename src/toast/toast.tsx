@@ -11,7 +11,7 @@ import {
   useState,
 } from 'react'
 import type { Signal } from '../engine/signal'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import './toast.css'
 
@@ -137,7 +137,7 @@ function Stack({
   ...rest
 }: Omit<ToastsProps, 'children' | 'duration' | 'limit'>) {
   const { toasts, close } = Toast.useToastManager<Data>()
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const windowFocused = useWindowFocused()
   const labels = { ...SIGNAL_LABELS, ...signalLabels }
 
@@ -146,29 +146,29 @@ function Stack({
       <Toast.Viewport
         {...rest}
         aria-label={label}
-        className={className ? `dw-toasts ${className}` : 'dw-toasts'}
+        className={className ? `dz-toasts ${className}` : 'dz-toasts'}
       >
         {toasts.map((toast) => {
           const { signal = 'idle', duration = 0 } = toast.data ?? {}
           const spoken = labels[signal]
           return (
-            <Toast.Root key={toast.id} toast={toast} className="dw-toast" data-signal={signal}>
-              <div className="dw-toast-clip">
+            <Toast.Root key={toast.id} toast={toast} className="dz-toast" data-signal={signal}>
+              <div className="dz-toast-clip">
                 <Toast.Content
-                  className="dw-toast-card"
+                  className="dz-toast-card"
                   render={(props, state) => (
                     <div {...props}>
-                      <div className="dw-toast-text">
-                        <Toast.Title className="dw-toast-title">
-                          {spoken ? <span className="dw-hidden">{spoken}: </span> : null}
+                      <div className="dz-toast-text">
+                        <Toast.Title className="dz-toast-title">
+                          {spoken ? <span className="dz-hidden">{spoken}: </span> : null}
                           {toast.title}
                         </Toast.Title>
-                        <Toast.Description className="dw-toast-description" />
+                        <Toast.Description className="dz-toast-description" />
                       </div>
-                      <div className="dw-toast-actions">
-                        <Toast.Action className="dw-toast-button dw-toast-action" />
+                      <div className="dz-toast-actions">
+                        <Toast.Action className="dz-toast-button dz-toast-action" />
                         {/* Base UI hides this from screen readers until the stack is hovered. */}
-                        <Toast.Close className="dw-toast-button" aria-hidden={false}>
+                        <Toast.Close className="dz-toast-button" aria-hidden={false}>
                           {closeLabel}
                         </Toast.Close>
                       </div>
@@ -201,7 +201,7 @@ interface CountdownProps {
 
 /** Owns the time left, and draws the same number it counts. */
 function Countdown({ signal, duration, paused, stopped, onEnd }: CountdownProps) {
-  const { motion } = useDotwork()
+  const { motion } = useDotzy()
   const timed = duration > 0
   const left = useRef(duration)
   const end = useRef(onEnd)
@@ -226,7 +226,7 @@ function Countdown({ signal, duration, paused, stopped, onEnd }: CountdownProps)
 
   return (
     <Wire
-      className="dw-toast-wire"
+      className="dz-toast-wire"
       signal={timed && signal !== 'strained' ? 'idle' : signal}
       value={timed ? shown / duration : undefined}
       options={WIRE}

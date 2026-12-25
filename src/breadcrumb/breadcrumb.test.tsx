@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { RenderLink } from '../link'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { Breadcrumb } from '.'
 
 const items = ['Home', 'Projects', 'Services', 'Checkout', 'Release'].map((label) => ({
@@ -40,9 +40,9 @@ describe('Breadcrumb', () => {
   it('folds only as much of the middle as it must, into a menu of links', async () => {
     room(450)
     render(
-      <Dotwork>
+      <Dotzy>
         <Breadcrumb items={items} />
-      </Dotwork>,
+      </Dotzy>,
     )
     // Five parts need 500. Folding two and adding the button makes 400.
     expect(names()).toEqual(['Home', 'Checkout', 'Release'])

@@ -1,46 +1,46 @@
-@layer dotwork {
-  .dw-fig {
+@layer dotzy {
+  .dz-fig {
     width: 100%;
     min-width: 0;
     margin: 0;
     clear: both;
-    counter-increment: dw-figure;
+    counter-increment: dz-figure;
   }
-  .dw-fig[data-numbered] {
+  .dz-fig[data-numbered] {
     counter-increment: none;
   }
-  .dw-fig-content {
+  .dz-fig-content {
     min-width: 0;
     overflow-x: auto;
   }
-  .dw-fig-content :is(img, svg, video) {
+  .dz-fig-content :is(img, svg, video) {
     display: block;
     max-width: 100%;
     height: auto;
     margin-inline: auto;
   }
-  .dw-fig figcaption {
+  .dz-fig figcaption {
     margin-top: 8px;
-    color: var(--dw-quiet);
-    font-family: var(--dw-font-prose, var(--dw-font));
-    font-variation-settings: var(--dw-font-prose-settings, normal);
+    color: var(--dz-quiet);
+    font-family: var(--dz-font-prose, var(--dz-font));
+    font-variation-settings: var(--dz-font-prose-settings, normal);
     font-size: 0.875em;
     overflow-wrap: anywhere;
   }
-  .dw-fig-name {
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+  .dz-fig-name {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-fig-name[data-counted]::after {
-    content: " " counter(dw-figure);
+  .dz-fig-name[data-counted]::after {
+    content: " " counter(dz-figure);
   }
-  .dw-fig > .dw-button {
+  .dz-fig > .dz-button {
     margin: 4px 0 0;
   }
-  .dw-dialog.dw-fig-zoom {
+  .dz-dialog.dz-fig-zoom {
     width: calc(100% - 32px);
   }
-  .dw-fig-large :is(img, svg, video) {
+  .dz-fig-large :is(img, svg, video) {
     display: block;
     width: 100%;
     height: auto;
@@ -50,23 +50,23 @@
   }
 
   /* Past the column, into the margin that `Article` keeps for notes. */
-  @container dw-notes (width >= 60rem) {
-    .dw-fig:is([data-width="wide"], [data-width="full"]) {
-      width: calc(100% + var(--dw-notes-width, 0px) + var(--dw-notes-gap, 0px));
+  @container dz-notes (width >= 60rem) {
+    .dz-fig:is([data-width="wide"], [data-width="full"]) {
+      width: calc(100% + var(--dz-notes-width, 0px) + var(--dz-notes-gap, 0px));
       max-width: none;
     }
-    .dw-fig[data-width="full"] {
+    .dz-fig[data-width="full"] {
       width: 100cqi;
-      margin-inline-start: calc(-1 * var(--dw-article-start, 0px));
+      margin-inline-start: calc(-1 * var(--dz-article-start, 0px));
     }
   }
   @media print {
-    .dw-fig {
+    .dz-fig {
       width: auto;
       margin-inline-start: 0;
       break-inside: avoid;
     }
-    .dw-fig > .dw-button {
+    .dz-fig > .dz-button {
       display: none;
     }
   }

@@ -30,7 +30,7 @@ export function DotLoader({
     <span
       {...(label ? { role: 'status' } : { 'aria-hidden': true })}
       {...rest}
-      className={className ? `dw-dot-loader ${className}` : 'dw-dot-loader'}
+      className={className ? `dz-dot-loader ${className}` : 'dz-dot-loader'}
       data-shape={shape}
       style={{ color: cssColor(color), ...style }}
     >
@@ -48,11 +48,11 @@ export function DotLoader({
             r="0.4"
             data-twice={twice || undefined}
             // Before the first turn it is as if it had run for ever.
-            style={{ '--dw-at': Math.round((at - 1) * 1000) / 1000 } as CSSProperties}
+            style={{ '--dz-at': Math.round((at - 1) * 1000) / 1000 } as CSSProperties}
           />
         ))}
       </svg>
-      {label ? <span className="dw-hidden">{label}</span> : null}
+      {label ? <span className="dz-hidden">{label}</span> : null}
     </span>
   )
 }

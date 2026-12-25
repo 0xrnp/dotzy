@@ -1,11 +1,11 @@
-@layer dotwork {
-  .dw-dot-field {
+@layer dotzy {
+  .dz-dot-field {
     position: relative;
     /* Its own stack, so that the dots are behind the children and in front of the page. */
     isolation: isolate;
     min-width: 0;
   }
-  .dw-dot-field-dots {
+  .dz-dot-field-dots {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -13,11 +13,11 @@
     contain: strict;
     pointer-events: none;
   }
-  .dw-dot-field-dots > canvas {
+  .dz-dot-field-dots > canvas {
     position: absolute;
-    animation: dw-dot-field-in var(--dw-move-burst) backwards;
+    animation: dz-dot-field-in var(--dz-move-burst) backwards;
   }
-  @keyframes dw-dot-field-in {
+  @keyframes dz-dot-field-in {
     from {
       opacity: 0;
     }

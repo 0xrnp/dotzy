@@ -163,27 +163,27 @@ export function Calendar(props: CalendarProps) {
   const focusDay = () =>
     input.current
       ?.closest('fieldset')
-      ?.querySelector<HTMLElement>('.dw-date-button[tabindex="0"]')
+      ?.querySelector<HTMLElement>('.dz-date-button[tabindex="0"]')
       ?.focus()
   const held = { name, form, disabled, required, onFocus: focusDay }
 
   return (
     <Field.Root
       ref={ref}
-      className={className ? `dw-field dw-calendar ${className}` : 'dw-field dw-calendar'}
+      className={className ? `dz-field dz-calendar ${className}` : 'dz-field dz-calendar'}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       {/* As wide as there is room. What follows is as wide as its months. */}
-      <div ref={box} className="dw-calendar-room" />
-      <div className="dw-calendar-body">
+      <div ref={box} className="dz-calendar-room" />
+      <div className="dz-calendar-body">
         <Head required={required} requiredLabel={requiredLabel}>
-          <div id={`${id}label`} className="dw-field-label">
+          <div id={`${id}label`} className="dz-field-label">
             {label}
           </div>
         </Head>
         <fieldset
-          className="dw-calendar-box"
+          className="dz-calendar-box"
           aria-labelledby={`${id}label`}
           {...rest}
           aria-describedby={joined(
@@ -236,7 +236,7 @@ export function Calendar(props: CalendarProps) {
             lastLabel={lastLabel}
           />
           {marks.length > 0 ? (
-            <ul className="dw-calendar-marks" aria-hidden="true">
+            <ul className="dz-calendar-marks" aria-hidden="true">
               {distinct(marks).map(({ label: text, color }) => (
                 <li key={`${text} ${color}`}>
                   <MarkDot color={color} />
@@ -250,14 +250,14 @@ export function Calendar(props: CalendarProps) {
               {requiredLabel ?? 'required'}
             </span>
           ) : null}
-          <span role="status" className="dw-hidden">
+          <span role="status" className="dz-hidden">
             {pending ? pickLastText : null}
           </span>
           {range ? <HeldInput {...held} value={from} /> : null}
           <HeldInput {...held} ref={input} value={to} />
         </fieldset>
         <Wire
-          className="dw-calendar-wire"
+          className="dz-calendar-wire"
           signal={message ? 'strained' : focused ? 'lit' : 'idle'}
           value={message && focused ? 1 : undefined}
           options={WIRE}

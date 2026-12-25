@@ -1,13 +1,13 @@
-@layer dotwork {
-  .dw-equation {
+@layer dotzy {
+  .dz-equation {
     display: flex;
     align-items: center;
     gap: 16px;
     width: 100%;
     min-width: 0;
-    counter-increment: dw-equation;
+    counter-increment: dz-equation;
   }
-  .dw-equation-scroll {
+  .dz-equation-scroll {
     flex: 1;
     min-width: 0;
     overflow-x: auto;
@@ -15,27 +15,27 @@
     padding-block: 6px;
     font-size: 1.15em;
   }
-  .dw-equation-scroll:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-equation-scroll:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
   /* Centred while it fits, and from the start when it has to scroll. */
-  .dw-equation-math {
+  .dz-equation-math {
     width: max-content;
     margin-inline: auto;
   }
-  .dw-equation-math math {
+  .dz-equation-math math {
     font-size: inherit;
     /* Firefox finds a long line too narrow, and breaks it before the last sign. */
     white-space: nowrap;
   }
-  .dw-equation:not([data-numbered]) {
+  .dz-equation:not([data-numbered]) {
     counter-increment: none;
   }
-  .dw-equation-number {
-    color: var(--dw-quiet);
+  .dz-equation-number {
+    color: var(--dz-quiet);
   }
-  .dw-equation-number[data-counted]::after {
-    content: "(" counter(dw-equation) ")";
+  .dz-equation-number[data-counted]::after {
+    content: "(" counter(dz-equation) ")";
   }
 }

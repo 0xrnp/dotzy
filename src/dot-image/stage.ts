@@ -79,7 +79,7 @@ export class ImageStage {
     pen.canvas.width = width
     pen.canvas.height = height
     const style = getComputedStyle(this.#image)
-    pen.fillStyle = style.getPropertyValue('--dw-ground')
+    pen.fillStyle = style.getPropertyValue('--dz-ground')
     pen.fillRect(0, 0, width, height)
     const part =
       style.objectFit === 'cover'
@@ -157,10 +157,10 @@ export class ImageStage {
   #cover(): void {
     const { offsetLeft, offsetTop, clientLeft, clientTop, clientWidth, clientHeight } = this.#image
     const box = this.#image.parentElement?.style
-    box?.setProperty('--dw-picture-left', `${offsetLeft + clientLeft}px`)
-    box?.setProperty('--dw-picture-top', `${offsetTop + clientTop}px`)
-    box?.setProperty('--dw-picture-width', `${clientWidth}px`)
-    box?.setProperty('--dw-picture-height', `${clientHeight}px`)
+    box?.setProperty('--dz-picture-left', `${offsetLeft + clientLeft}px`)
+    box?.setProperty('--dz-picture-top', `${offsetTop + clientTop}px`)
+    box?.setProperty('--dz-picture-width', `${clientWidth}px`)
+    box?.setProperty('--dz-picture-height', `${clientHeight}px`)
   }
 
   /** Finds the size and the tone of every dot, which depend on the theme. */

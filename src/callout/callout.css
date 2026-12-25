@@ -1,27 +1,27 @@
-@layer dotwork {
-  .dw-callout {
+@layer dotzy {
+  .dz-callout {
     width: 100%;
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .dw-callout > .dw-callout-wire {
+  .dz-callout > .dz-callout-wire {
     height: 16px;
     margin-bottom: 4px;
   }
-  .dw-callout-title {
-    font-weight: var(--dw-weight-strong);
+  .dz-callout-title {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-callout-body {
-    color: var(--dw-quiet);
+  .dz-callout-body {
+    color: var(--dz-quiet);
   }
-  .dw-callout-actions {
+  .dz-callout-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0 20px;
     margin-top: 6px;
   }
-  .dw-callout-actions > .dw-button {
+  .dz-callout-actions > .dz-button {
     margin-bottom: 0;
   }
 }

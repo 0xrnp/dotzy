@@ -2,7 +2,7 @@ import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Wire } from '../engine/wire'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { type Sizes, Stage } from '../picture/stage'
 import { Pipeline, type PipelineJob } from '.'
 import { durationFormat } from './duration'
@@ -43,9 +43,9 @@ afterEach(() => {
 describe('Pipeline', () => {
   it('is a named figure that says every job, its state and what it needs', () => {
     render(
-      <Dotwork locale="en">
+      <Dotzy locale="en">
         <Pipeline label="Release" jobs={jobs} />
-      </Dotwork>,
+      </Dotzy>,
     )
     const figure = screen.getByRole('figure', { name: 'Release' })
     expect(within(figure).queryByRole('button')).toBeNull()
@@ -73,9 +73,9 @@ describe('Pipeline', () => {
   it('counts the time of a running job, and stops when it is over', () => {
     vi.useFakeTimers({ now: 100_000 })
     const at = (change: Partial<PipelineJob>) => (
-      <Dotwork locale="en">
+      <Dotzy locale="en">
         <Pipeline label="Release" jobs={patch('test', change)} />
-      </Dotwork>
+      </Dotzy>
     )
     const { rerender } = render(at({ startedAt: 97_500 }))
     const figure = screen.getByRole('figure')
@@ -128,7 +128,7 @@ describe('Pipeline', () => {
     expect(wires()).toEqual(['good'])
     rerender(page('#8b7cf6'))
     expect(wires()).toEqual(['#8b7cf6'])
-    const mark = screen.getByRole('figure').style.getPropertyValue('--dw-pipeline-work')
+    const mark = screen.getByRole('figure').style.getPropertyValue('--dz-pipeline-work')
     expect(mark).toBe('#8b7cf6')
     rerender(
       page('good', [

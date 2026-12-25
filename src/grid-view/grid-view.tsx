@@ -184,7 +184,7 @@ export function GridView({
             content: (
               <table
                 ref={table}
-                className="dw-grid"
+                className="dz-grid"
                 aria-label={rest.label}
                 data-roomy={frames.some(({ arrows = [] }) => arrows.length > 0) || undefined}
               >
@@ -212,17 +212,17 @@ export function GridView({
                       {cells.map(({ name, value, wall, mark, fill, more }) => (
                         <td key={name} data-cell={name}>
                           <span
-                            className="dw-picture-box dw-grid-cell"
+                            className="dz-picture-box dz-grid-cell"
                             data-mark={mark}
                             data-wall={wall || undefined}
                             data-heat={scale ? '' : undefined}
-                            style={{ minWidth: `max(var(--dw-control), ${letters}ch + 18px)` }}
+                            style={{ minWidth: `max(var(--dz-control), ${letters}ch + 18px)` }}
                           >
                             {scale ? (
-                              <span className="dw-grid-heat dw-fill" style={{ opacity: fill }} />
+                              <span className="dz-grid-heat dz-fill" style={{ opacity: fill }} />
                             ) : null}
-                            <span className="dw-grid-value">{value}</span>
-                            {more ? <span className="dw-hidden">{more}</span> : null}
+                            <span className="dz-grid-value">{value}</span>
+                            {more ? <span className="dz-hidden">{more}</span> : null}
                           </span>
                         </td>
                       ))}
@@ -234,7 +234,7 @@ export function GridView({
           },
         ]}
       />
-      {describe ? <p className="dw-hidden">{describe(frame)}</p> : null}
+      {describe ? <p className="dz-hidden">{describe(frame)}</p> : null}
     </Shell>
   )
 }

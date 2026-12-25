@@ -92,10 +92,10 @@ export function DotClock({
     <time
       {...rest}
       dateTime={now === null ? undefined : minute.format(now * 1000)}
-      className={className ? `dw-dot-display ${className}` : 'dw-dot-display'}
+      className={className ? `dz-dot-display ${className}` : 'dz-dot-display'}
     >
       {/* Without the seconds, which are over before they are read. */}
-      <span className="dw-hidden">{now === null ? null : said.format(now * 1000)}</span>
+      <span className="dz-hidden">{now === null ? null : said.format(now * 1000)}</span>
       <Panel
         text={text.padStart(widest.length, BLANK)}
         size={size}

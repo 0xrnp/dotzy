@@ -231,7 +231,7 @@ export function ToolCall({
   return (
     <Fold
       {...rest}
-      className={className ? `dw-tool ${className}` : 'dw-tool'}
+      className={className ? `dz-tool ${className}` : 'dz-tool'}
       data-state={state}
       open={open}
       onOpenChange={(next) => {
@@ -242,16 +242,16 @@ export function ToolCall({
       color={color}
       title={
         <>
-          <bdi className="dw-tool-name">{readable(name)}</bdi>
+          <bdi className="dz-tool-name">{readable(name)}</bdi>
           {summary ? (
-            <span className="dw-tool-summary">
+            <span className="dz-tool-summary">
               {' '}
               <bdi>{visibleIn(summary, exact)}</bdi>
             </span>
           ) : null}
-          <span className="dw-hidden">, </span>
-          <span className={plain ? 'dw-hidden' : 'dw-tool-state'}>{words.states[state]}</span>
-          {time && !running ? <span className="dw-hidden">, {time}</span> : null}
+          <span className="dz-hidden">, </span>
+          <span className={plain ? 'dz-hidden' : 'dz-tool-state'}>{words.states[state]}</span>
+          {time && !running ? <span className="dz-hidden">, {time}</span> : null}
         </>
       }
       time={
@@ -281,10 +281,10 @@ export function ToolCall({
               onError={onDecisionError}
             />
           ) : null}
-          <span role="status" className="dw-hidden">
+          <span role="status" className="dz-hidden">
             {witnessed && over ? `${readable(name)}: ${words.states[state]}` : null}
           </span>
-          <span role="alert" className="dw-hidden">
+          <span role="alert" className="dz-hidden">
             {witnessed && asks ? (
               // Another element for another question, so that it is read out again.
               <span key={question.count}>
@@ -296,7 +296,7 @@ export function ToolCall({
         </>
       }
     >
-      {parts.length > 0 ? <div className="dw-tool-parts">{parts}</div> : null}
+      {parts.length > 0 ? <div className="dz-tool-parts">{parts}</div> : null}
     </Fold>
   )
 }
@@ -340,15 +340,15 @@ function Part({ kind, value, known, own, words, whole, busy, onWhole }: PartProp
   const long = some.length < text.length
   const shown = whole ? text : some
   const code = (
-    <pre className="dw-tool-text dw-syntax" aria-busy={busy || undefined}>
+    <pre className="dz-tool-text dz-syntax" aria-busy={busy || undefined}>
       {json && shown.length <= COLOURED ? <Coloured text={shown} /> : exact(shown)}
-      {long && !whole ? <span className="dw-tool-more"> …</span> : null}
+      {long && !whole ? <span className="dz-tool-more"> …</span> : null}
     </pre>
   )
 
   return (
-    <div className="dw-tool-part" data-kind={kind}>
-      <div className="dw-tool-part-head">
+    <div className="dz-tool-part" data-kind={kind}>
+      <div className="dz-tool-part-head">
         <span>{name}</span>
         {text ? (
           <Button
@@ -366,11 +366,11 @@ function Part({ kind, value, known, own, words, whole, busy, onWhole }: PartProp
         ) : null}
       </div>
       {own !== undefined ? (
-        <div className="dw-tool-own">{own}</div>
+        <div className="dz-tool-own">{own}</div>
       ) : text === '' ? (
-        <p className="dw-tool-nothing">{words.nothing}</p>
+        <p className="dz-tool-nothing">{words.nothing}</p>
       ) : whole ? (
-        <ScrollArea label={name} className="dw-tool-scroll">
+        <ScrollArea label={name} className="dz-tool-scroll">
           {code}
         </ScrollArea>
       ) : (
@@ -380,7 +380,7 @@ function Part({ kind, value, known, own, words, whole, busy, onWhole }: PartProp
         <Button
           variant="quiet"
           size="small"
-          className="dw-tool-all"
+          className="dz-tool-all"
           aria-expanded={whole}
           onClick={() => onWhole(!whole)}
         >
@@ -456,11 +456,11 @@ function Ask({ reason, unseen, words, onDecision, isAsShown, onAnswered, onError
   }
 
   return (
-    <div className="dw-tool-ask">
-      <span className="dw-tool-ask-label">{words.approvalNeeded}</span>
-      {reason ? <div className="dw-tool-reason">{reason}</div> : null}
+    <div className="dz-tool-ask">
+      <span className="dz-tool-ask-label">{words.approvalNeeded}</span>
+      {reason ? <div className="dz-tool-reason">{reason}</div> : null}
       {settled || unseen.length === 0 ? null : (
-        <div id={unseenId} className="dw-tool-ask-label">
+        <div id={unseenId} className="dz-tool-ask-label">
           {unseen.join('. ')}
         </div>
       )}
@@ -510,14 +510,14 @@ function Buttons({
     // React cleans up before it takes the element off the page, so the focus is still in it.
     return () => {
       if (!element?.contains(document.activeElement)) return
-      const call = element.closest<HTMLElement>('.dw-tool')
-      const line = call?.querySelector<HTMLElement>('.dw-fold-trigger')
+      const call = element.closest<HTMLElement>('.dz-tool')
+      const line = call?.querySelector<HTMLElement>('.dz-fold-trigger')
       if (!line) call?.setAttribute('tabindex', '-1')
       ;(line ?? call)?.focus({ preventScroll: true })
     }
   }, [])
   return (
-    <div ref={box} className="dw-tool-buttons" onPointerEnter={onEnter}>
+    <div ref={box} className="dz-tool-buttons" onPointerEnter={onEnter}>
       {children}
     </div>
   )

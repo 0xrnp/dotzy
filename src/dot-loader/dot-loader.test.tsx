@@ -33,7 +33,7 @@ describe('DotLoader', () => {
     render(<DotLoader shape="orbit" label="Loading the chart" className="mine" />)
     const status = screen.getByRole('status')
     expect(status.textContent).toBe('Loading the chart')
-    expect(status.className).toBe('dw-dot-loader mine')
+    expect(status.className).toBe('dz-dot-loader mine')
   })
 
   it('is silent when the words are beside it', () => {
@@ -45,7 +45,7 @@ describe('DotLoader', () => {
   it('moves without scripts, because all of it is in the HTML', () => {
     const html = renderToString(<DotLoader shape="grid" color="good" size={30} />)
     expect(html.match(/<circle/g)).toHaveLength(9)
-    expect(html).toContain('color:var(--dw-good)')
+    expect(html).toContain('color:var(--dz-good)')
     expect(html).not.toContain('canvas')
   })
 })

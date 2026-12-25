@@ -20,12 +20,12 @@ const ROUND: readonly Spot[] = [
  */
 export function Dots({ round = false }: { round?: boolean }) {
   return (
-    <svg className="dw-dots" viewBox="0 0 15 15" aria-hidden="true">
+    <svg className="dz-dots" viewBox="0 0 15 15" aria-hidden="true">
       {round ? (
-        <circle className="dw-dots-ring" cx="7.5" cy="7.5" r="8.25" pathLength="10" />
+        <circle className="dz-dots-ring" cx="7.5" cy="7.5" r="8.25" pathLength="10" />
       ) : (
         <rect
-          className="dw-dots-ring"
+          className="dz-dots-ring"
           x="-0.75"
           y="-0.75"
           width="16.5"
@@ -40,7 +40,7 @@ export function Dots({ round = false }: { round?: boolean }) {
           cy={y}
           r="1.15"
           data-middle={Math.abs(y - 7.5) < 0.1 || undefined}
-          style={{ '--dw-from': `${7.5 - x}px ${7.5 - y}px` } as CSSProperties}
+          style={{ '--dz-from': `${7.5 - x}px ${7.5 - y}px` } as CSSProperties}
         />
       ))}
     </svg>
@@ -50,7 +50,7 @@ export function Dots({ round = false }: { round?: boolean }) {
 /** A choice that is drawn only. A real one is a `Checkbox` or a `RadioGroup`. */
 export const Mark = ({ chosen }: { chosen: boolean | 'some' }) => (
   <span
-    className="dw-pick"
+    className="dz-pick"
     data-round=""
     data-checked={chosen === true || undefined}
     data-indeterminate={chosen === 'some' || undefined}

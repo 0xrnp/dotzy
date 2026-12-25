@@ -1,16 +1,16 @@
 import type { Demo } from '../../site/demo'
-import { Dotwork, useDotwork } from '../look/provider'
+import { Dotzy, useDotzy } from '../look/provider'
 import { WireGraph } from '../wire-graph'
 import { ThemePicker, useSavedTheme } from '.'
 
 function ThemePickerDemo() {
-  const { motion } = useDotwork()
+  const { motion } = useDotzy()
   const saved = useSavedTheme({
     defaults: { theme: 'petrol', mode: 'dark', motion },
-    storageKey: 'dotwork-demo-theme',
+    storageKey: 'dotzy-demo-theme',
   })
   return (
-    <Dotwork {...saved.provider} motion={motion} style={{ width: '100%', padding: '16px 24px 0' }}>
+    <Dotzy {...saved.provider} motion={motion} style={{ width: '100%', padding: '16px 24px 0' }}>
       <ThemePicker {...saved.picker} />
       <WireGraph
         label="A page with colours of its own"
@@ -24,7 +24,7 @@ function ThemePickerDemo() {
           { from: 'escape', to: 'theme', needs: 'any', signal: 'strained' },
         ]}
       />
-    </Dotwork>
+    </Dotzy>
   )
 }
 
@@ -33,6 +33,6 @@ export default {
   order: 130,
   note: 'Arrow keys show each theme as you move. Escape goes back, anything else keeps it. The choice is still there after a reload and in other tabs.',
   code: `const saved = useSavedTheme({ defaults: { theme: 'petrol' } })
-<Dotwork {...saved.provider}><ThemePicker {...saved.picker} /></Dotwork>`,
+<Dotzy {...saved.provider}><ThemePicker {...saved.picker} /></Dotzy>`,
   Demo: ThemePickerDemo,
 } satisfies Demo

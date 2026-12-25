@@ -26,7 +26,7 @@ export const OTHER_NAMES = {
   donut: ['pie chart'],
   'dot-loader': ['spinner', 'loading'],
   'dot-map': ['world map', 'globe'],
-  dotwork: ['provider', 'theme', 'dark mode', 'root'],
+  dotzy: ['provider', 'theme', 'dark mode', 'root'],
   drawer: ['sheet', 'bottom sheet', 'side panel', 'offcanvas'],
   empty: ['empty state', 'no results', 'blank slate'],
   field: ['input', 'text field', 'textarea', 'text box', 'label'],

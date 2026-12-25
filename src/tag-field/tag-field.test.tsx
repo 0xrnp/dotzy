@@ -3,14 +3,14 @@ import userEvent from '@testing-library/user-event'
 import { createRef, type KeyboardEvent } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { Form } from '../form'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { descriptionOf } from '../test/description'
 import { TagField, type TagFieldProps } from '.'
 
 const View = (props: Partial<TagFieldProps>) => (
-  <Dotwork locale="en-GB">
+  <Dotzy locale="en-GB">
     <TagField {...props} label="Topics" />
-  </Dotwork>
+  </Dotzy>
 )
 const input = () => screen.getByRole<HTMLInputElement>('textbox', { name: 'Topics' })
 const tags = () => screen.queryAllByRole('listitem').map((one) => one.textContent)

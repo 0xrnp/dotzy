@@ -12,13 +12,13 @@ export interface ScrollAreaProps
 /** Give it a height, max-height or width. It scrolls what does not fit. */
 export function ScrollArea({ label, children, className, ...rest }: ScrollAreaProps) {
   return (
-    <Base.Root {...rest} className={className ? `dw-scroll ${className}` : 'dw-scroll'}>
-      <Base.Viewport className="dw-scroll-viewport" role="region" aria-label={label}>
+    <Base.Root {...rest} className={className ? `dz-scroll ${className}` : 'dz-scroll'}>
+      <Base.Viewport className="dz-scroll-viewport" role="region" aria-label={label}>
         <Base.Content>{children}</Base.Content>
       </Base.Viewport>
       {(['vertical', 'horizontal'] as const).map((orientation) => (
-        <Base.Scrollbar key={orientation} className="dw-scroll-bar" orientation={orientation}>
-          <Base.Thumb className="dw-scroll-thumb" />
+        <Base.Scrollbar key={orientation} className="dz-scroll-bar" orientation={orientation}>
+          <Base.Thumb className="dz-scroll-thumb" />
         </Base.Scrollbar>
       ))}
       <Base.Corner />

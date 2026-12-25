@@ -1,8 +1,8 @@
-import { pages } from 'virtual:dotwork/pages'
+import { pages } from 'virtual:dotzy/pages'
 import { Fragment, useEffect, useRef } from 'react'
 import {
   createSidebarHandle,
-  Dotwork,
+  Dotzy,
   Sidebar,
   SidebarTrigger,
   SiteFooter,
@@ -18,7 +18,7 @@ import { Icon } from '../src/look/icon'
 import { byGroup, navigate, renderLink, useRouter, type View } from './router'
 import './www.css'
 
-const REPOSITORY = 'https://github.com/0xrnp/dotwork'
+const REPOSITORY = 'https://github.com/0xrnp/dotzy'
 const LINKS = [
   { label: 'Components', href: '/components' },
   { label: 'Guides', href: '/guides' },
@@ -47,8 +47,8 @@ export function App({ first }: { first: View }) {
   useEffect(() => {
     // What is behind the page: the scrollbar, and where it is pulled past its end.
     const { dataset } = document.documentElement
-    dataset.dwTheme = theme
-    dataset.dwMode = mode
+    dataset.dzTheme = theme
+    dataset.dzMode = mode
   }, [theme, mode])
   const { view, loading } = useRouter(first)
   const hasSidebar = view.kind !== 'home' && view.kind !== 'missing'
@@ -64,11 +64,11 @@ export function App({ first }: { first: View }) {
     />
   )
   return (
-    <Dotwork {...saved.provider} className="www">
+    <Dotzy {...saved.provider} className="www">
       <script>{savedThemeScript()}</script>
       <SiteHeader
         className="www-header"
-        name="dotwork"
+        name="dotzy"
         links={LINKS}
         current={section}
         renderLink={renderLink}
@@ -90,9 +90,9 @@ export function App({ first }: { first: View }) {
           { label: 'Source', href: REPOSITORY },
         ]}
       >
-        Dotwork is free to use, under the MIT license.
+        Dotzy is free to use, under the MIT license.
       </SiteFooter>
-    </Dotwork>
+    </Dotzy>
   )
 }
 

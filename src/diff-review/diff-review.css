@@ -1,59 +1,59 @@
-@layer dotwork {
-  .dw-review {
+@layer dotzy {
+  .dz-review {
     width: 100%;
     min-width: 0;
     container-type: inline-size;
   }
-  .dw-review-head {
+  .dz-review-head {
     display: flex;
     flex-wrap: wrap;
     gap: 2px 20px;
     align-items: center;
   }
-  .dw-review-label {
-    font-weight: var(--dw-weight-strong);
+  .dz-review-label {
+    font-weight: var(--dz-weight-strong);
     overflow-wrap: anywhere;
   }
-  .dw-review-quiet,
-  .dw-review-keys,
-  .dw-review-empty {
-    color: var(--dw-quiet);
+  .dz-review-quiet,
+  .dz-review-keys,
+  .dz-review-empty {
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-review-folded {
+  .dz-review-folded {
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .dw-review-rest.dw-button {
+  .dz-review-rest.dz-button {
     margin-inline-start: auto;
   }
   /* Their words in line with what is beside them, and the wires below. */
-  .dw-review-head > .dw-button,
-  .dw-review-acts > .dw-button {
+  .dz-review-head > .dz-button,
+  .dz-review-acts > .dz-button {
     top: 3px;
   }
-  .dw-review-keys {
+  .dz-review-keys {
     margin: 0;
     padding-top: 2px;
   }
-  .dw-review-empty {
+  .dz-review-empty {
     margin: 0;
     padding-block: 8px;
   }
   /* Nobody has these keys on a phone. */
   @media (hover: none) {
-    .dw-review-keys {
+    .dz-review-keys {
       display: none;
     }
   }
-  .dw-review-file {
+  .dz-review-file {
     margin-top: 16px;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
   }
   /* The name stays in sight while its parts go by. */
-  .dw-review-name {
+  .dz-review-name {
     position: sticky;
     top: 0;
     z-index: 1;
@@ -62,10 +62,10 @@
     gap: 0 10px;
     align-items: center;
     padding: 4px 12px 4px 4px;
-    border-radius: var(--dw-radius);
-    background: var(--dw-ground);
+    border-radius: var(--dz-radius);
+    background: var(--dz-ground);
   }
-  .dw-review-fold {
+  .dz-review-fold {
     display: flex;
     gap: 6px;
     align-items: center;
@@ -73,100 +73,100 @@
     min-height: 32px;
     padding: 0 6px;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     font-variation-settings: inherit;
     text-align: start;
     cursor: pointer;
   }
-  .dw-review-fold > svg {
+  .dz-review-fold > svg {
     flex: none;
   }
-  .dw-review-fold[aria-expanded="false"]:dir(rtl) > svg {
+  .dz-review-fold[aria-expanded="false"]:dir(rtl) > svg {
     transform: scaleX(-1);
   }
-  .dw-review-fold:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-review-fold:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-review-path {
+  .dz-review-path {
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .dw-review-size {
+  .dz-review-size {
     padding-inline-start: 6px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
-  .dw-review-size > :is(ins, del) {
+  .dz-review-size > :is(ins, del) {
     text-decoration: none;
   }
-  .dw-review-size > ins {
-    color: var(--dw-good);
+  .dz-review-size > ins {
+    color: var(--dz-good);
   }
-  .dw-review-acts {
+  .dz-review-acts {
     display: flex;
     flex: none;
     gap: 16px;
     align-items: center;
     margin-inline-start: auto;
   }
-  .dw-review-part {
+  .dz-review-part {
     position: relative;
-    border-top: 1px solid var(--dw-line);
+    border-top: 1px solid var(--dz-line);
     /* Clear of the name above it, when the keyboard brings it into view. */
     scroll-margin-block: 48px 12px;
   }
   /* Drawn over the lines, which have a ground of their own. */
-  .dw-review-part:focus-visible {
+  .dz-review-part:focus-visible {
     outline: 0;
   }
-  .dw-review-part:focus-visible::after {
+  .dz-review-part:focus-visible::after {
     position: absolute;
     inset: 0;
-    border-radius: var(--dw-radius);
-    outline: 2px solid var(--dw-accent);
+    border-radius: var(--dz-radius);
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
     content: "";
     pointer-events: none;
   }
-  .dw-review-bar {
+  .dz-review-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 0 16px;
     align-items: center;
     min-height: 40px;
     padding: 4px 12px 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-review-bar .dw-button {
+  .dz-review-bar .dz-button {
     font-size: 1em;
   }
-  .dw-review-where {
+  .dz-review-where {
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .dw-review-near {
+  .dz-review-near {
     margin-inline-start: 8px;
-    font-family: var(--dw-font-code);
+    font-family: var(--dz-font-code);
   }
-  .dw-review-said {
-    color: var(--dw-ink);
+  .dz-review-said {
+    color: var(--dz-ink);
   }
-  .dw-review-lines {
+  .dz-review-lines {
     display: block;
     padding-bottom: 8px;
     background: none;
     direction: ltr;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     text-align: left;
-    font-family: var(--dw-font-code);
+    font-family: var(--dz-font-code);
     font-size: 0.9em;
     line-height: 1.65;
     tab-size: 2;
@@ -174,31 +174,31 @@
     overflow-wrap: anywhere;
   }
   /* What is out of sight costs nothing, and the page can still find words in it. */
-  .dw-review-block {
+  .dz-review-block {
     display: block;
     content-visibility: auto;
   }
   /* Each word in its place, also between words that are read from the right. */
-  .dw-review-lines [data-kind] {
+  .dz-review-lines [data-kind] {
     unicode-bidi: isolate;
   }
   /* A long line goes on under its own words, not under its number. */
-  .dw-review-lines .dw-snippet-line {
-    --dw-review-gutter: calc((var(--dw-snippet-digits) + 4) * 1ch);
+  .dz-review-lines .dz-snippet-line {
+    --dz-review-gutter: calc((var(--dz-snippet-digits) + 4) * 1ch);
     display: block;
-    padding-inline: calc(12px + var(--dw-review-gutter)) 12px;
-    text-indent: calc(var(--dw-review-gutter) * -1);
+    padding-inline: calc(12px + var(--dz-review-gutter)) 12px;
+    text-indent: calc(var(--dz-review-gutter) * -1);
   }
-  .dw-review-lines .dw-snippet-line::before {
+  .dz-review-lines .dz-snippet-line::before {
     text-indent: 0;
   }
   /* What will not be there steps back. */
-  .dw-review-part[data-decision="refused"] > .dw-review-lines {
+  .dz-review-part[data-decision="refused"] > .dz-review-lines {
     opacity: 0.55;
   }
   /* The name takes two rows there. */
   @container (max-width: 30rem) {
-    .dw-review-part {
+    .dz-review-part {
       scroll-margin-top: 88px;
     }
   }

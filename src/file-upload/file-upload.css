@@ -1,5 +1,5 @@
-@layer dotwork {
-  .dw-upload {
+@layer dotzy {
+  .dz-upload {
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -7,102 +7,102 @@
     min-width: 0;
   }
   /* Takes no room until there is something to say. */
-  .dw-upload .dw-field-messages:not(:has(.dw-field-description, .dw-field-error)) {
+  .dz-upload .dz-field-messages:not(:has(.dz-field-description, .dz-field-error)) {
     min-height: 0;
     margin-top: 0;
   }
-  .dw-upload-drop {
+  .dz-upload-drop {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     min-height: 92px;
-    padding: 12px var(--dw-pad);
-    border: 2px dotted var(--dw-edge);
-    border-radius: var(--dw-radius);
+    padding: 12px var(--dz-pad);
+    border: 2px dotted var(--dz-edge);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     font-variation-settings: inherit;
     cursor: pointer;
     margin-top: 6px;
     margin-bottom: 5px;
   }
-  [data-invalid] > .dw-upload-drop {
-    border-color: var(--dw-hot);
+  [data-invalid] > .dz-upload-drop {
+    border-color: var(--dz-hot);
   }
-  .dw-upload-drop[data-over] {
+  .dz-upload-drop[data-over] {
     border-style: solid;
-    border-color: var(--dw-ink);
-    background: var(--dw-raised);
+    border-color: var(--dz-ink);
+    background: var(--dz-raised);
   }
-  .dw-upload-drop:disabled {
+  .dz-upload-drop:disabled {
     cursor: not-allowed;
-    border-color: var(--dw-line);
-    color: var(--dw-faint);
+    border-color: var(--dz-line);
+    color: var(--dz-faint);
   }
-  .dw-upload-choose {
-    font-weight: var(--dw-weight-strong);
+  .dz-upload-choose {
+    font-weight: var(--dz-weight-strong);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  .dw-upload-hint {
-    color: var(--dw-quiet);
+  .dz-upload-hint {
+    color: var(--dz-quiet);
     font-size: 0.85em;
   }
-  .dw-upload-drop:disabled .dw-upload-hint {
-    color: var(--dw-faint);
+  .dz-upload-drop:disabled .dz-upload-hint {
+    color: var(--dz-faint);
   }
-  .dw-upload-list {
+  .dz-upload-list {
     margin: 10px 0 0;
     padding: 0;
     list-style: none;
   }
-  .dw-upload-row {
+  .dz-upload-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 12px;
     align-items: center;
     padding-block: 6px;
   }
-  .dw-upload-name {
+  .dz-upload-name {
     display: flex;
     min-width: 0;
     white-space: pre;
   }
-  .dw-upload-head {
+  .dz-upload-head {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .dw-upload-tail {
+  .dz-upload-tail {
     flex: none;
   }
-  .dw-upload-meta {
+  .dz-upload-meta {
     display: flex;
     flex-wrap: wrap;
     grid-column: 1;
     column-gap: 12px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.85em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-upload-row[data-status="failed"] .dw-upload-state {
-    color: var(--dw-hot);
+  .dz-upload-row[data-status="failed"] .dz-upload-state {
+    color: var(--dz-hot);
   }
-  .dw-upload-actions {
+  .dz-upload-actions {
     display: flex;
     grid-column: 2;
     grid-row: 1 / span 2;
     gap: 4px;
   }
-  .dw-upload-actions button,
-  .dw-upload-refused button {
+  .dz-upload-actions button,
+  .dz-upload-refused button {
     min-width: 24px;
     min-height: 32px;
     padding: 0 4px;
     border: 0;
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     font-variation-settings: inherit;
     font-size: 0.85em;
@@ -110,34 +110,34 @@
     text-underline-offset: 3px;
     cursor: pointer;
   }
-  .dw-upload-drop:focus-visible,
-  .dw-upload-actions button:focus-visible,
-  .dw-upload-refused button:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-upload-drop:focus-visible,
+  .dz-upload-actions button:focus-visible,
+  .dz-upload-refused button:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-upload-wire {
+  .dz-upload-wire {
     grid-column: 1 / -1;
     height: 14px;
   }
-  .dw-upload-refused {
+  .dz-upload-refused {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
     padding-left: 10px;
-    border-left: 2px solid var(--dw-hot);
+    border-left: 2px solid var(--dz-hot);
     overflow-wrap: anywhere;
     margin-top: 10px;
   }
-  .dw-upload-refused ul {
+  .dz-upload-refused ul {
     margin: 0;
     padding: 0;
     list-style: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.85em;
   }
-  .dw-upload-refused-name {
-    color: var(--dw-ink);
+  .dz-upload-refused-name {
+    color: var(--dz-ink);
   }
 }

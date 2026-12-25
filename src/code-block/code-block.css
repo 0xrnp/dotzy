@@ -1,53 +1,53 @@
-@layer dotwork {
-  .dw-snippet {
+@layer dotzy {
+  .dz-snippet {
     width: 100%;
     min-width: 0;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
   }
-  .dw-snippet-head {
+  .dz-snippet-head {
     display: flex;
     gap: 16px;
     align-items: center;
     justify-content: space-between;
     padding: 6px 8px 6px 16px;
-    border-bottom: 1px solid var(--dw-line);
-    color: var(--dw-quiet);
+    border-bottom: 1px solid var(--dz-line);
+    color: var(--dz-quiet);
   }
-  .dw-snippet-head > .dw-button {
+  .dz-snippet-head > .dz-button {
     flex: none;
     justify-items: end;
   }
-  .dw-snippet-name {
+  .dz-snippet-name {
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .dw-snippet pre {
+  .dz-snippet pre {
     overflow-x: auto;
     margin: 0;
     padding: 12px 0;
     /* `Prose` fills a plain one, and then a marked line would not show. */
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     direction: ltr;
     text-align: left;
-    font-family: var(--dw-font-code);
+    font-family: var(--dz-font-code);
     font-size: 0.9em;
     line-height: 1.65;
     tab-size: 2;
   }
-  .dw-snippet pre:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-snippet pre:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-snippet code {
+  .dz-snippet code {
     display: block;
     width: max-content;
     min-width: 100%;
     font: inherit;
   }
   /* As wide as the longest line, so a mark reaches the end when the code is scrolled. */
-  .dw-snippet-line {
+  .dz-snippet-line {
     display: inline-block;
     box-sizing: border-box;
     width: 100%;
@@ -57,47 +57,47 @@
     color: inherit;
     text-decoration: none;
   }
-  .dw-snippet-line[data-sign]::before,
-  .dw-snippet-line[data-number]::before {
+  .dz-snippet-line[data-sign]::before,
+  .dz-snippet-line[data-number]::before {
     display: inline-block;
     margin-right: 2ch;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     text-align: end;
     white-space: pre;
   }
-  .dw-snippet-line[data-number]::before {
+  .dz-snippet-line[data-number]::before {
     content: attr(data-number);
-    min-width: calc(var(--dw-snippet-digits) * 1ch);
+    min-width: calc(var(--dz-snippet-digits) * 1ch);
   }
-  .dw-snippet-line[data-sign]::before {
+  .dz-snippet-line[data-sign]::before {
     content: attr(data-sign);
     margin-right: 1ch;
   }
-  .dw-snippet-line[data-number][data-sign]::before {
+  .dz-snippet-line[data-number][data-sign]::before {
     content: attr(data-number) "  " attr(data-sign);
-    min-width: calc((var(--dw-snippet-digits) + 3) * 1ch);
+    min-width: calc((var(--dz-snippet-digits) + 3) * 1ch);
   }
-  .dw-snippet-line[data-marked] {
-    border-color: var(--dw-accent);
-    background: var(--dw-raised);
+  .dz-snippet-line[data-marked] {
+    border-color: var(--dz-accent);
+    background: var(--dz-raised);
   }
-  ins.dw-snippet-line {
-    border-color: var(--dw-good);
+  ins.dz-snippet-line {
+    border-color: var(--dz-good);
     /* As much as the palettes allow for. More would make some code hard to read. */
-    background: color-mix(in srgb, var(--dw-good) 8%, var(--dw-ground));
+    background: color-mix(in srgb, var(--dz-good) 8%, var(--dz-ground));
   }
-  ins.dw-snippet-line::before {
-    color: var(--dw-good);
+  ins.dz-snippet-line::before {
+    color: var(--dz-good);
     font-weight: 700;
   }
   /* Taken out, so it steps back. It is not damage, so it is not in the colour of it. */
-  del.dw-snippet-line,
-  del.dw-snippet-line [data-kind] {
-    color: var(--dw-quiet);
+  del.dz-snippet-line,
+  del.dz-snippet-line [data-kind] {
+    color: var(--dz-quiet);
     font-weight: inherit;
   }
 
-  .dw-snippet [data-kind="comment"] {
+  .dz-snippet [data-kind="comment"] {
     font-style: italic;
   }
 }

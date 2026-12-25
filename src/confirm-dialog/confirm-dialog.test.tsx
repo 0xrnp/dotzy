@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Button } from '../button'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { ConfirmDialog, type ConfirmDialogProps } from '.'
 
 function deferred() {
@@ -22,7 +22,7 @@ const focused = (name: string) =>
 async function open(props: Partial<ConfirmDialogProps> = {}) {
   const onConfirm = vi.fn()
   render(
-    <Dotwork>
+    <Dotzy>
       <ConfirmDialog
         trigger={<Button>remove</Button>}
         title="Delete search?"
@@ -31,7 +31,7 @@ async function open(props: Partial<ConfirmDialogProps> = {}) {
         onConfirm={onConfirm}
         {...props}
       />
-    </Dotwork>,
+    </Dotzy>,
   )
   const trigger = screen.getByRole('button', { name: 'remove' })
   trigger.focus()

@@ -1,111 +1,111 @@
-@layer dotwork {
+@layer dotzy {
   /* Room for an item that passes over the others. */
-  .dw-array {
+  .dz-array {
     position: relative;
     padding-top: 8px;
   }
-  .dw-array-cells {
+  .dz-array-cells {
     box-sizing: border-box;
   }
-  .dw-array-cells,
-  .dw-array-ranges,
-  .dw-array-indexes,
-  .dw-array-pointers {
+  .dz-array-cells,
+  .dz-array-ranges,
+  .dz-array-indexes,
+  .dz-array-pointers {
     position: relative;
   }
-  .dw-array-cell {
+  .dz-array-cell {
     position: absolute;
     top: 0;
     left: 0;
-    transition: transform var(--dw-move-reflow);
+    transition: transform var(--dz-move-reflow);
   }
-  .dw-array-cell > .dw-picture-box {
-    height: var(--dw-control);
+  .dz-array-cell > .dz-picture-box {
+    height: var(--dz-control);
     min-width: 100%;
-    border: 1px solid var(--dw-edge);
+    border: 1px solid var(--dz-edge);
   }
-  .dw-array-value {
+  .dz-array-value {
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .dw-array-cell[data-change="in"] {
-    animation: dw-array-in var(--dw-move-reflow) backwards;
+  .dz-array-cell[data-change="in"] {
+    animation: dz-array-in var(--dz-move-reflow) backwards;
   }
-  .dw-array-cell[data-change="out"] {
-    animation: dw-array-out var(--dw-move-settle) forwards;
+  .dz-array-cell[data-change="out"] {
+    animation: dz-array-out var(--dz-move-settle) forwards;
   }
-  .dw-array-empty {
+  .dz-array-empty {
     position: relative;
     display: grid;
     place-items: center;
     width: 100%;
-    height: var(--dw-control);
-    color: var(--dw-quiet);
+    height: var(--dz-control);
+    color: var(--dz-quiet);
   }
 
-  .dw-array-range {
+  .dz-array-range {
     position: absolute;
     display: grid;
     align-content: end;
     height: 34px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     line-height: 20px;
     white-space: nowrap;
     transition:
-      left var(--dw-move-reflow),
-      width var(--dw-move-reflow);
+      left var(--dz-move-reflow),
+      width var(--dz-move-reflow);
   }
   /* A bracket over the items that belong to the range. */
-  .dw-array-range::after {
+  .dz-array-range::after {
     height: 7px;
     margin-top: 3px;
-    border: 1px solid var(--dw-accent);
+    border: 1px solid var(--dz-accent);
     border-bottom: 0;
     border-radius: 3px 3px 0 0;
     content: "";
   }
-  .dw-array-range[data-mark="muted"]::after {
-    border-color: var(--dw-quiet);
+  .dz-array-range[data-mark="muted"]::after {
+    border-color: var(--dz-quiet);
     border-style: dashed;
   }
-  .dw-array-range[data-mark="wrong"] {
-    color: var(--dw-hot);
+  .dz-array-range[data-mark="wrong"] {
+    color: var(--dz-hot);
   }
-  .dw-array-range[data-mark="wrong"]::after {
-    border-color: var(--dw-hot);
+  .dz-array-range[data-mark="wrong"]::after {
+    border-color: var(--dz-hot);
   }
 
-  .dw-array-indexes {
+  .dz-array-indexes {
     height: 22px;
     margin-top: 2px;
   }
-  .dw-array-indexes > span {
+  .dz-array-indexes > span {
     position: absolute;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-variant-numeric: tabular-nums;
     text-align: center;
   }
-  .dw-array-pointer {
+  .dz-array-pointer {
     position: absolute;
     top: 0;
     left: 0;
-    color: var(--dw-accent);
-    font-family: var(--dw-font-code);
-    font-weight: var(--dw-weight-strong);
+    color: var(--dz-accent);
+    font-family: var(--dz-font-code);
+    font-weight: var(--dz-weight-strong);
     line-height: 1.3;
     text-align: center;
-    transition: transform var(--dw-move-reflow);
+    transition: transform var(--dz-move-reflow);
   }
-  .dw-array-pointers {
+  .dz-array-pointers {
     margin-top: 2px;
   }
-  .dw-array-pointer > span {
+  .dz-array-pointer > span {
     display: inline-block;
     padding-top: 8px;
   }
-  .dw-array-pointer[data-first]::before {
+  .dz-array-pointer[data-first]::before {
     position: absolute;
     top: 0;
     left: calc(50% - 5px);
@@ -117,78 +117,78 @@
   }
 
   /* A stack is a box without a lid, a queue is a pipe that is open at both ends. */
-  .dw-array[data-kind="stack"] {
+  .dz-array[data-kind="stack"] {
     display: flex;
     gap: 10px;
     width: max-content;
     min-width: 11em;
     padding: 8px 0 0 8px;
   }
-  .dw-array[data-kind="stack"] > .dw-array-cells {
-    border: solid var(--dw-line);
+  .dz-array[data-kind="stack"] > .dz-array-cells {
+    border: solid var(--dz-line);
     border-width: 0 1px 1px;
-    border-radius: 0 0 var(--dw-radius) var(--dw-radius);
+    border-radius: 0 0 var(--dz-radius) var(--dz-radius);
   }
-  .dw-array[data-kind="stack"] .dw-array-cell {
+  .dz-array[data-kind="stack"] .dz-array-cell {
     top: 6px;
     left: 8px;
   }
-  .dw-array[data-kind="stack"] .dw-array-empty {
+  .dz-array[data-kind="stack"] .dz-array-empty {
     position: absolute;
     bottom: 4px;
   }
-  .dw-array[data-kind="stack"] .dw-array-pointer {
+  .dz-array[data-kind="stack"] .dz-array-pointer {
     top: 6px;
     padding-left: 13px;
-    line-height: var(--dw-control);
+    line-height: var(--dz-control);
   }
-  .dw-array[data-kind="stack"] .dw-array-pointer > span {
+  .dz-array[data-kind="stack"] .dz-array-pointer > span {
     padding: 0;
   }
-  .dw-array[data-kind="stack"] .dw-array-pointer[data-first]::before {
+  .dz-array[data-kind="stack"] .dz-array-pointer[data-first]::before {
     top: calc(50% - 5px);
     left: 0;
     width: 7px;
     height: 10px;
     clip-path: polygon(0 50%, 100% 0, 100% 100%);
   }
-  .dw-array[data-kind="queue"] > .dw-array-cells {
-    border: solid var(--dw-line);
+  .dz-array[data-kind="queue"] > .dz-array-cells {
+    border: solid var(--dz-line);
     border-width: 1px 0;
   }
-  .dw-array[data-kind="queue"] :is(.dw-array-cell, .dw-array-empty) {
+  .dz-array[data-kind="queue"] :is(.dz-array-cell, .dz-array-empty) {
     top: 7px;
   }
-  .dw-array[data-kind="queue"] > .dw-array-pointers {
+  .dz-array[data-kind="queue"] > .dz-array-pointers {
     margin-top: 6px;
   }
 
-  @keyframes dw-array-in {
+  @keyframes dz-array-in {
     from {
       opacity: 0;
       translate: 24px 0;
     }
   }
-  @keyframes dw-array-out {
+  @keyframes dz-array-out {
     to {
       opacity: 0;
       translate: -24px 0;
       visibility: hidden;
     }
   }
-  .dw-array[data-kind="stack"] .dw-array-cell[data-change] {
-    animation-name: dw-array-push;
+  .dz-array[data-kind="stack"] .dz-array-cell[data-change] {
+    animation-name: dz-array-push;
   }
-  .dw-array[data-kind="stack"] .dw-array-cell[data-change="out"] {
-    animation-name: dw-array-pop;
+  .dz-array[data-kind="stack"] .dz-array-cell[data-change="out"] {
+    animation-name: dz-array-pop;
   }
-  @keyframes dw-array-push {
+  @keyframes dz-array-push {
     from {
       opacity: 0;
       translate: 0 -24px;
     }
   }
-  @keyframes dw-array-pop {
+  @keyframes dz-array-pop {
     to {
       opacity: 0;
       translate: 0 -24px;

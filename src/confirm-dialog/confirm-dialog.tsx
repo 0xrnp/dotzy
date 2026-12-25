@@ -2,7 +2,7 @@ import { AlertDialog as Base } from '@base-ui/react/alert-dialog'
 import { type ComponentProps, type ReactElement, type ReactNode, useRef } from 'react'
 import { Button } from '../button'
 import { HoldButton } from '../hold-button'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import '../dialog/dialog.css'
 import './confirm-dialog.css'
 
@@ -54,7 +54,7 @@ export function ConfirmDialog({
   children,
   ...rest
 }: ConfirmDialogProps) {
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const actions = useRef<Base.Root.Actions>(null)
   const cancel = useRef<HTMLButtonElement>(null)
   const footer = useRef<HTMLDivElement>(null)
@@ -71,7 +71,7 @@ export function ConfirmDialog({
     if (!signal.aborted) actions.current?.close()
   }
   const confirmProps = {
-    className: 'dw-confirm-action',
+    className: 'dz-confirm-action',
     busyLabel,
     failedLabel,
     onRunError: onConfirmError,
@@ -93,23 +93,23 @@ export function ConfirmDialog({
     >
       {trigger ? <Base.Trigger render={trigger} /> : null}
       <Base.Portal container={portal}>
-        <Base.Backdrop className="dw-dialog-backdrop" />
+        <Base.Backdrop className="dz-dialog-backdrop" />
         <Base.Popup
           initialFocus={
-            danger ? cancel : () => footer.current?.querySelector<HTMLElement>('.dw-confirm-action')
+            danger ? cancel : () => footer.current?.querySelector<HTMLElement>('.dz-confirm-action')
           }
           {...rest}
-          className={className ? `dw-dialog dw-confirm ${className}` : 'dw-dialog dw-confirm'}
+          className={className ? `dz-dialog dz-confirm ${className}` : 'dz-dialog dz-confirm'}
           data-danger={danger || undefined}
         >
-          <Base.Title className="dw-dialog-title">{title}</Base.Title>
-          <div className="dw-dialog-body">
+          <Base.Title className="dz-dialog-title">{title}</Base.Title>
+          <div className="dz-dialog-body">
             {description ? (
-              <Base.Description className="dw-dialog-description">{description}</Base.Description>
+              <Base.Description className="dz-dialog-description">{description}</Base.Description>
             ) : null}
             {children}
           </div>
-          <div className="dw-dialog-footer" ref={footer}>
+          <div className="dz-dialog-footer" ref={footer}>
             <Base.Close ref={cancel} render={<Button variant="quiet" />}>
               {cancelLabel}
             </Base.Close>

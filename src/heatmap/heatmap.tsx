@@ -70,7 +70,7 @@ function shareOf(value: number, low: number, high: number): number {
   if (high <= low) return 0
   return Math.sqrt(Math.min(1, Math.max(0, (value - low) / (high - low))))
 }
-const markStyle = (share: number) => ({ '--dw-heatmap-share': share.toFixed(3) }) as CSSProperties
+const markStyle = (share: number) => ({ '--dz-heatmap-share': share.toFixed(3) }) as CSSProperties
 
 /** Two rows may have the same name, so the place is part of the key. */
 const keyed = (names: readonly string[]) =>
@@ -106,12 +106,12 @@ const Row = memo(function Row({ row, columns, values, low, high, picked, read }:
           >
             {value === null ? null : (
               <span
-                className="dw-heatmap-mark"
+                className="dz-heatmap-mark"
                 data-none={share === 0 || undefined}
                 style={markStyle(share)}
               />
             )}
-            <span className="dw-hidden">{read(value)}</span>
+            <span className="dz-hidden">{read(value)}</span>
           </td>
         )
       })}
@@ -221,31 +221,31 @@ export function Heatmap({
   return (
     <figure
       {...rest}
-      className={className ? `dw-heatmap ${className}` : 'dw-heatmap'}
-      style={color ? ({ '--dw-heatmap-tone': cssColor(color), ...style } as CSSProperties) : style}
+      className={className ? `dz-heatmap ${className}` : 'dz-heatmap'}
+      style={color ? ({ '--dz-heatmap-tone': cssColor(color), ...style } as CSSProperties) : style}
       aria-labelledby={id}
       aria-busy={loading || undefined}
     >
       <figcaption id={id}>{label}</figcaption>
       {/* A fixed height, so starting to load does not move the rows. */}
-      <div className="dw-heatmap-busy">
+      <div className="dz-heatmap-busy">
         {loading ? <Wire signal="busy" options={BUSY} /> : null}
       </div>
-      <div ref={box} className="dw-heatmap-box">
+      <div ref={box} className="dz-heatmap-box">
         {empty ? (
           loading ? null : (
-            <div className="dw-heatmap-empty">
+            <div className="dz-heatmap-empty">
               <Wire signal="open" options={OFF} />
               {emptyText}
             </div>
           )
         ) : (
           <div
-            className="dw-heatmap-grid"
+            className="dz-heatmap-grid"
             style={
               {
-                '--dw-heatmap-side': `${Math.ceil(side)}px`,
-                '--dw-heatmap-least': `${columns.length * NARROWEST}px`,
+                '--dz-heatmap-side': `${Math.ceil(side)}px`,
+                '--dz-heatmap-least': `${columns.length * NARROWEST}px`,
               } as CSSProperties
             }
           >
@@ -275,7 +275,7 @@ export function Heatmap({
                       data-upright={upright || undefined}
                       data-picked={place === spot?.column || undefined}
                     >
-                      <span className={place % every === 0 ? 'dw-heatmap-name' : 'dw-hidden'}>
+                      <span className={place % every === 0 ? 'dz-heatmap-name' : 'dz-hidden'}>
                         {name}
                       </span>
                     </th>
@@ -301,7 +301,7 @@ export function Heatmap({
               <input
                 ref={input}
                 type="range"
-                className="dw-heatmap-input"
+                className="dz-heatmap-input"
                 min={0}
                 max={rows.length * columns.length - 1}
                 step={1}
@@ -321,14 +321,14 @@ export function Heatmap({
         )}
       </div>
       {empty ? null : (
-        <div className="dw-heatmap-foot" aria-hidden="true">
+        <div className="dz-heatmap-foot" aria-hidden="true">
           <span>{spot ? readingAt(spot) : most && mostText(placeOf(most), read(most.value))}</span>
-          <span className="dw-heatmap-scale">
+          <span className="dz-heatmap-scale">
             {read(low)}
             {[0, 0.25, 0.5, 0.75, 1].map((step) => (
               <span key={step}>
                 <span
-                  className="dw-heatmap-mark"
+                  className="dz-heatmap-mark"
                   data-none={step === 0 || undefined}
                   style={markStyle(Math.sqrt(step))}
                 />
@@ -338,7 +338,7 @@ export function Heatmap({
           </span>
         </div>
       )}
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {loading ? loadingText : null}
       </span>
     </figure>

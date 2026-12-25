@@ -1,46 +1,46 @@
-@layer dotwork {
-  .dw-code {
+@layer dotzy {
+  .dz-code {
     width: 100%;
   }
-  .dw-code-label {
+  .dz-code-label {
     display: block;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-code .dw-code-description {
+  .dz-code .dz-code-description {
     margin: 2px 0 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-code-box {
+  .dz-code-box {
     position: relative;
     margin-top: 8px;
     padding-bottom: 8px;
   }
   /* This box scrolls, not the text area, so text and copy can only move together. */
-  .dw-code-view {
+  .dz-code-view {
     box-sizing: border-box;
     min-height: calc(1lh + 26px);
     overflow: auto;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
     line-height: 1.65;
     /* Keeps some text in view on both sides of the caret. */
     scroll-padding: 12px 5ch;
     resize: vertical;
     scrollbar-width: thin;
-    scrollbar-color: var(--dw-line) transparent;
+    scrollbar-color: var(--dz-line) transparent;
   }
-  .dw-code-view:focus-within {
-    border-color: var(--dw-ink);
+  .dz-code-view:focus-within {
+    border-color: var(--dz-ink);
   }
-  .dw-code-sheet {
+  .dz-code-sheet {
     position: relative;
     display: grid;
     width: max-content;
     min-width: 100%;
     min-height: 100%;
-    font-family: var(--dw-font-code, ui-monospace, Menlo, Consolas, monospace);
-    font-variation-settings: var(--dw-font-settings);
+    font-family: var(--dz-font-code, ui-monospace, Menlo, Consolas, monospace);
+    font-variation-settings: var(--dz-font-settings);
     /* Kerning across two pieces would differ from kerning inside one text. */
     font-kerning: none;
     font-variant-ligatures: none;
@@ -48,65 +48,65 @@
     direction: ltr;
     text-align: left;
   }
-  .dw-code-input,
-  .dw-code-copy {
+  .dz-code-input,
+  .dz-code-copy {
     grid-area: 1 / 1;
   }
-  .dw-code-input {
+  .dz-code-input {
     width: 100%;
     height: 100%;
     overflow: hidden;
     outline: 0;
     background: none;
     color: transparent;
-    caret-color: var(--dw-ink);
+    caret-color: var(--dz-ink);
     resize: none;
   }
-  .dw-code-input::selection {
-    background: color-mix(in srgb, var(--dw-ink) 20%, var(--dw-ground));
+  .dz-code-input::selection {
+    background: color-mix(in srgb, var(--dz-ink) 20%, var(--dz-ground));
     color: transparent;
   }
-  .dw-code-copy {
+  .dz-code-copy {
     position: relative;
     pointer-events: none;
   }
-  .dw-code-copy [data-kind="quiet"] {
-    color: var(--dw-quiet);
+  .dz-code-copy [data-kind="quiet"] {
+    color: var(--dz-quiet);
   }
   /* A bold weight could be wider than the real text, a stroke never is. */
-  .dw-code-copy [data-kind="strong"] {
+  .dz-code-copy [data-kind="strong"] {
     -webkit-text-stroke: 0.6px currentColor;
   }
-  .dw-code-mark {
+  .dz-code-mark {
     position: absolute;
     left: 0;
     width: 100%;
     height: 1lh;
-    box-shadow: inset 3px 0 var(--dw-strain);
-    background: color-mix(in srgb, var(--dw-strain) 18%, transparent);
+    box-shadow: inset 3px 0 var(--dz-strain);
+    background: color-mix(in srgb, var(--dz-strain) 18%, transparent);
     pointer-events: none;
   }
-  .dw-code-wire {
+  .dz-code-wire {
     position: absolute;
     bottom: 0;
     left: 0;
     height: 16px;
   }
-  .dw-code-status {
+  .dz-code-status {
     min-height: 1.6em;
   }
-  .dw-code-error {
-    color: var(--dw-strain);
+  .dz-code-error {
+    color: var(--dz-strain);
     font-size: 0.875em;
   }
-  .dw-code[data-disabled] :is(.dw-code-label, .dw-code-copy) {
-    color: var(--dw-quiet);
+  .dz-code[data-disabled] :is(.dz-code-label, .dz-code-copy) {
+    color: var(--dz-quiet);
   }
-  .dw-code[data-disabled] .dw-code-input {
+  .dz-code[data-disabled] .dz-code-input {
     cursor: not-allowed;
   }
   @media (forced-colors: active) {
-    .dw-code-view:focus-within {
+    .dz-code-view:focus-within {
       outline: 2px solid;
     }
   }

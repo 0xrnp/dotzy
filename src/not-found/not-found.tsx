@@ -76,26 +76,26 @@ export function NotFound({
   }, [open])
 
   return (
-    <div {...rest} className={className ? `dw-not-found ${className}` : 'dw-not-found'}>
-      <DotDisplay className="dw-not-found-code" size={16}>
+    <div {...rest} className={className ? `dz-not-found ${className}` : 'dz-not-found'}>
+      <DotDisplay className="dz-not-found-code" size={16}>
         {number}
       </DotDisplay>
       {/* Pointing at the way home joins it. */}
-      <Wire className="dw-not-found-cut" signal={near ? 'lit' : 'open'} options={CUT} />
-      <Heading className="dw-not-found-title">{title}</Heading>
-      {children ? <div className="dw-not-found-body">{children}</div> : null}
-      <div className="dw-not-found-ways">
+      <Wire className="dz-not-found-cut" signal={near ? 'lit' : 'open'} options={CUT} />
+      <Heading className="dz-not-found-title">{title}</Heading>
+      {children ? <div className="dz-not-found-body">{children}</div> : null}
+      <div className="dz-not-found-ways">
         {renderLink({
           href: homeHref,
-          className: 'dw-button dw-not-found-home',
+          className: 'dz-button dz-not-found-home',
           onPointerEnter: () => setNear(true),
           onPointerLeave: () => setNear(false),
           onFocus: () => setNear(true),
           onBlur: () => setNear(false),
           children: (
             <>
-              <span className="dw-button-label">{homeLabel}</span>
-              <Wire className="dw-button-wire" signal={near ? 'lit' : 'idle'} options={UNDER} />
+              <span className="dz-button-label">{homeLabel}</span>
+              <Wire className="dz-button-wire" signal={near ? 'lit' : 'idle'} options={UNDER} />
             </>
           ),
         })}
@@ -105,7 +105,7 @@ export function NotFound({
         <>
           {live ? (
             <Button
-              className="dw-not-found-play"
+              className="dz-not-found-play"
               variant="quiet"
               aria-expanded={open}
               aria-controls={id}
@@ -114,7 +114,7 @@ export function NotFound({
               {open ? closeLabel : playLabel}
             </Button>
           ) : null}
-          <div ref={stage} id={id} className="dw-not-found-game">
+          <div ref={stage} id={id} className="dz-not-found-game">
             {open ? game : null}
           </div>
         </>

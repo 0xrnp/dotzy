@@ -1,98 +1,98 @@
-@layer dotwork {
-  .dw-post-nav {
+@layer dotzy {
+  .dz-post-nav {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 44px;
     width: 100%;
     min-width: 0;
-    container: dw-post-nav / inline-size;
+    container: dz-post-nav / inline-size;
   }
-  .dw-post-nav-ways {
+  .dz-post-nav-ways {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 28px 40px;
   }
-  .dw-post-nav-way {
+  .dz-post-nav-way {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-  .dw-post-nav-name {
+  .dz-post-nav-name {
     display: flex;
     gap: 8px;
     align-items: center;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-post-nav-title {
+  .dz-post-nav-title {
     margin: 2px 0 8px;
     line-height: 1.5;
     text-wrap: pretty;
   }
   /* At the bottom, so that both wires are on one line whatever the titles are. */
-  .dw-post-nav-wire.dw-wire {
+  .dz-post-nav-wire.dz-wire {
     height: 10px;
     margin-top: auto;
   }
-  .dw-post-nav-next {
+  .dz-post-nav-next {
     text-align: end;
   }
-  .dw-post-nav-next > .dw-post-nav-name {
+  .dz-post-nav-next > .dz-post-nav-name {
     flex-direction: row-reverse;
   }
   /* A wire runs left to right, and this one leads back. */
-  .dw-post-nav-previous > .dw-post-nav-wire {
+  .dz-post-nav-previous > .dz-post-nav-wire {
     scale: -1 1;
   }
-  .dw-post-nav-way:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-post-nav-way:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 6px;
   }
-  .dw-post-nav-way > .dw-post-nav-name > .dw-icon {
-    transition: translate var(--dw-move-settle);
+  .dz-post-nav-way > .dz-post-nav-name > .dz-icon {
+    transition: translate var(--dz-move-settle);
   }
-  .dw-post-nav-previous:hover > .dw-post-nav-name > .dw-icon {
+  .dz-post-nav-previous:hover > .dz-post-nav-name > .dz-icon {
     translate: -4px;
   }
-  .dw-post-nav-next:hover > .dw-post-nav-name > .dw-icon {
+  .dz-post-nav-next:hover > .dz-post-nav-name > .dz-icon {
     translate: 4px;
   }
-  .dw-post-nav-way:dir(rtl) > .dw-post-nav-name > .dw-icon,
-  .dw-post-nav-next:dir(rtl) > .dw-post-nav-wire {
+  .dz-post-nav-way:dir(rtl) > .dz-post-nav-name > .dz-icon,
+  .dz-post-nav-next:dir(rtl) > .dz-post-nav-wire {
     scale: -1 1;
   }
-  .dw-post-nav-previous:dir(rtl) > .dw-post-nav-wire {
+  .dz-post-nav-previous:dir(rtl) > .dz-post-nav-wire {
     scale: 1 1;
   }
-  .dw-post-nav-previous:dir(rtl):hover > .dw-post-nav-name > .dw-icon {
+  .dz-post-nav-previous:dir(rtl):hover > .dz-post-nav-name > .dz-icon {
     translate: 4px;
   }
-  .dw-post-nav-next:dir(rtl):hover > .dw-post-nav-name > .dw-icon {
+  .dz-post-nav-next:dir(rtl):hover > .dz-post-nav-name > .dz-icon {
     translate: -4px;
   }
-  .dw-post-nav-related {
+  .dz-post-nav-related {
     margin: 0 0 4px;
     font-size: 1.125em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     line-height: 1.5;
   }
-  .dw-post-nav .dw-list-title {
+  .dz-post-nav .dz-list-title {
     font-weight: inherit;
   }
-  .dw-post-nav-time {
-    color: var(--dw-quiet);
+  .dz-post-nav-time {
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
-  @container dw-post-nav (width >= 34rem) {
-    .dw-post-nav-ways {
+  @container dz-post-nav (width >= 34rem) {
+    .dz-post-nav-ways {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     /* On its own side, also when it is the only one. */
-    .dw-post-nav-next {
+    .dz-post-nav-next {
       grid-column: 2;
     }
   }

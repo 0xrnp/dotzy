@@ -1,5 +1,5 @@
 /** Made by `docs.mjs`. */
-declare module 'virtual:dotwork/pages' {
+declare module 'virtual:dotzy/pages' {
   export interface PageInfo {
     kind: 'component' | 'guide'
     href: string

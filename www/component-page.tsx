@@ -1,4 +1,4 @@
-import { type ComponentInfo, type PropInfo, pages } from 'virtual:dotwork/pages'
+import { type ComponentInfo, type PropInfo, pages } from 'virtual:dotzy/pages'
 import type { ComponentType, ReactNode } from 'react'
 import {
   Accordion,
@@ -135,7 +135,7 @@ function Install({ folder, components, functions }: ComponentInfo) {
         group="install"
         label="Ways to add it"
         items={[
-          { label: 'Package', code: `import { ${names} } from 'dotwork'`, lang: 'tsx' },
+          { label: 'Package', code: `import { ${names} } from 'dotzy'`, lang: 'tsx' },
           {
             label: 'Copy the source',
             code: `npx shadcn@latest add https://dots.0xrnp.in/r/${folder}.json`,

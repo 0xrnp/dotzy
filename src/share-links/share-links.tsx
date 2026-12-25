@@ -57,7 +57,7 @@ function Target({ name, href, newTab }: { name: string; href: string; newTab: st
   const page = /^https?:/i.test(href)
   return (
     <a
-      className="dw-share-target"
+      className="dz-share-target"
       href={href}
       {...(page ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       onPointerEnter={() => setNear(true)}
@@ -66,8 +66,8 @@ function Target({ name, href, newTab }: { name: string; href: string; newTab: st
       onBlur={() => setNear(false)}
     >
       {name}
-      {page ? <span className="dw-hidden"> ({newTab})</span> : null}
-      <Wire className="dw-share-wire" signal={near ? 'lit' : 'idle'} options={WIRE} />
+      {page ? <span className="dz-hidden"> ({newTab})</span> : null}
+      <Wire className="dz-share-wire" signal={near ? 'lit' : 'idle'} options={WIRE} />
     </a>
   )
 }
@@ -115,9 +115,9 @@ export function ShareLinks({
         onFocus?.(event)
       }}
       aria-labelledby={id}
-      className={className ? `dw-share ${className}` : 'dw-share'}
+      className={className ? `dz-share ${className}` : 'dz-share'}
     >
-      <span id={id} className="dw-share-label">
+      <span id={id} className="dz-share-label">
         {label}
       </span>
       {live && address !== undefined ? (

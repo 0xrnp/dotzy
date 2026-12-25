@@ -134,12 +134,12 @@ export function Sources({
 
   return (
     <Context value={shared}>
-      <div {...rest} className={className ? `dw-sources ${className}` : 'dw-sources'}>
+      <div {...rest} className={className ? `dz-sources ${className}` : 'dz-sources'}>
         {children}
         {items.length === 0 ? null : (
-          <section className="dw-sources-end">
-            <Heading className="dw-sources-heading">{words.heading}</Heading>
-            <ol className="dw-sources-list">
+          <section className="dz-sources-end">
+            <Heading className="dz-sources-heading">{words.heading}</Heading>
+            <ol className="dz-sources-list">
               {items.map((source, i) => {
                 const number = i + 1
                 const href = webLink(source.url)
@@ -155,27 +155,27 @@ export function Sources({
                     tabIndex={-1}
                     hidden={live && folds && !whole && i >= shown}
                   >
-                    <span className="dw-sources-number" aria-hidden="true">
+                    <span className="dz-sources-number" aria-hidden="true">
                       {number}
                     </span>
-                    <div className="dw-sources-about">
+                    <div className="dz-sources-about">
                       {href ? (
-                        <a className="dw-sources-title" href={href}>
+                        <a className="dz-sources-title" href={href}>
                           {title}
                         </a>
                       ) : (
-                        <span className="dw-sources-title">{title}</span>
+                        <span className="dz-sources-title">{title}</span>
                       )}
-                      {site ? <span className="dw-sources-site"> {site}</span> : null}
+                      {site ? <span className="dz-sources-site"> {site}</span> : null}
                       {source.excerpt ? (
-                        <span className="dw-sources-excerpt">{readable(source.excerpt)}</span>
+                        <span className="dz-sources-excerpt">{readable(source.excerpt)}</span>
                       ) : null}
                     </div>
-                    <span className="dw-sources-back">
+                    <span className="dz-sources-back">
                       {places.map((key, place) => (
                         <a
                           key={key}
-                          className="dw-back"
+                          className="dz-back"
                           href={`#${placeId(list.prefix, number, place)}`}
                           aria-label={words.back(number, place + 1)}
                         >
@@ -223,9 +223,9 @@ export function SourceMark({ id }: SourceMarkProps) {
   if (!shared || !source || number === undefined) {
     const word = shared?.streaming ? words.waiting : words.missing
     return (
-      <span className="dw-mark dw-sources-unknown" title={word}>
+      <span className="dz-mark dz-sources-unknown" title={word}>
         <span aria-hidden="true">[?]</span>
-        <span className="dw-hidden">({word})</span>
+        <span className="dz-hidden">({word})</span>
       </span>
     )
   }
@@ -239,7 +239,7 @@ export function SourceMark({ id }: SourceMarkProps) {
     if (!event.metaKey && !event.ctrlKey && !event.shiftKey) reveal(number)
   }
   return (
-    <span className="dw-mark">
+    <span className="dz-mark">
       <HoverCard
         delay={250}
         trigger={
@@ -253,10 +253,10 @@ export function SourceMark({ id }: SourceMarkProps) {
           </a>
         }
       >
-        <p className="dw-sources-card-title">{title}</p>
-        {site ? <p className="dw-sources-card-site">{site}</p> : null}
+        <p className="dz-sources-card-title">{title}</p>
+        {site ? <p className="dz-sources-card-site">{site}</p> : null}
         {source.excerpt ? (
-          <p className="dw-sources-card-excerpt">{readable(source.excerpt)}</p>
+          <p className="dz-sources-card-excerpt">{readable(source.excerpt)}</p>
         ) : null}
       </HoverCard>
     </span>

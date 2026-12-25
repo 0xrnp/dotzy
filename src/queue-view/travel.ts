@@ -1,6 +1,6 @@
 import { type RefCallback, useLayoutEffect, useRef } from 'react'
 import { makeTrack, type Point, spotAt } from '../engine/geometry'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { between } from '../picture/geometry'
 import type { Plan } from '../picture/stage'
 import type { Route } from './spots'
@@ -37,7 +37,7 @@ export interface Travel {
  * takes. `routes` belongs to the frame, and a new frame sends the items off.
  */
 export function useTravel(frame: unknown, routes: ReadonlyMap<string, Route>): Travel {
-  const { motion } = useDotwork()
+  const { motion } = useDotzy()
   const plan = useRef<Plan | null>(null)
   const elements = useRef(new Map<string, HTMLElement>())
   const shown = useRef(frame)

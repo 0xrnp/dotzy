@@ -1,65 +1,65 @@
 /*
  * The column, and the room beside it. Side notes and wide figures look for a container named
- * `dw-notes` and these variables, so an app can give them room in a layout of its own.
+ * `dz-notes` and these variables, so an app can give them room in a layout of its own.
  */
-@layer dotwork {
-  .dw-article {
-    --dw-article-measure: 40rem;
-    --dw-notes-width: 15rem;
-    --dw-notes-gap: 2.5rem;
-    --dw-article-toc: 13rem;
-    --dw-article-start: 0px;
+@layer dotzy {
+  .dz-article {
+    --dz-article-measure: 40rem;
+    --dz-notes-width: 15rem;
+    --dz-notes-gap: 2.5rem;
+    --dz-article-toc: 13rem;
+    --dz-article-start: 0px;
     width: 100%;
     min-width: 0;
-    container: dw-article dw-notes / inline-size;
+    container: dz-article dz-notes / inline-size;
   }
   /* For marks and figures that are outside an article. */
-  :where([data-dw]) {
-    counter-reset: dw-aside dw-figure dw-equation;
+  :where([data-dz]) {
+    counter-reset: dz-aside dz-figure dz-equation;
   }
   /* Not on the container itself: what it counts would stay outside its containment. */
-  .dw-article-grid {
-    counter-reset: dw-aside dw-figure dw-equation;
+  .dz-article-grid {
+    counter-reset: dz-aside dz-figure dz-equation;
     display: grid;
-    grid-template-columns: minmax(0, var(--dw-article-measure));
+    grid-template-columns: minmax(0, var(--dz-article-measure));
     justify-content: center;
   }
-  .dw-article-head,
-  .dw-article-contents,
-  .dw-article-body {
+  .dz-article-head,
+  .dz-article-contents,
+  .dz-article-body {
     min-width: 0;
   }
-  .dw-article-head {
+  .dz-article-head {
     width: 100%;
     margin-bottom: 28px;
     padding-bottom: 16px;
-    border-bottom: 1px solid var(--dw-line);
-    font-family: var(--dw-font-prose, var(--dw-font));
-    font-variation-settings: var(--dw-font-prose-settings, normal);
+    border-bottom: 1px solid var(--dz-line);
+    font-family: var(--dz-font-prose, var(--dz-font));
+    font-variation-settings: var(--dz-font-prose-settings, normal);
     overflow-wrap: break-word;
   }
-  .dw-article-title {
+  .dz-article-title {
     margin: 0;
     font-size: 2em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     line-height: 1.2;
     text-wrap: balance;
   }
-  .dw-article-summary {
+  .dz-article-summary {
     margin: 8px 0 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 1.125em;
     line-height: 1.5;
   }
-  .dw-article-meta {
+  .dz-article-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 0 20px;
     margin: 12px 0 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-article-tags {
+  .dz-article-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -68,65 +68,65 @@
     list-style: none;
     font-size: 0.875em;
   }
-  .dw-article-tags li {
+  .dz-article-tags li {
     padding: 0 8px;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
   }
-  .dw-article-contents {
+  .dz-article-contents {
     margin-bottom: 24px;
   }
-  .dw-article-grid > .dw-article-body {
+  .dz-article-grid > .dz-article-body {
     max-width: none;
     padding-top: 4px;
   }
-  .dw-article-body > :where(div, section, figure, details) {
+  .dz-article-body > :where(div, section, figure, details) {
     margin-block: 1.5em;
   }
 
   /* Room for notes beside the column. */
-  @container dw-notes (width >= 60rem) {
-    .dw-article-grid {
-      grid-template-columns: var(--dw-article-measure);
+  @container dz-notes (width >= 60rem) {
+    .dz-article-grid {
+      grid-template-columns: var(--dz-article-measure);
       /* Centres the column together with its margin. */
-      padding-inline-end: calc(var(--dw-notes-width) + var(--dw-notes-gap));
-      --dw-article-start: max(
+      padding-inline-end: calc(var(--dz-notes-width) + var(--dz-notes-gap));
+      --dz-article-start: max(
         0px,
-        (100cqi - var(--dw-article-measure) - var(--dw-notes-width) - var(--dw-notes-gap)) /
+        (100cqi - var(--dz-article-measure) - var(--dz-notes-width) - var(--dz-notes-gap)) /
         2
       );
     }
   }
-  @container dw-article (width >= 70rem) {
-    .dw-article[data-contents] .dw-article-grid {
-      grid-template-columns: var(--dw-article-toc) var(--dw-article-measure);
-      column-gap: var(--dw-notes-gap);
-      --dw-notes-width: 11rem;
-      --dw-article-start: calc(
+  @container dz-article (width >= 70rem) {
+    .dz-article[data-contents] .dz-article-grid {
+      grid-template-columns: var(--dz-article-toc) var(--dz-article-measure);
+      column-gap: var(--dz-notes-gap);
+      --dz-notes-width: 11rem;
+      --dz-article-start: calc(
         max(
           0px,
           (
             100cqi -
-            var(--dw-article-toc) -
-            var(--dw-article-measure) -
-            var(--dw-notes-width) -
+            var(--dz-article-toc) -
+            var(--dz-article-measure) -
+            var(--dz-notes-width) -
             2 *
-            var(--dw-notes-gap)
+            var(--dz-notes-gap)
           ) /
           2
         ) +
-        var(--dw-article-toc) +
-        var(--dw-notes-gap)
+        var(--dz-article-toc) +
+        var(--dz-notes-gap)
       );
     }
-    .dw-article[data-contents] :is(.dw-article-head, .dw-article-body) {
+    .dz-article[data-contents] :is(.dz-article-head, .dz-article-body) {
       grid-column: 2;
     }
-    .dw-article[data-contents] .dw-article-contents {
+    .dz-article[data-contents] .dz-article-contents {
       grid-column: 1;
       grid-row: 1 / span 2;
     }
-    .dw-article-contents > .dw-toc {
+    .dz-article-contents > .dz-toc {
       position: sticky;
       top: 16px;
       max-height: calc(100dvh - 32px);
@@ -134,7 +134,7 @@
     }
   }
   @media print {
-    .dw-article-contents {
+    .dz-article-contents {
       display: none;
     }
   }

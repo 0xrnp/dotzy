@@ -117,7 +117,7 @@ export function Subscribe({
       // An address must not end up in the address bar.
       method={typeof action === 'function' ? undefined : method}
       action={action}
-      className={className ? `dw-subscribe ${className}` : 'dw-subscribe'}
+      className={className ? `dz-subscribe ${className}` : 'dz-subscribe'}
       aria-busy={phase === 'working' || undefined}
       onSubmit={(event) => {
         onSubmit?.(event)
@@ -125,7 +125,7 @@ export function Subscribe({
       }}
     >
       {/* Keeps its room when it is done, so that nothing below it moves. */}
-      <div className="dw-subscribe-ask" inert={done}>
+      <div className="dz-subscribe-ask" inert={done}>
         <Field
           type="email"
           name={name}
@@ -154,9 +154,9 @@ export function Subscribe({
         >
           {submitLabel}
         </Button>
-        {consent ? <div className="dw-subscribe-consent">{consent}</div> : null}
+        {consent ? <div className="dz-subscribe-consent">{consent}</div> : null}
       </div>
-      <div ref={message} className="dw-subscribe-done" role="status" tabIndex={-1}>
+      <div ref={message} className="dz-subscribe-done" role="status" tabIndex={-1}>
         {done ? <p>{doneText(email)}</p> : null}
         <Wire signal={done ? 'done' : 'idle'} color={color} options={WIRE} />
       </div>

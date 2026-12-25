@@ -69,7 +69,7 @@ describe('DotImage', () => {
   it('is a plain picture in the HTML of a server', () => {
     const html = renderToString(<DotImage src="/a.png" alt="A hill" width={60} reveal="press" />)
     expect(html).toContain(
-      '<span class="dw-dot-image"><img width="60" src="/a.png" alt="A hill"/></span>',
+      '<span class="dz-dot-image"><img width="60" src="/a.png" alt="A hill"/></span>',
     )
   })
 
@@ -77,7 +77,7 @@ describe('DotImage', () => {
     load(true)
     render(<DotImage src="/a.png" alt="A hill" className="mine" />)
     expect(box()?.dataset.shown).toBe('dots')
-    expect(box()?.className).toBe('dw-dot-image mine')
+    expect(box()?.className).toBe('dz-dot-image mine')
     expect(screen.getByRole('img', { name: 'A hill' })).toBeTruthy()
   })
 
@@ -126,7 +126,7 @@ describe('the drawing', () => {
       new DOMRect(0, 0, 80, 80),
     )
     const dots = fakeCanvases((x) => (x < 0.5 ? red : blue))
-    return () => dots(document.querySelector('.dw-dot-image canvas'), 10)
+    return () => dots(document.querySelector('.dz-dot-image canvas'), 10)
   }
   const whole = Array.from({ length: 100 }, (_, dot) => ({
     ink: 1,
@@ -193,7 +193,7 @@ describe('the drawing', () => {
     render(<DotImage src="/a.png" alt="A flag" style={{ width: 80 }} />)
     const { style } = box() ?? document.body
     const place = ['left', 'top', 'width', 'height'].map((side) =>
-      style.getPropertyValue(`--dw-picture-${side}`),
+      style.getPropertyValue(`--dz-picture-${side}`),
     )
     expect(place).toEqual(['30px', '5px', '80px', '80px'])
   })

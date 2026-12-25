@@ -1,36 +1,36 @@
-@layer dotwork {
-  .dw-avatar {
+@layer dotzy {
+  .dz-avatar {
     display: inline-flex;
     flex: none;
     flex-direction: column;
     gap: 2px;
     vertical-align: top;
   }
-  .dw-avatar-face,
-  .dw-avatar-more {
+  .dz-avatar-face,
+  .dz-avatar-more {
     display: grid;
     place-items: center;
     overflow: hidden;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
-    font-weight: var(--dw-weight-strong);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    font-weight: var(--dz-weight-strong);
     line-height: 1;
     white-space: nowrap;
   }
-  .dw-avatar-face > * {
+  .dz-avatar-face > * {
     grid-area: 1 / 1;
   }
-  .dw-avatar-image {
+  .dz-avatar-image {
     width: 100%;
     height: 100%;
     min-height: 0;
     object-fit: cover;
   }
-  .dw-avatar > .dw-avatar-wire {
+  .dz-avatar > .dz-avatar-wire {
     height: 10px;
   }
-  .dw-avatar-group {
+  .dz-avatar-group {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
@@ -39,9 +39,9 @@
     padding: 0;
     list-style: none;
   }
-  .dw-avatar-more {
+  .dz-avatar-more {
     box-sizing: border-box;
     padding: 0 4px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
 }

@@ -17,7 +17,7 @@ import { isComposing } from '../form/composing'
 import { HeldInput } from '../form/held-input'
 import { useTell } from '../form/tell'
 import { useLocale } from '../look/locale'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import {
   type ColorFormat,
@@ -51,7 +51,7 @@ export interface ColorFieldProps
   format?: ColorFormat | undefined
   /** Colours to choose with one press. Those of the theme if left out. */
   swatches?: readonly ColorSwatch[] | undefined
-  /** Says how well the colour reads on this one, such as `var(--dw-ground)`. */
+  /** Says how well the colour reads on this one, such as `var(--dz-ground)`. */
   against?: string | undefined
   /** Those words. `written` is the contrast as a number of the visitor's language. */
   contrastText?: ((ratio: number, written: string) => string) | undefined
@@ -77,7 +77,7 @@ const THEME: readonly ColorSwatch[] = [
   { label: 'fourth', color: 'series4' },
   { label: 'fifth', color: 'series5' },
 ]
-const textIn = (box: Element | null) => box?.querySelector<HTMLInputElement>('.dw-color-input')
+const textIn = (box: Element | null) => box?.querySelector<HTMLInputElement>('.dz-color-input')
 const WIRE = { sag: 4, every: 70, still: true } as const
 /** Where the choosing starts while there is no colour. */
 const START: Hsv = [210, 0.6, 0.85]
@@ -91,7 +91,7 @@ function words(ratio: number, written: string) {
 
 /** A CSS colour in numbers. What only the browser can read is known after the first render. */
 function useRgb(css: string | undefined, place: RefObject<Element | null>): Rgb | null {
-  const { revision } = useDotwork()
+  const { revision } = useDotzy()
   const key = `${css} ${revision}`
   const own = useMemo(() => parse(css ?? ''), [css])
   const [found, setFound] = useState<{ key: string; rgb: Rgb | null }>()
@@ -131,7 +131,7 @@ export function ColorField({
   'aria-describedby': describedBy,
   ...rest
 }: ColorFieldProps) {
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const locale = useLocale()
   const [value, setValue, ref] = useHeld(given, defaultValue)
   const group = useRef<HTMLDivElement>(null)
@@ -202,25 +202,25 @@ export function ColorField({
     <Popover.Root open={open} onOpenChange={(next) => setOpen(next)}>
       <Field.Root
         ref={ref}
-        className={className ? `dw-field dw-color ${className}` : 'dw-field dw-color'}
+        className={className ? `dz-field dz-color ${className}` : 'dz-field dz-color'}
         disabled={disabled}
         invalid={Boolean(message)}
       >
         <Head required={required} requiredLabel={requiredLabel}>
-          <Field.Label id={labelId} className="dw-field-label">
+          <Field.Label id={labelId} className="dz-field-label">
             {label}
           </Field.Label>
         </Head>
-        <div ref={group} className="dw-color-group">
+        <div ref={group} className="dz-color-group">
           <Popover.Trigger
             id={openId}
-            className="dw-color-open"
+            className="dz-color-open"
             aria-label={openLabel}
             aria-labelledby={`${openId} ${labelId}`}
             disabled={locked}
           >
             <span
-              className="dw-color-chip"
+              className="dz-color-chip"
               data-empty={shown ? undefined : true}
               style={{ backgroundColor: shown || undefined }}
             />
@@ -232,7 +232,7 @@ export function ColorField({
             {...rest}
             type="text"
             form={form}
-            className="dw-field-input dw-color-input"
+            className="dz-field-input dz-color-input"
             aria-describedby={joined(describedBy, ratio && contrastId)}
             value={typed?.text ?? written}
             required={required}
@@ -265,17 +265,17 @@ export function ColorField({
           />
         </div>
         <Wire
-          className="dw-field-wire"
+          className="dz-field-wire"
           signal={message ? 'strained' : focused || open ? 'lit' : 'idle'}
           value={message && (focused || open) ? 1 : undefined}
           options={WIRE}
         />
         {against ? (
-          <div id={contrastId} className="dw-color-contrast">
+          <div id={contrastId} className="dz-color-contrast">
             {ratio ? (
               <>
                 <span
-                  className="dw-color-sample"
+                  className="dz-color-sample"
                   aria-hidden="true"
                   style={{ backgroundColor: against, color: hex }}
                 >
@@ -291,13 +291,13 @@ export function ColorField({
       <Popover.Portal container={portal}>
         {/* Offset past the wire, which stays lit while this is open. */}
         <Popover.Positioner
-          className="dw-color-positioner"
+          className="dz-color-positioner"
           anchor={group}
           align="start"
           sideOffset={16}
           collisionPadding={8}
         >
-          <Popover.Popup className="dw-color-popup" aria-labelledby={`${openId} ${labelId}`}>
+          <Popover.Popup className="dz-color-popup" aria-labelledby={`${openId} ${labelId}`}>
             <Swatches
               label={swatchesLabel}
               swatches={swatches}
@@ -317,11 +317,11 @@ export function ColorField({
                 max={359}
                 onValueChange={(hue) => pick([hue, at[1], at[2]])}
               >
-                <Slider.Control className="dw-slider-control dw-color-hue">
-                  <Slider.Track className="dw-slider-track">
-                    <div className="dw-color-hue-dots" />
+                <Slider.Control className="dz-slider-control dz-color-hue">
+                  <Slider.Track className="dz-slider-track">
+                    <div className="dz-color-hue-dots" />
                     <Slider.Thumb
-                      className="dw-slider-thumb"
+                      className="dz-slider-thumb"
                       aria-label={hueLabel}
                       getAriaValueText={(_, hue) => `${hue}°`}
                     />

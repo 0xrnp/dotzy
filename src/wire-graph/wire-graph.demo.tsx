@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Demo } from '../../site/demo'
 import { Button } from '../button'
 import type { Signal } from '../engine'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { SegmentedControl } from '../toggle'
 import { WireGraph, type WireGraphHandle, type WireGraphLink } from '.'
 
@@ -142,7 +142,7 @@ type ColorName = keyof typeof colors
 const colorNames = Object.keys(colors) as ColorName[]
 
 function WireGraphDemo() {
-  const { motion } = useDotwork()
+  const { motion } = useDotzy()
   const graph = useRef<WireGraphHandle>(null)
   const [color, setColor] = useState<ColorName>('theme')
   const [run, setRun] = useState<Run>({ links: shop, failed: new Set(), lead: 0 })

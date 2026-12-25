@@ -57,13 +57,13 @@ function Cells({ label, cells, heads = [], onPick }: CellsProps) {
       ref={group}
       role="radiogroup"
       aria-label={label}
-      className="dw-time-cells"
+      className="dz-time-cells"
       onKeyDown={onKeyDown}
     >
       {cells.map(({ at, text, said, allowed, chosen }, i) => (
         <label
           key={at}
-          className="dw-time-cell"
+          className="dz-time-cell"
           data-head={i % COLUMNS === 0 ? heads[i / COLUMNS] : undefined}
         >
           <input

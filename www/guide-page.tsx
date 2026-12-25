@@ -1,4 +1,4 @@
-import type { GuideInfo, LoadedGuide } from 'virtual:dotwork/pages'
+import type { GuideInfo, LoadedGuide } from 'virtual:dotzy/pages'
 import type { ComponentProps } from 'react'
 import { Article, mdxComponents } from '../src'
 import { Neighbours, PageTools } from './component-page'
@@ -12,7 +12,7 @@ const components = {
   ...mdxComponents,
   a: ({ href = '', ...rest }: ComponentProps<'a'>) =>
     pageOf(href).startsWith('/') ? (
-      <Link {...rest} href={pageOf(href)} className="dw-mdx-link" />
+      <Link {...rest} href={pageOf(href)} className="dz-mdx-link" />
     ) : (
       <Anchor {...rest} href={href} />
     ),

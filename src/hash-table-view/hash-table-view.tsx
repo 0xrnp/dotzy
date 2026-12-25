@@ -220,7 +220,7 @@ export function HashTableView({
   const box = (name: string, mark: string | undefined) => (
     <span
       ref={name === '' ? undefined : travel.ref(name)}
-      className="dw-hash-key dw-picture-box"
+      className="dz-hash-key dz-picture-box"
       data-mark={mark}
     >
       <span>{name}</span>
@@ -230,27 +230,27 @@ export function HashTableView({
     {
       id: HEAD,
       content: (
-        <span className="dw-hash-head">
+        <span className="dz-hash-head">
           {say.size(count, size)}
           {size > MOST ? `, ${say.more(size - MOST)}` : null}
         </span>
       ),
     },
-    { id: ROOM, content: <span className="dw-hash-room">{longest}</span> },
+    { id: ROOM, content: <span className="dz-hash-room">{longest}</span> },
     // The wire carries it, but none leads to a bucket that is not drawn.
     ...(sum === undefined || isHomeDrawn
       ? []
-      : [{ id: SUM, content: <span className="dw-hash-sum">{sum}</span> }]),
+      : [{ id: SUM, content: <span className="dz-hash-sum">{sum}</span> }]),
     ...chains.map((chain, at) => ({
       id: bucketKey(at),
       content: (
         <span
-          className="dw-hash-bucket"
+          className="dz-hash-bucket"
           data-seen={probes.includes(at) || undefined}
           data-taken={chain.length > 0 || undefined}
         >
           <span>{at}</span>
-          <span className="dw-hash-place" />
+          <span className="dz-hash-place" />
         </span>
       ),
     })),
@@ -258,7 +258,7 @@ export function HashTableView({
       id: KEY,
       content: (
         <span
-          className="dw-hash-key dw-picture-box"
+          className="dz-hash-key dz-picture-box"
           data-asked=""
           data-nothing={key === undefined || undefined}
         >
@@ -285,8 +285,8 @@ export function HashTableView({
   return (
     <Shell
       {...rest}
-      className={className ? `dw-hash ${className}` : 'dw-hash'}
-      style={{ ...style, '--dw-hash-letters': letters } as CSSProperties}
+      className={className ? `dz-hash ${className}` : 'dz-hash'}
+      style={{ ...style, '--dz-hash-letters': letters } as CSSProperties}
       caption={played ? undefined : frame.caption}
       legend={legendOf(frames, markLabels)}
     >

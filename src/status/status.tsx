@@ -16,8 +16,8 @@ const WIRE = { taper: false, swell: 0.5, sag: 4, gap: 4, every: 24 } as const
 
 export function Status({ signal, color, children, className, ...rest }: StatusProps) {
   return (
-    <span {...rest} className={className ? `dw-status ${className}` : 'dw-status'}>
-      <Wire className="dw-status-wire" signal={signal} color={color} options={WIRE} />
+    <span {...rest} className={className ? `dz-status ${className}` : 'dz-status'}>
+      <Wire className="dz-status-wire" signal={signal} color={color} options={WIRE} />
       {children}
     </span>
   )

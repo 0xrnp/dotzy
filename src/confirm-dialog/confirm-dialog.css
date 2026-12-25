@@ -1,6 +1,6 @@
-@layer dotwork {
-  .dw-confirm[data-danger] .dw-confirm-action:not([data-disabled]) {
-    background: var(--dw-hot);
-    color: var(--dw-ground);
+@layer dotzy {
+  .dz-confirm[data-danger] .dz-confirm-action:not([data-disabled]) {
+    background: var(--dz-hot);
+    color: var(--dz-ground);
   }
 }

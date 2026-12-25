@@ -14,7 +14,7 @@ import { Button } from '../button'
 import { cssColor } from '../engine/palette'
 import { Icon } from '../look/icon'
 import { useLocale } from '../look/locale'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { SegmentedControl } from '../toggle'
 import { Wire } from '../wire'
 import { DayList } from './day-list'
@@ -108,7 +108,7 @@ interface Shown<E> extends Pick<Opened, 'anchor' | 'place'> {
 
 const Details = ({ span, when }: { span: Span<CalendarEvent>; when: string }) => (
   <>
-    <div className="dw-cal-when">{when}</div>
+    <div className="dz-cal-when">{when}</div>
     {span.event.description}
   </>
 )
@@ -141,7 +141,7 @@ export function EventCalendar<E extends CalendarEvent>({
   const language = useLocale(locale)
   const words = { ...labelsIn(language), ...labels }
   const write = useMemo(() => writer(language), [language])
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const minute = useSyncExternalStore(everyMinute, minuteNow, unknown)
   const now = nowProp ?? (minute === null ? null : new Date(minute * 60_000))
   const today = now ? dayNumber(now) : null
@@ -200,7 +200,7 @@ export function EventCalendar<E extends CalendarEvent>({
   const press: Press<E> = (span) => {
     const { color } = span.event
     return {
-      style: color ? ({ '--dw-cal-color': cssColor(color) } as CSSProperties) : undefined,
+      style: color ? ({ '--dz-cal-color': cssColor(color) } as CSSProperties) : undefined,
       ...(onEventPress
         ? null
         : ({
@@ -246,16 +246,16 @@ export function EventCalendar<E extends CalendarEvent>({
     <section
       {...rest}
       ref={root}
-      className={className ? `dw-cal ${className}` : 'dw-cal'}
+      className={className ? `dz-cal ${className}` : 'dz-cal'}
       aria-label={label}
       aria-busy={loading || undefined}
       data-narrow={narrow || undefined}
     >
-      <div className="dw-cal-head">
-        <Heading className="dw-cal-title" aria-live="polite">
+      <div className="dz-cal-head">
+        <Heading className="dz-cal-title" aria-live="polite">
           <bdi>{title}</bdi>
         </Heading>
-        <div className="dw-cal-turn">
+        <div className="dz-cal-turn">
           <button
             type="button"
             aria-label={view === 'month' ? words.previousMonth : words.previousWeek}
@@ -282,7 +282,7 @@ export function EventCalendar<E extends CalendarEvent>({
           </button>
         </div>
         <SegmentedControl<CalendarView>
-          className="dw-cal-view"
+          className="dz-cal-view"
           label={words.view}
           value={view}
           options={[
@@ -297,16 +297,16 @@ export function EventCalendar<E extends CalendarEvent>({
           }}
         />
       </div>
-      <Wire className="dw-cal-wire" signal={loading ? 'busy' : 'idle'} options={WIRE} />
-      <span role="status" className="dw-hidden">
+      <Wire className="dz-cal-wire" signal={loading ? 'busy' : 'idle'} options={WIRE} />
+      <span role="status" className="dz-hidden">
         {loading ? loadingText : null}
       </span>
       {page ? (
-        <div key={`${view} ${title}`} className="dw-cal-page" data-turned={turned ?? undefined}>
+        <div key={`${view} ${title}`} className="dz-cal-page" data-turned={turned ?? undefined}>
           {page}
         </div>
       ) : (
-        <ul className="dw-cal-plain">
+        <ul className="dz-cal-plain">
           {spans.map((span) => (
             <li key={span.key}>
               <time dateTime={span.start.toISOString()} suppressHydrationWarning>
@@ -328,13 +328,13 @@ export function EventCalendar<E extends CalendarEvent>({
       >
         <Popover.Portal container={portal}>
           <Popover.Positioner
-            className="dw-popover-positioner"
+            className="dz-popover-positioner"
             anchor={shown?.place ?? null}
             sideOffset={6}
             collisionPadding={8}
           >
             <Popover.Popup
-              className="dw-popover dw-cal-more"
+              className="dz-popover dz-cal-more"
               aria-labelledby={`${id}more`}
               finalFocus={() => shown?.anchor ?? true}
             >

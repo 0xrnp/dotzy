@@ -1,92 +1,92 @@
-@layer dotwork {
-  .dw-paper {
+@layer dotzy {
+  .dz-paper {
     width: 100%;
     min-width: 0;
     container-type: inline-size;
-    font-family: var(--dw-font-prose, var(--dw-font));
-    font-variation-settings: var(--dw-font-prose-settings, normal);
+    font-family: var(--dz-font-prose, var(--dz-font));
+    font-variation-settings: var(--dz-font-prose-settings, normal);
     line-height: 1.6;
     overflow-wrap: anywhere;
   }
-  .dw-paper .dw-paper-title {
+  .dz-paper .dz-paper-title {
     margin: 0;
     font-size: 1.375em;
     line-height: 1.3;
   }
-  .dw-paper-title a {
+  .dz-paper-title a {
     color: inherit;
     text-underline-offset: 3px;
   }
-  .dw-paper-by {
+  .dz-paper-by {
     margin: 4px 0 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-paper :is(h3, h4, h5) {
+  .dz-paper :is(h3, h4, h5) {
     margin: 1.2em 0 0.4em;
     font-size: 1em;
   }
-  .dw-paper p,
-  .dw-paper ul {
+  .dz-paper p,
+  .dz-paper ul {
     margin-block: 0.4em;
   }
-  .dw-paper p.dw-paper-notice {
+  .dz-paper p.dz-paper-notice {
     margin: 0 0 12px;
     padding: 6px 12px;
-    border: 2px dotted var(--dw-strain);
-    border-radius: var(--dw-radius);
+    border: 2px dotted var(--dz-strain);
+    border-radius: var(--dz-radius);
   }
   /* What the reader thinks, always in the same kind of box. */
-  .dw-paper div.dw-paper-mine {
+  .dz-paper div.dz-paper-mine {
     margin-top: 16px;
     padding: 10px 14px;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
   }
-  .dw-paper div.dw-paper-mine > :first-child {
+  .dz-paper div.dz-paper-mine > :first-child {
     margin-top: 0;
   }
-  .dw-paper-claims {
+  .dz-paper-claims {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .dw-paper-claims > li {
+  .dz-paper-claims > li {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 10px 28px;
     padding-block: 16px;
-    border-top: 1px solid var(--dw-line);
+    border-top: 1px solid var(--dz-line);
     break-inside: avoid;
   }
-  .dw-paper dl {
+  .dz-paper dl {
     margin: 0;
   }
-  .dw-paper dt {
-    color: var(--dw-quiet);
+  .dz-paper dt {
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-paper dd {
+  .dz-paper dd {
     margin: 0 0 8px;
   }
-  .dw-paper-claim {
-    font-weight: var(--dw-weight-strong);
+  .dz-paper-claim {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-paper dl.dw-paper-mine {
+  .dz-paper dl.dz-paper-mine {
     padding: 10px 14px 2px;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
   }
-  .dw-paper dl.dw-paper-mine dt {
-    color: var(--dw-accent);
+  .dz-paper dl.dz-paper-mine dt {
+    color: var(--dz-accent);
   }
-  .dw-paper-confidence {
-    font-weight: var(--dw-weight-strong);
+  .dz-paper-confidence {
+    font-weight: var(--dz-weight-strong);
   }
   @container (min-width: 44rem) {
-    .dw-paper-claims > li {
+    .dz-paper-claims > li {
       grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     }
   }

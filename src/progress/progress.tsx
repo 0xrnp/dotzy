@@ -57,18 +57,18 @@ export function Progress({
   return (
     <Base.Root
       {...rest}
-      className={className ? `dw-progress ${className}` : 'dw-progress'}
+      className={className ? `dz-progress ${className}` : 'dz-progress'}
       data-signal={shown}
       value={value ?? null}
       max={1}
       locale={useLocale(locale)}
       getAriaValueText={(formatted) => words(formatted || null)}
     >
-      <Base.Label className="dw-progress-label">{label}</Base.Label>
-      <span className="dw-progress-value" aria-hidden="true">
+      <Base.Label className="dz-progress-label">{label}</Base.Label>
+      <span className="dz-progress-value" aria-hidden="true">
         <Base.Value>{(formatted, raw) => words(raw === null ? null : formatted)}</Base.Value>
       </span>
-      <Base.Track className="dw-progress-track">
+      <Base.Track className="dz-progress-track">
         <Wire signal={shown} value={value} color={color} options={WIRE} />
       </Base.Track>
     </Base.Root>

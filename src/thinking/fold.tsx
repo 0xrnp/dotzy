@@ -39,27 +39,27 @@ export function Fold({
   return (
     <Collapsible.Root
       {...rest}
-      className={className ? `dw-fold ${className}` : 'dw-fold'}
+      className={className ? `dz-fold ${className}` : 'dz-fold'}
       open={opens && open}
       onOpenChange={(next) => onOpenChange(next)}
     >
-      <div className="dw-fold-line">
+      <div className="dz-fold-line">
         {opens ? (
-          <Collapsible.Trigger className="dw-fold-title dw-fold-trigger">
-            <span className="dw-fold-words">{title}</span>
-            <span className="dw-fold-mark" aria-hidden="true" />
+          <Collapsible.Trigger className="dz-fold-title dz-fold-trigger">
+            <span className="dz-fold-words">{title}</span>
+            <span className="dz-fold-mark" aria-hidden="true" />
           </Collapsible.Trigger>
         ) : (
-          <div className="dw-fold-title">
-            <span className="dw-fold-words">{title}</span>
+          <div className="dz-fold-title">
+            <span className="dz-fold-words">{title}</span>
           </div>
         )}
-        <Wire className="dw-fold-wire" signal={signal} color={color} options={WIRE} />
-        {time === undefined || time === null ? null : <span className="dw-fold-time">{time}</span>}
+        <Wire className="dz-fold-wire" signal={signal} color={color} options={WIRE} />
+        {time === undefined || time === null ? null : <span className="dz-fold-time">{time}</span>}
       </div>
       {opens ? (
-        <Collapsible.Panel className="dw-fold-panel" hiddenUntilFound>
-          <div className="dw-fold-content">{children}</div>
+        <Collapsible.Panel className="dz-fold-panel" hiddenUntilFound>
+          <div className="dz-fold-content">{children}</div>
         </Collapsible.Panel>
       ) : null}
       {after}

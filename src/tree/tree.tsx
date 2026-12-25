@@ -69,34 +69,34 @@ const Row = memo(function Row({ row, selected, tabbable, text }: RowProps) {
   const { item, kind, level, open, passing, up, down, across } = row
   const content = (
     <>
-      <span className="dw-tree-rails" aria-hidden="true">
+      <span className="dz-tree-rails" aria-hidden="true">
         {passing.map(({ level: outer, rail }) => (
           <span key={outer} data-up={rail} data-down={rail} />
         ))}
         {level > 1 ? (
           <span data-up={up} data-down={down} data-across={across}>
-            <span className="dw-tree-across" />
+            <span className="dz-tree-across" />
           </span>
         ) : null}
       </span>
       {kind === 'item' ? (
-        <span className="dw-tree-toggle" data-open={open} aria-hidden="true">
+        <span className="dz-tree-toggle" data-open={open} aria-hidden="true">
           {open === undefined ? null : <Icon name="right" />}
         </span>
       ) : (
         <Wire
-          className="dw-tree-wire"
+          className="dz-tree-wire"
           signal={kind === 'loading' ? 'busy' : 'failed'}
           options={WIRE}
         />
       )}
-      <span className="dw-tree-label">{text}</span>
+      <span className="dz-tree-label">{text}</span>
     </>
   )
   if (kind === 'loading') {
     // Not an item, because there is nothing to do on it. The status below the tree says it.
     return (
-      <div className="dw-tree-row" data-kind={kind} aria-hidden="true">
+      <div className="dz-tree-row" data-kind={kind} aria-hidden="true">
         {content}
       </div>
     )
@@ -104,7 +104,7 @@ const Row = memo(function Row({ row, selected, tabbable, text }: RowProps) {
   return (
     <div
       role="treeitem"
-      className="dw-tree-row"
+      className="dz-tree-row"
       data-key={keyOf(row)}
       data-kind={kind}
       tabIndex={tabbable ? 0 : -1}
@@ -223,7 +223,7 @@ export function Tree({
     onClick?.(event)
     const row = rowOf(event.target)
     if (!row || event.defaultPrevented) return
-    const onToggle = event.target instanceof Element && event.target.closest('.dw-tree-toggle')
+    const onToggle = event.target instanceof Element && event.target.closest('.dz-tree-toggle')
     if (onToggle && row.open !== undefined) toggle(row)
     else act(row)
   }
@@ -287,7 +287,7 @@ export function Tree({
   const waiting = rows.some(({ kind }) => kind === 'loading')
   const broken = rows.some(({ kind }) => kind === 'failed')
   return (
-    <div className={className ? `dw-tree ${className}` : 'dw-tree'}>
+    <div className={className ? `dz-tree ${className}` : 'dz-tree'}>
       <div
         {...rest}
         ref={root}
@@ -317,8 +317,8 @@ export function Tree({
           />
         ))}
       </div>
-      {items.length === 0 ? <p className="dw-tree-empty">{emptyText}</p> : null}
-      <span role="status" className="dw-hidden">
+      {items.length === 0 ? <p className="dz-tree-empty">{emptyText}</p> : null}
+      <span role="status" className="dz-hidden">
         {waiting ? loadingText : broken ? failedText : null}
       </span>
     </div>

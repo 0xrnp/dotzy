@@ -33,7 +33,7 @@ try {
     join(temporary, 'tsconfig.json'),
     JSON.stringify({
       extends: '../tsconfig.json',
-      compilerOptions: { paths: { dotwork: ['../src/index.ts'] } },
+      compilerOptions: { paths: { dotzy: ['../src/index.ts'] } },
       include: ['*.tsx'],
     }),
   )

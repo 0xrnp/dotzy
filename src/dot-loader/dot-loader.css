@@ -1,53 +1,53 @@
-@layer dotwork {
-  .dw-dot-loader {
+@layer dotzy {
+  .dz-dot-loader {
     position: relative;
     display: inline-block;
     flex: none;
     line-height: 0;
     vertical-align: middle;
   }
-  .dw-dot-loader > svg {
+  .dz-dot-loader > svg {
     display: block;
     fill: currentColor;
     overflow: visible;
     /* Out of sight it rests: Safari draws each of its dots again in every frame. */
     content-visibility: auto;
   }
-  .dw-dot-loader circle {
+  .dz-dot-loader circle {
     scale: 0.42;
     opacity: 0.3;
     transform-box: fill-box;
     transform-origin: center;
-    animation: dw-dot-loader-swell var(--dw-turn) calc(var(--dw-at) * var(--dw-turn)) infinite;
+    animation: dz-dot-loader-swell var(--dz-turn) calc(var(--dz-at) * var(--dz-turn)) infinite;
   }
-  .dw-dot-loader[data-shape="wave"] {
-    --dw-turn: 1.3s;
+  .dz-dot-loader[data-shape="wave"] {
+    --dz-turn: 1.3s;
   }
-  .dw-dot-loader circle[data-twice] {
-    animation-duration: calc(var(--dw-turn) / 2);
-    animation-delay: calc(var(--dw-at) * var(--dw-turn) / 2);
+  .dz-dot-loader circle[data-twice] {
+    animation-duration: calc(var(--dz-turn) / 2);
+    animation-delay: calc(var(--dz-at) * var(--dz-turn) / 2);
   }
-  .dw-dot-loader[data-shape="grid"] {
-    --dw-turn: 1.4s;
+  .dz-dot-loader[data-shape="grid"] {
+    --dz-turn: 1.4s;
   }
-  .dw-dot-loader[data-shape="pulse"] {
-    --dw-turn: 1.5s;
+  .dz-dot-loader[data-shape="pulse"] {
+    --dz-turn: 1.5s;
   }
-  .dw-dot-loader[data-shape="orbit"] {
-    --dw-turn: 1.1s;
+  .dz-dot-loader[data-shape="orbit"] {
+    --dz-turn: 1.1s;
   }
-  .dw-dot-loader[data-shape="orbit"] circle {
-    animation-name: dw-dot-loader-comet;
+  .dz-dot-loader[data-shape="orbit"] circle {
+    animation-name: dz-dot-loader-comet;
   }
-  .dw-dot-loader[data-shape="snake"] {
-    --dw-turn: 1.7s;
+  .dz-dot-loader[data-shape="snake"] {
+    --dz-turn: 1.7s;
   }
-  .dw-dot-loader[data-shape="snake"] circle {
-    animation-name: dw-dot-loader-snake;
+  .dz-dot-loader[data-shape="snake"] circle {
+    animation-name: dz-dot-loader-snake;
     animation-timing-function: linear;
   }
 
-  @keyframes dw-dot-loader-swell {
+  @keyframes dz-dot-loader-swell {
     0%,
     100% {
       scale: 1;
@@ -59,7 +59,7 @@
       opacity: 0.3;
     }
   }
-  @keyframes dw-dot-loader-comet {
+  @keyframes dz-dot-loader-comet {
     0% {
       scale: 1.1;
       opacity: 1;
@@ -74,7 +74,7 @@
       opacity: 1;
     }
   }
-  @keyframes dw-dot-loader-snake {
+  @keyframes dz-dot-loader-snake {
     0% {
       scale: 1.15;
       opacity: 1;
@@ -94,7 +94,7 @@
     }
   }
   /* Without motion it only gets lighter and darker, slowly. */
-  @keyframes dw-dot-loader-breathe {
+  @keyframes dz-dot-loader-breathe {
     from {
       opacity: 0.4;
     }
@@ -102,9 +102,9 @@
       opacity: 1;
     }
   }
-  [data-dw-motion="off"] .dw-dot-loader {
+  [data-dz-motion="off"] .dz-dot-loader {
     & > svg {
-      animation: dw-dot-loader-breathe 1.8s ease-in-out infinite alternate;
+      animation: dz-dot-loader-breathe 1.8s ease-in-out infinite alternate;
     }
     & circle {
       scale: 0.9;
@@ -113,10 +113,10 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .dw-dot-loader > svg {
-      animation: dw-dot-loader-breathe 1.8s ease-in-out infinite alternate;
+    .dz-dot-loader > svg {
+      animation: dz-dot-loader-breathe 1.8s ease-in-out infinite alternate;
     }
-    .dw-dot-loader[data-shape] circle {
+    .dz-dot-loader[data-shape] circle {
       scale: 0.9;
       opacity: 1;
       animation: none;

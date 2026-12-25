@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const NAME = 'dw-found'
+const NAME = 'dz-found'
 
 /** One for the page, because the browser knows them by name. */
 function registry(): Highlight | null {

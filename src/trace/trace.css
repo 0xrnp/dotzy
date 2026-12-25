@@ -1,5 +1,5 @@
-@layer dotwork {
-  .dw-trace {
+@layer dotzy {
+  .dz-trace {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
@@ -8,137 +8,137 @@
     max-height: min(70vh, 560px);
     direction: ltr;
   }
-  .dw-trace-view {
+  .dz-trace-view {
     /* `trace.tsx` reads the first three, so the wires are where the rows are. */
-    --dw-trace-row: 32px;
-    --dw-trace-middle: 16px;
-    --dw-trace-joined: 1;
-    --dw-trace-names: clamp(200px, 36%, 420px);
-    --dw-trace-side: 78px;
+    --dz-trace-row: 32px;
+    --dz-trace-middle: 16px;
+    --dz-trace-joined: 1;
+    --dz-trace-names: clamp(200px, 36%, 420px);
+    --dz-trace-side: 78px;
     position: relative;
     min-height: 0;
     overflow: hidden auto;
     outline: 0;
     scrollbar-width: thin;
-    scrollbar-color: var(--dw-line) transparent;
+    scrollbar-color: var(--dz-line) transparent;
   }
-  .dw-trace-axis {
+  .dz-trace-axis {
     position: sticky;
     z-index: 2;
     top: 0;
     height: 26px;
-    background: var(--dw-ground);
-    color: var(--dw-quiet);
+    background: var(--dz-ground);
+    color: var(--dz-quiet);
     font-size: 13px;
     font-variant-numeric: tabular-nums;
     line-height: 22px;
   }
-  .dw-trace-sheet {
+  .dz-trace-sheet {
     position: relative;
-    height: calc(var(--dw-trace-row) * var(--dw-trace-rows));
+    height: calc(var(--dz-trace-row) * var(--dz-trace-rows));
   }
-  .dw-trace-times {
+  .dz-trace-times {
     position: absolute;
     top: 0;
-    right: var(--dw-trace-side);
+    right: var(--dz-trace-side);
     bottom: 0;
-    left: var(--dw-trace-names);
+    left: var(--dz-trace-names);
     pointer-events: none;
   }
   /* The 4px are the room at both ends that `plot.ts` leaves. */
-  .dw-trace-tick,
-  .dw-trace-line {
+  .dz-trace-tick,
+  .dz-trace-line {
     position: absolute;
     top: 0;
-    left: calc(4px + (100% - 8px) * var(--dw-trace-at));
+    left: calc(4px + (100% - 8px) * var(--dz-trace-at));
     height: 100%;
     white-space: nowrap;
   }
-  .dw-trace-tick {
+  .dz-trace-tick {
     padding-left: 5px;
   }
-  .dw-trace-tick[data-late] {
+  .dz-trace-tick[data-late] {
     padding: 0 5px 0 0;
     translate: -100%;
   }
-  .dw-trace-line {
-    border-left: 1px dotted var(--dw-line);
+  .dz-trace-line {
+    border-left: 1px dotted var(--dz-line);
   }
-  .dw-trace-wires {
-    top: calc(var(--dw-trace-row) * var(--dw-trace-at));
+  .dz-trace-wires {
+    top: calc(var(--dz-trace-row) * var(--dz-trace-at));
     bottom: auto;
-    height: calc(var(--dw-trace-row) * var(--dw-trace-rows));
+    height: calc(var(--dz-trace-row) * var(--dz-trace-rows));
   }
-  .dw-trace-wires > canvas {
+  .dz-trace-wires > canvas {
     display: block;
     width: 100%;
     height: 100%;
   }
 
-  .dw-trace-row {
+  .dz-trace-row {
     position: absolute;
-    top: calc(var(--dw-trace-row) * var(--dw-trace-at));
+    top: calc(var(--dz-trace-row) * var(--dz-trace-at));
     left: 0;
     display: flex;
     align-items: center;
     width: 100%;
-    height: var(--dw-trace-row);
+    height: var(--dz-trace-row);
     outline: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     cursor: pointer;
     user-select: none;
     contain: strict;
   }
-  .dw-trace-row[data-critical] {
-    color: var(--dw-ink);
+  .dz-trace-row[data-critical] {
+    color: var(--dz-ink);
   }
-  .dw-trace-row:is(:hover, [aria-selected="true"]) {
-    background: var(--dw-raised);
+  .dz-trace-row:is(:hover, [aria-selected="true"]) {
+    background: var(--dz-raised);
   }
-  .dw-trace-row[aria-selected="true"] {
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+  .dz-trace-row[aria-selected="true"] {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-trace-view:focus:not([data-mouse]) .dw-trace-row[data-active] {
-    outline: 2px solid var(--dw-accent);
+  .dz-trace-view:focus:not([data-mouse]) .dz-trace-row[data-active] {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-trace-name {
+  .dz-trace-name {
     display: flex;
     flex: none;
     align-items: center;
-    width: var(--dw-trace-names);
+    width: var(--dz-trace-names);
     height: 100%;
     padding-right: 12px;
     white-space: nowrap;
   }
-  .dw-trace-label {
+  .dz-trace-label {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .dw-trace-service,
-  .dw-trace-word,
-  .dw-trace-inside {
+  .dz-trace-service,
+  .dz-trace-word,
+  .dz-trace-inside {
     flex: 0 99999 auto;
     margin-left: 10px;
     overflow: hidden;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 13px;
     font-weight: 400;
     text-overflow: ellipsis;
   }
-  .dw-trace-word,
-  .dw-trace-inside {
+  .dz-trace-word,
+  .dz-trace-inside {
     flex-shrink: 0;
   }
-  .dw-trace-row:is([data-signal="failed"], [data-signal="down"]) .dw-trace-word {
-    color: var(--dw-hot);
+  .dz-trace-row:is([data-signal="failed"], [data-signal="down"]) .dz-trace-word {
+    color: var(--dz-hot);
   }
-  .dw-trace-row[data-signal="strained"] .dw-trace-word {
-    color: var(--dw-strain);
+  .dz-trace-row[data-signal="strained"] .dz-trace-word {
+    color: var(--dz-strain);
   }
-  .dw-trace-took {
-    width: var(--dw-trace-side);
+  .dz-trace-took {
+    width: var(--dz-trace-side);
     padding-right: 6px;
     margin-left: auto;
     font-size: 13px;
@@ -150,95 +150,95 @@
    * One strand of dots from a span to those that it started, as in a tree. A mask in every row, as
    * there, would take longer to paint than all the rest, so here the dots are the background.
    */
-  .dw-trace-rail {
+  .dz-trace-rail {
     position: relative;
     flex: none;
     align-self: stretch;
     width: 16px;
   }
-  .dw-trace-rail::before,
-  .dw-trace-rail::after {
+  .dz-trace-rail::before,
+  .dz-trace-rail::after {
     position: absolute;
     left: 11px;
-    background: radial-gradient(circle, var(--dw-faint) 1.1px, transparent 1.5px) 0 0 / 4px 4px;
+    background: radial-gradient(circle, var(--dz-faint) 1.1px, transparent 1.5px) 0 0 / 4px 4px;
     content: "";
   }
-  .dw-trace-rail::before {
+  .dz-trace-rail::before {
     top: 0;
     width: 2px;
     height: 100%;
     background-position: -1px 0;
   }
-  .dw-trace-rail::after {
+  .dz-trace-rail::after {
     top: calc(50% - 1px);
     width: 8px;
     height: 2px;
     background-position: 0 -1px;
   }
-  .dw-trace-rail[data-rail="L"]::before {
+  .dz-trace-rail[data-rail="L"]::before {
     height: 50%;
   }
-  .dw-trace-rail[data-rail="|"]::after,
-  .dw-trace-rail[data-rail=" "]::before,
-  .dw-trace-rail[data-rail=" "]::after {
+  .dz-trace-rail[data-rail="|"]::after,
+  .dz-trace-rail[data-rail=" "]::before,
+  .dz-trace-rail[data-rail=" "]::after {
     content: none;
   }
-  .dw-trace-toggle {
+  .dz-trace-toggle {
     display: grid;
     flex: none;
     place-items: center;
     width: 24px;
     height: 100%;
-    transition: rotate var(--dw-move-snap);
+    transition: rotate var(--dz-move-snap);
   }
-  .dw-trace-toggle[data-open="true"] {
+  .dz-trace-toggle[data-open="true"] {
     rotate: 90deg;
   }
-  .dw-trace-toggle > .dw-icon {
+  .dz-trace-toggle > .dz-icon {
     width: 16px;
     height: 16px;
   }
-  .dw-trace-empty {
+  .dz-trace-empty {
     margin: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
 
   /* Too narrow for names beside the times, so each span has a line for both. */
   @container (width < 620px) {
-    .dw-trace-view {
-      --dw-trace-row: 50px;
-      --dw-trace-middle: 37px;
-      --dw-trace-joined: 0;
-      --dw-trace-names: 0px;
-      --dw-trace-side: 0px;
+    .dz-trace-view {
+      --dz-trace-row: 50px;
+      --dz-trace-middle: 37px;
+      --dz-trace-joined: 0;
+      --dz-trace-names: 0px;
+      --dz-trace-side: 0px;
     }
-    .dw-trace-row {
+    .dz-trace-row {
       align-items: start;
     }
-    .dw-trace-name {
+    .dz-trace-name {
       flex: 1;
       width: auto;
       min-width: 0;
       height: 28px;
     }
-    .dw-trace-took {
+    .dz-trace-took {
       width: auto;
       line-height: 28px;
     }
-    .dw-trace-times:has(> :nth-child(5)) > .dw-trace-tick:nth-child(even) {
+    .dz-trace-times:has(> :nth-child(5)) > .dz-trace-tick:nth-child(even) {
       display: none;
     }
     /* The names move to the right as before, but nothing crosses the times. */
-    .dw-trace-rail::before,
-    .dw-trace-rail::after {
+    .dz-trace-rail::before,
+    .dz-trace-rail::after {
       content: none;
     }
-    .dw-trace-sheet > .dw-trace-times:not(.dw-trace-wires) {
-      mask: linear-gradient(transparent 26px, #000 26px) 0 0 / 100% var(--dw-trace-row);
+    .dz-trace-sheet > .dz-trace-times:not(.dz-trace-wires) {
+      mask: linear-gradient(transparent 26px, #000 26px) 0 0 / 100% var(--dz-trace-row);
     }
   }
   @media (forced-colors: active) {
-    .dw-trace-row[aria-selected="true"] {
+    .dz-trace-row[aria-selected="true"] {
       outline: 1px solid;
       outline-offset: -1px;
     }

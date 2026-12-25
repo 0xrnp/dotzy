@@ -6,10 +6,10 @@
 .folio-hero {
   padding-top: clamp(24px, 6vw, 72px);
 }
-.folio-hero .dw-hero-name {
+.folio-hero .dz-hero-name {
   transition: opacity 0.6s;
 }
-.folio-hero[data-dark] .dw-hero-name {
+.folio-hero[data-dark] .dz-hero-name {
   opacity: 0.35;
 }
 .folio-words {
@@ -25,7 +25,7 @@
 }
 
 /* The drawing has room of its own above it. */
-.folio-hero .dw-graph {
+.folio-hero .dz-graph {
   margin-top: -24px;
 }
 
@@ -34,7 +34,7 @@
   scroll-margin-top: 24px;
 }
 .folio-section > header,
-.folio .dw-activity > figcaption {
+.folio .dz-activity > figcaption {
   display: grid;
   gap: 4px 28px;
   align-items: baseline;
@@ -46,20 +46,20 @@
   line-height: 1.2;
 }
 .folio-section > header > p,
-.folio .dw-activity-total {
+.folio .dz-activity-total {
   max-width: 40rem;
   margin: 0;
   text-wrap: balance;
-  color: var(--dw-quiet);
+  color: var(--dz-quiet);
 }
 /* The same column that the lists below use for their first word. */
 @media (min-width: 940px) {
   .folio-section > header,
-  .folio .dw-activity > figcaption {
+  .folio .dz-activity > figcaption {
     grid-template-columns: 12rem minmax(0, 1fr);
   }
 }
-.folio > .dw-site-footer {
+.folio > .dz-site-footer {
   margin-top: clamp(72px, 11vw, 136px);
 }
 
@@ -72,9 +72,9 @@
   .folio-section {
     margin-top: 18pt;
   }
-  .folio-section:not(:has(.dw-experience)),
+  .folio-section:not(:has(.dz-experience)),
   .folio-section > header,
-  .folio .dw-hero-live {
+  .folio .dz-hero-live {
     display: none;
   }
   .folio-hero {

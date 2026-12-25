@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { Tone } from '../engine/wire'
 import { GameStage } from '../game-board/stage'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { type Frame, Player, useFrame } from '../player'
 import { nextGeneration } from './life'
 
@@ -54,7 +54,7 @@ function Cells({ frames, color }: { frames: readonly RuleFrame[]; color: Tone })
   const { frame } = useFrame(frames)
   const canvas = useRef<HTMLCanvasElement>(null)
   const stage = useRef<GameStage | null>(null)
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const first = useRef(motion)
 
   useEffect(() => {
@@ -84,9 +84,9 @@ function Cells({ frames, color }: { frames: readonly RuleFrame[]; color: Tone })
   }, [frame, color])
 
   return (
-    <span className="dw-life-cells" aria-hidden="true">
+    <span className="dz-life-cells" aria-hidden="true">
       <canvas ref={canvas} />
-      {frame?.middle ? <span className="dw-life-middle" /> : null}
+      {frame?.middle ? <span className="dz-life-middle" /> : null}
     </span>
   )
 }
@@ -101,7 +101,7 @@ export function LifeRules({
   color: Tone
 }) {
   return (
-    <Player className="dw-life-rules" frames={frames} label={label}>
+    <Player className="dz-life-rules" frames={frames} label={label}>
       <Cells frames={frames} color={color} />
     </Player>
   )

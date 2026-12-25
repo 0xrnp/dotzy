@@ -1,125 +1,125 @@
-@layer dotwork {
-  .dw-rating {
+@layer dotzy {
+  .dz-rating {
     width: 100%;
     min-width: 0;
   }
-  .dw-rating > .dw-field-messages:not(:has(.dw-field-description, .dw-field-error)) {
+  .dz-rating > .dz-field-messages:not(:has(.dz-field-description, .dz-field-error)) {
     min-height: 0;
   }
-  .dw-rating-group {
+  .dz-rating-group {
     min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
   }
-  .dw-rating-row {
+  .dz-rating-row {
     display: flex;
     flex-wrap: wrap;
     gap: 0 16px;
     align-items: center;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
   }
-  .dw-rating-stars {
+  .dz-rating-stars {
     position: relative;
     display: inline-flex;
   }
-  .dw-rating-row > .dw-rating-stars {
+  .dz-rating-row > .dz-rating-stars {
     flex-wrap: wrap;
     /* Fewer pixels for each star before they break into lines. */
-    width: calc(40px * var(--dw-rating-max));
+    width: calc(40px * var(--dz-rating-max));
     max-width: calc(100% + 5px);
     margin-inline-start: -5px;
     padding-block: 4px 14px;
   }
-  .dw-rating-item {
+  .dz-rating-item {
     display: contents;
   }
-  .dw-rating-pick {
+  .dz-rating-pick {
     display: grid;
     place-items: center;
-    width: clamp(24px, 100% / var(--dw-rating-max), 40px);
+    width: clamp(24px, 100% / var(--dz-rating-max), 40px);
     height: 40px;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     outline: 0;
     cursor: pointer;
   }
-  .dw-rating-pick:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-rating-pick:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -1px;
   }
-  .dw-rating-pick[data-disabled] {
+  .dz-rating-pick[data-disabled] {
     cursor: not-allowed;
   }
-  .dw-rating-wire {
+  .dz-rating-wire {
     position: absolute;
     inset: auto 5px 2px;
     width: auto;
     height: 12px;
   }
-  .dw-rating-text {
-    color: var(--dw-quiet);
+  .dz-rating-text {
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-rating-row > .dw-rating-text {
+  .dz-rating-row > .dz-rating-text {
     /* Level with the stars, which have a wire under them. */
     margin-bottom: 10px;
   }
 
-  .dw-rating-star {
+  .dz-rating-star {
     display: block;
     width: 30px;
     max-width: 100%;
     height: 30px;
-    fill: var(--dw-faint);
+    fill: var(--dz-faint);
     overflow: visible;
   }
   /* A dot that lights grows, one star after the other. */
-  .dw-rating-star > circle {
+  .dz-rating-star > circle {
     scale: 0.62;
     transform-box: fill-box;
     transform-origin: center;
     transition:
-      scale var(--dw-move-snap),
-      fill var(--dw-move-snap);
+      scale var(--dz-move-snap),
+      fill var(--dz-move-snap);
   }
-  .dw-rating-star > [data-lit="true"] {
-    fill: var(--dw-accent);
+  .dz-rating-star > [data-lit="true"] {
+    fill: var(--dz-accent);
     scale: 1;
     transition:
-      scale var(--dw-move-spring) calc(var(--dw-move-beat) * var(--dw-order)),
-      fill var(--dw-move-snap) calc(var(--dw-move-beat) * var(--dw-order));
+      scale var(--dz-move-spring) calc(var(--dz-move-beat) * var(--dz-order)),
+      fill var(--dz-move-snap) calc(var(--dz-move-beat) * var(--dz-order));
   }
-  .dw-rating[data-disabled] .dw-rating-star > [data-lit="true"] {
-    fill: var(--dw-faint);
+  .dz-rating[data-disabled] .dz-rating-star > [data-lit="true"] {
+    fill: var(--dz-faint);
   }
-  .dw-rating[data-disabled] :is(.dw-rating-wire, .dw-rating-star > [data-lit="false"]) {
+  .dz-rating[data-disabled] :is(.dz-rating-wire, .dz-rating-star > [data-lit="false"]) {
     opacity: 0.45;
   }
   /* Half a star and the wire begin where the text does. */
-  .dw-rating-star:dir(rtl),
-  .dw-rating-wire:dir(rtl) {
+  .dz-rating-star:dir(rtl),
+  .dz-rating-wire:dir(rtl) {
     transform: scaleX(-1);
   }
 
-  .dw-rating-shown {
+  .dz-rating-shown {
     display: inline-flex;
     gap: 10px;
     align-items: center;
     vertical-align: middle;
   }
-  .dw-rating-shown > .dw-rating-stars {
+  .dz-rating-shown > .dz-rating-stars {
     gap: 4px;
   }
-  .dw-rating-shown .dw-rating-star {
+  .dz-rating-shown .dz-rating-star {
     width: 22px;
     height: 22px;
   }
 
-  .dw-rating-pick > .dw-rating-star {
-    transition: scale var(--dw-move-pop);
+  .dz-rating-pick > .dz-rating-star {
+    transition: scale var(--dz-move-pop);
   }
-  .dw-rating-pick:active:not([data-disabled]) > .dw-rating-star {
+  .dz-rating-pick:active:not([data-disabled]) > .dz-rating-star {
     scale: 0.8;
   }
 }

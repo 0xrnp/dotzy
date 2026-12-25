@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Demo } from '../../site/demo'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { RadioGroup } from '../radio-group'
 import { Donut, type DonutPart } from '.'
 
@@ -18,7 +18,7 @@ const spent: DonutPart[] = [
 const rupees = (value: number) => `₹${value.toLocaleString('en-IN')}`
 
 function Tests() {
-  const { motion } = useDotwork()
+  const { motion } = useDotzy()
   const [run, setRun] = useState(180)
   useEffect(() => {
     if (motion !== 'lively') return
@@ -34,7 +34,7 @@ function Tests() {
       parts={[
         { key: 'passed', label: 'passed', value: run - failed, signal: 'live', color: 'good' },
         { key: 'failed', label: 'broken', value: failed, signal: 'failed' },
-        { key: 'waiting', label: 'waiting', value: 412 - run, color: 'var(--dw-quiet)' },
+        { key: 'waiting', label: 'waiting', value: 412 - run, color: 'var(--dz-quiet)' },
       ]}
       signalLabels={{ live: 'and counting' }}
     />

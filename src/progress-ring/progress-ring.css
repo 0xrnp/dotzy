@@ -1,48 +1,48 @@
 /* Typed, so that the browser can move it, and every dot finds its own size from it. */
-@property --dw-gauge-level {
+@property --dz-gauge-level {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }
 
-@layer dotwork {
-  .dw-ring {
+@layer dotzy {
+  .dz-ring {
     display: inline-grid;
-    grid-template-columns: var(--dw-ring-size) minmax(0, max-content);
+    grid-template-columns: var(--dz-ring-size) minmax(0, max-content);
     column-gap: 14px;
     align-items: center;
     max-width: 100%;
   }
-  .dw-ring-label {
+  .dz-ring-label {
     min-width: 0;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     line-height: 1.35;
     overflow-wrap: anywhere;
   }
-  .dw-ring-words {
+  .dz-ring-words {
     min-width: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
     line-height: 1.35;
   }
-  .dw-ring > .dw-ring-label {
+  .dz-ring > .dz-ring-label {
     grid-area: 1 / 2;
     align-self: end;
   }
-  .dw-ring > .dw-ring-words {
+  .dz-ring > .dz-ring-words {
     grid-area: 2 / 2;
     align-self: start;
   }
-  .dw-ring-wire {
+  .dz-ring-wire {
     position: relative;
     grid-area: 1 / 1 / 3 / 2;
-    width: var(--dw-ring-size);
-    height: var(--dw-ring-size);
+    width: var(--dz-ring-size);
+    height: var(--dz-ring-size);
     pointer-events: none;
   }
   /* Larger than the ring, for its light and its sparks. */
-  .dw-ring-wire > canvas {
+  .dz-ring-wire > canvas {
     position: absolute;
     top: -14px;
     left: -14px;
@@ -50,112 +50,112 @@
     height: calc(100% + 28px);
   }
 
-  .dw-ring[data-inside] {
-    grid-template-columns: minmax(0, max(var(--dw-ring-size), 100%));
+  .dz-ring[data-inside] {
+    grid-template-columns: minmax(0, max(var(--dz-ring-size), 100%));
     justify-items: center;
     width: max-content;
     row-gap: 8px;
   }
-  .dw-ring[data-inside] > .dw-ring-wire {
+  .dz-ring[data-inside] > .dz-ring-wire {
     grid-area: 1 / 1;
   }
-  .dw-ring[data-inside] > .dw-ring-words {
+  .dz-ring[data-inside] > .dz-ring-words {
     grid-area: 1 / 1;
     align-self: center;
-    max-width: calc(var(--dw-ring-size) - 34px);
+    max-width: calc(var(--dz-ring-size) - 34px);
     font-size: 13px;
     text-align: center;
   }
-  .dw-ring[data-inside] > .dw-ring-label {
+  .dz-ring[data-inside] > .dz-ring-label {
     grid-area: 2 / 1;
-    max-width: max(var(--dw-ring-size), 11em);
+    max-width: max(var(--dz-ring-size), 11em);
     text-align: center;
   }
-  .dw-ring[data-inside] > .dw-ring-words > span > span {
+  .dz-ring[data-inside] > .dz-ring-words > span > span {
     display: block;
   }
-  .dw-ring-number {
-    color: var(--dw-ink);
-    font-size: clamp(20px, calc(var(--dw-ring-size, 0px) * 0.19), 44px);
-    font-weight: var(--dw-weight-strong);
+  .dz-ring-number {
+    color: var(--dz-ink);
+    font-size: clamp(20px, calc(var(--dz-ring-size, 0px) * 0.19), 44px);
+    font-weight: var(--dz-weight-strong);
     font-variant-numeric: tabular-nums;
     line-height: 1.15;
   }
-  .dw-ring:is([data-signal="failed"], [data-signal="down"]) > .dw-ring-words {
-    color: var(--dw-hot);
+  .dz-ring:is([data-signal="failed"], [data-signal="down"]) > .dz-ring-words {
+    color: var(--dz-hot);
   }
-  .dw-ring[data-signal="strained"] > .dw-ring-words {
-    color: var(--dw-strain);
+  .dz-ring[data-signal="strained"] > .dz-ring-words {
+    color: var(--dz-strain);
   }
 
-  .dw-gauge {
+  .dz-gauge {
     display: inline-grid;
-    grid-template-columns: minmax(0, var(--dw-gauge-size));
+    grid-template-columns: minmax(0, var(--dz-gauge-size));
     justify-items: center;
     max-width: 100%;
-    transition: --dw-gauge-level var(--dw-move-burst);
+    transition: --dz-gauge-level var(--dz-move-burst);
   }
-  .dw-gauge > svg {
+  .dz-gauge > svg {
     grid-area: 1 / 1;
     max-width: 100%;
     height: auto;
     overflow: visible;
   }
-  .dw-gauge-dot {
+  .dz-gauge-dot {
     /* 0 for a dot above the reading, 1 below it, and between the two at the edge. */
-    --dw-on: clamp(0, (var(--dw-gauge-level) - var(--dw-at)) * 24 + 0.5, 1);
+    --dz-on: clamp(0, (var(--dz-gauge-level) - var(--dz-at)) * 24 + 0.5, 1);
     fill: color-mix(
       in srgb,
-      var(--dw-gauge-color) calc(var(--dw-on) * 100%),
-      color-mix(in srgb, var(--dw-ink) 30%, var(--dw-ground))
+      var(--dz-gauge-color) calc(var(--dz-on) * 100%),
+      color-mix(in srgb, var(--dz-ink) 30%, var(--dz-ground))
     );
-    scale: calc(0.45 + var(--dw-on) * 0.55);
+    scale: calc(0.45 + var(--dz-on) * 0.55);
     transform-box: fill-box;
     transform-origin: center;
   }
-  .dw-gauge [data-limit="warn"] {
-    fill: var(--dw-strain);
+  .dz-gauge [data-limit="warn"] {
+    fill: var(--dz-strain);
   }
-  .dw-gauge [data-limit="fail"] {
-    fill: var(--dw-hot);
+  .dz-gauge [data-limit="fail"] {
+    fill: var(--dz-hot);
   }
-  .dw-gauge-words {
+  .dz-gauge-words {
     grid-area: 1 / 1;
     align-self: end;
     display: grid;
     justify-items: center;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 13px;
     line-height: 1.35;
   }
-  .dw-gauge .dw-ring-number {
-    font-size: clamp(18px, calc(var(--dw-gauge-size) * 0.13), 40px);
+  .dz-gauge .dz-ring-number {
+    font-size: clamp(18px, calc(var(--dz-gauge-size) * 0.13), 40px);
   }
-  .dw-gauge-word {
+  .dz-gauge-word {
     min-height: 1.35em;
   }
-  .dw-gauge[data-level="warn"] .dw-gauge-word {
-    color: var(--dw-strain);
+  .dz-gauge[data-level="warn"] .dz-gauge-word {
+    color: var(--dz-strain);
   }
-  .dw-gauge[data-level="fail"] .dw-gauge-word {
-    color: var(--dw-hot);
+  .dz-gauge[data-level="fail"] .dz-gauge-word {
+    color: var(--dz-hot);
   }
-  .dw-gauge-ends {
+  .dz-gauge-ends {
     grid-area: 2 / 1;
     display: flex;
     justify-content: space-between;
     width: 100%;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 12px;
     font-variant-numeric: tabular-nums;
     line-height: 1.5;
   }
-  .dw-gauge-label {
+  .dz-gauge-label {
     grid-area: 3 / 1;
     text-align: center;
   }
   @media (forced-colors: active) {
-    .dw-gauge > svg {
+    .dz-gauge > svg {
       forced-color-adjust: none;
     }
   }

@@ -33,7 +33,7 @@ export interface CanvasLink {
   from: string
   to: string
   /**
-   * Where it leaves: the name of a row, which is an element in the node with `data-dw-port`, or a
+   * Where it leaves: the name of a row, which is an element in the node with `data-dz-port`, or a
    * side such as `right`. Left out, the best side is found.
    */
   fromPort?: Side | (string & {}) | undefined
@@ -353,7 +353,7 @@ export class Stage {
     })
     this.#rows = new MutationObserver((changes) => {
       for (const { target } of changes) {
-        const node = target instanceof Element && target.closest<HTMLElement>('[data-dw-node]')
+        const node = target instanceof Element && target.closest<HTMLElement>('[data-dz-node]')
         if (node) this.#unread.add(node)
       }
       if (this.#unread.size > 0) this.#wake()
@@ -361,7 +361,7 @@ export class Stage {
     this.#rows.observe(parts.world, {
       childList: true,
       subtree: true,
-      attributeFilter: ['data-dw-port'],
+      attributeFilter: ['data-dz-port'],
     })
     const tracks = (wires: readonly Wire[]) => () =>
       wires.map((wire) => wire.track ?? makeTrack([]))
@@ -437,8 +437,8 @@ export class Stage {
 
   #keepNodes({ nodes }: Scene, root: HTMLElement): void {
     const found = new Map(
-      [...root.querySelectorAll<HTMLElement>('[data-dw-node]')].map((element) => [
-        element.dataset.dwNode ?? '',
+      [...root.querySelectorAll<HTMLElement>('[data-dz-node]')].map((element) => [
+        element.dataset.dzNode ?? '',
         element,
       ]),
     )
@@ -477,8 +477,8 @@ export class Stage {
   #keepGroups({ groups }: Scene, root: HTMLElement): void {
     for (const id of groups) {
       const name = CSS.escape(id)
-      const head = root.querySelector<HTMLElement>(`[data-dw-group="${name}"]`)
-      const area = root.querySelector<HTMLElement>(`[data-dw-area="${name}"]`)
+      const head = root.querySelector<HTMLElement>(`[data-dz-group="${name}"]`)
+      const area = root.querySelector<HTMLElement>(`[data-dz-area="${name}"]`)
       if (!head || !area) continue
       const known = this.#groups.get(id)
       // Its name is another size when it is folded.
@@ -570,7 +570,7 @@ export class Stage {
       const { offsetWidth: width, offsetHeight: height } = element
       if (!sameSize(node.size, { width, height })) resized++
       node.size = { width, height }
-      const rows = element.querySelectorAll<HTMLElement>('[data-dw-port]')
+      const rows = element.querySelectorAll<HTMLElement>('[data-dz-port]')
       const box = element.getBoundingClientRect()
       const scale = height === 0 ? 1 : box.height / height || 1
       node.rows = new Map(
@@ -578,7 +578,7 @@ export class Stage {
           const { top, height: tall } = row.getBoundingClientRect()
           // A row that is scrolled out of its list ends at the edge of the node.
           const at = clamp((top + tall / 2 - box.top) / scale, 6, Math.max(6, height - 6))
-          return [row.dataset.dwPort ?? '', Math.round(at)]
+          return [row.dataset.dzPort ?? '', Math.round(at)]
         }),
       )
       this.#stale = true
@@ -880,12 +880,12 @@ export class Stage {
   }
 
   #labels(): Iterable<HTMLElement> {
-    return this.#parts?.world.querySelectorAll<HTMLElement>('[data-dw-link]') ?? []
+    return this.#parts?.world.querySelectorAll<HTMLElement>('[data-dz-link]') ?? []
   }
 
   #placeLabels(): void {
     for (const element of this.#labels()) {
-      const line = this.#lines.get(element.dataset.dwLink ?? '')
+      const line = this.#lines.get(element.dataset.dzLink ?? '')
       element.hidden = !line?.route || line.joined
       if (!line || line.path.length === 0) continue
       const track = makeTrack(line.path)
@@ -1035,7 +1035,7 @@ export class Stage {
   #clear(view: CanvasView, all: Box): CanvasView {
     const { root } = this.#parts ?? {}
     const { width, height } = this.#size
-    const covers = [...(root?.querySelectorAll<HTMLElement>('[data-dw-over] > *') ?? [])].map(
+    const covers = [...(root?.querySelectorAll<HTMLElement>('[data-dz-over] > *') ?? [])].map(
       ({ offsetLeft, offsetTop, offsetWidth, offsetHeight }): Box => ({
         x: view.x + (offsetLeft - width / 2) / view.zoom,
         y: view.y + (offsetTop - height / 2) / view.zoom,
@@ -1265,7 +1265,7 @@ export class Stage {
         setData(element, 'data-near', calls && (inside || near.has(groupStop(id))))
     }
     for (const label of this.#labels())
-      setData(label, 'data-near', this.#lit.has(label.dataset.dwLink ?? ''))
+      setData(label, 'data-near', this.#lit.has(label.dataset.dzLink ?? ''))
     this.#changed = true
     this.#wake()
   }
@@ -1338,8 +1338,8 @@ export class Stage {
     // In steps, so that a zoom does not lay out every name in every frame.
     const far = zoom >= FAR.full ? 1 : 2 ** (Math.round(Math.log2(FAR.full / zoom) * 3) / 3)
     const value = far.toFixed(2)
-    if (root.style.getPropertyValue('--dw-canvas-far') !== value)
-      root.style.setProperty('--dw-canvas-far', value)
+    if (root.style.getPropertyValue('--dz-canvas-far') !== value)
+      root.style.setProperty('--dz-canvas-far', value)
 
     // Links at rest were drawn a little further than the window, so most of the time their picture
     // only has to move with the view.

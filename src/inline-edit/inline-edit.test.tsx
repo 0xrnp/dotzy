@@ -4,15 +4,15 @@ import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { Dialog } from '../dialog'
 import { Form } from '../form'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { descriptionOf } from '../test/description'
 import { InlineEdit, type InlineEditProps } from '.'
 
 const View = (props: Partial<InlineEditProps>) => (
-  <Dotwork locale="en-GB">
+  <Dotzy locale="en-GB">
     <InlineEdit defaultValue="Rye" {...props} label="Title" />
     <button type="button">elsewhere</button>
-  </Dotwork>
+  </Dotzy>
 )
 const still = (value = 'Rye') => screen.getByRole('button', { name: `Title ${value}` })
 const field = () => screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Title' })

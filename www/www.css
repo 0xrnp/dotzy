@@ -19,7 +19,7 @@ html {
   max-width: 1280px;
   margin-inline: auto;
 }
-.www-line.dw-wire {
+.www-line.dz-wire {
   display: block;
   height: 10px;
 }
@@ -39,11 +39,11 @@ html {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.www-side .dw-sidebar-link {
+.www-side .dz-sidebar-link {
   min-height: 34px;
 }
 /* Folded, a hundred first letters would say nothing. */
-.www-side .dw-sidebar-button {
+.www-side .dz-sidebar-button {
   display: none;
 }
 .www .www-open {
@@ -89,7 +89,7 @@ html {
 }
 .www-page .www-note {
   margin-top: -12px;
-  color: var(--dw-quiet);
+  color: var(--dz-quiet);
 }
 .www-page section {
   display: grid;
@@ -108,7 +108,7 @@ html {
   align-items: center;
 }
 .www-tools a {
-  color: var(--dw-ink);
+  color: var(--dz-ink);
   text-underline-offset: 4px;
 }
 .www-demo {
@@ -117,7 +117,7 @@ html {
   gap: 16px 32px;
   align-items: center;
   padding-block: 28px;
-  border-block: 1px solid var(--dw-line);
+  border-block: 1px solid var(--dz-line);
 }
 
 /* Props. */
@@ -141,7 +141,7 @@ html {
 .www-texts,
 .www-quiet,
 .www-required {
-  color: var(--dw-quiet);
+  color: var(--dz-quiet);
 }
 .www-required {
   display: block;
@@ -152,7 +152,7 @@ html {
 /* As in the text of the guides. */
 :is(.www-page p, .www-props td:nth-child(2), .www-list) code {
   padding: 0 4px;
-  background: var(--dw-raised);
+  background: var(--dz-raised);
 }
 
 .www-more {
@@ -160,7 +160,7 @@ html {
 }
 
 /* The first page. */
-.www a.dw-button {
+.www a.dz-button {
   text-decoration: none;
 }
 .www-link {
@@ -168,7 +168,7 @@ html {
   text-underline-offset: 4px;
 }
 .www-link:not(:hover) {
-  text-decoration-color: var(--dw-faint);
+  text-decoration-color: var(--dz-faint);
 }
 .www-home > section {
   margin-top: 48px;
@@ -178,7 +178,7 @@ html {
   gap: 12px;
 }
 .www-failure p {
-  color: var(--dw-quiet);
+  color: var(--dz-quiet);
 }
 .www-signals {
   display: grid;
@@ -187,11 +187,11 @@ html {
   margin: 0;
 }
 .www-signals dt {
-  font-weight: var(--dw-weight-strong);
+  font-weight: var(--dz-weight-strong);
 }
 .www-signals dd {
   margin: 0;
-  color: var(--dw-quiet);
+  color: var(--dz-quiet);
 }
 
 /* Guides. */
@@ -200,7 +200,7 @@ html {
   grid-template-columns: minmax(0, 1fr);
   gap: 40px;
 }
-.www-guide .dw-article-grid {
+.www-guide .dz-article-grid {
   justify-content: start;
 }
 .www-themes {
@@ -208,11 +208,11 @@ html {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 16px;
 }
-.www-themes > [data-dw],
+.www-themes > [data-dz],
 .www-try {
   display: grid;
   gap: 14px;
   align-content: start;
   padding: 20px;
-  border: 1px solid var(--dw-line);
+  border: 1px solid var(--dz-line);
 }

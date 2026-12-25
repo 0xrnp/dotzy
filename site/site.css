@@ -20,7 +20,7 @@ body {
 .site main > section > p {
   max-width: 64ch;
   margin: 4px 0 0;
-  color: var(--dw-quiet);
+  color: var(--dz-quiet);
 }
 .controls {
   display: flex;
@@ -59,11 +59,11 @@ body {
   margin: 0;
 }
 .site > header a {
-  color: var(--dw-ink);
+  color: var(--dz-ink);
   text-underline-offset: 4px;
 }
 .site > header a:not(:hover) {
-  text-decoration-color: var(--dw-faint);
+  text-decoration-color: var(--dz-faint);
 }
 .site main {
   display: grid;
@@ -78,7 +78,7 @@ body {
   flex-direction: column;
   min-width: 0;
   padding-top: 16px;
-  border-top: 1px solid var(--dw-line);
+  border-top: 1px solid var(--dz-line);
 }
 .site main > section[data-wide] {
   grid-column: 1 / -1;
@@ -99,7 +99,7 @@ body {
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: var(--dw-quiet);
+  color: var(--dz-quiet);
   font-size: 14px;
 }
 @media (max-width: 800px) {

@@ -10,22 +10,22 @@ export interface Palette {
 }
 
 const VARIABLES: Readonly<Record<string, string>> = {
-  ink: '--dw-ink',
-  accent: '--dw-accent',
-  good: '--dw-good',
-  series2: '--dw-function',
-  series3: '--dw-string',
-  series4: '--dw-type',
-  series5: '--dw-number',
-  hot: '--dw-hot',
-  strain: '--dw-strain',
-  ground: '--dw-ground',
+  ink: '--dz-ink',
+  accent: '--dz-accent',
+  good: '--dz-good',
+  series2: '--dz-function',
+  series3: '--dz-string',
+  series4: '--dz-type',
+  series5: '--dz-number',
+  hot: '--dz-hot',
+  strain: '--dz-strain',
+  ground: '--dz-ground',
 }
 /** The colour of work. They look like `accent` for as long as nobody sets them. */
 const WORK: Readonly<Record<string, string>> = {
-  live: '--dw-live',
-  busy: '--dw-busy',
-  done: '--dw-done',
+  live: '--dz-live',
+  busy: '--dz-busy',
+  done: '--dz-done',
 }
 /** For a page without the library's styles. */
 const FALLBACK: Readonly<Record<string, Rgb>> = {
@@ -60,7 +60,7 @@ function parse(color: string): Rgb | null {
 /** A tone as CSS writes it. */
 export const cssColor = (tone: Tone): string => {
   const work = WORK[tone]
-  if (work) return `var(${work}, var(--dw-accent))`
+  if (work) return `var(${work}, var(--dz-accent))`
   const variable = VARIABLES[tone]
   return variable ? `var(${variable})` : tone
 }

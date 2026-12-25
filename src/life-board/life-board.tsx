@@ -307,12 +307,12 @@ export function LifeBoard({
 
   const actions = (
     <>
-      <Button variant="quiet" className="dw-life-action" onClick={step}>
+      <Button variant="quiet" className="dz-life-action" onClick={step}>
         {words.step}
       </Button>
       <Button
         variant="quiet"
-        className="dw-life-action"
+        className="dz-life-action"
         onClick={() => {
           if (running) setRunning(false)
           setChosen(null)
@@ -321,10 +321,10 @@ export function LifeBoard({
       >
         {words.clear}
       </Button>
-      {alive === 0 ? <p className="dw-life-empty">{words.draw}</p> : null}
-      <div className="dw-life-settings">
+      {alive === 0 ? <p className="dz-life-empty">{words.draw}</p> : null}
+      <div className="dz-life-settings">
         <Select
-          className="dw-life-pattern"
+          className="dz-life-pattern"
           label={words.pattern}
           placeholder={words.choose}
           value={offered.some((one) => one.name === chosen) ? chosen : null}
@@ -341,7 +341,7 @@ export function LifeBoard({
           }}
         />
         <SegmentedControl<LifeSpeed>
-          className="dw-life-speed"
+          className="dz-life-speed"
           label={words.speed}
           value={speed}
           options={SPEEDS.map((value) => ({ value, label: words[value] }))}
@@ -355,7 +355,7 @@ export function LifeBoard({
   )
 
   return (
-    <div className={className ? `dw-life ${className}` : 'dw-life'}>
+    <div className={className ? `dz-life ${className}` : 'dz-life'}>
       <GameBoard
         {...rest}
         columns={across}
@@ -397,13 +397,13 @@ export function LifeBoard({
         }}
       />
       {live ? (
-        <span role="status" className="dw-hidden">
+        <span role="status" className="dz-hidden">
           {said}
         </span>
       ) : null}
       {explain ? (
         <Accordion
-          className="dw-life-how"
+          className="dz-life-how"
           headingLevel={headingLevel}
           hiddenUntilFound={false}
           items={[

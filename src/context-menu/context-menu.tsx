@@ -1,6 +1,6 @@
 import { ContextMenu as Base } from '@base-ui/react/context-menu'
 import { type ComponentProps, type KeyboardEvent, type ReactNode, useRef } from 'react'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import type { MenuItem } from '../menu'
 import { menuItems } from '../menu/items'
 import '../menu/menu.css'
@@ -31,7 +31,7 @@ export function ContextMenu({
   onKeyDown,
   ...rest
 }: ContextMenuProps) {
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const origin = useRef<HTMLElement | null>(null)
 
   // Not every platform turns these keys into a `contextmenu` event, so it is sent from here.
@@ -66,7 +66,7 @@ export function ContextMenu({
         role="group"
         tabIndex={disabled ? -1 : 0}
         {...rest}
-        className={className ? `dw-context-area ${className}` : 'dw-context-area'}
+        className={className ? `dz-context-area ${className}` : 'dz-context-area'}
         onKeyDown={(event) => {
           onKeyDown?.(event)
           if (!event.defaultPrevented) openByKey(event)
@@ -75,8 +75,8 @@ export function ContextMenu({
         {children}
       </Base.Trigger>
       <Base.Portal container={portal}>
-        <Base.Positioner className="dw-menu-positioner" collisionPadding={8}>
-          <Base.Popup className="dw-menu" finalFocus={() => origin.current ?? true}>
+        <Base.Positioner className="dz-menu-positioner" collisionPadding={8}>
+          <Base.Popup className="dz-menu" finalFocus={() => origin.current ?? true}>
             {menuItems(items, emptyText, portal)}
           </Base.Popup>
         </Base.Positioner>

@@ -230,7 +230,7 @@ describe('ArtifactFrame', () => {
       for (const told of grown) told()
     })
     expect(view.scrollTop).toBe(700)
-    const news = [...document.querySelectorAll('.dw-artifact > [role=status]')]
+    const news = [...document.querySelectorAll('.dz-artifact > [role=status]')]
     expect(news).toHaveLength(2)
     expect(news.every((status) => status.closest('[aria-busy]') === null)).toBe(true)
     expect(document.querySelector('[aria-busy]')?.textContent).toContain('one')

@@ -145,17 +145,17 @@ export function Table<Row>({
 
   const note = (children: ReactNode) => (
     <tr>
-      <td className="dw-table-note" colSpan={columns.length}>
+      <td className="dz-table-note" colSpan={columns.length}>
         <div>{children}</div>
       </td>
     </tr>
   )
 
   return (
-    <div className={className ? `dw-table ${className}` : 'dw-table'}>
+    <div className={className ? `dz-table ${className}` : 'dz-table'}>
       <section
         ref={box}
-        className="dw-table-scroll"
+        className="dz-table-scroll"
         aria-labelledby={scrolls ? captionId : undefined}
         // Always focusable by script, so focus has somewhere to go when Retry disappears.
         tabIndex={scrolls ? 0 : -1}
@@ -164,7 +164,7 @@ export function Table<Row>({
           <caption>
             <span id={captionId}>{caption}</span>
             {/* A fixed height, so starting to load does not move the rows. */}
-            <div className="dw-table-busy">
+            <div className="dz-table-busy">
               {loading ? <Wire signal="busy" options={BUSY} /> : null}
             </div>
           </caption>
@@ -182,7 +182,7 @@ export function Table<Row>({
                     {column.sortBy ? (
                       <button type="button" onClick={() => toggle(column.key)}>
                         {column.header}
-                        <span className="dw-table-arrow" aria-hidden="true">
+                        <span className="dz-table-arrow" aria-hidden="true">
                           {direction ? (
                             <Icon name={direction === 'ascending' ? 'arrow-up' : 'arrow-down'} />
                           ) : null}
@@ -200,7 +200,7 @@ export function Table<Row>({
             {failed
               ? note(
                   <>
-                    <Wire className="dw-table-broken" signal="failed" options={BROKEN} />
+                    <Wire className="dz-table-broken" signal="failed" options={BROKEN} />
                     <div role="alert">
                       <strong>{errorTitle}</strong>
                       <p>{error}</p>
@@ -222,10 +222,10 @@ export function Table<Row>({
                 ? note(emptyText)
                 : loading && rows.length === 0
                   ? note(
-                      <span className="dw-table-placeholder">
-                        <span className="dw-table-bar" />
-                        <span className="dw-table-bar" />
-                        <span className="dw-table-bar" />
+                      <span className="dz-table-placeholder">
+                        <span className="dz-table-bar" />
+                        <span className="dz-table-bar" />
+                        <span className="dz-table-bar" />
                       </span>,
                     )
                   : (presorted ? rows : sortRows(rows, columns, sort, locale)).map((row) => (
@@ -247,7 +247,7 @@ export function Table<Row>({
           </tbody>
         </table>
       </section>
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {loading ? loadingText : null}
       </span>
     </div>

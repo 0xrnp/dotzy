@@ -1,27 +1,27 @@
-@layer dotwork {
-  .dw-thinking .dw-fold-title {
-    color: var(--dw-quiet);
+@layer dotzy {
+  .dz-thinking .dz-fold-title {
+    color: var(--dz-quiet);
   }
-  .dw-thinking[data-state="failed"] .dw-fold-words {
-    color: var(--dw-hot);
+  .dz-thinking[data-state="failed"] .dz-fold-words {
+    color: var(--dz-hot);
   }
-  .dw-thinking-box {
+  .dz-thinking-box {
     position: relative;
     max-width: 68ch;
   }
-  .dw-thinking-scroll {
+  .dz-thinking-scroll {
     max-height: 13.5em;
   }
-  .dw-thinking-text {
+  .dz-thinking-text {
     padding-inline-end: 12px;
-    color: var(--dw-quiet);
-    font-family: var(--dw-font-prose);
+    color: var(--dz-quiet);
+    font-family: var(--dz-font-prose);
     font-size: 0.9375em;
-    font-variation-settings: var(--dw-font-prose-settings);
+    font-variation-settings: var(--dz-font-prose-settings);
     line-height: 1.6;
     overflow-wrap: anywhere;
   }
-  .dw-thinking-plain {
+  .dz-thinking-plain {
     white-space: pre-wrap;
   }
 }

@@ -42,14 +42,14 @@ export function Shell({ label, caption, legend, children, className, ...rest }: 
     <figure
       {...rest}
       aria-label={label}
-      className={className ? `dw-picture ${className}` : 'dw-picture'}
+      className={className ? `dz-picture ${className}` : 'dz-picture'}
     >
       {children}
       {legend.length > 0 ? (
-        <ul className="dw-picture-legend" aria-hidden="true">
+        <ul className="dz-picture-legend" aria-hidden="true">
           {legend.map(([mark, text]) => (
             <li key={mark}>
-              <span className="dw-picture-box" data-mark={mark} />
+              <span className="dz-picture-box" data-mark={mark} />
               {text}
             </li>
           ))}
@@ -93,7 +93,7 @@ export function markText(
 export function TextList({ lines }: { lines: readonly string[] }) {
   let at = 0
   return (
-    <ul className="dw-hidden">
+    <ul className="dz-hidden">
       {lines.map((line) => {
         const key = at
         at += line.length + 1
@@ -135,7 +135,7 @@ export function Scroller({ label, box, className, children, ...rest }: ScrollerP
       {...rest}
       ref={view}
       {...(scrolls ? { role: 'group', 'aria-label': label, tabIndex: 0 } : {})}
-      className={className ? `dw-picture-scroll ${className}` : 'dw-picture-scroll'}
+      className={className ? `dz-picture-scroll ${className}` : 'dz-picture-scroll'}
     >
       {children}
     </div>

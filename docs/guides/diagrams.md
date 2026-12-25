@@ -27,7 +27,7 @@ it. `needs: 'any'` means one of several is enough and `optional` means it can be
 missed.
 
 ```tsx
-import { WireGraph } from 'dotwork'
+import { WireGraph } from 'dotzy'
 
 export function System() {
   return (
@@ -51,7 +51,7 @@ export function System() {
 ## Pipeline
 
 ```tsx
-import { Pipeline } from 'dotwork'
+import { Pipeline } from 'dotzy'
 
 export function Release() {
   return (
@@ -71,7 +71,7 @@ export function Release() {
 ## SchemaMap
 
 ```tsx
-import { SchemaMap } from 'dotwork'
+import { SchemaMap } from 'dotzy'
 
 export function Schema() {
   return (
@@ -100,7 +100,7 @@ node with `renderNode`. To keep the places, save them in `onNodeMove` and give
 them back.
 
 ```tsx
-import { Canvas, CanvasControls, CanvasMinimap } from 'dotwork'
+import { Canvas, CanvasControls, CanvasMinimap } from 'dotzy'
 
 export function Board() {
   return (

@@ -4,21 +4,21 @@ import { createRef } from 'react'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { Form } from '../form'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { descriptionOf } from '../test/description'
 import { Rating, type RatingProps } from '.'
 
 const View = (props: Partial<RatingProps>) => (
-  <Dotwork locale="en-GB">
+  <Dotzy locale="en-GB">
     <Rating {...props} label="Book" />
-  </Dotwork>
+  </Dotzy>
 )
 const group = () => screen.getByRole('radiogroup', { name: 'Book' })
 const star = (n: number) => screen.getByRole('radio', { name: `${n} of 5` })
 const checked = () =>
   screen.queryAllByRole('radio', { checked: true }).map((one) => one.getAttribute('aria-label'))
 const lit = () =>
-  [...document.querySelectorAll('.dw-rating-star')].map((one) =>
+  [...document.querySelectorAll('.dz-rating-star')].map((one) =>
     Number(one.getAttribute('data-lit')),
   )
 

@@ -44,28 +44,28 @@ export function Hero({
   const lengths = name.split('\n').map((line) => line.length)
   const words = name.split(/\s+/).map((word) => word.length)
   const size = {
-    '--dw-hero-line': Math.max(1, ...lengths),
-    '--dw-hero-word': Math.max(1, ...words),
+    '--dz-hero-line': Math.max(1, ...lengths),
+    '--dz-hero-word': Math.max(1, ...words),
   } as CSSProperties
   return (
-    <div {...rest} className={className ? `dw-hero ${className}` : 'dw-hero'}>
-      <div ref={box} className="dw-hero-name" style={size}>
+    <div {...rest} className={className ? `dz-hero ${className}` : 'dz-hero'}>
+      <div ref={box} className="dz-hero-name" style={size}>
         {/* Without scripts there are no wires, and the name is what must not be missing. */}
         {scripted ? (
           <WireText as={Heading} signal={signal}>
             {fitName(name, width)}
           </WireText>
         ) : (
-          <Heading className="dw-hero-plain">{name}</Heading>
+          <Heading className="dz-hero-plain">{name}</Heading>
         )}
       </div>
-      <div className="dw-hero-rest" data-live={live ? livePosition : undefined}>
-        <div className="dw-hero-text">
-          {tagline ? <p className="dw-hero-tagline">{tagline}</p> : null}
-          {intro ? <div className="dw-hero-intro">{intro}</div> : null}
-          {actions ? <div className="dw-hero-actions">{actions}</div> : null}
+      <div className="dz-hero-rest" data-live={live ? livePosition : undefined}>
+        <div className="dz-hero-text">
+          {tagline ? <p className="dz-hero-tagline">{tagline}</p> : null}
+          {intro ? <div className="dz-hero-intro">{intro}</div> : null}
+          {actions ? <div className="dz-hero-actions">{actions}</div> : null}
         </div>
-        {live ? <div className="dw-hero-live">{live}</div> : null}
+        {live ? <div className="dz-hero-live">{live}</div> : null}
       </div>
     </div>
   )

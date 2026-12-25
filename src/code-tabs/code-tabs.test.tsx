@@ -6,7 +6,7 @@ import { CodeTabs } from '.'
 
 beforeEach(() => localStorage.clear())
 
-const items = ['npm', 'pnpm', 'bun'].map((label) => ({ label, code: `${label} add dotwork` }))
+const items = ['npm', 'pnpm', 'bun'].map((label) => ({ label, code: `${label} add dotzy` }))
 const set = (name: string) => within(screen.getByRole('tablist', { name }))
 const chosen = (name: string) => set(name).getByRole('tab', { selected: true }).textContent
 
@@ -36,8 +36,8 @@ describe('CodeTabs', () => {
     render(<CodeTabs label="one" items={items} group="pm" />)
     expect(chosen('one')).toBe('bun')
     act(() => {
-      localStorage.setItem('dotwork-code-pm', 'pnpm')
-      dispatchEvent(new StorageEvent('storage', { key: 'dotwork-code-pm' }))
+      localStorage.setItem('dotzy-code-pm', 'pnpm')
+      dispatchEvent(new StorageEvent('storage', { key: 'dotzy-code-pm' }))
     })
     expect(chosen('one')).toBe('pnpm')
   })

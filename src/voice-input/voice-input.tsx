@@ -8,7 +8,7 @@ import {
 } from 'react'
 import { Elapsed, formatDuration } from '../agent-run/time'
 import type { Tone } from '../engine/wire'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { useTook } from '../thinking/took'
 import { listen } from './listen'
 import { GAP, share, type VoiceState, VoiceWire } from './voice-wire'
@@ -93,7 +93,7 @@ export function VoiceInput({
   ...rest
 }: VoiceInputProps) {
   const words = { ...LABELS, ...labels }
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const [own, setOwn] = useState<'asking' | 'refused' | null>(null)
   const [lit, setLit] = useState(false)
   // What the page says counts. The rest is for a page that only waits for a microphone.
@@ -211,11 +211,11 @@ export function VoiceInput({
   const said = state === 'idle' ? null : silent && listening ? words.silent : words[state]
 
   return (
-    <div className={className ? `dw-voice ${className}` : 'dw-voice'} data-state={state}>
+    <div className={className ? `dz-voice ${className}` : 'dz-voice'} data-state={state}>
       <button
         {...rest}
         type="button"
-        className="dw-voice-button"
+        className="dz-voice-button"
         disabled={disabled}
         aria-disabled={state === 'thinking' || undefined}
         aria-busy={state === 'thinking' || state === 'asking' || undefined}
@@ -232,19 +232,19 @@ export function VoiceInput({
           setLit(false)
         }}
       >
-        <span className="dw-voice-words">
+        <span className="dz-voice-words">
           <span>{label}</span>
           {listening && since !== undefined ? (
-            <span className="dw-voice-time" aria-hidden="true">
+            <span className="dz-voice-time" aria-hidden="true">
               <Elapsed since={since} format={formatDuration} />
             </span>
           ) : null}
         </span>
-        <span ref={box} className="dw-voice-wire" aria-hidden="true">
+        <span ref={box} className="dz-voice-wire" aria-hidden="true">
           <canvas ref={canvas} />
         </span>
       </button>
-      <span role="status" className="dw-voice-said">
+      <span role="status" className="dz-voice-said">
         {said}
       </span>
     </div>

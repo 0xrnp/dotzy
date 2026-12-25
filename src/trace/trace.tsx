@@ -19,7 +19,7 @@ import type { Tone } from '../engine/wire'
 import { inDevelopment } from '../look/dev'
 import { Icon } from '../look/icon'
 import { useLocale } from '../look/locale'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { durationFormat } from '../pipeline/duration'
 import { type Bar, TracePlot } from './plot'
 import {
@@ -90,7 +90,7 @@ interface Range {
 
 /** A measure from the style sheet, which has others for a narrow page. */
 const measure = (box: HTMLElement, name: 'row' | 'middle' | 'joined') =>
-  Number.parseFloat(getComputedStyle(box).getPropertyValue(`--dw-trace-${name}`)) || 0
+  Number.parseFloat(getComputedStyle(box).getPropertyValue(`--dz-trace-${name}`)) || 0
 
 /** The rows worth drawing. It changes only when what can be seen comes near its end. */
 function useRange(view: RefObject<HTMLElement | null>, total: number) {
@@ -149,7 +149,7 @@ const Row = memo(function Row(row: RowProps) {
     <div
       role="treeitem"
       id={row.id}
-      className="dw-trace-row"
+      className="dz-trace-row"
       data-span={row.spanId}
       data-signal={signal}
       data-critical={critical !== undefined || undefined}
@@ -160,46 +160,46 @@ const Row = memo(function Row(row: RowProps) {
       aria-setsize={row.siblings}
       aria-expanded={open}
       aria-selected={row.selected}
-      style={{ '--dw-trace-at': index } as CSSProperties}
+      style={{ '--dz-trace-at': index } as CSSProperties}
     >
-      <span className="dw-trace-name">
+      <span className="dz-trace-name">
         {[...rails].map((rail, i) => (
           // Every beginning of the text is there once, because each one is longer than the last.
           <span
             key={rails.slice(0, i + 1)}
-            className="dw-trace-rail"
+            className="dz-trace-rail"
             data-rail={rail}
             aria-hidden="true"
           />
         ))}
-        <span className="dw-trace-toggle" data-open={open} aria-hidden="true">
+        <span className="dz-trace-toggle" data-open={open} aria-hidden="true">
           {open === undefined ? null : <Icon name="right" />}
         </span>
-        <span className="dw-trace-label" title={row.label}>
+        <span className="dz-trace-label" title={row.label}>
           {row.label}
         </span>
         {row.service ? (
           <>
-            <span className="dw-hidden">, </span>
-            <span className="dw-trace-service">{row.service}</span>
+            <span className="dz-hidden">, </span>
+            <span className="dz-trace-service">{row.service}</span>
           </>
         ) : null}
         {row.word ? (
           <>
-            <span className="dw-hidden">, </span>
-            <span className="dw-trace-word">{row.word}</span>
+            <span className="dz-hidden">, </span>
+            <span className="dz-trace-word">{row.word}</span>
           </>
         ) : null}
         {row.inside ? (
           <>
-            <span className="dw-hidden">, </span>
-            <span className="dw-trace-inside">{row.inside}</span>
+            <span className="dz-hidden">, </span>
+            <span className="dz-trace-inside">{row.inside}</span>
           </>
         ) : null}
       </span>
-      <span className="dw-hidden">, </span>
-      <span className="dw-trace-took">{row.took}</span>
-      {critical ? <span className="dw-hidden">, {critical}</span> : null}
+      <span className="dz-hidden">, </span>
+      <span className="dz-trace-took">{row.took}</span>
+      {critical ? <span className="dz-hidden">, {critical}</span> : null}
     </div>
   )
 })
@@ -247,7 +247,7 @@ export function Trace({
   const format = durationFormat(useLocale(locale))
   const words = { ...ENGLISH, ...labels }
   const signals = { ...ENGLISH.signals, ...labels?.signals }
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const [ownSelected, setOwnSelected] = useState(defaultSelected)
   const [ownFolded, setOwnFolded] = useState(defaultFolded)
   const [focused, setFocused] = useState<string | null>(null)
@@ -367,7 +367,7 @@ export function Trace({
       if (!row || !box) return
       setFocused(row.one.id)
       const height = measure(box, 'row')
-      const head = box.querySelector<HTMLElement>('.dw-trace-axis')?.offsetHeight ?? 0
+      const head = box.querySelector<HTMLElement>('.dz-trace-axis')?.offsetHeight ?? 0
       const lowest = head + (at + 1) * height - box.clientHeight
       if (at * height < box.scrollTop) box.scrollTop = at * height
       else if (lowest > box.scrollTop) box.scrollTop = lowest
@@ -441,7 +441,7 @@ export function Trace({
   const hold = (event: MouseEvent<HTMLDivElement>) => {
     onMouseDown?.(event)
     if (event.defaultPrevented || !(event.target instanceof Element)) return
-    if (!event.target.closest('.dw-trace-row')) return
+    if (!event.target.closest('.dz-trace-row')) return
     event.preventDefault()
     setByMouse(true)
     view.current?.focus({ preventScroll: true })
@@ -449,12 +449,12 @@ export function Trace({
   const press = (event: MouseEvent<HTMLDivElement>) => {
     onClick?.(event)
     if (event.defaultPrevented || !(event.target instanceof Element)) return
-    const key = event.target.closest('.dw-trace-row')?.getAttribute('data-span')
+    const key = event.target.closest('.dz-trace-row')?.getAttribute('data-span')
     const index = rowOf(key)
     if (index === undefined) return
     view.current?.focus({ preventScroll: true })
     setFocused(key ?? null)
-    if (event.target.closest('.dw-trace-toggle') && rows[index]?.open !== undefined) toggle(index)
+    if (event.target.closest('.dz-trace-toggle') && rows[index]?.open !== undefined) toggle(index)
     else select(index)
   }
 
@@ -463,12 +463,12 @@ export function Trace({
   if (rows.length > 0 && !drawn.includes(active)) drawn.push(active)
   const total = end - start
   const ticks = ticksFor(total)
-  const atOf = (time: number) => ({ '--dw-trace-at': time / (total || 1) }) as CSSProperties
+  const atOf = (time: number) => ({ '--dz-trace-at': time / (total || 1) }) as CSSProperties
 
   return (
-    <div className={className ? `dw-trace ${className}` : 'dw-trace'} style={style}>
+    <div className={className ? `dz-trace ${className}` : 'dz-trace'} style={style}>
       {isEmpty ? (
-        <p className="dw-trace-empty">{empty}</p>
+        <p className="dz-trace-empty">{empty}</p>
       ) : (
         <div
           {...rest}
@@ -477,7 +477,7 @@ export function Trace({
           aria-label={label}
           tabIndex={0}
           aria-activedescendant={`${id}-${active}`}
-          className="dw-trace-view"
+          className="dz-trace-view"
           data-mouse={byMouse || undefined}
           onBlur={(event) => {
             onBlur?.(event)
@@ -491,12 +491,12 @@ export function Trace({
             look()
           }}
         >
-          <div className="dw-trace-axis" aria-hidden="true">
-            <span className="dw-trace-times">
+          <div className="dz-trace-axis" aria-hidden="true">
+            <span className="dz-trace-times">
               {ticks.map((time) => (
                 <span
                   key={time}
-                  className="dw-trace-tick"
+                  className="dz-trace-tick"
                   data-late={time > 0.85 * total || undefined}
                   style={atOf(time)}
                 >
@@ -507,12 +507,12 @@ export function Trace({
           </div>
           <div
             role="presentation"
-            className="dw-trace-sheet"
-            style={{ '--dw-trace-rows': rows.length } as CSSProperties}
+            className="dz-trace-sheet"
+            style={{ '--dz-trace-rows': rows.length } as CSSProperties}
           >
-            <span className="dw-trace-times" aria-hidden="true">
+            <span className="dz-trace-times" aria-hidden="true">
               {ticks.map((time) => (
-                <span key={time} className="dw-trace-line" style={atOf(time)} />
+                <span key={time} className="dz-trace-line" style={atOf(time)} />
               ))}
             </span>
             {drawn.map((index) => {
@@ -546,9 +546,9 @@ export function Trace({
               )
             })}
             <span
-              className="dw-trace-times dw-trace-wires"
+              className="dz-trace-times dz-trace-wires"
               aria-hidden="true"
-              style={{ '--dw-trace-at': first, '--dw-trace-rows': last - first } as CSSProperties}
+              style={{ '--dz-trace-at': first, '--dz-trace-rows': last - first } as CSSProperties}
             >
               <canvas ref={canvas} />
             </span>

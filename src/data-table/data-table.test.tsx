@@ -145,9 +145,9 @@ describe('DataTable', () => {
       table({ selectable: true, bulkActions: [{ label: 'delete', run }] }),
     )
     // Not reachable before there is something to act on.
-    expect(container.querySelector('.dw-data-table-bulk')?.hasAttribute('inert')).toBe(true)
+    expect(container.querySelector('.dz-data-table-bulk')?.hasAttribute('inert')).toBe(true)
     await userEvent.click(box('Select node-4'))
-    expect(container.querySelector('.dw-data-table-bulk')?.hasAttribute('inert')).toBe(false)
+    expect(container.querySelector('.dz-data-table-bulk')?.hasAttribute('inert')).toBe(false)
     await userEvent.dblClick(button('delete'))
     expect(run).toHaveBeenCalledTimes(1)
     expect(run).toHaveBeenCalledWith([4], { page: 1, pageSize: 10, search: '', sort: null })

@@ -1,5 +1,5 @@
-@layer dotwork {
-  .dw-share {
+@layer dotzy {
+  .dz-share {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 28px;
@@ -7,36 +7,36 @@
     width: 100%;
     min-width: 0;
   }
-  .dw-share-label {
-    color: var(--dw-quiet);
+  .dz-share-label {
+    color: var(--dz-quiet);
   }
-  .dw-share > .dw-button {
+  .dz-share > .dz-button {
     justify-items: start;
     margin-bottom: 4px;
   }
   /* The same shape as a quiet button, but a link. */
-  .dw-share-target {
+  .dz-share-target {
     position: relative;
     display: inline-grid;
     align-items: center;
-    min-height: var(--dw-control);
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+    min-height: var(--dz-control);
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-  .dw-share-target:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-share-target:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 4px;
   }
-  .dw-share-wire.dw-wire {
+  .dz-share-wire.dz-wire {
     position: absolute;
     bottom: -4px;
     left: 0;
     height: 16px;
   }
   @media print {
-    .dw-share {
+    .dz-share {
       display: none;
     }
   }

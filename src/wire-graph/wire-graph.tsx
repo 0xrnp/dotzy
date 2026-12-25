@@ -12,7 +12,7 @@ import {
 import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
 import { inDevelopment } from '../look/dev'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { arrange, linkKey } from './layout'
 import { type LinkState, Stage } from './stage'
 import './wire-graph.css'
@@ -136,7 +136,7 @@ export function WireGraph({
   const canvas = useRef<HTMLCanvasElement>(null)
   const elements = useRef(new Map<string, HTMLElement>())
   const stage = useRef<Stage | null>(null)
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const latest = useRef(motion)
   latest.current = motion
 
@@ -212,7 +212,7 @@ export function WireGraph({
       {...rest}
       ref={view}
       aria-label={label}
-      className={className ? `dw-graph ${className}` : 'dw-graph'}
+      className={className ? `dz-graph ${className}` : 'dz-graph'}
     >
       <span aria-hidden="true">
         <canvas ref={canvas} />
@@ -225,10 +225,10 @@ export function WireGraph({
           const current = node.id === selected || undefined
           const inside = (
             <>
-              <span className="dw-graph-label" data-label={node.label}>
+              <span className="dz-graph-label" data-label={node.label}>
                 {node.label}
               </span>
-              {note ? <span className="dw-graph-note"> {note}</span> : null}
+              {note ? <span className="dz-graph-note"> {note}</span> : null}
             </>
           )
           return (
@@ -244,7 +244,7 @@ export function WireGraph({
             >
               {onNodePress ? (
                 <BaseButton
-                  className="dw-graph-name"
+                  className="dz-graph-name"
                   disabled={node.disabled ?? false}
                   aria-current={current}
                   aria-describedby={`${id}-${i}`}
@@ -259,11 +259,11 @@ export function WireGraph({
                   {inside}
                 </BaseButton>
               ) : (
-                <span className="dw-graph-name" aria-current={current}>
+                <span className="dz-graph-name" aria-current={current}>
                   {inside}
                 </span>
               )}
-              <span id={`${id}-${i}`} className="dw-hidden" hidden={Boolean(onNodePress)}>
+              <span id={`${id}-${i}`} className="dz-hidden" hidden={Boolean(onNodePress)}>
                 {text}
               </span>
             </li>

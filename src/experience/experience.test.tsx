@@ -16,8 +16,8 @@ const role = (title: string) => {
   return item
 }
 const bar = (title: string) => {
-  const style = role(title).querySelector<HTMLElement>('.dw-role-track > span')?.style
-  return [style?.getPropertyValue('--dw-from'), style?.getPropertyValue('--dw-share')].map(Number)
+  const style = role(title).querySelector<HTMLElement>('.dz-role-track > span')?.style
+  return [style?.getPropertyValue('--dz-from'), style?.getPropertyValue('--dz-share')].map(Number)
 }
 
 describe('months', () => {
@@ -74,12 +74,12 @@ describe('Experience', () => {
   it('leaves out what depends on today in HTML made on a server', () => {
     const html = renderToStaticMarkup(<Experience roles={roles} />)
     expect(html).toContain('1 year 9 months')
-    expect(html.match(/dw-role-length/g)).toHaveLength(2)
+    expect(html.match(/dz-role-length/g)).toHaveLength(2)
   })
 
   it('keeps a role whose date cannot be read, without a bar', () => {
     render(<Experience roles={[{ title: 'Early', org: 'Home', start: 'spring' }]} now={now} />)
     expect(within(role('Early')).getByText('spring')).toBeTruthy()
-    expect(role('Early').querySelector('.dw-role-track')).toBeNull()
+    expect(role('Early').querySelector('.dz-role-track')).toBeNull()
   })
 })

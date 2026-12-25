@@ -137,7 +137,7 @@ describe('Chart', () => {
     const { container } = render(
       chart({ kind: 'bar', data: [{ day: new Date(2026, 4, 1), hits: 0, misses: null }] }),
     )
-    expect(container.querySelectorAll('.dw-chart-bar')).toHaveLength(1)
+    expect(container.querySelectorAll('.dz-chart-bar')).toHaveLength(1)
   })
 
   it('gives a series a colour of its own', () => {
@@ -151,17 +151,17 @@ describe('Chart', () => {
       }),
     )
     const colors = [
-      ...container.querySelectorAll<HTMLElement>('.dw-chart-legend .dw-chart-mark'),
-    ].map(({ style }) => style.getPropertyValue('--dw-chart-tone'))
-    expect(colors).toEqual(['var(--dw-good)', ''])
+      ...container.querySelectorAll<HTMLElement>('.dz-chart-legend .dz-chart-mark'),
+    ].map(({ style }) => style.getPropertyValue('--dz-chart-tone'))
+    expect(colors).toEqual(['var(--dz-good)', ''])
   })
 
   it('has bars in the colour of work, like a line that says the same', () => {
     const { container } = render(
       chart({ kind: 'bar', series: [{ key: 'hits', label: 'hits', signal: 'live' }] }),
     )
-    const mark = container.querySelector<HTMLElement>('.dw-chart-bar .dw-chart-mark')
-    expect(mark?.style.getPropertyValue('--dw-chart-tone')).toBe('var(--dw-live, var(--dw-accent))')
+    const mark = container.querySelector<HTMLElement>('.dz-chart-bar .dz-chart-mark')
+    expect(mark?.style.getPropertyValue('--dz-chart-tone')).toBe('var(--dz-live, var(--dz-accent))')
   })
 
   it('names a threshold and its value', () => {

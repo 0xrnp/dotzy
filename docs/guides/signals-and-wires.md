@@ -23,7 +23,7 @@ component also says it in text for screen readers.
 | `open`     | Not connected, on purpose                      | a gap         |
 
 ```tsx
-import { Progress, Status } from 'dotwork'
+import { Progress, Status } from 'dotzy'
 
 export function Services() {
   return (
@@ -48,16 +48,16 @@ successes everywhere, set `done` on the provider. For one component, give it
 `color`.
 
 ```tsx
-import { Dotwork, Status } from 'dotwork'
+import { Dotzy, Status } from 'dotzy'
 
 export function App() {
   return (
-    <Dotwork colors={{ done: 'var(--dw-good)' }}>
+    <Dotzy colors={{ done: 'var(--dz-good)' }}>
       <Status signal="done">deployed</Status>
       <Status signal="live" color="good">
         serving
       </Status>
-    </Dotwork>
+    </Dotzy>
   )
 }
 ```
@@ -71,7 +71,7 @@ any CSS colour. Damage keeps the colour of damage.
 readers, so say the state in words too.
 
 ```tsx
-import { Wire } from 'dotwork'
+import { Wire } from 'dotzy'
 
 export function Link() {
   return (
@@ -101,13 +101,13 @@ people stop it: `ThemePicker` has the movement choice when the saved theme holds
 `motion`.
 
 ```tsx
-import { Dotwork, Status } from 'dotwork'
+import { Dotzy, Status } from 'dotzy'
 
 export function App() {
   return (
-    <Dotwork motion="calm">
+    <Dotzy motion="calm">
       <Status signal="live">still until it changes</Status>
-    </Dotwork>
+    </Dotzy>
   )
 }
 ```

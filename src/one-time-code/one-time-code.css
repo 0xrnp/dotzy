@@ -1,54 +1,54 @@
-@layer dotwork {
-  .dw-otp {
+@layer dotzy {
+  .dz-otp {
     display: flex;
     flex-direction: column;
     width: 100%;
     min-width: 0;
   }
-  .dw-otp-body {
+  .dz-otp-body {
     width: fit-content;
     max-width: 100%;
   }
-  .dw-otp-boxes {
+  .dz-otp-boxes {
     display: flex;
     gap: 6px;
     padding-top: 4px;
   }
-  .dw-otp-box {
+  .dz-otp-box {
     box-sizing: border-box;
     flex: 0 1 44px;
     width: 44px;
     min-width: 24px;
-    height: var(--dw-control);
+    height: var(--dz-control);
     padding: 0;
-    /* An empty box is only its edge, so the edge needs 3:1, which `--dw-edge` does not reach. */
-    border: 1px solid color-mix(in srgb, var(--dw-quiet) 82%, var(--dw-ground));
-    border-radius: var(--dw-radius);
+    /* An empty box is only its edge, so the edge needs 3:1, which `--dz-edge` does not reach. */
+    border: 1px solid color-mix(in srgb, var(--dz-quiet) 82%, var(--dz-ground));
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     font-size: 1.25em;
     font-variation-settings: inherit;
     text-align: center;
   }
-  .dw-otp-box:focus {
-    border-color: var(--dw-ink);
-    outline: 2px solid var(--dw-accent);
+  .dz-otp-box:focus {
+    border-color: var(--dz-ink);
+    outline: 2px solid var(--dz-accent);
     outline-offset: 0;
   }
-  .dw-otp-box[data-invalid] {
-    border-color: var(--dw-strain);
+  .dz-otp-box[data-invalid] {
+    border-color: var(--dz-strain);
   }
-  .dw-otp-box:disabled {
-    color: var(--dw-quiet);
+  .dz-otp-box:disabled {
+    color: var(--dz-quiet);
     /* An iPhone makes it fainter still. */
     opacity: 1;
     cursor: not-allowed;
   }
-  .dw-otp-body > .dw-otp-wire {
+  .dz-otp-body > .dz-otp-wire {
     height: 16px;
   }
-  .dw-otp[data-disabled] .dw-otp-wire {
+  .dz-otp[data-disabled] .dz-otp-wire {
     opacity: 0.45;
   }
 }

@@ -12,7 +12,7 @@ import { colorStyle, type Mode, type Theme, type ThemeTokens } from './theme'
 import './themes.css'
 import './tokens.css'
 
-interface DotworkContext {
+interface DotzyContext {
   motion: Motion
   /** As the page asked for. Use `useLocale` to write something. */
   locale: string | undefined
@@ -25,7 +25,7 @@ interface DotworkContext {
   portal: HTMLElement | null | undefined
 }
 
-const Context = createContext<DotworkContext>({
+const Context = createContext<DotzyContext>({
   motion: 'lively',
   locale: undefined,
   revision: '',
@@ -50,11 +50,11 @@ function useMedia(query: string) {
 
 const NOTHING: Partial<ThemeTokens> = {}
 
-export interface DotworkProps extends ComponentPropsWithoutRef<'div'> {
+export interface DotzyProps extends ComponentPropsWithoutRef<'div'> {
   /** A name from the library, or a theme of your own. */
   theme?: Theme
   /**
-   * Colours of your own over those of the theme, for example `{ done: 'var(--dw-good)' }` for green
+   * Colours of your own over those of the theme, for example `{ done: 'var(--dz-good)' }` for green
    * successes.
    */
   colors?: Partial<ThemeTokens> | undefined
@@ -72,7 +72,7 @@ export interface DotworkProps extends ComponentPropsWithoutRef<'div'> {
   locale?: string | undefined
 }
 
-export function Dotwork({
+export function Dotzy({
   theme = 'ink',
   colors = NOTHING,
   mode = 'system',
@@ -81,13 +81,13 @@ export function Dotwork({
   style,
   children,
   ...rest
-}: DotworkProps) {
+}: DotzyProps) {
   const [portal, setPortal] = useState<HTMLElement | null>(null)
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const systemIsDark = useMedia('(prefers-color-scheme: dark)')
   const side = mode === 'system' ? (systemIsDark ? 'dark' : 'light') : mode
   const revision = `${side}/${theme}/${JSON.stringify(colors)}`
-  const value = useMemo<DotworkContext>(
+  const value = useMemo<DotzyContext>(
     () => ({ motion: reduced ? 'off' : motion, locale, revision, portal }),
     [motion, reduced, locale, revision, portal],
   )
@@ -95,18 +95,18 @@ export function Dotwork({
     <Context value={value}>
       <div
         {...rest}
-        data-dw=""
-        data-dw-theme={theme}
-        data-dw-mode={mode}
-        data-dw-motion={value.motion}
+        data-dz=""
+        data-dz-theme={theme}
+        data-dz-mode={mode}
+        data-dz-motion={value.motion}
         style={{ ...colorStyle(colors), ...style }}
       >
         {children}
-        <div ref={setPortal} data-dw-portal="" />
+        <div ref={setPortal} data-dz-portal="" />
       </div>
     </Context>
   )
 }
 
 /** What a component of your own needs to fit in: movement, and where its popups go. */
-export const useDotwork = () => useContext(Context)
+export const useDotzy = () => useContext(Context)

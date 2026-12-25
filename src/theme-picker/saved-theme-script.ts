@@ -1,7 +1,7 @@
 import type { Motion } from '../engine/wire'
 import type { Mode } from '../look/theme'
 
-export const STORAGE_KEY = 'dotwork-theme'
+export const STORAGE_KEY = 'dotzy-theme'
 export const MODES: readonly string[] = ['light', 'dark', 'system'] satisfies Mode[]
 export const MOTIONS: readonly string[] = ['lively', 'calm', 'off'] satisfies Motion[]
 
@@ -9,7 +9,7 @@ export const MOTIONS: readonly string[] = ['lively', 'calm', 'off'] satisfies Mo
  * Script text that puts the saved theme on the page before the first paint, so that a page made on
  * a server does not flash in the wrong colours. Use the same `storageKey` as `useSavedTheme`.
  *
- * It changes the closest `<Dotwork>` around it, or else `<html>`.
+ * It changes the closest `<Dotzy>` around it, or else `<html>`.
  *
  * Next.js: put it first inside the provider, in the client component that has the hook, and use
  * that component in `app/layout.tsx`.
@@ -19,10 +19,10 @@ export const MOTIONS: readonly string[] = ['lively', 'calm', 'off'] satisfies Mo
  * export function Site({ children }: { children: React.ReactNode }) {
  *   const saved = useSavedTheme({ defaults: { theme: 'petrol' } })
  *   return (
- *     <Dotwork {...saved.provider}>
+ *     <Dotzy {...saved.provider}>
  *       <script>{savedThemeScript()}</script>
  *       {children}
- *     </Dotwork>
+ *     </Dotzy>
  *   )
  * }
  * ```
@@ -32,7 +32,7 @@ export const MOTIONS: readonly string[] = ['lively', 'calm', 'off'] satisfies Mo
  * `async` or a module, because those run too late.
  *
  * ```html
- * <html data-dw data-dw-theme="petrol" data-dw-mode="system">
+ * <html data-dz data-dz-theme="petrol" data-dz-mode="system">
  *   <head><script>…the text…</script></head>
  * ```
  *
@@ -45,5 +45,5 @@ export function savedThemeScript({
 } = {}): string {
   // `</script>` inside a script ends it, wherever it stands.
   const key = JSON.stringify(storageKey).replaceAll('<', '\\u003c')
-  return `(function(){try{var c=JSON.parse(localStorage.getItem(${key}))||{},s=document.currentScript,e=s&&s.closest("[data-dw]")||document.documentElement;if(typeof c.theme=="string")e.setAttribute("data-dw-theme",c.theme);if(/^(${MODES.join('|')})$/.test(c.mode))e.setAttribute("data-dw-mode",c.mode);if(/^(${MOTIONS.join('|')})$/.test(c.motion))e.setAttribute("data-dw-motion",c.motion)}catch(_){}})()`
+  return `(function(){try{var c=JSON.parse(localStorage.getItem(${key}))||{},s=document.currentScript,e=s&&s.closest("[data-dz]")||document.documentElement;if(typeof c.theme=="string")e.setAttribute("data-dz-theme",c.theme);if(/^(${MODES.join('|')})$/.test(c.mode))e.setAttribute("data-dz-mode",c.mode);if(/^(${MOTIONS.join('|')})$/.test(c.motion))e.setAttribute("data-dz-motion",c.motion)}catch(_){}})()`
 }

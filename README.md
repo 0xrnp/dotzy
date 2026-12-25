@@ -1,4 +1,4 @@
-# Dotwork
+# Dotzy
 
 React components drawn with dots, for tools, personal sites and explanations. A
 dotted wire runs under everything you can use and between everything that is
@@ -16,12 +16,12 @@ your project.
 ### The package
 
 ```sh
-npm install dotwork
+npm install dotzy
 ```
 
 ```tsx
-import { Button, Dotwork } from 'dotwork'
-import 'dotwork/styles.css'
+import { Button, Dotzy } from 'dotzy'
+import 'dotzy/styles.css'
 
 /** Your own work. The button stays busy until it ends. */
 async function save() {
@@ -30,16 +30,16 @@ async function save() {
 
 export default function App() {
   return (
-    <Dotwork theme="ink" mode="system">
+    <Dotzy theme="ink" mode="system">
       <Button run={save}>save changes</Button>
-    </Dotwork>
+    </Dotzy>
   )
 }
 ```
 
-An app only gets the code of the components it uses. `dotwork/styles.css` holds
-the styles of all of them. To load less, take `dotwork/base.css` and one file for
-each component, such as `dotwork/button.css`.
+An app only gets the code of the components it uses. `dotzy/styles.css` holds
+the styles of all of them. To load less, take `dotzy/base.css` and one file for
+each component, such as `dotzy/button.css`.
 
 ### The source
 
@@ -51,13 +51,13 @@ npx shadcn@latest add https://dots.0xrnp.in/r/button.json
 ```
 
 The component, what it is built from and their styles arrive in
-`components/dotwork/`, and the npm packages they need are installed. The code is
+`components/dotzy/`, and the npm packages they need are installed. The code is
 yours to change. Each folder of the library is one item, named like its style
 sheet: `date-picker`, `canvas`, `look`.
 
 ```tsx
-import { Button } from '@/components/dotwork/button'
-import { Dotwork } from '@/components/dotwork/look/provider'
+import { Button } from '@/components/dotzy/button'
+import { Dotzy } from '@/components/dotzy/look/provider'
 ```
 
 The styles are imported by the components, so there is no style sheet to add. A
@@ -66,11 +66,11 @@ project with TypeScript, `react-dom` needs `@types/react-dom`.
 
 ## First use
 
-`<Dotwork>` goes around the page, once. It gives everything in it the theme, and
+`<Dotzy>` goes around the page, once. It gives everything in it the theme, and
 popups and messages need it.
 
 The look uses the font Recursive, which does not come along. Load it with all its
-axes, or set `--dw-font` to a font of your own:
+axes, or set `--dz-font` to a font of your own:
 
 ```html
 <link
@@ -91,13 +91,13 @@ Name the order of the layers above the import, or Tailwind's reset takes the
 outlines of the components away:
 
 ```css
-@layer theme, base, dotwork, components, utilities;
+@layer theme, base, dotzy, components, utilities;
 @import "tailwindcss";
 ```
 
-The line only counts if that file is loaded before any style of Dotwork, because
+The line only counts if that file is loaded before any style of Dotzy, because
 the first one to name a layer sets its place. Import it first, above the imports
-of `Dotwork`, of its components and of its style sheets: at the top of
+of `Dotzy`, of its components and of its style sheets: at the top of
 `main.tsx` in Vite, or of `app/layout.tsx` in Next.js. Your utility classes then
 win over the look, and the look wins over the reset.
 
@@ -107,30 +107,30 @@ win over the look, and the look wins over the reset.
 | ------------------- | --------------------------------------------------------------------------------- |
 | Theme and side      | `theme="catppuccin"`, `mode="light"`, `"dark"` or `"system"`                      |
 | Colours             | `colors={{ accent: 'var(--brand)' }}`                                             |
-| Colour of work      | `colors={{ done: 'var(--dw-good)' }}` for green successes. Also `live` and `busy` |
+| Colour of work      | `colors={{ done: 'var(--dz-good)' }}` for green successes. Also `live` and `busy` |
 | One wire or one run | `color="good"`, or any CSS colour, on `Wire`, `WireGraph`, `Status`, `Steps`...   |
 | One component       | `className` or `style`. Library CSS sits in a layer, so yours wins                |
-| Shape and type      | Set `--dw-radius`, `--dw-font` and the other `--dw-*` variables                   |
+| Shape and type      | Set `--dz-radius`, `--dz-font` and the other `--dz-*` variables                   |
 | Amount of movement  | `motion="lively"` (default), `"calm"` or `"off"`                                  |
 | Dates and numbers   | `locale="en-IN"`. Left out, everyone sees them as their own browser writes them   |
 
 The names of the themes are in `themeNames`. What works keeps flowing. In `calm`
 only loading moves, and in `off` nothing does. The visitor's reduced-motion
 setting always wins. The drawing engine has no React in it and is available from
-`dotwork/engine`.
+`dotzy/engine`.
 
 ## Docs
 
 - [dots.0xrnp.in](https://dots.0xrnp.in): every component with a live demo.
-- [docs/start.md](https://github.com/0xrnp/dotwork/blob/main/docs/start.md): the guide.
-- [docs/components.md](https://github.com/0xrnp/dotwork/blob/main/docs/components.md): what there is.
-- [docs/guides](https://github.com/0xrnp/dotwork/tree/main/docs/guides): how to use it well.
-  [skills/dotwork](https://github.com/0xrnp/dotwork/tree/main/skills/dotwork) teaches a
+- [docs/start.md](https://github.com/0xrnp/dotzy/blob/main/docs/start.md): the guide.
+- [docs/components.md](https://github.com/0xrnp/dotzy/blob/main/docs/components.md): what there is.
+- [docs/guides](https://github.com/0xrnp/dotzy/tree/main/docs/guides): how to use it well.
+  [skills/dotzy](https://github.com/0xrnp/dotzy/tree/main/skills/dotzy) teaches a
   coding agent the same, and comes with the package.
 - The package brings its docs along for people and coding agents:
-  `node_modules/dotwork/dist/llms.txt` leads to a page for each component with its
+  `node_modules/dotzy/dist/llms.txt` leads to a page for each component with its
   props, types and a whole example.
-- [CHANGELOG.md](CHANGELOG.md), [issues](https://github.com/0xrnp/dotwork/issues).
+- [CHANGELOG.md](CHANGELOG.md), [issues](https://github.com/0xrnp/dotzy/issues).
 
 ## Work on it
 

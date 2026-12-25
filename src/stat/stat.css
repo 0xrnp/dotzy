@@ -1,31 +1,31 @@
-@layer dotwork {
-  .dw-stat {
+@layer dotzy {
+  .dz-stat {
     display: flex;
     flex-direction: column;
     gap: 2px;
     min-width: 0;
     margin: 0;
   }
-  .dw-stat dd {
+  .dz-stat dd {
     margin: 0;
   }
-  .dw-stat-label,
-  .dw-stat-change {
-    color: var(--dw-quiet);
+  .dz-stat-label,
+  .dz-stat-change {
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-stat-value {
+  .dz-stat-value {
     font-size: 2em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-roll {
+  .dz-roll {
     position: relative;
     display: inline-block;
     line-height: 1.3;
     font-variant-numeric: tabular-nums;
   }
   /* Numbers run left to right in every script. A very long one scrolls, never wraps. */
-  .dw-roll-shown {
+  .dz-roll-shown {
     display: flex;
     direction: ltr;
     max-width: 100%;
@@ -33,19 +33,19 @@
     overflow-y: hidden;
     white-space: pre;
   }
-  .dw-roll-place {
+  .dz-roll-place {
     height: 1.3em;
     overflow: hidden;
     user-select: none;
   }
-  .dw-roll-strip {
+  .dz-roll-strip {
     display: flex;
     flex-direction: column;
     text-align: center;
-    transform: translateY(calc(var(--dw-digit) * -1.3em));
-    transition: transform var(--dw-move-reflow);
+    transform: translateY(calc(var(--dz-digit) * -1.3em));
+    transition: transform var(--dz-move-reflow);
   }
-  .dw-roll-strip > span {
+  .dz-roll-strip > span {
     height: 1.3em;
   }
 }

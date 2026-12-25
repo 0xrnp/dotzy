@@ -21,7 +21,7 @@ const sources: Source[] = [
 function ReferenceDemo() {
   return (
     <div
-      style={{ width: '100%', minWidth: 0, maxWidth: '42rem', fontFamily: 'var(--dw-font-prose)' }}
+      style={{ width: '100%', minWidth: 0, maxWidth: '42rem', fontFamily: 'var(--dz-font-prose)' }}
     >
       <References sources={sources} headingLevel={3}>
         <p>

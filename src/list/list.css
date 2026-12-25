@@ -1,38 +1,38 @@
-@layer dotwork {
-  .dw-list {
+@layer dotzy {
+  .dz-list {
     width: 100%;
     min-width: 0;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .dw-list[data-dividers] > * + * {
-    border-top: 1px solid var(--dw-line);
+  .dz-list[data-dividers] > * + * {
+    border-top: 1px solid var(--dz-line);
   }
-  .dw-list-row {
+  .dz-list-row {
     position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
     padding: 8px 4px;
   }
-  .dw-list-row:has(.dw-list-press:hover) {
-    background: var(--dw-raised);
+  .dz-list-row:has(.dz-list-press:hover) {
+    background: var(--dz-raised);
   }
-  .dw-list-leading {
+  .dz-list-leading {
     flex: none;
   }
-  .dw-list-text {
+  .dz-list-text {
     flex: 1;
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .dw-list-title {
+  .dz-list-title {
     display: block;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-list-press {
+  .dz-list-press {
     min-height: 24px;
     padding: 0;
     border: 0;
@@ -40,39 +40,39 @@
     color: inherit;
     font: inherit;
     font-variation-settings: inherit;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     text-align: start;
     text-decoration: none;
     cursor: pointer;
   }
   /* The whole row is the target of its title. */
-  .dw-list-press::after {
+  .dz-list-press::after {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
   }
-  .dw-list-press:focus-visible {
+  .dz-list-press:focus-visible {
     outline: none;
   }
-  .dw-list-press:focus-visible::after {
-    outline: 2px solid var(--dw-accent);
+  .dz-list-press:focus-visible::after {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-list-description,
-  .dw-list-empty {
-    color: var(--dw-quiet);
+  .dz-list-description,
+  .dz-list-empty {
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-list-empty {
+  .dz-list-empty {
     padding: 16px 4px;
   }
-  .dw-list-trailing {
+  .dz-list-trailing {
     position: relative;
     flex: none;
     max-width: 45%;
   }
-  .dw-list-trailing > .dw-button {
+  .dz-list-trailing > .dz-button {
     margin-bottom: 0;
   }
 }

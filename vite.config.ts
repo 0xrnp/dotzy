@@ -90,7 +90,7 @@ export function raised(css: string, by: number) {
  */
 function stylesForEach(): Plugin {
   return {
-    name: 'dotwork-styles-for-each',
+    name: 'dotzy-styles-for-each',
     generateBundle() {
       const sheetsOf = (id: string, seen = new Set<string>()): string[] => {
         if (seen.has(id)) return []
@@ -150,7 +150,7 @@ export default defineConfig({
     projects: [
       {
         extends: true,
-        test: { name: 'dotwork', exclude: [...configDefaults.exclude, 'www/**'] },
+        test: { name: 'dotzy', exclude: [...configDefaults.exclude, 'www/**'] },
       },
       'www/vite.config.mjs',
     ],

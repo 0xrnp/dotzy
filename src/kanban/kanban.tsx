@@ -274,44 +274,44 @@ export function Kanban<Item>({
   ]
 
   return (
-    <div {...rest} className={className ? `dw-kanban ${className}` : 'dw-kanban'}>
+    <div {...rest} className={className ? `dz-kanban ${className}` : 'dz-kanban'}>
       <ScrollArea label={label}>
-        <div ref={sorting.root} className="dw-kanban-board" data-sort-root data-sorting={held?.by}>
-          <div ref={sorting.slot} className="dw-sort-slot" aria-hidden="true" />
+        <div ref={sorting.root} className="dz-kanban-board" data-sort-root data-sorting={held?.by}>
+          <div ref={sorting.slot} className="dz-sort-slot" aria-hidden="true" />
           {board.map(({ key, title, limit, color, cards }, i) => {
             const over = limit !== undefined && cards.length > limit
             const target = held?.to.list === key
             return (
               <div
                 key={key}
-                className="dw-kanban-column"
+                className="dz-kanban-column"
                 data-target={target || undefined}
                 data-closed={(held && key !== home && isFull(key)) || undefined}
               >
-                <div className="dw-kanban-head">
-                  <Heading id={`${id}-${i}`} className="dw-kanban-title">
+                <div className="dz-kanban-head">
+                  <Heading id={`${id}-${i}`} className="dz-kanban-title">
                     {title}
                   </Heading>
-                  <span className="dw-kanban-count" data-over={over || undefined}>
+                  <span className="dz-kanban-count" data-over={over || undefined}>
                     {words.count(cards.length, limit)}
                   </span>
                   <Wire
-                    className="dw-kanban-wire"
+                    className="dz-kanban-wire"
                     signal={over ? 'strained' : target ? 'lit' : 'idle'}
                     value={limit && !target ? cards.length / limit : undefined}
                     color={color}
                     options={HEAD}
                   />
                 </div>
-                <ul className="dw-kanban-list" aria-labelledby={`${id}-${i}`} data-sort-list={key}>
-                  {cards.length === 0 ? <li className="dw-kanban-empty">{emptyText}</li> : null}
+                <ul className="dz-kanban-list" aria-labelledby={`${id}-${i}`} data-sort-list={key}>
+                  {cards.length === 0 ? <li className="dz-kanban-empty">{emptyText}</li> : null}
                   {cards.map(({ item, name }) => {
                     const own = held?.key === name
                     const state = states.get(name)
                     return (
                       <li
                         key={name}
-                        className="dw-kanban-card"
+                        className="dz-kanban-card"
                         data-sort-row={name}
                         data-held={own ? held?.by : undefined}
                         data-state={state}
@@ -327,10 +327,10 @@ export function Kanban<Item>({
                           locked={state === 'busy'}
                           steps={steps}
                         />
-                        <div className="dw-kanban-content">{renderItem(item)}</div>
+                        <div className="dz-kanban-content">{renderItem(item)}</div>
                         {own || state ? (
                           <Wire
-                            className="dw-kanban-card-wire"
+                            className="dz-kanban-card-wire"
                             signal={own ? 'lit' : state}
                             color={own ? undefined : color}
                             options={CARD}
@@ -348,7 +348,7 @@ export function Kanban<Item>({
       <span id={`${id}-help`} hidden>
         {words.help}
       </span>
-      <span className="dw-hidden" aria-live="assertive">
+      <span className="dz-hidden" aria-live="assertive">
         {sorting.news}
       </span>
     </div>

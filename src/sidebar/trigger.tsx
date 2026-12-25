@@ -28,7 +28,7 @@ export function SidebarTrigger({
       aria-label={label ?? (children ? undefined : 'Open menu')}
       {...rest}
       handle={handle.dialog}
-      className={className ? `dw-sidebar-button ${className}` : 'dw-sidebar-button'}
+      className={className ? `dz-sidebar-button ${className}` : 'dz-sidebar-button'}
     >
       {children ?? <Icon name="menu" />}
     </Base.Trigger>

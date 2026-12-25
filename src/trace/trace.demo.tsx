@@ -104,7 +104,7 @@ function TraceDemo() {
         spans={spans}
         onSelect={(_, chosen) => setSpan(chosen)}
       />
-      <p role="status" style={{ margin: 0, minHeight: '1.5em', color: 'var(--dw-quiet)' }}>
+      <p role="status" style={{ margin: 0, minHeight: '1.5em', color: 'var(--dz-quiet)' }}>
         {span
           ? `${span.label} in ${span.service} began ${Math.round(span.start)} ms after the start.`
           : 'Press a span to read about it.'}

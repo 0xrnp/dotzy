@@ -1,64 +1,64 @@
-@layer dotwork {
+@layer dotzy {
   /* The month of `DatePicker`, a little larger, with a wire from the first day to the last. */
-  .dw-days {
-    --dw-date-cell: 40px;
+  .dz-days {
+    --dz-date-cell: 40px;
     width: max-content;
     max-width: 100%;
   }
   /* As high as a month, so nothing moves when it comes. */
-  .dw-days-wait {
-    width: calc(var(--dw-date-cell) * 7);
-    height: calc(var(--dw-date-cell) * 7 + 28px);
+  .dz-days-wait {
+    width: calc(var(--dz-date-cell) * 7);
+    height: calc(var(--dz-date-cell) * 7 + 28px);
   }
-  .dw-days-months {
+  .dz-days-months {
     display: flex;
     flex-wrap: wrap;
     gap: 16px 28px;
   }
-  .dw-days-month {
-    width: calc(var(--dw-date-cell) * 7);
-    grid-template-columns: var(--dw-date-cell) 1fr var(--dw-date-cell);
+  .dz-days-month {
+    width: calc(var(--dz-date-cell) * 7);
+    grid-template-columns: var(--dz-date-cell) 1fr var(--dz-date-cell);
   }
-  .dw-days-caption {
+  .dz-days-caption {
     display: grid;
     grid-area: 1 / 2;
     place-content: center;
-    min-height: var(--dw-date-cell);
+    min-height: var(--dz-date-cell);
   }
-  .dw-days-turn {
+  .dz-days-turn {
     grid-row: 1;
   }
-  .dw-days-caption ~ .dw-days-turn {
+  .dz-days-caption ~ .dz-days-turn {
     grid-column: 3;
   }
-  .dw-days-turn:hover:not([aria-disabled]) {
-    color: var(--dw-quiet);
+  .dz-days-turn:hover:not([aria-disabled]) {
+    color: var(--dz-quiet);
   }
 
-  .dw-days-day {
+  .dz-days-day {
     position: relative;
   }
-  .dw-days-day .dw-date-button {
+  .dz-days-day .dz-date-button {
     position: relative;
   }
-  .dw-days-between::after {
+  .dz-days-between::after {
     position: absolute;
     inset: auto 0 0;
     height: 8px;
-    background: var(--dw-accent);
-    mask: var(--dw-fill);
-    animation: dw-days-run var(--dw-move-snap);
-    transition: background-color var(--dw-move-settle);
+    background: var(--dz-accent);
+    mask: var(--dz-fill);
+    animation: dz-days-run var(--dz-move-snap);
+    transition: background-color var(--dz-move-settle);
     content: "";
     pointer-events: none;
   }
-  .dw-days-between .dw-date-button {
+  .dz-days-between .dz-date-button {
     border-color: transparent;
   }
-  .dw-days-between.dw-date-disabled::after {
-    background: var(--dw-faint);
+  .dz-days-between.dz-date-disabled::after {
+    background: var(--dz-faint);
   }
-  @keyframes dw-days-run {
+  @keyframes dz-days-run {
     from {
       clip-path: inset(0 50%);
     }
@@ -67,39 +67,39 @@
     }
   }
   /* Not chosen yet: the wire is not lit, and the day pointed at is an outline. */
-  .dw-days[data-pending] .dw-days-between::after {
-    background: var(--dw-faint);
+  .dz-days[data-pending] .dz-days-between::after {
+    background: var(--dz-faint);
   }
-  .dw-days-pointed .dw-date-button {
-    border-color: var(--dw-accent);
+  .dz-days-pointed .dz-date-button {
+    border-color: var(--dz-accent);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
   }
 
-  .dw-days-marks {
+  .dz-days-marks {
     position: absolute;
     inset: auto 0 6px;
     display: flex;
     gap: 3px;
     justify-content: center;
   }
-  .dw-days-mark {
+  .dz-days-mark {
     flex: none;
     width: 4px;
     height: 4px;
     border-radius: 50%;
     background: currentColor;
   }
-  .dw-date-selected .dw-days-mark {
-    background: var(--dw-ground);
+  .dz-date-selected .dz-days-mark {
+    background: var(--dz-ground);
   }
   @media (forced-colors: active) {
-    .dw-date-selected .dw-date-button {
+    .dz-date-selected .dz-date-button {
       forced-color-adjust: none;
       background: Highlight;
       color: HighlightText;
     }
-    .dw-days-between::after {
+    .dz-days-between::after {
       forced-color-adjust: none;
       background: Highlight;
     }

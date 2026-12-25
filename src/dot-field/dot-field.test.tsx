@@ -78,7 +78,7 @@ describe('DotField', () => {
     expect(press).toHaveBeenCalledTimes(1)
     expect(down).toHaveBeenCalledTimes(1)
     expect(ring).toHaveBeenCalledTimes(1)
-    expect(screen.getByTestId('field').className).toBe('dw-dot-field mine')
+    expect(screen.getByTestId('field').className).toBe('dz-dot-field mine')
   })
 
   it('follows a pointer, but not a finger that scrolls', () => {
@@ -95,7 +95,7 @@ describe('DotField', () => {
 
   it('shows its children without scripts, and hides the dots from assistive technology', () => {
     expect(renderToString(<DotField>words</DotField>)).toBe(
-      '<div class="dw-dot-field"><span class="dw-dot-field-dots" aria-hidden="true"><canvas></canvas></span>words</div>',
+      '<div class="dz-dot-field"><span class="dz-dot-field-dots" aria-hidden="true"><canvas></canvas></span>words</div>',
     )
   })
 })
@@ -116,7 +116,7 @@ describe('the drawing', () => {
     const dots = fakeCanvases()
     /** The rows in which dots step back. */
     const behindWords = () => {
-      const ink = dots(document.querySelector('.dw-dot-field-dots canvas'), 20).map((d) => d.ink)
+      const ink = dots(document.querySelector('.dz-dot-field-dots canvas'), 20).map((d) => d.ink)
       const most = Math.max(...ink)
       return Array.from({ length: 10 }, (_, row) => row).filter(
         (row) => (ink[row * 20 + 8] ?? 0) < most / 2,

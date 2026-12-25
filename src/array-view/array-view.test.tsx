@@ -61,7 +61,7 @@ describe('ArrayView', () => {
 
   it('keeps the element of an item that moves', () => {
     const cell = (text: string) =>
-      [...document.querySelectorAll('.dw-array-cell')].find((one) => one.textContent === text)
+      [...document.querySelectorAll('.dz-array-cell')].find((one) => one.textContent === text)
     const frames = [
       { caption: '', values: [3, 1] },
       { caption: '', values: [1, 3] },
@@ -81,7 +81,7 @@ describe('ArrayView', () => {
       />,
     )
     expect(read()).toContain('1: 5, mid, looked at')
-    expect(document.querySelector('.dw-picture-legend')?.textContent).toBe('looked at')
+    expect(document.querySelector('.dz-picture-legend')?.textContent).toBe('looked at')
   })
 })
 

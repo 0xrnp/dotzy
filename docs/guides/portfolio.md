@@ -15,7 +15,7 @@ import {
   type ActivityDay,
   Activity,
   Button,
-  Dotwork,
+  Dotzy,
   Experience,
   Hero,
   type Project,
@@ -25,7 +25,7 @@ import {
   Status,
   ThemePicker,
   useSavedTheme,
-} from 'dotwork'
+} from 'dotzy'
 
 const links = [
   { label: 'work', href: '#work' },
@@ -51,7 +51,7 @@ const days: ActivityDay[] = [
 export function Portfolio() {
   const saved = useSavedTheme()
   return (
-    <Dotwork {...saved.provider}>
+    <Dotzy {...saved.provider}>
       <div style={{ maxWidth: 840, margin: '0 auto', padding: '0 16px' }}>
         <SiteHeader name="Asha Rao" links={links} theme={<ThemePicker {...saved.picker} />} />
         <main id="content">
@@ -85,7 +85,7 @@ export function Portfolio() {
           Asha Rao
         </SiteFooter>
       </div>
-    </Dotwork>
+    </Dotzy>
   )
 }
 ```

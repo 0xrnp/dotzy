@@ -2,7 +2,7 @@ import { type CSSProperties, useEffect, useLayoutEffect, useRef } from 'react'
 import { useWidth } from '../chart/use-plot'
 import { cssColor } from '../engine/palette'
 import type { Tone } from '../engine/wire'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import { compose, Display, fitSize, plan, widthOf } from './display'
 import './dot-display.css'
@@ -24,7 +24,7 @@ export function Panel({ text, size, color, columns, shrinks = false }: PanelProp
   const [box, width] = useWidth<HTMLSpanElement>()
   const canvas = useRef<HTMLCanvasElement>(null)
   const display = useRef<Display | null>(null)
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
 
   const mayRun = motion === 'lively' || shrinks
   const wanted = columns ?? widthOf(text)
@@ -65,12 +65,12 @@ export function Panel({ text, size, color, columns, shrinks = false }: PanelProp
   return (
     <span
       aria-hidden="true"
-      className="dw-dot-display-panel"
-      style={{ '--dw-dot-width': `${wanted * size}px` } as CSSProperties}
+      className="dz-dot-display-panel"
+      style={{ '--dz-dot-width': `${wanted * size}px` } as CSSProperties}
     >
       <span
         ref={box}
-        className="dw-dot-display-box"
+        className="dz-dot-display-box"
         style={{ height: now.rows * gap }}
         onPointerEnter={() => display.current?.hold(true)}
         onPointerLeave={() => display.current?.hold(false)}

@@ -1,5 +1,5 @@
-@layer dotwork {
-  .dw-toasts {
+@layer dotzy {
+  .dz-toasts {
     position: fixed;
     right: 12px;
     bottom: 2px;
@@ -11,94 +11,94 @@
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  .dw-toasts:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-toasts:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
   /* A one row grid, so a toast can grow from nothing and fold away without a fixed height. */
-  .dw-toast {
+  .dz-toast {
     flex: none;
     display: grid;
     grid-template-rows: 1fr;
     outline: none;
     transition:
-      grid-template-rows var(--dw-move-reflow),
-      opacity var(--dw-move-settle),
-      translate var(--dw-move-reflow);
-    border: 1px solid var(--dw-edge);
+      grid-template-rows var(--dz-move-reflow),
+      opacity var(--dz-move-settle),
+      translate var(--dz-move-reflow);
+    border: 1px solid var(--dz-edge);
   }
-  .dw-toast[data-starting-style],
-  .dw-toast[data-ending-style] {
+  .dz-toast[data-starting-style],
+  .dz-toast[data-ending-style] {
     grid-template-rows: 0fr;
     opacity: 0;
     translate: 0 12px;
   }
-  .dw-toast[data-limited] {
+  .dz-toast[data-limited] {
     display: none;
   }
-  .dw-toast-clip {
+  .dz-toast-clip {
     min-height: 0;
     overflow: hidden;
   }
-  .dw-toast-card {
+  .dz-toast-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
     margin: 0 0 10px;
     padding: 12px 16px 6px;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
-    color: var(--dw-ink);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    color: var(--dz-ink);
     overflow-wrap: anywhere;
   }
-  .dw-toast:focus-visible .dw-toast-card {
-    outline: 2px solid var(--dw-accent);
+  .dz-toast:focus-visible .dz-toast-card {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -3px;
   }
-  .dw-toast-title {
+  .dz-toast-title {
     margin: 0;
     font-size: 1em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     line-height: 1.4;
   }
-  .dw-toast[data-signal="failed"] .dw-toast-title,
-  .dw-toast[data-signal="down"] .dw-toast-title {
-    color: var(--dw-hot);
+  .dz-toast[data-signal="failed"] .dz-toast-title,
+  .dz-toast[data-signal="down"] .dz-toast-title {
+    color: var(--dz-hot);
   }
-  .dw-toast-description {
+  .dz-toast-description {
     margin: 4px 0 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     line-height: 1.45;
   }
-  .dw-toast-actions {
+  .dz-toast-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 16px;
   }
-  .dw-toast-button {
+  .dz-toast-button {
     min-width: 24px;
     min-height: 28px;
     padding: 0 2px;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font: inherit;
     cursor: pointer;
   }
-  .dw-toast-action {
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+  .dz-toast-action {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .dw-toast-button:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-toast-button:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 1px;
   }
-  .dw-toast-wire {
+  .dz-toast-wire {
     height: 14px;
   }
 }

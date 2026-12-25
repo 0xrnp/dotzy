@@ -84,7 +84,7 @@ function Piece({ text, style }: AnsiPiece) {
 function Line({ pieces }: { pieces: readonly AnsiPiece[] }) {
   let at = 0
   return (
-    <span className="dw-terminal-line">
+    <span className="dz-terminal-line">
       {pieces.map((piece) => {
         const key = at
         at += piece.text.length
@@ -106,7 +106,7 @@ const BLOCK = 50
 
 const Block = memo(function Block({ lines }: { lines: readonly Parsed[] }) {
   return (
-    <span className="dw-terminal-block">
+    <span className="dz-terminal-block">
       {lines.map(({ number, pieces }) => (
         <Line key={number} pieces={pieces} />
       ))}
@@ -166,9 +166,9 @@ export function Terminal({
   const earlier = Math.max(0, source.length - limit)
 
   return (
-    <div {...rest} className={className ? `dw-terminal ${className}` : 'dw-terminal'}>
-      <div className="dw-terminal-head">
-        <span className="dw-terminal-label">{label}</span>
+    <div {...rest} className={className ? `dz-terminal ${className}` : 'dz-terminal'}>
+      <div className="dz-terminal-head">
+        <span className="dz-terminal-label">{label}</span>
         <span role="status">
           {state ? <Status signal={SIGNALS[state]}>{words[state]}</Status> : null}
         </span>
@@ -183,10 +183,10 @@ export function Terminal({
           {words.copy}
         </Button>
       </div>
-      <ScrollArea label={label} className="dw-terminal-scroll">
-        <pre ref={content} className="dw-terminal-lines">
+      <ScrollArea label={label} className="dz-terminal-scroll">
+        <pre ref={content} className="dz-terminal-lines">
           {earlier > 0 ? (
-            <span className="dw-terminal-earlier">{words.earlier(earlier)}</span>
+            <span className="dz-terminal-earlier">{words.earlier(earlier)}</span>
           ) : null}
           {[...blocks].map(([key, lines]) => (
             <Block key={key} lines={lines} />

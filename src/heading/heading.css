@@ -1,67 +1,67 @@
-@layer dotwork {
-  .dw-heading {
+@layer dotzy {
+  .dz-heading {
     /* Room for the sign after the last word, however long the line is. */
     padding-inline-end: 1.75rem;
     scroll-margin-top: 1.5rem;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     line-height: 1.25;
     text-wrap: balance;
     overflow-wrap: break-word;
   }
   /* It takes no room in the line, so it never goes to a new one by itself. */
-  .dw-heading-link {
+  .dz-heading-link {
     position: relative;
     display: inline-block;
     width: 1.5rem;
     height: 1.5rem;
     margin-inline: 0.25rem -1.75rem;
     vertical-align: -0.2em;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     opacity: 0;
     transition:
-      opacity var(--dw-move-snap),
-      color var(--dw-move-snap);
+      opacity var(--dz-move-snap),
+      color var(--dz-move-snap);
   }
-  .dw-heading-link:is(:focus-visible, [data-copied]) {
+  .dz-heading-link:is(:focus-visible, [data-copied]) {
     opacity: 1;
   }
-  .dw-heading-link:is(:hover, [data-copied]) {
-    color: var(--dw-ink);
+  .dz-heading-link:is(:hover, [data-copied]) {
+    color: var(--dz-ink);
   }
-  .dw-heading-link:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-heading-link:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
   /* A larger target than the sign. */
-  .dw-heading-link::after {
+  .dz-heading-link::after {
     content: "";
     position: absolute;
     inset: -8px;
   }
-  .dw-heading-link > .dw-icon {
+  .dz-heading-link > .dz-icon {
     display: block;
   }
-  .dw-heading-link[data-copied] > .dw-icon {
-    animation: dw-heading-copied var(--dw-move-pop);
+  .dz-heading-link[data-copied] > .dz-icon {
+    animation: dz-heading-copied var(--dz-move-pop);
   }
-  .dw-heading:hover > .dw-heading-link {
+  .dz-heading:hover > .dz-heading-link {
     opacity: 1;
   }
   /* A finger cannot hover, so the sign is always there. */
   @media (hover: none) {
-    .dw-heading-link {
+    .dz-heading-link {
       opacity: 1;
     }
   }
   @media print {
-    .dw-heading {
+    .dz-heading {
       padding-inline-end: 0;
     }
-    .dw-heading-link {
+    .dz-heading-link {
       display: none;
     }
   }
-  @keyframes dw-heading-copied {
+  @keyframes dz-heading-copied {
     from {
       scale: 0.4;
     }

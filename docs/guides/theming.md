@@ -1,7 +1,7 @@
 ---
 
 title: Theming
-description: Schemes, light and dark, your own colours and fonts, and the --dw-* variables.
+description: Schemes, light and dark, your own colours and fonts, and the --dz-* variables.
 order: 2
 ---
 
@@ -15,13 +15,13 @@ Every scheme has both sides. The schemes are `ink`, `petrol`, `iris`,
 `everforest` and `kanagawa`, also listed in `themeNames`.
 
 ```tsx
-import { Button, Dotwork } from 'dotwork'
+import { Button, Dotzy } from 'dotzy'
 
 export function App() {
   return (
-    <Dotwork theme="gruvbox" mode="dark">
+    <Dotzy theme="gruvbox" mode="dark">
       <Button>publish</Button>
-    </Dotwork>
+    </Dotzy>
   )
 }
 ```
@@ -31,14 +31,14 @@ export function App() {
 `useSavedTheme` keeps the choice and `ThemePicker` changes it.
 
 ```tsx
-import { Dotwork, ThemePicker, useSavedTheme } from 'dotwork'
+import { Dotzy, ThemePicker, useSavedTheme } from 'dotzy'
 
 export function App() {
   const saved = useSavedTheme({ defaults: { theme: 'iris', mode: 'system' } })
   return (
-    <Dotwork {...saved.provider}>
+    <Dotzy {...saved.provider}>
       <ThemePicker {...saved.picker} />
-    </Dotwork>
+    </Dotzy>
   )
 }
 ```
@@ -53,19 +53,19 @@ inside the provider. See [Getting started](getting-started.md).
 colour is the same in light and dark, and check that text stays readable on each.
 
 ```tsx
-import { Button, Dotwork, Progress } from 'dotwork'
+import { Button, Dotzy, Progress } from 'dotzy'
 
 const colors = {
   accent: 'light-dark(#7a3e00, #ffb86b)',
-  done: 'var(--dw-good)',
+  done: 'var(--dz-good)',
 }
 
 export function App() {
   return (
-    <Dotwork theme="ink" colors={colors}>
+    <Dotzy theme="ink" colors={colors}>
       <Button>continue</Button>
       <Progress label="upload" value={100} signal="done" />
-    </Dotwork>
+    </Dotzy>
   )
 }
 ```
@@ -90,46 +90,46 @@ light and a dark side: one that you leave out does not follow the mode. To chang
 only a few colours, use `colors` on a built-in scheme instead.
 
 ```css
-[data-dw-theme="paper"] {
-  --dw-ground: light-dark(#fdfaf3, #191714);
-  --dw-raised: light-dark(#ffffff, #23201c);
-  --dw-line: light-dark(#e4ddcf, #35302a);
-  --dw-ink: light-dark(#1d1a16, #f2ede4);
-  --dw-quiet: light-dark(#5c554b, #ada598);
-  --dw-faint: light-dark(#857d70, #7d756a);
-  --dw-accent: light-dark(#8a4b08, #f0b05a);
-  --dw-hot: light-dark(#c0261c, #ff6b5e);
-  --dw-strain: light-dark(#94440a, #ffb59e);
-  --dw-good: light-dark(#2c7040, #a9d8b0);
-  --dw-keyword: light-dark(#8a4b08, #f0b05a);
-  --dw-string: light-dark(#5f4b10, #d9c9a8);
-  --dw-function: light-dark(#1d1a16, #f2ede4);
-  --dw-number: light-dark(#94440a, #ffb59e);
-  --dw-type: light-dark(#4b3f8f, #c9c2f0);
-  --dw-comment: light-dark(#5c554b, #ada598);
+[data-dz-theme="paper"] {
+  --dz-ground: light-dark(#fdfaf3, #191714);
+  --dz-raised: light-dark(#ffffff, #23201c);
+  --dz-line: light-dark(#e4ddcf, #35302a);
+  --dz-ink: light-dark(#1d1a16, #f2ede4);
+  --dz-quiet: light-dark(#5c554b, #ada598);
+  --dz-faint: light-dark(#857d70, #7d756a);
+  --dz-accent: light-dark(#8a4b08, #f0b05a);
+  --dz-hot: light-dark(#c0261c, #ff6b5e);
+  --dz-strain: light-dark(#94440a, #ffb59e);
+  --dz-good: light-dark(#2c7040, #a9d8b0);
+  --dz-keyword: light-dark(#8a4b08, #f0b05a);
+  --dz-string: light-dark(#5f4b10, #d9c9a8);
+  --dz-function: light-dark(#1d1a16, #f2ede4);
+  --dz-number: light-dark(#94440a, #ffb59e);
+  --dz-type: light-dark(#4b3f8f, #c9c2f0);
+  --dz-comment: light-dark(#5c554b, #ada598);
 }
 ```
 
 ## Variables
 
-The `--dw-*` variables are the theme. Use them in your own styles instead of raw
+The `--dz-*` variables are the theme. Use them in your own styles instead of raw
 colours. Set the ones for type and shape on `:root` or on one part of a page. A
 colour set on `:root` does not reach inside the provider, which sets its own: use
 `colors` or a theme of your own.
 
-- Colours: `--dw-ground`, `--dw-ink`, `--dw-accent` and the rest of the table above.
-- Type: `--dw-font`, `--dw-font-prose`, `--dw-font-code`, `--dw-font-size`,
-  `--dw-weight-strong`. Recursive's axes are set by `--dw-font-settings` and
-  `--dw-font-prose-settings`.
-- Shape: `--dw-radius` (0), `--dw-control` (height of controls, 46px), `--dw-pad`.
+- Colours: `--dz-ground`, `--dz-ink`, `--dz-accent` and the rest of the table above.
+- Type: `--dz-font`, `--dz-font-prose`, `--dz-font-code`, `--dz-font-size`,
+  `--dz-weight-strong`. Recursive's axes are set by `--dz-font-settings` and
+  `--dz-font-prose-settings`.
+- Shape: `--dz-radius` (0), `--dz-control` (height of controls, 46px), `--dz-pad`.
 
 ```css
 :root {
-  --dw-font: "JetBrains Mono", ui-monospace, monospace;
-  --dw-font-prose: "Source Serif 4", Georgia, serif;
-  --dw-control: 40px;
+  --dz-font: "JetBrains Mono", ui-monospace, monospace;
+  --dz-font-prose: "Source Serif 4", Georgia, serif;
+  --dz-control: 40px;
 }
 ```
 
-The library's styles are in a CSS layer called `dotwork`, so your own classes
+The library's styles are in a CSS layer called `dotzy`, so your own classes
 always win. Each component takes `className`.

@@ -20,7 +20,7 @@ export function Skeleton({ lines = 1, width, height, className, style, ...rest }
   useLayoutEffect(() => {
     const element = box.current
     if (!element) return
-    element.style.setProperty('--dw-skeleton-x', `${-element.getBoundingClientRect().left}px`)
+    element.style.setProperty('--dz-skeleton-x', `${-element.getBoundingClientRect().left}px`)
     for (const wave of element.getAnimations?.({ subtree: true }) ?? []) wave.startTime = 0
   }, [])
   return (
@@ -28,11 +28,11 @@ export function Skeleton({ lines = 1, width, height, className, style, ...rest }
       {...rest}
       ref={box}
       aria-hidden="true"
-      className={className ? `dw-skeleton ${className}` : 'dw-skeleton'}
+      className={className ? `dz-skeleton ${className}` : 'dz-skeleton'}
       style={{ width, ...style }}
     >
       {Array.from({ length: lines }, (_, i) => `line ${i}`).map((key) => (
-        <span key={key} className="dw-skeleton-bar" style={{ height }} />
+        <span key={key} className="dz-skeleton-bar" style={{ height }} />
       ))}
     </div>
   )

@@ -1,5 +1,5 @@
 {
-  "name": "dotwork",
+  "name": "dotzy",
   "version": "0.1.0",
   "private": true,
   "description": "React components drawn with dots. Every state is a wire you can read.",
@@ -20,11 +20,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/0xrnp/dotwork.git"
+    "url": "git+https://github.com/0xrnp/dotzy.git"
   },
   "homepage": "https://dots.0xrnp.in",
   "bugs": {
-    "url": "https://github.com/0xrnp/dotwork/issues"
+    "url": "https://github.com/0xrnp/dotzy/issues"
   },
   "type": "module",
   "sideEffects": [

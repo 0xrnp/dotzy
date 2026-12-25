@@ -1,9 +1,9 @@
-@layer dotwork {
-  .dw-burst {
+@layer dotzy {
+  .dz-burst {
     display: inline-block;
     max-width: 100%;
   }
-  .dw-burst-dots {
+  .dz-burst-dots {
     position: fixed;
     top: 0;
     left: 0;
@@ -14,20 +14,20 @@
     overflow: visible;
     pointer-events: none;
   }
-  .dw-burst-dots > circle {
+  .dz-burst-dots > circle {
     animation:
-      dw-burst-fly var(--dw-move-burst) both,
-      dw-burst-fade var(--dw-move-burst) both;
+      dz-burst-fly var(--dz-move-burst) both,
+      dz-burst-fade var(--dz-move-burst) both;
   }
-  @keyframes dw-burst-fly {
+  @keyframes dz-burst-fly {
     from {
-      translate: var(--dw-from);
+      translate: var(--dz-from);
     }
     to {
-      translate: var(--dw-to);
+      translate: var(--dz-to);
     }
   }
-  @keyframes dw-burst-fade {
+  @keyframes dz-burst-fade {
     0% {
       scale: 0.5;
       opacity: 1;

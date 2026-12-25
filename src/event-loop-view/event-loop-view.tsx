@@ -133,7 +133,7 @@ export function EventLoopView({
   const head = (area: Area | 'output', more = 0): DiagramNode => ({
     id: headKey(area),
     content: (
-      <span className="dw-loop-head">
+      <span className="dz-loop-head">
         {say[area]}
         {more > 0 ? `, ${say.more(more)}` : null}
       </span>
@@ -146,10 +146,10 @@ export function EventLoopView({
         id: area,
         content: (
           <span
-            className="dw-loop-area"
+            className="dz-loop-area"
             data-area={area}
             style={
-              area === 'stack' ? ({ '--dw-loop-places': most(area) } as CSSProperties) : undefined
+              area === 'stack' ? ({ '--dz-loop-places': most(area) } as CSSProperties) : undefined
             }
           />
         ),
@@ -161,7 +161,7 @@ export function EventLoopView({
           {
             id: OUTPUT,
             content: (
-              <span className="dw-loop-output" data-room={longest}>
+              <span className="dz-loop-output" data-room={longest}>
                 <span>{output.join(BETWEEN)}</span>
               </span>
             ),
@@ -173,7 +173,7 @@ export function EventLoopView({
       content: (
         <span
           ref={travel.ref(name)}
-          className="dw-loop-item dw-picture-box"
+          className="dz-loop-item dz-picture-box"
           data-mark={marks.get(name)}
           data-running={(spots.get(name) === 'stack' && name === String(running)) || undefined}
         >
@@ -211,13 +211,13 @@ export function EventLoopView({
   return (
     <Shell
       {...rest}
-      className={className ? `dw-loop ${className}` : 'dw-loop'}
+      className={className ? `dz-loop ${className}` : 'dz-loop'}
       style={
         {
           ...style,
-          '--dw-loop-letters': Math.min(LONGEST, letters),
-          '--dw-loop-places': places,
-          '--dw-loop-head': Math.max(...AREAS.map((area) => say[area].length)),
+          '--dz-loop-letters': Math.min(LONGEST, letters),
+          '--dz-loop-places': places,
+          '--dz-loop-head': Math.max(...AREAS.map((area) => say[area].length)),
         } as CSSProperties
       }
       caption={played ? undefined : frame.caption}

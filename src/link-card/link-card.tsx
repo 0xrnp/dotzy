@@ -83,18 +83,18 @@ export function LinkCard({
       onPointerLeave={() => setNear(false)}
       {...rest}
       {...press}
-      className={className ? `dw-link-card ${className}` : 'dw-link-card'}
+      className={className ? `dz-link-card ${className}` : 'dz-link-card'}
     >
-      <div className="dw-link-card-text">
+      <div className="dz-link-card-text">
         {renderLink({
           href,
-          className: 'dw-link-card-title',
+          className: 'dz-link-card-title',
           onFocus: () => setNear(true),
           onBlur: () => setNear(false),
           children: title,
         })}
-        {description ? <div className="dw-link-card-description">{description}</div> : null}
-        <div className="dw-link-card-way">
+        {description ? <div className="dz-link-card-description">{description}</div> : null}
+        <div className="dz-link-card-way">
           {site ? <span>{site}</span> : null}
           <Wire signal={near ? 'lit' : 'idle'} options={WIRE} />
           <Icon name="arrow-right" />

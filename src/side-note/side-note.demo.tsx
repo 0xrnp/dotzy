@@ -17,7 +17,7 @@ const notes = [
 function SideNoteDemo() {
   return (
     <div
-      style={{ width: '100%', minWidth: 0, maxWidth: '42rem', fontFamily: 'var(--dw-font-prose)' }}
+      style={{ width: '100%', minWidth: 0, maxWidth: '42rem', fontFamily: 'var(--dz-font-prose)' }}
     >
       <Footnotes items={notes} headingLevel={3}>
         <p>

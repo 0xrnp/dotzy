@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Form } from '../form'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { descriptionOf } from '../test/description'
 import { DateRangeField, type DateRangeFieldProps } from '.'
 
@@ -11,9 +11,9 @@ const day = (date: number, month = 2) => new Date(2027, month, date)
 const trigger = () => screen.getByRole('button', { name: /^Visits/ })
 const button = (name: RegExp | string) => screen.getByRole<HTMLButtonElement>('button', { name })
 const View = (props: Partial<DateRangeFieldProps>) => (
-  <Dotwork locale="en-GB">
+  <Dotzy locale="en-GB">
     <DateRangeField {...props} label="Visits" />
-  </Dotwork>
+  </Dotzy>
 )
 const closed = () => waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 

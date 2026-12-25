@@ -1,19 +1,19 @@
-@layer dotwork {
-  .dw-scatter {
+@layer dotzy {
+  .dz-scatter {
     width: 100%;
     min-width: 0;
     margin: 0;
   }
-  .dw-scatter > figcaption {
-    color: var(--dw-quiet);
+  .dz-scatter > figcaption {
+    color: var(--dz-quiet);
   }
-  .dw-scatter-groups {
+  .dz-scatter-groups {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 24px;
     margin-top: 4px;
   }
-  .dw-scatter-groups > button {
+  .dz-scatter-groups > button {
     position: relative;
     display: flex;
     gap: 8px;
@@ -21,49 +21,49 @@
     min-height: 36px;
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     font-variation-settings: inherit;
     cursor: pointer;
-    transition: color var(--dw-move-settle);
+    transition: color var(--dz-move-settle);
   }
-  .dw-scatter-groups > button[data-back] {
-    color: var(--dw-quiet);
+  .dz-scatter-groups > button[data-back] {
+    color: var(--dz-quiet);
   }
-  .dw-scatter-groups > button[aria-pressed="true"] {
-    font-weight: var(--dw-weight-strong);
+  .dz-scatter-groups > button[aria-pressed="true"] {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-scatter-groups > button:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-scatter-groups > button:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 4px;
   }
-  .dw-scatter-groups small {
-    color: var(--dw-quiet);
+  .dz-scatter-groups small {
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
     font-weight: 400;
   }
-  .dw-scatter-groups .dw-wire {
+  .dz-scatter-groups .dz-wire {
     position: absolute;
     bottom: -4px;
     left: 0;
     width: 100%;
     height: 10px;
   }
-  .dw-scatter-mark {
+  .dz-scatter-mark {
     flex: none;
     display: block;
   }
 
-  .dw-scatter-axis {
+  .dz-scatter-axis {
     display: block;
     margin-top: 16px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.8125em;
   }
-  .dw-scatter-body {
+  .dz-scatter-body {
     direction: ltr;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -72,80 +72,80 @@
     font-size: 0.8125em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-scatter-y {
+  .dz-scatter-y {
     display: grid;
     justify-items: end;
     align-content: start;
     min-width: 10px;
     padding-right: 18px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
-  .dw-scatter-y > span {
+  .dz-scatter-y > span {
     position: relative;
     grid-area: 1 / 1;
     height: 0;
     line-height: 0;
     white-space: nowrap;
-    transition: top var(--dw-move-reflow);
+    transition: top var(--dz-move-reflow);
   }
-  .dw-scatter-plot {
+  .dz-scatter-plot {
     position: relative;
   }
-  .dw-scatter-canvas {
+  .dz-scatter-canvas {
     position: absolute;
     pointer-events: none;
   }
-  .dw-scatter-canvas > canvas {
+  .dz-scatter-canvas > canvas {
     display: block;
     width: 100%;
     height: 100%;
   }
-  .dw-scatter-rule {
+  .dz-scatter-rule {
     position: absolute;
     inset-inline: 0;
     height: 1px;
-    background: var(--dw-line);
-    transition: top var(--dw-move-reflow);
+    background: var(--dz-line);
+    transition: top var(--dz-move-reflow);
   }
-  .dw-scatter-rule[data-zero] {
-    background: var(--dw-faint);
+  .dz-scatter-rule[data-zero] {
+    background: var(--dz-faint);
   }
-  .dw-scatter-x {
+  .dz-scatter-x {
     position: relative;
     grid-column: 2;
     height: 1.6em;
     margin-top: 14px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
-  .dw-scatter-x > span {
+  .dz-scatter-x > span {
     position: absolute;
     white-space: nowrap;
     transform: translateX(-50%);
-    transition: left var(--dw-move-reflow);
+    transition: left var(--dz-move-reflow);
   }
-  .dw-scatter-foot {
+  .dz-scatter-foot {
     display: flex;
     flex-wrap: wrap;
     gap: 2px 24px;
     align-items: center;
     justify-content: space-between;
     margin-top: 4px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.8125em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-scatter-sizes {
+  .dz-scatter-sizes {
     display: flex;
     gap: 10px;
     align-items: center;
   }
 
-  .dw-scatter-inspect {
+  .dz-scatter-inspect {
     position: absolute;
     inset: 0;
     touch-action: pan-y;
   }
-  .dw-scatter-input {
+  .dz-scatter-input {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -155,43 +155,43 @@
     background: none;
     pointer-events: none;
   }
-  .dw-scatter-input:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-scatter-input:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 8px;
   }
-  .dw-scatter-input::-webkit-slider-thumb {
+  .dz-scatter-input::-webkit-slider-thumb {
     appearance: none;
     width: 0;
     height: 0;
   }
-  .dw-scatter-input::-moz-range-thumb {
+  .dz-scatter-input::-moz-range-thumb {
     width: 0;
     height: 0;
     border: 0;
   }
-  .dw-scatter-spot {
+  .dz-scatter-spot {
     position: absolute;
     box-sizing: border-box;
-    width: var(--dw-scatter-width);
-    height: var(--dw-scatter-width);
+    width: var(--dz-scatter-width);
+    height: var(--dz-scatter-width);
     translate: -50% -50%;
-    border: 2px solid var(--dw-ink);
-    border-radius: min(var(--dw-radius), 4px);
+    border: 2px solid var(--dz-ink);
+    border-radius: min(var(--dz-radius), 4px);
     pointer-events: none;
-    animation: dw-scatter-spot var(--dw-move-pop);
+    animation: dz-scatter-spot var(--dz-move-pop);
     transition:
-      left var(--dw-move-snap),
-      top var(--dw-move-snap),
-      width var(--dw-move-snap),
-      height var(--dw-move-snap);
+      left var(--dz-move-snap),
+      top var(--dz-move-snap),
+      width var(--dz-move-snap),
+      height var(--dz-move-snap);
   }
-  @keyframes dw-scatter-spot {
+  @keyframes dz-scatter-spot {
     from {
       scale: 2;
       opacity: 0;
     }
   }
-  .dw-scatter-readout {
+  .dz-scatter-readout {
     position: absolute;
     z-index: 1;
     display: grid;
@@ -200,58 +200,58 @@
     max-width: min(280px, 60%);
     margin: 18px;
     padding: 8px 12px;
-    border: 1px solid var(--dw-edge);
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
-    color: var(--dw-ink);
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    color: var(--dz-ink);
     font-size: 1.05em;
     line-height: 1.5;
     pointer-events: none;
   }
-  .dw-scatter-title {
+  .dz-scatter-title {
     display: flex;
     gap: 8px;
     align-items: center;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     overflow-wrap: anywhere;
   }
-  .dw-scatter-row {
+  .dz-scatter-row {
     display: flex;
     gap: 16px;
     justify-content: space-between;
   }
-  .dw-scatter-row > :first-child {
-    color: var(--dw-quiet);
+  .dz-scatter-row > :first-child {
+    color: var(--dz-quiet);
     overflow-wrap: anywhere;
   }
-  .dw-scatter-row > :last-child {
+  .dz-scatter-row > :last-child {
     flex: none;
   }
 
-  .dw-scatter-busy {
+  .dz-scatter-busy {
     position: absolute;
     bottom: -14px;
   }
-  .dw-scatter-empty {
+  .dz-scatter-empty {
     display: grid;
     align-content: center;
     justify-items: center;
     height: 100%;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 1.23em;
     text-align: center;
   }
-  .dw-scatter-empty > .dw-wire {
+  .dz-scatter-empty > .dz-wire {
     width: min(260px, 100%);
     height: 44px;
   }
   /* Up to a thousand cells, so they must not take part in the page's layout. */
-  .dw-scatter-data {
+  .dz-scatter-data {
     contain: strict;
   }
   @media (forced-colors: active) {
-    .dw-scatter-canvas,
-    .dw-scatter-mark {
+    .dz-scatter-canvas,
+    .dz-scatter-mark {
       forced-color-adjust: none;
     }
   }

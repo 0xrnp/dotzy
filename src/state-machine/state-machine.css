@@ -1,17 +1,17 @@
-@layer dotwork {
-  .dw-machine-state {
+@layer dotzy {
+  .dz-machine-state {
     padding: 4px 11px;
   }
-  .dw-machine-event {
+  .dz-machine-event {
     display: block;
     text-align: center;
-    transition: color var(--dw-move-settle);
+    transition: color var(--dz-move-settle);
   }
-  .dw-machine-event[data-taken] {
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+  .dz-machine-event[data-taken] {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-machine-buttons {
+  .dz-machine-buttons {
     gap: 8px 28px;
     display: flex;
     flex-wrap: wrap;

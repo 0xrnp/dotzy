@@ -32,7 +32,7 @@ const LOOKS: readonly (readonly number[])[] = [
 const FORWARD = 6
 const BETWEEN = 7
 const EVERY = 90
-/** The same time as `--dw-move-reflow`. */
+/** The same time as `--dz-move-reflow`. */
 const MOVE_SECONDS = 0.35
 const NOWHERE: Track = { points: [], length: 0 }
 
@@ -170,7 +170,7 @@ export class Ring {
         part.speed = 0
         continue
       }
-      // A spring that passes its place a little, as `--dw-move-spring` does.
+      // A spring that passes its place a little, as `--dz-move-spring` does.
       const steps = Math.ceil(dt / 0.008)
       for (let i = 0; i < steps; i++) {
         part.speed += ((target - part.out) * 520 - part.speed * 26) * (dt / steps)

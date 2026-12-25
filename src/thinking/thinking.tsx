@@ -105,7 +105,7 @@ export function Thinking({
   return (
     <Fold
       {...rest}
-      className={className ? `dw-thinking ${className}` : 'dw-thinking'}
+      className={className ? `dz-thinking ${className}` : 'dz-thinking'}
       data-state={state}
       open={open}
       onOpenChange={(next) => {
@@ -117,7 +117,7 @@ export function Thinking({
       title={
         <>
           {words[state]}
-          {busy || !time ? null : <span className="dw-hidden">, {time}</span>}
+          {busy || !time ? null : <span className="dz-hidden">, {time}</span>}
         </>
       }
       time={
@@ -130,7 +130,7 @@ export function Thinking({
         ) : null
       }
       after={
-        <span role="status" className="dw-hidden">
+        <span role="status" className="dz-hidden">
           {witnessed ? words[state] : null}
           {witnessed && !busy && time ? `, ${time}` : null}
         </span>
@@ -139,7 +139,7 @@ export function Thinking({
       {content === undefined ? null : (
         <Thought label={words[state]} busy={busy} open={open} jump={words.jump} isRead={isRead}>
           {children === undefined ? (
-            <div className="dw-thinking-plain">{readable(text ?? '')}</div>
+            <div className="dz-thinking-plain">{readable(text ?? '')}</div>
           ) : (
             children
           )}
@@ -192,9 +192,9 @@ function Thought({ label, busy, open, jump, isRead, children }: ThoughtProps) {
   }, [busy])
 
   return (
-    <div className="dw-thinking-box" aria-busy={busy || undefined}>
-      <ScrollArea label={label} className="dw-thinking-scroll">
-        <div ref={content} className="dw-thinking-text">
+    <div className="dz-thinking-box" aria-busy={busy || undefined}>
+      <ScrollArea label={label} className="dz-thinking-scroll">
+        <div ref={content} className="dz-thinking-text">
           {children}
         </div>
       </ScrollArea>

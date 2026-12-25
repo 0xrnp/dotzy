@@ -12,6 +12,6 @@ describe('Prose', () => {
     )
     expect(screen.getByRole('heading', { name: 'Title' })).toBeDefined()
     expect(screen.getByRole('link', { name: 'release notes' })).toBeDefined()
-    expect(screen.getByTestId('prose').className).toBe('dw-prose')
+    expect(screen.getByTestId('prose').className).toBe('dz-prose')
   })
 })

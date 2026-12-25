@@ -86,10 +86,10 @@ export function Pricing({
       : price
 
   return (
-    <div {...rest} className={className ? `dw-pricing ${className}` : 'dw-pricing'}>
+    <div {...rest} className={className ? `dz-pricing ${className}` : 'dz-pricing'}>
       {period && periods.length > 1 ? (
         <SegmentedControl
-          className="dw-pricing-periods"
+          className="dz-pricing-periods"
           label={periodLabel}
           options={periods.map(({ value, label }) => ({ value, label }))}
           value={period.value}
@@ -99,29 +99,29 @@ export function Pricing({
           }}
         />
       ) : null}
-      <ul className="dw-pricing-plans">
+      <ul className="dz-pricing-plans">
         {plans.map((plan) => {
           const { name, summary, includes = [], action, recommended = false } = plan
           const price = priceIn(plan, period)
           const varies = typeof plan.price === 'object'
           return (
-            <li key={name} className="dw-plan">
-              <div className="dw-plan-head">
+            <li key={name} className="dz-plan">
+              <div className="dz-plan-head">
                 <Wire
-                  className="dw-plan-wire"
+                  className="dz-plan-wire"
                   signal={recommended ? 'lit' : 'idle'}
                   options={WIRE}
                 />
-                <Heading className="dw-plan-name">
+                <Heading className="dz-plan-name">
                   {name}
                   {recommended ? (
-                    <span className="dw-plan-recommended"> {recommendedLabel}</span>
+                    <span className="dz-plan-recommended"> {recommendedLabel}</span>
                   ) : null}
                 </Heading>
-                {summary ? <div className="dw-plan-summary">{summary}</div> : null}
+                {summary ? <div className="dz-plan-summary">{summary}</div> : null}
               </div>
               <div>
-                <div className="dw-plan-price">
+                <div className="dz-plan-price">
                   {typeof price === 'number' ? (
                     <RollingNumber
                       value={price}
@@ -134,7 +134,7 @@ export function Pricing({
                 </div>
                 {/* All of them in one place, so that a longer one does not push anything down. */}
                 {periods.some(({ per }) => per) ? (
-                  <div className="dw-plan-per">
+                  <div className="dz-plan-per">
                     {periods.map(({ value, per }) => (
                       <span
                         key={value}
@@ -157,15 +157,15 @@ export function Pricing({
                     {periods
                       .filter(({ value }) => value !== period?.value)
                       .map((other) => (
-                        <div key={other.value} className="dw-plan-per">
+                        <div key={other.value} className="dz-plan-per">
                           {write(priceIn(plan, other))} {other.per ?? other.label}
                         </div>
                       ))}
                   </noscript>
                 ) : null}
               </div>
-              <div className="dw-plan-action">{action}</div>
-              <ul className="dw-plan-includes">
+              <div className="dz-plan-action">{action}</div>
+              <ul className="dz-plan-includes">
                 {includes.map((one, i) => (
                   <li key={typeof one === 'string' ? one : i}>
                     <Icon name="check" />

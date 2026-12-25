@@ -1,32 +1,32 @@
-@layer dotwork {
-  .dw-tree {
+@layer dotzy {
+  .dz-tree {
     width: 100%;
     min-width: 0;
   }
-  .dw-tree-row {
+  .dz-tree-row {
     display: flex;
     min-height: 36px;
     /* Rows out of sight cost no layout or paint. The browser remembers their real height. */
     content-visibility: auto;
     contain-intrinsic-size: auto 36px;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     outline: 0;
     cursor: pointer;
     user-select: none;
   }
-  .dw-tree-row:hover {
-    background: var(--dw-raised);
+  .dz-tree-row:hover {
+    background: var(--dz-raised);
   }
-  .dw-tree-row:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-tree-row:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-tree-row[aria-selected="true"] {
-    background: var(--dw-raised);
-    font-weight: var(--dw-weight-strong);
+  .dz-tree-row[aria-selected="true"] {
+    background: var(--dz-raised);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-tree-row[aria-disabled] {
-    color: var(--dw-faint);
+  .dz-tree-row[aria-disabled] {
+    color: var(--dz-faint);
     cursor: not-allowed;
   }
 
@@ -34,92 +34,92 @@
    * The joining wires are one strand of dots. A <Wire> in every row took
    * 1.4 seconds to open 2000 of them, so a <Wire> is only where there is something to say.
    */
-  .dw-tree-rails {
+  .dz-tree-rails {
     display: flex;
     flex: none;
   }
-  .dw-tree-rails > span {
+  .dz-tree-rails > span {
     position: relative;
     width: 24px;
   }
-  .dw-tree-rails > span::before,
-  .dw-tree-rails > span::after,
-  .dw-tree-across {
+  .dz-tree-rails > span::before,
+  .dz-tree-rails > span::after,
+  .dz-tree-across {
     position: absolute;
     left: 11px;
     width: 2px;
-    background: var(--dw-faint);
-    mask: var(--dw-fill);
+    background: var(--dz-faint);
+    mask: var(--dz-fill);
     mask-position: -1px 0;
   }
-  .dw-tree-rails > span::before {
+  .dz-tree-rails > span::before {
     content: "";
     top: 0;
     height: 18px;
   }
-  .dw-tree-rails > span::after {
+  .dz-tree-rails > span::after {
     content: "";
     top: 18px;
     bottom: 0;
   }
-  .dw-tree-across {
+  .dz-tree-across {
     top: 17px;
     width: 14px;
     height: 2px;
     mask-position: 0 -1px;
   }
-  .dw-tree-rails > [data-up="lit"]::before,
-  .dw-tree-rails > [data-down="lit"]::after,
-  [data-across="lit"] > .dw-tree-across {
-    background: var(--dw-accent);
+  .dz-tree-rails > [data-up="lit"]::before,
+  .dz-tree-rails > [data-down="lit"]::after,
+  [data-across="lit"] > .dz-tree-across {
+    background: var(--dz-accent);
   }
-  .dw-tree-rails > [data-up="none"]::before,
-  .dw-tree-rails > [data-down="none"]::after,
-  [data-across="none"] > .dw-tree-across {
+  .dz-tree-rails > [data-up="none"]::before,
+  .dz-tree-rails > [data-down="none"]::after,
+  [data-across="none"] > .dz-tree-across {
     content: none;
     display: none;
   }
   /* A row without anything to open is joined all the way to its label. */
-  .dw-tree-row:not([aria-expanded]) .dw-tree-across {
+  .dz-tree-row:not([aria-expanded]) .dz-tree-across {
     width: 30px;
   }
 
-  .dw-tree-toggle {
+  .dz-tree-toggle {
     flex: none;
     display: grid;
     place-items: center;
     width: 24px;
     height: 36px;
-    transition: transform var(--dw-move-snap);
+    transition: transform var(--dz-move-snap);
   }
-  .dw-tree-toggle[data-open="true"] {
+  .dz-tree-toggle[data-open="true"] {
     transform: rotate(90deg);
   }
-  .dw-tree-label {
+  .dz-tree-label {
     min-width: 0;
     padding: 6px 12px 6px 6px;
     line-height: 24px;
     overflow-wrap: anywhere;
   }
-  .dw-tree-wire {
+  .dz-tree-wire {
     flex: none;
     width: 52px;
     height: 36px;
     margin-left: -13px;
   }
-  .dw-tree-row[data-kind="loading"] {
-    color: var(--dw-quiet);
+  .dz-tree-row[data-kind="loading"] {
+    color: var(--dz-quiet);
     cursor: progress;
   }
-  .dw-tree-row[data-kind="failed"] {
-    color: var(--dw-hot);
+  .dz-tree-row[data-kind="failed"] {
+    color: var(--dz-hot);
   }
-  .dw-tree-empty {
+  .dz-tree-empty {
     margin: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
   @media (forced-colors: active) {
-    .dw-tree-row[aria-selected="true"] {
+    .dz-tree-row[aria-selected="true"] {
       outline: 1px solid;
       outline-offset: -1px;
     }

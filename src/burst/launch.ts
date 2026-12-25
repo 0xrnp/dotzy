@@ -7,7 +7,7 @@ import { outline } from './outline'
 const SVG = 'http://www.w3.org/2000/svg'
 /** Pixels between two dots when they are furthest apart. */
 const APART = 12
-/** Longer than `--dw-move-burst`, also when the page has set another. */
+/** Longer than `--dz-move-burst`, also when the page has set another. */
 const GONE = 1500
 
 interface Flight {
@@ -49,14 +49,14 @@ export function launch(element: Element, home: Element, color: Tone): void {
   const { left, top, width, height } = element.getBoundingClientRect()
   if (width === 0 || height === 0) return
   const svg = document.createElementNS(SVG, 'svg')
-  svg.classList.add('dw-burst-dots')
+  svg.classList.add('dz-burst-dots')
   svg.setAttribute('aria-hidden', 'true')
   svg.style.color = cssColor(color)
   for (const { start, end, size } of flights(width, height, cornerOf(element, width))) {
     const dot = document.createElementNS(SVG, 'circle')
     dot.setAttribute('r', String(size))
-    dot.style.setProperty('--dw-from', `${start[0].toFixed(1)}px ${start[1].toFixed(1)}px`)
-    dot.style.setProperty('--dw-to', `${end[0].toFixed(1)}px ${end[1].toFixed(1)}px`)
+    dot.style.setProperty('--dz-from', `${start[0].toFixed(1)}px ${start[1].toFixed(1)}px`)
+    dot.style.setProperty('--dz-to', `${end[0].toFixed(1)}px ${end[1].toFixed(1)}px`)
     svg.append(dot)
   }
   home.append(svg)

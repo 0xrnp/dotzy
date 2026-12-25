@@ -1,46 +1,46 @@
-@layer dotwork {
+@layer dotzy {
   /* A node of a trie. Its letter stands on the link above it. */
-  .dw-tree-joint {
+  .dz-tree-joint {
     position: relative;
     display: block;
     box-sizing: border-box;
     width: 12px;
     height: 12px;
-    border: 2px solid var(--dw-faint);
+    border: 2px solid var(--dz-faint);
     border-radius: 50%;
-    background: var(--dw-ground);
+    background: var(--dz-ground);
     transition:
-      background-color var(--dw-move-settle),
-      border-color var(--dw-move-settle),
-      box-shadow var(--dw-move-settle);
+      background-color var(--dz-move-settle),
+      border-color var(--dz-move-settle),
+      box-shadow var(--dz-move-settle);
   }
   /* A full dot: here a word ends. */
-  .dw-tree-joint[data-end] {
-    border-color: var(--dw-ink);
-    background: var(--dw-ink);
+  .dz-tree-joint[data-end] {
+    border-color: var(--dz-ink);
+    background: var(--dz-ink);
   }
-  .dw-tree-joint:is([data-path], [data-mark="active"]) {
-    border-color: var(--dw-accent);
+  .dz-tree-joint:is([data-path], [data-mark="active"]) {
+    border-color: var(--dz-accent);
   }
-  .dw-tree-joint[data-end]:is([data-path], [data-mark="active"]) {
-    background: var(--dw-accent);
+  .dz-tree-joint[data-end]:is([data-path], [data-mark="active"]) {
+    background: var(--dz-accent);
   }
-  .dw-tree-joint[data-mark="active"] {
+  .dz-tree-joint[data-mark="active"] {
     box-shadow:
-      0 0 0 3px var(--dw-ground),
-      0 0 0 5px var(--dw-accent);
+      0 0 0 3px var(--dz-ground),
+      0 0 0 5px var(--dz-accent);
   }
-  .dw-tree-joint[data-mark="muted"] {
+  .dz-tree-joint[data-mark="muted"] {
     border-style: dotted;
   }
-  .dw-tree-joint[data-mark="done"] {
-    border-color: var(--dw-quiet);
+  .dz-tree-joint[data-mark="done"] {
+    border-color: var(--dz-quiet);
   }
-  .dw-tree-joint[data-mark="wrong"] {
-    border-color: var(--dw-hot);
-    color: var(--dw-hot);
+  .dz-tree-joint[data-mark="wrong"] {
+    border-color: var(--dz-hot);
+    color: var(--dz-hot);
   }
-  .dw-tree-joint .dw-icon {
+  .dz-tree-joint .dz-icon {
     position: absolute;
     top: 50%;
     left: calc(100% + 4px);

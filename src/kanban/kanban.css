@@ -1,9 +1,9 @@
-@layer dotwork {
-  .dw-kanban {
+@layer dotzy {
+  .dz-kanban {
     width: 100%;
     min-width: 0;
   }
-  .dw-kanban-board {
+  .dz-kanban-board {
     position: relative;
     display: grid;
     grid-auto-columns: minmax(230px, 1fr);
@@ -13,17 +13,17 @@
     /* A card on its way must not make the board look higher than it is. */
     overflow: clip;
   }
-  .dw-kanban-column {
+  .dz-kanban-column {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    transition: opacity var(--dw-move-settle);
+    transition: opacity var(--dz-move-settle);
   }
   /* Takes no more, so the card that is held cannot go there. */
-  .dw-kanban-column[data-closed] {
+  .dz-kanban-column[data-closed] {
     opacity: 0.45;
   }
-  .dw-kanban-head {
+  .dz-kanban-head {
     position: relative;
     display: flex;
     gap: 12px;
@@ -31,70 +31,70 @@
     justify-content: space-between;
     padding: 0 0 14px;
   }
-  .dw-kanban-title {
+  .dz-kanban-title {
     margin: 0;
     font-size: 1em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     overflow-wrap: anywhere;
   }
-  .dw-kanban-count {
+  .dz-kanban-count {
     flex: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-kanban-count[data-over] {
-    color: var(--dw-strain);
+  .dz-kanban-count[data-over] {
+    color: var(--dz-strain);
   }
-  .dw-kanban-wire {
+  .dz-kanban-wire {
     position: absolute;
     inset-inline: 0;
     bottom: 0;
     height: 12px;
   }
   /* As high as the longest one, so a card can be let go below the last. */
-  .dw-kanban-list {
+  .dz-kanban-list {
     display: flex;
     flex: 1;
     flex-direction: column;
     gap: 12px;
     min-height: 76px;
     margin: 0;
-    padding: 12px 0 var(--dw-sort-room, 0);
+    padding: 12px 0 var(--dz-sort-room, 0);
     list-style: none;
   }
-  .dw-kanban-empty {
+  .dz-kanban-empty {
     padding: 8px 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-kanban-column[data-target] .dw-kanban-empty {
+  .dz-kanban-column[data-target] .dz-kanban-empty {
     visibility: hidden;
   }
-  .dw-kanban-card {
+  .dz-kanban-card {
     position: relative;
     display: flex;
     gap: 4px;
     align-items: flex-start;
-    border: 1px solid var(--dw-edge);
-    border-radius: var(--dw-radius);
-    background: var(--dw-ground);
-    transition: translate var(--dw-move-reflow);
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-ground);
+    transition: translate var(--dz-move-reflow);
   }
-  .dw-kanban-card[data-held] {
-    border-color: var(--dw-ink);
-    background: var(--dw-raised);
+  .dz-kanban-card[data-held] {
+    border-color: var(--dz-ink);
+    background: var(--dz-raised);
   }
-  .dw-kanban-card[data-held="pointer"] {
+  .dz-kanban-card[data-held="pointer"] {
     transition: none;
   }
-  .dw-kanban-content {
+  .dz-kanban-content {
     flex: 1;
     min-width: 0;
     padding: 10px 12px 10px 0;
     overflow-wrap: anywhere;
   }
-  .dw-kanban-card-wire {
+  .dz-kanban-card-wire {
     position: absolute;
     inset-inline: 0;
     bottom: -7px;

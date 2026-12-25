@@ -244,7 +244,7 @@ export function MemoryView({
     ...SIDES.map((side) => ({
       id: headKey(side),
       content: (
-        <span className="dw-memory-side" data-side={side}>
+        <span className="dz-memory-side" data-side={side}>
           {say[side]}
         </span>
       ),
@@ -252,21 +252,21 @@ export function MemoryView({
     ...drawn.map(({ side, box, isGone }) => ({
       id: boxKey(side, box.id),
       content: (
-        <span className="dw-memory-place" data-side={side}>
+        <span className="dz-memory-place" data-side={side}>
           <span
-            className="dw-memory-box"
+            className="dz-memory-box"
             data-mark={marks.get(box.id)}
             data-freed={box.freed || undefined}
             data-gone={isGone || undefined}
           >
-            <span className="dw-memory-title">
+            <span className="dz-memory-title">
               <span>{box.title}</span>
               {box.freed ? <small>{say.freed}</small> : null}
             </span>
             {box.cells.map((cell) => (
               <span
                 key={cell.name}
-                className="dw-memory-cell"
+                className="dz-memory-cell"
                 data-mark={marks.get(cellKey(box.id, cell.name))}
               >
                 <span>{cell.name}</span>
@@ -303,12 +303,12 @@ export function MemoryView({
   return (
     <Shell
       {...rest}
-      className={className ? `dw-memory ${className}` : 'dw-memory'}
+      className={className ? `dz-memory ${className}` : 'dz-memory'}
       style={
         {
           ...style,
-          '--dw-memory-stack': letters('stack'),
-          '--dw-memory-heap': letters('heap'),
+          '--dz-memory-stack': letters('stack'),
+          '--dz-memory-heap': letters('heap'),
         } as CSSProperties
       }
       caption={played ? undefined : frame.caption}

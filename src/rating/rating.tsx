@@ -94,22 +94,22 @@ export function Rating({
     const { form, inputRef: _inputRef, ...given } = rest
     const shown = (
       <>
-        <span className="dw-hidden">
-          <span className="dw-field-label">{label}</span>:{' '}
+        <span className="dz-hidden">
+          <span className="dz-field-label">{label}</span>:{' '}
         </span>
-        <span className="dw-rating-stars" aria-hidden="true">
+        <span className="dz-rating-stars" aria-hidden="true">
           {stars.map((star) => (
             <Star key={star} lit={litAt(chosen ?? 0, star)} order={star} />
           ))}
         </span>
-        {chosen === null ? null : <span className="dw-rating-text">{say(chosen)}</span>}
+        {chosen === null ? null : <span className="dz-rating-text">{say(chosen)}</span>}
         {name && chosen !== null ? (
           <input type="hidden" name={name} form={form} disabled={disabled} value={chosen} />
         ) : null}
       </>
     )
     const more = Boolean(description || message)
-    const own = more ? 'dw-rating' : 'dw-rating-shown'
+    const own = more ? 'dz-rating' : 'dz-rating-shown'
     return (
       <Field.Root
         {...given}
@@ -120,7 +120,7 @@ export function Rating({
         invalid={Boolean(message)}
         render={more ? <div /> : <span />}
       >
-        {more ? <span className="dw-rating-shown">{shown}</span> : shown}
+        {more ? <span className="dz-rating-shown">{shown}</span> : shown}
         {more ? <Messages description={description} message={message} /> : null}
       </Field.Root>
     )
@@ -141,13 +141,13 @@ export function Rating({
     <DirectionProvider direction={direction}>
       <Field.Root
         ref={ref}
-        className={className ? `dw-rating ${className}` : 'dw-rating'}
+        className={className ? `dz-rating ${className}` : 'dz-rating'}
         name={name}
         disabled={disabled}
         invalid={Boolean(message)}
       >
         <Fieldset.Root
-          className="dw-rating-group"
+          className="dz-rating-group"
           render={
             <RadioGroup<number | null>
               {...rest}
@@ -171,22 +171,22 @@ export function Rating({
           }
         >
           <Head required={required} requiredLabel={requiredLabel}>
-            <Fieldset.Legend className="dw-field-label">{label}</Fieldset.Legend>
+            <Fieldset.Legend className="dz-field-label">{label}</Fieldset.Legend>
           </Head>
-          <div className="dw-rating-row">
+          <div className="dz-rating-row">
             <div
               ref={row}
-              className="dw-rating-stars"
-              style={{ '--dw-rating-max': max } as CSSProperties}
+              className="dz-rating-stars"
+              style={{ '--dz-rating-max': max } as CSSProperties}
             >
               {stars.map((star) => (
                 // Without an item of its own, a server gives every star the id of the field.
-                <Field.Item key={star} className="dw-rating-item">
+                <Field.Item key={star} className="dz-rating-item">
                   <Radio.Root
                     value={star}
                     inputRef={star === 1 ? input : undefined}
                     aria-label={say(star)}
-                    className="dw-rating-pick"
+                    className="dz-rating-pick"
                     onPointerEnter={(event) => {
                       if (event.pointerType === 'mouse' && !disabled) setAt(star)
                     }}
@@ -199,13 +199,13 @@ export function Rating({
                 </Field.Item>
               ))}
               <Wire
-                className="dw-rating-wire"
+                className="dz-rating-wire"
                 signal={message ? 'strained' : 'idle'}
                 value={message ? undefined : shown / max}
                 options={WIRE}
               />
             </div>
-            <span className="dw-rating-text" aria-hidden="true">
+            <span className="dz-rating-text" aria-hidden="true">
               {shown > 0 ? say(shown) : null}
             </span>
           </div>

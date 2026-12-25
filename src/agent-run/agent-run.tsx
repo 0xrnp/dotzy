@@ -231,8 +231,8 @@ export function AgentRun({
 
   const onKeyDown = (event: KeyboardEvent) => {
     const { target, key } = event
-    if (!(target instanceof HTMLElement) || !target.matches('.dw-run-toggle')) return
-    const toggles = [...(content.current?.querySelectorAll<HTMLElement>('.dw-run-toggle') ?? [])]
+    if (!(target instanceof HTMLElement) || !target.matches('.dz-run-toggle')) return
+    const toggles = [...(content.current?.querySelectorAll<HTMLElement>('.dz-run-toggle') ?? [])]
     const at = toggles.indexOf(target)
     const open = target.getAttribute('aria-expanded') === 'true'
     let next: HTMLElement | undefined
@@ -247,7 +247,7 @@ export function AgentRun({
       if (open) target.click()
       else {
         const item = target.closest('li')?.parentElement?.closest('li')
-        next = item?.querySelector<HTMLElement>('.dw-run-toggle') ?? undefined
+        next = item?.querySelector<HTMLElement>('.dz-run-toggle') ?? undefined
       }
     } else return
     event.preventDefault()
@@ -255,7 +255,7 @@ export function AgentRun({
   }
 
   const list = (items: readonly RunRow[], top = false) => (
-    <ol className="dw-run-list" onKeyDown={top ? onKeyDown : undefined}>
+    <ol className="dz-run-list" onKeyDown={top ? onKeyDown : undefined}>
       {items.map(({ key, links, fold, children, ...row }) => (
         <li key={key}>
           <Row
@@ -277,13 +277,13 @@ export function AgentRun({
   return (
     <div
       {...rest}
-      className={className ? `dw-run ${className}` : 'dw-run'}
+      className={className ? `dz-run ${className}` : 'dz-run'}
       data-state={state}
       aria-busy={state === 'running' || undefined}
     >
-      <div className="dw-run-head">
-        <span className="dw-run-label">{label}</span>
-        <span className="dw-run-summary">
+      <div className="dz-run-head">
+        <span className="dz-run-label">{label}</span>
+        <span className="dz-run-summary">
           <Status signal={SIGNALS[state]}>
             {state === 'approval' ? words.approvalNeeded : words.states[state]}
           </Status>
@@ -300,19 +300,19 @@ export function AgentRun({
           </span>
         </span>
       </div>
-      <ScrollArea label={label} className="dw-run-scroll">
-        <div ref={content} className="dw-run-content">
+      <ScrollArea label={label} className="dz-run-scroll">
+        <div ref={content} className="dz-run-content">
           {rows.length > 0 ? (
             <>
-              <div className="dw-run-start" aria-hidden="true">
-                <span className="dw-run-rail">
+              <div className="dz-run-start" aria-hidden="true">
+                <span className="dz-run-rail">
                   <Links links={JSON.stringify(start)} />
                 </span>
               </div>
               {list(rows, true)}
             </>
           ) : (
-            <p className="dw-run-empty">{empty}</p>
+            <p className="dz-run-empty">{empty}</p>
           )}
         </div>
       </ScrollArea>
@@ -325,10 +325,10 @@ export function AgentRun({
       >
         {asking.length > 0 ? words.approvalNeeded : state === 'running' ? words.follow : words.end}
       </JumpButton>
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {news}
       </span>
-      <span role="alert" className="dw-hidden">
+      <span role="alert" className="dz-hidden">
         {asking.map((step) => `${words.approvalNeeded}: ${step.title}`).join('. ')}
       </span>
     </div>

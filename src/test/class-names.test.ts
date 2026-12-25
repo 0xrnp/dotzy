@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 
-const NAMES = /(?<![\w-])dw-[a-z0-9-]*[a-z0-9]/g
-const FIRST = /(?:^|[,{}])\s*\.(dw-[a-z0-9-]*[a-z0-9])/g
+const NAMES = /(?<![\w-])dz-[a-z0-9-]*[a-z0-9]/g
+const FIRST = /(?:^|[,{}])\s*\.(dz-[a-z0-9-]*[a-z0-9])/g
 
 const folders = readdirSync('src', { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && !['engine', 'look', 'test'].includes(entry.name))
@@ -23,7 +23,7 @@ const folders = readdirSync('src', { withFileTypes: true })
   })
 
 /** Shared by all, from `src/look/tokens.css`. */
-const COMMON = new Set(['dw-hidden', 'dw-fill', 'dw-syntax', 'dw-pick'])
+const COMMON = new Set(['dz-hidden', 'dz-fill', 'dz-syntax', 'dz-pick'])
 
 it('has no class name that two unrelated components give out', () => {
   const clashes = folders.flatMap((one, i) =>

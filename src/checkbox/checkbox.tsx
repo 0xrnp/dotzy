@@ -11,7 +11,7 @@ type BoxProps = ComponentProps<typeof Base.Root>
 
 function Box({ className, ...rest }: Omit<BoxProps, 'className'> & { className?: string }) {
   return (
-    <Base.Root {...rest} className={`dw-pick dw-checkbox-box ${className ?? ''}`}>
+    <Base.Root {...rest} className={`dz-pick dz-checkbox-box ${className ?? ''}`}>
       <Base.Indicator keepMounted>
         <Dots />
       </Base.Indicator>
@@ -44,7 +44,7 @@ export function Checkbox({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `dw-checkbox ${className}` : 'dw-checkbox'}
+      className={className ? `dz-checkbox ${className}` : 'dz-checkbox'}
       name={name}
       disabled={disabled}
       invalid={Boolean(message)}
@@ -117,13 +117,13 @@ export function CheckboxGroup({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `dw-checkbox-group ${className}` : 'dw-checkbox-group'}
+      className={className ? `dz-checkbox-group ${className}` : 'dz-checkbox-group'}
       name={name}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Fieldset.Root
-        className="dw-choices"
+        className="dz-choices"
         render={
           <BaseGroup
             {...rest}
@@ -137,10 +137,10 @@ export function CheckboxGroup({
         }
       >
         <Head>
-          <Fieldset.Legend className="dw-field-label">{label}</Fieldset.Legend>
+          <Fieldset.Legend className="dz-field-label">{label}</Fieldset.Legend>
         </Head>
         {selectAll && options.length > 0 ? (
-          <Field.Item className="dw-checkbox-all">
+          <Field.Item className="dz-checkbox-all">
             <Choice label={selectAllLabel} control={(aria) => <Box {...aria} parent />} />
           </Field.Item>
         ) : null}

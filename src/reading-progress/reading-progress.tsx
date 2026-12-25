@@ -3,7 +3,7 @@ import { type ComponentPropsWithoutRef, type RefObject, useEffect, useRef, useSt
 import { Board } from '../engine/board'
 import { type Tone, Wire } from '../engine/wire'
 import { useLocale } from '../look/locale'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import './reading-progress.css'
 
@@ -59,7 +59,7 @@ export function ReadingProgress({
 }: ReadingProgressProps) {
   const live = useLive()
   const locale = useLocale()
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const canvas = useRef<HTMLCanvasElement>(null)
   const held = useRef<{ wire: Wire; board: Board } | null>(null)
   const [read, setRead] = useState<number | null>(null)
@@ -133,13 +133,13 @@ export function ReadingProgress({
       {...rest}
       // Without scripts it knows nothing, and shows nothing.
       aria-hidden={live ? undefined : true}
-      className={className ? `dw-reading ${className}` : 'dw-reading'}
+      className={className ? `dz-reading ${className}` : 'dz-reading'}
       data-inline={inline || undefined}
       data-live={live || undefined}
       value={read}
       locale={locale}
     >
-      <span className="dw-reading-wire" aria-hidden="true">
+      <span className="dz-reading-wire" aria-hidden="true">
         <canvas ref={canvas} />
       </span>
     </Progress.Root>

@@ -10,7 +10,7 @@ import {
 import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
 import { inDevelopment } from '../look/dev'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { isOn, type LatLon, project, type Region, WORLD } from './geography'
 import { MapStage } from './stage'
 import './dot-map.css'
@@ -104,7 +104,7 @@ export function DotMap({
   const wires = useRef<HTMLCanvasElement>(null)
   const names = useRef(new Map<string, HTMLElement>())
   const stage = useRef<MapStage | null>(null)
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const first = useRef(motion)
 
   // Apps pass a new array on every render.
@@ -158,13 +158,13 @@ export function DotMap({
     <figure
       {...rest}
       aria-label={label}
-      className={className ? `dw-dot-map ${className}` : 'dw-dot-map'}
+      className={className ? `dz-dot-map ${className}` : 'dz-dot-map'}
     >
-      <div ref={view} className="dw-dot-map-view" style={{ aspectRatio: 1 / map.height }}>
-        <span className="dw-dot-map-land" aria-hidden="true">
+      <div ref={view} className="dz-dot-map-view" style={{ aspectRatio: 1 / map.height }}>
+        <span className="dz-dot-map-land" aria-hidden="true">
           <canvas ref={land} />
         </span>
-        <span className="dw-dot-map-wires" aria-hidden="true">
+        <span className="dz-dot-map-wires" aria-hidden="true">
           <canvas ref={wires} />
         </span>
         <ul>
@@ -192,7 +192,7 @@ export function DotMap({
               >
                 {press ? (
                   <BaseButton
-                    className="dw-dot-map-name"
+                    className="dz-dot-map-name"
                     disabled={place.disabled ?? false}
                     aria-current={current}
                     aria-describedby={text ? `${id}-${i}` : undefined}
@@ -204,14 +204,14 @@ export function DotMap({
                     {place.label}
                   </BaseButton>
                 ) : (
-                  <span className="dw-dot-map-name" aria-current={current}>
+                  <span className="dz-dot-map-name" aria-current={current}>
                     {place.label}
                   </span>
                 )}
                 {text ? (
                   <span
                     id={`${id}-${i}`}
-                    className="dw-hidden"
+                    className="dz-hidden"
                     hidden={Boolean(press)}
                   >{` ${text}`}</span>
                 ) : null}

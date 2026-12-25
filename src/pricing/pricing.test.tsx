@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { type Plan, Pricing } from '.'
 
 const periods = [
@@ -39,9 +39,9 @@ describe('Pricing', () => {
 
   it('writes prices as the rest of the page does', () => {
     render(
-      <Dotwork locale="de">
+      <Dotzy locale="de">
         <Pricing currency="EUR" plans={[{ name: 'One', price: 1234.5 }]} />
-      </Dotwork>,
+      </Dotzy>,
     )
     expect(screen.getByText(/^1\.234,50\s€$/)).toBeTruthy()
   })

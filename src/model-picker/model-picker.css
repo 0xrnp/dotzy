@@ -1,80 +1,80 @@
-@layer dotwork {
+@layer dotzy {
   /* As wide as its name, beside the other controls of a message. */
-  .dw-model-picker[data-tight] {
+  .dz-model-picker[data-tight] {
     width: auto;
     max-width: min(260px, 100%);
   }
-  .dw-model-popup {
+  .dz-model-popup {
     display: flex;
     flex-direction: column;
     width: 420px;
     max-height: min(480px, var(--available-height));
   }
-  .dw-model-search {
+  .dz-model-search {
     flex: none;
     width: 100%;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
     padding: 6px 16px;
     border: 0;
     outline: none;
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     font-variation-settings: inherit;
   }
-  .dw-model-search::placeholder {
-    color: var(--dw-quiet);
+  .dz-model-search::placeholder {
+    color: var(--dz-quiet);
   }
-  .dw-model-wire.dw-wire {
+  .dz-model-wire.dz-wire {
     flex: none;
     height: 12px;
     padding-inline: 16px;
   }
-  .dw-model-list.dw-select-list {
+  .dz-model-list.dz-select-list {
     flex: 0 1 auto;
     min-height: 0;
     max-height: none;
   }
-  .dw-model-group {
+  .dz-model-group {
     padding: 10px 12px 2px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-model.dw-select-item {
+  .dz-model.dz-select-item {
     align-items: flex-start;
     padding-block: 7px;
   }
-  .dw-model-about {
+  .dz-model-about {
     display: grid;
     min-width: 0;
     font-weight: normal;
   }
-  .dw-model-name {
-    font-weight: var(--dw-weight-strong);
+  .dz-model-name {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-model-good,
-  .dw-model-facts,
-  .dw-model-why {
-    color: var(--dw-quiet);
+  .dz-model-good,
+  .dz-model-facts,
+  .dz-model-why {
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-model-facts {
+  .dz-model-facts {
     display: flex;
     flex-wrap: wrap;
     gap: 0 2ch;
     font-variant-numeric: tabular-nums;
   }
-  .dw-model-why {
-    color: var(--dw-ink);
+  .dz-model-why {
+    color: var(--dz-ink);
   }
-  .dw-model[data-highlighted] :is(.dw-model-good, .dw-model-facts, .dw-model-why) {
+  .dz-model[data-highlighted] :is(.dz-model-good, .dz-model-facts, .dz-model-why) {
     color: inherit;
   }
-  .dw-model-note {
+  .dz-model-note {
     flex: none;
     padding: 8px 16px;
-    border-top: 1px dotted var(--dw-line);
-    color: var(--dw-quiet);
+    border-top: 1px dotted var(--dz-line);
+    color: var(--dz-quiet);
     font-size: 0.8125em;
   }
 }

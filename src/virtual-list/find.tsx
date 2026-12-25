@@ -95,7 +95,7 @@ export function FindBar({
   }
   const asked = query.trim() !== ''
   return (
-    <div className="dw-find">
+    <div className="dz-find">
       <Field
         type="search"
         label={labels.find}
@@ -105,10 +105,10 @@ export function FindBar({
         autoComplete="off"
         spellCheck={false}
       />
-      <span role="status" className="dw-find-count">
+      <span role="status" className="dz-find-count">
         {asked ? (count === 0 ? labels.notFound : labels.found(at + 1, count)) : null}
       </span>
-      <span className="dw-find-moves">
+      <span className="dz-find-moves">
         {(
           [
             { label: labels.previous, sign: 'up', step: -1 },

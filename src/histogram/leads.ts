@@ -14,7 +14,7 @@ export interface Lead {
 export const BEND = 26
 /** Room below the axis and beside the plot, so that no strand is cut off. */
 export const PAD = 6
-/** The same time as `--dw-move-reflow`, which moves the bars and the names. */
+/** The same time as `--dz-move-reflow`, which moves the bars and the names. */
 const MOVE_SECONDS = 0.35
 
 interface Moving {

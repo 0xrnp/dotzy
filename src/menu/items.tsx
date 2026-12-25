@@ -12,7 +12,7 @@ export function menuItems(
   let separators = 0
   if (entries.length === 0) {
     return (
-      <Base.Item className="dw-menu-item" disabled>
+      <Base.Item className="dz-menu-item" disabled>
         {emptyText}
       </Base.Item>
     )
@@ -20,20 +20,20 @@ export function menuItems(
   return entries.map((item) => {
     if (item.separator) {
       separators += 1
-      return <Base.Separator key={`separator ${separators}`} className="dw-menu-separator" />
+      return <Base.Separator key={`separator ${separators}`} className="dz-menu-separator" />
     }
     if (item.items) {
       return (
         <Base.SubmenuRoot key={item.label} disabled={item.disabled ?? false}>
-          <Base.SubmenuTrigger className="dw-menu-item" label={item.label}>
+          <Base.SubmenuTrigger className="dz-menu-item" label={item.label}>
             <span>{item.label}</span>
-            <span className="dw-menu-aside" aria-hidden="true">
+            <span className="dz-menu-aside" aria-hidden="true">
               <Icon name="right" />
             </span>
           </Base.SubmenuTrigger>
           <Base.Portal container={portal}>
-            <Base.Positioner className="dw-menu-positioner" sideOffset={2} collisionPadding={8}>
-              <Base.Popup className="dw-menu">
+            <Base.Positioner className="dz-menu-positioner" sideOffset={2} collisionPadding={8}>
+              <Base.Popup className="dz-menu">
                 {menuItems(item.items, emptyText, portal)}
               </Base.Popup>
             </Base.Positioner>
@@ -44,14 +44,14 @@ export function menuItems(
     return (
       <Base.Item
         key={item.label}
-        className="dw-menu-item"
+        className="dz-menu-item"
         label={item.label}
         disabled={item.disabled ?? false}
         data-danger={item.danger || undefined}
         onClick={item.onSelect}
       >
         <span>{item.label}</span>
-        {item.shortcut ? <kbd className="dw-menu-aside">{item.shortcut}</kbd> : null}
+        {item.shortcut ? <kbd className="dz-menu-aside">{item.shortcut}</kbd> : null}
       </Base.Item>
     )
   })

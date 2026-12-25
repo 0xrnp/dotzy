@@ -18,7 +18,7 @@ export function CanvasControls({ className, ...rest }: CanvasControlsProps) {
   if (!stage || !text) return null
   const { min, max } = stage.limits
   return (
-    <div {...rest} className={className ? `dw-canvas-controls ${className}` : 'dw-canvas-controls'}>
+    <div {...rest} className={className ? `dz-canvas-controls ${className}` : 'dz-canvas-controls'}>
       <Toolbar label={text.controls}>
         <ToolbarButton
           aria-label={text.zoomOut}
@@ -29,7 +29,7 @@ export function CanvasControls({ className, ...rest }: CanvasControlsProps) {
           <Icon name="minus" />
         </ToolbarButton>
         <ToolbarButton
-          className="dw-canvas-percent"
+          className="dz-canvas-percent"
           aria-label={text.fit(size)}
           onClick={() => stage.fit()}
         >

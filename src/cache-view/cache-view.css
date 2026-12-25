@@ -1,89 +1,89 @@
-@layer dotwork {
-  .dw-cache {
-    --dw-cache-key: calc(var(--dw-cache-letters) * 1ch + 24px);
+@layer dotzy {
+  .dz-cache {
+    --dz-cache-key: calc(var(--dz-cache-letters) * 1ch + 24px);
   }
-  .dw-cache-place,
-  .dw-cache-key {
-    width: var(--dw-cache-key);
-    height: var(--dw-control);
+  .dz-cache-place,
+  .dz-cache-key {
+    width: var(--dz-cache-key);
+    height: var(--dz-control);
   }
-  .dw-cache-place {
+  .dz-cache-place {
     display: block;
-    border: 1.5px dotted var(--dw-line);
+    border: 1.5px dotted var(--dz-line);
   }
-  .dw-cache-key {
-    border: 1px solid var(--dw-edge);
-    background: var(--dw-ground);
+  .dz-cache-key {
+    border: 1px solid var(--dz-edge);
+    background: var(--dz-ground);
   }
-  .dw-cache-key > span {
+  .dz-cache-key > span {
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .dw-cache-key[data-mark="active"] {
-    border-color: var(--dw-accent);
+  .dz-cache-key[data-mark="active"] {
+    border-color: var(--dz-accent);
   }
   /* Only wanted, not there yet. */
-  .dw-cache-key[data-wish] {
-    border: 1.5px dotted var(--dw-quiet);
+  .dz-cache-key[data-wish] {
+    border: 1.5px dotted var(--dz-quiet);
   }
-  .dw-cache-key[data-nothing] {
+  .dz-cache-key[data-nothing] {
     visibility: hidden;
   }
 
   /* The layout knows the padding and the gap. */
-  .dw-cache-box {
+  .dz-cache-box {
     display: grid;
     gap: 6px;
     padding: 6px;
-    border: 1px solid var(--dw-line);
+    border: 1px solid var(--dz-line);
   }
-  .dw-cache-row {
+  .dz-cache-row {
     position: relative;
     display: flex;
     gap: 10px;
     align-items: center;
     white-space: nowrap;
   }
-  .dw-cache-row > small,
-  .dw-cache-row[data-room]::after {
-    color: var(--dw-quiet);
+  .dz-cache-row > small,
+  .dz-cache-row[data-room]::after {
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
   /* The box keeps room for the longest note, and a new one moves nothing. */
-  .dw-cache-row > small {
+  .dz-cache-row > small {
     position: absolute;
     left: calc(100% + 10px);
   }
-  .dw-cache-row[data-room]::after {
+  .dz-cache-row[data-room]::after {
     padding-inline-end: 6px;
     content: attr(data-room);
     visibility: hidden;
   }
   /* What comes in passes over the others. */
-  .dw-cache [data-node]:has([data-mark="active"]) {
+  .dz-cache [data-node]:has([data-mark="active"]) {
     z-index: 1;
   }
-  .dw-cache-row[data-gone] {
-    animation: dw-cache-out var(--dw-move-reflow) forwards;
+  .dz-cache-row[data-gone] {
+    animation: dz-cache-out var(--dz-move-reflow) forwards;
   }
-  @keyframes dw-cache-out {
+  @keyframes dz-cache-out {
     to {
       opacity: 0;
       visibility: hidden;
     }
   }
-  .dw-cache-head {
+  .dz-cache-head {
     display: flex;
     gap: 12px;
     line-height: 22px;
   }
-  .dw-cache-head > strong {
-    color: var(--dw-accent);
-    font-weight: var(--dw-weight-strong);
+  .dz-cache-head > strong {
+    color: var(--dz-accent);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-cache-head > strong[data-miss] {
-    color: var(--dw-quiet);
+  .dz-cache-head > strong[data-miss] {
+    color: var(--dz-quiet);
   }
 }

@@ -1,135 +1,135 @@
-@layer dotwork {
-  .dw-projects {
+@layer dotzy {
+  .dz-projects {
     width: 100%;
     min-width: 0;
-    container: dw-projects / inline-size;
+    container: dz-projects / inline-size;
     interpolate-size: allow-keywords;
   }
-  .dw-projects > .dw-tags {
+  .dz-projects > .dz-tags {
     margin-bottom: 40px;
   }
-  .dw-project-title {
+  .dz-project-title {
     margin: 0;
     font-size: 1.0625em;
     font-weight: inherit;
     line-height: 1.35;
     overflow-wrap: anywhere;
   }
-  .dw-project-when {
+  .dz-project-when {
     display: flex;
     flex-wrap: wrap;
     gap: 0 14px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-project-year {
+  .dz-project-year {
     font-variant-numeric: tabular-nums;
   }
-  .dw-project-summary {
+  .dz-project-summary {
     margin: 0;
-    font-family: var(--dw-font-prose, var(--dw-font));
-    font-variation-settings: var(--dw-font-prose-settings, normal);
+    font-family: var(--dz-font-prose, var(--dz-font));
+    font-variation-settings: var(--dz-font-prose-settings, normal);
     line-height: 1.55;
   }
-  .dw-project-details {
-    color: var(--dw-quiet);
-    font-family: var(--dw-font-prose, var(--dw-font));
-    font-variation-settings: var(--dw-font-prose-settings, normal);
+  .dz-project-details {
+    color: var(--dz-quiet);
+    font-family: var(--dz-font-prose, var(--dz-font));
+    font-variation-settings: var(--dz-font-prose-settings, normal);
     line-height: 1.6;
   }
-  .dw-project-details > :first-child {
+  .dz-project-details > :first-child {
     margin-top: 0;
   }
-  .dw-project-details > :last-child {
+  .dz-project-details > :last-child {
     margin-bottom: 0;
   }
-  .dw-project-facts {
+  .dz-project-facts {
     display: grid;
     gap: 4px;
     margin: 0;
   }
-  .dw-project-facts > div {
+  .dz-project-facts > div {
     display: grid;
     grid-template-columns: 8.5em minmax(0, 1fr);
     gap: 16px;
   }
-  .dw-project-facts dt {
-    color: var(--dw-quiet);
+  .dz-project-facts dt {
+    color: var(--dz-quiet);
   }
-  .dw-project-facts dd {
+  .dz-project-facts dd {
     margin: 0;
     overflow-wrap: anywhere;
   }
-  .dw-project-links {
+  .dz-project-links {
     display: flex;
     flex-wrap: wrap;
     gap: 0 20px;
     margin: 0;
   }
-  .dw-project-link {
+  .dz-project-link {
     display: inline-block;
     padding-block: 4px;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     text-decoration: underline 1px;
     text-underline-offset: 4px;
   }
-  .dw-project-link:hover {
+  .dz-project-link:hover {
     text-decoration-thickness: 2px;
   }
-  .dw-project-link:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-project-link:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-project-image {
+  .dz-project-image {
     display: block;
     width: 100%;
     height: auto;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
   }
 
   /* What it is, and under that the thing itself across the whole width. */
-  .dw-project-first {
+  .dz-project-first {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 36px;
     margin-bottom: 56px;
   }
-  .dw-project-first .dw-project-title {
+  .dz-project-first .dz-project-title {
     font-size: 1.375em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     line-height: 1.25;
   }
-  .dw-project-first .dw-project-summary {
+  .dz-project-first .dz-project-summary {
     font-size: 1.125em;
   }
-  .dw-project-about {
+  .dz-project-about {
     display: grid;
     gap: 12px 28px;
     min-width: 0;
   }
-  .dw-project-about > div {
+  .dz-project-about > div {
     display: grid;
     gap: 14px;
     align-content: start;
     min-width: 0;
     max-width: 40rem;
   }
-  .dw-project-about > :first-child {
+  .dz-project-about > :first-child {
     gap: 4px;
   }
-  .dw-project-live {
+  .dz-project-live {
     min-width: 0;
   }
 
-  .dw-project-rows {
+  .dz-project-rows {
     display: grid;
     gap: 10px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  :is(.dw-project-row > summary, div.dw-project-row) {
+  :is(.dz-project-row > summary, div.dz-project-row) {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -138,38 +138,38 @@
     padding: 9px 32px 9px 0;
     list-style: none;
   }
-  .dw-project-row > summary {
+  .dz-project-row > summary {
     cursor: pointer;
   }
-  .dw-project-row > summary::-webkit-details-marker {
+  .dz-project-row > summary::-webkit-details-marker {
     display: none;
   }
-  .dw-project-row > summary:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-project-row > summary:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
   }
-  .dw-project-row .dw-project-summary {
-    color: var(--dw-quiet);
+  .dz-project-row .dz-project-summary {
+    color: var(--dz-quiet);
   }
-  .dw-project-row > summary:hover .dw-project-title {
+  .dz-project-row > summary:hover .dz-project-title {
     text-decoration: underline 1px;
     text-underline-offset: 5px;
   }
   /* A plus that loses its upright when the row is open. */
-  .dw-project-mark {
+  .dz-project-mark {
     position: absolute;
     top: 15px;
     right: 0;
     width: 12px;
     height: 12px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
-  .dw-project-row > summary:hover .dw-project-mark {
-    color: var(--dw-ink);
+  .dz-project-row > summary:hover .dz-project-mark {
+    color: var(--dz-ink);
   }
-  .dw-project-mark::before,
-  .dw-project-mark::after {
+  .dz-project-mark::before,
+  .dz-project-mark::after {
     content: "";
     position: absolute;
     top: 5px;
@@ -177,62 +177,62 @@
     width: 12px;
     height: 2px;
     background: currentColor;
-    transition: rotate var(--dw-move-settle);
+    transition: rotate var(--dz-move-settle);
   }
-  .dw-project-mark::after {
+  .dz-project-mark::after {
     rotate: 90deg;
   }
-  .dw-project-row[open] .dw-project-mark::after {
+  .dz-project-row[open] .dz-project-mark::after {
     rotate: 0deg;
   }
-  .dw-project-row::details-content {
+  .dz-project-row::details-content {
     height: 0;
     overflow: clip;
     transition:
-      height var(--dw-move-reflow),
-      content-visibility var(--dw-move-reflow) allow-discrete;
+      height var(--dz-move-reflow),
+      content-visibility var(--dz-move-reflow) allow-discrete;
   }
-  .dw-project-row[open]::details-content {
+  .dz-project-row[open]::details-content {
     height: auto;
   }
-  .dw-project-more {
+  .dz-project-more {
     display: grid;
     gap: 20px 40px;
     padding: 4px 0 28px;
   }
-  .dw-project-more > div {
+  .dz-project-more > div {
     display: grid;
     gap: 14px;
     align-content: start;
     max-width: 38rem;
   }
-  .dw-project-empty {
+  .dz-project-empty {
     margin: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
 
-  @container dw-projects (width >= 44rem) {
-    .dw-project-about {
+  @container dz-projects (width >= 44rem) {
+    .dz-project-about {
       grid-template-columns: 12rem minmax(0, 1fr);
     }
-    :is(.dw-project-row > summary, div.dw-project-row) {
+    :is(.dz-project-row > summary, div.dz-project-row) {
       grid-template-columns: 12rem minmax(0, 1fr) auto;
     }
-    .dw-project-row .dw-project-when {
+    .dz-project-row .dz-project-when {
       justify-content: flex-end;
     }
-    .dw-project-more {
+    .dz-project-more {
       padding-inline-start: calc(12rem + 28px);
     }
   }
-  @container dw-projects (width >= 58rem) {
-    .dw-project-more:has(> .dw-project-image) {
+  @container dz-projects (width >= 58rem) {
+    .dz-project-more:has(> .dz-project-image) {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
   @media print {
-    .dw-projects > .dw-tags,
-    .dw-project-mark {
+    .dz-projects > .dz-tags,
+    .dz-project-mark {
       display: none;
     }
   }

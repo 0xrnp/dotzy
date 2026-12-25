@@ -54,10 +54,10 @@ describe('ProgressRing', () => {
     const { rerender } = render(<ProgressRing label="x" value={0.4} signal="failed" locale="en" />)
     const ring = screen.getByRole('progressbar')
     expect(ring.dataset.inside).toBe('true')
-    expect(ring.querySelector('.dw-ring-number')?.textContent).toBe('40%')
+    expect(ring.querySelector('.dz-ring-number')?.textContent).toBe('40%')
     rerender(<ProgressRing label="x" value={0.4} signal="failed" locale="en" size={40} />)
     expect(ring.dataset.inside).toBeUndefined()
-    expect(ring.querySelector('.dw-ring-words')?.textContent).toBe('Failed, 40%')
+    expect(ring.querySelector('.dz-ring-words')?.textContent).toBe('Failed, 40%')
   })
 })
 
@@ -82,8 +82,8 @@ describe('Gauge', () => {
     const { rerender, container } = render(
       <Gauge label="wind" value={90} min={-10} max={10} format={{}} locale="en" />,
     )
-    expect(read().style.getPropertyValue('--dw-gauge-level')).toBe('1')
-    expect(container.querySelector('.dw-gauge-ends')?.textContent).toBe('-1010')
+    expect(read().style.getPropertyValue('--dz-gauge-level')).toBe('1')
+    expect(container.querySelector('.dz-gauge-ends')?.textContent).toBe('-1010')
     expect(container.querySelector('[data-limit]')).toBeNull()
     rerender(gauge(5))
     expect(container.querySelectorAll('[data-limit="warn"]').length).toBeGreaterThan(5)
@@ -92,12 +92,12 @@ describe('Gauge', () => {
 
   it('has its lowest number at the left on every page, where the arc begins', () => {
     const { container } = render(<div dir="rtl">{gauge(5)}</div>)
-    const ends = container.querySelector('.dw-gauge-ends')
+    const ends = container.querySelector('.dz-gauge-ends')
     expect(ends?.getAttribute('dir')).toBe('ltr')
     expect(ends?.firstChild?.textContent).toBe('0%')
   })
 
   it('shows its reading without scripts', () => {
-    expect(renderToString(gauge(25))).toContain('--dw-gauge-level:0.5')
+    expect(renderToString(gauge(25))).toContain('--dz-gauge-level:0.5')
   })
 })

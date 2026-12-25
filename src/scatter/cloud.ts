@@ -20,7 +20,7 @@ const ROOM = 12
 const SMALLEST = 0.42
 /** Room around the plot, for the marks at its edge. */
 export const PAD = 18
-/** The same time as `--dw-move-reflow`. */
+/** The same time as `--dz-move-reflow`. */
 const MOVE_SECONDS = 0.35
 
 export const widthOf = (reach: number, scale = 1) => (2 * reach * APART + DOT) * scale

@@ -46,7 +46,7 @@ export function CodeTabs({
   style,
   ...rest
 }: CodeTabsProps) {
-  const key = group === undefined || value !== undefined ? undefined : `dotwork-code-${group}`
+  const key = group === undefined || value !== undefined ? undefined : `dotzy-code-${group}`
   const shared = useSaved(key)
   const [own, setOwn] = useState(defaultValue)
   const has = (choice: string | null | undefined) => items.some((item) => item.label === choice)
@@ -58,11 +58,11 @@ export function CodeTabs({
 
   /** The others are there as well, unseen, and give the box its height. */
   const versions = (shown: string) => (
-    <div className="dw-code-tabs-versions">
+    <div className="dz-code-tabs-versions">
       {items.map(({ label, code, lang }) => (
         <CodeBlock
           key={label}
-          className={label === shown ? 'dw-code-tabs-shown' : undefined}
+          className={label === shown ? 'dz-code-tabs-shown' : undefined}
           filename={label}
           code={code}
           language={lang}
@@ -79,9 +79,9 @@ export function CodeTabs({
   return (
     <Tabs
       {...rest}
-      className={className ? `dw-code-tabs ${className}` : 'dw-code-tabs'}
+      className={className ? `dz-code-tabs ${className}` : 'dz-code-tabs'}
       label={label}
-      style={{ '--dw-code-tabs-copy': `${room}ch`, ...style } as CSSProperties}
+      style={{ '--dz-code-tabs-copy': `${room}ch`, ...style } as CSSProperties}
       items={items.map((item) => ({
         value: item.label,
         label: item.label,

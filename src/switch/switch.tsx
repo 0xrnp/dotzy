@@ -27,7 +27,7 @@ export function Switch({
   const ownId = useId()
   const inputId = id ?? ownId
   return (
-    <div ref={ref} className={className ? `dw-switch ${className}` : 'dw-switch'}>
+    <div ref={ref} className={className ? `dz-switch ${className}` : 'dz-switch'}>
       <BaseSwitch.Root
         {...rest}
         checked={on}
@@ -36,12 +36,12 @@ export function Switch({
           if (!details.isCanceled) setOn(next)
         }}
         id={inputId}
-        className="dw-switch-control"
+        className="dz-switch-control"
         nativeButton
         render={(props, { checked }) => (
           <button {...props} type="button">
             <Wire
-              className="dw-switch-wire"
+              className="dz-switch-wire"
               signal={checked ? 'live' : 'open'}
               value={checked ? 1 : 0}
               options={WIRE}

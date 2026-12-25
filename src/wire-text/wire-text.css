@@ -1,5 +1,5 @@
-@layer dotwork {
-  .dw-wire-text {
+@layer dotzy {
+  .dz-wire-text {
     position: relative;
     width: 100%;
     margin: 0;
@@ -7,17 +7,17 @@
     font-weight: 850;
     line-height: 1.05;
   }
-  .dw-wire-text-box,
-  .dw-wire-text-box > canvas {
+  .dz-wire-text-box,
+  .dz-wire-text-box > canvas {
     display: block;
   }
-  .dw-wire-text-box {
+  .dz-wire-text-box {
     width: 100%;
     /* The canvas follows the width of its container, so it must not also set it. */
     contain: inline-size;
     overflow: hidden;
   }
-  .dw-wire-text-box > canvas {
+  .dz-wire-text-box > canvas {
     font: inherit;
   }
 }

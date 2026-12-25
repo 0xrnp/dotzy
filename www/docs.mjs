@@ -15,14 +15,14 @@ const root = resolve(import.meta.dirname, '..')
 
 /** The provider draws nothing by itself, so its example is written here and not in `src`. */
 const PROVIDER = {
-  title: 'Dotwork',
+  title: 'Dotzy',
   order: 130,
   note: 'Goes around the page, once. It gives everything in it the colours, light or dark, and the amount of movement.',
-  code: '<Dotwork theme="ink" mode="system" motion="lively">…</Dotwork>',
+  code: '<Dotzy theme="ink" mode="system" motion="lively">…</Dotzy>',
   example: readFileSync(join(root, 'www/provider.demo.tsx'), 'utf8')
     .split('\nexport default')[0]
     .replace(/^import .* from '\.\.\/site\/demo'\n/m, '')
-    .replace("'../src'", "'dotwork'"),
+    .replace("'../src'", "'dotzy'"),
   uses: [],
 }
 
@@ -30,7 +30,7 @@ const PROVIDER = {
 export function readComponents() {
   const pages = readApi().flatMap((page) => {
     if (page.demo) return [{ ...page, slug: page.folder }]
-    return page.folder === 'look' ? [{ ...page, slug: 'dotwork', demo: PROVIDER }] : []
+    return page.folder === 'look' ? [{ ...page, slug: 'dotzy', demo: PROVIDER }] : []
   })
   const places = [...new Set(pages.map(({ demo }) => groupOf(demo.order)))]
   const place = ({ demo }) => places.indexOf(groupOf(demo.order))
@@ -39,7 +39,7 @@ export function readComponents() {
     (a, b) =>
       place(a) - place(b) ||
       a.demo.order - b.demo.order ||
-      Number(b.slug === 'dotwork') - Number(a.slug === 'dotwork'),
+      Number(b.slug === 'dotzy') - Number(a.slug === 'dotzy'),
   )
 }
 
@@ -125,9 +125,9 @@ export function readFiles(components, guides) {
   ])
 }
 
-const NAME = 'virtual:dotwork/'
+const NAME = 'virtual:dotzy/'
 
-/** Gives the site `virtual:dotwork/pages` and what each page needs, loaded with that page. */
+/** Gives the site `virtual:dotzy/pages` and what each page needs, loaded with that page. */
 export function docs() {
   let read
   const all = () => {
@@ -164,9 +164,7 @@ export function docs() {
     const loads = [
       ...components.map(({ slug, folder }) => {
         const demo =
-          slug === 'dotwork'
-            ? '/provider.demo.tsx'
-            : join(root, 'src', folder, `${folder}.demo.tsx`)
+          slug === 'dotzy' ? '/provider.demo.tsx' : join(root, 'src', folder, `${folder}.demo.tsx`)
         return `'/components/${slug}': () => Promise.all([import('${demo}'), import('${NAME}component/${slug}')])`
       }),
       ...guides.map(({ slug }) => `'/guides/${slug}': () => import('${NAME}guide/${slug}')`),
@@ -174,7 +172,7 @@ export function docs() {
     return `export const pages = ${JSON.stringify(pages)}\nexport const loads = {\n${loads.join(',\n')}\n}`
   }
   return {
-    name: 'dotwork-docs',
+    name: 'dotzy-docs',
     enforce: 'pre',
     resolveId: (id) => (id.startsWith(NAME) ? `\0${id}` : undefined),
     async load(id) {

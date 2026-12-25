@@ -43,18 +43,18 @@ export function Meter({
   return (
     <Base.Root
       {...rest}
-      className={className ? `dw-meter ${className}` : 'dw-meter'}
+      className={className ? `dz-meter ${className}` : 'dz-meter'}
       data-level={level}
       value={value}
       locale={useLocale(locale)}
       getAriaValueText={words}
     >
-      <Base.Label className="dw-progress-label">{label}</Base.Label>
-      <span className="dw-progress-value" aria-hidden="true">
+      <Base.Label className="dz-progress-label">{label}</Base.Label>
+      <span className="dz-progress-value" aria-hidden="true">
         <Base.Value>{words}</Base.Value>
       </span>
-      <Base.Track className="dw-meter-track">
-        <Base.Indicator className="dw-meter-fill dw-fill" />
+      <Base.Track className="dz-meter-track">
+        <Base.Indicator className="dz-meter-fill dz-fill" />
       </Base.Track>
     </Base.Root>
   )

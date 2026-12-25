@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createElement } from 'react'
 import { describe, expect, it } from 'vitest'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { Equation, Figure } from '.'
 
 const style = (element: Element) => element.getAttribute('style') ?? ''
@@ -19,18 +19,18 @@ describe('Figure', () => {
     )
     const [given, counted] = screen.getAllByRole('figure')
     expect(given?.textContent).toContain('Figure 4. The log')
-    expect(style(given as Element)).toContain('dw-figure 4')
+    expect(style(given as Element)).toContain('dz-figure 4')
     // The number of this one is drawn by a CSS counter.
     expect(counted?.querySelector('[data-counted]')?.textContent).toBe('Figure')
   })
 
   it('shows its content large in a dialog', async () => {
     render(
-      <Dotwork>
+      <Dotzy>
         <Figure number={1} zoom caption="The log">
           <img src="x.png" alt="a log" />
         </Figure>
-      </Dotwork>,
+      </Dotzy>,
     )
     await userEvent.click(screen.getByRole('button', { name: 'Enlarge: Figure 1' }))
     const dialog = await screen.findByRole('dialog', { name: 'Figure 1' })

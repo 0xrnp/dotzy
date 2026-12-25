@@ -1,39 +1,39 @@
-@layer dotwork {
-  .dw-find {
+@layer dotzy {
+  .dz-find {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
     align-items: end;
     margin-bottom: 10px;
   }
-  .dw-find > .dw-field {
+  .dz-find > .dz-field {
     flex: 1 1 150px;
     max-width: 320px;
   }
   /* A search has no messages to leave room for. */
-  .dw-find .dw-field-messages {
+  .dz-find .dz-field-messages {
     display: none;
   }
-  .dw-find > .dw-toggle {
+  .dz-find > .dz-toggle {
     flex: none;
     white-space: nowrap;
     margin-bottom: 14px;
     margin-inline-start: 12px;
   }
-  .dw-find-count {
+  .dz-find-count {
     min-width: 7ch;
     margin: 0 8px 22px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
     text-align: end;
   }
-  .dw-find-moves {
+  .dz-find-moves {
     display: flex;
     flex: none;
     gap: 4px;
   }
-  .dw-find-moves > button {
+  .dz-find-moves > button {
     display: grid;
     flex: none;
     place-items: center;
@@ -42,24 +42,24 @@
     margin-bottom: 16px;
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     cursor: pointer;
   }
-  .dw-find-moves > button:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-find-moves > button:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-find-moves > button[aria-disabled] {
-    color: var(--dw-faint);
+  .dz-find-moves > button[aria-disabled] {
+    color: var(--dz-faint);
     cursor: default;
   }
-  .dw-find-moves > button:hover:not([aria-disabled]) {
-    background: var(--dw-line);
+  .dz-find-moves > button:hover:not([aria-disabled]) {
+    background: var(--dz-line);
   }
-  ::highlight(dw-found) {
-    background-color: var(--dw-accent);
-    color: var(--dw-ground);
+  ::highlight(dz-found) {
+    background-color: var(--dz-accent);
+    color: var(--dz-ground);
   }
 }

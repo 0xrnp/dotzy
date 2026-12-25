@@ -1,37 +1,37 @@
-@layer dotwork {
-  .dw-popover-positioner {
+@layer dotzy {
+  .dz-popover-positioner {
     z-index: 50;
   }
-  .dw-popover {
+  .dz-popover {
     width: max-content;
     max-width: min(320px, var(--available-width));
     max-height: var(--available-height);
     overflow-y: auto;
-    padding: 14px var(--dw-pad);
-    border: 1px solid var(--dw-edge);
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
-    color: var(--dw-ink);
+    padding: 14px var(--dz-pad);
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    color: var(--dz-ink);
     overflow-wrap: anywhere;
     transform-origin: var(--transform-origin);
     transition:
-      opacity var(--dw-move-snap),
-      transform var(--dw-move-settle);
+      opacity var(--dz-move-snap),
+      transform var(--dz-move-settle);
   }
-  .dw-popover:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-popover:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-popover > :last-child {
+  .dz-popover > :last-child {
     margin-bottom: 0;
   }
-  .dw-popover-title {
+  .dz-popover-title {
     margin: 0 0 6px;
     font-size: 1em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-popover[data-starting-style],
-  .dw-popover[data-ending-style] {
+  .dz-popover[data-starting-style],
+  .dz-popover[data-ending-style] {
     opacity: 0;
     transform: scale(0.96);
   }

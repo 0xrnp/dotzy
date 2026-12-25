@@ -1,13 +1,13 @@
-@layer dotwork {
-  .dw-histogram {
+@layer dotzy {
+  .dz-histogram {
     width: 100%;
     min-width: 0;
     margin: 0;
   }
-  .dw-histogram > figcaption {
-    color: var(--dw-quiet);
+  .dz-histogram > figcaption {
+    color: var(--dz-quiet);
   }
-  .dw-histogram-body {
+  .dz-histogram-body {
     direction: ltr;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -16,7 +16,7 @@
     font-size: 0.8125em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-histogram-names {
+  .dz-histogram-names {
     position: relative;
     display: flex;
     flex-wrap: wrap;
@@ -27,112 +27,112 @@
     padding: 0;
     list-style: none;
   }
-  .dw-histogram-name {
-    color: var(--dw-quiet);
+  .dz-histogram-name {
+    color: var(--dz-quiet);
   }
-  .dw-histogram-names strong {
-    font-weight: var(--dw-weight-strong);
+  .dz-histogram-names strong {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-histogram-names[data-fits] {
+  .dz-histogram-names[data-fits] {
     height: 3em;
   }
-  .dw-histogram-names[data-fits] > li {
+  .dz-histogram-names[data-fits] > li {
     position: absolute;
     top: 0;
     display: grid;
     justify-items: center;
     line-height: 1.5;
     white-space: nowrap;
-    transition: left var(--dw-move-reflow);
+    transition: left var(--dz-move-reflow);
   }
-  .dw-histogram-y {
+  .dz-histogram-y {
     display: grid;
     justify-items: end;
     align-content: start;
     min-width: 10px;
     padding-right: 12px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
-  .dw-histogram-y > span {
+  .dz-histogram-y > span {
     position: relative;
     grid-area: 1 / 1;
     height: 0;
     line-height: 0;
     white-space: nowrap;
-    transition: top var(--dw-move-reflow);
+    transition: top var(--dz-move-reflow);
   }
-  .dw-histogram-plot {
+  .dz-histogram-plot {
     position: relative;
   }
-  .dw-histogram-rule {
+  .dz-histogram-rule {
     position: absolute;
     inset-inline: 0;
     height: 1px;
-    background: var(--dw-line);
-    transition: top var(--dw-move-reflow);
+    background: var(--dz-line);
+    transition: top var(--dz-move-reflow);
   }
-  .dw-histogram-rule[data-zero] {
-    background: var(--dw-faint);
+  .dz-histogram-rule[data-zero] {
+    background: var(--dz-faint);
   }
-  .dw-histogram-bar {
+  .dz-histogram-bar {
     position: absolute;
     bottom: 0;
     padding-inline: 1px;
     transition:
-      left var(--dw-move-reflow),
-      width var(--dw-move-reflow),
-      height var(--dw-move-reflow),
-      opacity var(--dw-move-settle);
+      left var(--dz-move-reflow),
+      width var(--dz-move-reflow),
+      height var(--dz-move-reflow),
+      opacity var(--dz-move-settle);
   }
   /* Lit up to the one being read, as the line of a Chart is. */
-  .dw-histogram-bar[data-back] {
+  .dz-histogram-bar[data-back] {
     opacity: 0.35;
   }
-  .dw-histogram-fill {
+  .dz-histogram-fill {
     height: 100%;
-    color: var(--dw-histogram-tone, var(--dw-accent));
+    color: var(--dz-histogram-tone, var(--dz-accent));
   }
-  [data-open] > .dw-histogram-fill {
+  [data-open] > .dz-histogram-fill {
     margin-left: 4px;
     border: 1.5px dotted;
     border-bottom: 0;
   }
-  .dw-histogram-bar::after {
+  .dz-histogram-bar::after {
     position: absolute;
     inset: auto 1px -6px;
     height: 3px;
-    background: var(--dw-ink);
+    background: var(--dz-ink);
     scale: 0 1;
-    transition: scale var(--dw-move-snap);
+    transition: scale var(--dz-move-snap);
     content: "";
   }
-  .dw-histogram-bar[data-picked]::after {
+  .dz-histogram-bar[data-picked]::after {
     scale: 1;
   }
   /* The bars make room for the wire, so that the two are never mixed up. */
-  .dw-histogram-cut {
+  .dz-histogram-cut {
     position: absolute;
     inset-block: 0;
     width: 11px;
     translate: -50% 0;
-    background: var(--dw-ground);
-    transition: left var(--dw-move-reflow);
+    background: var(--dz-ground);
+    transition: left var(--dz-move-reflow);
   }
-  .dw-histogram-leads {
+  .dz-histogram-leads {
     position: absolute;
     pointer-events: none;
   }
-  .dw-histogram-leads > canvas {
+  .dz-histogram-leads > canvas {
     display: block;
     width: 100%;
     height: 100%;
   }
-  .dw-histogram-inspect {
+  .dz-histogram-inspect {
     position: absolute;
     inset: 0;
     touch-action: pan-y;
   }
-  .dw-histogram-input {
+  .dz-histogram-input {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -142,34 +142,34 @@
     background: none;
     pointer-events: none;
   }
-  .dw-histogram-input:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-histogram-input:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 8px;
   }
-  .dw-histogram-input::-webkit-slider-thumb {
+  .dz-histogram-input::-webkit-slider-thumb {
     appearance: none;
     width: 0;
     height: 0;
   }
-  .dw-histogram-input::-moz-range-thumb {
+  .dz-histogram-input::-moz-range-thumb {
     width: 0;
     height: 0;
     border: 0;
   }
-  .dw-histogram-x {
+  .dz-histogram-x {
     position: relative;
     grid-column: 2;
     height: 1.6em;
     margin-top: 10px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
-  .dw-histogram-x > span {
+  .dz-histogram-x > span {
     position: absolute;
     white-space: nowrap;
     transform: translateX(-50%);
-    transition: left var(--dw-move-reflow);
+    transition: left var(--dz-move-reflow);
   }
-  .dw-histogram-foot {
+  .dz-histogram-foot {
     display: flex;
     flex-wrap: wrap;
     grid-column: 1 / -1;
@@ -177,29 +177,29 @@
     justify-content: space-between;
     min-height: 1.6em;
     margin-top: 6px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 1.077em;
   }
-  .dw-histogram-busy {
+  .dz-histogram-busy {
     position: absolute;
     bottom: -14px;
   }
-  .dw-histogram-empty {
+  .dz-histogram-empty {
     display: grid;
     align-content: center;
     justify-items: center;
     height: 100%;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 1.23em;
     text-align: center;
   }
-  .dw-histogram-empty > .dw-wire {
+  .dz-histogram-empty > .dz-wire {
     width: min(260px, 100%);
     height: 44px;
   }
   @media (forced-colors: active) {
-    .dw-histogram-fill,
-    .dw-histogram-leads {
+    .dz-histogram-fill,
+    .dz-histogram-leads {
       forced-color-adjust: none;
     }
   }

@@ -10,7 +10,7 @@ function ColorFieldDemo() {
         label="links in your posts"
         value={link}
         onValueChange={setLink}
-        against="var(--dw-ground)"
+        against="var(--dz-ground)"
       />
       <ColorField
         label="label of this shelf"
@@ -29,6 +29,6 @@ export default {
   title: 'Color field',
   order: 52.1,
   note: 'Colours of the theme first, then any other. It says in words how well one reads.',
-  code: '<ColorField label="links" value={color} onValueChange={setColor} against="var(--dw-ground)" />',
+  code: '<ColorField label="links" value={color} onValueChange={setColor} against="var(--dz-ground)" />',
   Demo: ColorFieldDemo,
 } satisfies Demo

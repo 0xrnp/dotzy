@@ -16,7 +16,7 @@ import { useLater, useWidth } from '../chart/use-plot'
 import { cssColor } from '../engine/palette'
 import type { Tone } from '../engine/wire'
 import { useLocale } from '../look/locale'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import { Wire } from '../wire'
 import { Cloud, DOT, dotsOf, PAD, widthOf } from './cloud'
@@ -109,7 +109,7 @@ function Mark({ look, reach, color }: { look: number; reach: number; color: Tone
   const size = widthOf(reach)
   return (
     <svg
-      className="dw-scatter-mark"
+      className="dz-scatter-mark"
       viewBox={`${-size / 2} ${-size / 2} ${size} ${size}`}
       width={size}
       height={size}
@@ -235,7 +235,7 @@ export function Scatter<Row extends object>({
   const caption = useId()
   const locale = useLocale()
   const live = useLive()
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const canvas = useRef<HTMLCanvasElement>(null)
   const cloud = useRef<Cloud | null>(null)
   const [plotBox, width] = useWidth<HTMLDivElement>()
@@ -346,13 +346,13 @@ export function Scatter<Row extends object>({
   return (
     <figure
       {...rest}
-      className={className ? `dw-scatter ${className}` : 'dw-scatter'}
+      className={className ? `dz-scatter ${className}` : 'dz-scatter'}
       aria-labelledby={caption}
       aria-busy={loading || undefined}
     >
       <figcaption id={caption}>{label}</figcaption>
       {grouped && !empty ? (
-        <div className="dw-scatter-groups">
+        <div className="dz-scatter-groups">
           {model.groups.map((key, i) => (
             <button
               key={key}
@@ -375,32 +375,32 @@ export function Scatter<Row extends object>({
       ) : null}
 
       {empty ? null : (
-        <span className="dw-scatter-axis" aria-hidden="true">
+        <span className="dz-scatter-axis" aria-hidden="true">
           {yLabel}
         </span>
       )}
-      <div className="dw-scatter-body">
-        <div className="dw-scatter-y" aria-hidden="true">
+      <div className="dz-scatter-body">
+        <div className="dz-scatter-y" aria-hidden="true">
           {model.y.ticks.map((tick) => (
             <span key={tick} style={{ top: toY(tick) }}>
               {readers.y(tick)}
             </span>
           ))}
         </div>
-        <div ref={plotBox} className="dw-scatter-plot" style={{ height }}>
+        <div ref={plotBox} className="dz-scatter-plot" style={{ height }}>
           {model.y.ticks.map((tick) => (
             <div
               key={tick}
-              className="dw-scatter-rule"
+              className="dz-scatter-rule"
               data-zero={tick === 0 || undefined}
               style={{ top: toY(tick) }}
             />
           ))}
-          <span className="dw-scatter-canvas" style={{ inset: -PAD }} aria-hidden="true">
+          <span className="dz-scatter-canvas" style={{ inset: -PAD }} aria-hidden="true">
             <canvas ref={canvas} />
           </span>
           {empty ? (
-            <div className="dw-scatter-empty">
+            <div className="dz-scatter-empty">
               {loading ? (
                 <Wire signal="busy" options={BUSY} />
               ) : (
@@ -424,10 +424,10 @@ export function Scatter<Row extends object>({
             />
           ) : null}
           {loading && !empty ? (
-            <Wire className="dw-scatter-busy" signal="busy" options={BUSY} />
+            <Wire className="dz-scatter-busy" signal="busy" options={BUSY} />
           ) : null}
         </div>
-        <div className="dw-scatter-x" aria-hidden="true">
+        <div className="dz-scatter-x" aria-hidden="true">
           {ticks.map(({ key, at, label: text }) => (
             <span key={key} style={{ left: `${at * 100}%` }}>
               {text}
@@ -436,14 +436,14 @@ export function Scatter<Row extends object>({
         </div>
       </div>
       {empty ? null : (
-        <div className="dw-scatter-foot" aria-hidden="true">
-          <span className="dw-scatter-sizes">
+        <div className="dz-scatter-foot" aria-hidden="true">
+          <span className="dz-scatter-sizes">
             {sizes && sizeLabel ? (
               <>
                 {sizeLabel}
-                <Mark look={0} reach={smallest} color="var(--dw-quiet)" />
+                <Mark look={0} reach={smallest} color="var(--dz-quiet)" />
                 {readers.size(sizes.least)}
-                <Mark look={0} reach={largest} color="var(--dw-quiet)" />
+                <Mark look={0} reach={largest} color="var(--dz-quiet)" />
                 {readers.size(sizes.most)}
               </>
             ) : null}
@@ -452,7 +452,7 @@ export function Scatter<Row extends object>({
         </div>
       )}
 
-      <div className="dw-hidden dw-scatter-data">
+      <div className="dz-hidden dz-scatter-data">
         {tableModel && tableModel.points.length > 0 ? (
           <Data
             model={tableModel}
@@ -469,7 +469,7 @@ export function Scatter<Row extends object>({
           />
         ) : null}
       </div>
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {loading ? loadingText : null}
       </span>
     </figure>

@@ -1,29 +1,29 @@
-@layer dotwork {
-  .dw-split {
+@layer dotzy {
+  .dz-split {
     display: flex;
     width: 100%;
     height: 100%;
     min-width: 0;
     min-height: 0;
   }
-  .dw-split[data-direction="vertical"] {
+  .dz-split[data-direction="vertical"] {
     flex-direction: column;
   }
-  .dw-split[data-dragging] {
+  .dz-split[data-dragging] {
     user-select: none;
   }
-  .dw-split-pane {
+  .dz-split-pane {
     min-width: 0;
     min-height: 0;
     overflow: auto;
   }
-  .dw-split-pane[data-closed] {
+  .dz-split-pane[data-closed] {
     visibility: hidden;
   }
-  .dw-split-rest {
+  .dz-split-rest {
     flex: 1 1 0;
   }
-  .dw-split-divider {
+  .dz-split-divider {
     position: relative;
     z-index: 1;
     flex: 0 0 12px;
@@ -32,44 +32,44 @@
     touch-action: none;
     container-type: size;
   }
-  .dw-split-divider[data-orientation="horizontal"] {
+  .dz-split-divider[data-orientation="horizontal"] {
     cursor: row-resize;
   }
   /* Wider than it looks, so that it is easy to take hold of. */
-  .dw-split-divider::before {
+  .dz-split-divider::before {
     content: "";
     position: absolute;
     inset: 0 -6px;
   }
-  .dw-split-divider[data-orientation="horizontal"]::before {
+  .dz-split-divider[data-orientation="horizontal"]::before {
     inset: -6px 0;
   }
-  .dw-split-divider::after {
+  .dz-split-divider::after {
     content: "";
     position: absolute;
     inset: 0;
     width: 4px;
     height: 28px;
     margin: auto;
-    border-radius: var(--dw-radius);
-    outline: 4px solid var(--dw-ground);
-    background: var(--dw-faint);
-    transition: scale var(--dw-move-snap);
+    border-radius: var(--dz-radius);
+    outline: 4px solid var(--dz-ground);
+    background: var(--dz-faint);
+    transition: scale var(--dz-move-snap);
   }
-  .dw-split-divider[data-orientation="horizontal"]::after {
+  .dz-split-divider[data-orientation="horizontal"]::after {
     width: 28px;
     height: 4px;
   }
-  .dw-split-divider:is(:hover, :focus-visible)::after,
-  .dw-split[data-dragging] > .dw-split-divider::after {
-    background: var(--dw-accent);
+  .dz-split-divider:is(:hover, :focus-visible)::after,
+  .dz-split[data-dragging] > .dz-split-divider::after {
+    background: var(--dz-accent);
   }
-  .dw-split-divider:focus-visible::before {
-    outline: 2px solid var(--dw-accent);
+  .dz-split-divider:focus-visible::before {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
   /* A wire is drawn left to right, so an upright one is turned. */
-  .dw-split-divider > .dw-split-wire {
+  .dz-split-divider > .dz-split-wire {
     position: absolute;
     top: 0;
     left: 12px;
@@ -78,7 +78,7 @@
     transform-origin: 0 0;
     rotate: 90deg;
   }
-  .dw-split-divider[data-orientation="horizontal"] > .dw-split-wire {
+  .dz-split-divider[data-orientation="horizontal"] > .dz-split-wire {
     left: 0;
     width: 100%;
     rotate: none;

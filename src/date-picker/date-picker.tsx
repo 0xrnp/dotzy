@@ -7,7 +7,7 @@ import { HeldInput } from '../form/held-input'
 import { useTell } from '../form/tell'
 import { Icon } from '../look/icon'
 import { useLocale } from '../look/locale'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import { intlFor, toIsoDay, toLocalDay } from './dates'
 import './date-picker.css'
@@ -51,26 +51,26 @@ export interface DatePickerProps
 const WIRE = { taper: false, swell: 0.4, sag: 4, gap: 7, still: true } as const
 
 const CLASSES = {
-  root: 'dw-date-calendar',
-  months: 'dw-date-months',
-  month: 'dw-date-month',
-  month_caption: 'dw-date-caption',
-  caption_label: 'dw-date-title',
-  button_previous: 'dw-date-previous',
-  button_next: 'dw-date-next',
-  month_grid: 'dw-date-grid',
-  weekdays: 'dw-date-weekdays',
-  weekday: 'dw-date-weekday',
-  weeks: 'dw-date-weeks',
-  week: 'dw-date-week',
-  day: 'dw-date-day',
-  day_button: 'dw-date-button',
-  today: 'dw-date-today',
-  selected: 'dw-date-selected',
-  disabled: 'dw-date-disabled',
-  hidden: 'dw-date-hidden',
-  outside: 'dw-date-outside',
-  focused: 'dw-date-focused',
+  root: 'dz-date-calendar',
+  months: 'dz-date-months',
+  month: 'dz-date-month',
+  month_caption: 'dz-date-caption',
+  caption_label: 'dz-date-title',
+  button_previous: 'dz-date-previous',
+  button_next: 'dz-date-next',
+  month_grid: 'dz-date-grid',
+  weekdays: 'dz-date-weekdays',
+  weekday: 'dz-date-weekday',
+  weeks: 'dz-date-weeks',
+  week: 'dz-date-week',
+  day: 'dz-date-day',
+  day_button: 'dz-date-button',
+  today: 'dz-date-today',
+  selected: 'dz-date-selected',
+  disabled: 'dz-date-disabled',
+  hidden: 'dz-date-hidden',
+  outside: 'dz-date-outside',
+  focused: 'dz-date-focused',
 }
 
 function Day({ onKeyDown, ...rest }: DayButtonProps) {
@@ -132,7 +132,7 @@ export function DatePicker({
   const language = useLocale(locale)
   const intl = useMemo(() => intlFor(language), [language])
 
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
 
   const generated = useId()
   const id = idProp ?? `${generated}trigger`
@@ -153,17 +153,17 @@ export function DatePicker({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `dw-date ${className}` : 'dw-date'}
+      className={className ? `dz-date ${className}` : 'dz-date'}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Head required={required} requiredLabel={requiredLabel}>
-        <label className="dw-field-label dw-date-label" id={labelId} htmlFor={id}>
+        <label className="dz-field-label dz-date-label" id={labelId} htmlFor={id}>
           {label}
         </label>
       </Head>
       <Popover.Root open={open} onOpenChange={(next) => setOpen(next)}>
-        <div className="dw-date-field">
+        <div className="dz-date-field">
           <Popover.Trigger
             {...rest}
             ref={trigger}
@@ -176,7 +176,7 @@ export function DatePicker({
               describedBy,
               (description || message) && messagesId,
             )}
-            className="dw-date-trigger"
+            className="dz-date-trigger"
           >
             <span
               id={valueId}
@@ -190,7 +190,7 @@ export function DatePicker({
           {clearable && value && !disabled ? (
             <button
               type="button"
-              className="dw-date-clear"
+              className="dz-date-clear"
               aria-labelledby={`${valueId}clear ${labelId}`}
               onClick={() => {
                 setValue(null)
@@ -201,7 +201,7 @@ export function DatePicker({
             </button>
           ) : null}
           <Wire
-            className="dw-date-wire"
+            className="dz-date-wire"
             signal={message ? 'strained' : open ? 'lit' : 'idle'}
             value={message && open ? 1 : undefined}
             options={WIRE}
@@ -217,13 +217,13 @@ export function DatePicker({
           />
         </div>
         <Popover.Portal container={portal}>
-          <Popover.Positioner className="dw-date-positioner" sideOffset={6} align="start">
+          <Popover.Positioner className="dz-date-positioner" sideOffset={6} align="start">
             <Popover.Popup
               ref={popup}
-              className="dw-date-popup"
+              className="dz-date-popup"
               aria-labelledby={labelId}
               initialFocus={() =>
-                popup.current?.querySelector<HTMLElement>('.dw-date-button[tabindex="0"]') ?? true
+                popup.current?.querySelector<HTMLElement>('.dz-date-button[tabindex="0"]') ?? true
               }
             >
               <DayPicker

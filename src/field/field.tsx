@@ -65,7 +65,7 @@ export function Field({
   })
 
   useEffect(() => {
-    const control = root.current?.querySelector('.dw-field-input')
+    const control = root.current?.querySelector('.dz-field-input')
     if (!control || !check) return
     checks.set(control, check)
     return () => {
@@ -78,20 +78,20 @@ export function Field({
   return (
     <BaseField.Root
       ref={root}
-      className={className ? `dw-field ${className}` : 'dw-field'}
+      className={className ? `dz-field ${className}` : 'dz-field'}
       name={name}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Head required={required} requiredLabel={requiredLabel}>
-        <BaseField.Label className="dw-field-label">{label}</BaseField.Label>
+        <BaseField.Label className="dz-field-label">{label}</BaseField.Label>
       </Head>
       <BaseField.Control
         {...rest}
         {...(multiline ? { render: <textarea rows={rows} /> } : {})}
         {...(value === undefined ? { defaultValue } : { value })}
         required={required}
-        className="dw-field-input"
+        className="dz-field-input"
         onValueChange={(next, details) => {
           onValueChange?.(next, details)
           if (!details.isCanceled) setTyped(next)
@@ -107,7 +107,7 @@ export function Field({
         }}
       />
       <Wire
-        className="dw-field-wire"
+        className="dz-field-wire"
         signal={message ? 'strained' : focused ? 'lit' : 'idle'}
         value={message && focused ? 1 : undefined}
         options={WIRE}

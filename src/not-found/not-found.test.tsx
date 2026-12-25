@@ -8,12 +8,12 @@ afterEach(stop)
 
 const play = () => screen.getByRole('button', { name: 'Play a game while you are here' })
 const cut = (container: HTMLElement) =>
-  container.querySelector('.dw-not-found-cut')?.getAttribute('data-signal')
+  container.querySelector('.dz-not-found-cut')?.getAttribute('data-signal')
 
 describe('NotFound', () => {
   it('says the number, what happened and the way home', () => {
     const { container } = render(<NotFound />)
-    expect(container.querySelector('.dw-not-found-code')?.textContent).toBe('404')
+    expect(container.querySelector('.dz-not-found-code')?.textContent).toBe('404')
     expect(screen.getByRole('heading', { level: 1, name: 'This page is not here' })).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Go home' }).getAttribute('href')).toBe('/')
   })
@@ -31,7 +31,7 @@ describe('NotFound', () => {
         It was removed.
       </NotFound>,
     )
-    expect(container.querySelector('.dw-not-found-code')?.textContent).toBe('410')
+    expect(container.querySelector('.dz-not-found-code')?.textContent).toBe('410')
     expect(screen.getByRole('heading', { level: 2, name: 'Gone' })).toBeTruthy()
     expect(screen.getByText('It was removed.')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Start again' }).getAttribute('href')).toBe('/start')
@@ -40,7 +40,7 @@ describe('NotFound', () => {
 
   it('shows 404 for a number that is none', () => {
     const { container } = render(<NotFound code={Number.NaN} />)
-    expect(container.querySelector('.dw-not-found-code')?.textContent).toBe('404')
+    expect(container.querySelector('.dz-not-found-code')?.textContent).toBe('404')
   })
 
   it('gives everything a router needs to its link', () => {
@@ -56,7 +56,7 @@ describe('NotFound', () => {
     )
     const home = screen.getByRole('link', { name: 'Go home' })
     expect(home.getAttribute('href')).toBe('/app/in')
-    expect(home.className).toContain('dw-not-found-home')
+    expect(home.className).toContain('dz-not-found-home')
   })
 
   it('joins the cut wire while the way home is pointed at or focused', () => {
@@ -105,7 +105,7 @@ describe('NotFound', () => {
 
   it('renders on a server with its link, and without a button that does nothing', () => {
     const html = renderToString(<NotFound className="mine" />)
-    expect(html).toContain('dw-not-found mine')
+    expect(html).toContain('dz-not-found mine')
     expect(html).toContain('href="/"')
     expect(html).not.toContain('<button')
   })

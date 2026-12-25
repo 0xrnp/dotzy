@@ -2,7 +2,7 @@ import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Motion } from '../engine/wire'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { Burst, useBurst } from '.'
 import { flights } from './launch'
 import { outline } from './outline'
@@ -23,7 +23,7 @@ function Like({ show = true }: { show?: boolean }) {
   )
 }
 
-const rings = () => document.querySelectorAll('.dw-burst-dots')
+const rings = () => document.querySelectorAll('.dz-burst-dots')
 
 beforeEach(() => {
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 20, 80, 30))
@@ -62,11 +62,11 @@ it('sends every dot outwards, and not too many of them', () => {
 
 describe('Burst', () => {
   const page = (when: boolean, motion: Motion = 'lively') => (
-    <Dotwork motion={motion}>
+    <Dotzy motion={motion}>
       <Burst when={when} className="mine">
         Saved
       </Burst>
-    </Dotwork>
+    </Dotzy>
   )
 
   it('waits until it becomes true, each time, and clears up', () => {
@@ -76,12 +76,12 @@ describe('Burst', () => {
     rerender(page(false))
     rerender(page(true))
     expect(rings()).toHaveLength(1)
-    expect(container.querySelector('[data-dw-portal] .dw-burst-dots[aria-hidden]')).toBeTruthy()
+    expect(container.querySelector('[data-dz-portal] .dz-burst-dots[aria-hidden]')).toBeTruthy()
     rerender(page(true))
     expect(rings()).toHaveLength(1)
     act(() => vi.advanceTimersByTime(3000))
     expect(rings()).toHaveLength(0)
-    expect(screen.getByText('Saved').className).toBe('dw-burst mine')
+    expect(screen.getByText('Saved').className).toBe('dz-burst mine')
   })
 
   it('shows nothing when motion is off', () => {
@@ -97,7 +97,7 @@ describe('useBurst', () => {
     await userEvent.click(screen.getByRole('button', { name: 'go' }))
     const [ring] = rings()
     expect(ring?.parentElement).toBe(document.body)
-    expect((ring as SVGElement | undefined)?.style.color).toBe('var(--dw-good)')
+    expect((ring as SVGElement | undefined)?.style.color).toBe('var(--dz-good)')
   })
 
   it('does nothing when the element is gone', async () => {

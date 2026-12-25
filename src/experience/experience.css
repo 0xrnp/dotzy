@@ -1,122 +1,122 @@
-@layer dotwork {
-  .dw-experience {
+@layer dotzy {
+  .dz-experience {
     width: 100%;
     min-width: 0;
     margin: 0;
     padding: 0;
     list-style: none;
-    container: dw-experience / inline-size;
+    container: dz-experience / inline-size;
   }
-  .dw-role {
+  .dz-role {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 10px 28px;
   }
-  .dw-role + .dw-role {
+  .dz-role + .dz-role {
     margin-top: 48px;
   }
-  .dw-role-when {
+  .dz-role-when {
     display: flex;
     flex-wrap: wrap;
     gap: 0 14px;
     align-content: start;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
     line-height: 1.7;
   }
-  .dw-role-dates {
-    color: var(--dw-ink);
+  .dz-role-dates {
+    color: var(--dz-ink);
   }
-  .dw-role-track {
+  .dz-role-track {
     position: relative;
     flex: 0 0 100%;
     height: 8px;
     margin-top: 8px;
   }
   /* The years before and after, as faint as a wire at rest. */
-  .dw-role-track::before {
+  .dz-role-track::before {
     content: "";
     position: absolute;
     inset: 3px 0 auto;
-    border-top: 1px dotted var(--dw-faint);
+    border-top: 1px dotted var(--dz-faint);
   }
-  .dw-role-track > span {
+  .dz-role-track > span {
     position: absolute;
     inset-block: 0;
-    left: calc(var(--dw-from) * 100%);
-    width: calc(var(--dw-share) * 100%);
+    left: calc(var(--dz-from) * 100%);
+    width: calc(var(--dz-share) * 100%);
     min-width: 8px;
-    border-radius: min(var(--dw-radius), 3px);
-    color: var(--dw-accent);
+    border-radius: min(var(--dz-radius), 3px);
+    color: var(--dz-accent);
   }
-  .dw-role-text {
+  .dz-role-text {
     min-width: 0;
     max-width: 40rem;
     overflow-wrap: break-word;
   }
-  .dw-role-title {
+  .dz-role-title {
     margin: 0;
     font-size: 1.0625em;
     font-weight: inherit;
     line-height: 1.5;
   }
-  .dw-role-org {
+  .dz-role-org {
     display: flex;
     flex-wrap: wrap;
     gap: 0 14px;
     margin: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
-  .dw-role-org > a {
+  .dz-role-org > a {
     color: inherit;
     text-decoration: underline 1px;
     text-underline-offset: 4px;
   }
-  .dw-role-org > a:hover {
+  .dz-role-org > a:hover {
     text-decoration-thickness: 2px;
   }
-  .dw-role-org > a:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-role-org > a:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-role-overlap {
+  .dz-role-overlap {
     margin: 2px 0 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-role-summary,
-  .dw-role-did,
-  .dw-role-outcome {
+  .dz-role-summary,
+  .dz-role-did,
+  .dz-role-outcome {
     margin: 10px 0 0;
-    font-family: var(--dw-font-prose, var(--dw-font));
-    font-variation-settings: var(--dw-font-prose-settings, normal);
+    font-family: var(--dz-font-prose, var(--dz-font));
+    font-variation-settings: var(--dz-font-prose-settings, normal);
     line-height: 1.6;
   }
-  .dw-role-did {
+  .dz-role-did {
     display: grid;
     gap: 4px;
     padding-inline-start: 1.1em;
     list-style: disc;
   }
   /* What was done steps back, so that what came of it stands out. */
-  .dw-role-summary,
-  .dw-role-did {
-    color: var(--dw-quiet);
+  .dz-role-summary,
+  .dz-role-did {
+    color: var(--dz-quiet);
   }
-  .dw-experience-empty {
+  .dz-experience-empty {
     margin: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
-  @container dw-experience (width >= 44rem) {
-    .dw-role {
+  @container dz-experience (width >= 44rem) {
+    .dz-role {
       grid-template-columns: 12rem minmax(0, 1fr);
     }
-    .dw-role-when {
+    .dz-role-when {
       flex-direction: column;
       flex-wrap: nowrap;
     }
-    .dw-role-track {
+    .dz-role-track {
       flex: none;
       width: 100%;
     }
@@ -124,41 +124,41 @@
 
   @media print {
     /* Paper is white, whatever the theme is, and the text of a dark one is not dark. */
-    .dw-experience {
-      --dw-ink: CanvasText;
-      --dw-quiet: CanvasText;
-      --dw-accent: CanvasText;
-      --dw-line: GrayText;
+    .dz-experience {
+      --dz-ink: CanvasText;
+      --dz-quiet: CanvasText;
+      --dz-accent: CanvasText;
+      --dz-line: GrayText;
       color: CanvasText;
       color-scheme: light;
       font-size: 10.5pt;
     }
-    .dw-role {
+    .dz-role {
       grid-template-columns: 10rem minmax(0, 1fr);
       break-inside: avoid;
     }
-    .dw-role + .dw-role {
+    .dz-role + .dz-role {
       margin-top: 14pt;
     }
-    .dw-role-text {
+    .dz-role-text {
       max-width: none;
     }
     /* There is no second colour on paper to tell a name from the rest. */
-    .dw-role-title {
-      font-weight: var(--dw-weight-strong);
+    .dz-role-title {
+      font-weight: var(--dz-weight-strong);
     }
     /* Browsers leave backgrounds out, but not borders. */
-    .dw-role-track > span {
+    .dz-role-track > span {
       box-sizing: border-box;
       height: 0;
       margin-top: 2px;
-      border-top: 3px solid var(--dw-accent);
+      border-top: 3px solid var(--dz-accent);
       background: none;
       mask: none;
     }
-    .dw-role-summary,
-    .dw-role-did,
-    .dw-role-outcome {
+    .dz-role-summary,
+    .dz-role-did,
+    .dz-role-outcome {
       margin-top: 4pt;
       line-height: 1.4;
     }

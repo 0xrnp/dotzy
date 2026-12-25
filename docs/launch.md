@@ -31,7 +31,7 @@ Then on GitHub: Settings, General, Danger Zone, Change visibility.
 
 Check, signed out:
 
-- <https://github.com/0xrnp/dotwork> opens, the README reads well and the licence
+- <https://github.com/0xrnp/dotzy> opens, the README reads well and the licence
   shows as MIT.
 - The `check` workflow is green under Actions.
 - Issues are on. Turn on secret scanning and private vulnerability reporting
@@ -39,21 +39,21 @@ Check, signed out:
 
 ## 2. Publish to npm
 
-On 25 Dec 2026 the name `dotwork` was free. npm can still refuse a name that is
+On 25 Dec 2026 the name `dotzy` was free. npm can still refuse a name that is
 too close to another one, and only says so when you publish. If it does, use the
-scoped name `@0xrnp/dotwork`: change `name` in `package.json`, then search for
-every import and install of `dotwork` and change those too:
+scoped name `@0xrnp/dotzy`: change `name` in `package.json`, then search for
+every import and install of `dotzy` and change those too:
 
 ```sh
-git grep -nE "['\"\`]dotwork(/[^'\"\`]*)?['\"\`]|(install|add|i) dotwork|node_modules/dotwork|[{ ]dotwork:"
+git grep -nE "['\"\`]dotzy(/[^'\"\`]*)?['\"\`]|(install|add|i) dotzy|node_modules/dotzy|[{ ]dotzy:"
 ```
 
-That finds imports such as `'dotwork'` and `'dotwork/styles.css'`, install
+That finds imports such as `'dotzy'` and `'dotzy/styles.css'`, install
 commands, the line in `scripts/api.mjs` that writes the examples of the docs and
 the `paths` entry in `scripts/guides.mjs`. Run `pnpm check` afterwards.
 
 1. Have an npm account with two-factor sign-in, then `npm login`.
-2. `npm view dotwork` should still answer 404.
+2. `npm view dotzy` should still answer 404.
 3. Delete `"private": true` from `package.json`. It is there so that nothing is
    published by accident. Commit and push.
 4. Look, then publish. The build runs by itself before packing. A version can
@@ -68,9 +68,9 @@ the `paths` entry in `scripts/guides.mjs`. Run `pnpm check` afterwards.
 Check, in an empty folder elsewhere:
 
 ```sh
-npm view dotwork version        # 0.1.0
+npm view dotzy version        # 0.1.0
 npm create vite@latest try -- --template react-ts
-cd try && npm install && npm install dotwork
+cd try && npm install && npm install dotzy
 ```
 
 Put the example of the README in `src/App.tsx`, then `npm run dev` and
@@ -86,8 +86,8 @@ Once, by hand, from your own machine:
 ```sh
 pnpm build:www
 npx wrangler login
-npx wrangler pages project create dotwork --production-branch main
-npx wrangler pages deploy www/dist --project-name dotwork --branch main
+npx wrangler pages project create dotzy --production-branch main
+npx wrangler pages deploy www/dist --project-name dotzy --branch main
 ```
 
 Run the first and last line again for every change. To have Cloudflare build on
@@ -111,13 +111,13 @@ Check:
   answer.
 - In a fresh project with a `components.json` (`npx shadcn@latest init`),
   `npx shadcn@latest add https://dots.0xrnp.in/r/canvas.json` adds
-  `components/dotwork/` and the project builds.
+  `components/dotzy/` and the project builds.
 - On your phone, in light and in dark.
 
 ## If something is wrong
 
 - Website: in the project's Deployments, roll back to the one before.
-- npm: publish a fix as `0.1.1`. `npm deprecate dotwork@0.1.0 "reason"` warns
+- npm: publish a fix as `0.1.1`. `npm deprecate dotzy@0.1.0 "reason"` warns
   those who install the broken one. Unpublishing is limited and the number stays
   used.
 - Repository: it can be made private again, but what was copied stays copied.

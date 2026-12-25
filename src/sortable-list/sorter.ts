@@ -112,8 +112,8 @@ export class Sorter implements Moving {
     const home = this.#lanes.find(({ rows }) => rows.includes(own))
     for (const [name, list] of this.#lists) {
       const more = name === to.list && name !== home?.key
-      if (more) list.style.setProperty('--dw-sort-room', px(own.height + (home?.gap ?? 0)))
-      else list.style.removeProperty('--dw-sort-room')
+      if (more) list.style.setProperty('--dz-sort-room', px(own.height + (home?.gap ?? 0)))
+      else list.style.removeProperty('--dz-sort-room')
     }
   }
 
@@ -168,7 +168,7 @@ export class Sorter implements Moving {
   rest(): void {
     this.#held = null
     this.#measure()
-    for (const list of this.#lists.values()) list.style.removeProperty('--dw-sort-room')
+    for (const list of this.#lists.values()) list.style.removeProperty('--dz-sort-room')
     const before = this.#seen ?? this.#places
     this.#places = this.#layout()
     this.#seen = null

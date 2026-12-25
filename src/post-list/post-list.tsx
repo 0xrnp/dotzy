@@ -2,7 +2,7 @@ import { type ComponentPropsWithoutRef, type ReactNode, useId, useState } from '
 import { Button } from '../button'
 import { Field } from '../field'
 import { plainLink, type RenderLink } from '../link/link'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import { countTags, TagFilter } from '../project/tag-filter'
 import './post-list.css'
@@ -112,7 +112,7 @@ export function PostList({
   ...rest
 }: PostListProps) {
   const scripted = useLive()
-  const { locale = 'en-GB' } = useDotwork()
+  const { locale = 'en-GB' } = useDotzy()
   const write = formatDate ?? dayIn(locale)
   const id = useId()
   const [query, setQuery] = useState('')
@@ -128,10 +128,10 @@ export function PostList({
   const Title = headingLevel === 2 ? 'h3' : headingLevel === 3 ? 'h4' : 'h5'
 
   return (
-    <div {...rest} className={className ? `dw-posts ${className}` : 'dw-posts'}>
+    <div {...rest} className={className ? `dz-posts ${className}` : 'dz-posts'}>
       {/* Without scripts these would do nothing. The posts are plain links and stay. */}
       {scripted && posts.length > 0 && (searchable || tags.length > 1) ? (
-        <div className="dw-posts-tools">
+        <div className="dz-posts-tools">
           {searchable ? (
             <Field type="search" label={searchLabel} value={query} onValueChange={setQuery} />
           ) : null}
@@ -146,44 +146,44 @@ export function PostList({
           ) : null}
         </div>
       ) : null}
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {query.trim() || chosen ? countText(found.length) : null}
       </span>
 
       {groupByYear(found).map(({ year, posts }) => (
-        <section key={year} className="dw-posts-year" aria-labelledby={`${id}-${year}`}>
-          <Year id={`${id}-${year}`} className="dw-posts-heading">
+        <section key={year} className="dz-posts-year" aria-labelledby={`${id}-${year}`}>
+          <Year id={`${id}-${year}`} className="dz-posts-heading">
             {year ?? undatedLabel}
           </Year>
           <ul>
             {posts.map((post) => (
-              <li key={post.href} className="dw-post">
+              <li key={post.href} className="dz-post">
                 <time
-                  className="dw-post-date"
+                  className="dz-post-date"
                   dateTime={year === null ? undefined : post.date}
                   suppressHydrationWarning
                 >
                   {write(post.date)}
                 </time>
-                <div className="dw-post-text">
-                  <Title className="dw-post-title">
+                <div className="dz-post-text">
+                  <Title className="dz-post-title">
                     {renderLink({
                       href: post.href,
-                      className: 'dw-post-link',
+                      className: 'dz-post-link',
                       children: post.title,
                     })}
                   </Title>
-                  {post.summary ? <p className="dw-post-summary">{post.summary}</p> : null}
+                  {post.summary ? <p className="dz-post-summary">{post.summary}</p> : null}
                   {post.series ? (
-                    <p className="dw-post-series">{seriesLabel(post.series)}</p>
+                    <p className="dz-post-series">{seriesLabel(post.series)}</p>
                   ) : null}
                 </div>
-                <p className="dw-post-about">
+                <p className="dz-post-about">
                   {post.tags?.map((one) => (
                     <span key={one}>{one}</span>
                   ))}
                   {post.readingTime === undefined ? null : (
-                    <span className="dw-post-time">{readingTimeLabel(post.readingTime)}</span>
+                    <span className="dz-post-time">{readingTimeLabel(post.readingTime)}</span>
                   )}
                 </p>
               </li>
@@ -191,9 +191,9 @@ export function PostList({
           </ul>
         </section>
       ))}
-      {posts.length === 0 ? <p className="dw-posts-empty">{emptyText}</p> : null}
+      {posts.length === 0 ? <p className="dz-posts-empty">{emptyText}</p> : null}
       {posts.length > 0 && found.length === 0 ? (
-        <div className="dw-posts-empty">
+        <div className="dz-posts-empty">
           <p>{noMatchText}</p>
           <Button
             variant="quiet"

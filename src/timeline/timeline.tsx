@@ -121,12 +121,12 @@ export function Timeline({
     return Number.NEGATIVE_INFINITY
   }
 
-  if (items.length === 0) return <p className="dw-timeline-empty">{emptyText}</p>
+  if (items.length === 0) return <p className="dz-timeline-empty">{emptyText}</p>
   return (
     <ol
       {...rest}
       aria-label={label}
-      className={className ? `dw-timeline ${className}` : 'dw-timeline'}
+      className={className ? `dz-timeline ${className}` : 'dz-timeline'}
       data-newest-first={newestFirst || undefined}
     >
       {read.map(({ item, time }, i) => {
@@ -142,17 +142,17 @@ export function Timeline({
         return (
           <li key={item.id} data-signal={item.signal} data-ahead={ahead || undefined}>
             <span
-              className="dw-timeline-rail"
+              className="dz-timeline-rail"
               aria-hidden="true"
               style={
                 item.color
-                  ? ({ '--dw-timeline-color': cssColor(item.color) } as CSSProperties)
+                  ? ({ '--dz-timeline-color': cssColor(item.color) } as CSSProperties)
                   : undefined
               }
             >
-              <span className="dw-timeline-node" />
+              <span className="dz-timeline-node" />
               {i < read.length - 1 ? (
-                <span className="dw-timeline-link">
+                <span className="dz-timeline-link">
                   <Wire
                     signal={signal ?? 'idle'}
                     value={signal ? undefined : share}
@@ -162,18 +162,18 @@ export function Timeline({
                 </span>
               ) : null}
             </span>
-            <div className="dw-timeline-text">
-              <div className="dw-timeline-title">{item.title}</div>
-              <div className="dw-timeline-when">
+            <div className="dz-timeline-text">
+              <div className="dz-timeline-title">{item.title}</div>
+              <div className="dz-timeline-when">
                 {time ? (
                   <time dateTime={time.machine} suppressHydrationWarning>
                     {format(time.at, time.wholeDay)}
                   </time>
                 ) : null}
-                {word ? <span className="dw-timeline-word">{word}</span> : null}
+                {word ? <span className="dz-timeline-word">{word}</span> : null}
                 {ahead && !word ? <span>{upcomingLabel}</span> : null}
               </div>
-              {item.content ? <div className="dw-timeline-content">{item.content}</div> : null}
+              {item.content ? <div className="dz-timeline-content">{item.content}</div> : null}
             </div>
           </li>
         )

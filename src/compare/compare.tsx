@@ -66,36 +66,36 @@ export function Compare({
 
   const name = (option: CompareOption) => (
     <>
-      <span className="dw-compare-name">{option.name}</span>
-      {option.id === pick ? <span className="dw-compare-pick">{pickLabel}</span> : null}
+      <span className="dz-compare-name">{option.name}</span>
+      {option.id === pick ? <span className="dz-compare-pick">{pickLabel}</span> : null}
     </>
   )
   const cell = (row: CompareRow, option: CompareOption) => {
     const value = row.values[option.id]
     const { answer, text } =
       typeof value === 'string' ? { answer: value, text: null } : (value ?? {})
-    if (!answer && !text) return <span className="dw-compare-unknown">{unknownLabel}</span>
+    if (!answer && !text) return <span className="dz-compare-unknown">{unknownLabel}</span>
     return (
       <>
         {answer ? (
-          <span className="dw-compare-answer" data-answer={answer}>
+          <span className="dz-compare-answer" data-answer={answer}>
             <Mark chosen={MARKS[answer]} />
             {answerLabels?.[answer] ?? ANSWERS[answer]}
           </span>
         ) : null}
-        {text ? <span className="dw-compare-text">{text}</span> : null}
+        {text ? <span className="dz-compare-text">{text}</span> : null}
       </>
     )
   }
 
   return (
-    <div {...rest} className={className ? `dw-compare ${className}` : 'dw-compare'}>
+    <div {...rest} className={className ? `dz-compare ${className}` : 'dz-compare'}>
       {empty ? (
-        <p className="dw-compare-unknown">{emptyText}</p>
+        <p className="dz-compare-unknown">{emptyText}</p>
       ) : (
         <>
           {/* Wide: a table. Narrow: the same, one criterion after another. CSS shows one. */}
-          <div ref={box} className="dw-compare-wide" {...(scrolls ? { tabIndex: 0 } : {})}>
+          <div ref={box} className="dz-compare-wide" {...(scrolls ? { tabIndex: 0 } : {})}>
             <table>
               <caption>{label}</caption>
               <thead>
@@ -105,7 +105,7 @@ export function Compare({
                     <th key={option.id} scope="col" data-pick={option.id === pick || undefined}>
                       {name(option)}
                       {option.summary ? (
-                        <span className="dw-compare-summary">{option.summary}</span>
+                        <span className="dz-compare-summary">{option.summary}</span>
                       ) : null}
                     </th>
                   ))}
@@ -125,14 +125,14 @@ export function Compare({
               </tbody>
             </table>
           </div>
-          <div className="dw-compare-narrow">
-            <p className="dw-compare-caption">{label}</p>
+          <div className="dz-compare-narrow">
+            <p className="dz-compare-caption">{label}</p>
             <ul>
               {options.map((option) => (
                 <li key={option.id}>
                   {name(option)}
                   {option.summary ? (
-                    <span className="dw-compare-summary">{option.summary}</span>
+                    <span className="dz-compare-summary">{option.summary}</span>
                   ) : null}
                 </li>
               ))}
@@ -142,7 +142,7 @@ export function Compare({
                 <dt>{row.label}</dt>
                 {options.map((option) => (
                   <dd key={option.id} data-pick={option.id === pick || undefined}>
-                    <span className="dw-compare-of">{option.name}: </span>
+                    <span className="dz-compare-of">{option.name}: </span>
                     {cell(row, option)}
                   </dd>
                 ))}
@@ -152,7 +152,7 @@ export function Compare({
         </>
       )}
       {verdict ? (
-        <div className="dw-compare-verdict">
+        <div className="dz-compare-verdict">
           <strong>{verdictLabel}: </strong>
           {verdict}
         </div>

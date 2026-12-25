@@ -19,15 +19,15 @@ const ALL = '\u0000all'
 export function TagFilter({ tags, value, onValueChange, label, allLabel }: TagFilterProps) {
   return (
     <ToggleGroup
-      className="dw-tags"
+      className="dz-tags"
       aria-label={label}
       value={[value ?? ALL]}
       onValueChange={([next = ALL]) => onValueChange(next === ALL ? null : next)}
     >
       {[ALL, ...tags].map((tag) => (
-        <Toggle key={tag} value={tag} className="dw-tag">
+        <Toggle key={tag} value={tag} className="dz-tag">
           {tag === ALL ? allLabel : tag}
-          {tag === (value ?? ALL) ? <Wire className="dw-tag-wire" signal="lit" /> : null}
+          {tag === (value ?? ALL) ? <Wire className="dz-tag-wire" signal="lit" /> : null}
         </Toggle>
       ))}
     </ToggleGroup>

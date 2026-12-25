@@ -8,7 +8,7 @@ import {
   useState,
 } from 'react'
 import { Icon } from '../look/icon'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import './follow.css'
 
 /** Where a box should be scrolled to, or null to leave it alone. */
@@ -36,7 +36,7 @@ export function useFollow<Content extends HTMLElement>({
   aim,
 }: FollowOptions = {}) {
   const content = useRef<Content>(null)
-  const { motion } = useDotwork()
+  const { motion } = useDotzy()
   const [following, setFollowing] = useState(enabled)
   const [scrolls, setScrolls] = useState(false)
   // `heading` is where our own smooth scroll is going, so its events are not taken for the reader's.
@@ -45,7 +45,7 @@ export function useFollow<Content extends HTMLElement>({
   latest.current = { aim, motion }
 
   const box = useCallback(
-    () => content.current?.closest<HTMLElement>('.dw-scroll-viewport') ?? null,
+    () => content.current?.closest<HTMLElement>('.dz-scroll-viewport') ?? null,
     [],
   )
 
@@ -147,7 +147,7 @@ export function Passing(props: ComponentPropsWithoutRef<'div'>) {
     // React cleans up before it takes the element off the page, so the focus is still in it.
     return () => {
       if (!element?.contains(document.activeElement)) return
-      element.closest<HTMLElement>('.dw-scroll-viewport')?.focus({ preventScroll: true })
+      element.closest<HTMLElement>('.dz-scroll-viewport')?.focus({ preventScroll: true })
     }
   }, [])
   return <div {...props} ref={box} />
@@ -163,7 +163,7 @@ export interface JumpButtonProps {
 export function JumpButton({ shown, children, onClick }: JumpButtonProps) {
   if (!shown) return null
   return (
-    <button type="button" className="dw-jump" onClick={onClick}>
+    <button type="button" className="dz-jump" onClick={onClick}>
       {children}
       <Icon name="arrow-down" />
     </button>

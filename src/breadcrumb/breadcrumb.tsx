@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
 import { Icon } from '../look/icon'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import '../menu/menu.css'
 import './breadcrumb.css'
@@ -32,7 +32,7 @@ const JOIN = { strands: 1, taper: false, swell: 0, glow: 0, sparks: 0 } as const
 
 function Join() {
   return (
-    <span className="dw-breadcrumb-join" aria-hidden="true">
+    <span className="dz-breadcrumb-join" aria-hidden="true">
       <Wire signal="lit" options={JOIN} />
     </span>
   )
@@ -81,7 +81,7 @@ export function Breadcrumb({
   className,
   ...rest
 }: BreadcrumbProps) {
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const { nav, ruler, folded } = useFolded()
   const hidden = items.slice(1, 1 + folded)
   const shown = [...items.slice(0, 1), ...items.slice(1 + folded)]
@@ -91,31 +91,31 @@ export function Breadcrumb({
       {...rest}
       ref={nav}
       aria-label={label}
-      className={className ? `dw-breadcrumb ${className}` : 'dw-breadcrumb'}
+      className={className ? `dz-breadcrumb ${className}` : 'dz-breadcrumb'}
     >
-      <ol className="dw-breadcrumb-list">
+      <ol className="dz-breadcrumb-list">
         {shown.map((item, i) => {
           const current = item === items.at(-1)
           return [
             i === 1 && hidden.length > 0 ? (
-              <li key="more" className="dw-breadcrumb-more">
+              <li key="more" className="dz-breadcrumb-more">
                 <Join />
                 <Base.Root>
-                  <Base.Trigger className="dw-breadcrumb-button" aria-label={moreLabel}>
+                  <Base.Trigger className="dz-breadcrumb-button" aria-label={moreLabel}>
                     <Icon name="more" />
                   </Base.Trigger>
                   <Base.Portal container={portal}>
                     <Base.Positioner
-                      className="dw-menu-positioner"
+                      className="dz-menu-positioner"
                       align="start"
                       sideOffset={6}
                       collisionPadding={8}
                     >
-                      <Base.Popup className="dw-menu">
+                      <Base.Popup className="dz-menu">
                         {hidden.map((page) => (
                           <Base.LinkItem
                             key={page.href}
-                            className="dw-menu-item dw-breadcrumb-option"
+                            className="dz-menu-item dz-breadcrumb-option"
                             label={page.label}
                             href={page.href}
                             closeOnClick
@@ -134,7 +134,7 @@ export function Breadcrumb({
               {i > 0 ? <Join /> : null}
               {renderLink({
                 href: item.href,
-                className: 'dw-breadcrumb-link',
+                className: 'dz-breadcrumb-link',
                 title: item.label,
                 'aria-current': current ? 'page' : undefined,
                 children: item.label,
@@ -144,13 +144,13 @@ export function Breadcrumb({
         })}
       </ol>
       {/* Every part at its full width, never seen, to work out what fits. */}
-      <div className="dw-breadcrumb-ruler" aria-hidden="true">
-        <ol className="dw-breadcrumb-list" ref={ruler}>
+      <div className="dz-breadcrumb-ruler" aria-hidden="true">
+        <ol className="dz-breadcrumb-list" ref={ruler}>
           {items.map((item, i) => (
             <li key={item.href}>
-              {i > 0 ? <span className="dw-breadcrumb-join" /> : null}
+              {i > 0 ? <span className="dz-breadcrumb-join" /> : null}
               <span
-                className="dw-breadcrumb-link"
+                className="dz-breadcrumb-link"
                 data-current={i === items.length - 1 || undefined}
               >
                 {item.label}
@@ -158,8 +158,8 @@ export function Breadcrumb({
             </li>
           ))}
           <li>
-            <span className="dw-breadcrumb-join" />
-            <span className="dw-breadcrumb-button">
+            <span className="dz-breadcrumb-join" />
+            <span className="dz-breadcrumb-button">
               <Icon name="more" />
             </span>
           </li>

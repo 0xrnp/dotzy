@@ -10,7 +10,7 @@ order: 5
 ## The list of posts
 
 ```tsx
-import { type Post, PostList } from 'dotwork'
+import { type Post, PostList } from 'dotzy'
 
 const posts: Post[] = [
   {
@@ -34,7 +34,7 @@ export function Writing() {
 headings that follows the reader. `Heading` gives each part a link.
 
 ```tsx
-import { Article, Callout, CodeBlock, Heading, Quiz, ReadingProgress, SideNote } from 'dotwork'
+import { Article, Callout, CodeBlock, Heading, Quiz, ReadingProgress, SideNote } from 'dotzy'
 
 const code = `const queue: Job[] = []
 if (queue.length >= 100) throw new Error('full')`
@@ -88,7 +88,7 @@ library. To use your own, give `highlight` a function that returns tokens.
 For HTML from a Markdown tool, wrap it in `Prose`.
 
 ```tsx
-import { Prose } from 'dotwork'
+import { Prose } from 'dotzy'
 
 export function Rendered({ html }: { html: string }) {
   // Only HTML that you made or cleaned yourself.
@@ -99,7 +99,7 @@ export function Rendered({ html }: { html: string }) {
 ## After the post
 
 ```tsx
-import { PostNav, ShareLinks } from 'dotwork'
+import { PostNav, ShareLinks } from 'dotzy'
 
 export function After() {
   return (

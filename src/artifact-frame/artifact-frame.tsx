@@ -206,24 +206,24 @@ export function ArtifactFrame({
     <section
       aria-labelledby={name}
       {...rest}
-      className={className ? `dw-artifact ${className}` : 'dw-artifact'}
+      className={className ? `dz-artifact ${className}` : 'dz-artifact'}
       style={
         {
-          '--dw-artifact-height': typeof height === 'number' ? `${height}px` : height,
+          '--dz-artifact-height': typeof height === 'number' ? `${height}px` : height,
           ...style,
         } as CSSProperties
       }
     >
-      <div className="dw-artifact-head">
-        <Heading id={name} className="dw-artifact-title">
+      <div className="dz-artifact-head">
+        <Heading id={name} className="dz-artifact-title">
           {visibleIn(title, readable)}
         </Heading>
         {state === 'done' ? null : (
-          <Status signal={SIGNALS[state]} color={color} className="dw-artifact-state">
+          <Status signal={SIGNALS[state]} color={color} className="dz-artifact-state">
             {words.states[state]}
           </Status>
         )}
-        <div className="dw-artifact-actions">
+        <div className="dz-artifact-actions">
           {code === undefined ? null : (
             <Button
               variant="quiet"
@@ -243,21 +243,21 @@ export function ArtifactFrame({
             </Button>
           ) : link === undefined ? null : (
             <a
-              className="dw-button"
+              className="dz-button"
               data-variant="quiet"
               data-size="small"
               href={link}
               target="_blank"
               rel="noreferrer"
             >
-              <span className="dw-button-label">{words.open}</span>
-              <Wire className="dw-button-wire" options={WIRE} />
+              <span className="dz-button-label">{words.open}</span>
+              <Wire className="dz-button-wire" options={WIRE} />
             </a>
           )}
           {onClose ? (
             <button
               type="button"
-              className="dw-artifact-sign"
+              className="dz-artifact-sign"
               aria-label={words.close}
               onClick={onClose}
             >
@@ -268,7 +268,7 @@ export function ArtifactFrame({
       </div>
 
       {state === 'failed' && (error || onRetry) ? (
-        <div className="dw-artifact-error">
+        <div className="dz-artifact-error">
           <span>{visibleIn(error, readable)}</span>
           {onRetry ? (
             <Button variant="quiet" size="small" onClick={onRetry}>
@@ -279,35 +279,35 @@ export function ArtifactFrame({
       ) : null}
 
       <BaseTabs.Root
-        className="dw-artifact-body"
+        className="dz-artifact-body"
         aria-busy={state === 'streaming' || undefined}
         value={view}
         onValueChange={(next: ArtifactView) => look(next)}
       >
         {hasCode || versions.length > 1 ? (
-          <div className="dw-artifact-bar">
+          <div className="dz-artifact-bar">
             {hasCode ? (
-              <BaseTabs.List className="dw-tabs-list" aria-label={words.views}>
+              <BaseTabs.List className="dz-tabs-list" aria-label={words.views}>
                 {(['preview', 'code'] as const).map((one) => (
-                  <BaseTabs.Tab key={one} className="dw-tabs-tab" value={one}>
+                  <BaseTabs.Tab key={one} className="dz-tabs-tab" value={one}>
                     {words[one]}
                   </BaseTabs.Tab>
                 ))}
-                <BaseTabs.Indicator className="dw-tabs-indicator">
-                  <Wire className="dw-tabs-wire" signal="lit" />
+                <BaseTabs.Indicator className="dz-tabs-indicator">
+                  <Wire className="dz-tabs-wire" signal="lit" />
                 </BaseTabs.Indicator>
               </BaseTabs.List>
             ) : null}
             {versions.length > 1 ? (
-              <div className="dw-artifact-versions">
+              <div className="dz-artifact-versions">
                 {ready ? (
                   <button
                     type="button"
-                    className="dw-artifact-ready"
+                    className="dz-artifact-ready"
                     onClick={(event) => {
                       // This button goes, and its neighbour takes the focus.
                       event.currentTarget.parentElement
-                        ?.querySelector<HTMLElement>('.dw-artifact-version')
+                        ?.querySelector<HTMLElement>('.dz-artifact-version')
                         ?.focus()
                       go(newest)
                     }}
@@ -317,7 +317,7 @@ export function ArtifactFrame({
                 ) : null}
                 <button
                   type="button"
-                  className="dw-artifact-sign"
+                  className="dz-artifact-sign"
                   aria-label={words.older}
                   aria-disabled={at === 0 || undefined}
                   onClick={() => go(at - 1)}
@@ -327,7 +327,7 @@ export function ArtifactFrame({
                 <Menu
                   align="end"
                   trigger={
-                    <button type="button" className="dw-artifact-version">
+                    <button type="button" className="dz-artifact-version">
                       {words.version(at + 1, versions.length)}
                     </button>
                   }
@@ -341,7 +341,7 @@ export function ArtifactFrame({
                 />
                 <button
                   type="button"
-                  className="dw-artifact-sign"
+                  className="dz-artifact-sign"
                   aria-label={words.newer}
                   aria-disabled={at === newest || undefined}
                   onClick={() => go(at + 1)}
@@ -352,17 +352,17 @@ export function ArtifactFrame({
             ) : null}
           </div>
         ) : null}
-        <BaseTabs.Panel className="dw-artifact-preview" value="preview" keepMounted>
+        <BaseTabs.Panel className="dz-artifact-preview" value="preview" keepMounted>
           <Safe
             attempt={`${shown?.id ?? ''} ${state} ${code ?? ''}`}
             onError={onPreviewError}
-            fallback={<p className="dw-artifact-broken">{words.broken}</p>}
+            fallback={<p className="dz-artifact-broken">{words.broken}</p>}
           >
             {preview(shown)}
           </Safe>
         </BaseTabs.Panel>
         {seenCode ? (
-          <BaseTabs.Panel className="dw-artifact-code" value="code" tabIndex={-1} keepMounted>
+          <BaseTabs.Panel className="dz-artifact-code" value="code" tabIndex={-1} keepMounted>
             <Lines
               key={shown?.id ?? ''}
               label={words.code}
@@ -374,10 +374,10 @@ export function ArtifactFrame({
           </BaseTabs.Panel>
         ) : null}
       </BaseTabs.Root>
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {news}
       </span>
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {moved}
       </span>
     </section>
@@ -398,7 +398,7 @@ function Lines({ label, code, language, follows, jump }: LinesProps) {
   const later = useDeferredValue(code)
   return (
     <>
-      <ScrollArea label={label} className="dw-artifact-lines">
+      <ScrollArea label={label} className="dz-artifact-lines">
         <div ref={content}>
           <CodeBlock code={later} language={language} lineNumbers highlight={coloured(language)} />
         </div>

@@ -24,7 +24,7 @@ function SortableListDemo() {
         <>
           <strong>{title}</strong>
           <br />
-          <span style={{ color: 'var(--dw-quiet)' }}>{note}</span>
+          <span style={{ color: 'var(--dz-quiet)' }}>{note}</span>
         </>
       )}
     />

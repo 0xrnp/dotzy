@@ -33,25 +33,25 @@ export function Quotes({
   emptyText = 'Nobody has said anything yet',
   ...rest
 }: QuotesProps) {
-  if (quotes.length === 0) return <p className="dw-quotes-empty">{emptyText}</p>
+  if (quotes.length === 0) return <p className="dz-quotes-empty">{emptyText}</p>
   return (
-    <ul {...rest} className={className ? `dw-quotes ${className}` : 'dw-quotes'}>
+    <ul {...rest} className={className ? `dz-quotes ${className}` : 'dz-quotes'}>
       {quotes.map(({ quote, name, role, picture, href, where = whereLabel }, i) => (
         <li key={typeof quote === 'string' ? quote : `${name} ${i}`}>
-          <figure className="dw-quotes-one">
+          <figure className="dz-quotes-one">
             <blockquote cite={href}>{quote}</blockquote>
             <figcaption>
               {/* The name is beside it. */}
               <span aria-hidden="true">
                 <Avatar name={name} src={picture} />
               </span>
-              <span className="dw-quotes-person">
-                <span className="dw-quotes-name">{name}</span>
+              <span className="dz-quotes-person">
+                <span className="dz-quotes-name">{name}</span>
                 {role ? <span>{role}</span> : null}
                 {href ? (
                   <a href={href}>
                     {where}
-                    <span className="dw-hidden"> ({name})</span>
+                    <span className="dz-hidden"> ({name})</span>
                   </a>
                 ) : null}
               </span>

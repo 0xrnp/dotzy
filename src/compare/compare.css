@@ -1,123 +1,123 @@
-@layer dotwork {
-  .dw-compare {
+@layer dotzy {
+  .dz-compare {
     width: 100%;
     min-width: 0;
     container-type: inline-size;
-    font-family: var(--dw-font-prose, var(--dw-font));
-    font-variation-settings: var(--dw-font-prose-settings, normal);
+    font-family: var(--dz-font-prose, var(--dz-font));
+    font-variation-settings: var(--dz-font-prose-settings, normal);
     line-height: 1.5;
     overflow-wrap: anywhere;
   }
-  .dw-compare-wide {
+  .dz-compare-wide {
     display: none;
     overflow-x: auto;
   }
-  .dw-compare-wide:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-compare-wide:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-compare table {
+  .dz-compare table {
     width: 100%;
     margin: 0;
     border-collapse: collapse;
     table-layout: fixed;
     min-width: 34rem;
   }
-  .dw-compare caption,
-  .dw-compare-caption {
+  .dz-compare caption,
+  .dz-compare-caption {
     margin: 0;
     padding-bottom: 8px;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     text-align: start;
   }
-  .dw-compare :is(th, td) {
+  .dz-compare :is(th, td) {
     padding: 10px 12px;
-    border-bottom: 1px solid var(--dw-line);
+    border-bottom: 1px solid var(--dz-line);
     text-align: start;
     vertical-align: top;
   }
-  .dw-compare tbody th {
-    font-weight: var(--dw-weight-strong);
+  .dz-compare tbody th {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-compare thead th:first-child {
-    color: var(--dw-quiet);
+  .dz-compare thead th:first-child {
+    color: var(--dz-quiet);
     font-weight: inherit;
   }
-  .dw-compare :is(th, td)[data-pick] {
-    background: var(--dw-raised);
+  .dz-compare :is(th, td)[data-pick] {
+    background: var(--dz-raised);
   }
-  .dw-compare thead th[data-pick] {
-    box-shadow: inset 0 3px var(--dw-accent);
+  .dz-compare thead th[data-pick] {
+    box-shadow: inset 0 3px var(--dz-accent);
   }
-  .dw-compare-name {
-    font-weight: var(--dw-weight-strong);
+  .dz-compare-name {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-compare-pick {
+  .dz-compare-pick {
     margin-inline-start: 8px;
-    color: var(--dw-accent);
+    color: var(--dz-accent);
     font-size: 0.875em;
     white-space: nowrap;
   }
-  .dw-compare-summary,
-  .dw-compare-text {
+  .dz-compare-summary,
+  .dz-compare-text {
     display: block;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-weight: normal;
   }
-  .dw-compare-answer {
-    font-weight: var(--dw-weight-strong);
+  .dz-compare-answer {
+    font-weight: var(--dz-weight-strong);
     display: flex;
     gap: 9px;
     align-items: center;
   }
-  .dw-compare-answer[data-answer="yes"] {
-    color: var(--dw-good);
+  .dz-compare-answer[data-answer="yes"] {
+    color: var(--dz-good);
   }
-  .dw-compare-answer[data-answer="no"],
-  .dw-compare-unknown {
-    color: var(--dw-quiet);
+  .dz-compare-answer[data-answer="no"],
+  .dz-compare-unknown {
+    color: var(--dz-quiet);
   }
-  .dw-compare-narrow ul {
+  .dz-compare-narrow ul {
     margin: 0 0 8px;
     padding: 0;
     list-style: none;
   }
-  .dw-compare-narrow li {
+  .dz-compare-narrow li {
     margin-bottom: 6px;
   }
-  .dw-compare-narrow dl {
+  .dz-compare-narrow dl {
     margin: 0;
     padding-block: 10px;
-    border-top: 1px solid var(--dw-line);
+    border-top: 1px solid var(--dz-line);
     break-inside: avoid;
   }
-  .dw-compare-narrow dt {
-    font-weight: var(--dw-weight-strong);
+  .dz-compare-narrow dt {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-compare-narrow dd {
+  .dz-compare-narrow dd {
     margin: 6px 0 0;
     padding-inline-start: 10px;
-    border-inline-start: 2px solid var(--dw-line);
+    border-inline-start: 2px solid var(--dz-line);
   }
-  .dw-compare-narrow dd[data-pick] {
-    border-color: var(--dw-accent);
+  .dz-compare-narrow dd[data-pick] {
+    border-color: var(--dz-accent);
   }
-  .dw-compare-of {
-    color: var(--dw-quiet);
+  .dz-compare-of {
+    color: var(--dz-quiet);
   }
-  .dw-compare-verdict {
+  .dz-compare-verdict {
     margin-top: 14px;
     padding: 10px 14px;
-    background: var(--dw-raised);
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
+    background: var(--dz-raised);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
   }
   @container (min-width: 36rem) {
-    .dw-compare-wide {
+    .dz-compare-wide {
       display: block;
     }
-    .dw-compare-narrow {
+    .dz-compare-narrow {
       display: none;
     }
   }

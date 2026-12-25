@@ -1,4 +1,4 @@
-# Dotwork
+# Dotzy
 
 React component library, drawn with dots.
 Read `src/button/` before writing a component: it is the pattern to copy.
@@ -42,16 +42,16 @@ control after one complaint about a dropdown, and had to be taken back.
    for work that is finished: a page can give the two different colours.
 3. Wires are hidden from assistive technology. The same state must be in text or
    ARIA as well.
-4. Colours, font, radius and control height come from `--dw-*` variables. No raw
-   colours. `--dw-hot` and `--dw-strain` mean damage, an error or a wrong answer,
+4. Colours, font, radius and control height come from `--dz-*` variables. No raw
+   colours. `--dz-hot` and `--dz-strain` mean damage, an error or a wrong answer,
    never decoration.
-5. Movement uses the named presets in `src/look/tokens.css`: `--dw-move-snap`,
+5. Movement uses the named presets in `src/look/tokens.css`: `--dz-move-snap`,
    `settle`, `reflow`, `glide`, `pop`, `spring`, `burst`. They are 0s when motion is off, so add no
-   reduced-motion rule for transitions. Filled areas use the `dw-fill` class.
+   reduced-motion rule for transitions. Filled areas use the `dz-fill` class.
    Signs are `<Icon>` from `src/look/icon.tsx` and chosen marks are `<Dots>` from
-   `src/look/dots.tsx`, never typed characters. What floats has a `--dw-edge` border.
-6. All CSS goes in `@layer dotwork`, with class names starting `dw-`.
-7. Popups render into `useDotwork().portal`, or they lose the theme.
+   `src/look/dots.tsx`, never typed characters. What floats has a `--dz-edge` border.
+6. All CSS goes in `@layer dotzy`, with class names starting `dz-`.
+7. Popups render into `useDotzy().portal`, or they lose the theme.
 8. Accept `className` and pass other props through. Show focus. Targets are at
    least 24px. Text contrast is at least 4.5:1.
 9. Only work keeps moving: a wire that is `live`, `busy` or `strained`, and what

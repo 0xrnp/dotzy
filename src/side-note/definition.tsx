@@ -1,7 +1,7 @@
 import { Popover as Base } from '@base-ui/react/popover'
 import { type ReactNode, useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import './definition.css'
 
@@ -25,7 +25,7 @@ export function Definition({
   className,
 }: DefinitionProps) {
   const live = useLive()
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const [own, setOwn] = useState(defaultOpen)
   const open = controlled ?? own
   const id = useId()
@@ -50,7 +50,7 @@ export function Definition({
         >
           <Base.Trigger
             id={`${id}term`}
-            className={className ? `dw-term ${className}` : 'dw-term'}
+            className={className ? `dz-term ${className}` : 'dz-term'}
             openOnHover
             delay={250}
             closeDelay={150}
@@ -72,9 +72,9 @@ export function Definition({
             {children}
           </Base.Trigger>
           <Base.Portal container={portal}>
-            <Base.Positioner className="dw-term-positioner" sideOffset={6} collisionPadding={8}>
+            <Base.Positioner className="dz-term-positioner" sideOffset={6} collisionPadding={8}>
               <Base.Popup
-                className="dw-term-popup"
+                className="dz-term-popup"
                 // The popup is a dialog, and takes its name from the term.
                 aria-labelledby={`${id}term`}
                 initialFocus={false}
@@ -86,10 +86,10 @@ export function Definition({
           </Base.Portal>
         </Base.Root>
       ) : (
-        <span className={className ? `dw-term ${className}` : 'dw-term'}>{children}</span>
+        <span className={className ? `dz-term ${className}` : 'dz-term'}>{children}</span>
       )}
       {/* Describes the button. On paper and without scripts it is read after the term. */}
-      <span id={id} className="dw-term-inline" data-live={live || undefined}>
+      <span id={id} className="dz-term-inline" data-live={live || undefined}>
         {' '}
         ({meaning})
       </span>

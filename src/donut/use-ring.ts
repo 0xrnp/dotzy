@@ -1,5 +1,5 @@
 import { type RefObject, useEffect, useRef } from 'react'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { type Arc, Ring } from './ring'
 
 /** Keeps a canvas showing `arcs` with the colours around it. */
@@ -9,7 +9,7 @@ export function useRing(
   picked: string | null = null,
   straight = false,
 ): void {
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const ring = useRef<Ring | null>(null)
   const latest = useRef({ arcs, motion })
   latest.current = { arcs, motion }

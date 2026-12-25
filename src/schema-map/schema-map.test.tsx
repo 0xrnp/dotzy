@@ -109,7 +109,7 @@ describe('SchemaMap', () => {
 
   it('shortens a long table, and never hides a key', async () => {
     render(<SchemaMap label="Library" tables={tables} relations={relations} columnLimit={3} />)
-    const shown = () => itemOf('editions').querySelectorAll('[data-dw-port]').length
+    const shown = () => itemOf('editions').querySelectorAll('[data-dz-port]').length
     expect(shown()).toBe(3)
     expect(within(itemOf('editions')).getByText('work_id')).toBeDefined()
     await userEvent.click(button('11 more columns'))
@@ -138,7 +138,7 @@ describe('SchemaMap', () => {
     const hides = /([^{}/]+)\{\s*visibility: hidden/.exec(css)?.[1]?.trim() ?? 'nothing'
     const canvas = screen.getByRole('region', { name: 'Library' })
     canvas.dataset.detail = detail
-    for (const one of ['.dw-schema-toggle', '.dw-schema-more'])
+    for (const one of ['.dz-schema-toggle', '.dz-schema-more'])
       expect(canvas.querySelector(one)?.matches(hides)).toBe(hidden)
   })
 

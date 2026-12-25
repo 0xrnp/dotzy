@@ -8,7 +8,7 @@ async function drawnOn(day: string) {
   vi.resetModules()
   vi.setSystemTime(new Date(day))
   const { renderToString } = await import('react-dom/server')
-  const { Dotwork } = await import('../look/provider')
+  const { Dotzy } = await import('../look/provider')
   const demos = await Promise.all(
     Object.entries(found).map(async ([path, load]) => [path, await load()] as const),
   )
@@ -16,9 +16,9 @@ async function drawnOn(day: string) {
     demos.map(([path, { Demo }]) => [
       path,
       renderToString(
-        <Dotwork>
+        <Dotzy>
           <Demo />
-        </Dotwork>,
+        </Dotzy>,
       ),
     ]),
   )

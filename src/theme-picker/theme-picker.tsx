@@ -48,7 +48,7 @@ const MOTION_LABELS: Record<Motion, string> = { lively: 'Lively', calm: 'Calm', 
 /** Dots in the colours that tell one theme from another. */
 function Sample() {
   return (
-    <span className="dw-theme-sample" aria-hidden="true">
+    <span className="dz-theme-sample" aria-hidden="true">
       <span />
       <span />
       <span />
@@ -94,7 +94,7 @@ export function ThemePicker({
 
   return (
     <Popover
-      className="dw-theme-popup"
+      className="dz-theme-popup"
       aria-label={label}
       align="end"
       open={draft !== null}
@@ -106,16 +106,16 @@ export function ThemePicker({
         <button
           {...rest}
           type="button"
-          className={className ? `dw-theme-button ${className}` : 'dw-theme-button'}
+          className={className ? `dz-theme-button ${className}` : 'dz-theme-button'}
         >
           <Sample />
           {label}
-          <Wire className="dw-theme-wire" signal={draft ? 'lit' : 'idle'} />
+          <Wire className="dz-theme-wire" signal={draft ? 'lit' : 'idle'} />
         </button>
       }
     >
       <RadioGroup
-        className="dw-theme-list"
+        className="dz-theme-list"
         aria-label={label}
         value={theme}
         onValueChange={(next: string) => show({ theme: next, mode, motion })}
@@ -130,12 +130,12 @@ export function ThemePicker({
             value={option.value}
             nativeButton
             render={<button type="button" />}
-            className="dw-theme-option"
-            data-dw-theme={option.value}
-            data-dw-mode={mode}
+            className="dz-theme-option"
+            data-dz-theme={option.value}
+            data-dz-mode={mode}
           >
-            <span className="dw-theme-name">{option.label}</span>
-            <Radio.Indicator className="dw-theme-mark" aria-hidden="true">
+            <span className="dz-theme-name">{option.label}</span>
+            <Radio.Indicator className="dz-theme-mark" aria-hidden="true">
               <Icon name="check" />
             </Radio.Indicator>
             <Sample />
@@ -143,7 +143,7 @@ export function ThemePicker({
         ))}
       </RadioGroup>
       <SegmentedControl
-        className="dw-theme-mode"
+        className="dz-theme-mode"
         label={modeLabel}
         options={(['light', 'dark', 'system'] satisfies Mode[]).map((value) => ({
           value,
@@ -154,7 +154,7 @@ export function ThemePicker({
       />
       {motion ? (
         <SegmentedControl
-          className="dw-theme-mode"
+          className="dz-theme-mode"
           label={motionLabel}
           options={(['lively', 'calm', 'off'] satisfies Motion[]).map((value) => ({
             value,

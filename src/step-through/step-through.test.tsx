@@ -12,12 +12,12 @@ const steps: CodeStep[] = [
 const code = 'a\nb\nc\nd\ne\nf'
 
 const note = () => {
-  const found = document.querySelector<HTMLElement>('.dw-walk-note')
+  const found = document.querySelector<HTMLElement>('.dz-walk-note')
   if (!found) throw new Error('no note')
   return within(found)
 }
 const changed = () =>
-  [...document.querySelectorAll('.dw-walk-note tr[data-changed] th')].map((th) => th.textContent)
+  [...document.querySelectorAll('.dz-walk-note tr[data-changed] th')].map((th) => th.textContent)
 const marked = () => [...document.querySelectorAll('mark')].map((line) => line.textContent)
 
 describe('StepThrough', () => {

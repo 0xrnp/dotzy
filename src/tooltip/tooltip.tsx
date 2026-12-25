@@ -1,6 +1,6 @@
 import { Tooltip as Base } from '@base-ui/react/tooltip'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import './tooltip.css'
 
 /**
@@ -32,7 +32,7 @@ export function Tooltip({
   children,
   ...rest
 }: TooltipProps) {
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   // A trigger around this one passes its ARIA and handlers in here. While its popup is open the
   // hint would only cover it.
   const expanded = rest['aria-expanded'] === true || rest['aria-expanded'] === 'true'
@@ -41,12 +41,12 @@ export function Tooltip({
       <Base.Trigger {...rest} delay={delay} render={children} />
       <Base.Portal container={portal}>
         <Base.Positioner
-          className="dw-tooltip-positioner"
+          className="dz-tooltip-positioner"
           side={side}
           sideOffset={8}
           collisionPadding={8}
         >
-          <Base.Popup className={className ? `dw-tooltip ${className}` : 'dw-tooltip'}>
+          <Base.Popup className={className ? `dz-tooltip ${className}` : 'dz-tooltip'}>
             {content}
           </Base.Popup>
         </Base.Positioner>

@@ -127,13 +127,13 @@ export function SplitPane({
     <div
       {...rest}
       ref={root}
-      className={className ? `dw-split ${className}` : 'dw-split'}
+      className={className ? `dz-split ${className}` : 'dz-split'}
       data-direction={direction}
       data-dragging={dragging || undefined}
     >
       <div
         id={id}
-        className="dw-split-pane"
+        className="dz-split-pane"
         // Still mounted when closed, so what is in it is not lost.
         inert={size === 0}
         data-closed={size === 0 || undefined}
@@ -142,7 +142,7 @@ export function SplitPane({
         {first}
       </div>
       <Separator
-        className="dw-split-divider"
+        className="dz-split-divider"
         orientation={sideways ? 'vertical' : 'horizontal'}
         tabIndex={0}
         aria-label={label}
@@ -167,12 +167,12 @@ export function SplitPane({
         onLostPointerCapture={() => setDragging(false)}
       >
         <Wire
-          className="dw-split-wire"
+          className="dz-split-wire"
           signal={size === 0 ? 'open' : dragging || focused ? 'lit' : 'idle'}
           options={WIRE}
         />
       </Separator>
-      <div className="dw-split-pane dw-split-rest">{second}</div>
+      <div className="dz-split-pane dz-split-rest">{second}</div>
     </div>
   )
 }

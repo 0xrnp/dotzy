@@ -31,7 +31,7 @@ export function styleOf(index: number, color?: Tone): PlotStyle {
 }
 /** The same colour for what CSS draws. */
 export const toneOf = (color: Tone | undefined) =>
-  color ? ({ '--dw-chart-tone': cssColor(color) } as CSSProperties) : undefined
+  color ? ({ '--dz-chart-tone': cssColor(color) } as CSSProperties) : undefined
 
 export const SIGNAL_LABELS: Partial<Record<Signal, string>> = {
   live: 'live',

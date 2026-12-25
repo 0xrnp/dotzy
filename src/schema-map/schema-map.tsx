@@ -235,8 +235,8 @@ export function SchemaMap({
   }))
 
   return (
-    <div {...rest} className={className ? `dw-schema ${className}` : 'dw-schema'}>
-      <div className="dw-schema-tools">
+    <div {...rest} className={className ? `dz-schema ${className}` : 'dz-schema'}>
+      <div className="dz-schema-tools">
         <Field
           type="search"
           label={text.search}
@@ -264,12 +264,12 @@ export function SchemaMap({
           {allCollapsed ? text.showColumns : text.namesOnly}
         </Button>
       </div>
-      <p className="dw-schema-count" role="status">
+      <p className="dz-schema-count" role="status">
         {text.tables(searching ? found.length : tables.length, relations.length, searching)}
       </p>
       <Canvas
         ref={canvas}
-        className="dw-schema-canvas"
+        className="dz-schema-canvas"
         label={label}
         nodes={nodes}
         links={links}
@@ -305,17 +305,17 @@ export function SchemaMap({
           const tabIndex = current ? 0 : -1
           return (
             <div
-              className="dw-schema-table"
+              className="dz-schema-table"
               data-name={breakable(name)}
-              style={{ '--dw-letters': longest(name) } as CSSProperties}
+              style={{ '--dz-letters': longest(name) } as CSSProperties}
             >
-              <div className="dw-schema-head">
-                <span className="dw-schema-name" aria-hidden="true">
+              <div className="dz-schema-head">
+                <span className="dz-schema-name" aria-hidden="true">
                   <span>{name}</span>
                 </span>
                 <button
                   type="button"
-                  className="dw-schema-toggle"
+                  className="dz-schema-toggle"
                   tabIndex={tabIndex}
                   aria-expanded={!isShut}
                   aria-label={isShut ? text.expand(name) : text.collapse(name)}
@@ -328,22 +328,22 @@ export function SchemaMap({
                   <Icon name={isShut ? 'down' : 'up'} />
                 </button>
               </div>
-              {note && !isShut ? <p className="dw-schema-note">{note}</p> : null}
+              {note && !isShut ? <p className="dz-schema-note">{note}</p> : null}
               {isShut ? null : (
-                <ul className="dw-schema-columns">
+                <ul className="dz-schema-columns">
                   {shown.map(({ name: column, type, key, nullable }) => (
                     <li
                       key={column}
-                      data-dw-port={column}
+                      data-dz-port={column}
                       data-key={key}
                       data-found={fits(column) || undefined}
                     >
-                      <span className="dw-schema-column">{column}</span>{' '}
-                      <span className="dw-schema-type">
+                      <span className="dz-schema-column">{column}</span>{' '}
+                      <span className="dz-schema-type">
                         {type}
                         {nullable ? <span aria-hidden="true">?</span> : null}
                       </span>
-                      <span className="dw-hidden">
+                      <span className="dz-hidden">
                         {[
                           key ? text.keys[key] : '',
                           nullable ? text.nullable : '',
@@ -360,7 +360,7 @@ export function SchemaMap({
               {!isShut && (rest > 0 || isLong) ? (
                 <button
                   type="button"
-                  className="dw-schema-more"
+                  className="dz-schema-more"
                   tabIndex={tabIndex}
                   onClick={() =>
                     setLong(isLong ? long.filter((one) => one !== name) : [...long, name])
@@ -370,7 +370,7 @@ export function SchemaMap({
                 </button>
               ) : null}
               {others.length > 0 ? (
-                <ul className="dw-hidden">
+                <ul className="dz-hidden">
                   {[...new Set(others)].map((words) => (
                     <li key={words}>{words}</li>
                   ))}

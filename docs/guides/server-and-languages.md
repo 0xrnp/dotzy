@@ -16,7 +16,7 @@ what needs the visitor's clock waits for it: a `DotClock` is empty, and a
 `Timeline` without `now` marks nothing as upcoming and writes its times in UTC.
 
 ```tsx
-import { Card, Status } from 'dotwork'
+import { Card, Status } from 'dotzy'
 
 export default function Page() {
   return (
@@ -41,26 +41,26 @@ their browser writes them, and the server renders English. Set it on a server
 rendered site, so that both say the same.
 
 ```tsx
-import { Dotwork, Stat } from 'dotwork'
+import { Dotzy, Stat } from 'dotzy'
 
 export function App() {
   return (
-    <Dotwork locale="en-IN">
+    <Dotzy locale="en-IN">
       <Stat label="visitors" value={1250000} />
-    </Dotwork>
+    </Dotzy>
   )
 }
 ```
 
-A component of your own can write them the same way. `useDotwork` has the
+A component of your own can write them the same way. `useDotzy` has the
 `locale` of the provider:
 
 ```tsx
 'use client'
-import { useDotwork } from 'dotwork'
+import { useDotzy } from 'dotzy'
 
 export function Price({ rupees }: { rupees: number }) {
-  const { locale = 'en-IN' } = useDotwork()
+  const { locale = 'en-IN' } = useDotzy()
   return <span>{new Intl.NumberFormat(locale).format(rupees)}</span>
 }
 ```
@@ -71,11 +71,11 @@ Every text that a component shows or reads out is a prop with an English default
 such as `busyLabel`, or a `labels` object.
 
 ```tsx
-import { Button, Dotwork, Field, Form } from 'dotwork'
+import { Button, Dotzy, Field, Form } from 'dotzy'
 
 export function Formulaire() {
   return (
-    <Dotwork locale="fr-FR">
+    <Dotzy locale="fr-FR">
       <Form
         submitLabel="envoyer"
         busyLabel="envoi"
@@ -90,7 +90,7 @@ export function Formulaire() {
       <Button busyLabel="en cours" doneLabel="fait" failedLabel="échec" run={async () => {}}>
         lancer
       </Button>
-    </Dotwork>
+    </Dotzy>
   )
 }
 ```

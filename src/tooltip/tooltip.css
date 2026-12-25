@@ -1,27 +1,27 @@
-@layer dotwork {
-  .dw-tooltip-positioner {
+@layer dotzy {
+  .dz-tooltip-positioner {
     z-index: 50;
   }
-  .dw-tooltip {
+  .dz-tooltip {
     max-width: min(260px, var(--available-width));
     padding: 5px 10px;
-    border-radius: var(--dw-radius);
-    background: var(--dw-accent);
-    color: var(--dw-ground);
+    border-radius: var(--dz-radius);
+    background: var(--dz-accent);
+    color: var(--dz-ground);
     font-size: 0.875em;
     line-height: 1.4;
     overflow-wrap: anywhere;
     transform-origin: var(--transform-origin);
     transition:
-      opacity var(--dw-move-snap),
-      transform var(--dw-move-snap);
+      opacity var(--dz-move-snap),
+      transform var(--dz-move-snap);
   }
-  .dw-tooltip[data-starting-style],
-  .dw-tooltip[data-ending-style] {
+  .dz-tooltip[data-starting-style],
+  .dz-tooltip[data-ending-style] {
     opacity: 0;
     transform: scale(0.96);
   }
-  .dw-tooltip[data-instant] {
+  .dz-tooltip[data-instant] {
     transition: none;
   }
 }

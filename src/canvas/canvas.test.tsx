@@ -396,7 +396,7 @@ describe('Canvas', () => {
 
   it('leaves the direction of text to the page', () => {
     const css = readFileSync('src/canvas/canvas.css', 'utf8')
-    expect(css).toContain('.dw-canvas-node')
+    expect(css).toContain('.dz-canvas-node')
     expect(css).not.toMatch(/[^-]direction:/)
   })
 
@@ -441,7 +441,7 @@ describe('Canvas', () => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
       this: HTMLElement,
     ) {
-      const isRow = this.hasAttribute('data-dw-port')
+      const isRow = this.hasAttribute('data-dz-port')
       const turn = isRow ? [...(this.parentElement?.children ?? [])].indexOf(this) - 1 : 0
       return new DOMRect(0, turn * 20, 100, isRow ? 20 : 40)
     })
@@ -450,7 +450,7 @@ describe('Canvas', () => {
         label="Letters"
         nodes={nodes}
         links={[{ from: 'a', fromPort: 'x', to: 'b', toPort: 'x', label: 'at x' }]}
-        renderNode={() => ports.map((port) => <p key={port} data-dw-port={port} />)}
+        renderNode={() => ports.map((port) => <p key={port} data-dz-port={port} />)}
       />
     )
     const { rerender } = render(canvas(['x', 'y']))

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Button, Dotwork, WireGraph } from '../../src'
+import { Button, Dotzy, WireGraph } from '../../src'
 import { Activity } from '../../src/activity'
 import { Experience } from '../../src/experience'
 import { Hero } from '../../src/hero'
@@ -63,7 +63,7 @@ function Opening() {
 
 export default function Portfolio() {
   const saved = useSavedTheme({
-    storageKey: 'dotwork-example-portfolio',
+    storageKey: 'dotzy-example-portfolio',
     defaults: {
       theme: asked.get('theme') ?? 'petrol',
       mode: mode === 'light' || mode === 'dark' ? mode : 'system',
@@ -71,7 +71,7 @@ export default function Portfolio() {
     },
   })
   return (
-    <Dotwork {...saved.provider} className="folio">
+    <Dotzy {...saved.provider} className="folio">
       <title>Wren Tallow</title>
       <SiteHeader
         links={sections}
@@ -132,9 +132,9 @@ export default function Portfolio() {
       >
         <p>
           Wren Tallow is made up, and so are the projects, the places and the numbers. The page is
-          made of Dotwork and nothing else.
+          made of Dotzy and nothing else.
         </p>
       </SiteFooter>
-    </Dotwork>
+    </Dotzy>
   )
 }

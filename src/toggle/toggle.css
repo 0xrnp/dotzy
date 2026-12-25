@@ -1,107 +1,107 @@
-@layer dotwork {
-  .dw-toggle {
+@layer dotzy {
+  .dz-toggle {
     position: relative;
-    min-width: var(--dw-control);
-    min-height: var(--dw-control);
+    min-width: var(--dz-control);
+    min-height: var(--dz-control);
     margin-bottom: 8px;
-    padding: 0 var(--dw-pad);
-    border: 1px solid var(--dw-edge);
-    border-radius: var(--dw-radius);
+    padding: 0 var(--dz-pad);
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font: inherit;
     font-variation-settings: inherit;
     cursor: pointer;
     transition:
-      color var(--dw-move-snap),
-      background-color var(--dw-move-snap);
+      color var(--dz-move-snap),
+      background-color var(--dz-move-snap);
   }
-  .dw-toggle[data-pressed] {
-    background: var(--dw-raised);
-    border-color: var(--dw-ink);
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+  .dz-toggle[data-pressed] {
+    background: var(--dz-raised);
+    border-color: var(--dz-ink);
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-toggle:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-toggle:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-toggle[data-disabled] {
-    border-color: var(--dw-line);
-    color: var(--dw-faint);
+  .dz-toggle[data-disabled] {
+    border-color: var(--dz-line);
+    color: var(--dz-faint);
     cursor: not-allowed;
   }
-  .dw-toggle-wire {
+  .dz-toggle-wire {
     position: absolute;
     left: 0;
     bottom: -10px;
     width: 100%;
     height: 12px;
   }
-  .dw-segmented {
+  .dz-segmented {
     width: 100%;
     min-width: 0;
   }
-  .dw-segmented-group {
+  .dz-segmented-group {
     min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
   }
-  .dw-segmented-track {
+  .dz-segmented-track {
     position: relative;
     display: grid;
     padding-bottom: 8px;
   }
-  .dw-segmented-item {
+  .dz-segmented-item {
     display: grid;
     min-width: 0;
   }
-  .dw-segmented-option {
+  .dz-segmented-option {
     min-width: 0;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
     padding: 4px 6px;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font: inherit;
     font-variation-settings: inherit;
     overflow-wrap: anywhere;
     cursor: pointer;
   }
-  .dw-segmented-option:hover,
-  .dw-segmented-option[data-checked] {
-    color: var(--dw-ink);
+  .dz-segmented-option:hover,
+  .dz-segmented-option[data-checked] {
+    color: var(--dz-ink);
   }
-  .dw-segmented-option[data-checked] {
-    font-weight: var(--dw-weight-strong);
+  .dz-segmented-option[data-checked] {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-segmented-option:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-segmented-option:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-segmented-option[data-disabled] {
-    color: var(--dw-faint);
+  .dz-segmented-option[data-disabled] {
+    color: var(--dz-faint);
     text-decoration: line-through;
     cursor: not-allowed;
   }
   /* With the whole control off, striking every option through says nothing more. */
-  .dw-segmented[data-disabled] .dw-segmented-option[data-disabled] {
+  .dz-segmented[data-disabled] .dz-segmented-option[data-disabled] {
     text-decoration: none;
   }
-  .dw-segmented-indicator {
+  .dz-segmented-indicator {
     position: absolute;
     bottom: 0;
     height: 10px;
     transition:
-      inset-inline-start var(--dw-move-reflow),
-      width var(--dw-move-reflow);
+      inset-inline-start var(--dz-move-reflow),
+      width var(--dz-move-reflow);
   }
-  .dw-segmented-indicator > .dw-wire {
+  .dz-segmented-indicator > .dz-wire {
     height: 100%;
   }
-  .dw-segmented [data-disabled] ~ .dw-segmented-indicator {
+  .dz-segmented [data-disabled] ~ .dz-segmented-indicator {
     opacity: 0.45;
   }
 }

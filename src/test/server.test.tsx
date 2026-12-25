@@ -3,7 +3,7 @@ import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { expect, it, vi } from 'vitest'
 import type { Demo } from '../../site/demo'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 
 const demos = Object.values(
   import.meta.glob<Demo>('../*/*.demo.tsx', { eager: true, import: 'default' }),
@@ -12,9 +12,9 @@ const demos = Object.values(
 /** Blogs and portfolios are made on a server, so the browser must find what it would draw itself. */
 it.each(demos)('$title is the same from a server and in the browser', ({ Demo }) => {
   const page = (
-    <Dotwork>
+    <Dotzy>
       <Demo />
-    </Dotwork>
+    </Dotzy>
   )
   const problems: string[] = []
   const note = vi.spyOn(console, 'error').mockImplementation((...all) => {
@@ -38,9 +38,9 @@ it.each(demos)('$title is the same from a server and in the browser', ({ Demo })
 /** Safari writes "Sep" and "at" where a server writes "Sept" and a comma, in the same language. */
 it.each(demos)('$title keeps the dates of a server that writes them its own way', ({ Demo }) => {
   const page = (
-    <Dotwork>
+    <Dotzy>
       <Demo />
-    </Dotwork>
+    </Dotzy>
   )
   const ours = Intl.DateTimeFormat
   class Theirs extends ours {

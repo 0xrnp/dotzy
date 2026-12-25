@@ -23,12 +23,12 @@ export function Stat({
   ...rest
 }: StatProps) {
   return (
-    <dl {...rest} className={className ? `dw-stat ${className}` : 'dw-stat'}>
-      <dt className="dw-stat-label">{label}</dt>
+    <dl {...rest} className={className ? `dz-stat ${className}` : 'dz-stat'}>
+      <dt className="dz-stat-label">{label}</dt>
       <dd>
-        <RollingNumber className="dw-stat-value" value={value} format={format} locale={locale} />
+        <RollingNumber className="dz-stat-value" value={value} format={format} locale={locale} />
       </dd>
-      {change ? <dd className="dw-stat-change">{change}</dd> : null}
+      {change ? <dd className="dz-stat-change">{change}</dd> : null}
       {children ? <dd>{children}</dd> : null}
     </dl>
   )

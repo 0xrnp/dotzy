@@ -3,7 +3,7 @@
 //
 //   node scripts/registry.mjs [--url https://dots.0xrnp.in/r] [--out dist/r]
 //
-// Items are copied to `components/dotwork/<folder>/`, the same tree as `src/`, so that the relative
+// Items are copied to `components/dotzy/<folder>/`, the same tree as `src/`, so that the relative
 // imports between folders keep working. What an item needs is read from its imports.
 import {
   existsSync,
@@ -23,7 +23,7 @@ import { ON_A_SERVER } from '../vite.config.ts'
 const root = resolve(import.meta.dirname, '..')
 const src = join(root, 'src')
 
-export const TARGET = '@components/dotwork'
+export const TARGET = '@components/dotzy'
 export const HOME = 'https://dots.0xrnp.in'
 
 /** Folders that others are built from, so that have no demo to take their words from. */
@@ -32,10 +32,10 @@ const PARTS = {
   look: ['Look', 'The provider, the themes and the tokens that everything is drawn with.'],
 }
 
-const START = `Put <Dotwork> from components/dotwork/look/provider around the page, once: it gives the theme, and popups and messages need it.
-The look uses the font Recursive. Load it, or set --dw-font to a font of your own.
-With Tailwind 4, write \`@layer theme, base, dotwork, components, utilities;\` above \`@import "tailwindcss";\`, or Tailwind's reset takes the outlines away.
-Import that CSS file first, above any import of Dotwork or its components: the line does nothing if their styles load before it.`
+const START = `Put <Dotzy> from components/dotzy/look/provider around the page, once: it gives the theme, and popups and messages need it.
+The look uses the font Recursive. Load it, or set --dz-font to a font of your own.
+With Tailwind 4, write \`@layer theme, base, dotzy, components, utilities;\` above \`@import "tailwindcss";\`, or Tailwind's reset takes the outlines away.
+Import that CSS file first, above any import of Dotzy or its components: the line does nothing if their styles load before it.`
 
 /** Everything a file takes from elsewhere, as written. */
 export function importsOf(file, text) {
@@ -169,7 +169,7 @@ export function registry(url = `${HOME}/r`) {
   })
   const index = {
     $schema: 'https://ui.shadcn.com/schema/registry.json',
-    name: 'dotwork',
+    name: 'dotzy',
     homepage: HOME,
     items: items.map(({ $schema, files, ...item }) => ({
       ...item,

@@ -1,4 +1,4 @@
-import { pages } from 'virtual:dotwork/pages'
+import { pages } from 'virtual:dotzy/pages'
 import { useState } from 'react'
 import { CodeTabs, Hero, List, type Signal, Wire, WireGraph } from '../src'
 import agentRun from '../src/agent-run/agent-run.demo'
@@ -57,7 +57,7 @@ export function Home() {
   return (
     <div className="www-page www-home">
       <Hero
-        name="dotwork"
+        name="dotzy"
         tagline="React components drawn with dots"
         intro="A dotted wire runs under everything you can use. It flows when things work, runs while they load, frays under strain and breaks when they fail."
         actions={
@@ -74,7 +74,7 @@ export function Home() {
         group="install"
         label="Ways to install"
         items={[
-          { label: 'Package', code: 'npm install dotwork', lang: 'sh' },
+          { label: 'Package', code: 'npm install dotzy', lang: 'sh' },
           {
             label: 'Copy the source',
             code: 'npx shadcn@latest add https://dots.0xrnp.in/r/button.json',

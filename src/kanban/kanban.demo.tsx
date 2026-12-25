@@ -45,7 +45,7 @@ function KanbanDemo() {
           <>
             <strong>{name}</strong>
             <br />
-            <span style={{ color: 'var(--dw-quiet)', fontSize: '0.875em' }}>{note}</span>
+            <span style={{ color: 'var(--dz-quiet)', fontSize: '0.875em' }}>{note}</span>
           </>
         )}
         onMove={({ id }, { to }) => {
@@ -54,7 +54,7 @@ function KanbanDemo() {
         }}
         onMoveError={(_, { name }) => setTrouble(`${name} is not paid for yet, so it went back.`)}
       />
-      <p style={{ minHeight: '1.5em', margin: 0, color: 'var(--dw-quiet)' }}>{trouble}</p>
+      <p style={{ minHeight: '1.5em', margin: 0, color: 'var(--dz-quiet)' }}>{trouble}</p>
     </div>
   )
 }

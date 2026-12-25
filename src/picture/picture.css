@@ -1,5 +1,5 @@
-@layer dotwork {
-  .dw-picture {
+@layer dotzy {
+  .dz-picture {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
@@ -8,48 +8,48 @@
     margin: 0;
     direction: ltr;
   }
-  .dw-picture > figcaption {
+  .dz-picture > figcaption {
     max-width: 68ch;
     line-height: 1.55;
   }
-  .dw-picture-code {
+  .dz-picture-code {
     padding: 0 4px;
-    border-radius: min(var(--dw-radius), 4px);
-    background: var(--dw-raised);
-    font-family: var(--dw-font-code);
+    border-radius: min(var(--dz-radius), 4px);
+    background: var(--dz-raised);
+    font-family: var(--dz-font-code);
     font-size: 0.94em;
   }
   /* Room on every side, or the box would cut off badges and focus rings. */
-  .dw-picture-scroll {
+  .dz-picture-scroll {
     position: relative;
     overflow: auto hidden;
     margin: -8px;
     padding: 8px;
     scrollbar-width: thin;
-    scrollbar-color: var(--dw-line) transparent;
+    scrollbar-color: var(--dz-line) transparent;
   }
-  .dw-picture-scroll:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-picture-scroll:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-picture-legend {
+  .dz-picture-legend {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 22px;
     margin: 0;
     padding: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     list-style: none;
   }
-  .dw-picture-legend > li {
+  .dz-picture-legend > li {
     display: flex;
     gap: 10px;
     align-items: center;
   }
 
   /* A bare name, as in a WireGraph. Only what a step is about gets a filled shape. */
-  .dw-picture-box {
+  .dz-picture-box {
     position: relative;
     display: grid;
     align-content: center;
@@ -58,74 +58,74 @@
     min-width: 30px;
     min-height: 30px;
     padding: 0 9px;
-    border-radius: min(var(--dw-radius), 6px);
-    color: var(--dw-ink);
+    border-radius: min(var(--dz-radius), 6px);
+    color: var(--dz-ink);
     font-variant-numeric: tabular-nums;
     line-height: 1.25;
     white-space: nowrap;
     transition:
-      background-color var(--dw-move-settle),
-      color var(--dw-move-settle);
+      background-color var(--dz-move-settle),
+      color var(--dz-move-settle);
   }
-  .dw-picture-box > small {
-    color: var(--dw-quiet);
+  .dz-picture-box > small {
+    color: var(--dz-quiet);
     font-size: 0.8em;
-    transition: color var(--dw-move-settle);
+    transition: color var(--dz-move-settle);
   }
-  .dw-picture-box[data-mark="active"] {
-    background: var(--dw-accent);
-    color: var(--dw-ground);
-    font-weight: var(--dw-weight-strong);
+  .dz-picture-box[data-mark="active"] {
+    background: var(--dz-accent);
+    color: var(--dz-ground);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-picture-box[data-mark="active"] > small {
+  .dz-picture-box[data-mark="active"] > small {
     color: inherit;
   }
-  .dw-picture-box:is([data-mark="done"], [data-mark="muted"]) {
-    color: var(--dw-quiet);
+  .dz-picture-box:is([data-mark="done"], [data-mark="muted"]) {
+    color: var(--dz-quiet);
   }
-  .dw-picture-box[data-mark="muted"] {
+  .dz-picture-box[data-mark="muted"] {
     font-weight: 400;
   }
-  .dw-picture-box[data-mark="wrong"] {
-    color: var(--dw-hot);
-    font-weight: var(--dw-weight-strong);
+  .dz-picture-box[data-mark="wrong"] {
+    color: var(--dz-hot);
+    font-weight: var(--dz-weight-strong);
   }
   /* A sign beside the name, because a colour alone says nothing to many people. */
-  .dw-picture-box:is([data-mark="done"], [data-mark="wrong"])::after {
+  .dz-picture-box:is([data-mark="done"], [data-mark="wrong"])::after {
     position: absolute;
     top: 2px;
     right: 1px;
     width: 10px;
     height: 10px;
     background: currentColor;
-    mask: var(--dw-sign-check);
+    mask: var(--dz-sign-check);
     content: "";
   }
-  .dw-picture-box[data-mark="wrong"]::after {
-    mask: var(--dw-sign-cross);
+  .dz-picture-box[data-mark="wrong"]::after {
+    mask: var(--dz-sign-cross);
   }
-  .dw-picture-box[data-mark="waiting"]::before {
+  .dz-picture-box[data-mark="waiting"]::before {
     position: absolute;
     inset: auto 9px 2px;
-    border-bottom: 2px dotted var(--dw-accent);
+    border-bottom: 2px dotted var(--dz-accent);
     content: "";
   }
 
-  .dw-picture-legend .dw-picture-box {
+  .dz-picture-legend .dz-picture-box {
     min-width: 18px;
     min-height: 18px;
     padding: 0;
   }
-  .dw-picture-legend .dw-picture-box::after {
+  .dz-picture-legend .dz-picture-box::after {
     position: static;
     width: 12px;
     height: 12px;
   }
-  .dw-picture-legend .dw-picture-box[data-mark="waiting"]::before {
+  .dz-picture-legend .dz-picture-box[data-mark="waiting"]::before {
     inset: auto 0 5px;
   }
   @media (forced-colors: active) {
-    .dw-picture-box:is([data-mark="done"], [data-mark="wrong"])::after {
+    .dz-picture-box:is([data-mark="done"], [data-mark="wrong"])::after {
       forced-color-adjust: none;
       background: CanvasText;
     }

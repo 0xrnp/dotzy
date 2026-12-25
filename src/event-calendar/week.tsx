@@ -52,7 +52,7 @@ export function Week<E extends CalendarEvent>({
   // A little above, clear of the faded edge.
   const opensAt = useRef(Math.max(0, earliest - HOUR / 2))
   useLayoutEffect(() => {
-    const view = hours.current?.closest<HTMLElement>('.dw-scroll-viewport')
+    const view = hours.current?.closest<HTMLElement>('.dz-scroll-viewport')
     if (!view) return
     const start = (opensAt.current / WHOLE_DAY) * view.scrollHeight
     view.scrollTop = scrolled.current ?? start
@@ -64,30 +64,30 @@ export function Week<E extends CalendarEvent>({
   }, [scrolled])
 
   return (
-    <div className="dw-cal-weeks">
+    <div className="dz-cal-weeks">
       <DayRow
         {...shared}
         pieces={whole}
         room={whole.reduce((most, { lane }) => Math.max(most, lane + 1), 0)}
         head={(day) => (
-          <span className="dw-cal-number" aria-hidden="true">
-            <span className="dw-cal-weekday">{write.weekday(dayAt(day))}</span>{' '}
+          <span className="dz-cal-number" aria-hidden="true">
+            <span className="dz-cal-weekday">{write.weekday(dayAt(day))}</span>{' '}
             {write.day(dayAt(day))}
           </span>
         )}
       />
-      <ScrollArea label={words.hours} className="dw-cal-scroll">
-        <div ref={hours} className="dw-cal-hours">
-          <div className="dw-cal-scale" aria-hidden="true">
+      <ScrollArea label={words.hours} className="dz-cal-scroll">
+        <div ref={hours} className="dz-cal-hours">
+          <div className="dz-cal-scale" aria-hidden="true">
             {Array.from({ length: 24 }, (_, hour) => new Date(2026, 0, 1, hour)).map((hour) => (
               <span key={hour.getHours()}>{hour.getHours() > 0 ? write.time(hour) : null}</span>
             ))}
           </div>
-          <ul className="dw-cal-columns">
+          <ul className="dz-cal-columns">
             {days.map(({ day, parts }) => (
-              <li key={day} className="dw-cal-column" data-today={day === today || undefined}>
+              <li key={day} className="dz-cal-column" data-today={day === today || undefined}>
                 {parts.length > 0 ? (
-                  <span className="dw-hidden">{write.full(dayAt(day))}</span>
+                  <span className="dz-hidden">{write.full(dayAt(day))}</span>
                 ) : null}
                 {parts.map(({ span, top, bottom, left, width }) => (
                   <EventButton
@@ -109,7 +109,7 @@ export function Week<E extends CalendarEvent>({
                 ))}
                 {now && day === dayNumber(now) ? (
                   <Wire
-                    className="dw-cal-now"
+                    className="dz-cal-now"
                     signal="lit"
                     options={NOW}
                     style={{ top: share(minuteOf(now)) }}

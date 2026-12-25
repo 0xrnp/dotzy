@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { descriptionOf } from '../test/description'
 import { Select, type SelectProps } from '.'
 
@@ -19,9 +19,9 @@ const focused = (name: string) =>
 
 function setup(props: Partial<SelectProps> = {}) {
   render(
-    <Dotwork>
+    <Dotzy>
       <Select label="Region" options={options} {...props} />
-    </Dotwork>,
+    </Dotzy>,
   )
 }
 
@@ -34,12 +34,12 @@ async function openByKeyboard() {
 function Controlled() {
   const [value, setValue] = useState('mumbai')
   return (
-    <Dotwork>
+    <Dotzy>
       <button type="button" onClick={() => setValue('frankfurt')}>
         move
       </button>
       <Select label="Region" options={options} value={value} onValueChange={setValue} />
-    </Dotwork>
+    </Dotzy>
   )
 }
 
@@ -49,7 +49,7 @@ describe('Select', () => {
     setup({ onValueChange, defaultValue: 'mumbai', name: 'region' })
     expect(field().textContent).toContain('Mumbai')
     await openByKeyboard()
-    expect(screen.getByRole('listbox').closest('[data-dw-portal]')).not.toBeNull()
+    expect(screen.getByRole('listbox').closest('[data-dz-portal]')).not.toBeNull()
     await focused('Mumbai')
     await userEvent.keyboard('{End}')
     await focused('Frankfurt')

@@ -1,4 +1,4 @@
-# Dotwork
+# Dotzy
 
 React components drawn with dots. A dotted wire runs under everything you can
 use and between everything that is connected, and it says what is going on: it
@@ -10,8 +10,8 @@ they fail.
 It needs React 19.
 
 ```tsx
-import { Button, Dotwork } from 'dotwork'
-import 'dotwork/styles.css'
+import { Button, Dotzy } from 'dotzy'
+import 'dotzy/styles.css'
 
 /** Your own work. The button stays busy until it ends. */
 async function save() {
@@ -20,18 +20,18 @@ async function save() {
 
 export default function App() {
   return (
-    <Dotwork theme="ink" mode="system">
+    <Dotzy theme="ink" mode="system">
       <Button run={save}>save changes</Button>
-    </Dotwork>
+    </Dotzy>
   )
 }
 ```
 
-`<Dotwork>` goes around the page, once. It gives everything in it the theme.
+`<Dotzy>` goes around the page, once. It gives everything in it the theme.
 Popups and messages need it too.
 
 The look uses the font Recursive, which does not come with the package. Load it
-with all its axes, or set `--dw-font` to a font of your own:
+with all its axes, or set `--dz-font` to a font of your own:
 
 ```html
 <link
@@ -43,8 +43,8 @@ with all its axes, or set `--dw-font` to a font of your own:
 Nothing here changes the page outside the components, so remove the margin that
 browsers put around it yourself: `body { margin: 0 }`.
 
-Styles come in one file, `dotwork/styles.css`. To load less, take
-`dotwork/base.css` and one file for each component, such as `dotwork/button.css`.
+Styles come in one file, `dotzy/styles.css`. To load less, take
+`dotzy/base.css` and one file for each component, such as `dotzy/button.css`.
 
 ## Next.js
 
@@ -53,15 +53,15 @@ component when visitors choose their own theme:
 
 ```tsx
 'use client'
-import { Dotwork, savedThemeScript, useSavedTheme } from 'dotwork'
+import { Dotzy, savedThemeScript, useSavedTheme } from 'dotzy'
 
 export function Site({ children }: { children: React.ReactNode }) {
   const saved = useSavedTheme({ defaults: { theme: 'petrol' } })
   return (
-    <Dotwork {...saved.provider}>
+    <Dotzy {...saved.provider}>
       <script>{savedThemeScript()}</script>
       {children}
-    </Dotwork>
+    </Dotzy>
   )
 }
 ```
@@ -97,10 +97,10 @@ text too.
 - Theme: `theme="catppuccin"`, `mode="light" | "dark" | "system"`. Every theme has
   both. The names are in `themeNames`.
 - Colours: `colors={{ accent: 'var(--brand)' }}`. For green successes everywhere,
-  `colors={{ done: 'var(--dw-good)' }}`. For one of them, `color="good"` or any
+  `colors={{ done: 'var(--dz-good)' }}`. For one of them, `color="good"` or any
   CSS colour, on everything that shows work.
 - One component: `className` or `style`. The library's styles are in a CSS layer
-  called `dotwork`, so yours always win.
+  called `dotzy`, so yours always win.
 - Movement: `motion="lively"` (default), `"calm"` or `"off"`. A visitor who asks
   for less movement always gets it.
 - Language: texts are props with an English default, and `locale` writes numbers
@@ -108,9 +108,9 @@ text too.
 
 ## For agents
 
-- Import everything from `dotwork`. Do not copy the look by hand: use the
+- Import everything from `dotzy`. Do not copy the look by hand: use the
   component, or `Wire` for a wire of your own.
-- Colours, fonts and sizes are `--dw-*` variables. Use those, not raw colours.
+- Colours, fonts and sizes are `--dz-*` variables. Use those, not raw colours.
 - `hot` and `strain` mean damage. Never use them as decoration.
 - Do not add a second provider, a reduced-motion rule or a dark-mode rule. The
   provider does this.

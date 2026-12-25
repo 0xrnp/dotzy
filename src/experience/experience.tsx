@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import { describeMonths, monthOf, readMonth, type Span, shared } from './months'
 import './experience.css'
@@ -68,7 +68,7 @@ export function Experience({
   ...rest
 }: ExperienceProps) {
   const live = useLive()
-  const { locale = 'en-GB' } = useDotwork()
+  const { locale = 'en-GB' } = useDotzy()
   const write = formatMonth ?? monthIn(locale)
   // A page may be made months before it is read, so the server leaves out what depends on today.
   const today = now ? monthOf(now) : live ? monthOf(new Date()) : null
@@ -86,10 +86,10 @@ export function Experience({
   }
   const spans = roles.map((role) => ({ role, span: spanOf(role) }))
 
-  if (roles.length === 0) return <p className="dw-experience-empty">{emptyText}</p>
+  if (roles.length === 0) return <p className="dz-experience-empty">{emptyText}</p>
   const Heading = `h${headingLevel}` as const
   return (
-    <ol {...rest} className={className ? `dw-experience ${className}` : 'dw-experience'}>
+    <ol {...rest} className={className ? `dz-experience ${className}` : 'dz-experience'}>
       {spans.map(({ role, span }) => {
         const counted = span && (role.end || today !== null)
         const others = spans.flatMap((other) => {
@@ -104,9 +104,9 @@ export function Experience({
           return role.end || other.role.end || today !== null ? [{ role: other.role, months }] : []
         })
         return (
-          <li key={`${role.org} ${role.title} ${role.start}`} className="dw-role">
-            <div className="dw-role-when">
-              <span className="dw-role-dates">
+          <li key={`${role.org} ${role.title} ${role.start}`} className="dz-role">
+            <div className="dz-role-when">
+              <span className="dz-role-dates">
                 <time dateTime={role.start} suppressHydrationWarning>
                   {write(role.start)}
                 </time>
@@ -120,45 +120,45 @@ export function Experience({
                 )}
               </span>
               {counted ? (
-                <span className="dw-role-length">{durationText(span.to - span.from)}</span>
+                <span className="dz-role-length">{durationText(span.to - span.from)}</span>
               ) : null}
               {/* The same scale in every row, so that roles at the same time are one above the other. */}
               {span ? (
-                <span className="dw-role-track" aria-hidden="true">
+                <span className="dz-role-track" aria-hidden="true">
                   <span
-                    className="dw-fill"
+                    className="dz-fill"
                     style={
                       {
-                        '--dw-from': (span.from - first) / whole,
-                        '--dw-share': (span.to - span.from) / whole,
+                        '--dz-from': (span.from - first) / whole,
+                        '--dz-share': (span.to - span.from) / whole,
                       } as CSSProperties
                     }
                   />
                 </span>
               ) : null}
             </div>
-            <div className="dw-role-text">
-              <Heading className="dw-role-title">{role.title}</Heading>
-              <p className="dw-role-org">
+            <div className="dz-role-text">
+              <Heading className="dz-role-title">{role.title}</Heading>
+              <p className="dz-role-org">
                 {role.orgHref ? <a href={role.orgHref}>{role.org}</a> : role.org}
                 {role.place ? <span>{role.place}</span> : null}
               </p>
               {others.map(({ role: other, months }) => (
-                <p key={`${other.org} ${other.title}`} className="dw-role-overlap">
+                <p key={`${other.org} ${other.title}`} className="dz-role-overlap">
                   {overlapText(other, durationText(months))}
                 </p>
               ))}
-              {role.summary ? <p className="dw-role-summary">{role.summary}</p> : null}
+              {role.summary ? <p className="dz-role-summary">{role.summary}</p> : null}
               {role.did?.length ? (
-                <ul className="dw-role-did">
+                <ul className="dz-role-did">
                   {role.did.map((one) => (
                     <li key={one}>{one}</li>
                   ))}
                 </ul>
               ) : null}
               {role.outcome ? (
-                <p className="dw-role-outcome">
-                  <span className="dw-hidden">{outcomeLabel} </span>
+                <p className="dz-role-outcome">
+                  <span className="dz-hidden">{outcomeLabel} </span>
                   {role.outcome}
                 </p>
               ) : null}

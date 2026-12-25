@@ -57,19 +57,19 @@ export function PostNav({
     return renderLink({
       href,
       rel: to === 'next' ? 'next' : 'prev',
-      className: `dw-post-nav-way dw-post-nav-${to}`,
+      className: `dz-post-nav-way dz-post-nav-${to}`,
       onPointerEnter: () => setNear(to),
       onPointerLeave: leave,
       onFocus: () => setNear(to),
       onBlur: leave,
       children: (
         <>
-          <span className="dw-post-nav-name">
+          <span className="dz-post-nav-name">
             <Icon name={to === 'next' ? 'arrow-right' : 'arrow-left'} />
             {name}
           </span>{' '}
-          <span className="dw-post-nav-title">{title}</span>
-          <Wire className="dw-post-nav-wire" signal={near === to ? 'lit' : 'idle'} options={WIRE} />
+          <span className="dz-post-nav-title">{title}</span>
+          <Wire className="dz-post-nav-wire" signal={near === to ? 'lit' : 'idle'} options={WIRE} />
         </>
       ),
     })
@@ -79,17 +79,17 @@ export function PostNav({
     <nav
       {...rest}
       aria-label={label}
-      className={className ? `dw-post-nav ${className}` : 'dw-post-nav'}
+      className={className ? `dz-post-nav ${className}` : 'dz-post-nav'}
     >
       {previous || next ? (
-        <div className="dw-post-nav-ways">
+        <div className="dz-post-nav-ways">
           {previous ? way('previous', previousLabel, previous) : null}
           {next ? way('next', nextLabel, next) : null}
         </div>
       ) : null}
       {related.length > 0 ? (
         <div>
-          <RelatedHeading id={id} className="dw-post-nav-related">
+          <RelatedHeading id={id} className="dz-post-nav-related">
             {relatedLabel}
           </RelatedHeading>
           <List
@@ -101,7 +101,7 @@ export function PostNav({
               href,
               trailing:
                 readingTime === undefined ? undefined : (
-                  <span className="dw-post-nav-time">{readingTimeLabel(readingTime)}</span>
+                  <span className="dz-post-nav-time">{readingTimeLabel(readingTime)}</span>
                 ),
             }))}
           />

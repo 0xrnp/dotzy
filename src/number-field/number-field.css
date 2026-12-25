@@ -1,24 +1,24 @@
-@layer dotwork {
-  .dw-number-group {
+@layer dotzy {
+  .dz-number-group {
     display: flex;
     align-items: center;
     gap: 6px;
   }
-  .dw-number-input {
+  .dz-number-input {
     flex: 1;
     min-width: 0;
     text-align: center;
     font-variant-numeric: tabular-nums;
   }
-  .dw-number-step {
+  .dz-number-step {
     flex: none;
-    width: var(--dw-control);
-    min-height: var(--dw-control);
+    width: var(--dz-control);
+    min-height: var(--dz-control);
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     cursor: pointer;
     touch-action: manipulation;
@@ -26,15 +26,15 @@
     display: grid;
     place-items: center;
   }
-  .dw-number-step:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-number-step:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-number-step:hover:not([data-disabled]) {
-    background: var(--dw-raised);
+  .dz-number-step:hover:not([data-disabled]) {
+    background: var(--dz-raised);
   }
-  .dw-number-step[data-disabled] {
-    color: var(--dw-faint);
+  .dz-number-step[data-disabled] {
+    color: var(--dz-faint);
     cursor: not-allowed;
   }
 }

@@ -1,73 +1,73 @@
-@layer dotwork {
-  .dw-json {
+@layer dotzy {
+  .dz-json {
     width: 100%;
     min-width: 0;
   }
-  .dw-json-tools {
+  .dz-json-tools {
     display: flex;
     flex-wrap: wrap;
     gap: 0 20px;
     align-items: end;
   }
-  .dw-json-tools > .dw-find {
+  .dz-json-tools > .dz-find {
     flex: 1 1 280px;
     min-width: 0;
   }
-  .dw-json-tools > .dw-button {
+  .dz-json-tools > .dz-button {
     margin-bottom: 26px;
   }
-  .dw-json-tree {
+  .dz-json-tree {
     position: relative;
-    font-family: var(--dw-font-code);
+    font-family: var(--dz-font-code);
     font-size: 0.875em;
     /* The rows are kept in place by hand. */
     overflow-anchor: none;
   }
-  .dw-json-row {
+  .dz-json-row {
     display: flex;
     width: 100%;
     min-height: 28px;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     outline: 0;
     cursor: default;
   }
-  [data-placed] > .dw-json-row {
+  [data-placed] > .dz-json-row {
     position: absolute;
     left: 0;
   }
-  .dw-json-row:is(:hover, [data-found]) {
-    background: var(--dw-raised);
+  .dz-json-row:is(:hover, [data-found]) {
+    background: var(--dz-raised);
   }
-  .dw-json-row[aria-expanded] {
+  .dz-json-row[aria-expanded] {
     cursor: pointer;
   }
-  .dw-json-row:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-json-row:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
   /* One strand of dots for each level that is open around it. */
-  .dw-json-rails {
+  .dz-json-rails {
     flex: none;
-    width: calc(var(--dw-json-level) * 20px);
-    background: var(--dw-faint);
+    width: calc(var(--dz-json-level) * 20px);
+    background: var(--dz-faint);
     mask: radial-gradient(circle at 12px 2px, #000 0.9px, transparent 1.3px) 0 0 / 20px 4px;
   }
-  .dw-json-toggle {
+  .dz-json-toggle {
     display: grid;
     flex: none;
     place-items: center;
     width: 24px;
     height: 28px;
-    transition: rotate var(--dw-move-snap);
+    transition: rotate var(--dz-move-snap);
   }
-  .dw-json-toggle > .dw-icon {
+  .dz-json-toggle > .dz-icon {
     width: 16px;
     height: 16px;
   }
-  .dw-json-toggle[data-open="true"] {
+  .dz-json-toggle[data-open="true"] {
     rotate: 90deg;
   }
-  .dw-json-text {
+  .dz-json-text {
     flex: 1;
     min-width: 0;
     padding: 3px 8px 3px 2px;
@@ -75,29 +75,29 @@
     overflow-wrap: anywhere;
     white-space: pre-wrap;
   }
-  .dw-json-name {
-    font-weight: var(--dw-weight-strong);
+  .dz-json-name {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-json-name[data-index],
-  .dw-json-quiet {
-    color: var(--dw-quiet);
+  .dz-json-name[data-index],
+  .dz-json-quiet {
+    color: var(--dz-quiet);
     font-weight: normal;
   }
-  .dw-json-foot {
+  .dz-json-foot {
     display: flex;
     flex-wrap: wrap;
     gap: 0 20px;
     align-items: baseline;
     margin-top: 10px;
     padding-top: 8px;
-    border-top: 1px solid var(--dw-line);
+    border-top: 1px solid var(--dz-line);
   }
-  .dw-json-path {
+  .dz-json-path {
     flex: 1 1 14em;
     min-width: 0;
     overflow: hidden;
-    color: var(--dw-quiet);
-    font-family: var(--dw-font-code);
+    color: var(--dz-quiet);
+    font-family: var(--dz-font-code);
     font-size: 0.875em;
     text-overflow: ellipsis;
     white-space: nowrap;

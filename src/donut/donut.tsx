@@ -54,10 +54,10 @@ const arcOf = (slice: Slice, signal = slice.part?.signal ?? 'idle'): Arc => ({
   color: colorOf(slice),
 })
 const WAITING: readonly Arc[] = [
-  { key: 'dw-waiting', from: 0, to: 1, look: 3, signal: 'busy', color: undefined },
+  { key: 'dz-waiting', from: 0, to: 1, look: 3, signal: 'busy', color: undefined },
 ]
 const EMPTY: readonly Arc[] = [
-  { key: 'dw-waiting', from: 0, to: 1, look: OTHER, signal: 'open', color: undefined },
+  { key: 'dz-waiting', from: 0, to: 1, look: OTHER, signal: 'open', color: undefined },
 ]
 
 /** A short piece of the ring, for the list beside it. */
@@ -82,7 +82,7 @@ function Swatch({ slice }: { slice: Slice }) {
   )
   useRing(canvas, arcs, null, true)
   return (
-    <span className="dw-donut-swatch">
+    <span className="dz-donut-swatch">
       <canvas ref={canvas} />
     </span>
   )
@@ -150,34 +150,34 @@ export function Donut({
   return (
     <figure
       {...rest}
-      className={className ? `dw-donut ${className}` : 'dw-donut'}
+      className={className ? `dz-donut ${className}` : 'dz-donut'}
       aria-labelledby={id}
       aria-busy={loading || undefined}
     >
       <figcaption id={id}>{label}</figcaption>
-      <div className="dw-donut-body">
-        <div className="dw-donut-ring" style={{ '--dw-donut-size': `${size}px` } as CSSProperties}>
-          <span className="dw-donut-canvas" style={{ inset: -PAD }} aria-hidden="true">
+      <div className="dz-donut-body">
+        <div className="dz-donut-ring" style={{ '--dz-donut-size': `${size}px` } as CSSProperties}>
+          <span className="dz-donut-canvas" style={{ inset: -PAD }} aria-hidden="true">
             <canvas ref={canvas} />
           </span>
           <div
-            className="dw-donut-middle"
+            className="dz-donut-middle"
             style={{ inset: THICKNESS + PAD }}
             aria-hidden={empty ? undefined : true}
           >
             {empty ? (
               loading ? null : (
-                <span className="dw-donut-note">{emptyText}</span>
+                <span className="dz-donut-note">{emptyText}</span>
               )
             ) : (
               <>
                 <span
-                  className="dw-donut-sum"
-                  style={{ '--dw-donut-letters': sum.length } as CSSProperties}
+                  className="dz-donut-sum"
+                  style={{ '--dz-donut-letters': sum.length } as CSSProperties}
                 >
                   {sum}
                 </span>
-                <span className="dw-donut-note">
+                <span className="dz-donut-note">
                   {slice ? `${slice.label}, ${shareOf(slice.value)}` : totalLabel}
                 </span>
               </>
@@ -186,7 +186,7 @@ export function Donut({
           {live && shown && !empty ? (
             // A label, because a press anywhere in it is a press on the input.
             <label
-              className="dw-donut-inspect"
+              className="dz-donut-inspect"
               onPointerMove={point}
               onPointerDown={point}
               onPointerLeave={() => {
@@ -201,7 +201,7 @@ export function Donut({
               <input
                 ref={input}
                 type="range"
-                className="dw-donut-input"
+                className="dz-donut-input"
                 min={0}
                 max={slices.length - 1}
                 step={1}
@@ -219,7 +219,7 @@ export function Donut({
         </div>
         {empty ? null : (
           // The table below says the same, and what the small parts are.
-          <ul className="dw-donut-list" aria-hidden="true" onPointerLeave={() => setPicked(null)}>
+          <ul className="dz-donut-list" aria-hidden="true" onPointerLeave={() => setPicked(null)}>
             {slices.map((one) => (
               <li
                 key={one.key}
@@ -228,21 +228,21 @@ export function Donut({
                 onPointerEnter={() => setPicked(one.key)}
               >
                 <Swatch slice={one} />
-                <span className="dw-donut-name">
+                <span className="dz-donut-name">
                   {one.label}
                   {wordOf(one.part) ? (
-                    <span className="dw-donut-word"> {wordOf(one.part)}</span>
+                    <span className="dz-donut-word"> {wordOf(one.part)}</span>
                   ) : null}
                 </span>
-                <span className="dw-donut-value">{read(one.value)}</span>
-                <span className="dw-donut-share">{shareOf(one.value)}</span>
+                <span className="dz-donut-value">{read(one.value)}</span>
+                <span className="dz-donut-share">{shareOf(one.value)}</span>
               </li>
             ))}
           </ul>
         )}
       </div>
       {empty ? null : (
-        <div className="dw-hidden">
+        <div className="dz-hidden">
           <table>
             <caption>{label}</caption>
             <thead>
@@ -275,7 +275,7 @@ export function Donut({
           </table>
         </div>
       )}
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {loading ? loadingText : null}
       </span>
     </figure>

@@ -18,8 +18,8 @@ it('moves its own nodes, and nothing inside them', () => {
   )
   const styleOf = (selector: string) =>
     container.querySelector<HTMLElement>(selector)?.style.transform
-  expect(styleOf('.dw-diagram-node')).toContain('translate(10px, 20px)')
-  expect(styleOf('.dw-diagram-node span')).toBe('')
+  expect(styleOf('.dz-diagram-node')).toContain('translate(10px, 20px)')
+  expect(styleOf('.dz-diagram-node span')).toBe('')
 })
 
 it('gives an arrow the colour of its link', () => {
@@ -47,7 +47,7 @@ it('gives an arrow the colour of its link', () => {
   const colorOf = (key: string) =>
     container
       .querySelector<HTMLElement>(`[data-head="${key}"]`)
-      ?.style.getPropertyValue('--dw-head')
-  expect(colorOf('own')).toBe('var(--dw-good)')
+      ?.style.getPropertyValue('--dz-head')
+  expect(colorOf('own')).toBe('var(--dz-good)')
   expect(colorOf('none')).toBe('')
 })

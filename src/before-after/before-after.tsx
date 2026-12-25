@@ -72,31 +72,31 @@ export function BeforeAfter({
   return (
     <div
       {...rest}
-      className={className ? `dw-before-after ${className}` : 'dw-before-after'}
-      style={{ '--dw-before-after-at': `${value}%`, ...style } as CSSProperties}
+      className={className ? `dz-before-after ${className}` : 'dz-before-after'}
+      style={{ '--dz-before-after-at': `${value}%`, ...style } as CSSProperties}
     >
-      <div className="dw-before-after-side dw-before-after-first">{before}</div>
-      <span className="dw-before-after-name">{beforeLabel}</span>
-      <div className="dw-before-after-side dw-before-after-second">{after}</div>
-      <span className="dw-before-after-name">{afterLabel}</span>
+      <div className="dz-before-after-side dz-before-after-first">{before}</div>
+      <span className="dz-before-after-name">{beforeLabel}</span>
+      <div className="dz-before-after-side dz-before-after-second">{after}</div>
+      <span className="dz-before-after-name">{afterLabel}</span>
       {/* Over the two and not around them, so that what is in them can still be used. */}
       <Slider.Root<number>
-        className="dw-before-after-slider"
+        className="dz-before-after-slider"
         value={value}
         onValueChange={change}
         step={FINE}
         largeStep={BIG_STEP}
       >
-        <Slider.Control className="dw-before-after-control">
+        <Slider.Control className="dz-before-after-control">
           <Slider.Thumb
-            className="dw-before-after-edge"
+            className="dz-before-after-edge"
             aria-label={label}
             getAriaValueText={(_, now) => valueText(Math.round(now))}
             onKeyDown={onKeyDown}
             onFocus={() => setHeld(true)}
             onBlur={() => setHeld(false)}
           >
-            <Wire className="dw-before-after-wire" signal={held ? 'lit' : 'idle'} options={WIRE} />
+            <Wire className="dz-before-after-wire" signal={held ? 'lit' : 'idle'} options={WIRE} />
           </Slider.Thumb>
         </Slider.Control>
       </Slider.Root>

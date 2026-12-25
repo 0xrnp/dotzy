@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { Form } from '../form'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { descriptionOf } from '../test/description'
 import { Calendar, type CalendarProps, type DayRange } from '.'
 
@@ -14,9 +14,9 @@ const chosen = () =>
   screen.queryAllByRole('gridcell', { selected: true }).map((cell) => cell.getAttribute('data-day'))
 const stay = [day(10), day(12)] as const
 const View = (props: Partial<CalendarProps>) => (
-  <Dotwork locale="en-GB">
+  <Dotzy locale="en-GB">
     <Calendar {...(props as CalendarProps)} label="Stay" />
-  </Dotwork>
+  </Dotzy>
 )
 
 describe('Calendar', () => {
@@ -136,7 +136,7 @@ describe('Calendar', () => {
       'Wednesday, 3 March 2027, Choir, Rent',
     )
     expect(button(/ 3 March/).querySelectorAll('i')).toHaveLength(2)
-    const words = [...container.querySelectorAll('.dw-calendar-marks li')]
+    const words = [...container.querySelectorAll('.dz-calendar-marks li')]
     expect(words.map((word) => word.textContent)).toEqual(['Choir', 'Rent', 'Never'])
   })
 

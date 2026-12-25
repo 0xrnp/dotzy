@@ -1,91 +1,91 @@
-@layer dotwork {
-  .dw-grip {
+@layer dotzy {
+  .dz-grip {
     display: grid;
     flex: none;
     place-items: center;
     width: 28px;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-faint);
+    color: var(--dz-faint);
     cursor: grab;
     /* A finger here moves the row and not the page. */
     touch-action: none;
   }
-  .dw-grip:hover {
-    color: var(--dw-ink);
+  .dz-grip:hover {
+    color: var(--dz-ink);
   }
-  .dw-grip[aria-pressed="true"] {
-    color: var(--dw-accent);
+  .dz-grip[aria-pressed="true"] {
+    color: var(--dz-accent);
     cursor: grabbing;
   }
-  .dw-grip:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-grip:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-grip:is(:disabled, [aria-disabled="true"]) {
-    color: var(--dw-line);
+  .dz-grip:is(:disabled, [aria-disabled="true"]) {
+    color: var(--dz-line);
     cursor: not-allowed;
   }
   /* The dots spread when they are pressed, as if they gave way. */
-  .dw-grip-dots {
+  .dz-grip-dots {
     width: 8px;
     height: 16px;
     background: currentColor;
-    mask: var(--dw-fill-lit);
-    transition: scale var(--dw-move-spring);
+    mask: var(--dz-fill-lit);
+    transition: scale var(--dz-move-spring);
   }
-  .dw-grip:active > .dw-grip-dots,
-  .dw-grip[aria-pressed="true"] > .dw-grip-dots {
+  .dz-grip:active > .dz-grip-dots,
+  .dz-grip[aria-pressed="true"] > .dz-grip-dots {
     scale: 1.3;
   }
   /* Stands on the row, because on it there would be no room for the text. */
-  .dw-grip-steps {
+  .dz-grip-steps {
     position: absolute;
     bottom: 100%;
     inset-inline-end: -1px;
     display: flex;
-    border: 1px solid var(--dw-edge);
+    border: 1px solid var(--dz-edge);
     border-bottom: 0;
-    border-radius: var(--dw-radius) var(--dw-radius) 0 0;
-    background: var(--dw-raised);
+    border-radius: var(--dz-radius) var(--dz-radius) 0 0;
+    background: var(--dz-raised);
   }
-  .dw-grip-steps > button {
+  .dz-grip-steps > button {
     display: grid;
     place-items: center;
     width: 40px;
     height: 36px;
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     cursor: pointer;
   }
-  .dw-grip-steps > button:hover {
-    color: var(--dw-accent);
+  .dz-grip-steps > button:hover {
+    color: var(--dz-accent);
   }
-  .dw-grip-steps > button:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-grip-steps > button:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-grip-steps > button:is([data-sign="left"], [data-sign="right"]):dir(rtl) {
+  .dz-grip-steps > button:is([data-sign="left"], [data-sign="right"]):dir(rtl) {
     scale: -1 1;
   }
   /* Where the row will be when it is let go. */
-  .dw-sort-slot {
+  .dz-sort-slot {
     position: absolute;
     top: 0;
     left: 0;
     display: none;
-    background: var(--dw-edge);
-    mask: var(--dw-fill);
+    background: var(--dz-edge);
+    mask: var(--dz-fill);
     pointer-events: none;
-    transition: translate var(--dw-move-snap);
+    transition: translate var(--dz-move-snap);
   }
-  [data-sorting] > .dw-sort-slot {
+  [data-sorting] > .dz-sort-slot {
     display: block;
   }
   [data-sorting="pointer"],

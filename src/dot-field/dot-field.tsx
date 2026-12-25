@@ -1,6 +1,6 @@
 import { type ComponentPropsWithoutRef, useEffect, useRef } from 'react'
 import type { Tone } from '../engine/wire'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import type { DotFieldPattern } from './pattern'
 import { FieldStage } from './stage'
 import './dot-field.css'
@@ -33,7 +33,7 @@ export function DotField({
   const box = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const stage = useRef<FieldStage | null>(null)
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const first = useRef({ look: { pattern, gap, color }, motion })
 
   useEffect(() => {
@@ -54,7 +54,7 @@ export function DotField({
     <div
       {...rest}
       ref={box}
-      className={className ? `dw-dot-field ${className}` : 'dw-dot-field'}
+      className={className ? `dz-dot-field ${className}` : 'dz-dot-field'}
       onPointerMove={(event) => {
         onPointerMove?.(event)
         // A finger that scrolls is not pointing at anything.
@@ -74,7 +74,7 @@ export function DotField({
         stage.current?.press({ x: event.clientX, y: event.clientY })
       }}
     >
-      <span className="dw-dot-field-dots" aria-hidden="true">
+      <span className="dz-dot-field-dots" aria-hidden="true">
         <canvas ref={canvas} />
       </span>
       {children}

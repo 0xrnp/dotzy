@@ -173,7 +173,7 @@ export function GraphView({
           return {
             id,
             content: (
-              <span className="dw-picture-box" data-mark={marks.get(id)}>
+              <span className="dz-picture-box" data-mark={marks.get(id)}>
                 <span>{label}</span>
                 {note === undefined ? null : <small>{note}</small>}
               </span>

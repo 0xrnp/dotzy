@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Leads, PAD, scaleFor, widthOf } from './cloud'
 import { beyond, closest, type ScatterPoint } from './points'
 
@@ -48,7 +48,7 @@ export function Inspector({
   const input = useRef<HTMLInputElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const leads = useRef<Leads | null>(null)
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const first = useRef(motion)
 
   const last = points.length - 1
@@ -106,7 +106,7 @@ export function Inspector({
   return (
     // A label, because a press anywhere in it is a press on the input.
     <label
-      className="dw-scatter-inspect"
+      className="dz-scatter-inspect"
       onPointerMove={find}
       onPointerDown={find}
       onPointerLeave={() => {
@@ -121,7 +121,7 @@ export function Inspector({
       <input
         ref={input}
         type="range"
-        className="dw-scatter-input"
+        className="dz-scatter-input"
         min={0}
         max={last}
         step={1}
@@ -137,23 +137,23 @@ export function Inspector({
         onFocus={() => setPicked((now) => now ?? points[Math.max(0, start)] ?? null)}
         onBlur={() => setPicked(null)}
       />
-      <span className="dw-scatter-canvas" style={{ inset: -PAD }} aria-hidden="true">
+      <span className="dz-scatter-canvas" style={{ inset: -PAD }} aria-hidden="true">
         <canvas ref={canvas} />
       </span>
       {point ? (
         <span aria-hidden="true">
           <span
-            className="dw-scatter-spot"
+            className="dz-scatter-spot"
             style={
               {
                 left: `${point.at[0] * 100}%`,
                 top: `${point.at[1] * 100}%`,
-                '--dw-scatter-width': `${widthOf(point.reach, scaleFor(points.length, width, height)) + 9}px`,
+                '--dz-scatter-width': `${widthOf(point.reach, scaleFor(points.length, width, height)) + 9}px`,
               } as CSSProperties
             }
           />
           <span
-            className="dw-scatter-readout"
+            className="dz-scatter-readout"
             style={{
               ...(point.at[0] > 0.5
                 ? { right: `${(1 - point.at[0]) * 100}%` }
@@ -164,13 +164,13 @@ export function Inspector({
             }}
           >
             {title === null ? null : (
-              <span className="dw-scatter-title">
+              <span className="dz-scatter-title">
                 {markOf(point)}
                 {title}
               </span>
             )}
             {rows.map(({ label, text }) => (
-              <span key={label} className="dw-scatter-row">
+              <span key={label} className="dz-scatter-row">
                 <span>{label}</span>
                 <span>{text}</span>
               </span>

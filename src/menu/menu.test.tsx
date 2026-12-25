@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Button } from '../button'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { Menu, type MenuItem } from '.'
 
 const gone = () => waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
@@ -11,9 +11,9 @@ const focused = (name: RegExp) =>
 
 function setup(items: readonly MenuItem[], props: { open?: boolean } = {}) {
   render(
-    <Dotwork>
+    <Dotzy>
       <Menu trigger={<Button>actions</Button>} items={items} {...props} />
-    </Dotwork>,
+    </Dotzy>,
   )
   return screen.queryByRole('button', { name: 'actions' })
 }
@@ -34,7 +34,7 @@ describe('Menu', () => {
       { label: 'Rename', onSelect: rename },
     ])
     await openByKeyboard(trigger)
-    expect(screen.getByRole('menu').closest('[data-dw-portal]')).not.toBeNull()
+    expect(screen.getByRole('menu').closest('[data-dz-portal]')).not.toBeNull()
     await focused(/Restart/)
     await userEvent.keyboard('{ArrowDown}')
     await focused(/Rename/)

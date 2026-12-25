@@ -20,8 +20,8 @@ const reading = () => slider().getAttribute('aria-valuetext')
 const cell = (name: string) => screen.getAllByRole('cell', { name })[0] as Element
 const share = (name: string) =>
   cell(name)
-    .querySelector<HTMLElement>('.dw-heatmap-mark')
-    ?.style.getPropertyValue('--dw-heatmap-share')
+    .querySelector<HTMLElement>('.dz-heatmap-mark')
+    ?.style.getPropertyValue('--dz-heatmap-share')
 
 describe('Heatmap', () => {
   it('is a table with a name for every row, column and value', () => {
@@ -42,7 +42,7 @@ describe('Heatmap', () => {
     expect(share('100')).toBe('1.000')
     expect(share('25')).toBe('0.500')
     expect(cell('0').querySelector('[data-none]')).toBeTruthy()
-    expect(cell('no value').querySelector('.dw-heatmap-mark')).toBeNull()
+    expect(cell('no value').querySelector('.dz-heatmap-mark')).toBeNull()
   })
 
   it('can share its scale with another one', () => {

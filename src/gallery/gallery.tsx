@@ -13,7 +13,7 @@ import {
 } from 'react'
 import { Dialog } from '../dialog'
 import { Icon } from '../look/icon'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import { Picture } from './picture'
 import './gallery.css'
@@ -52,7 +52,7 @@ const WIRE = { taper: false, swell: 0.4, glow: 0 } as const
 const REST = 150
 
 const shape = ({ width, height }: GalleryPicture) =>
-  ({ '--dw-gallery-shape': width / height }) as CSSProperties
+  ({ '--dz-gallery-shape': width / height }) as CSSProperties
 
 export function Gallery({
   className,
@@ -67,7 +67,7 @@ export function Gallery({
   style,
   ...rest
 }: GalleryProps) {
-  const { motion } = useDotwork()
+  const { motion } = useDotzy()
   const list = useRef<HTMLUListElement>(null)
   const view = useRef<HTMLUListElement>(null)
   const onward = useRef<HTMLButtonElement>(null)
@@ -113,21 +113,21 @@ export function Gallery({
     event.preventDefault()
   }
 
-  if (total === 0) return <p className="dw-gallery-empty">{emptyText}</p>
+  if (total === 0) return <p className="dz-gallery-empty">{emptyText}</p>
   return (
     <>
       <ul
         aria-label={label}
         {...rest}
         ref={list}
-        className={className ? `dw-gallery ${className}` : 'dw-gallery'}
-        style={{ '--dw-gallery-row': `${rowHeight}px`, ...style } as CSSProperties}
+        className={className ? `dz-gallery ${className}` : 'dz-gallery'}
+        style={{ '--dz-gallery-row': `${rowHeight}px`, ...style } as CSSProperties}
       >
         {pictures.map((picture, i) => (
           <li key={picture.src} style={shape(picture)}>
             {/* Without scripts it opens the file. */}
             <a
-              className="dw-gallery-open"
+              className="dz-gallery-open"
               href={picture.large ?? picture.src}
               aria-haspopup="dialog"
               onClick={(event) => onPress(event, i)}
@@ -144,7 +144,7 @@ export function Gallery({
         ))}
       </ul>
       <Dialog
-        className="dw-gallery-dialog"
+        className="dz-gallery-dialog"
         title={label}
         open={open}
         onOpenChange={setOpen}
@@ -160,9 +160,9 @@ export function Gallery({
       >
         <Slides view={view} pictures={pictures} shown={shown} onShow={show} heading={heading} />
         {total > 1 ? (
-          <div className="dw-gallery-bar">
+          <div className="dz-gallery-bar">
             <Button
-              className="dw-gallery-button"
+              className="dz-gallery-button"
               aria-label={previousLabel}
               disabled={shown === 0}
               focusableWhenDisabled
@@ -172,7 +172,7 @@ export function Gallery({
             </Button>
             <Button
               ref={onward}
-              className="dw-gallery-button"
+              className="dz-gallery-button"
               aria-label={nextLabel}
               disabled={shown === total - 1}
               focusableWhenDisabled
@@ -180,8 +180,8 @@ export function Gallery({
             >
               <Icon name="arrow-right" />
             </Button>
-            <Wire className="dw-gallery-wire" value={(shown + 1) / total} options={WIRE} />
-            <span className="dw-gallery-position" aria-live="polite">
+            <Wire className="dz-gallery-wire" value={(shown + 1) / total} options={WIRE} />
+            <span className="dz-gallery-position" aria-live="polite">
               {position(shown + 1, total)}
             </span>
           </div>
@@ -210,7 +210,7 @@ function Slides({ view, pictures, shown, onShow, heading }: SlidesProps) {
   return (
     <ul
       ref={view}
-      className="dw-gallery-view"
+      className="dz-gallery-view"
       onScroll={({ currentTarget: box }) => {
         const next = Math.round(box.scrollLeft / (box.clientWidth || 1))
         if (next !== shown) onShow(next)
@@ -222,9 +222,9 @@ function Slides({ view, pictures, shown, onShow, heading }: SlidesProps) {
     >
       {pictures.map((picture, i) => (
         <li key={picture.src} inert={i !== shown}>
-          <figure className="dw-gallery-slide">
-            <div className="dw-gallery-room">
-              <div className="dw-gallery-large" style={shape(picture)}>
+          <figure className="dz-gallery-slide">
+            <div className="dz-gallery-room">
+              <div className="dz-gallery-large" style={shape(picture)}>
                 {/* The one on each side is here before it is asked for. */}
                 {Math.abs(i - shown) <= 1 ? (
                   <Picture

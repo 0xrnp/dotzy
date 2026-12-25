@@ -50,11 +50,11 @@ const Dots = memo(function Dots({ size, warn, fail }: DotsProps) {
       {dots.map(({ x, y, r, at }) => (
         <circle
           key={`${x} ${y}`}
-          className="dw-gauge-dot"
+          className="dz-gauge-dot"
           cx={x}
           cy={y}
           r={r}
-          style={{ '--dw-at': Math.round(at * 1000) / 1000 } as CSSProperties}
+          style={{ '--dz-at': Math.round(at * 1000) / 1000 } as CSSProperties}
         />
       ))}
     </svg>
@@ -98,12 +98,12 @@ export function Gauge({
   return (
     <Base.Root
       {...rest}
-      className={className ? `dw-gauge ${className}` : 'dw-gauge'}
+      className={className ? `dz-gauge ${className}` : 'dz-gauge'}
       style={
         {
-          '--dw-gauge-size': `${size}px`,
-          '--dw-gauge-level': share(value),
-          '--dw-gauge-color': cssColor(paint),
+          '--dz-gauge-size': `${size}px`,
+          '--dz-gauge-level': share(value),
+          '--dz-gauge-color': cssColor(paint),
           ...style,
         } as CSSProperties
       }
@@ -115,14 +115,14 @@ export function Gauge({
       locale={language}
       getAriaValueText={(formatted) => (word ? `${word}, ${formatted}` : formatted)}
     >
-      <Base.Label className="dw-ring-label dw-gauge-label">{label}</Base.Label>
-      <span className="dw-gauge-words" aria-hidden="true">
-        <Base.Value className="dw-ring-number" />
-        <span className="dw-gauge-word">{word}</span>
+      <Base.Label className="dz-ring-label dz-gauge-label">{label}</Base.Label>
+      <span className="dz-gauge-words" aria-hidden="true">
+        <Base.Value className="dz-ring-number" />
+        <span className="dz-gauge-word">{word}</span>
       </span>
       <Dots size={size} warn={limit(warnAbove)} fail={limit(failAbove)} />
       {/* The arc fills from the left on every page, so its ends stay where they are too. */}
-      <span className="dw-gauge-ends" aria-hidden="true" dir="ltr">
+      <span className="dz-gauge-ends" aria-hidden="true" dir="ltr">
         <span dir="auto">{write.format(format ? min : 0)}</span>
         <span dir="auto">{write.format(format ? max : 1)}</span>
       </span>

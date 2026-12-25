@@ -1,109 +1,109 @@
-@layer dotwork {
-  .dw-queue {
+@layer dotzy {
+  .dz-queue {
     container-type: inline-size;
-    --dw-queue-item: calc(max(var(--dw-control), var(--dw-queue-letters) * 1ch + 20px));
+    --dz-queue-item: calc(max(var(--dz-control), var(--dz-queue-letters) * 1ch + 20px));
   }
   /* An item, and the place for one. */
-  .dw-queue-place,
-  .dw-queue-item {
-    width: var(--dw-queue-item);
-    height: var(--dw-control);
+  .dz-queue-place,
+  .dz-queue-item {
+    width: var(--dz-queue-item);
+    height: var(--dz-control);
   }
-  .dw-queue-place {
+  .dz-queue-place {
     display: block;
-    border: 1.5px dotted var(--dw-line);
+    border: 1.5px dotted var(--dz-line);
   }
-  .dw-queue-item {
-    border: 1px solid var(--dw-edge);
-    background: var(--dw-ground);
+  .dz-queue-item {
+    border: 1px solid var(--dz-edge);
+    background: var(--dz-ground);
   }
-  .dw-queue-item[data-mark="active"] {
-    border-color: var(--dw-accent);
+  .dz-queue-item[data-mark="active"] {
+    border-color: var(--dz-accent);
   }
-  .dw-queue-item > span {
+  .dz-queue-item > span {
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   /* Somebody works on it. */
-  .dw-queue-item[data-working]::before {
+  .dz-queue-item[data-working]::before {
     position: absolute;
     inset: auto 5px 4px;
     height: 2px;
     background: radial-gradient(circle, currentColor 1px, transparent 1.4px) 0 0 / 5px 2px;
     content: "";
-    animation: dw-queue-work 0.4s linear infinite;
+    animation: dz-queue-work 0.4s linear infinite;
   }
-  .dw-queue-item[data-mark="wrong"]::before {
+  .dz-queue-item[data-mark="wrong"]::before {
     content: none;
   }
-  :is([data-dw-motion="off"], [data-dw-motion="calm"]) .dw-queue-item::before {
+  :is([data-dz-motion="off"], [data-dz-motion="calm"]) .dz-queue-item::before {
     animation: none;
   }
-  @keyframes dw-queue-work {
+  @keyframes dz-queue-work {
     to {
       background-position-x: 5px;
     }
   }
 
   /* A pipe that is open at both ends. The layout knows its padding and its gap. */
-  .dw-queue-pipe {
+  .dz-queue-pipe {
     position: relative;
     display: flex;
     gap: 6px;
     padding: 6px 7px;
-    border: solid var(--dw-line);
+    border: solid var(--dz-line);
     border-width: 1px 0;
-    transition: border-color var(--dw-move-settle);
+    transition: border-color var(--dz-move-settle);
   }
-  .dw-queue-pipe[data-full] {
-    border-color: var(--dw-strain);
+  .dz-queue-pipe[data-full] {
+    border-color: var(--dz-strain);
   }
-  .dw-queue-open {
-    width: calc(var(--dw-queue-places) * (var(--dw-queue-item) + 6px) - 6px);
-    height: var(--dw-control);
+  .dz-queue-open {
+    width: calc(var(--dz-queue-places) * (var(--dz-queue-item) + 6px) - 6px);
+    height: var(--dz-control);
   }
-  .dw-queue-head {
+  .dz-queue-head {
     display: flex;
     gap: 10px;
     align-items: baseline;
     line-height: 22px;
     white-space: nowrap;
   }
-  .dw-queue-head > small,
-  .dw-queue-note {
-    color: var(--dw-quiet);
+  .dz-queue-head > small,
+  .dz-queue-note {
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
-  .dw-queue-head > strong {
-    color: var(--dw-strain);
-    font-weight: var(--dw-weight-strong);
+  .dz-queue-head > strong {
+    color: var(--dz-strain);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-queue-name,
-  .dw-queue-note {
+  .dz-queue-name,
+  .dz-queue-note {
     display: block;
     max-width: min(16ch, 28cqw);
     line-height: 20px;
     overflow-wrap: anywhere;
     text-align: center;
   }
-  .dw-queue-name[data-mark="active"] {
-    font-weight: var(--dw-weight-strong);
+  .dz-queue-name[data-mark="active"] {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-queue-name[data-mark="wrong"] {
-    color: var(--dw-hot);
+  .dz-queue-name[data-mark="wrong"] {
+    color: var(--dz-hot);
   }
   /* Holds the room of the longest note, so a new one never moves the picture. */
-  .dw-queue-note {
+  .dz-queue-note {
     display: grid;
     max-width: min(18ch, 28cqw);
   }
-  .dw-queue-note > span,
-  .dw-queue-note::before {
+  .dz-queue-note > span,
+  .dz-queue-note::before {
     grid-area: 1 / 1;
   }
-  .dw-queue-note::before {
+  .dz-queue-note::before {
     content: attr(data-room);
     visibility: hidden;
   }

@@ -22,10 +22,10 @@ const names = (authors: Source['authors']) =>
 function Entry({ source }: { source: Source }) {
   return (
     <>
-      <span className="dw-source-authors">{names(source.authors)}</span> ({source.year}).{' '}
+      <span className="dz-source-authors">{names(source.authors)}</span> ({source.year}).{' '}
       <cite>{source.url ? <a href={source.url}>{source.title}</a> : source.title}</cite>.
       {source.venue ? ` ${source.venue}.` : null}
-      {source.note ? <span className="dw-source-note">{source.note}</span> : null}
+      {source.note ? <span className="dz-source-note">{source.note}</span> : null}
     </>
   )
 }
@@ -56,7 +56,7 @@ export function References({
       <NumberedList
         list={list}
         className={
-          className ? `dw-notes-list dw-source-list ${className}` : 'dw-notes-list dw-source-list'
+          className ? `dz-notes-list dz-source-list ${className}` : 'dz-notes-list dz-source-list'
         }
         heading={label}
         headingLevel={headingLevel}
@@ -82,13 +82,13 @@ export function Cite({
   const mark = useMarkOf(Context, id)
   if (!mark)
     return (
-      <span className="dw-mark dw-mark-missing">
+      <span className="dz-mark dz-mark-missing">
         [{missingLabel}: {id}]
       </span>
     )
   const { item, number, anchor, target } = mark
   return (
-    <span className="dw-mark">
+    <span className="dz-mark">
       <HoverCard
         trigger={
           <a id={anchor} href={`#${target}`} aria-label={label(number, item.title)}>
@@ -96,8 +96,8 @@ export function Cite({
           </a>
         }
       >
-        <p className="dw-source-preview">{item.title}</p>
-        <p className="dw-source-preview-by">
+        <p className="dz-source-preview">{item.title}</p>
+        <p className="dz-source-preview-by">
           {names(item.authors)} ({item.year}){item.venue ? `. ${item.venue}` : null}
         </p>
       </HoverCard>

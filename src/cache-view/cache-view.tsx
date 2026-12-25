@@ -184,7 +184,7 @@ export function CacheView({
       id: WISH,
       content: (
         <span
-          className="dw-cache-key dw-picture-box"
+          className="dz-cache-key dz-picture-box"
           data-wish={!isAnswered || undefined}
           data-nothing={asked === undefined || undefined}
         >
@@ -195,10 +195,10 @@ export function CacheView({
     {
       id: CACHE,
       content: (
-        <span className="dw-cache-box">
+        <span className="dz-cache-box">
           {Array.from({ length: places }, (_, i) => `place ${i}`).map((key) => (
-            <span key={key} className="dw-cache-row" data-room={longest || undefined}>
-              <span className="dw-cache-place" />
+            <span key={key} className="dz-cache-row" data-room={longest || undefined}>
+              <span className="dz-cache-place" />
             </span>
           ))}
         </span>
@@ -207,7 +207,7 @@ export function CacheView({
     {
       id: HEAD,
       content: (
-        <span className="dw-cache-head">
+        <span className="dz-cache-head">
           {say.cache}
           {word === undefined ? null : (
             <strong data-miss={result !== 'hit' || undefined}>{word}</strong>
@@ -222,9 +222,9 @@ export function CacheView({
     ].map(([key, isGone]) => ({
       id: keyOf(key),
       content: (
-        <span ref={travel.ref(key)} className="dw-cache-row" data-gone={isGone || undefined}>
+        <span ref={travel.ref(key)} className="dz-cache-row" data-gone={isGone || undefined}>
           <span
-            className="dw-cache-key dw-picture-box"
+            className="dz-cache-key dz-picture-box"
             data-mark={
               marks.get(key) ?? (isAnswered && key === asked && !isGone ? 'active' : undefined)
             }
@@ -257,8 +257,8 @@ export function CacheView({
   return (
     <Shell
       {...rest}
-      className={className ? `dw-cache ${className}` : 'dw-cache'}
-      style={{ ...style, '--dw-cache-letters': letters } as CSSProperties}
+      className={className ? `dz-cache ${className}` : 'dz-cache'}
+      style={{ ...style, '--dz-cache-letters': letters } as CSSProperties}
       caption={played ? undefined : frame.caption}
       legend={legendOf(frames, markLabels)}
     >

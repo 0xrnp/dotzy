@@ -1,5 +1,5 @@
-@layer dotwork {
-  .dw-not-found {
+@layer dotzy {
+  .dz-not-found {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -8,35 +8,35 @@
     text-align: center;
   }
   /* A display takes its width from what is around it, so it needs one. */
-  .dw-not-found-code {
+  .dz-not-found-code {
     display: flex;
     justify-content: center;
     width: 100%;
   }
-  .dw-not-found-cut {
+  .dz-not-found-cut {
     width: min(100%, 420px);
     height: 40px;
     margin-top: 12px;
   }
-  .dw-not-found-title {
+  .dz-not-found-title {
     margin: 12px 0 0;
     font-size: 1.5em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     line-height: 1.25;
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
-  .dw-not-found-body {
+  .dz-not-found-body {
     max-width: 34rem;
     margin-top: 8px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     line-height: 1.6;
     overflow-wrap: anywhere;
   }
-  .dw-not-found-body > p {
+  .dz-not-found-body > p {
     margin: 0 0 0.6em;
   }
-  .dw-not-found-ways {
+  .dz-not-found-ways {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
@@ -44,33 +44,33 @@
     gap: 12px 24px;
     margin-top: 24px;
   }
-  .dw-not-found-home {
+  .dz-not-found-home {
     max-width: 100%;
     text-decoration: none;
   }
   /* A long label takes another line. It does not push the page sideways. */
-  .dw-not-found-home > .dw-button-label {
+  .dz-not-found-home > .dz-button-label {
     /* Room above and below two lines. One line stays inside the height of a control. */
     padding-block: 6px;
     white-space: normal;
     overflow-wrap: anywhere;
   }
-  .dw-not-found-play {
+  .dz-not-found-play {
     margin-top: 8px;
   }
-  .dw-not-found-game {
+  .dz-not-found-game {
     display: flex;
     justify-content: center;
     width: 100%;
     text-align: start;
   }
   /* As wide as the board of the game that comes with it, so its settings line up under it. */
-  .dw-not-found-game > * {
+  .dz-not-found-game > * {
     width: 100%;
     max-width: 342px;
     margin-top: 16px;
   }
-  .dw-not-found-game .dw-game-body {
+  .dz-not-found-game .dz-game-body {
     justify-self: center;
   }
 }

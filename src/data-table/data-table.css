@@ -1,31 +1,31 @@
-@layer dotwork {
-  .dw-data-table {
+@layer dotzy {
+  .dz-data-table {
     container-type: inline-size;
     width: 100%;
     min-width: 0;
   }
-  .dw-data-table-tools {
+  .dz-data-table-tools {
     display: flex;
     gap: 24px;
     align-items: end;
     justify-content: space-between;
   }
-  .dw-data-table-tools > .dw-field {
+  .dz-data-table-tools > .dz-field {
     max-width: 320px;
   }
   /* A search has no messages to leave room for. */
-  .dw-data-table-tools .dw-field-messages {
+  .dz-data-table-tools .dz-field-messages {
     display: none;
   }
   /* Puts the two wires on one line. */
-  .dw-data-table-tools > .dw-button {
+  .dz-data-table-tools > .dz-button {
     margin: 0 0 4px auto;
   }
-  .dw-data-table-columns {
+  .dz-data-table-columns {
     display: grid;
     min-width: 160px;
   }
-  .dw-data-table-choice {
+  .dz-data-table-choice {
     display: flex;
     gap: 10px;
     align-items: center;
@@ -33,45 +33,45 @@
     cursor: pointer;
   }
 
-  .dw-data-table-bar {
+  .dz-data-table-bar {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 0 24px;
     align-items: center;
     margin-block: 4px 8px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-variant-numeric: tabular-nums;
   }
-  .dw-data-table-bulk {
+  .dz-data-table-bulk {
     display: flex;
     gap: 24px;
     align-items: center;
-    height: calc(var(--dw-control) + 6px);
+    height: calc(var(--dz-control) + 6px);
     /* One line at any width, or choosing a row would move the table. */
     overflow-x: auto;
     transition:
-      opacity var(--dw-move-snap),
-      visibility var(--dw-move-snap);
+      opacity var(--dz-move-snap),
+      visibility var(--dz-move-snap);
   }
-  .dw-data-table-bulk[inert] {
+  .dz-data-table-bulk[inert] {
     visibility: hidden;
     opacity: 0;
   }
-  .dw-data-table-bulk > .dw-button {
+  .dz-data-table-bulk > .dz-button {
     flex: none;
     margin: 0;
   }
-  .dw-data-table-bulk > .dw-button:focus-visible {
+  .dz-data-table-bulk > .dz-button:focus-visible {
     outline-offset: -2px;
   }
 
   @container (max-width: 640px) {
-    .dw-data-table-bar {
+    .dz-data-table-bar {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  .dw-data-table-check {
+  .dz-data-table-check {
     position: relative;
     flex: none;
     display: block;
@@ -80,57 +80,57 @@
     margin: 0;
     appearance: none;
     cursor: pointer;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
   }
-  .dw-data-table-check::before {
+  .dz-data-table-check::before {
     content: "";
     position: absolute;
     inset: 3px;
-    border: 1.5px solid var(--dw-ink);
-    border-radius: min(4px, var(--dw-radius));
+    border: 1.5px solid var(--dz-ink);
+    border-radius: min(4px, var(--dz-radius));
   }
   /* The same dots as in a Checkbox. Drawn by the native one itself, because a table has many. */
-  .dw-data-table-check::after {
+  .dz-data-table-check::after {
     position: absolute;
     inset: 6px;
     scale: 0;
     background: currentColor;
-    mask: var(--dw-fill);
-    transition: scale var(--dw-move-snap);
+    mask: var(--dz-fill);
+    transition: scale var(--dz-move-snap);
     content: "";
   }
-  .dw-data-table-check:is(:checked, :indeterminate)::after {
+  .dz-data-table-check:is(:checked, :indeterminate)::after {
     scale: 1;
-    transition: scale var(--dw-move-spring);
+    transition: scale var(--dz-move-spring);
   }
-  .dw-data-table-check:indeterminate::after {
+  .dz-data-table-check:indeterminate::after {
     inset-block: 10px;
   }
-  .dw-data-table-check:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-data-table-check:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 1px;
   }
-  .dw-data-table-check:disabled {
+  .dz-data-table-check:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
 
-  .dw-data-table .dw-table {
+  .dz-data-table .dz-table {
     /* The heading, the caption and the busy line take about two and a half rows more. */
-    min-height: calc(var(--dw-data-table-rows) * (var(--dw-control) + 1px) + 2 * var(--dw-control));
+    min-height: calc(var(--dz-data-table-rows) * (var(--dz-control) + 1px) + 2 * var(--dz-control));
   }
-  .dw-data-table :is(th, td):has(> .dw-data-table-check) {
+  .dz-data-table :is(th, td):has(> .dz-data-table-check) {
     width: 40px;
   }
-  .dw-data-table tbody tr:has(> td > .dw-data-table-check:checked) {
-    background: var(--dw-raised);
+  .dz-data-table tbody tr:has(> td > .dz-data-table-check:checked) {
+    background: var(--dz-raised);
   }
-  .dw-data-table-more {
+  .dz-data-table-more {
     min-width: 36px;
     min-height: 32px;
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
     color: inherit;
     font: inherit;
@@ -138,52 +138,52 @@
     display: grid;
     place-items: center;
   }
-  :is(.dw-data-table-more, .dw-data-table-pages > button):hover {
-    background: var(--dw-line);
-    color: var(--dw-ink);
+  :is(.dz-data-table-more, .dz-data-table-pages > button):hover {
+    background: var(--dz-line);
+    color: var(--dz-ink);
   }
-  :is(.dw-data-table-more, .dw-data-table-pages > button):focus-visible {
-    outline: 2px solid var(--dw-accent);
+  :is(.dz-data-table-more, .dz-data-table-pages > button):focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
 
-  .dw-data-table-pages {
+  .dz-data-table-pages {
     display: flex;
     gap: 4px;
     align-items: center;
     justify-content: flex-end;
     margin-top: 8px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-variant-numeric: tabular-nums;
   }
-  .dw-data-table-pages > span {
+  .dz-data-table-pages > span {
     margin-right: 12px;
   }
-  .dw-data-table-pages > button {
+  .dz-data-table-pages > button {
     min-width: 40px;
     min-height: 40px;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     cursor: pointer;
     display: grid;
     place-items: center;
   }
-  .dw-data-table-pages > button[aria-disabled] {
-    color: var(--dw-faint);
+  .dz-data-table-pages > button[aria-disabled] {
+    color: var(--dz-faint);
     cursor: not-allowed;
   }
-  .dw-data-table-pages > button[aria-disabled]:hover {
+  .dz-data-table-pages > button[aria-disabled]:hover {
     background: none;
   }
   @media (forced-colors: active) {
-    .dw-data-table-check {
+    .dz-data-table-check {
       appearance: auto;
     }
-    .dw-data-table-check:is(*)::before,
-    .dw-data-table-check:is(*)::after {
+    .dz-data-table-check:is(*)::before,
+    .dz-data-table-check:is(*)::after {
       content: none;
     }
   }

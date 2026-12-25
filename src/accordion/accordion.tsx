@@ -46,7 +46,7 @@ export function Accordion({
   return (
     <Base.Root
       {...rest}
-      className={className ? `dw-accordion ${className}` : 'dw-accordion'}
+      className={className ? `dz-accordion ${className}` : 'dz-accordion'}
       hiddenUntilFound={hiddenUntilFound}
       value={[...open]}
       onValueChange={(next: string[], details) => {
@@ -57,21 +57,21 @@ export function Accordion({
       {items.map((item) => (
         <Base.Item
           key={item.value}
-          className="dw-accordion-item"
+          className="dz-accordion-item"
           value={item.value}
           disabled={item.disabled ?? false}
         >
-          <Base.Header className="dw-accordion-header" render={<Heading />}>
-            <Base.Trigger className="dw-accordion-trigger">
-              <span className="dw-accordion-title">{item.title}</span>
-              <span className="dw-accordion-mark" aria-hidden="true" />
+          <Base.Header className="dz-accordion-header" render={<Heading />}>
+            <Base.Trigger className="dz-accordion-trigger">
+              <span className="dz-accordion-title">{item.title}</span>
+              <span className="dz-accordion-mark" aria-hidden="true" />
             </Base.Trigger>
           </Base.Header>
-          <Base.Panel className="dw-accordion-panel">
-            <div className="dw-accordion-content">{item.content}</div>
+          <Base.Panel className="dz-accordion-panel">
+            <div className="dz-accordion-content">{item.content}</div>
           </Base.Panel>
           <Wire
-            className="dw-accordion-wire"
+            className="dz-accordion-wire"
             signal={open.includes(item.value) ? 'lit' : 'idle'}
             options={WIRE}
           />

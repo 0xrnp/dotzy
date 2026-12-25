@@ -126,7 +126,7 @@ describe('EventLoopView', () => {
       'EventLoopView: frame 0: there is more than one "t0", so give each an id of its own.',
       'EventLoopView: frame 0: in `marks`, function "x" does not exist.',
     ])
-    expect(container.querySelectorAll('.dw-loop-item').length).toBeLessThan(20)
+    expect(container.querySelectorAll('.dz-loop-item').length).toBeLessThan(20)
     expect(container.querySelector('[data-running]')?.textContent).toBe('f499')
     expect(read()[2]).toMatch(/^tasks: t0; .*; t7; 2992 more$/)
   })

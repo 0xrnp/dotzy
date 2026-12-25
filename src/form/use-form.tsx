@@ -350,7 +350,7 @@ export function useForm(
         />
       ) : null,
     failure: (
-      <div className="dw-form-failure" aria-live="polite">
+      <div className="dz-form-failure" aria-live="polite">
         {failure}
       </div>
     ),

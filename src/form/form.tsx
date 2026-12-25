@@ -11,10 +11,10 @@ export interface FormProps extends FormWork {
 export function Form({ children, className, actions, ...work }: FormProps) {
   const { formProps, errors, summary, failure, button } = useForm(work)
   return (
-    <form {...formProps} className={className ? `dw-form ${className}` : 'dw-form'}>
+    <form {...formProps} className={className ? `dz-form ${className}` : 'dz-form'}>
       {summary}
       {typeof children === 'function' ? children(errors) : children}
-      <div className="dw-form-end">
+      <div className="dz-form-end">
         {failure}
         {button}
         {actions}

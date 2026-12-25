@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import userEvent from '@testing-library/user-event'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { Gallery } from '.'
 
 afterEach(() => vi.restoreAllMocks())
@@ -35,9 +35,9 @@ describe('Gallery', () => {
   it('opens the pressed picture, moves with the keys, and gives focus back to the last one', async () => {
     scrolling()
     render(
-      <Dotwork>
+      <Dotzy>
         <Gallery label="Hills" pictures={pictures} />
-      </Dotwork>,
+      </Dotzy>,
     )
     await userEvent.click(thumb('two'))
     const dialog = await opened()
@@ -94,11 +94,11 @@ describe('Gallery', () => {
   it('shows dots in the place of a picture until it is there', () => {
     vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false)
     const { container } = render(<Gallery pictures={pictures.slice(0, 1)} />)
-    expect(container.querySelector('.dw-gallery-wait')).not.toBeNull()
+    expect(container.querySelector('.dz-gallery-wait')).not.toBeNull()
     act(() => {
       fireEvent.load(screen.getByRole('img'))
     })
-    expect(container.querySelector('.dw-gallery-wait')).toBeNull()
+    expect(container.querySelector('.dz-gallery-wait')).toBeNull()
   })
 
   it('links to the files in HTML made on a server', () => {

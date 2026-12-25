@@ -5,7 +5,7 @@ import { useOverflows } from '../table/table'
 export function WideTable(props: ComponentPropsWithoutRef<'table'>) {
   const [box, scrolls] = useOverflows<HTMLDivElement>()
   return (
-    <div ref={box} className="dw-mdx-table" {...(scrolls ? { tabIndex: 0 } : {})}>
+    <div ref={box} className="dz-mdx-table" {...(scrolls ? { tabIndex: 0 } : {})}>
       <table {...props} />
     </div>
   )

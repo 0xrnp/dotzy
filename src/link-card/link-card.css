@@ -1,98 +1,98 @@
-@layer dotwork {
-  .dw-link-card {
+@layer dotzy {
+  .dz-link-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     width: 100%;
     min-width: 0;
-    border: 1px solid var(--dw-line);
-    border-radius: var(--dw-radius);
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
     overflow-wrap: anywhere;
     cursor: pointer;
-    transition: border-color var(--dw-move-snap);
-    container: dw-link-card / inline-size;
+    transition: border-color var(--dz-move-snap);
+    container: dz-link-card / inline-size;
   }
-  .dw-link-card:is(:hover, :focus-within) {
-    border-color: var(--dw-edge);
+  .dz-link-card:is(:hover, :focus-within) {
+    border-color: var(--dz-edge);
   }
-  .dw-link-card:has(> .dw-link-card-text > :focus-visible) {
-    outline: 2px solid var(--dw-accent);
+  .dz-link-card:has(> .dz-link-card-text > :focus-visible) {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-link-card-text {
+  .dz-link-card-text {
     display: flex;
     flex-direction: column;
     min-width: 0;
     padding: 14px 16px 10px;
   }
-  .dw-link-card-title {
+  .dz-link-card-title {
     align-self: flex-start;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     line-height: 1.5;
     text-decoration: underline 1px transparent;
     text-underline-offset: 4px;
-    transition: text-decoration-color var(--dw-move-snap);
+    transition: text-decoration-color var(--dz-move-snap);
   }
-  .dw-link-card-title:focus-visible {
+  .dz-link-card-title:focus-visible {
     outline: none;
   }
-  .dw-link-card:hover .dw-link-card-title {
+  .dz-link-card:hover .dz-link-card-title {
     text-decoration-color: currentColor;
   }
-  .dw-link-card-description {
+  .dz-link-card-description {
     display: -webkit-box;
     margin-top: 2px;
     overflow: hidden;
-    color: var(--dw-quiet);
-    font-family: var(--dw-font-prose);
+    color: var(--dz-quiet);
+    font-family: var(--dz-font-prose);
     font-size: 0.9375em;
-    font-variation-settings: var(--dw-font-prose-settings);
+    font-variation-settings: var(--dz-font-prose-settings);
     line-height: 1.5;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
   }
   /* From the name of the site to the arrow: this is where it leads. */
-  .dw-link-card-way {
+  .dz-link-card-way {
     display: flex;
     gap: 12px;
     align-items: center;
     margin-top: auto;
     padding-top: 10px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-link-card-way > .dw-wire {
+  .dz-link-card-way > .dz-wire {
     flex: 1;
     min-width: 24px;
     height: 10px;
   }
-  .dw-link-card-way > .dw-icon {
+  .dz-link-card-way > .dz-icon {
     transition:
-      translate var(--dw-move-settle),
-      color var(--dw-move-settle);
+      translate var(--dz-move-settle),
+      color var(--dz-move-settle);
   }
-  .dw-link-card-way:dir(rtl) > :is(.dw-wire, .dw-icon) {
+  .dz-link-card-way:dir(rtl) > :is(.dz-wire, .dz-icon) {
     scale: -1 1;
   }
-  .dw-link-card:hover .dw-icon {
-    color: var(--dw-ink);
+  .dz-link-card:hover .dz-icon {
+    color: var(--dz-ink);
     translate: 3px;
   }
-  .dw-link-card > img {
+  .dz-link-card > img {
     display: block;
     width: clamp(88px, 28cqi, 240px);
     height: 100%;
     /* The text says how high the card is. */
     contain: size;
     min-height: 100%;
-    border-inline-start: 1px solid var(--dw-line);
+    border-inline-start: 1px solid var(--dz-line);
     object-fit: cover;
   }
   /* Without scripts only a link can be pressed, so the link covers the card. */
   @media (scripting: none) {
-    .dw-link-card {
+    .dz-link-card {
       position: relative;
     }
-    .dw-link-card-title::after {
+    .dz-link-card-title::after {
       content: "";
       position: absolute;
       inset: 0;

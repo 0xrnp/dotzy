@@ -1,105 +1,105 @@
-@layer dotwork {
-  .dw-hero {
+@layer dotzy {
+  .dz-hero {
     width: 100%;
     min-width: 0;
-    container: dw-hero / inline-size;
+    container: dz-hero / inline-size;
   }
   /*
    * As wide as the box on one line, unless that makes small letters. Then as wide as its longest
-   * word. `--dw-hero-letter` is the width of a letter as a share of the font size. For the wires
+   * word. `--dz-hero-letter` is the width of a letter as a share of the font size. For the wires
    * it is a little low, because they shrink to fit by themselves.
    */
-  .dw-hero-name {
-    --dw-hero-letter: 0.6;
+  .dz-hero-name {
+    --dz-hero-letter: 0.6;
   }
-  .dw-hero-plain,
-  .dw-hero-name > .dw-wire-text {
+  .dz-hero-plain,
+  .dz-hero-name > .dz-wire-text {
     font-size: min(
       240px,
       max(
         100cqi /
-        (var(--dw-hero-line) * var(--dw-hero-letter)),
-        min(100cqi / (var(--dw-hero-word) * var(--dw-hero-letter)), 104px)
+        (var(--dz-hero-line) * var(--dz-hero-letter)),
+        min(100cqi / (var(--dz-hero-word) * var(--dz-hero-letter)), 104px)
       )
     );
   }
-  .dw-hero-name > .dw-wire-text {
-    --dw-hero-letter: 0.48;
+  .dz-hero-name > .dz-wire-text {
+    --dz-hero-letter: 0.48;
   }
-  .dw-hero-plain {
+  .dz-hero-plain {
     margin: 0;
-    color: var(--dw-accent);
+    color: var(--dz-accent);
     font-weight: 850;
     line-height: 1.05;
     overflow-wrap: anywhere;
   }
-  .dw-hero-rest {
+  .dz-hero-rest {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 32px 64px;
     /* The drawing of the name ends with room for letters that hang below the line. */
     margin-top: 8px;
   }
-  .dw-hero-text {
+  .dz-hero-text {
     min-width: 0;
     max-width: 38rem;
   }
-  .dw-hero-text > :first-child {
+  .dz-hero-text > :first-child {
     margin-top: 0;
   }
-  .dw-hero-tagline {
+  .dz-hero-tagline {
     margin: 0;
     font-size: 1.375em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     line-height: 1.35;
     text-wrap: balance;
   }
-  .dw-hero-intro {
+  .dz-hero-intro {
     margin-top: 12px;
-    color: var(--dw-quiet);
-    font-family: var(--dw-font-prose, var(--dw-font));
+    color: var(--dz-quiet);
+    font-family: var(--dz-font-prose, var(--dz-font));
     font-size: 1.125em;
-    font-variation-settings: var(--dw-font-prose-settings, normal);
+    font-variation-settings: var(--dz-font-prose-settings, normal);
     line-height: 1.6;
   }
-  .dw-hero-intro > p {
+  .dz-hero-intro > p {
     margin: 0 0 0.8em;
   }
-  .dw-hero-intro > :last-child {
+  .dz-hero-intro > :last-child {
     margin-bottom: 0;
   }
-  .dw-hero-actions {
+  .dz-hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 24px;
   }
-  .dw-hero-live {
+  .dz-hero-live {
     min-width: 0;
   }
   @media print {
     /* Wires keep the colours of the screen, which paper may not show. The text does not. */
-    .dw-hero .dw-wire-text {
+    .dz-hero .dz-wire-text {
       font-size: 30pt;
     }
-    .dw-hero .dw-wire-text-box {
+    .dz-hero .dz-wire-text-box {
       display: none;
     }
-    .dw-hero .dw-wire-text > .dw-hidden {
+    .dz-hero .dz-wire-text > .dz-hidden {
       position: static;
       width: auto;
       height: auto;
       clip-path: none;
     }
-    .dw-hero-rest {
+    .dz-hero-rest {
       margin-top: 8pt;
     }
-    .dw-hero-actions {
+    .dz-hero-actions {
       display: none;
     }
   }
-  @container dw-hero (width >= 54rem) {
-    .dw-hero-rest[data-live="beside"] {
+  @container dz-hero (width >= 54rem) {
+    .dz-hero-rest[data-live="beside"] {
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     }
   }

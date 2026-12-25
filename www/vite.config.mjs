@@ -6,7 +6,7 @@ import { docs } from './docs.mjs'
 
 /** Around the page, where a browser shows what is behind it, the theme is the visitor's as well. */
 const themed = {
-  name: 'dotwork-themed',
+  name: 'dotzy-themed',
   transformIndexHtml: () => [
     { tag: 'script', children: savedThemeScript(), injectTo: 'head-prepend' },
   ],

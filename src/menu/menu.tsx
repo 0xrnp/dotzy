@@ -1,6 +1,6 @@
 import { Menu as Base } from '@base-ui/react/menu'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { menuItems } from './items'
 import './menu.css'
 
@@ -57,20 +57,20 @@ export function Menu({
   className,
   ...rest
 }: MenuProps) {
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
 
   return (
     <Base.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       <Base.Trigger render={trigger} />
       <Base.Portal container={portal}>
         <Base.Positioner
-          className="dw-menu-positioner"
+          className="dz-menu-positioner"
           side={side}
           align={align}
           sideOffset={8}
           collisionPadding={8}
         >
-          <Base.Popup {...rest} className={className ? `dw-menu ${className}` : 'dw-menu'}>
+          <Base.Popup {...rest} className={className ? `dz-menu ${className}` : 'dz-menu'}>
             {menuItems(items, emptyText, portal)}
           </Base.Popup>
         </Base.Positioner>

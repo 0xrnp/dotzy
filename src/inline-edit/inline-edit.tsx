@@ -221,11 +221,11 @@ export function InlineEdit({
   )
   const still =
     disabled || readOnly ? (
-      <span className="dw-inline-text">{shown}</span>
+      <span className="dz-inline-text">{shown}</span>
     ) : (
       <button
         type="button"
-        className="dw-inline-text"
+        className="dz-inline-text"
         aria-labelledby={`${id}label ${id}text`}
         // Without its field the label and the messages have nothing they know.
         aria-describedby={joined(
@@ -243,7 +243,7 @@ export function InlineEdit({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `dw-field dw-inline ${className}` : 'dw-field dw-inline'}
+      className={className ? `dz-field dz-inline ${className}` : 'dz-field dz-inline'}
       data-editing={editing || undefined}
       disabled={disabled}
       invalid={Boolean(message)}
@@ -260,11 +260,11 @@ export function InlineEdit({
         cancel()
       }}
     >
-      <div className={labelHidden ? 'dw-hidden' : undefined}>
+      <div className={labelHidden ? 'dz-hidden' : undefined}>
         <Head required={required} requiredLabel={requiredLabel}>
           <Field.Label
             id={`${id}label`}
-            className="dw-field-label"
+            className="dz-field-label"
             // Without the field there is nothing it belongs to.
             {...(editing ? {} : { render: <span />, nativeLabel: false })}
           >
@@ -272,12 +272,12 @@ export function InlineEdit({
           </Field.Label>
         </Head>
       </div>
-      <div ref={row} className="dw-inline-row" style={style}>
+      <div ref={row} className="dz-inline-row" style={style}>
         {editing ? (
           <>
-            <div className="dw-inline-cell">
+            <div className="dz-inline-cell">
               {/* Gives the field the height of its text. */}
-              <span className="dw-inline-text dw-inline-size" aria-hidden="true">
+              <span className="dz-inline-text dz-inline-size" aria-hidden="true">
                 {`${text || placeholder}\u200b`}
               </span>
               <Field.Control
@@ -285,7 +285,7 @@ export function InlineEdit({
                 enterKeyHint="done"
                 {...rest}
                 render={<textarea rows={1} />}
-                className="dw-inline-text dw-inline-input"
+                className="dz-inline-text dz-inline-input"
                 aria-labelledby={`${id}label`}
                 aria-describedby={joined(describedBy, `${id}keys`)}
                 aria-busy={busy || undefined}
@@ -306,10 +306,10 @@ export function InlineEdit({
                 }}
               />
             </div>
-            <div className="dw-inline-actions">
+            <div className="dz-inline-actions">
               <button
                 type="button"
-                className="dw-inline-button"
+                className="dz-inline-button"
                 aria-label={saveLabel}
                 aria-disabled={busy || undefined}
                 onClick={() => void save()}
@@ -318,7 +318,7 @@ export function InlineEdit({
               </button>
               <button
                 type="button"
-                className="dw-inline-button"
+                className="dz-inline-button"
                 aria-label={cancelLabel}
                 aria-disabled={busy || undefined}
                 // The field keeps the focus, so that leaving it does not save first.
@@ -330,7 +330,7 @@ export function InlineEdit({
             </div>
           </>
         ) : (
-          <Title className="dw-inline-cell">{still}</Title>
+          <Title className="dz-inline-cell">{still}</Title>
         )}
         <HeldInput
           ref={input}
@@ -348,11 +348,11 @@ export function InlineEdit({
       <span id={`${id}keys`} hidden>
         {keysText}
       </span>
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {said}
       </span>
       <Wire
-        className="dw-field-wire dw-inline-wire"
+        className="dz-field-wire dz-inline-wire"
         signal={busy ? 'busy' : message ? 'strained' : editing ? 'lit' : 'idle'}
         value={message && editing && !busy ? 1 : undefined}
         options={WIRE}

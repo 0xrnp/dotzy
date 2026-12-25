@@ -1,14 +1,14 @@
-@layer dotwork {
-  .dw-pricing {
+@layer dotzy {
+  .dz-pricing {
     width: 100%;
     min-width: 0;
   }
-  .dw-pricing-periods {
+  .dz-pricing-periods {
     max-width: 22rem;
     margin-bottom: 24px;
   }
   /* The rows of all plans are shared, so a longer name or summary moves no price out of line. */
-  .dw-pricing-plans {
+  .dz-pricing-plans {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     gap: 48px 40px;
@@ -16,7 +16,7 @@
     padding: 0;
     list-style: none;
   }
-  .dw-plan {
+  .dz-plan {
     display: grid;
     grid-row: span 4;
     grid-template-rows: subgrid;
@@ -26,69 +26,69 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .dw-plan-wire.dw-wire {
+  .dz-plan-wire.dz-wire {
     height: 16px;
     margin-bottom: 8px;
   }
-  .dw-plan-name {
+  .dz-plan-name {
     margin: 0;
     font-size: 1.125em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     line-height: 1.5;
   }
-  .dw-plan-recommended {
+  .dz-plan-recommended {
     margin-inline-start: 6px;
-    color: var(--dw-accent);
+    color: var(--dz-accent);
     font-size: 0.875rem;
     font-weight: normal;
     white-space: nowrap;
   }
-  .dw-plan-summary {
-    color: var(--dw-quiet);
-    font-family: var(--dw-font-prose);
-    font-variation-settings: var(--dw-font-prose-settings);
+  .dz-plan-summary {
+    color: var(--dz-quiet);
+    font-family: var(--dz-font-prose);
+    font-variation-settings: var(--dz-font-prose-settings);
     line-height: 1.5;
   }
-  .dw-plan-price {
+  .dz-plan-price {
     font-size: 2.25em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     line-height: 1.3;
   }
-  .dw-plan-per {
+  .dz-plan-per {
     display: grid;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-plan-per > span {
+  .dz-plan-per > span {
     grid-area: 1 / 1;
-    transition: opacity var(--dw-move-settle);
+    transition: opacity var(--dz-move-settle);
   }
-  .dw-plan-per > [data-hidden] {
+  .dz-plan-per > [data-hidden] {
     opacity: 0;
     visibility: hidden;
   }
-  .dw-plan-includes {
+  .dz-plan-includes {
     display: grid;
     gap: 8px;
     align-content: start;
     margin: 0;
     padding: 0;
     list-style: none;
-    font-family: var(--dw-font-prose);
-    font-variation-settings: var(--dw-font-prose-settings);
+    font-family: var(--dz-font-prose);
+    font-variation-settings: var(--dz-font-prose-settings);
     line-height: 1.5;
   }
-  .dw-plan-includes > li {
+  .dz-plan-includes > li {
     display: flex;
     gap: 10px;
     align-items: flex-start;
   }
-  .dw-plan-includes .dw-icon {
+  .dz-plan-includes .dz-icon {
     margin-top: 2px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
   @media (scripting: none) {
-    .dw-pricing-periods {
+    .dz-pricing-periods {
       display: none;
     }
   }

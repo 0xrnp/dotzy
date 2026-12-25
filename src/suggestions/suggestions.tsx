@@ -158,7 +158,7 @@ export function Suggestions({
       {...rest}
       className={
         // Out of sight, and without a place on the page.
-        isEmpty ? 'dw-hidden' : className ? `dw-suggestions ${className}` : 'dw-suggestions'
+        isEmpty ? 'dz-hidden' : className ? `dz-suggestions ${className}` : 'dz-suggestions'
       }
       aria-label={label}
       onKeyDown={move}
@@ -171,7 +171,7 @@ export function Suggestions({
         if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false)
       }}
     >
-      <div ref={row} className="dw-suggestions-row" tabIndex={isEmpty ? -1 : undefined}>
+      <div ref={row} className="dz-suggestions-row" tabIndex={isEmpty ? -1 : undefined}>
         {chips.map(([id, item]) => (
           <Chip
             key={id}
@@ -190,7 +190,7 @@ export function Suggestions({
           >
             {readable(item.text)}
             <Wire
-              className="dw-suggestions-wire"
+              className="dz-suggestions-wire"
               signal={signalOf(id)}
               color={work?.id === id ? color : undefined}
               options={WIRE}
@@ -198,7 +198,7 @@ export function Suggestions({
           </Chip>
         ))}
       </div>
-      <div role="status" className="dw-suggestions-failed">
+      <div role="status" className="dz-suggestions-failed">
         {work?.failed ? failedText : null}
       </div>
     </fieldset>
@@ -219,7 +219,7 @@ function Chip({ lost, ...rest }: ChipProps) {
       if (element === document.activeElement) lost.current = true
     }
   }, [lost])
-  return <button {...rest} ref={button} type="button" className="dw-suggestions-chip" />
+  return <button {...rest} ref={button} type="button" className="dz-suggestions-chip" />
 }
 
 const isThenable = (value: unknown): value is PromiseLike<unknown> =>

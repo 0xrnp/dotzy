@@ -14,7 +14,7 @@ import { cssColor } from '../engine/palette'
 import type { Tone } from '../engine/wire'
 import { inDevelopment } from '../look/dev'
 import { useLocale } from '../look/locale'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import type { CanvasDirection } from './arrange'
 import type { CanvasView } from './geometry'
 import { listen } from './gestures'
@@ -81,7 +81,7 @@ export interface CanvasProps<Node extends CanvasNode = CanvasNode>
   links?: readonly CanvasLink[] | undefined
   /** One without nodes is left out. */
   groups?: readonly CanvasGroup[] | undefined
-  /** What a node looks like. Mark an element with `data-dw-port="name"` to join links to it. */
+  /** What a node looks like. Mark an element with `data-dz-port="name"` to join links to it. */
   renderNode?: ((node: NoInfer<Node>, state: CanvasNodeState) => ReactNode) | undefined
   /** What lies over the canvas, such as `CanvasControls` and `CanvasMinimap`. */
   children?: ReactNode
@@ -195,7 +195,7 @@ export function Canvas<Node extends CanvasNode = CanvasNode>({
 }: CanvasProps<Node>) {
   const id = useId()
   const text = { ...labelsIn(useLocale()), ...labels }
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const filled = new Set(nodes.map(({ group }) => group))
   const groups = allGroups.filter((group) => filled.has(group.id))
   const [stage] = useState(() => new Stage(view ?? defaultView))
@@ -342,36 +342,36 @@ export function Canvas<Node extends CanvasNode = CanvasNode>({
       aria-describedby={`${id}-help`}
       tabIndex={-1}
       data-movable={movable || undefined}
-      className={className ? `dw-canvas ${className}` : 'dw-canvas'}
+      className={className ? `dz-canvas ${className}` : 'dz-canvas'}
     >
-      <p id={`${id}-help`} className="dw-hidden">
+      <p id={`${id}-help`} className="dz-hidden">
         {text.help}
       </p>
-      <div ref={ground} className="dw-canvas-layer" aria-hidden="true">
+      <div ref={ground} className="dz-canvas-layer" aria-hidden="true">
         {groups.map((group) => (
           <div
             key={group.id}
-            className="dw-canvas-area"
-            data-dw-area={group.id}
+            className="dz-canvas-area"
+            data-dz-area={group.id}
             data-folded={folded.includes(group.id) || undefined}
             style={group.color ? { color: cssColor(group.color) } : undefined}
           />
         ))}
       </div>
-      <span className="dw-canvas-wires" aria-hidden="true">
-        <canvas ref={resting} className="dw-canvas-rest" />
-        <canvas ref={live} className="dw-canvas-live" />
+      <span className="dz-canvas-wires" aria-hidden="true">
+        <canvas ref={resting} className="dz-canvas-rest" />
+        <canvas ref={live} className="dz-canvas-live" />
       </span>
-      <ul ref={world} className="dw-canvas-layer dw-canvas-world">
+      <ul ref={world} className="dz-canvas-layer dz-canvas-world">
         {groups.map((group) => {
           const isShut = folded.includes(group.id)
           const inside = nodes.filter((node) => node.group === group.id).length
           return (
-            <li key={`group ${group.id}`} className="dw-canvas-item">
+            <li key={`group ${group.id}`} className="dz-canvas-item">
               <button
                 type="button"
-                className="dw-canvas-head"
-                data-dw-group={group.id}
+                className="dz-canvas-head"
+                data-dz-group={group.id}
                 data-folded={isShut || undefined}
                 aria-expanded={!isShut}
                 tabIndex={tabbable === groupStop(group.id) ? 0 : -1}
@@ -390,16 +390,16 @@ export function Canvas<Node extends CanvasNode = CanvasNode>({
           return (
             <li
               key={`node ${node.id}`}
-              className="dw-canvas-item dw-canvas-node"
-              data-dw-node={node.id}
+              className="dz-canvas-item dz-canvas-node"
+              data-dz-node={node.id}
               data-selected={isChosen || undefined}
               data-folded={hidden || undefined}
               inert={hidden}
             >
               <button
                 type="button"
-                data-dw-grip=""
-                className={renderNode ? 'dw-canvas-grip' : 'dw-canvas-name'}
+                data-dz-grip=""
+                className={renderNode ? 'dz-canvas-grip' : 'dz-canvas-name'}
                 aria-label={renderNode ? node.label : undefined}
                 aria-pressed={isChosen}
                 aria-describedby={`${id}-${i}`}
@@ -408,7 +408,7 @@ export function Canvas<Node extends CanvasNode = CanvasNode>({
                 {renderNode ? null : node.label}
               </button>
               {renderNode?.(node, { selected: isChosen, current })}
-              <span id={`${id}-${i}`} className="dw-hidden">
+              <span id={`${id}-${i}`} className="dz-hidden">
                 {text.links(texts.get(node.id) ?? NONE)}
               </span>
             </li>
@@ -418,8 +418,8 @@ export function Canvas<Node extends CanvasNode = CanvasNode>({
           word ? (
             <li
               key={`link ${keys[i]}`}
-              className="dw-canvas-item dw-canvas-label"
-              data-dw-link={keys[i]}
+              className="dz-canvas-item dz-canvas-label"
+              data-dz-link={keys[i]}
               aria-hidden="true"
             >
               {word}
@@ -427,16 +427,16 @@ export function Canvas<Node extends CanvasNode = CanvasNode>({
           ) : null,
         )}
       </ul>
-      {nodes.length === 0 ? <p className="dw-canvas-empty">{text.empty}</p> : null}
-      <p className="dw-canvas-hint" data-shown={hint !== null || undefined} aria-hidden="true">
+      {nodes.length === 0 ? <p className="dz-canvas-empty">{text.empty}</p> : null}
+      <p className="dz-canvas-hint" data-shown={hint !== null || undefined} aria-hidden="true">
         {hint === 'touch' ? text.touchHint : text.wheelHint}
       </p>
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {said}
       </span>
       <CanvasContext value={{ stage, text }}>
         {children ? (
-          <div className="dw-canvas-over" data-dw-over="">
+          <div className="dz-canvas-over" data-dz-over="">
             {children}
           </div>
         ) : null}

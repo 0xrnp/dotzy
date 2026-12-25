@@ -120,7 +120,7 @@ describe('RangeSlider', () => {
     await userEvent.keyboard('{ArrowLeft}')
     expect(values()).toEqual([21, 60])
     // Lit from the right: a fifth is left out there.
-    const lit = document.querySelector<HTMLElement>('.dw-slider-wire[data-signal="lit"]')
+    const lit = document.querySelector<HTMLElement>('.dz-slider-wire[data-signal="lit"]')
     expect(lit?.style.clipPath).toBe('inset(0 21% 0 40%)')
   })
 

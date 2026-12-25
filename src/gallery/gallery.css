@@ -1,9 +1,9 @@
-@layer dotwork {
+@layer dotzy {
   /*
    * Each picture is as wide as its shape makes it at the height of a row, and what is left of the
    * row is shared out in the same proportion. So all in one row end up equally high.
    */
-  .dw-gallery {
+  .dz-gallery {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -14,71 +14,71 @@
     list-style: none;
     container-type: inline-size;
   }
-  .dw-gallery > li {
-    --dw-gallery-width: calc(var(--dw-gallery-shape) * min(var(--dw-gallery-row), 38cqi));
-    flex: var(--dw-gallery-shape) 1 var(--dw-gallery-width);
+  .dz-gallery > li {
+    --dz-gallery-width: calc(var(--dz-gallery-shape) * min(var(--dz-gallery-row), 38cqi));
+    flex: var(--dz-gallery-shape) 1 var(--dz-gallery-width);
     min-width: 0;
-    max-width: calc(var(--dw-gallery-width) * 1.6);
+    max-width: calc(var(--dz-gallery-width) * 1.6);
   }
   /* Takes what is left of the last row, which would otherwise be a few very large pictures. */
-  .dw-gallery::after {
+  .dz-gallery::after {
     content: "";
     flex: 9999 1 0;
   }
-  .dw-gallery-open,
-  .dw-gallery-large {
+  .dz-gallery-open,
+  .dz-gallery-large {
     position: relative;
     display: block;
-    aspect-ratio: var(--dw-gallery-shape);
+    aspect-ratio: var(--dz-gallery-shape);
   }
-  .dw-gallery-open {
-    color: var(--dw-quiet);
+  .dz-gallery-open {
+    color: var(--dz-quiet);
     font-size: 0.875em;
     cursor: zoom-in;
   }
-  .dw-gallery-open::after {
+  .dz-gallery-open::after {
     content: "";
     position: absolute;
     inset: 0;
-    border: 1px solid var(--dw-line);
-    transition: border-color var(--dw-move-snap);
+    border: 1px solid var(--dz-line);
+    transition: border-color var(--dz-move-snap);
   }
-  .dw-gallery-open:hover::after {
-    border-color: var(--dw-ink);
+  .dz-gallery-open:hover::after {
+    border-color: var(--dz-ink);
   }
-  .dw-gallery-open:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-gallery-open:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  :is(.dw-gallery-open, .dw-gallery-large) > img {
+  :is(.dz-gallery-open, .dz-gallery-large) > img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     overflow: hidden;
   }
-  .dw-gallery-wait.dw-skeleton {
+  .dz-gallery-wait.dz-skeleton {
     position: absolute;
     inset: 0;
     grid-template-rows: 100%;
   }
-  .dw-gallery-empty {
+  .dz-gallery-empty {
     margin: 0;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
 
-  .dw-dialog.dw-gallery-dialog {
+  .dz-dialog.dz-gallery-dialog {
     width: calc(100% - 32px);
     height: calc(100dvh - 32px);
   }
-  .dw-gallery-dialog > .dw-dialog-body {
+  .dz-gallery-dialog > .dz-dialog-body {
     display: flex;
     flex: 1;
     flex-direction: column;
     gap: 8px;
     overflow: hidden;
   }
-  .dw-gallery-view {
+  .dz-gallery-view {
     display: flex;
     flex: 1;
     min-height: 0;
@@ -92,20 +92,20 @@
     /* The first picture is at 0 in every script. */
     direction: ltr;
   }
-  .dw-gallery-view > li {
+  .dz-gallery-view > li {
     flex: 0 0 100%;
     min-width: 0;
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
-  .dw-gallery-slide {
+  .dz-gallery-slide {
     display: flex;
     flex-direction: column;
     gap: 10px;
     height: 100%;
     margin: 0;
   }
-  .dw-gallery-room {
+  .dz-gallery-room {
     display: grid;
     flex: 1;
     place-items: center;
@@ -113,72 +113,72 @@
     container-type: size;
   }
   /* As large as fits, before the file is there to say so. */
-  .dw-gallery-large {
-    width: min(100cqw, 100cqh * var(--dw-gallery-shape));
+  .dz-gallery-large {
+    width: min(100cqw, 100cqh * var(--dz-gallery-shape));
   }
-  .dw-gallery-slide > figcaption {
+  .dz-gallery-slide > figcaption {
     max-width: 68ch;
     /* Its words still run the way they are written. */
     unicode-bidi: plaintext;
     margin-inline: auto;
-    color: var(--dw-quiet);
-    font-family: var(--dw-font-prose);
-    font-variation-settings: var(--dw-font-prose-settings);
+    color: var(--dz-quiet);
+    font-family: var(--dz-font-prose);
+    font-variation-settings: var(--dz-font-prose-settings);
     text-align: center;
     text-wrap: balance;
   }
-  .dw-gallery-bar {
+  .dz-gallery-bar {
     direction: ltr;
     display: flex;
     gap: 4px;
     align-items: center;
   }
-  .dw-gallery-button {
+  .dz-gallery-button {
     display: grid;
     flex: none;
     place-items: center;
-    width: var(--dw-control);
-    height: var(--dw-control);
+    width: var(--dz-control);
+    height: var(--dz-control);
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     cursor: pointer;
   }
-  .dw-gallery-button:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-gallery-button:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-gallery-button[data-disabled] {
-    color: var(--dw-faint);
+  .dz-gallery-button[data-disabled] {
+    color: var(--dz-faint);
     cursor: not-allowed;
   }
-  .dw-gallery-bar > .dw-gallery-wire {
+  .dz-gallery-bar > .dz-gallery-wire {
     flex: 1;
     min-width: 0;
     height: 20px;
     margin-inline: 8px;
   }
-  .dw-gallery-position {
+  .dz-gallery-position {
     unicode-bidi: plaintext;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
   /* A phone has no room to give away around a picture. */
   @media (max-width: 640px) {
-    .dw-dialog.dw-gallery-dialog {
+    .dz-dialog.dz-gallery-dialog {
       inset: 0;
       width: 100%;
       height: 100dvh;
       max-height: none;
       border: 0;
     }
-    .dw-gallery-dialog > .dw-dialog-body {
+    .dz-gallery-dialog > .dz-dialog-body {
       padding-inline: 0;
     }
-    .dw-gallery-dialog :is(.dw-gallery-bar, .dw-gallery-slide > figcaption) {
+    .dz-gallery-dialog :is(.dz-gallery-bar, .dz-gallery-slide > figcaption) {
       padding-inline: 16px;
     }
   }

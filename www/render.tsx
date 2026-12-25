@@ -1,4 +1,4 @@
-import { pages } from 'virtual:dotwork/pages'
+import { pages } from 'virtual:dotzy/pages'
 import { renderToString } from 'react-dom/server'
 import { App } from './app'
 import { open, titleOf } from './router'

@@ -1,76 +1,76 @@
-@layer dotwork {
-  .dw-menu-positioner {
+@layer dotzy {
+  .dz-menu-positioner {
     z-index: 50;
   }
-  .dw-menu {
+  .dz-menu {
     min-width: 180px;
     max-width: min(300px, var(--available-width));
     max-height: var(--available-height);
     overflow-y: auto;
     padding: 4px;
-    border: 1px solid var(--dw-edge);
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
-    color: var(--dw-ink);
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    color: var(--dz-ink);
     outline: 0;
     transform-origin: var(--transform-origin);
     transition:
-      opacity var(--dw-move-snap),
-      transform var(--dw-move-settle);
+      opacity var(--dz-move-snap),
+      transform var(--dz-move-settle);
   }
-  .dw-menu-item {
+  .dz-menu-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 24px;
     min-height: 36px;
     padding: 4px 12px;
-    border-radius: max(0px, var(--dw-radius) - 3px);
+    border-radius: max(0px, var(--dz-radius) - 3px);
     outline: 0;
     overflow-wrap: anywhere;
     cursor: pointer;
     user-select: none;
   }
-  .dw-menu-item[data-danger] {
-    color: var(--dw-hot);
+  .dz-menu-item[data-danger] {
+    color: var(--dz-hot);
   }
-  .dw-menu-item[data-popup-open] {
-    background: var(--dw-line);
+  .dz-menu-item[data-popup-open] {
+    background: var(--dz-line);
   }
-  .dw-menu-item[data-highlighted] {
-    background: var(--dw-accent);
-    color: var(--dw-ground);
+  .dz-menu-item[data-highlighted] {
+    background: var(--dz-accent);
+    color: var(--dz-ground);
   }
   /* Keeps the warning while the row is inked. */
-  .dw-menu-item[data-danger][data-highlighted] {
-    box-shadow: inset 4px 0 0 var(--dw-hot);
+  .dz-menu-item[data-danger][data-highlighted] {
+    box-shadow: inset 4px 0 0 var(--dz-hot);
   }
-  .dw-menu-item[data-disabled] {
-    color: var(--dw-faint);
+  .dz-menu-item[data-disabled] {
+    color: var(--dz-faint);
     cursor: not-allowed;
   }
   /* Keyboard users can land on a disabled item, so it still shows where they are. */
-  .dw-menu-item[data-disabled][data-highlighted] {
-    background: var(--dw-line);
-    color: var(--dw-quiet);
+  .dz-menu-item[data-disabled][data-highlighted] {
+    background: var(--dz-line);
+    color: var(--dz-quiet);
   }
-  .dw-menu-aside {
+  .dz-menu-aside {
     flex: none;
     font: inherit;
     font-size: 0.875em;
     opacity: 0.7;
   }
-  .dw-menu-separator {
+  .dz-menu-separator {
     height: 1px;
     margin: 4px 8px;
-    background: var(--dw-line);
+    background: var(--dz-line);
   }
-  .dw-menu[data-starting-style],
-  .dw-menu[data-ending-style] {
+  .dz-menu[data-starting-style],
+  .dz-menu[data-ending-style] {
     opacity: 0;
     transform: scale(0.96);
   }
-  .dw-menu[data-instant] {
+  .dz-menu[data-instant] {
     transition: none;
   }
 }

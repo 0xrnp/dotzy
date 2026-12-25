@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   Accordion,
-  Dotwork,
+  Dotzy,
   type Mode,
   type Motion,
   SegmentedControl,
@@ -96,10 +96,10 @@ function Gallery() {
     document.getElementById(location.hash.slice(1))?.scrollIntoView()
   }, [])
   return (
-    <Dotwork theme={theme} mode={mode} motion={motion} className="site">
+    <Dotzy theme={theme} mode={mode} motion={motion} className="site">
       <header>
         <div className="title">
-          <h1>dotwork</h1>
+          <h1>dotzy</h1>
           <SiteSearch
             pages={pages}
             label="Find a component"
@@ -170,6 +170,6 @@ function Gallery() {
           </section>
         ))}
       </main>
-    </Dotwork>
+    </Dotzy>
   )
 }

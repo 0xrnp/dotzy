@@ -1,13 +1,13 @@
-@layer dotwork {
-  .dw-planlist {
+@layer dotzy {
+  .dz-planlist {
     width: 100%;
     min-width: 0;
   }
-  .dw-planlist:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-planlist:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 4px;
   }
-  .dw-planlist-head {
+  .dz-planlist-head {
     display: flex;
     flex-wrap: wrap;
     gap: 2px 20px;
@@ -16,19 +16,19 @@
     max-width: calc(68ch + 26px);
     padding-bottom: 10px;
   }
-  .dw-planlist-label {
-    font-weight: var(--dw-weight-strong);
+  .dz-planlist-label {
+    font-weight: var(--dz-weight-strong);
     overflow-wrap: anywhere;
   }
-  .dw-planlist-progress {
-    color: var(--dw-quiet);
+  .dz-planlist-progress {
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
   /* The node and the wire say these to the eye, so a step without news takes one line. */
-  .dw-planlist
+  .dz-planlist
     li:is([data-state="done"], [data-state="running"], [data-state="waiting"])
-    .dw-steps-state {
+    .dz-steps-state {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -36,41 +36,41 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .dw-planlist li {
+  .dz-planlist li {
     position: relative;
   }
-  .dw-planlist .dw-steps-label {
+  .dz-planlist .dz-steps-label {
     font-weight: normal;
   }
-  .dw-planlist li[data-state="running"] .dw-steps-label {
-    font-weight: var(--dw-weight-strong);
+  .dz-planlist li[data-state="running"] .dz-steps-label {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-planlist-line {
+  .dz-planlist-line {
     display: flex;
     gap: 12px;
     align-items: flex-start;
     justify-content: space-between;
     max-width: 68ch;
   }
-  .dw-planlist-title {
+  .dz-planlist-title {
     min-width: 0;
   }
-  .dw-planlist s {
+  .dz-planlist s {
     text-decoration-thickness: 1px;
   }
-  .dw-planlist-change {
-    color: var(--dw-quiet);
+  .dz-planlist-change {
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-weight: normal;
   }
-  .dw-planlist-was {
+  .dz-planlist-was {
     display: block;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
     font-weight: normal;
     text-decoration-thickness: 1px;
   }
-  .dw-planlist-more {
+  .dz-planlist-more {
     display: grid;
     flex: none;
     place-items: center;
@@ -79,43 +79,43 @@
     margin-block: -2px;
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     cursor: pointer;
   }
-  .dw-planlist-more:is(:hover, [data-popup-open]) {
-    color: var(--dw-ink);
+  .dz-planlist-more:is(:hover, [data-popup-open]) {
+    color: var(--dz-ink);
   }
-  .dw-planlist-more:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-planlist-more:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-planlist-field {
+  .dz-planlist-field {
     display: grid;
     flex: 1;
     min-width: 0;
     max-width: 68ch;
   }
   /* The wire under it is the focus mark. */
-  .dw-planlist-input {
+  .dz-planlist-input {
     width: 100%;
     min-height: 26px;
     padding: 0;
     border: 0;
     outline: none;
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
     font: inherit;
     font-variation-settings: inherit;
   }
-  .dw-planlist-input::placeholder {
-    color: var(--dw-quiet);
+  .dz-planlist-input::placeholder {
+    color: var(--dz-quiet);
   }
-  .dw-planlist-wire.dw-wire {
+  .dz-planlist-wire.dz-wire {
     height: 12px;
   }
-  .dw-planlist-add {
+  .dz-planlist-add {
     display: flex;
     gap: 16px;
     align-items: flex-start;
@@ -123,25 +123,25 @@
     /* In line with the words of the steps. */
     padding-inline-start: 32px;
   }
-  .dw-planlist-empty {
+  .dz-planlist-empty {
     margin: 0;
     padding: 4px 0 12px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
   /* A step that joins the plan comes in from the side. */
-  .dw-planlist li {
+  .dz-planlist li {
     transition:
-      opacity var(--dw-move-settle),
-      translate var(--dw-move-settle);
+      opacity var(--dz-move-settle),
+      translate var(--dz-move-settle);
   }
   @starting-style {
-    .dw-planlist li {
+    .dz-planlist li {
       opacity: 0;
       translate: 8px 0;
     }
   }
   @media (forced-colors: active) {
-    .dw-planlist-input:focus-visible {
+    .dz-planlist-input:focus-visible {
       outline: 2px solid;
     }
   }

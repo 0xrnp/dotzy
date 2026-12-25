@@ -1,28 +1,28 @@
-@layer dotwork {
-  .dw-dot-display {
+@layer dotzy {
+  .dz-dot-display {
     position: relative;
     display: inline-block;
     max-width: 100%;
     vertical-align: bottom;
   }
   /* As wide as its dots, and still able to shrink inside a grid or a flex row. */
-  .dw-dot-display-panel {
+  .dz-dot-display-panel {
     display: grid;
-    grid-template-columns: minmax(0, var(--dw-dot-width));
+    grid-template-columns: minmax(0, var(--dz-dot-width));
   }
-  .dw-dot-display-box {
+  .dz-dot-display-box {
     display: block;
     overflow: hidden;
   }
-  .dw-dot-display-box > :is(canvas, svg) {
+  .dz-dot-display-box > :is(canvas, svg) {
     display: block;
   }
-  .dw-dot-display-box > svg {
+  .dz-dot-display-box > svg {
     max-width: 100%;
     height: auto;
     background: radial-gradient(
       circle closest-side,
-      color-mix(in srgb, var(--dw-ink) 26%, transparent) 26%,
+      color-mix(in srgb, var(--dz-ink) 26%, transparent) 26%,
       transparent 36%
     );
     fill: none;

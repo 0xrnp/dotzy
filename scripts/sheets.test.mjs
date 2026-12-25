@@ -45,15 +45,15 @@ function together() {
   for (const name of readdirSync(src, { recursive: true })) {
     if (!name.endsWith('.tsx') || /\.(test|demo)\./.test(name)) continue
     const text = readFileSync(join(src, name), 'utf8')
-    // `<Button className="dw-x">` is a `.dw-button` too.
+    // `<Button className="dz-x">` is a `.dz-button` too.
     for (const [, tag, written] of text.matchAll(
       /<([A-Z]\w*)\b[^<>]*?\bclassName=("[^"]*"|\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\})/g,
     )) {
-      const own = `dw-${tag.replace(/(?!^)([A-Z])/g, '-$1').toLowerCase()}`
-      sets.push(new Set([own, ...(written.match(/dw-[\w-]*\w/g) ?? [])]))
+      const own = `dz-${tag.replace(/(?!^)([A-Z])/g, '-$1').toLowerCase()}`
+      sets.push(new Set([own, ...(written.match(/dz-[\w-]*\w/g) ?? [])]))
     }
-    for (const [written] of text.matchAll(/(["'`])(?:(?!\1)[^\n])*dw-(?:(?!\1)[^\n])*\1/g))
-      sets.push(new Set(written.match(/dw-[\w-]*\w/g)))
+    for (const [written] of text.matchAll(/(["'`])(?:(?!\1)[^\n])*dz-(?:(?!\1)[^\n])*\1/g))
+      sets.push(new Set(written.match(/dz-[\w-]*\w/g)))
   }
   return sets
 }

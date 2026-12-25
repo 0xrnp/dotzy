@@ -1,5 +1,5 @@
-@layer dotwork {
-  .dw-empty {
+@layer dotzy {
+  .dz-empty {
     position: relative;
     display: grid;
     justify-items: center;
@@ -9,20 +9,20 @@
     text-align: center;
     overflow-wrap: anywhere;
   }
-  .dw-empty > .dw-empty-wire {
+  .dz-empty > .dz-empty-wire {
     width: min(260px, 100%);
     height: 44px;
   }
-  .dw-empty-title {
+  .dz-empty-title {
     margin: 0;
     font-size: 1.125em;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-empty-body {
+  .dz-empty-body {
     max-width: 44ch;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
-  .dw-empty-action {
+  .dz-empty-action {
     margin-top: 8px;
   }
 }

@@ -31,21 +31,21 @@ export function Summary({ ref, problems, title, changedLabel, reveal }: SummaryP
       ref={ref}
       tabIndex={-1}
       aria-labelledby={titleId}
-      className="dw-form-summary"
+      className="dz-form-summary"
       onFocus={onFocus}
       onBlur={() => setFocused(false)}
     >
       <Wire
-        className="dw-form-wire"
+        className="dz-form-wire"
         signal={left > 0 ? 'strained' : 'lit'}
         // As under a field with an error, all of it is lit while the focus is here.
         value={left === 0 ? undefined : focused ? 1 : 1 - left / problems.length}
         options={WIRE}
       />
-      <p id={titleId} className="dw-form-title">
+      <p id={titleId} className="dz-form-title">
         {title(left)}
       </p>
-      <ul className="dw-form-problems">
+      <ul className="dz-form-problems">
         {problems.map((problem) => (
           <li key={`${problem.name} ${problem.label}`} data-changed={problem.changed || undefined}>
             {problem.target ? (
@@ -57,7 +57,7 @@ export function Summary({ ref, problems, title, changedLabel, reveal }: SummaryP
               problem.message
             )}
             {problem.changed ? (
-              <span className="dw-form-changed">
+              <span className="dz-form-changed">
                 <Icon name="check" />
                 {changedLabel}
               </span>

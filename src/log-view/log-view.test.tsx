@@ -26,7 +26,7 @@ const many = (count: number): LogLine[] =>
   }))
 const log = (props: Partial<LogViewProps> = {}) => <LogView label="log" lines={lines} {...props} />
 const texts = () =>
-  [...document.querySelectorAll('.dw-log-text')].map((one) => one.firstChild?.textContent)
+  [...document.querySelectorAll('.dz-log-text')].map((one) => one.firstChild?.textContent)
 const line = (text: string) => {
   const found = screen.getAllByRole('listitem').find((one) => one.textContent?.includes(text))
   if (!found) throw new Error(`${text} is not shown`)

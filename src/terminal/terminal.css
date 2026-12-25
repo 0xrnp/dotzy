@@ -1,5 +1,5 @@
-@layer dotwork {
-  .dw-terminal {
+@layer dotzy {
+  .dz-terminal {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -7,47 +7,47 @@
     min-width: 0;
     max-height: 100%;
     padding: 8px 6px 8px 14px;
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
     white-space: normal;
   }
-  .dw-terminal-head {
+  .dz-terminal-head {
     display: flex;
     flex-wrap: wrap;
     gap: 0 16px;
     align-items: center;
     padding-right: 8px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.875em;
   }
-  .dw-terminal-label {
+  .dz-terminal-label {
     /* The state moves to a line of its own before a word is broken. */
     flex: 1 1 min-content;
     overflow-wrap: break-word;
   }
-  .dw-terminal-head > [role="status"] {
+  .dz-terminal-head > [role="status"] {
     display: flex;
   }
-  .dw-terminal-head > .dw-button {
+  .dz-terminal-head > .dz-button {
     min-height: 32px;
     margin-bottom: 0;
     justify-items: end;
   }
-  .dw-terminal-scroll {
+  .dz-terminal-scroll {
     flex: 0 1 auto;
     min-height: 0;
   }
   /*
    * Red and yellow already mean damage and strain. The other colours only say "look here", so they
    * are the ink itself against text that is a little fainter. That text is mixed from two text
-   * colours, so it can be read in every theme. Set --dw-ansi-green and its like to have more of
+   * colours, so it can be read in every theme. Set --dz-ansi-green and its like to have more of
    * them.
    */
-  .dw-terminal-lines {
+  .dz-terminal-lines {
     margin: 0;
     padding: 6px 8px 6px 0;
-    color: color-mix(in oklab, var(--dw-ink) 35%, var(--dw-quiet));
-    font-family: var(--dw-font-code);
+    color: color-mix(in oklab, var(--dz-ink) 35%, var(--dz-quiet));
+    font-family: var(--dz-font-code);
     font-size: 0.8125em;
     font-variation-settings:
       "MONO" 1,
@@ -60,71 +60,71 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
-  .dw-terminal-block {
+  .dz-terminal-block {
     display: block;
   }
-  .dw-terminal-line {
+  .dz-terminal-line {
     display: block;
     min-height: 1.55em;
   }
-  .dw-terminal-earlier {
+  .dz-terminal-earlier {
     display: block;
     padding-bottom: 6px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-style: italic;
   }
-  .dw-terminal [data-ansi~="bold"] {
-    color: var(--dw-ink);
-    font-weight: var(--dw-weight-strong);
+  .dz-terminal [data-ansi~="bold"] {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-terminal [data-ansi~="dim"] {
-    color: var(--dw-quiet);
+  .dz-terminal [data-ansi~="dim"] {
+    color: var(--dz-quiet);
   }
-  .dw-terminal [data-ansi~="italic"] {
+  .dz-terminal [data-ansi~="italic"] {
     font-style: italic;
   }
-  .dw-terminal [data-ansi~="underline"] {
+  .dz-terminal [data-ansi~="underline"] {
     text-decoration: underline;
   }
-  .dw-terminal [data-ansi~="strike"] {
+  .dz-terminal [data-ansi~="strike"] {
     text-decoration: line-through;
   }
-  .dw-terminal [data-color="black"] {
-    color: var(--dw-ansi-black, var(--dw-quiet));
+  .dz-terminal [data-color="black"] {
+    color: var(--dz-ansi-black, var(--dz-quiet));
   }
-  .dw-terminal [data-color="gray"] {
-    color: var(--dw-ansi-gray, var(--dw-quiet));
+  .dz-terminal [data-color="gray"] {
+    color: var(--dz-ansi-gray, var(--dz-quiet));
   }
-  .dw-terminal [data-color="white"] {
-    color: var(--dw-ansi-white, var(--dw-ink));
+  .dz-terminal [data-color="white"] {
+    color: var(--dz-ansi-white, var(--dz-ink));
   }
-  .dw-terminal [data-color="red"] {
-    color: var(--dw-ansi-red, var(--dw-hot));
+  .dz-terminal [data-color="red"] {
+    color: var(--dz-ansi-red, var(--dz-hot));
   }
-  .dw-terminal [data-color="yellow"] {
-    color: var(--dw-ansi-yellow, var(--dw-strain));
+  .dz-terminal [data-color="yellow"] {
+    color: var(--dz-ansi-yellow, var(--dz-strain));
   }
-  .dw-terminal [data-color="green"] {
-    color: var(--dw-ansi-green, var(--dw-ink));
+  .dz-terminal [data-color="green"] {
+    color: var(--dz-ansi-green, var(--dz-ink));
   }
-  .dw-terminal [data-color="blue"] {
-    color: var(--dw-ansi-blue, var(--dw-ink));
+  .dz-terminal [data-color="blue"] {
+    color: var(--dz-ansi-blue, var(--dz-ink));
   }
-  .dw-terminal [data-color="magenta"] {
-    color: var(--dw-ansi-magenta, var(--dw-ink));
+  .dz-terminal [data-color="magenta"] {
+    color: var(--dz-ansi-magenta, var(--dz-ink));
   }
-  .dw-terminal [data-color="cyan"] {
-    color: var(--dw-ansi-cyan, var(--dw-ink));
+  .dz-terminal [data-color="cyan"] {
+    color: var(--dz-ansi-cyan, var(--dz-ink));
   }
   /* Text on a colour takes the ground's, whatever it asked for, so that it can be read. */
-  .dw-terminal :is([data-background], [data-ansi~="inverse"]) {
-    background: var(--dw-accent);
-    color: var(--dw-ground);
+  .dz-terminal :is([data-background], [data-ansi~="inverse"]) {
+    background: var(--dz-accent);
+    color: var(--dz-ground);
   }
-  .dw-terminal [data-background="red"] {
-    background: var(--dw-ansi-red, var(--dw-hot));
+  .dz-terminal [data-background="red"] {
+    background: var(--dz-ansi-red, var(--dz-hot));
   }
-  .dw-terminal [data-background="yellow"] {
-    background: var(--dw-ansi-yellow, var(--dw-strain));
+  .dz-terminal [data-background="yellow"] {
+    background: var(--dz-ansi-yellow, var(--dz-strain));
   }
 }

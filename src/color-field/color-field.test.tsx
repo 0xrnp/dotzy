@@ -4,7 +4,7 @@ import { createRef } from 'react'
 import { renderToString } from 'react-dom/server'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { Form } from '../form'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { descriptionOf } from '../test/description'
 import { ColorField, type ColorFieldProps } from '.'
 
@@ -24,9 +24,9 @@ beforeAll(() => {
 })
 
 const View = (props: Partial<ColorFieldProps>) => (
-  <Dotwork locale="en-GB">
+  <Dotzy locale="en-GB">
     <ColorField {...props} label="Ink" />
-  </Dotwork>
+  </Dotzy>
 )
 const text = () => screen.getByRole<HTMLInputElement>('textbox', { name: 'Ink' })
 const opener = () => screen.getByRole('button', { name: 'Choose a colour Ink' })

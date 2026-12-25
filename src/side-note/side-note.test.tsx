@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { Definition, FootnoteRef, Footnotes, SideNote } from '.'
 
 const items = [
@@ -80,14 +80,14 @@ describe('Footnotes', () => {
 describe('Definition', () => {
   const view = () =>
     render(
-      <Dotwork>
+      <Dotzy>
         <p>
           <Definition meaning="asks for the disk">fsync</Definition>
         </p>
         <button type="button">next</button>
-      </Dotwork>,
+      </Dotzy>,
     )
-  const popup = () => document.querySelector('.dw-term-popup')
+  const popup = () => document.querySelector('.dz-term-popup')
 
   it('is described to assistive technology without opening', () => {
     view()

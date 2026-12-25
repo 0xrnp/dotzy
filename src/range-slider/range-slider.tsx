@@ -113,7 +113,7 @@ export function RangeSlider({
     <DirectionProvider direction={direction}>
       <Field.Root
         ref={ref}
-        className={className ? `dw-range ${className}` : 'dw-range'}
+        className={className ? `dz-range ${className}` : 'dz-range'}
         name={name}
         disabled={disabled}
         invalid={Boolean(message)}
@@ -133,26 +133,26 @@ export function RangeSlider({
           locale={useLocale(locale)}
           thumbCollisionBehavior={thumbCollisionBehavior}
           {...(typeof format === 'object' ? { format } : {})}
-          className="dw-slider"
+          className="dz-slider"
         >
-          <div className="dw-slider-head">
+          <div className="dz-slider-head">
             <Base.Label>
               <span id={`${id}label`}>{label}</span>
             </Base.Label>
-            <Base.Value className="dw-slider-value">
+            <Base.Value className="dz-slider-value">
               {([a = '', b = '']) => valueText(read(a, from), read(b, to))}
             </Base.Value>
           </div>
-          <Base.Control className="dw-slider-control">
-            <Base.Track ref={track} className="dw-slider-track">
+          <Base.Control className="dz-slider-control">
+            <Base.Track ref={track} className="dz-slider-track">
               <Wire
-                className="dw-slider-wire"
+                className="dz-slider-wire"
                 signal={message ? 'strained' : 'idle'}
                 options={WIRE}
               />
               {/* The same wire again with all of it lit, and only the part between them shows. */}
               <Wire
-                className="dw-slider-wire"
+                className="dz-slider-wire"
                 signal={message ? 'strained' : 'lit'}
                 value={1}
                 options={WIRE}
@@ -163,7 +163,7 @@ export function RangeSlider({
                   key={i === 0 ? 'from' : 'to'}
                   index={i}
                   inputRef={input}
-                  className="dw-slider-thumb"
+                  className="dz-slider-thumb"
                   aria-labelledby={`${id}label ${id}${i}`}
                   getAriaValueText={read}
                 >

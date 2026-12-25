@@ -336,7 +336,7 @@ export function DiffReview({
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
     const target = event.target instanceof HTMLElement ? event.target : null
     // A button that is held down would be pressed again and again.
-    if (event.repeat && event.key === 'Enter' && target?.closest('.dw-button')) {
+    if (event.repeat && event.key === 'Enter' && target?.closest('.dz-button')) {
       event.preventDefault()
       return
     }
@@ -400,7 +400,7 @@ export function DiffReview({
       aria-label={label}
       {...rest}
       ref={root}
-      className={className ? `dw-review ${className}` : 'dw-review'}
+      className={className ? `dz-review ${className}` : 'dz-review'}
       onKeyDown={press}
       onFocus={(event) => {
         rest.onFocus?.(event)
@@ -408,12 +408,12 @@ export function DiffReview({
         if (part) setCurrent(part.dataset.part)
       }}
     >
-      <div className="dw-review-head">
-        <span className="dw-review-label">{readable(label)}</span>
+      <div className="dz-review-head">
+        <span className="dz-review-label">{readable(label)}</span>
         {parts.length > 0 ? (
           <>
-            <span className="dw-review-quiet">{words.files(read.length)}</span>
-            <Status className="dw-review-quiet" signal={over ? 'done' : 'idle'} color={color}>
+            <span className="dz-review-quiet">{words.files(read.length)}</span>
+            <Status className="dz-review-quiet" signal={over ? 'done' : 'idle'} color={color}>
               {over
                 ? words.result(tally.accepted, tally.refused)
                 : words.progress(decided, parts.length)}
@@ -422,7 +422,7 @@ export function DiffReview({
         ) : null}
         {disabled || parts.length === 0 ? null : (
           <Button
-            className="dw-review-rest"
+            className="dz-review-rest"
             variant="quiet"
             size="small"
             disabled={undecided.length === 0}
@@ -437,24 +437,24 @@ export function DiffReview({
           </Button>
         )}
         {disabled || outOfSight.length === 0 ? null : (
-          <span id={foldedId} className="dw-review-quiet dw-review-folded">
+          <span id={foldedId} className="dz-review-quiet dz-review-folded">
             {words.inFolded(outOfSight)}
           </span>
         )}
       </div>
-      {disabled || parts.length < 2 ? null : <p className="dw-review-keys">{words.keys}</p>}
-      {read.length === 0 ? <p className="dw-review-empty">{empty}</p> : null}
+      {disabled || parts.length < 2 ? null : <p className="dz-review-keys">{words.keys}</p>}
+      {read.length === 0 ? <p className="dz-review-empty">{empty}</p> : null}
       {read.map(({ id, file, places, parts, added, removed }) => {
         const path = exact(file.path)
         const isFolded = folded.has(id)
         const open = openOf(parts)
         const mine = (stop !== undefined && places.includes(stop)) || isFolded
         return (
-          <section key={id} className="dw-review-file" aria-label={path}>
-            <div className="dw-review-name">
+          <section key={id} className="dz-review-file" aria-label={path}>
+            <div className="dz-review-name">
               <button
                 type="button"
-                className="dw-review-fold"
+                className="dz-review-fold"
                 aria-expanded={!isFolded}
                 onClick={() =>
                   setFolded((before) => {
@@ -465,18 +465,18 @@ export function DiffReview({
                 }
               >
                 <Icon name={isFolded ? 'right' : 'down'} />
-                <bdi dir="ltr" className="dw-review-path">
+                <bdi dir="ltr" className="dz-review-path">
                   {path}
                 </bdi>
               </button>
-              <span className="dw-review-size">
-                <span className="dw-hidden">{words.size(added, removed)}</span>
+              <span className="dz-review-size">
+                <span className="dz-hidden">{words.size(added, removed)}</span>
                 <ins aria-hidden="true">+{added}</ins> <del aria-hidden="true">−{removed}</del>
                 {file.was ? <span> {words.moved(exact(file.was))}</span> : null}
               </span>
               {disabled || parts.length < 2 ? null : (
                 <span
-                  className="dw-review-acts"
+                  className="dz-review-acts"
                   onPointerEnter={(event) => enter(fileQuestion(id), event)}
                 >
                   {(['accepted', 'refused'] as const).map((decision) => (
@@ -523,7 +523,7 @@ export function DiffReview({
           </section>
         )
       })}
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {news}
       </span>
     </section>

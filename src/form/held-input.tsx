@@ -20,7 +20,7 @@ const ignore = () => {}
 export const HeldInput = ({ disabled = false, ...rest }: HeldInputProps) => (
   <input
     {...rest}
-    className="dw-hidden"
+    className="dz-hidden"
     aria-hidden="true"
     tabIndex={-1}
     autoComplete="off"

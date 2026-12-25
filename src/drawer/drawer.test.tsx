@@ -2,16 +2,16 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Button } from '../button'
-import { Dotwork } from '../look/provider'
+import { Dotzy } from '../look/provider'
 import { Drawer, type DrawerProps } from '.'
 
 const gone = () => waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 
 async function open(props: Partial<DrawerProps> = {}) {
   render(
-    <Dotwork>
+    <Dotzy>
       <Drawer trigger={<Button>filters</Button>} title="Filters" {...props} />
-    </Dotwork>,
+    </Dotzy>,
   )
   const trigger = screen.getByRole('button', { name: 'filters' })
   trigger.focus()
@@ -24,7 +24,7 @@ describe('Drawer', () => {
   it('opens in the theme from its side, and Escape returns focus', async () => {
     const onOpenChange = vi.fn()
     const { trigger, drawer } = await open({ side: 'left', onOpenChange })
-    expect(drawer.closest('[data-dw-portal]')).not.toBeNull()
+    expect(drawer.closest('[data-dz-portal]')).not.toBeNull()
     expect(drawer.getAttribute('data-side')).toBe('left')
     await userEvent.keyboard('{Escape}')
     await gone()

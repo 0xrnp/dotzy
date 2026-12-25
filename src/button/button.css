@@ -1,103 +1,103 @@
-@layer dotwork {
-  .dw-button {
+@layer dotzy {
+  .dz-button {
     /* Each keeps its label to itself. A browser takes seconds to search hundreds of the same name. */
-    anchor-scope: --dw-button-label;
+    anchor-scope: --dz-button-label;
     position: relative;
     display: inline-grid;
     align-items: center;
     justify-items: center;
     /* A label of one sign must still be easy to hit. */
     min-width: 24px;
-    min-height: var(--dw-control);
+    min-height: var(--dz-control);
     margin: 0 0 14px;
-    padding: 0 var(--dw-pad);
+    padding: 0 var(--dz-pad);
     border: 0;
-    border-radius: var(--dw-radius);
-    background: var(--dw-accent);
-    color: var(--dw-ground);
+    border-radius: var(--dz-radius);
+    background: var(--dz-accent);
+    color: var(--dz-ground);
     font: inherit;
     font-variation-settings: inherit;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     cursor: pointer;
   }
   /* `:where`, so that a place which sets a button in, such as a table row, still wins. */
-  .dw-button:where([data-variant="quiet"]) {
+  .dz-button:where([data-variant="quiet"]) {
     padding: 0;
     background: none;
-    color: var(--dw-ink);
+    color: var(--dz-ink);
   }
-  .dw-button:where([data-size="small"]) {
+  .dz-button:where([data-size="small"]) {
     min-height: 28px;
     padding: 0 10px;
     font-size: 0.875em;
     margin-bottom: 10px;
   }
-  .dw-button:where([data-size="small"][data-variant="quiet"]) {
+  .dz-button:where([data-size="small"][data-variant="quiet"]) {
     margin-bottom: 6px;
     padding: 0;
     justify-items: start;
   }
-  .dw-button:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-button:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 4px;
   }
-  .dw-button:active:not([data-disabled]) {
+  .dz-button:active:not([data-disabled]) {
     transform: translateY(1px);
   }
-  .dw-button[data-disabled]:not([aria-busy]) {
+  .dz-button[data-disabled]:not([aria-busy]) {
     cursor: not-allowed;
-    background: var(--dw-line);
-    color: var(--dw-quiet);
+    background: var(--dz-line);
+    color: var(--dz-quiet);
   }
-  .dw-button[data-variant="quiet"][data-disabled]:not([aria-busy]) {
+  .dz-button[data-variant="quiet"][data-disabled]:not([aria-busy]) {
     background: none;
   }
-  .dw-button[aria-busy] {
+  .dz-button[aria-busy] {
     cursor: progress;
   }
-  .dw-button[data-variant="quiet"][data-phase="failed"] {
-    color: var(--dw-hot);
+  .dz-button[data-variant="quiet"][data-phase="failed"] {
+    color: var(--dz-hot);
   }
 
   /* Every label takes the same cell, so the button never changes width. */
-  .dw-button-label {
+  .dz-button-label {
     grid-area: 1 / 1;
     white-space: nowrap;
     transition:
-      opacity var(--dw-move-settle) var(--dw-move-beat),
-      transform var(--dw-move-reflow) var(--dw-move-beat);
+      opacity var(--dz-move-settle) var(--dz-move-beat),
+      transform var(--dz-move-reflow) var(--dz-move-beat);
   }
-  .dw-button-label[aria-hidden] {
+  .dz-button-label[aria-hidden] {
     opacity: 0;
     transform: translateY(5px);
-    transition-duration: var(--dw-move-beat);
+    transition-duration: var(--dz-move-beat);
     transition-delay: 0s;
   }
-  .dw-button-wire {
+  .dz-button-wire {
     position: absolute;
     left: 0;
     bottom: -16px;
     width: 100%;
     height: 16px;
   }
-  .dw-button[data-variant="quiet"] .dw-button-wire {
+  .dz-button[data-variant="quiet"] .dz-button-wire {
     bottom: -4px;
   }
-  .dw-button[data-size="small"][data-variant="quiet"] > .dw-button-wire {
+  .dz-button[data-size="small"][data-variant="quiet"] > .dz-button-wire {
     bottom: -9px;
   }
   /* The room is for the longest label. The wire is under the one that shows. */
   @supports (anchor-name: --label) {
-    .dw-button[data-size="small"][data-variant="quiet"] > .dw-button-label:not([aria-hidden]) {
-      anchor-name: --dw-button-label;
+    .dz-button[data-size="small"][data-variant="quiet"] > .dz-button-label:not([aria-hidden]) {
+      anchor-name: --dz-button-label;
     }
-    .dw-button[data-size="small"][data-variant="quiet"] > .dw-button-wire {
-      left: anchor(--dw-button-label left);
-      right: anchor(--dw-button-label right);
+    .dz-button[data-size="small"][data-variant="quiet"] > .dz-button-wire {
+      left: anchor(--dz-button-label left);
+      right: anchor(--dz-button-label right);
       width: auto;
     }
   }
-  .dw-button[data-disabled]:not([aria-busy]) > .dw-button-wire {
+  .dz-button[data-disabled]:not([aria-busy]) > .dz-button-wire {
     opacity: 0.45;
   }
 }

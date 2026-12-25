@@ -50,7 +50,7 @@ export interface TagFieldProps
 }
 
 const WIRE = { sag: 4, every: 70, still: true } as const
-const textIn = (box: Element | null) => box?.querySelector<HTMLInputElement>('.dw-combobox-input')
+const textIn = (box: Element | null) => box?.querySelector<HTMLInputElement>('.dz-combobox-input')
 const NONE: readonly string[] = []
 
 export function TagField({
@@ -159,29 +159,29 @@ export function TagField({
   return (
     <Field.Root
       ref={ref}
-      className={className ? `dw-field dw-tag-field ${className}` : 'dw-field dw-tag-field'}
+      className={className ? `dz-field dz-tag-field ${className}` : 'dz-field dz-tag-field'}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Head required={required} requiredLabel={requiredLabel}>
-        <Field.Label className="dw-field-label">{label}</Field.Label>
+        <Field.Label className="dz-field-label">{label}</Field.Label>
       </Head>
-      <div ref={box} className="dw-combobox-chips dw-tag-field-box">
+      <div ref={box} className="dz-combobox-chips dz-tag-field-box">
         {tags.length > 0 ? (
-          <ul className="dw-tag-field-list">
+          <ul className="dz-tag-field-list">
             {tags.map((tag, i) => (
               <li
                 // The one that was there already is drawn again, which makes it answer.
                 key={`${known.tag === tag ? known.times : 0} ${tag}`}
-                className="dw-combobox-chip dw-tag-field-tag"
+                className="dz-combobox-chip dz-tag-field-tag"
                 data-known={(known.tag === tag && known.times > 0) || undefined}
                 data-locked={locked || undefined}
               >
-                <span className="dw-combobox-chip-text">{tag}</span>
+                <span className="dz-combobox-chip-text">{tag}</span>
                 {locked ? null : (
                   <button
                     type="button"
-                    className="dw-combobox-button"
+                    className="dz-combobox-button"
                     aria-label={removeLabel(tag)}
                     // One stop for the Tab key. Arrows go from here to them.
                     tabIndex={-1}
@@ -208,7 +208,7 @@ export function TagField({
           {...rest}
           form={form}
           type="text"
-          className="dw-combobox-input"
+          className="dz-combobox-input"
           placeholder={tags.length > 0 ? undefined : placeholder}
           readOnly={readOnly}
           aria-required={required || undefined}
@@ -284,11 +284,11 @@ export function TagField({
           onFocus={focusInput}
         />
       </div>
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {said}
       </span>
       <Wire
-        className="dw-field-wire"
+        className="dz-field-wire"
         signal={message ? 'strained' : focused ? 'lit' : 'idle'}
         value={message && focused ? 1 : undefined}
         options={WIRE}

@@ -10,7 +10,7 @@ order: 7
 ## Numbers and charts
 
 ```tsx
-import { Chart, Donut, Meter, Stat } from 'dotwork'
+import { Chart, Donut, Meter, Stat } from 'dotzy'
 
 const weeks = [
   { week: 'W1', ok: 1200, errors: 8 },
@@ -53,7 +53,7 @@ data is on the way, and `thresholds` to draw a limit.
 columns and row menus. Give each column a `sortBy` to make it sortable.
 
 ```tsx
-import { DataTable, Status } from 'dotwork'
+import { DataTable, Status } from 'dotzy'
 
 type Service = { id: string; name: string; up: boolean; latency: number }
 
@@ -102,7 +102,7 @@ When a server does the paging, give `rowCount` and `onQueryChange`.
 ## The frame
 
 ```tsx
-import { createSidebarHandle, Sidebar, SidebarTrigger } from 'dotwork'
+import { createSidebarHandle, Sidebar, SidebarTrigger } from 'dotzy'
 import type { ReactNode } from 'react'
 
 const menu = createSidebarHandle()
@@ -132,10 +132,10 @@ On a narrow screen the side bar becomes a drawer, and `SidebarTrigger` opens it.
 
 ## Telling what happened
 
-Wrap the page in `Toasts` once, inside `Dotwork`, and call `useToast()` below it.
+Wrap the page in `Toasts` once, inside `Dotzy`, and call `useToast()` below it.
 
 ```tsx
-import { Button, Toasts, useToast } from 'dotwork'
+import { Button, Toasts, useToast } from 'dotzy'
 
 function Restart() {
   const toast = useToast()

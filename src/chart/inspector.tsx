@@ -54,7 +54,7 @@ export function Inspector({
   // A label, because a press anywhere in it is a press on the input.
   return (
     <label
-      className="dw-chart-inspect"
+      className="dz-chart-inspect"
       onPointerMove={point}
       onPointerDown={point}
       onPointerLeave={() => {
@@ -69,7 +69,7 @@ export function Inspector({
       <input
         ref={input}
         type="range"
-        className="dw-chart-input"
+        className="dz-chart-input"
         min={0}
         max={last}
         step={1}
@@ -85,7 +85,7 @@ export function Inspector({
       {at === null ? null : (
         <span aria-hidden="true">
           <span
-            className="dw-chart-cursor"
+            className="dz-chart-cursor"
             style={
               bars
                 ? { left: `${(at - model.band / 2) * 100}%`, width: `${model.band * 100}%` }
@@ -99,7 +99,7 @@ export function Inspector({
                 place ? (
                   <span
                     key={series.key}
-                    className="dw-chart-node"
+                    className="dz-chart-node"
                     data-mark={markOf(i)}
                     data-signal={series.signal}
                     style={{ left: `${at * 100}%`, top: `${place[1] * 100}%` }}
@@ -107,16 +107,16 @@ export function Inspector({
                 ) : null,
               )}
           <span
-            className="dw-chart-readout"
+            className="dz-chart-readout"
             style={
               at > 0.5
                 ? { right: `${(1 - at + model.band / 2) * 100}%` }
                 : { left: `${(at + model.band / 2) * 100}%` }
             }
           >
-            <span className="dw-chart-readout-x">{formatX(x)}</span>
+            <span className="dz-chart-readout-x">{formatX(x)}</span>
             {readings.map(({ series, text }) => (
-              <span key={series.key} className="dw-chart-readout-row" data-signal={series.signal}>
+              <span key={series.key} className="dz-chart-readout-row" data-signal={series.signal}>
                 <span>{series.label}</span>
                 <span>{text}</span>
               </span>

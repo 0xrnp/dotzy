@@ -1,105 +1,105 @@
-@layer dotwork {
-  .dw-table {
+@layer dotzy {
+  .dz-table {
     width: 100%;
     min-width: 0;
   }
-  .dw-table-scroll {
+  .dz-table-scroll {
     position: relative;
     overflow-x: auto;
   }
-  .dw-table-scroll:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-table-scroll:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-table table {
+  .dz-table table {
     width: 100%;
     border-collapse: collapse;
     text-align: start;
     /* A card breaks words anywhere. Here that would make columns narrower than their words. */
     overflow-wrap: break-word;
   }
-  .dw-table caption {
+  .dz-table caption {
     text-align: start;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     padding: 0;
   }
-  .dw-table caption > span {
+  .dz-table caption > span {
     position: sticky;
     left: 0;
   }
-  .dw-table th,
-  .dw-table td {
-    height: var(--dw-control);
-    padding: 4px var(--dw-pad) 4px 4px;
+  .dz-table th,
+  .dz-table td {
+    height: var(--dz-control);
+    padding: 4px var(--dz-pad) 4px 4px;
     text-align: start;
     vertical-align: middle;
-    border-bottom: 1px solid var(--dw-line);
+    border-bottom: 1px solid var(--dz-line);
   }
-  .dw-table [data-align="end"] {
+  .dz-table [data-align="end"] {
     text-align: end;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .dw-table thead th {
-    color: var(--dw-quiet);
-    font-weight: var(--dw-weight-strong);
+  .dz-table thead th {
+    color: var(--dz-quiet);
+    font-weight: var(--dz-weight-strong);
     white-space: nowrap;
     border-bottom: 0;
   }
-  .dw-table tbody th {
-    font-weight: var(--dw-weight-strong);
+  .dz-table tbody th {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-table thead button {
+  .dz-table thead button {
     min-height: 32px;
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
     color: inherit;
     font: inherit;
     cursor: pointer;
   }
-  .dw-table thead button:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-table thead button:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-table th[aria-sort] button {
-    color: var(--dw-ink);
+  .dz-table th[aria-sort] button {
+    color: var(--dz-ink);
   }
-  .dw-table-arrow {
+  .dz-table-arrow {
     display: inline-block;
     width: 20px;
     height: 20px;
     margin-block: -4px;
     vertical-align: middle;
   }
-  .dw-table-busy {
+  .dz-table-busy {
     height: 10px;
-    border-bottom: 1px solid var(--dw-line);
+    border-bottom: 1px solid var(--dz-line);
   }
-  .dw-table-busy .dw-wire {
+  .dz-table-busy .dz-wire {
     height: 9px;
   }
-  .dw-table-placeholder {
+  .dz-table-placeholder {
     display: grid;
-    gap: var(--dw-control);
+    gap: var(--dz-control);
     width: 100%;
     padding: 6px 0;
   }
-  .dw-table-bar {
+  .dz-table-bar {
     width: 40%;
     height: 2px;
-    background: var(--dw-line);
+    background: var(--dz-line);
   }
-  .dw-table table[aria-busy] tbody {
-    color: var(--dw-quiet);
+  .dz-table table[aria-busy] tbody {
+    color: var(--dz-quiet);
   }
-  .dw-table .dw-table-note {
+  .dz-table .dz-table-note {
     padding: 20px 4px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
   /* Stays in view while the table is scrolled sideways. */
-  .dw-table-note > div {
+  .dz-table-note > div {
     position: sticky;
     left: 4px;
     display: grid;
@@ -107,14 +107,14 @@
     gap: 8px;
     max-width: min(32em, calc(100vw - 80px));
   }
-  .dw-table-note strong {
-    color: var(--dw-hot);
-    font-weight: var(--dw-weight-strong);
+  .dz-table-note strong {
+    color: var(--dz-hot);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-table-note p {
+  .dz-table-note p {
     margin: 4px 0 0;
   }
-  .dw-table-broken {
+  .dz-table-broken {
     max-width: 220px;
   }
 }

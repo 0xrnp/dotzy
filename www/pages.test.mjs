@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { groupOf } from '../site/groups.ts'
-import * as dotwork from '../src/index.ts'
+import * as dotzy from '../src/index.ts'
 import { readComponents, readFiles, readGuides } from './docs.mjs'
 import { OTHER_NAMES } from './names.mjs'
 import { NOT_YET, RELEASED } from './released.ts'
@@ -11,7 +11,7 @@ const files = readFiles(components, guides)
 
 describe('the website', () => {
   it('has a page for every exported component', () => {
-    const exported = Object.entries(dotwork)
+    const exported = Object.entries(dotzy)
       .filter(([name, value]) => /^[A-Z][a-z]/.test(name) && typeof value === 'function')
       .map(([name]) => name)
     const shown = new Set(components.flatMap((page) => page.components.map(({ name }) => name)))
@@ -56,7 +56,7 @@ describe('the website', () => {
     expect(themes).not.toContain('<Gallery')
     if (!RELEASED) expect(files.get('/guides/install.md')).toContain(NOT_YET)
     // An import in an example stays.
-    expect(files.get('/guides/install.md')).toContain("import { Button, Dotwork } from 'dotwork'")
+    expect(files.get('/guides/install.md')).toContain("import { Button, Dotzy } from 'dotzy'")
   })
 
   it('knows other names only for pages that are there', () => {

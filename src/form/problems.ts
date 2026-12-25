@@ -19,12 +19,12 @@ export interface Problem {
 
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | HTMLButtonElement
 
-const LABEL = '.dw-field-label, legend, label'
+const LABEL = '.dz-field-label, legend, label'
 const CAN_FOCUS =
   ':is(input, select, textarea, button, [tabindex]):not([tabindex="-1"], [type="hidden"], [aria-hidden="true"], :disabled)'
 
 /** A `HeldInput`, which knows best where in its field the focus belongs. */
-const HELD = 'input.dw-hidden:not(:disabled)'
+const HELD = 'input.dz-hidden:not(:disabled)'
 
 const isControl = (element: Element): element is Control =>
   element instanceof HTMLInputElement ||
@@ -34,7 +34,7 @@ const isControl = (element: Element): element is Control =>
 
 /** Every field of the library has a place for its messages. It is the nearest around that and a control. */
 function fieldsIn(form: HTMLFormElement): Element[] {
-  return [...form.querySelectorAll('.dw-field-messages')].flatMap((messages) => {
+  return [...form.querySelectorAll('.dz-field-messages')].flatMap((messages) => {
     let box = messages.parentElement
     while (box && box !== form && !box.querySelector('input, select, textarea, button')) {
       box = box.parentElement
@@ -65,7 +65,7 @@ function boxOf(part: Element, siblings: readonly Control[], fields: readonly Ele
 function labelIn(box: Element, target: Element | null): string {
   const named = target?.getAttribute('aria-labelledby')?.split(/\s+/) ?? []
   const text =
-    box.querySelector('.dw-field-label')?.textContent ||
+    box.querySelector('.dz-field-label')?.textContent ||
     named.map((id) => document.getElementById(id)?.textContent ?? '').join(' ') ||
     (isControl(box) ? box.labels?.[0] : box.querySelector(LABEL))?.textContent ||
     target?.getAttribute('aria-label') ||
@@ -132,7 +132,7 @@ export function problemsIn(
   { more = {}, said = {}, part = form }: Known = {},
 ): Problem[] {
   const { controls, fields, nameIn, add, addNamed, all } = collect(form)
-  for (const note of part.querySelectorAll('.dw-field-error')) {
+  for (const note of part.querySelectorAll('.dz-field-error')) {
     const message = note.textContent ?? ''
     if (message && said[nameIn(boxOf(note, controls, fields))] !== message) add(note, message)
   }

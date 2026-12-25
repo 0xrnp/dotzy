@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { largest } from '../engine/geometry'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { type Mark, type Marks, readMarks } from '../picture/marks'
 import {
   legendOf,
@@ -154,7 +154,7 @@ export function ArrayView({
   const view = useRef<HTMLDivElement>(null)
   const elements = useRef(new Map<string, HTMLElement>())
   const places = useRef(new Map<string, number>())
-  const { motion } = useDotwork()
+  const { motion } = useDotzy()
   const upright = kind === 'stack'
 
   const pointersOf = ({ pointers = {}, values }: ArrayFrame): Record<string, number> => {
@@ -198,11 +198,11 @@ export function ArrayView({
     ),
   )
   // A stack is one item wide, so its items get room to look like a pile.
-  const size = `(max(${upright ? '72px' : 'var(--dw-control)'}, ${letters}ch + 20px) + ${GAP}px)`
+  const size = `(max(${upright ? '72px' : 'var(--dz-control)'}, ${letters}ch + 20px) + ${GAP}px)`
   const along = (index: number) => `calc(${index + ahead} * ${size})`
   const place = (index: number) =>
     upright
-      ? `translateY(calc(${count - 1 - index} * (var(--dw-control) + ${GAP}px)))`
+      ? `translateY(calc(${count - 1 - index} * (var(--dz-control) + ${GAP}px)))`
       : `translateX(${along(index)})`
 
   const old = before && before !== frame ? cellsOf(before) : []
@@ -243,7 +243,7 @@ export function ArrayView({
   const [first, last] = [Math.min(...seen), Math.max(...seen)]
   useLayoutEffect(() => {
     const box = view.current
-    const cell = box?.querySelector<HTMLElement>('.dw-array-cell')
+    const cell = box?.querySelector<HTMLElement>('.dz-array-cell')
     if (!box || !cell || upright || !Number.isFinite(first)) return
     const width = cell.offsetWidth + GAP
     reveal(box, (first + ahead) * width, (last + ahead + 1) * width, motion)
@@ -281,18 +281,18 @@ export function ArrayView({
     >
       <Scroller label={rest.label} box={view}>
         <div
-          className="dw-array"
+          className="dz-array"
           data-kind={kind}
           aria-hidden="true"
           style={upright ? undefined : { width: `calc(${count + ahead} * ${size})` }}
         >
           {hasRanges ? (
-            <div className="dw-array-ranges" style={{ height: `${rangeRows * RANGE}px` }}>
+            <div className="dz-array-ranges" style={{ height: `${rangeRows * RANGE}px` }}>
               {ranges.map(({ from, to, label, mark }, i) => (
                 <span
                   // A range has no name of its own, and its place in the list is what stays the same.
                   key={label ?? `${rows[i]}`}
-                  className="dw-array-range"
+                  className="dz-array-range"
                   data-mark={mark}
                   style={{
                     bottom: `${(rows[i] ?? 0) * RANGE}px`,
@@ -306,13 +306,13 @@ export function ArrayView({
             </div>
           ) : null}
           <div
-            className="dw-array-cells"
+            className="dz-array-cells"
             style={{
-              height: `calc(${upright ? count : 1} * (var(--dw-control) + ${GAP}px) + ${FRAME[kind] - (upright ? 0 : GAP)}px)`,
+              height: `calc(${upright ? count : 1} * (var(--dz-control) + ${GAP}px) + ${FRAME[kind] - (upright ? 0 : GAP)}px)`,
               ...(upright ? { width: `calc(${size} + 12px)` } : {}),
             }}
           >
-            {cells.length === 0 ? <span className="dw-array-empty">{emptyLabel}</span> : null}
+            {cells.length === 0 ? <span className="dz-array-empty">{emptyLabel}</span> : null}
             {[...cells, ...leaving].map((cell) => (
               <span
                 key={cell.key}
@@ -322,7 +322,7 @@ export function ArrayView({
                     elements.current.delete(cell.key)
                   }
                 }}
-                className="dw-array-cell"
+                className="dz-array-cell"
                 data-change={
                   leaving.includes(cell)
                     ? 'out'
@@ -333,16 +333,16 @@ export function ArrayView({
                 style={{ width: `calc(${size} - ${GAP}px)`, transform: place(cell.index) }}
               >
                 <span
-                  className="dw-picture-box"
+                  className="dz-picture-box"
                   data-mark={leaving.includes(cell) ? undefined : marks.get(String(cell.index))}
                 >
-                  <span className="dw-array-value">{cell.text}</span>
+                  <span className="dz-array-value">{cell.text}</span>
                 </span>
               </span>
             ))}
           </div>
           {indexes && !upright ? (
-            <div className="dw-array-indexes">
+            <div className="dz-array-indexes">
               {cells.map(({ index }) => (
                 <span key={index} style={{ left: along(index), width: `calc(${size} - ${GAP}px)` }}>
                   {index}
@@ -352,13 +352,13 @@ export function ArrayView({
           ) : null}
           {pointerRows > 0 ? (
             <div
-              className="dw-array-pointers"
+              className="dz-array-pointers"
               style={upright ? undefined : { height: `calc(${pointerRows} * 1.3em + 10px)` }}
             >
               {pilesOf(pointers).map(({ name, index, row }) => (
                 <span
                   key={name}
-                  className="dw-array-pointer"
+                  className="dz-array-pointer"
                   data-first={row === 0 || undefined}
                   style={
                     upright

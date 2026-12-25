@@ -61,7 +61,7 @@ describe('Slider', () => {
     await userEvent.tab()
     await userEvent.keyboard('{ArrowLeft}')
     expect(thumb().value).toBe('21')
-    const wire = document.querySelector<HTMLElement>('.dw-slider-wire')
+    const wire = document.querySelector<HTMLElement>('.dz-slider-wire')
     expect(wire?.style.transform).toBe('scaleX(-1)')
   })
 })

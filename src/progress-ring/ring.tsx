@@ -3,7 +3,7 @@ import { Board } from '../engine/board'
 import { makeTrack, type Point, type Track } from '../engine/geometry'
 import type { Signal } from '../engine/signal'
 import { type Tone, Wire, type WireOptions } from '../engine/wire'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 
 /** Room outside the ring for its light and for a wire that frays. The style sheet knows it too. */
 const ROOM = 14
@@ -47,7 +47,7 @@ interface RingProps {
 export function Ring({ size, signal, value, color }: RingProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const held = useRef<{ wire: Wire; board: Board } | null>(null)
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const small = size < 72
   const latest = useRef({ motion, signal, value, color })
   latest.current = { motion, signal, value, color }
@@ -81,7 +81,7 @@ export function Ring({ size, signal, value, color }: RingProps) {
   }, [signal, value, color])
 
   return (
-    <span className="dw-ring-wire" aria-hidden="true">
+    <span className="dz-ring-wire" aria-hidden="true">
       <canvas ref={canvas} />
     </span>
   )

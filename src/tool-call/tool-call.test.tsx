@@ -111,7 +111,7 @@ describe('ToolCall', () => {
     expect(screen.getByText('Nothing came back')).toBeTruthy()
   })
 
-  const ask = () => document.querySelector('.dw-tool-ask')
+  const ask = () => document.querySelector('.dz-tool-ask')
   const approve = () => screen.getByRole('button', { name: 'Approve' })
   const described = () =>
     document.getElementById(approve().getAttribute('aria-describedby') ?? '')?.textContent
@@ -303,7 +303,7 @@ describe('ToolCall', () => {
         onDecision={() => {}}
       />,
     )
-    const text = document.querySelector('.dw-tool')?.textContent
+    const text = document.querySelector('.dz-tool')?.textContent
     expect(text).toContain('sh\\u202Eell src/\\u202Est.nimda, needs your approval')
     expect(text).toContain('rm invoice\\u202Efdp.exe\\u200B')
     expect(text).toContain('be\\u2066cause')

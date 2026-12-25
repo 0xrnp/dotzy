@@ -26,8 +26,8 @@ export function DotDisplay({
   ...rest
 }: DotDisplayProps) {
   return (
-    <span {...rest} className={className ? `dw-dot-display ${className}` : 'dw-dot-display'}>
-      <span className="dw-hidden">{children}</span>
+    <span {...rest} className={className ? `dz-dot-display ${className}` : 'dz-dot-display'}>
+      <span className="dz-hidden">{children}</span>
       <Panel text={children} size={size} color={color} columns={columns} />
     </span>
   )

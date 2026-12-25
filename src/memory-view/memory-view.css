@@ -1,98 +1,98 @@
-@layer dotwork {
-  .dw-memory {
-    --dw-memory-pad: 10px;
+@layer dotzy {
+  .dz-memory {
+    --dz-memory-pad: 10px;
   }
-  .dw-memory-side,
-  .dw-memory-place {
+  .dz-memory-side,
+  .dz-memory-place {
     display: block;
-    width: calc(var(--dw-memory-stack) * 1ch + 2 * var(--dw-memory-pad) + 2px);
+    width: calc(var(--dz-memory-stack) * 1ch + 2 * var(--dz-memory-pad) + 2px);
   }
-  .dw-memory [data-side="heap"] {
-    width: calc(var(--dw-memory-heap) * 1ch + 2 * var(--dw-memory-pad) + 2px);
+  .dz-memory [data-side="heap"] {
+    width: calc(var(--dz-memory-heap) * 1ch + 2 * var(--dz-memory-pad) + 2px);
   }
   /* As high as the heading of its box, so a new row below never moves what is above. */
-  .dw-memory-place {
+  .dz-memory-place {
     position: relative;
     height: 28px;
-    font-family: var(--dw-font-code);
+    font-family: var(--dz-font-code);
   }
-  .dw-memory-side {
-    color: var(--dw-quiet);
+  .dz-memory-side {
+    color: var(--dz-quiet);
     line-height: 22px;
   }
   /* The layout knows the heights: 28 for the heading and for a row, and 6 below the last one. */
-  .dw-memory-box {
+  .dz-memory-box {
     position: absolute;
     inset: 0 0 auto;
     display: grid;
     grid-template-rows: 27px;
     grid-auto-rows: 28px;
-    border: 1px solid var(--dw-edge);
-    background: var(--dw-ground);
+    border: 1px solid var(--dz-edge);
+    background: var(--dz-ground);
     white-space: nowrap;
   }
-  .dw-memory-box:has(> .dw-memory-cell) {
+  .dz-memory-box:has(> .dz-memory-cell) {
     padding-bottom: 5px;
   }
-  .dw-memory-box:not(:has(> .dw-memory-cell)) {
+  .dz-memory-box:not(:has(> .dz-memory-cell)) {
     grid-template-rows: 26px;
   }
-  .dw-memory-title,
-  .dw-memory-cell {
+  .dz-memory-title,
+  .dz-memory-cell {
     display: flex;
     gap: 2ch;
     align-items: center;
     justify-content: space-between;
     min-width: 0;
-    padding: 0 var(--dw-memory-pad);
+    padding: 0 var(--dz-memory-pad);
   }
-  .dw-memory-title {
-    color: var(--dw-quiet);
+  .dz-memory-title {
+    color: var(--dz-quiet);
   }
-  .dw-memory-title > :first-child,
-  .dw-memory-cell > span {
+  .dz-memory-title > :first-child,
+  .dz-memory-cell > span {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .dw-memory-cell > :first-child {
+  .dz-memory-cell > :first-child {
     flex: none;
     max-width: 60%;
   }
-  .dw-memory-cell > :last-child {
+  .dz-memory-cell > :last-child {
     font-variant-numeric: tabular-nums;
   }
-  .dw-memory-cell {
+  .dz-memory-cell {
     transition:
-      background-color var(--dw-move-settle),
-      color var(--dw-move-settle);
+      background-color var(--dz-move-settle),
+      color var(--dz-move-settle);
   }
-  .dw-memory-cell[data-mark="active"],
-  .dw-memory-box[data-mark="active"] > .dw-memory-title {
-    background: var(--dw-accent);
-    color: var(--dw-ground);
-    font-weight: var(--dw-weight-strong);
+  .dz-memory-cell[data-mark="active"],
+  .dz-memory-box[data-mark="active"] > .dz-memory-title {
+    background: var(--dz-accent);
+    color: var(--dz-ground);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-memory-cell:is([data-mark="muted"], [data-mark="done"]),
-  .dw-memory-box[data-mark="muted"] > .dw-memory-cell {
-    color: var(--dw-quiet);
+  .dz-memory-cell:is([data-mark="muted"], [data-mark="done"]),
+  .dz-memory-box[data-mark="muted"] > .dz-memory-cell {
+    color: var(--dz-quiet);
   }
-  .dw-memory-cell[data-mark="wrong"],
-  .dw-memory-box[data-mark="wrong"] > .dw-memory-title {
-    color: var(--dw-hot);
-    font-weight: var(--dw-weight-strong);
+  .dz-memory-cell[data-mark="wrong"],
+  .dz-memory-box[data-mark="wrong"] > .dz-memory-title {
+    color: var(--dz-hot);
+    font-weight: var(--dz-weight-strong);
   }
   /* What was there may still be there, but nobody may rely on it. */
-  .dw-memory-box[data-freed] {
+  .dz-memory-box[data-freed] {
     border-style: dotted;
-    border-color: var(--dw-quiet);
+    border-color: var(--dz-quiet);
   }
-  .dw-memory-box[data-freed] > .dw-memory-cell > span {
+  .dz-memory-box[data-freed] > .dz-memory-cell > span {
     opacity: 0.45;
   }
-  .dw-memory-box[data-gone] {
-    animation: dw-memory-out var(--dw-move-reflow) forwards;
+  .dz-memory-box[data-gone] {
+    animation: dz-memory-out var(--dz-move-reflow) forwards;
   }
-  @keyframes dw-memory-out {
+  @keyframes dz-memory-out {
     to {
       opacity: 0;
       visibility: hidden;

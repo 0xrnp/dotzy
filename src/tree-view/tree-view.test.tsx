@@ -42,7 +42,7 @@ describe('TreeView', () => {
     const root = { value: 1, left: { value: 1, left: { value: 1 } }, right: { value: 2 } }
     render(<TreeView label="Heap" frames={[{ caption: '', root, marks: { active: [1] } }]} />)
     expect(items()).toEqual(['1, active', 'left: 1', 'left: 1', 'right: 2'])
-    expect(document.querySelectorAll('.dw-picture-box')).toHaveLength(4)
+    expect(document.querySelectorAll('.dz-picture-box')).toHaveLength(4)
   })
 
   it('can be empty', () => {

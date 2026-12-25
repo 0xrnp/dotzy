@@ -1,10 +1,10 @@
-@layer dotwork {
-  .dw-log {
+@layer dotzy {
+  .dz-log {
     container-type: inline-size;
     width: 100%;
     min-width: 0;
   }
-  .dw-log-levels {
+  .dz-log-levels {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -13,16 +13,16 @@
     padding: 0;
     border: 0;
   }
-  .dw-log-count {
-    color: var(--dw-quiet);
+  .dz-log-count {
+    color: var(--dz-quiet);
     font-weight: normal;
     font-variant-numeric: tabular-nums;
   }
-  .dw-log .dw-virtual-row {
+  .dz-log .dz-virtual-row {
     padding: 0;
   }
-  .dw-log-line {
-    --dw-log-color: var(--dw-line);
+  .dz-log-line {
+    --dz-log-color: var(--dz-line);
     position: relative;
     display: grid;
     grid-template-columns: auto 5ch minmax(0, 1fr);
@@ -30,54 +30,54 @@
     min-height: 28px;
     padding-block: 3px;
     padding-inline: 14px 8px;
-    font-family: var(--dw-font-code);
+    font-family: var(--dz-font-code);
     font-size: 0.875em;
     line-height: 22px;
   }
-  .dw-log-line:hover {
-    background: var(--dw-raised);
+  .dz-log-line:hover {
+    background: var(--dz-raised);
   }
   /* A strand of dots in the colour of the level, so trouble is seen while scrolling fast. */
-  .dw-log-line::before {
+  .dz-log-line::before {
     position: absolute;
     inset-block: 1px;
     inset-inline-start: 2px;
     width: 4px;
-    background: var(--dw-log-color);
-    mask: var(--dw-fill-lit);
+    background: var(--dz-log-color);
+    mask: var(--dz-fill-lit);
     content: "";
   }
-  .dw-log-line[data-level="info"] {
-    --dw-log-color: var(--dw-faint);
+  .dz-log-line[data-level="info"] {
+    --dz-log-color: var(--dz-faint);
   }
-  .dw-log-line[data-level="warn"] {
-    --dw-log-color: var(--dw-strain);
+  .dz-log-line[data-level="warn"] {
+    --dz-log-color: var(--dz-strain);
   }
-  .dw-log-line:is([data-level="error"], [data-level="fatal"]) {
-    --dw-log-color: var(--dw-hot);
+  .dz-log-line:is([data-level="error"], [data-level="fatal"]) {
+    --dz-log-color: var(--dz-hot);
   }
-  .dw-log-line > time {
-    color: var(--dw-quiet);
+  .dz-log-line > time {
+    color: var(--dz-quiet);
     font-variant-numeric: tabular-nums;
   }
-  .dw-log-level {
-    color: var(--dw-quiet);
+  .dz-log-level {
+    color: var(--dz-quiet);
   }
-  .dw-log-line:is([data-level="warn"], [data-level="error"], [data-level="fatal"]) > .dw-log-level {
-    color: var(--dw-log-color);
-    font-weight: var(--dw-weight-strong);
+  .dz-log-line:is([data-level="warn"], [data-level="error"], [data-level="fatal"]) > .dz-log-level {
+    color: var(--dz-log-color);
+    font-weight: var(--dz-weight-strong);
   }
   /* Always the last column, also in a line without a time or a level. */
-  .dw-log-text {
+  .dz-log-text {
     grid-column: -2;
     min-width: 0;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
   }
-  .dw-log-line:is([data-level="trace"], [data-level="debug"]) > .dw-log-text {
-    color: var(--dw-quiet);
+  .dz-log-line:is([data-level="trace"], [data-level="debug"]) > .dz-log-text {
+    color: var(--dz-quiet);
   }
-  .dw-log-fold {
+  .dz-log-fold {
     display: inline-flex;
     gap: 2px;
     align-items: center;
@@ -89,57 +89,57 @@
     padding: 0;
     padding-inline-end: 4px;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font: inherit;
     font-variation-settings: inherit;
     vertical-align: top;
     cursor: pointer;
   }
-  .dw-log-fold:hover {
-    color: var(--dw-ink);
+  .dz-log-fold:hover {
+    color: var(--dz-ink);
   }
-  .dw-log-fold:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-log-fold:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 0;
   }
-  .dw-log-fold > .dw-icon {
+  .dz-log-fold > .dz-icon {
     width: 16px;
     height: 16px;
-    transition: rotate var(--dw-move-snap);
+    transition: rotate var(--dz-move-snap);
   }
-  .dw-log-fold:dir(rtl) > .dw-icon {
+  .dz-log-fold:dir(rtl) > .dz-icon {
     rotate: 180deg;
   }
-  .dw-log-fold[aria-expanded="true"] > .dw-icon {
+  .dz-log-fold[aria-expanded="true"] > .dz-icon {
     rotate: 90deg;
   }
-  .dw-log-fold > span {
+  .dz-log-fold > span {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .dw-log-fields {
+  .dz-log-fields {
     margin: 2px 0 8px;
   }
-  .dw-log-fields > div {
+  .dz-log-fields > div {
     display: grid;
     grid-template-columns: minmax(6ch, 14ch) minmax(0, 1fr);
     gap: 12px;
   }
-  .dw-log-fields dt {
-    color: var(--dw-quiet);
+  .dz-log-fields dt {
+    color: var(--dz-quiet);
   }
-  .dw-log-fields dd {
+  .dz-log-fields dd {
     margin: 0;
   }
   @container (max-width: 520px) {
-    .dw-log-line {
+    .dz-log-line {
       grid-template-columns: auto minmax(0, 1fr);
       padding-block: 5px;
     }
-    .dw-log-text {
+    .dz-log-text {
       grid-column: 1 / -1;
     }
   }

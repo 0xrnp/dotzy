@@ -2,13 +2,13 @@ import { type ReactNode, useState } from 'react'
 import {
   Button,
   ColorField,
-  Dotwork,
+  Dotzy,
   type Motion,
   Progress,
   SegmentedControl,
   Status,
   themeNames,
-  useDotwork,
+  useDotzy,
   useSavedTheme,
   Wire,
 } from '../src'
@@ -27,19 +27,19 @@ const Sample = ({ children }: { children?: ReactNode }) => (
 
 /** All schemes on both sides. Pressing one keeps it, as the picker in the header does. */
 export function Gallery() {
-  const { motion } = useDotwork()
+  const { motion } = useDotzy()
   const { save } = useSavedTheme()
   return (
     <div className="www-themes">
       {themeNames.flatMap((theme) =>
         SIDES.map((mode) => (
-          <Dotwork key={`${theme} ${mode}`} theme={theme} mode={mode} motion={motion}>
+          <Dotzy key={`${theme} ${mode}`} theme={theme} mode={mode} motion={motion}>
             <Sample>
               <Button onClick={() => save({ theme, mode })}>
                 {theme.replace('-', ' ')}, {mode}
               </Button>
             </Sample>
-          </Dotwork>
+          </Dotzy>
         )),
       )}
     </div>
@@ -47,15 +47,15 @@ export function Gallery() {
 }
 
 export function OwnColour() {
-  const { motion } = useDotwork()
+  const { motion } = useDotzy()
   const [accent, setAccent] = useState('#e0708a')
   return (
-    <Dotwork className="www-try" mode="dark" motion={motion} colors={{ accent }}>
+    <Dotzy className="www-try" mode="dark" motion={motion} colors={{ accent }}>
       <ColorField label="accent" value={accent} onValueChange={setAccent} />
       <Progress label="upload" value={64} />
       <Wire signal="live" />
       <Button>continue</Button>
-    </Dotwork>
+    </Dotzy>
   )
 }
 
@@ -68,10 +68,10 @@ export function Movement() {
   const [motion, setMotion] = useState<Motion>('lively')
   const { theme, mode } = useSavedTheme()
   return (
-    <Dotwork className="www-try" theme={theme} mode={mode} motion={motion}>
+    <Dotzy className="www-try" theme={theme} mode={mode} motion={motion}>
       <SegmentedControl label="motion" options={MOTIONS} value={motion} onValueChange={setMotion} />
       <Status signal="live">works</Status>
       <Status signal="busy">loading</Status>
-    </Dotwork>
+    </Dotzy>
   )
 }

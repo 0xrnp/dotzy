@@ -111,7 +111,7 @@ describe('QueueView', () => {
   it('draws only some of a very long queue, and says how many more there are', () => {
     const queue = Array.from({ length: 20_000 }, (_, i) => i)
     const { container } = render(view([frame({ queue })], { limit: undefined }))
-    expect(container.querySelectorAll('.dw-queue-item')).toHaveLength(24)
+    expect(container.querySelectorAll('.dz-queue-item')).toHaveLength(24)
     expect(screen.getByText('19976 more')).toBeTruthy()
     expect(read().at(-1)).toMatch(/^queue, 20000 waiting: 0; 1; .*; 23; 19976 more$/)
   })
@@ -128,7 +128,7 @@ describe('QueueView', () => {
     )
     expect(read()).toEqual(['shop: 3', 'ann: free', 'bo: free', 'queue, 2 waiting: 1; 2'])
     expect(container.textContent).not.toContain('NaN')
-    expect(container.querySelector('.dw-queue-open')).toBeTruthy()
+    expect(container.querySelector('.dz-queue-open')).toBeTruthy()
   })
 
   it('warns about what a page gets wrong, and still draws the rest', () => {

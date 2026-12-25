@@ -1,5 +1,5 @@
 import { type ComponentPropsWithoutRef, type ReactNode, useId } from 'react'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Prose } from '../prose'
 import { Contents, type ContentsHeading } from './contents'
 import './article.css'
@@ -63,22 +63,22 @@ export function Article({
   formatDate,
   ...rest
 }: ArticleProps) {
-  const { locale = 'en-GB' } = useDotwork()
+  const { locale = 'en-GB' } = useDotzy()
   const write = formatDate ?? ((at: string) => dateIn(locale, at))
   const contentId = useId()
   const Title = `h${headingLevel}` as const
   return (
     <article
       {...rest}
-      className={className ? `dw-article ${className}` : 'dw-article'}
+      className={className ? `dz-article ${className}` : 'dz-article'}
       data-contents={contents || undefined}
     >
-      <div className="dw-article-grid">
-        <header className="dw-article-head">
-          <Title className="dw-article-title">{title}</Title>
-          {summary ? <p className="dw-article-summary">{summary}</p> : null}
+      <div className="dz-article-grid">
+        <header className="dz-article-head">
+          <Title className="dz-article-title">{title}</Title>
+          {summary ? <p className="dz-article-summary">{summary}</p> : null}
           {date || updated || readingTime !== undefined ? (
-            <p className="dw-article-meta">
+            <p className="dz-article-meta">
               {date ? (
                 <time dateTime={date} suppressHydrationWarning>
                   {write(date)}
@@ -96,7 +96,7 @@ export function Article({
             </p>
           ) : null}
           {tags.length > 0 ? (
-            <ul className="dw-article-tags" aria-label={tagsLabel}>
+            <ul className="dz-article-tags" aria-label={tagsLabel}>
               {tags.map((tag) => (
                 <li key={tag}>{tag}</li>
               ))}
@@ -104,11 +104,11 @@ export function Article({
           ) : null}
         </header>
         {contents ? (
-          <div className="dw-article-contents">
+          <div className="dz-article-contents">
             <Contents contentId={contentId} headings={headings} label={contentsLabel} />
           </div>
         ) : null}
-        <Prose id={contentId} className="dw-article-body">
+        <Prose id={contentId} className="dz-article-body">
           {children}
         </Prose>
       </div>

@@ -38,7 +38,7 @@ function PlantCard({ version }: { version: string | undefined }) {
       <span>{given ? 'It has enough' : 'Water it today'}</span>
       {version === 'a' ? null : (
         <>
-          <span style={{ color: 'var(--dw-quiet)' }}>
+          <span style={{ color: 'var(--dz-quiet)' }}>
             Last water 9 days ago, light from the east
           </span>
           <div>

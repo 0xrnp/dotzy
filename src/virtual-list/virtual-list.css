@@ -1,12 +1,12 @@
-@layer dotwork {
-  .dw-virtual {
+@layer dotzy {
+  .dz-virtual {
     position: relative;
     display: flex;
     flex-direction: column;
     width: 100%;
     min-width: 0;
   }
-  .dw-virtual-list {
+  .dz-virtual-list {
     position: relative;
     margin: 0;
     padding: 0;
@@ -14,39 +14,39 @@
     /* The list itself keeps rows in place, and two of us doing it would move them twice. */
     overflow-anchor: none;
   }
-  .dw-virtual-row {
+  .dz-virtual-row {
     width: 100%;
     padding: 8px 4px;
     overflow-wrap: anywhere;
   }
-  [data-placed] > .dw-virtual-row {
+  [data-placed] > .dz-virtual-row {
     position: absolute;
     left: 0;
   }
-  [data-dividers] > .dw-virtual-row:not([data-first]) {
-    border-top: 1px solid var(--dw-line);
+  [data-dividers] > .dz-virtual-row:not([data-first]) {
+    border-top: 1px solid var(--dz-line);
   }
   /* A strand of dots grows beside the row that was looked for. */
-  .dw-virtual-row::before {
+  .dz-virtual-row::before {
     position: absolute;
     inset-block: 4px;
     inset-inline-start: -2px;
     width: 4px;
-    background: var(--dw-accent);
-    mask: var(--dw-fill);
+    background: var(--dz-accent);
+    mask: var(--dz-fill);
     scale: 1 0;
     content: "";
   }
-  .dw-virtual-row[data-found]::before {
+  .dz-virtual-row[data-found]::before {
     scale: 1;
-    transition: scale var(--dw-move-pop);
+    transition: scale var(--dz-move-pop);
   }
-  .dw-virtual-row[data-found] {
-    background: var(--dw-raised);
+  .dz-virtual-row[data-found] {
+    background: var(--dz-raised);
   }
-  .dw-virtual-empty {
+  .dz-virtual-empty {
     margin: 0;
     padding: 16px 4px;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
   }
 }

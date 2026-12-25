@@ -1,7 +1,7 @@
 import { Drawer as Base } from '@base-ui/react/drawer'
 import { type ComponentProps, type ReactElement, type ReactNode, useRef } from 'react'
 import { Icon } from '../look/icon'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import './drawer.css'
 
 export interface DrawerProps
@@ -52,7 +52,7 @@ export function Drawer({
   children,
   ...rest
 }: DrawerProps) {
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const actions = useRef<Base.Root.Actions>(null)
   const close = () => actions.current?.close()
 
@@ -73,34 +73,34 @@ export function Drawer({
     >
       {trigger ? <Base.Trigger render={trigger} /> : null}
       <Base.Portal container={portal}>
-        <Base.Backdrop className="dw-drawer-backdrop" />
-        <Base.Viewport className="dw-drawer-viewport" data-side={side}>
+        <Base.Backdrop className="dz-drawer-backdrop" />
+        <Base.Viewport className="dz-drawer-viewport" data-side={side}>
           <Base.Popup
             {...rest}
-            className={className ? `dw-drawer ${className}` : 'dw-drawer'}
+            className={className ? `dz-drawer ${className}` : 'dz-drawer'}
             data-side={side}
           >
             {side === 'bottom' && dismissible ? (
-              <span className="dw-drawer-grip" aria-hidden="true" />
+              <span className="dz-drawer-grip" aria-hidden="true" />
             ) : null}
-            <Base.Title className="dw-drawer-title" data-closable={dismissible || undefined}>
+            <Base.Title className="dz-drawer-title" data-closable={dismissible || undefined}>
               {title}
             </Base.Title>
             {/* Content lets a mouse select text without starting a swipe. */}
-            <Base.Content className="dw-drawer-body" ref={reachScroll}>
+            <Base.Content className="dz-drawer-body" ref={reachScroll}>
               {description ? (
-                <Base.Description className="dw-drawer-description">{description}</Base.Description>
+                <Base.Description className="dz-drawer-description">{description}</Base.Description>
               ) : null}
               {children}
             </Base.Content>
             {footer ? (
-              <div className="dw-drawer-footer">
+              <div className="dz-drawer-footer">
                 {typeof footer === 'function' ? footer(close) : footer}
               </div>
             ) : null}
             {/* Last in the DOM, so focus starts on the content and not on this. */}
             {dismissible ? (
-              <Base.Close className="dw-drawer-close" aria-label={closeLabel}>
+              <Base.Close className="dz-drawer-close" aria-label={closeLabel}>
                 <Icon name="close" />
               </Base.Close>
             ) : null}

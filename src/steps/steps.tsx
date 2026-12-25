@@ -74,12 +74,12 @@ export function Steps({
   const shown = narrow ? 'vertical' : direction
 
   return (
-    <div ref={box} className={className ? `dw-steps ${className}` : 'dw-steps'}>
+    <div ref={box} className={className ? `dz-steps ${className}` : 'dz-steps'}>
       <ol
         {...rest}
         aria-label={label}
         data-direction={shown}
-        style={color ? ({ '--dw-steps-color': cssColor(color), ...style } as CSSProperties) : style}
+        style={color ? ({ '--dz-steps-color': cssColor(color), ...style } as CSSProperties) : style}
       >
         {items.map((step, i) => (
           <li
@@ -87,10 +87,10 @@ export function Steps({
             data-state={step.state}
             aria-current={step.state === 'running' ? 'step' : undefined}
           >
-            <span className="dw-steps-rail" aria-hidden="true">
-              <span className="dw-steps-node" />
+            <span className="dz-steps-rail" aria-hidden="true">
+              <span className="dz-steps-node" />
               {i < items.length - 1 ? (
-                <span className="dw-steps-link">
+                <span className="dz-steps-link">
                   <Wire
                     signal={SIGNALS[step.state]}
                     color={isWork(step.state) ? color : undefined}
@@ -99,11 +99,11 @@ export function Steps({
                 </span>
               ) : null}
             </span>
-            <span className="dw-steps-text">
-              <span className="dw-steps-label">{step.label}</span>
-              <span className="dw-hidden">: </span>
-              <span className="dw-steps-state">{stateLabels?.[step.state] ?? step.state}</span>
-              {step.note ? <span className="dw-steps-note">{step.note}</span> : null}
+            <span className="dz-steps-text">
+              <span className="dz-steps-label">{step.label}</span>
+              <span className="dz-hidden">: </span>
+              <span className="dz-steps-state">{stateLabels?.[step.state] ?? step.state}</span>
+              {step.note ? <span className="dz-steps-note">{step.note}</span> : null}
             </span>
           </li>
         ))}

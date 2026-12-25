@@ -44,7 +44,7 @@ function VirtualListDemo() {
         renderItem={({ id, from, text }) => (
           <>
             <strong>{from}</strong>{' '}
-            <span style={{ color: 'var(--dw-quiet)' }}>{id.toLocaleString('en-GB')}</span>
+            <span style={{ color: 'var(--dz-quiet)' }}>{id.toLocaleString('en-GB')}</span>
             <br />
             {text}
           </>

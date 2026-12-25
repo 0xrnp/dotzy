@@ -1,37 +1,37 @@
-@layer dotwork {
-  .dw-tags {
+@layer dotzy {
+  .dz-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0 24px;
     min-width: 0;
     padding-bottom: 2px;
   }
-  .dw-tag {
+  .dz-tag {
     min-height: 38px;
     margin: 0;
     padding: 0 0 6px;
     border: 0;
     background: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font: inherit;
     font-size: 0.9375em;
     font-variation-settings: inherit;
     overflow-wrap: anywhere;
     cursor: pointer;
-    transition: color var(--dw-move-snap);
+    transition: color var(--dz-move-snap);
     position: relative;
   }
-  .dw-tag:is(:hover, [data-pressed]) {
-    color: var(--dw-ink);
+  .dz-tag:is(:hover, [data-pressed]) {
+    color: var(--dz-ink);
   }
-  .dw-tag[data-pressed] {
-    font-weight: var(--dw-weight-strong);
+  .dz-tag[data-pressed] {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-tag:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-tag:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 4px;
   }
-  .dw-tag > .dw-tag-wire {
+  .dz-tag > .dz-tag-wire {
     position: absolute;
     bottom: 0;
     left: 0;

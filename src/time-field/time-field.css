@@ -1,99 +1,99 @@
-@layer dotwork {
-  .dw-time-group {
+@layer dotzy {
+  .dz-time-group {
     display: flex;
     align-items: center;
     gap: 4px;
   }
-  .dw-time-input {
+  .dz-time-input {
     flex: 1;
     min-width: 0;
     font-variant-numeric: tabular-nums;
   }
-  .dw-time-input::-webkit-datetime-edit-fields-wrapper {
+  .dz-time-input::-webkit-datetime-edit-fields-wrapper {
     padding: 0;
   }
   /* It opens the browser's own list, which looks like nothing else on the page. */
-  .dw-time-input::-webkit-calendar-picker-indicator {
+  .dz-time-input::-webkit-calendar-picker-indicator {
     display: none;
   }
   /* Firefox has no name for its button, so the end of the input is cut off with the button in it. */
   @supports (-moz-appearance: none) {
-    .dw-time-input {
+    .dz-time-input {
       margin-right: -40px;
       clip-path: inset(0 40px 0 0);
     }
   }
   /* Safari dims a locked time a second time. */
-  .dw-time-input:disabled {
-    -webkit-text-fill-color: var(--dw-quiet);
+  .dz-time-input:disabled {
+    -webkit-text-fill-color: var(--dz-quiet);
   }
-  .dw-time-open {
+  .dz-time-open {
     display: grid;
     flex: none;
     place-items: center end;
     width: 36px;
-    height: var(--dw-control);
+    height: var(--dz-control);
     padding: 0;
     border: 0;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: none;
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     cursor: pointer;
   }
-  .dw-time-open:is(:hover, [data-popup-open]) {
-    color: var(--dw-ink);
+  .dz-time-open:is(:hover, [data-popup-open]) {
+    color: var(--dz-ink);
   }
-  .dw-time-open:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-time-open:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
-  .dw-time-open:disabled {
-    color: var(--dw-faint);
+  .dz-time-open:disabled {
+    color: var(--dz-faint);
     cursor: not-allowed;
   }
 
-  .dw-time-positioner {
+  .dz-time-positioner {
     z-index: 30;
     max-width: var(--available-width);
     max-height: var(--available-height);
     overflow: auto;
   }
-  .dw-time-popup {
+  .dz-time-popup {
     display: grid;
     gap: 9px;
     padding: 10px 12px 10px 10px;
-    border: 1px solid var(--dw-edge);
-    border-radius: var(--dw-radius);
-    background: var(--dw-raised);
-    color: var(--dw-ink);
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    color: var(--dz-ink);
     outline: 0;
-    transition: opacity var(--dw-move-snap);
+    transition: opacity var(--dz-move-snap);
   }
-  .dw-time-popup:is([data-starting-style], [data-ending-style]) {
+  .dz-time-popup:is([data-starting-style], [data-ending-style]) {
     opacity: 0;
   }
   /* The first column holds AM and PM, and is empty where a day has 24 hours. */
-  .dw-time-cells {
+  .dz-time-cells {
     display: grid;
     grid-template-columns: repeat(6, 38px);
     padding-left: 34px;
   }
-  .dw-time-cells + .dw-time-cells {
+  .dz-time-cells + .dz-time-cells {
     padding-top: 9px;
-    border-top: 1px solid var(--dw-line);
+    border-top: 1px solid var(--dz-line);
   }
-  .dw-time-cell {
+  .dz-time-cell {
     position: relative;
     display: grid;
     place-items: center;
     height: 34px;
     border: 1px solid transparent;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     font-size: 0.95em;
     font-variant-numeric: tabular-nums;
     cursor: pointer;
   }
-  .dw-time-cell > input {
+  .dz-time-cell > input {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -102,34 +102,34 @@
     opacity: 0;
     cursor: inherit;
   }
-  .dw-time-cell:hover {
-    border-color: var(--dw-edge);
+  .dz-time-cell:hover {
+    border-color: var(--dz-edge);
   }
-  .dw-time-cell:has(:disabled) {
+  .dz-time-cell:has(:disabled) {
     border-color: transparent;
-    color: var(--dw-faint);
+    color: var(--dz-faint);
     cursor: default;
   }
-  .dw-time-cell:has(:disabled)::after {
+  .dz-time-cell:has(:disabled)::after {
     width: 3px;
     height: 3px;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
     background: currentColor;
     content: "";
   }
-  .dw-time-cell:has(:checked) {
-    background: var(--dw-accent);
-    color: var(--dw-ground);
-    font-weight: var(--dw-weight-strong);
+  .dz-time-cell:has(:checked) {
+    background: var(--dz-accent);
+    color: var(--dz-ground);
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-time-cell:has(:focus-visible) {
-    outline: 2px solid var(--dw-accent);
+  .dz-time-cell:has(:focus-visible) {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 1px;
   }
-  .dw-time-cell[data-head]::before {
+  .dz-time-cell[data-head]::before {
     position: absolute;
     right: calc(100% + 4px);
-    color: var(--dw-quiet);
+    color: var(--dz-quiet);
     font-size: 0.82em;
     font-weight: 400;
     line-height: 32px;
@@ -138,7 +138,7 @@
     content: attr(data-head) / "";
   }
   @media (forced-colors: active) {
-    .dw-time-cell:has(:checked) {
+    .dz-time-cell:has(:checked) {
       forced-color-adjust: none;
       background: Highlight;
       color: HighlightText;

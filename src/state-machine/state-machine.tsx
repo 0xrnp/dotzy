@@ -159,7 +159,7 @@ export function StateMachine({
           id,
           content: (
             <span
-              className="dw-picture-box dw-machine-state"
+              className="dz-picture-box dz-machine-state"
               data-mark={id === current ? 'active' : undefined}
             >
               <span>{label}</span>
@@ -181,7 +181,7 @@ export function StateMachine({
             label: shared.map((one) => (
               <span
                 key={`${one.event} ${one.label}`}
-                className="dw-machine-event"
+                className="dz-machine-event"
                 data-taken={one === taken || undefined}
               >
                 {one.label ?? one.event}
@@ -202,7 +202,7 @@ export function StateMachine({
       <TextList lines={lines} />
       {frames ? null : (
         <>
-          <fieldset className="dw-machine-buttons" aria-label={eventsLabel}>
+          <fieldset className="dz-machine-buttons" aria-label={eventsLabel}>
             {events.map((event) => (
               <Button
                 key={event}
@@ -215,7 +215,7 @@ export function StateMachine({
               </Button>
             ))}
           </fieldset>
-          <p role="status" className="dw-hidden">
+          <p role="status" className="dz-hidden">
             {`${currentLabel}: ${names.get(current) ?? current}`}
             {words?.[current] ? `, ${words[current]}` : ''}
           </p>

@@ -6,7 +6,7 @@ import {
   useRef,
 } from 'react'
 import type { Tone } from '../engine/wire'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { launch } from './launch'
 import './burst.css'
 
@@ -24,7 +24,7 @@ export function useBurst<E extends HTMLElement = HTMLElement>({
   color = 'done',
 }: BurstOptions = {}): readonly [ref: RefObject<E | null>, burst: () => void] {
   const ref = useRef<E>(null)
-  const { motion, portal } = useDotwork()
+  const { motion, portal } = useDotzy()
   const burst = useCallback(() => {
     const home = portal === undefined ? document.body : portal
     if (motion !== 'off' && ref.current && home) launch(ref.current, home, color)
@@ -46,7 +46,7 @@ export function Burst({ when, color, className, children, ...rest }: BurstProps)
     before.current = when
   }, [when, burst])
   return (
-    <span {...rest} ref={ref} className={className ? `dw-burst ${className}` : 'dw-burst'}>
+    <span {...rest} ref={ref} className={className ? `dz-burst ${className}` : 'dz-burst'}>
       {children}
     </span>
   )

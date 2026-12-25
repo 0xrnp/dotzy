@@ -1,49 +1,49 @@
-@layer dotwork {
-  .dw-dot-image {
+@layer dotzy {
+  .dz-dot-image {
     position: relative;
     display: block;
     width: 100%;
     /* A finger that moves over it looks at it, and one that moves down scrolls the page. */
     touch-action: pan-y;
   }
-  .dw-dot-image > img {
+  .dz-dot-image > img {
     display: block;
     width: 100%;
     height: auto;
   }
   /* Still there for assistive technology, for saving it, and for its size. */
-  .dw-dot-image:is([data-shown="waiting"], [data-shown="dots"]) > img {
+  .dz-dot-image:is([data-shown="waiting"], [data-shown="dots"]) > img {
     opacity: 0;
   }
   /* Over the picture only, which a style of its own can make smaller than the box around it. */
-  :is(.dw-dot-image-dots, .dw-dot-image-press) {
+  :is(.dz-dot-image-dots, .dz-dot-image-press) {
     position: absolute;
-    top: var(--dw-picture-top, 0);
-    left: var(--dw-picture-left, 0);
-    width: var(--dw-picture-width, 100%);
-    height: var(--dw-picture-height, 100%);
+    top: var(--dz-picture-top, 0);
+    left: var(--dz-picture-left, 0);
+    width: var(--dz-picture-width, 100%);
+    height: var(--dz-picture-height, 100%);
   }
-  .dw-dot-image-dots {
+  .dz-dot-image-dots {
     pointer-events: none;
   }
-  .dw-dot-image canvas {
+  .dz-dot-image canvas {
     position: absolute;
     inset: 0;
     display: none;
     margin: auto;
   }
-  .dw-dot-image[data-shown="dots"] canvas {
+  .dz-dot-image[data-shown="dots"] canvas {
     display: block;
   }
-  .dw-dot-image-press {
+  .dz-dot-image-press {
     margin: 0;
     padding: 0;
     border: 0;
     background: none;
     cursor: pointer;
   }
-  .dw-dot-image-press:focus-visible {
-    outline: 2px solid var(--dw-accent);
+  .dz-dot-image-press:focus-visible {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 4px;
   }
 }

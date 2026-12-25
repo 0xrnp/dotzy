@@ -1,66 +1,66 @@
-@layer dotwork {
-  .dw-slider {
+@layer dotzy {
+  .dz-slider {
     width: 100%;
   }
-  .dw-slider-head {
+  .dz-slider-head {
     display: flex;
     gap: 16px;
     justify-content: space-between;
     align-items: baseline;
   }
-  .dw-slider-value {
+  .dz-slider-value {
     font-variant-numeric: tabular-nums;
-    font-weight: var(--dw-weight-strong);
+    font-weight: var(--dz-weight-strong);
     text-align: right;
   }
   /* Half a thumb each side, so the thumb stays inside at both ends. */
-  .dw-slider-control {
+  .dz-slider-control {
     display: flex;
     align-items: center;
-    height: var(--dw-control);
+    height: var(--dz-control);
     margin-inline: 12px;
     cursor: pointer;
     touch-action: none;
     user-select: none;
   }
-  .dw-slider-track {
+  .dz-slider-track {
     width: 100%;
     height: 24px;
   }
-  .dw-slider-track > .dw-slider-wire {
+  .dz-slider-track > .dz-slider-wire {
     position: absolute;
     left: 0;
     width: 100%;
     height: 100%;
   }
-  .dw-slider-thumb {
+  .dz-slider-thumb {
     display: grid;
     place-items: center;
     width: 24px;
     height: 24px;
-    border-radius: var(--dw-radius);
+    border-radius: var(--dz-radius);
   }
-  .dw-slider-thumb::before {
+  .dz-slider-thumb::before {
     content: "";
     width: 12px;
     height: 18px;
-    border-radius: var(--dw-radius);
-    background: var(--dw-accent);
+    border-radius: var(--dz-radius);
+    background: var(--dz-accent);
   }
-  .dw-slider-thumb:has(:focus-visible) {
-    outline: 2px solid var(--dw-accent);
+  .dz-slider-thumb:has(:focus-visible) {
+    outline: 2px solid var(--dz-accent);
     outline-offset: 2px;
   }
-  .dw-slider[data-disabled] {
-    color: var(--dw-quiet);
+  .dz-slider[data-disabled] {
+    color: var(--dz-quiet);
   }
-  .dw-slider[data-disabled] .dw-slider-control {
+  .dz-slider[data-disabled] .dz-slider-control {
     cursor: not-allowed;
   }
-  .dw-slider[data-disabled] .dw-slider-wire {
+  .dz-slider[data-disabled] .dz-slider-wire {
     opacity: 0.45;
   }
-  .dw-slider[data-disabled] .dw-slider-thumb::before {
-    background: var(--dw-faint);
+  .dz-slider[data-disabled] .dz-slider-thumb::before {
+    background: var(--dz-faint);
   }
 }

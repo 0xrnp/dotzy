@@ -30,7 +30,7 @@ const SHOWN_FOR = 1600
 
 /** A link sign on the same grid as `Icon`. */
 const LinkSign = () => (
-  <svg className="dw-icon" viewBox="0 0 24 24" aria-hidden="true">
+  <svg className="dz-icon" viewBox="0 0 24 24" aria-hidden="true">
     <path d="m9 8.5 3-3a4.6 4.6 0 0 1 6.5 6.5l-3 3M15 15.5l-3 3A4.6 4.6 0 0 1 5.5 12l3-3m1 5.5 5-5" />
   </svg>
 )
@@ -41,7 +41,7 @@ function freeId(wanted: string, own: Element) {
     [...document.querySelectorAll(`[id="${id}"]`)].some(
       (other) =>
         other !== own &&
-        (!other.hasAttribute('data-dw-made-id') ||
+        (!other.hasAttribute('data-dz-made-id') ||
           other.compareDocumentPosition(own) & Node.DOCUMENT_POSITION_FOLLOWING),
     )
   let id = wanted
@@ -106,14 +106,14 @@ export function Heading({
         {...rest}
         ref={heading}
         id={id}
-        data-dw-made-id={given === undefined || undefined}
+        data-dz-made-id={given === undefined || undefined}
         // Without this the name of the sign would be a part of the heading's own.
         aria-labelledby={nameId}
-        className={className ? `dw-heading ${className}` : 'dw-heading'}
+        className={className ? `dz-heading ${className}` : 'dz-heading'}
       >
         <span id={nameId}>{children}</span>
         <a
-          className="dw-heading-link"
+          className="dz-heading-link"
           href={`#${id}`}
           aria-label={linkLabel(title)}
           data-copied={copied || undefined}
@@ -123,7 +123,7 @@ export function Heading({
         </a>
       </Tag>
       {/* Outside, because `Contents` lists all the text in a heading. */}
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {copied === undefined ? null : copied ? copiedLabel : copyFailedLabel}
       </span>
     </>

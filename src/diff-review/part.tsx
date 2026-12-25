@@ -131,13 +131,13 @@ const Lines = memo(function Lines({
   }, [part, language])
   return (
     <code
-      className="dw-syntax dw-review-lines"
-      style={{ '--dw-snippet-digits': String(part.to).length } as CSSProperties}
+      className="dz-syntax dz-review-lines"
+      style={{ '--dz-snippet-digits': String(part.to).length } as CSSProperties}
     >
       {blocks.map((lines) => (
         <span
           key={lines[0]?.key}
-          className="dw-review-block"
+          className="dz-review-block"
           style={{ containIntrinsicBlockSize: `auto ${lines.length * LINE}px` }}
         >
           {lines.map(({ key, change, number, pieces, cr, last, unsigned }) => {
@@ -145,7 +145,7 @@ const Lines = memo(function Lines({
             return (
               <Line
                 key={key}
-                className="dw-snippet-line"
+                className="dz-snippet-line"
                 // CSS draws both from here, so that they are never part of a selection.
                 data-number={number ?? ''}
                 data-sign={change ? SIGNS[change] : unsigned ? '?' : ' '}
@@ -225,7 +225,7 @@ export const PartView = memo(function PartView({
     // biome-ignore lint/a11y/useSemanticElements: a fieldset is for fields, and has none here
     <div
       role="group"
-      className="dw-review-part"
+      className="dz-review-part"
       data-part={at}
       data-decision={decision ?? undefined}
       tabIndex={tabIndex}
@@ -233,20 +233,20 @@ export const PartView = memo(function PartView({
         .filter(Boolean)
         .join(', ')}
     >
-      <div className="dw-review-bar">
-        <span className="dw-review-where">
+      <div className="dz-review-bar">
+        <span className="dz-review-where">
           <bdi>{about}</bdi>
           {near ? (
-            <span className="dw-review-near">
+            <span className="dz-review-near">
               {' '}
               <bdi dir="ltr">{near}</bdi>
             </span>
           ) : null}
         </span>
-        <span className="dw-review-acts" onPointerEnter={(event) => enter(at, event)}>
+        <span className="dz-review-acts" onPointerEnter={(event) => enter(at, event)}>
           {said ? (
             <Status
-              className="dw-review-said"
+              className="dz-review-said"
               signal={
                 failed ? 'failed' : saving ? 'busy' : decision === 'accepted' ? 'done' : 'open'
               }
@@ -255,7 +255,7 @@ export const PartView = memo(function PartView({
               {said}
             </Status>
           ) : null}
-          {isChanged ? <span className="dw-review-said">{words.changed}</span> : null}
+          {isChanged ? <span className="dz-review-said">{words.changed}</span> : null}
           {disabled || saving ? null : decision ? (
             <Button
               variant="quiet"

@@ -2,7 +2,7 @@ import { NavigationMenu as Base } from '@base-ui/react/navigation-menu'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { plainLink, type RenderLink } from '../link/link'
 import { Icon } from '../look/icon'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import './navigation-menu.css'
 
@@ -49,7 +49,7 @@ export function NavigationMenu({
   className,
   ...rest
 }: NavigationMenuProps) {
-  const { portal } = useDotwork()
+  const { portal } = useDotzy()
   const [kept, setKept] = useState(defaultValue)
   const open = value === undefined ? kept : value
 
@@ -70,25 +70,25 @@ export function NavigationMenu({
       {...rest}
       aria-label={label}
       orientation={orientation}
-      className={className ? `dw-nav ${className}` : 'dw-nav'}
+      className={className ? `dz-nav ${className}` : 'dz-nav'}
       value={open}
       onValueChange={(next: string | null, details) => {
         onValueChange?.(next, details)
         if (!details.isCanceled) setKept(next)
       }}
     >
-      <Base.List className="dw-nav-list">
+      <Base.List className="dz-nav-list">
         {items.map((entry) => {
           if (!entry.links) {
             return (
               <Base.Item key={entry.label}>
                 {link(
                   entry,
-                  'dw-nav-top',
+                  'dz-nav-top',
                   <>
                     {entry.label}
                     <Wire
-                      className="dw-nav-wire"
+                      className="dz-nav-wire"
                       signal={entry.href === current ? 'lit' : 'idle'}
                       options={WIRE}
                     />
@@ -100,28 +100,28 @@ export function NavigationMenu({
           const holds = entry.links.some((item) => item.href === current)
           return (
             <Base.Item key={entry.label} value={entry.label}>
-              <Base.Trigger className="dw-nav-top" aria-current={holds ? 'true' : undefined}>
+              <Base.Trigger className="dz-nav-top" aria-current={holds ? 'true' : undefined}>
                 {entry.label}
-                <Base.Icon className="dw-nav-icon">
+                <Base.Icon className="dz-nav-icon">
                   <Icon name="down" />
                 </Base.Icon>
                 <Wire
-                  className="dw-nav-wire"
+                  className="dz-nav-wire"
                   signal={holds || open === entry.label ? 'lit' : 'idle'}
                   options={WIRE}
                 />
               </Base.Trigger>
-              <Base.Content className="dw-nav-content">
+              <Base.Content className="dz-nav-content">
                 <ul>
                   {entry.links.map((item) => (
                     <li key={item.href}>
                       {link(
                         item,
-                        'dw-nav-card',
+                        'dz-nav-card',
                         <>
-                          <span className="dw-nav-card-title">{item.label}</span>
+                          <span className="dz-nav-card-title">{item.label}</span>
                           {item.description ? (
-                            <span className="dw-nav-card-text">{item.description}</span>
+                            <span className="dz-nav-card-text">{item.description}</span>
                           ) : null}
                         </>,
                       )}
@@ -135,13 +135,13 @@ export function NavigationMenu({
       </Base.List>
       <Base.Portal container={portal}>
         <Base.Positioner
-          className="dw-nav-positioner"
+          className="dz-nav-positioner"
           sideOffset={8}
           collisionPadding={8}
           collisionAvoidance={{ side: 'none' }}
         >
-          <Base.Popup className="dw-nav-popup">
-            <Base.Viewport className="dw-nav-viewport" />
+          <Base.Popup className="dz-nav-popup">
+            <Base.Viewport className="dz-nav-viewport" />
           </Base.Popup>
         </Base.Positioner>
       </Base.Portal>

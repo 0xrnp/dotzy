@@ -2,4 +2,4 @@
 export const RELEASED = false
 
 export const NOT_YET =
-  'Dotwork is not released yet, so the install commands do not work until launch day.'
+  'Dotzy is not released yet, so the install commands do not work until launch day.'

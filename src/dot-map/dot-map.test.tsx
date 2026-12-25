@@ -185,7 +185,7 @@ describe('the drawing', () => {
     vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(60)
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(24)
     const dots = fakeCanvases()
-    const canvas = () => document.querySelector<HTMLCanvasElement>('.dw-dot-map-land canvas')
+    const canvas = () => document.querySelector<HTMLCanvasElement>('.dz-dot-map-land canvas')
     return { canvas, read: () => dots(canvas(), 200).map(({ ink }) => ink) }
   }
   const map = project(WORLD)

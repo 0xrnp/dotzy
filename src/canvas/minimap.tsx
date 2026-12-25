@@ -81,7 +81,7 @@ export function CanvasMinimap({
       <button
         {...rest}
         type="button"
-        className={className ? `dw-canvas-minimap ${className}` : 'dw-canvas-minimap'}
+        className={className ? `dz-canvas-minimap ${className}` : 'dz-canvas-minimap'}
         aria-label={text.overview}
         aria-describedby={id}
         onPointerDown={(event) => {
@@ -112,7 +112,7 @@ export function CanvasMinimap({
           <rect ref={frame} />
         </svg>
       </button>
-      <span id={id} className="dw-hidden">
+      <span id={id} className="dz-hidden">
         {text.overviewHelp}
       </span>
     </>

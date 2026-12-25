@@ -27,14 +27,14 @@ export function DayList<E extends CalendarEvent>({
       own: spans.filter((one) => isOn(one, day, shown[0] ?? day)),
     }))
     .filter(({ own }) => own.length > 0)
-  if (filled.length === 0) return <p className="dw-cal-nothing">{words.nothing}</p>
+  if (filled.length === 0) return <p className="dz-cal-nothing">{words.nothing}</p>
   return (
-    <ul className="dw-cal-list">
+    <ul className="dz-cal-list">
       {filled.map(({ day, own }) => (
         <li key={day}>
-          <div className="dw-cal-date" data-today={day === today || undefined}>
+          <div className="dz-cal-date" data-today={day === today || undefined}>
             {write.full(dayAt(day))}
-            {day === today ? <span className="dw-cal-today">{words.today}</span> : null}
+            {day === today ? <span className="dz-cal-today">{words.today}</span> : null}
           </div>
           <ul>
             {own.map((span) => (

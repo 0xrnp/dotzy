@@ -149,7 +149,7 @@ describe('PlanList', () => {
     render(<Page />)
     screen.getByRole('button', { name: 'Change: Test' }).focus()
     act(() => update(plan.map((step) => (step.id === 'c' ? { ...step, state: 'running' } : step))))
-    expect(document.activeElement?.className).toBe('dw-planlist')
+    expect(document.activeElement?.className).toBe('dz-planlist')
   })
 
   it('counts the same id once', () => {

@@ -1,6 +1,6 @@
-@layer dotwork {
-  .dw-progress,
-  .dw-meter {
+@layer dotzy {
+  .dz-progress,
+  .dz-meter {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 4px 12px;
@@ -9,50 +9,50 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .dw-progress-label {
-    font-weight: var(--dw-weight-strong);
+  .dz-progress-label {
+    font-weight: var(--dz-weight-strong);
   }
-  .dw-progress-value {
-    color: var(--dw-quiet);
+  .dz-progress-value {
+    color: var(--dz-quiet);
     font-variant-numeric: tabular-nums;
     text-align: end;
   }
-  .dw-progress[data-signal="failed"] .dw-progress-value,
-  .dw-progress[data-signal="down"] .dw-progress-value,
-  .dw-meter[data-level="fail"] .dw-progress-value {
-    color: var(--dw-hot);
+  .dz-progress[data-signal="failed"] .dz-progress-value,
+  .dz-progress[data-signal="down"] .dz-progress-value,
+  .dz-meter[data-level="fail"] .dz-progress-value {
+    color: var(--dz-hot);
   }
-  .dw-progress[data-signal="strained"] .dw-progress-value,
-  .dw-meter[data-level="warn"] .dw-progress-value {
-    color: var(--dw-strain);
+  .dz-progress[data-signal="strained"] .dz-progress-value,
+  .dz-meter[data-level="warn"] .dz-progress-value {
+    color: var(--dz-strain);
   }
-  .dw-progress-track {
+  .dz-progress-track {
     grid-column: 1 / -1;
     height: 20px;
   }
-  .dw-progress-track > .dw-wire {
+  .dz-progress-track > .dz-wire {
     height: 100%;
   }
-  .dw-meter-track {
+  .dz-meter-track {
     grid-column: 1 / -1;
     height: 12px;
     overflow: hidden;
-    border-radius: var(--dw-radius);
-    box-shadow: inset 0 0 0 1px var(--dw-line);
+    border-radius: var(--dz-radius);
+    box-shadow: inset 0 0 0 1px var(--dz-line);
   }
-  .dw-meter-fill {
+  .dz-meter-fill {
     display: block;
-    color: var(--dw-ink);
-    transition: width var(--dw-move-settle);
+    color: var(--dz-ink);
+    transition: width var(--dz-move-settle);
   }
-  .dw-meter[data-level="warn"] .dw-meter-fill {
-    color: var(--dw-strain);
+  .dz-meter[data-level="warn"] .dz-meter-fill {
+    color: var(--dz-strain);
   }
-  .dw-meter[data-level="fail"] .dw-meter-fill {
-    color: var(--dw-hot);
+  .dz-meter[data-level="fail"] .dz-meter-fill {
+    color: var(--dz-hot);
   }
   @media (forced-colors: active) {
-    .dw-meter-fill {
+    .dz-meter-fill {
       background: CanvasText;
     }
   }

@@ -1,6 +1,6 @@
-@layer dotwork {
+@layer dotzy {
   /* A line of their own under the button that starts the game. */
-  .dw-snake-settings {
+  .dz-snake-settings {
     display: flex;
     flex-wrap: wrap;
     flex-basis: 100%;
@@ -8,7 +8,7 @@
     align-items: center;
     min-width: 0;
   }
-  .dw-snake-settings .dw-snake-speed {
+  .dz-snake-settings .dz-snake-speed {
     flex: 1 1 230px;
     width: auto;
     max-width: 240px;

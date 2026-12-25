@@ -7,7 +7,7 @@ import {
   useRef,
 } from 'react'
 import { cssColor } from '../engine/palette'
-import { useDotwork } from '../look/provider'
+import { useDotzy } from '../look/provider'
 import { Scroller } from './picture'
 import { type Place, Stage, type StageLink } from './stage'
 import './diagram.css'
@@ -49,7 +49,7 @@ export function Diagram({
   const sheet = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const stage = useRef<Stage | null>(null)
-  const { motion, revision } = useDotwork()
+  const { motion, revision } = useDotzy()
   const first = useRef(motion)
 
   useLayoutEffect(() => {
@@ -97,37 +97,37 @@ export function Diagram({
     <Scroller label={label} box={view}>
       <div
         ref={sheet}
-        className="dw-diagram"
+        className="dz-diagram"
         aria-hidden={spoken ? undefined : true}
         data-over={spoken || undefined}
       >
-        <span className="dw-diagram-wires" aria-hidden="true">
+        <span className="dz-diagram-wires" aria-hidden="true">
           <canvas ref={canvas} />
         </span>
-        {empty && nodes.length === 0 ? <span className="dw-diagram-empty">{empty}</span> : null}
+        {empty && nodes.length === 0 ? <span className="dz-diagram-empty">{empty}</span> : null}
         {links.map(({ key, look, arrow, label }) => (
           <Fragment key={key}>
             {arrow ? (
               <span
                 aria-hidden="true"
-                className="dw-diagram-head"
+                className="dz-diagram-head"
                 data-head={key}
                 data-signal={look.after ?? look.signal}
                 data-past={look.past || undefined}
                 style={
-                  look.color ? ({ '--dw-head': cssColor(look.color) } as CSSProperties) : undefined
+                  look.color ? ({ '--dz-head': cssColor(look.color) } as CSSProperties) : undefined
                 }
               />
             ) : null}
             {label === undefined ? null : (
-              <span className="dw-diagram-label" data-label={key}>
+              <span className="dz-diagram-label" data-label={key}>
                 {label}
               </span>
             )}
           </Fragment>
         ))}
         {nodes.map(({ id, content }) => (
-          <div key={id} className="dw-diagram-node" data-node={id}>
+          <div key={id} className="dz-diagram-node" data-node={id}>
             {content}
           </div>
         ))}

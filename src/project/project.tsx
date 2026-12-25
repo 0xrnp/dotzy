@@ -76,16 +76,16 @@ export function ProjectList({
     const link = (to: string, label: string) =>
       renderLink({
         href: to,
-        className: 'dw-project-link',
+        className: 'dz-project-link',
         children: (
           <>
             {label}
-            <span className="dw-hidden"> {title}</span>
+            <span className="dz-hidden"> {title}</span>
           </>
         ),
       })
     return href || repo ? (
-      <p className="dw-project-links">
+      <p className="dz-project-links">
         {href ? link(href, visitLabel) : null}
         {repo ? link(repo, repoLabel) : null}
       </p>
@@ -93,7 +93,7 @@ export function ProjectList({
   }
   const facts = ({ facts = [] }: Project) =>
     facts.length > 0 ? (
-      <dl className="dw-project-facts">
+      <dl className="dz-project-facts">
         {facts.map(({ label, value }) => (
           <div key={label}>
             <dt>{label}</dt>
@@ -105,26 +105,26 @@ export function ProjectList({
   const picture = ({ image }: Project) => {
     if (!image) return null
     const { alt, ...more } = image
-    return <img className="dw-project-image" loading="lazy" alt={alt} {...more} />
+    return <img className="dz-project-image" loading="lazy" alt={alt} {...more} />
   }
   const when = ({ year, status }: Project) =>
     year || status ? (
-      <span className="dw-project-when">
+      <span className="dz-project-when">
         {status ? <span>{status}</span> : null}
-        {year ? <span className="dw-project-year">{year}</span> : null}
+        {year ? <span className="dz-project-year">{year}</span> : null}
       </span>
     ) : null
 
   const row = (project: Project) => (
     <>
-      <Heading className="dw-project-title">{project.title}</Heading>
-      <span className="dw-project-summary">{project.summary}</span>
+      <Heading className="dz-project-title">{project.title}</Heading>
+      <span className="dz-project-summary">{project.summary}</span>
       {when(project)}
     </>
   )
 
   return (
-    <div {...rest} className={className ? `dw-projects ${className}` : 'dw-projects'}>
+    <div {...rest} className={className ? `dz-projects ${className}` : 'dz-projects'}>
       {scripted && tags.length > 1 ? (
         <TagFilter
           tags={tags}
@@ -137,45 +137,45 @@ export function ProjectList({
           allLabel={allLabel}
         />
       ) : null}
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {chosen ? countText(shown.length) : null}
       </span>
-      {projects.length === 0 ? <p className="dw-project-empty">{emptyText}</p> : null}
+      {projects.length === 0 ? <p className="dz-project-empty">{emptyText}</p> : null}
 
       {first ? (
-        <section className="dw-project-first">
-          <div className="dw-project-about">
+        <section className="dz-project-first">
+          <div className="dz-project-about">
             <div>
-              <Heading className="dw-project-title">{first.title}</Heading>
+              <Heading className="dz-project-title">{first.title}</Heading>
               {when(first)}
             </div>
             <div>
-              <p className="dw-project-summary">{first.summary}</p>
-              {first.details ? <div className="dw-project-details">{first.details}</div> : null}
+              <p className="dz-project-summary">{first.summary}</p>
+              {first.details ? <div className="dz-project-details">{first.details}</div> : null}
               {facts(first)}
               {links(first)}
             </div>
           </div>
           {live || first.image ? (
-            <div className="dw-project-live">{live ?? picture(first)}</div>
+            <div className="dz-project-live">{live ?? picture(first)}</div>
           ) : null}
         </section>
       ) : null}
 
       {others.length > 0 ? (
-        <ul className="dw-project-rows">
+        <ul className="dz-project-rows">
           {others.map((project) => (
             <li key={project.title}>
               {hasMore(project) ? (
-                <details className="dw-project-row">
+                <details className="dz-project-row">
                   <summary>
                     {row(project)}
-                    <span className="dw-project-mark" aria-hidden="true" />
+                    <span className="dz-project-mark" aria-hidden="true" />
                   </summary>
-                  <div className="dw-project-more">
+                  <div className="dz-project-more">
                     <div>
                       {project.details ? (
-                        <div className="dw-project-details">{project.details}</div>
+                        <div className="dz-project-details">{project.details}</div>
                       ) : null}
                       {facts(project)}
                       {links(project)}
@@ -184,7 +184,7 @@ export function ProjectList({
                   </div>
                 </details>
               ) : (
-                <div className="dw-project-row">{row(project)}</div>
+                <div className="dz-project-row">{row(project)}</div>
               )}
             </li>
           ))}

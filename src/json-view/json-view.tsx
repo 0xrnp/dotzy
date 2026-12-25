@@ -112,20 +112,20 @@ function Value({ node, open, words }: Pick<RowProps, 'node' | 'open' | 'words'>)
   if (kind === 'object' || kind === 'array') {
     const [start, end] = kind === 'array' ? '[]' : '{}'
     return (
-      <span className="dw-json-quiet">
+      <span className="dz-json-quiet">
         {open || size === 0 ? null : `${start} ${previewOf(node)} ${end} `}
         <span data-unmarked>{words.size(size, kind)}</span>
       </span>
     )
   }
-  if (kind === 'circle') return <span className="dw-json-quiet">{words.circle}</span>
+  if (kind === 'circle') return <span className="dz-json-quiet">{words.circle}</span>
   const text = textOf(node)
   const cut = isLong(node) && !open
   return (
     <>
       <span data-kind={COLOURS[kind]}>{cut ? `${text.slice(0, LONG)}…` : text}</span>
       {cut ? (
-        <span className="dw-json-quiet" data-unmarked>
+        <span className="dz-json-quiet" data-unmarked>
           {' '}
           {words.more(String(value).length - LONG)}
         </span>
@@ -142,7 +142,7 @@ const Row = memo(
     return (
       <div
         role="treeitem"
-        className="dw-json-row"
+        className="dz-json-row"
         data-key={id}
         data-found={found || undefined}
         tabIndex={tabStop ? 0 : -1}
@@ -151,23 +151,23 @@ const Row = memo(
         aria-setsize={siblings}
         aria-expanded={open}
         aria-selected={active}
-        style={{ top, '--dw-json-level': level - 1 } as CSSProperties}
+        style={{ top, '--dz-json-level': level - 1 } as CSSProperties}
       >
-        <span className="dw-json-rails" aria-hidden="true" />
-        <span className="dw-json-toggle" data-open={open} aria-hidden="true">
+        <span className="dz-json-rails" aria-hidden="true" />
+        <span className="dz-json-toggle" data-open={open} aria-hidden="true">
           {open === undefined ? null : <Icon name="right" />}
         </span>
-        <span className="dw-json-text">
+        <span className="dz-json-text">
           {name === null ? null : (
             <>
-              <span className="dw-json-name" data-index={typeof name === 'number' || undefined}>
+              <span className="dz-json-name" data-index={typeof name === 'number' || undefined}>
                 {name}
               </span>
-              <span className="dw-json-quiet">: </span>
+              <span className="dz-json-quiet">: </span>
             </>
           )}
           {kind === 'range' ? (
-            <span className="dw-json-quiet" data-unmarked>{`${first} … ${last}`}</span>
+            <span className="dz-json-quiet" data-unmarked>{`${first} … ${last}`}</span>
           ) : (
             <Value node={node} open={open} words={words} />
           )}
@@ -343,8 +343,8 @@ export function JsonView({
   )
 
   return (
-    <div {...rest} className={className ? `dw-json ${className}` : 'dw-json'}>
-      <div className="dw-json-tools">
+    <div {...rest} className={className ? `dz-json ${className}` : 'dz-json'}>
+      <div className="dz-json-tools">
         {searchable ? (
           <FindBar
             query={query}
@@ -368,7 +368,7 @@ export function JsonView({
       </div>
       <ScrollArea
         label={label}
-        className="dw-json-area"
+        className="dz-json-area"
         style={{ maxHeight: height }}
         onKeyDown={virtual.onKeyDown}
       >
@@ -380,7 +380,7 @@ export function JsonView({
           aria-label={label}
           // JSON is written from left to right in every language.
           dir="ltr"
-          className="dw-json-tree dw-syntax"
+          className="dz-json-tree dz-syntax"
           data-placed={live || undefined}
           style={live ? { height: rows.total } : undefined}
           onClick={press}
@@ -408,15 +408,15 @@ export function JsonView({
         </div>
       </ScrollArea>
       {active ? (
-        <div className="dw-json-foot">
-          <code className="dw-json-path" dir="ltr">
+        <div className="dz-json-foot">
+          <code className="dz-json-path" dir="ltr">
             {formatPath(pathOf(active))}
           </code>
           {button(words.copyPath, () => formatPath(pathOf(active)))}
           {button(words.copyValue, () => writeValue(active))}
         </div>
       ) : null}
-      <span role="status" className="dw-hidden">
+      <span role="status" className="dz-hidden">
         {copied ? words.copied : null}
       </span>
     </div>
