@@ -1,5 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { hydrateRoot } from 'react-dom/client'
+import { renderToString } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AgentRun, type AgentStep } from '.'
 import { arrange, type RunRow } from './rows'
@@ -188,6 +190,29 @@ describe('AgentRun', () => {
       expect(time()).toBe(', 3 s')
       act(() => vi.advanceTimersByTime(60_000))
       expect(time()).toBe(', 1 min 3 s')
+    })
+
+    it('starts in the browser from what the server wrote, however long that took', () => {
+      vi.useFakeTimers({ now: 1_000_000 })
+      const page = (
+        <AgentRun
+          label="Fix it"
+          steps={[step('a', { state: 'running', startedAt: 1_000_000 - 2_400 })]}
+        />
+      )
+      const box = document.body.appendChild(document.createElement('div'))
+      box.innerHTML = renderToString(page)
+      vi.setSystemTime(1_005_000)
+      const problems: unknown[] = []
+      let leave = () => {}
+      act(() => {
+        const root = hydrateRoot(box, page, { onRecoverableError: (error) => problems.push(error) })
+        leave = () => root.unmount()
+      })
+      expect(problems).toEqual([])
+      expect(box.querySelector('.dw-run-time')?.textContent).toBe(', 7 s')
+      act(leave)
+      box.remove()
     })
 
     it('reads well at every length', () => {

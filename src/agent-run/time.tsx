@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 
 const SECOND = 1000
 
@@ -21,9 +21,10 @@ interface ElapsedProps {
 
 /** Counts whole seconds by itself, so that nothing around it has to render again. */
 export function Elapsed({ since, format }: ElapsedProps) {
-  const [now, setNow] = useState(Date.now)
+  // A server writes no time that has passed, because the browser would come to another one.
+  const [now, setNow] = useState(since)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     let timer: ReturnType<typeof setTimeout>
     const tick = () => {
       const at = Date.now()
