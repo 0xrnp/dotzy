@@ -24,7 +24,7 @@
     border-radius: var(--dw-radius);
     font-size: 0.8125em;
     line-height: 1.6;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .dw-badge[data-tone="strong"] {
     border-color: var(--dw-ink);
