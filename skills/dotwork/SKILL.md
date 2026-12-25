@@ -34,7 +34,7 @@ import 'dotwork/styles.css'
 
 export function App({ children }: { children?: ReactNode }) {
   return (
-    <Dotwork theme="ink" mode="system">
+    <Dotwork theme="ink" mode="system" style={{ minHeight: '100dvh' }}>
       {children}
       <Button>save</Button>
     </Dotwork>
@@ -42,7 +42,7 @@ export function App({ children }: { children?: ReactNode }) {
 }
 ```
 
-Also `body { margin: 0 }`, and load the font Recursive or set `--dw-font`.
+Also `body { margin: 0 }` (the provider changes nothing outside itself), and load the font Recursive or set `--dw-font`.
 Next.js, saved themes and theming: [references/setup.md](references/setup.md).
 
 ## Which component

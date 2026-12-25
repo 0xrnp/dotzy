@@ -31,8 +31,8 @@ import 'dotwork/styles.css'
 
 function App() {
   return (
-    <Dotwork theme="ink" mode="system">
-      <main style={{ maxWidth: 480, margin: '48px auto', padding: 16 }}>
+    <Dotwork theme="ink" mode="system" style={{ minHeight: '100dvh' }}>
+      <main style={{ maxWidth: 480, margin: '0 auto', padding: '48px 16px' }}>
         <Card title="New note" description="It stays on this page.">
           <Field label="title" name="title" />
           <Button run={() => new Promise((done) => setTimeout(done, 800))}>save note</Button>
@@ -49,8 +49,10 @@ createRoot(document.getElementById('root') as HTMLElement).render(
 )
 ```
 
-Browsers put a margin around the page, and Dotwork changes nothing outside its
-own components. Add `body { margin: 0 }` to your CSS.
+Dotwork changes nothing outside its own components, so two things are yours. Add
+`body { margin: 0 }` to your CSS, because browsers put a margin around the page.
+And give the provider `minHeight: '100dvh'`, or a short page in a dark theme ends
+in white.
 
 ## Next.js
 
@@ -67,7 +69,7 @@ import type { ReactNode } from 'react'
 export function Site({ children }: { children: ReactNode }) {
   const saved = useSavedTheme({ defaults: { theme: 'petrol' } })
   return (
-    <Dotwork {...saved.provider}>
+    <Dotwork {...saved.provider} style={{ minHeight: '100dvh' }}>
       <script>{savedThemeScript()}</script>
       {children}
     </Dotwork>

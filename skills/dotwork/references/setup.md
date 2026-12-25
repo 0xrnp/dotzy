@@ -13,7 +13,7 @@ import type { ReactNode } from 'react'
 export function Site({ children }: { children: ReactNode }) {
   const saved = useSavedTheme({ defaults: { theme: 'petrol' } })
   return (
-    <Dotwork {...saved.provider} locale="en-IN">
+    <Dotwork {...saved.provider} locale="en-IN" style={{ minHeight: '100dvh' }}>
       <script>{savedThemeScript()}</script>
       <ThemePicker {...saved.picker} />
       {children}
