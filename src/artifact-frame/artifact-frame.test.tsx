@@ -1,0 +1,149 @@
+import { act, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
+import { describe, expect, it, vi } from 'vitest'
+import { ArtifactFrame, type ArtifactVersion } from '.'
+
+const versions: ArtifactVersion[] = [
+  { id: 'a', note: 'First', code: 'one()' },
+  { id: 'b', code: 'two()' },
+]
+const button = (name: string | RegExp) => screen.getByRole('button', { name })
+const show = (version: ArtifactVersion | undefined) => <p>made: {version?.id}</p>
+
+function Counter() {
+  const [count, setCount] = useState(0)
+  return (
+    <button type="button" onClick={() => setCount(count + 1)}>
+      count {count}
+    </button>
+  )
+}
+function Broken({ id }: { id: string | undefined }) {
+  if (id === 'b') throw new Error('no')
+  return <p>made: {id}</p>
+}
+
+describe('ArtifactFrame', () => {
+  it('shows the newest version, and goes through the others', async () => {
+    const onVersionChange = vi.fn()
+    render(
+      <ArtifactFrame title="Card" versions={versions} onVersionChange={onVersionChange}>
+        {show}
+      </ArtifactFrame>,
+    )
+    expect(screen.getByRole('region', { name: 'Card' })).toBeTruthy()
+    expect(screen.getByText('made: b')).toBeTruthy()
+    await userEvent.click(button('Newer version'))
+    expect(onVersionChange).not.toHaveBeenCalled()
+    await userEvent.click(button('Older version'))
+    expect(screen.getByText('made: a')).toBeTruthy()
+    expect(onVersionChange).toHaveBeenCalledWith('a')
+    expect(document.activeElement).toBe(button('Older version'))
+    expect(screen.getAllByRole('status').some((one) => one.textContent === 'Version 1 of 2')).toBe(
+      true,
+    )
+    await userEvent.click(button('Version 1 of 2'))
+    const items = await screen.findAllByRole('menuitem')
+    expect(items.map((item) => item.textContent)).toEqual(['Version 2', '1. First'])
+  })
+
+  it('goes on to a new version, but not under someone who looks at an old one', async () => {
+    const { rerender } = render(
+      <ArtifactFrame title="Card" versions={versions.slice(0, 1)}>
+        {show}
+      </ArtifactFrame>,
+    )
+    rerender(
+      <ArtifactFrame title="Card" versions={versions}>
+        {show}
+      </ArtifactFrame>,
+    )
+    expect(screen.getByText('made: b')).toBeTruthy()
+    await userEvent.click(button('Older version'))
+    rerender(
+      <ArtifactFrame title="Card" versions={[...versions, { id: 'c' }]}>
+        {show}
+      </ArtifactFrame>,
+    )
+    expect(screen.getByText('made: a')).toBeTruthy()
+    await userEvent.click(button('See version 3'))
+    expect(screen.getByText('made: c')).toBeTruthy()
+    expect(document.activeElement).toBe(button('Version 3 of 3'))
+  })
+
+  it('shows the code of the version, and copies it', async () => {
+    const user = userEvent.setup()
+    render(
+      <ArtifactFrame title="Card" versions={versions} language="ts">
+        {show}
+      </ArtifactFrame>,
+    )
+    expect(screen.queryByText('two')).toBeNull()
+    await user.click(screen.getByRole('tab', { name: 'Code' }))
+    expect(screen.getByRole('tabpanel').textContent).toContain('two()')
+    await user.click(button('Older version'))
+    expect(screen.getByRole('tabpanel').textContent).toContain('one()')
+    await user.click(screen.getAllByRole('button', { name: 'Copy' })[0] ?? document.body)
+    expect(await navigator.clipboard.readText()).toBe('one()')
+  })
+
+  it('keeps what someone did in the preview while they look at the code', async () => {
+    render(
+      <ArtifactFrame title="Card" code="x">
+        <Counter />
+      </ArtifactFrame>,
+    )
+    await userEvent.click(button('count 0'))
+    await userEvent.click(screen.getByRole('tab', { name: 'Code' }))
+    await userEvent.click(screen.getByRole('tab', { name: 'Preview' }))
+    expect(button('count 1')).toBeTruthy()
+  })
+
+  it('stays when the preview breaks, and tries the next version again', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const onPreviewError = vi.fn()
+    render(
+      <ArtifactFrame title="Card" versions={versions} onPreviewError={onPreviewError}>
+        {(version) => <Broken id={version?.id} />}
+      </ArtifactFrame>,
+    )
+    expect(screen.getByText(/does not run/)).toBeTruthy()
+    expect(onPreviewError).toHaveBeenCalledTimes(1)
+    await userEvent.click(button('Older version'))
+    expect(screen.getByText('made: a')).toBeTruthy()
+    log.mockRestore()
+  })
+
+  it('says how the writing ended, but not what was ready before', () => {
+    const frame = (state: 'streaming' | 'done' | 'failed') => (
+      <ArtifactFrame title="Card" state={state} error="Lost" onRetry={() => {}}>
+        text
+      </ArtifactFrame>
+    )
+    const { rerender } = render(frame('streaming'))
+    const news = () => screen.getAllByRole('status').map((one) => one.textContent)
+    expect(news()).toEqual(['', ''])
+    act(() => rerender(frame('failed')))
+    expect(news()).toEqual(['Not finished', ''])
+    expect(screen.getByText('Lost')).toBeTruthy()
+    expect(button('Try again')).toBeTruthy()
+  })
+
+  it('has no views and no copy button for something without code, and opens only what is safe', () => {
+    const { rerender } = render(
+      <ArtifactFrame title="Letter" href="data:text/html,made">
+        Dear all
+      </ArtifactFrame>,
+    )
+    expect(screen.queryByRole('tab')).toBeNull()
+    expect(screen.queryByRole('button')).toBeNull()
+    expect(screen.queryByRole('link')).toBeNull()
+    rerender(
+      <ArtifactFrame title="Letter" href="/letter" versions={[]}>
+        Dear all
+      </ArtifactFrame>,
+    )
+    expect(screen.getByRole('link', { name: 'Open' }).getAttribute('href')).toBe('/letter')
+  })
+})
