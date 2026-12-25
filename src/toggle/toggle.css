@@ -48,9 +48,15 @@
     padding: 0;
     border: 0;
   }
+  .dz-segmented-scroll {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
   .dz-segmented-track {
     position: relative;
     display: grid;
+    /* All as wide as the longest word needs. With no room for that it scrolls. */
+    min-width: max-content;
     padding-bottom: 8px;
   }
   .dz-segmented-item {
@@ -58,7 +64,9 @@
     min-width: 0;
   }
   .dz-segmented-option {
-    min-width: 0;
+    /* Asks for its longest word, and takes what there is. */
+    width: min-content;
+    min-width: 100%;
     min-height: var(--dz-control);
     padding: 4px 6px;
     border: 0;
@@ -67,7 +75,7 @@
     color: var(--dz-quiet);
     font: inherit;
     font-variation-settings: inherit;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     cursor: pointer;
   }
   .dz-segmented-option:hover,

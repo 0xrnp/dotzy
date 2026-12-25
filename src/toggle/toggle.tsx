@@ -3,7 +3,7 @@ import { Fieldset } from '@base-ui/react/fieldset'
 import { Radio } from '@base-ui/react/radio'
 import { RadioGroup } from '@base-ui/react/radio-group'
 import { Toggle as Base } from '@base-ui/react/toggle'
-import type { ComponentProps, ReactNode } from 'react'
+import { type ComponentProps, type ReactNode, useEffect, useRef } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
 import { Wire } from '../wire'
 import './toggle.css'
@@ -92,6 +92,17 @@ export function SegmentedControl<V extends string = string>({
   const message = disabled ? undefined : error || undefined
   const index = options.findIndex((option) => option.value === chosen)
   const share = 100 / Math.max(1, options.length)
+  const track = useRef<HTMLDivElement>(null)
+
+  // With more options than room, the chosen one is in sight.
+  useEffect(() => {
+    const box = track.current?.parentElement
+    const option = track.current?.children[index]
+    if (!box || !option) return
+    const [seen, own] = [box.getBoundingClientRect(), option.getBoundingClientRect()]
+    if (own.left < seen.left) box.scrollLeft += own.left - seen.left
+    else if (own.right > seen.right) box.scrollLeft += own.right - seen.right
+  }, [index])
   return (
     <Field.Root
       ref={ref}
@@ -116,32 +127,35 @@ export function SegmentedControl<V extends string = string>({
         <Head>
           <Fieldset.Legend className="dz-field-label">{label}</Fieldset.Legend>
         </Head>
-        <div
-          className="dz-segmented-track"
-          style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
-        >
-          {options.map((option) => (
-            <Field.Item key={option.value} className="dz-segmented-item">
-              <Radio.Root
-                value={option.value}
-                disabled={option.disabled ?? false}
-                className="dz-segmented-option"
-                aria-labelledby={undefined}
-                nativeButton
-                render={<button type="button" />}
+        <div className="dz-segmented-scroll">
+          <div
+            ref={track}
+            className="dz-segmented-track"
+            style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
+          >
+            {options.map((option) => (
+              <Field.Item key={option.value} className="dz-segmented-item">
+                <Radio.Root
+                  value={option.value}
+                  disabled={option.disabled ?? false}
+                  className="dz-segmented-option"
+                  aria-labelledby={undefined}
+                  nativeButton
+                  render={<button type="button" />}
+                >
+                  {option.label}
+                </Radio.Root>
+              </Field.Item>
+            ))}
+            {index < 0 ? null : (
+              <span
+                className="dz-segmented-indicator"
+                style={{ width: `${share}%`, insetInlineStart: `${index * share}%` }}
               >
-                {option.label}
-              </Radio.Root>
-            </Field.Item>
-          ))}
-          {index < 0 ? null : (
-            <span
-              className="dz-segmented-indicator"
-              style={{ width: `${share}%`, insetInlineStart: `${index * share}%` }}
-            >
-              <Wire signal="lit" options={WIRE} />
-            </span>
-          )}
+                <Wire signal="lit" options={WIRE} />
+              </span>
+            )}
+          </div>
         </div>
       </Fieldset.Root>
       <Messages description={description} message={message} />
