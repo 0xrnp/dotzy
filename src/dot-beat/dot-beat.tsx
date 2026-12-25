@@ -95,7 +95,11 @@ export interface DotBeatProps extends Omit<ComponentPropsWithoutRef<'div'>, 'chi
   file?: boolean | undefined
   /** The colour of what sounds: one of the theme, such as `good`, or any CSS colour. */
   color?: Tone | undefined
-  /** Called at each beat while the dots can be seen, with its strength and the tempo. */
+  /**
+   * Called at each beat while the dots can be seen, with its strength and the tempo. That is found
+   * from 54 to 212 beats a minute, and a slow song with notes between its beats can count as twice
+   * as fast.
+   */
   onBeat?: ((beat: DotBeatBeat) => void) | undefined
   labels?: Partial<DotBeatLabels> | undefined
 }

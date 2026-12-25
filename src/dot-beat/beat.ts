@@ -23,8 +23,10 @@ const REST = 0.27
 /** Samples of the rises for the tempo: how many in a second, and for how many seconds. */
 const RATE = 100
 const MEMORY = 6
-const SLOWEST = 66
-const FASTEST = 186
+const SLOWEST = 54
+/** Below this it is nearly always two beats that are taken for one, and has to be far better. */
+const SLOW = 66
+const FASTEST = 212
 
 const power = (decibels: number) => 10 ** (decibels / 10)
 
@@ -166,7 +168,8 @@ export class BeatFinder {
     for (let i = 1; i < found.length - 1; i++) {
       const [a = 0, b = 0, c = 0] = [found[i - 1], found[i], found[i + 1]]
       // What repeats after a beat also repeats after two, so a later one has to be clearly better.
-      if (b < a || b < c || b <= most * 1.15) continue
+      const better = from - 1 + i > (60 / SLOW) * RATE ? 4 : 1.15
+      if (b < a || b < c || b <= most * better) continue
       most = b
       const curve = a - 2 * b + c
       best = i + from - 1 + (curve === 0 ? 0 : (0.5 * (a - c)) / curve)

@@ -41,6 +41,12 @@ describe('finding the beat', () => {
     }
   })
 
+  it.each([58, 200])('hears a drum as slow or as fast as %i a minute', (tempo) => {
+    const heard = listen(every(60 / tempo, 7, drum(0.6)), 45)
+    expect(Math.abs((heard.tempo ?? 0) - tempo)).toBeLessThan(2)
+    expect(compare(heard.beats, 60 / tempo, 0, 7).missed).toBeLessThanOrEqual(1)
+  })
+
   it('hears a drum under chords and between hats, also at 30 frames a second', () => {
     const period = 60 / 128
     const chord = silence(7).map((_, i) => 0.1 * Math.sin((i / RATE) * 2 * Math.PI * 220))
