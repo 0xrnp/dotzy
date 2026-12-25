@@ -1,0 +1,89 @@
+@layer dotwork {
+  .dw-cache {
+    --dw-cache-key: calc(var(--dw-cache-letters) * 1ch + 24px);
+  }
+  .dw-cache-place,
+  .dw-cache-key {
+    width: var(--dw-cache-key);
+    height: var(--dw-control);
+  }
+  .dw-cache-place {
+    display: block;
+    border: 1.5px dotted var(--dw-line);
+  }
+  .dw-cache-key {
+    border: 1px solid var(--dw-edge);
+    background: var(--dw-ground);
+  }
+  .dw-cache-key > span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dw-cache-key[data-mark="active"] {
+    border-color: var(--dw-accent);
+  }
+  /* Only wanted, not there yet. */
+  .dw-cache-key[data-wish] {
+    border: 1.5px dotted var(--dw-quiet);
+  }
+  .dw-cache-key[data-nothing] {
+    visibility: hidden;
+  }
+
+  /* The layout knows the padding and the gap. */
+  .dw-cache-box {
+    display: grid;
+    gap: 6px;
+    padding: 6px;
+    border: 1px solid var(--dw-line);
+  }
+  .dw-cache-row {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .dw-cache-row > small,
+  .dw-cache-row[data-room]::after {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The box keeps room for the longest note, and a new one moves nothing. */
+  .dw-cache-row > small {
+    position: absolute;
+    left: calc(100% + 10px);
+  }
+  .dw-cache-row[data-room]::after {
+    padding-inline-end: 6px;
+    content: attr(data-room);
+    visibility: hidden;
+  }
+  /* What comes in passes over the others. */
+  .dw-cache [data-node]:has([data-mark="active"]) {
+    z-index: 1;
+  }
+  .dw-cache-row[data-gone] {
+    animation: dw-cache-out var(--dw-move-reflow) forwards;
+  }
+  @keyframes dw-cache-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  .dw-cache-head {
+    display: flex;
+    gap: 12px;
+    line-height: 22px;
+  }
+  .dw-cache-head > strong {
+    color: var(--dw-accent);
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-cache-head > strong[data-miss] {
+    color: var(--dw-quiet);
+  }
+}
