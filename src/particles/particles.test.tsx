@@ -91,6 +91,23 @@ describe('Particles', () => {
     expect(marks()).not.toEqual(before)
   })
 
+  it('goes on when the first frames come in no time', async () => {
+    const { frames } = watch()
+    // Browsers may give a frame the time from before it was asked for.
+    const real = requestAnimationFrame
+    let early = 10
+    vi.stubGlobal('requestAnimationFrame', (run: FrameRequestCallback) =>
+      real((now) => run(early-- > 0 ? 0 : now)),
+    )
+    show()
+    await pass(1)
+    // Now, because the clock that it stands for is gone when the test is over.
+    vi.unstubAllGlobals()
+    const drawn = frames()
+    await pass(0.5)
+    expect(frames()).toBeGreaterThan(drawn + 20)
+  })
+
   it.each(patterns)('%s is a full, still picture in calm and without motion', async (pattern) => {
     const { marks, frames } = watch()
     for (const motion of ['calm', 'off'] as const) {

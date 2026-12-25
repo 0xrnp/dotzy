@@ -183,7 +183,8 @@ export class ParticleStage {
     const world = this.#world
     if (this.#count < 0) return false
     const off = motion === 'off'
-    const drift = motion === 'lively' ? dt * within(this.#look.speed, MOST_SPEED, 1) : 0
+    const speed = motion === 'lively' ? within(this.#look.speed, MOST_SPEED, 1) : 0
+    const drift = dt * speed
     world.time += drift
 
     const { pointer } = world
@@ -204,6 +205,6 @@ export class ParticleStage {
     world.waves = this.#waves
 
     const answers = this.#pattern.step(world, drift, off ? 0 : dt)
-    return !off && (drift > 0 || follows || answers || this.#waves.length > 0)
+    return !off && (speed > 0 || follows || answers || this.#waves.length > 0)
   }
 }
