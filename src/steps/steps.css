@@ -58,6 +58,10 @@
     left: 0;
     height: 22px;
   }
+  /* A wire is drawn left to right, and work goes the way the page reads. */
+  .dw-steps-link > .dw-wire:dir(rtl) {
+    transform: scaleX(-1);
+  }
   .dw-steps-text {
     display: grid;
     align-content: start;
