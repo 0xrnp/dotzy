@@ -92,7 +92,9 @@ function Gallery() {
   const [mode, setMode] = useChoice('mode')
   const [motion, setMotion] = useChoice('motion')
   // The browser looked for it before there was anything on the page.
-  useEffect(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), [])
+  useEffect(() => {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView()
+  }, [])
   return (
     <Dotwork theme={theme} mode={mode} motion={motion} className="site">
       <header>
