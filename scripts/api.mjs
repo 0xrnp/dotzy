@@ -128,7 +128,7 @@ function read(project) {
   const exported = new Set(checker.getExportsOfModule(index).map(({ name }) => name))
 
   /** The value and not the name of a constant that a page cannot see. A long one is left out. */
-  const valueOf = (node) => {
+  const startOf = (node) => {
     if (node.kind !== SyntaxKind.Identifier || exported.has(node.text)) return textOf(node)
     let symbol = checker.getSymbolAtLocation(node)
     if (symbol && symbol.flags & SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol)
@@ -150,7 +150,7 @@ function read(project) {
         .filter(({ initializer }) => initializer)
         .map(({ name, propertyName, initializer }) => [
           (propertyName ?? name).text,
-          valueOf(initializer),
+          startOf(initializer),
         ]),
     )
   }
