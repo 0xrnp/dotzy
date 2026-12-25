@@ -442,11 +442,13 @@ function drawCode(
   scene: Scene,
 ) {
   const [, , title] = /(?:^|\s)(?:title|filename)=(["'])(.*?)\1/.exec(meta ?? '') ?? []
+  // It becomes a class, and another word in it would be a class of the page.
+  const [name] = /\S+/.exec(language ?? '') ?? []
   const [, lines] = /\{([\d,\s-]+)\}/.exec(meta ?? '') ?? []
   return createElement(
     elementOf('code', scene),
     {
-      ...(language && { className: `language-${language}` }),
+      ...(name && { className: `language-${name}` }),
       ...(title && { 'data-title': title }),
       ...(lines && { 'data-lines': lines }),
     },

@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { renderToStaticMarkup, renderToString } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Markdown, type MarkdownProps } from '.'
+import { Markdown, type MarkdownComponents, type MarkdownProps } from '.'
 import { Reader } from './parse'
 import { Sheet, styleOf } from './sheet'
 
@@ -152,6 +152,14 @@ describe('text that nobody has checked', () => {
     expect(page).not.toContain('src="/b.png"')
     expect(page).toContain('one')
     expect(page).toContain('src="https://a.b/c.png"')
+  })
+
+  it('takes one word as the language of code, so that it cannot add classes', () => {
+    const components: MarkdownComponents = { pre: 'pre' }
+    const text = '```x&#32;fixed&#9;inset-0\na\n```'
+    const { container } = render(<Markdown components={components}>{text}</Markdown>)
+    expect(container.querySelector('code')?.classList).toHaveLength(1)
+    expect(container.querySelector('code')?.className).toBe('language-x')
   })
 
   it('may name a note or a language like something that every object has', () => {
