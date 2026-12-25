@@ -61,7 +61,8 @@ export function readBins(
   const asked = wanted && wanted >= 1 ? Math.min(LIMIT, wanted) : undefined
   const about =
     asked ?? (ideal > 0 ? Math.min(MOST, Math.max(FEWEST, (end - least) / ideal)) : FEWEST * 2)
-  const ticks = numberTicks(least, end, about)
+  // From 0, because only the distance matters, and large numbers would lose their last digits.
+  const ticks = numberTicks(0, end - least, about)
   const between = (ticks[1] ?? 0) - (ticks[0] ?? 0)
   const integers = sorted.every(Number.isInteger)
   const step = between > 0 ? (integers ? Math.max(1, between) : between) : end - least || 1
@@ -69,7 +70,12 @@ export function readBins(
 
   const start = Math.floor(least / step + 1e-9)
   const steps = Math.max(1, Math.floor(end / step + 1e-9) - start + 1)
-  const edge = (i: number) => Number(((start + i) * step).toPrecision(12))
+  // A round step says how many decimals an edge has. Any other keeps twelve digits.
+  const digits = Math.min(100, Math.max(0, -Math.floor(Math.log10(step) + 1e-9)))
+  const edge = (i: number) => {
+    const at = (start + i) * step
+    return Number(between > 0 ? at.toFixed(digits) : at.toPrecision(12))
+  }
   const counts = Array.from({ length: steps }, () => 0)
   // The largest value may stand exactly on the edge, and does not get a bar of its own for that.
   const last = !whole && !far && steps > 1 && most === edge(steps - 1) ? steps - 1 : steps

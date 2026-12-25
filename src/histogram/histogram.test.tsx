@@ -71,6 +71,29 @@ describe('readBins', () => {
     expect(readBins([Number.NaN, 4, 5], [], undefined)?.count).toBe(2)
   })
 
+  it('tells apart large numbers that lie close together, such as times in milliseconds', () => {
+    const first = 1_766_600_000_001
+    const values = Array.from({ length: 300 }, (_, i) => first + (i % 30))
+    const model = readBins(values, [], 6)
+    expect(model?.bins.map(({ from, count }) => [from - first, count])).toEqual([
+      [-1, 40],
+      [4, 50],
+      [9, 50],
+      [14, 50],
+      [19, 50],
+      [24, 60],
+    ])
+    expect(model?.bins.at(-1)?.to).toBe(first + 29)
+  })
+
+  it('has edges without the noise of fractions, large or small', () => {
+    const edges = (values: number[]) =>
+      readBins(values, [], 5)?.bins.flatMap(({ from, to }) => [String(from), String(to)])
+    expect(edges([1e6, 1e6 + 0.5])).toContain('1000000.3')
+    expect(edges([0, 5e-15])).toContain('3e-15')
+    expect(edges([0.1, 0.6])).toContain('0.3')
+  })
+
   it('never makes more bars than fit, whatever is asked', () => {
     const values = Array.from({ length: 1000 }, (_, i) => i / 7)
     expect(counts(values, 1e9)?.length).toBeLessThan(450)
