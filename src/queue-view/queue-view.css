@@ -1,0 +1,110 @@
+@layer dotwork {
+  .dw-queue {
+    container-type: inline-size;
+    --dw-queue-item: calc(max(var(--dw-control), var(--dw-queue-letters) * 1ch + 20px));
+  }
+  /* An item, and the place for one. */
+  .dw-queue-place,
+  .dw-queue-item {
+    width: var(--dw-queue-item);
+    height: var(--dw-control);
+  }
+  .dw-queue-place {
+    display: block;
+    border: 1.5px dotted var(--dw-line);
+  }
+  .dw-queue-item {
+    border: 1px solid var(--dw-edge);
+    background: var(--dw-ground);
+  }
+  .dw-queue-item[data-mark="active"] {
+    border-color: var(--dw-accent);
+  }
+  .dw-queue-item > span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Somebody works on it. */
+  .dw-queue-item[data-working]::before {
+    position: absolute;
+    inset: auto 5px 4px;
+    height: 2px;
+    background: radial-gradient(circle, currentColor 1px, transparent 1.4px) 0 0 / 5px 2px;
+    content: "";
+    animation: dw-queue-work 0.4s linear infinite;
+  }
+  .dw-queue-item[data-mark="wrong"]::before {
+    content: none;
+  }
+  :is([data-dw-motion="off"], [data-dw-motion="calm"]) .dw-queue-item::before {
+    animation: none;
+  }
+  @keyframes dw-queue-work {
+    to {
+      background-position-x: 5px;
+    }
+  }
+
+  /* A pipe that is open at both ends. The layout knows its padding and its gap. */
+  .dw-queue-pipe {
+    position: relative;
+    display: flex;
+    gap: 6px;
+    padding: 6px 7px;
+    border: solid var(--dw-line);
+    border-width: 1px 0;
+    transition: border-color var(--dw-move-settle);
+  }
+  .dw-queue-pipe[data-full] {
+    border-color: var(--dw-strain);
+  }
+  .dw-queue-open {
+    width: calc(var(--dw-queue-places) * (var(--dw-queue-item) + 6px) - 6px);
+    height: var(--dw-control);
+  }
+  .dw-queue-head {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    line-height: 22px;
+    white-space: nowrap;
+  }
+  .dw-queue-head > small,
+  .dw-queue-note {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+  }
+  .dw-queue-head > strong {
+    color: var(--dw-strain);
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-queue-name,
+  .dw-queue-note {
+    display: block;
+    max-width: min(16ch, 28cqw);
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .dw-queue-name[data-mark="active"] {
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-queue-name[data-mark="wrong"] {
+    color: var(--dw-hot);
+  }
+  /* Holds the room of the longest note, so a new one never moves the picture. */
+  .dw-queue-note {
+    display: grid;
+    max-width: min(18ch, 28cqw);
+  }
+  .dw-queue-note > span,
+  .dw-queue-note::before {
+    grid-area: 1 / 1;
+  }
+  .dw-queue-note::before {
+    content: attr(data-room);
+    visibility: hidden;
+  }
+}
