@@ -1,0 +1,25 @@
+@layer dotwork {
+  .dw-dot-field {
+    position: relative;
+    /* Its own stack, so that the dots are behind the children and in front of the page. */
+    isolation: isolate;
+    min-width: 0;
+  }
+  .dw-dot-field-dots {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* A box that has become smaller must not be held open by its dots. */
+    contain: strict;
+    pointer-events: none;
+  }
+  .dw-dot-field-dots > canvas {
+    position: absolute;
+    animation: dw-dot-field-in var(--dw-move-burst) backwards;
+  }
+  @keyframes dw-dot-field-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
