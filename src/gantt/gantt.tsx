@@ -380,8 +380,11 @@ export function Gantt<Task extends GanttTask>({
       if (!live || box.clientWidth === 0) return
       const inside = today !== null && span !== null && today >= span.from && today <= span.to
       opened.current = true
+      // The state may still hold the width of the names from before the first measure.
+      const room = box.clientWidth - (corner.current?.offsetWidth ?? 0)
       // Not for a few days that would fit as well.
-      if (inside && (today - range.from) * px > 0.6 * width) to(today, 0.35)
+      if (inside && (today - range.from) * px > 0.6 * room)
+        box.scrollLeft = sign * Math.max(0, (today - range.from) * px - 0.35 * room)
     } else if (before && before.px !== px) to(before.middle, 0.5)
     else if (before) to(before.start, 0)
     look()
@@ -500,14 +503,11 @@ export function Gantt<Task extends GanttTask>({
     const box = view.current?.getBoundingClientRect()
     if (!tag || !bar || !box) return
     const need = tag.offsetWidth + 34
-    tag.dataset.side = isRtl()
-      ? bar.left - box.left < need
-        ? 'before'
-        : 'after'
-      : box.right - bar.right < need
-        ? 'before'
-        : 'after'
-  }, [held, isRtl])
+    const [left, right] = [bar.left - box.left, box.right - bar.right]
+    const [after, before] = isRtl() ? [left, right] : [right, left]
+    // Without room on either, they stand only under the chart.
+    tag.dataset.side = after >= need ? 'after' : before >= need + size.names ? 'before' : 'none'
+  }, [held, isRtl, size.names])
 
   const holdingKeys = (event: KeyboardEvent) => {
     const onward = isRtl() ? -1 : 1
