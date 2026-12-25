@@ -110,6 +110,8 @@ export class Tank implements Scene {
   readonly pointer = new Pointer()
   /** Told in every frame where each fish is, with half of its height. */
   onPlace: ((id: string, x: number, y: number, half: number) => void) | null = null
+  /** Told once all of a frame have their places. */
+  onPlaced: (() => void) | null = null
   #look: TankLook = { fish: null, speed: 1 }
   #fish: Fish[] = []
   #crumbs: Crumb[] = []
@@ -406,6 +408,7 @@ export class Tank implements Scene {
       this.#one(fish, pen)
     })
     if (front === this.#fish.length) this.#plants(pen, true)
+    this.onPlaced?.()
     this.#floor(pen)
     for (const { x, y, age, seed } of this.#crumbs)
       pen.dot(x, y, 1.7 + seed, 0.95 * (1 - smooth((age - STALE + 1.5) / 1.5)), GOLD)

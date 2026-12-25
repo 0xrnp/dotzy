@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { pass, sizeOf, stop } from '../dot-board/canvas.test.helper'
 import { keepsToScenes, watchCanvas } from '../dot-morph/scene.test.helper'
@@ -99,7 +100,7 @@ describe('DotAquarium', () => {
   it('names its fish for everybody', () => {
     const { rerender } = render(<DotAquarium fish={crew} />)
     const tank = screen.getByRole('figure', { name: 'Aquarium' })
-    const items = within(tank).getAllByRole('listitem')
+    const items = within(tank).getAllByRole('option')
     expect(items.map((item) => item.textContent)).toEqual(['Mina', 'Otto'])
     expect(items[0]?.dataset.shown).toBeUndefined()
     rerender(<DotAquarium fish={crew} names />)
@@ -122,6 +123,39 @@ describe('DotAquarium', () => {
     expect(feed).toHaveBeenCalledTimes(2)
     expect(screen.queryByRole('button', { name: 'Drop some food' })).toBeNull()
     await pass(0.1)
+  })
+
+  it('says the name of a tapped fish for a while, and feeds by a tap elsewhere', async () => {
+    vi.useFakeTimers()
+    sizeOf(300, 200)
+    watchCanvas()
+    const feed = vi.spyOn(Tank.prototype, 'feed')
+    const at = vi.spyOn(Tank.prototype, 'at').mockReturnValue('otto')
+    render(<DotAquarium fish={crew} />)
+    const view = document.querySelector('.dz-dot-aquarium-view') ?? document.body
+    const otto = screen.getByRole('option', { name: 'Otto' })
+    fireEvent.click(view)
+    expect(otto.dataset.shown).toBeDefined()
+    expect(feed).not.toHaveBeenCalled()
+    await pass(5)
+    expect(otto.dataset.shown).toBeUndefined()
+    at.mockReturnValue(null)
+    fireEvent.click(view)
+    expect(feed).toHaveBeenCalledTimes(1)
+    await pass(0.1)
+  })
+
+  it('shows the names one by one to the keyboard', async () => {
+    const user = userEvent.setup()
+    render(<DotAquarium fish={crew} />)
+    const list = screen.getByRole('listbox', { name: 'Fish' })
+    act(() => list.focus())
+    const [mina, otto] = screen.getAllByRole('option')
+    expect(mina?.dataset.shown).toBeDefined()
+    await user.keyboard('{ArrowRight}')
+    expect(mina?.dataset.shown).toBeUndefined()
+    expect(otto?.dataset.shown).toBeDefined()
+    expect(list.getAttribute('aria-activedescendant')).toBe(otto?.id)
   })
 
   it('takes odd fish, too many, and none', async () => {

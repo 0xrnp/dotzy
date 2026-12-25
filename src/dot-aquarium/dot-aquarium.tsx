@@ -1,9 +1,11 @@
 import { Button } from '@base-ui/react/button'
 import {
   type ComponentPropsWithoutRef,
+  type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -40,6 +42,8 @@ export interface DotAquariumProps extends Omit<ComponentPropsWithoutRef<'figure'
   names?: boolean | undefined
   /** How fast they swim: 2 is twice as fast, and 0 stands. They swim in `lively` motion only. */
   speed?: number | undefined
+  /** Names the list of fish for the keyboard. */
+  fishLabel?: string | undefined
   /** Names the button that drops food. A press on the water does the same. */
   feedLabel?: string | undefined
   /** Names the button that stops it. */
@@ -49,6 +53,8 @@ export interface DotAquariumProps extends Omit<ComponentPropsWithoutRef<'figure'
 }
 
 const MOST = 60
+/** Milliseconds that the name of a tapped fish stays. */
+const SAID = 4000
 
 /**
  * An aquarium of dots. The fish come to the pointer, and a press drops food for them. They can be
@@ -59,6 +65,7 @@ export function DotAquarium({
   fish,
   names = false,
   speed = 1,
+  fishLabel = 'Fish',
   feedLabel = 'Drop some food',
   pauseLabel = 'Stop the fish',
   playLabel = 'Let the fish swim',
@@ -69,6 +76,10 @@ export function DotAquarium({
   const live = useLive()
   const [paused, setPaused] = useState(false)
   const [pointed, setPointed] = useState<string | null>(null)
+  const id = useId()
+  const [tapped, setTapped] = useState<{ id: string } | null>(null)
+  const [current, setCurrent] = useState<string | null>(null)
+  const [focused, setFocused] = useState(false)
   const tags = useRef(new Map<string, HTMLElement>())
   const fed = useRef(0)
 
@@ -89,6 +100,9 @@ export function DotAquarium({
       })) ?? null,
     [known],
   )
+  // Where the keyboard is in the list.
+  const at = Math.max(0, known?.findIndex((one) => one.id === current) ?? 0)
+  const asked = focused ? known?.[at]?.id : undefined
   const pace = within(speed, 0, 5, 1)
   const look: TankLook = { fish: wanted, speed: pace }
   const { box, canvas, held } = useScene(
@@ -102,22 +116,72 @@ export function DotAquarium({
     const { scene, stage } = held.current ?? {}
     const view = box.current
     if (!scene || !stage || !view) return
+    let boxes: { tag: HTMLElement; left: number; top: number; wide: number }[] = []
     scene.onPlace = (id, x, y, half) => {
       const tag = tags.current.get(id)
       if (!tag) return
       // Under it when there is no room above.
       const above = y - half > 44
-      tag.style.transform = `translate(${x.toFixed(1)}px, ${(above ? y - half - 6 : y + half + 6).toFixed(1)}px)`
+      const top = above ? y - half - 6 : y + half + 6
+      tag.style.transform = `translate(${x.toFixed(1)}px, ${top.toFixed(1)}px)`
       tag.dataset.side = above ? 'above' : 'below'
-      const side = tag.offsetWidth / 2 + 4
+      const wide = tag.offsetWidth
+      const side = wide / 2 + 4
       const room = Math.max(side - x, Math.min(0, view.clientWidth - x - side))
       tag.style.setProperty('--dz-aquarium-aside', `${room.toFixed(0)}px`)
+      if (tag.dataset.shown === undefined) delete tag.dataset.under
+      else boxes.push({ tag, left: x + room - wide / 2, top: above ? top - 22 : top, wide })
+    }
+    scene.onPlaced = () => {
+      // Those that somebody asked for first, and then the nearest, which were placed last.
+      boxes
+        .reverse()
+        .sort((a, b) => Number('asked' in b.tag.dataset) - Number('asked' in a.tag.dataset))
+      const free: typeof boxes = []
+      for (const box of boxes) {
+        const covered = free.some(
+          (other) =>
+            box.left < other.left + other.wide &&
+            other.left < box.left + box.wide &&
+            Math.abs(box.top - other.top) < 22,
+        )
+        box.tag.toggleAttribute('data-under', covered)
+        if (!covered) free.push(box)
+      }
+      boxes = []
     }
     stage.wake()
     return () => {
       scene.onPlace = null
+      scene.onPlaced = null
     }
   }, [box, held])
+
+  // A name that is asked for is placed again, also when nothing swims.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: these say what is shown
+  useEffect(() => held.current?.stage.wake(), [tapped, asked, names, held])
+  useEffect(() => {
+    if (tapped === null) return
+    const timer = setTimeout(() => setTapped(null), SAID)
+    return () => clearTimeout(timer)
+  }, [tapped])
+
+  const keys = (event: KeyboardEvent) => {
+    const { key, altKey, ctrlKey, metaKey } = event
+    if (altKey || ctrlKey || metaKey || !known) return
+    const ways = new Map([
+      ['ArrowRight', at + 1],
+      ['ArrowDown', at + 1],
+      ['ArrowLeft', at - 1],
+      ['ArrowUp', at - 1],
+      ['Home', 0],
+      ['End', known.length - 1],
+    ])
+    const to = ways.get(key)
+    if (to === undefined) return
+    event.preventDefault()
+    setCurrent(known[Math.min(known.length - 1, Math.max(0, to))]?.id ?? null)
+  }
 
   const point = (at: { clientX: number; clientY: number } | null) => {
     const { scene, stage } = held.current ?? {}
@@ -134,9 +198,14 @@ export function DotAquarium({
     },
     onPointerLeave: () => point(null),
     onClick: ({ target, clientX, clientY }: MouseEvent) => {
-      if (!swims || paused || (target instanceof Element && target.closest('button'))) return
+      if (target instanceof Element && target.closest('button')) return
       const { scene, stage } = held.current ?? {}
-      if (scene && stage) scene.feed(stage.inside(clientX, clientY))
+      if (!scene || !stage) return
+      const spot = stage.inside(clientX, clientY)
+      // A finger cannot point, so a tap on a fish says who it is.
+      const fish = known && !names ? scene.at(spot) : null
+      if (fish !== null) setTapped({ id: fish })
+      else if (swims && !paused) scene.feed(spot)
     },
   }
   return (
@@ -161,20 +230,44 @@ export function DotAquarium({
             />
           )}
         </span>
+        {/* All names are there to see, or the keyboard goes from one fish to the next. */}
         {known && known.length > 0 ? (
-          <ul>
-            {known.map(({ id, name }) => (
+          <ul
+            {...(names
+              ? {}
+              : {
+                  role: 'listbox',
+                  tabIndex: 0,
+                  'aria-label': fishLabel,
+                  'aria-activedescendant': asked === undefined ? undefined : `${id}-${at}`,
+                  onKeyDown: keys,
+                  onFocus: (event) => setFocused(event.currentTarget.matches(':focus-visible')),
+                  onBlur: () => setFocused(false),
+                })}
+          >
+            {known.map((one, i) => (
               <li
-                key={id}
-                data-shown={names || pointed === id || undefined}
+                key={one.id}
+                id={`${id}-${i}`}
+                {...(names ? {} : { role: 'option', 'aria-selected': asked === one.id })}
+                data-shown={
+                  names ||
+                  pointed === one.id ||
+                  tapped?.id === one.id ||
+                  asked === one.id ||
+                  undefined
+                }
+                data-asked={
+                  tapped?.id === one.id || asked === one.id || pointed === one.id || undefined
+                }
                 ref={(element) => {
-                  if (element) tags.current.set(id, element)
+                  if (element) tags.current.set(one.id, element)
                   return () => {
-                    tags.current.delete(id)
+                    tags.current.delete(one.id)
                   }
                 }}
               >
-                <span>{name}</span>
+                <span>{one.name}</span>
               </li>
             ))}
           </ul>
