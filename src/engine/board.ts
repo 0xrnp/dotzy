@@ -19,6 +19,21 @@ export interface BoardOptions {
   onStep?: ((dt: number, motion: Motion) => boolean) | undefined
 }
 
+/**
+ * Pixels that every browser still draws. An iPhone shows nothing above the area, and Safari nothing
+ * above the length. A larger drawing is a little less sharp instead of empty.
+ */
+const MOST_AREA = 16_777_216
+const MOST_LENGTH = 16_384
+
+export const sharpness = (width: number, height: number, ratio: number) =>
+  Math.min(
+    2,
+    ratio || 1,
+    MOST_LENGTH / Math.max(width, height),
+    Math.sqrt(MOST_AREA / (width * height)),
+  )
+
 /** Binds wires to a canvas and redraws it only when something changes. */
 export class Board {
   readonly #canvas: HTMLCanvasElement
@@ -63,9 +78,9 @@ export class Board {
   layout(): void {
     const { clientWidth: width, clientHeight: height } = this.#canvas
     if (width === 0 || height === 0) return
-    const scale = Math.min(2, devicePixelRatio || 1)
-    this.#canvas.width = Math.round(width * scale)
-    this.#canvas.height = Math.round(height * scale)
+    const scale = sharpness(width, height, devicePixelRatio)
+    this.#canvas.width = Math.floor(width * scale)
+    this.#canvas.height = Math.floor(height * scale)
     const tracks = this.#options.tracks?.(width, height)
     this.#options.wires.forEach((wire, i) => {
       // Half a lit dot, so that the first and the last one stand on the edges.

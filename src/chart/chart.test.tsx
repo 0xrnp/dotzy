@@ -178,6 +178,12 @@ describe('Chart', () => {
 })
 
 describe('Sparkline', () => {
+  it('takes more values than fit on the call stack', () => {
+    const values = Array.from({ length: 1_000_000 }, (_, i) => i % 100)
+    render(<Sparkline values={values} label="a long year" />)
+    expect(screen.getByRole('img', { name: 'a long year' })).toBeTruthy()
+  })
+
   it('is an image that says what it shows', () => {
     render(<Sparkline values={[1, null, 3]} label="errors, rising" />)
     expect(screen.getByRole('img', { name: 'errors, rising' })).toBeTruthy()

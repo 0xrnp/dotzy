@@ -1,5 +1,5 @@
 import { type ComponentPropsWithoutRef, useMemo, useRef } from 'react'
-import type { Point } from '../engine/geometry'
+import { largest, type Point, smallest } from '../engine/geometry'
 import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
 import type { PlotFrame } from './plot'
@@ -30,8 +30,8 @@ export function Sparkline({
   const frame = useMemo((): PlotFrame => {
     const numbers = valuesKey.split(',').map((v) => (v === '' ? null : Number(v)))
     const known = numbers.filter((v) => v !== null)
-    const min = Math.min(...known)
-    const span = Math.max(...known) - min
+    const min = smallest(known)
+    const span = largest(known) - min
     const last = numbers.length - 1
     const points = numbers.map((v, i): Point | null =>
       v === null ? null : [last > 0 ? i / last : 0.5, span > 0 ? 1 - (v - min) / span : 0.5],

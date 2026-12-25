@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { largest } from '../engine/geometry'
 import { useDotwork } from '../look/provider'
 import { type Mark, type Marks, readMarks } from '../picture/marks'
 import {
@@ -172,17 +173,29 @@ export function ArrayView({
   // Every frame gets the same amount of room, so the page does not move while it plays.
   const all = frames.map((one) => pilesOf(pointersOf(one)))
   const ahead = all.flat().some(({ index }) => index < 0) ? 1 : 0
-  const count = Math.max(
-    1,
-    ...frames.map(({ values }) => values.length),
-    ...all.flat().map(({ index }) => index + 1),
+  const count = largest(
+    all.flat().map(({ index }) => index + 1),
+    largest(
+      frames.map(({ values }) => values.length),
+      1,
+    ),
   )
-  const pointerRows = Math.max(0, ...all.flat().map(({ row }) => row + 1))
-  const rangeRows = Math.max(0, ...frames.flatMap(({ ranges = [] }) => rowsOf(ranges))) + 1
+  const pointerRows = largest(
+    all.flat().map(({ row }) => row + 1),
+    0,
+  )
+  const rangeRows =
+    largest(
+      frames.flatMap(({ ranges = [] }) => rowsOf(ranges)),
+      0,
+    ) + 1
   const hasRanges = frames.some(({ ranges = [] }) => ranges.length > 0)
   const letters = Math.min(
     LONGEST,
-    Math.max(1, ...frames.flatMap(({ values }) => values.map((item) => textOf(item).length))),
+    largest(
+      frames.flatMap(({ values }) => values.map((item) => textOf(item).length)),
+      1,
+    ),
   )
   // A stack is one item wide, so its items get room to look like a pile.
   const size = `(max(${upright ? '72px' : 'var(--dw-control)'}, ${letters}ch + 20px) + ${GAP}px)`

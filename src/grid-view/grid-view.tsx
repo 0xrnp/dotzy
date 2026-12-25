@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import type { Point } from '../engine/geometry'
+import { largest, type Point, smallest } from '../engine/geometry'
 import { Diagram, type DiagramLink } from '../picture/diagram'
 import { leave } from '../picture/geometry'
 import { linkLook, type Mark, type Marks, readMarks } from '../picture/marks'
@@ -103,10 +103,12 @@ export function GridView({
   const closed = new Set(walls.map(nameOf))
   const all = frames.flatMap(({ values }) => values.flat())
   const numbers = all.filter((value) => typeof value === 'number')
-  const scale =
-    heat === true ? ([Math.min(...numbers), Math.max(...numbers)] as const) : heat || undefined
+  const scale = heat === true ? ([smallest(numbers), largest(numbers)] as const) : heat || undefined
   // Columns keep their width while values come in.
-  const letters = Math.max(1, ...all.map((value) => String(value ?? '').length))
+  const letters = largest(
+    all.map((value) => String(value ?? '').length),
+    1,
+  )
 
   const titleOf = ([row, column]: GridCell) =>
     [rowHeaders?.[row], columnHeaders?.[column]].filter(Boolean).join(' ') ||

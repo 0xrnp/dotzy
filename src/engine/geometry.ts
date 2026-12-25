@@ -73,3 +73,19 @@ export function curve([ax, ay]: Point, [bx, by]: Point, steps = 20): Point[] {
     ]
   })
 }
+
+/**
+ * Like `Math.max(start, ...values)`, which throws when there are more values than fit on the call
+ * stack. For what grows with the data of a page.
+ */
+export function largest(values: Iterable<number>, start = Number.NEGATIVE_INFINITY): number {
+  let most = start
+  for (const value of values) if (value > most) most = value
+  return most
+}
+
+export function smallest(values: Iterable<number>): number {
+  let least = Number.POSITIVE_INFINITY
+  for (const value of values) if (value < least) least = value
+  return least
+}
