@@ -305,7 +305,9 @@ describe('DotPet', () => {
     const { container } = setup({ walks: true, kind })
     await pass(1)
     point(400, 122)
-    await pass(12)
+    // Not much longer than the way takes, because later it goes for a walk by itself.
+    for (let i = 0; i < 90 && Math.abs(left() - 363) > 1; i++) await pass(0.1)
+    await pass(0.4)
     expect(left()).toBeCloseTo(400 - 37, 0)
     for (let i = 0; i < 12; i++) {
       expect(container.querySelector('canvas')?.style.transform).toBe('')

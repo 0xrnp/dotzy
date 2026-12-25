@@ -70,7 +70,7 @@ export interface DotPetProps extends Omit<HTMLAttributes<HTMLElement>, 'children
   color?: Tone | undefined
   /**
    * An animal of your own instead of `kind`, drawn as text: `#` a dot, `+` a small one, `o` one in
-   * the accent colour, `@` an eye, `.` nothing. One picture, or one for each mood.
+   * the accent colour, `@` an eye, `_` a gap, `.` nothing. One picture, or one for each mood.
    */
   picture?: DotPetPicture | undefined
   /** What is said. */
