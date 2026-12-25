@@ -262,6 +262,7 @@ export class Stage {
     const { look } = line.link
     line.shown = look
     wire.options.strands = look.strands
+    wire.color = look.color
     if (
       shown?.signal === look.signal &&
       shown.value === look.value &&

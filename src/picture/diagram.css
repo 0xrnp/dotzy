@@ -56,13 +56,13 @@
   .dw-diagram-head {
     width: 10px;
     height: 10px;
-    background: color-mix(in srgb, var(--dw-ink) 60%, var(--dw-ground));
+    background: color-mix(in srgb, var(--dw-head, var(--dw-ink)) 60%, var(--dw-ground));
     clip-path: polygon(0 0, 100% 50%, 0 100%);
     transform-origin: 0 0;
     transition: background-color var(--dw-move-settle);
   }
   .dw-diagram-head[data-signal="lit"]:not([data-past]) {
-    background: var(--dw-accent);
+    background: var(--dw-head, var(--dw-accent));
   }
   .dw-diagram-head:is([data-signal="failed"], [data-signal="down"]) {
     background: var(--dw-hot);

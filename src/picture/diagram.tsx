@@ -1,4 +1,12 @@
-import { Fragment, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react'
+import {
+  type CSSProperties,
+  Fragment,
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+} from 'react'
+import { cssColor } from '../engine/palette'
 import { useDotwork } from '../look/provider'
 import { Scroller } from './picture'
 import { type Place, Stage, type StageLink } from './stage'
@@ -106,6 +114,9 @@ export function Diagram({
                 data-head={key}
                 data-signal={look.after ?? look.signal}
                 data-past={look.past || undefined}
+                style={
+                  look.color ? ({ '--dw-head': cssColor(look.color) } as CSSProperties) : undefined
+                }
               />
             ) : null}
             {label === undefined ? null : (

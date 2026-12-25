@@ -21,3 +21,33 @@ it('moves its own nodes, and nothing inside them', () => {
   expect(styleOf('.dw-diagram-node')).toContain('translate(10px, 20px)')
   expect(styleOf('.dw-diagram-node span')).toBe('')
 })
+
+it('gives an arrow the colour of its link', () => {
+  const nodes = [
+    { id: 'a', content: 'a' },
+    { id: 'b', content: 'b' },
+  ]
+  const { container } = render(
+    <Diagram
+      label="parts"
+      nodes={nodes}
+      links={[
+        {
+          key: 'own',
+          from: 'a',
+          to: 'b',
+          look: { signal: 'done', strands: 3, color: 'good' },
+          arrow: true,
+        },
+        { key: 'none', from: 'b', to: 'a', look: { signal: 'done', strands: 3 }, arrow: true },
+      ]}
+      place={() => ({ width: 1, height: 1, nodes: new Map(), paths: new Map() })}
+    />,
+  )
+  const colorOf = (key: string) =>
+    container
+      .querySelector<HTMLElement>(`[data-head="${key}"]`)
+      ?.style.getPropertyValue('--dw-head')
+  expect(colorOf('own')).toBe('var(--dw-good)')
+  expect(colorOf('none')).toBe('')
+})

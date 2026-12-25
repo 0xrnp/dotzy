@@ -1,4 +1,5 @@
 import type { Signal } from '../engine/signal'
+import type { Tone } from '../engine/wire'
 
 /**
  * What a part of a picture is in this step.
@@ -52,6 +53,8 @@ export interface LinkLook {
   after?: Signal | undefined
   /** A new number makes the light run again. */
   turn?: number | undefined
+  /** Its own colour while nothing is wrong. */
+  color?: Tone | undefined
 }
 
 /** `oneWay` puts light on a wire at rest, which shows where it leads. */
