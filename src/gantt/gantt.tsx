@@ -268,13 +268,15 @@ export function Gantt<Task extends GanttTask>({
   const span = useMemo(() => {
     let from = Number.POSITIVE_INFINITY
     let to = Number.NEGATIVE_INFINITY
-    for (const work of works) {
-      if (!work.timed) continue
-      from = Math.min(from, work.from)
-      to = Math.max(to, work.to + 1)
-    }
+    // Also where the held task was: a start that moves under the pointer would carry it away.
+    for (const list of [works, stored.works])
+      for (const work of list) {
+        if (!work.timed) continue
+        from = Math.min(from, work.from)
+        to = Math.max(to, work.to + 1)
+      }
     return from <= to ? { from, to } : null
-  }, [works])
+  }, [works, stored])
   const range = useMemo(() => {
     const { from, to } = span ?? { from: today ?? 0, to: (today ?? 0) + 1 }
     const first = startOf(fine, from - room, starts)

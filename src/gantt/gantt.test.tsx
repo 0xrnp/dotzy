@@ -223,4 +223,17 @@ describe('Gantt', () => {
     expect(quiet).toHaveBeenCalled()
     quiet.mockRestore()
   })
+
+  it('keeps the first task under the pointer while it is dragged later', () => {
+    const save = vi.fn(async () => {})
+    show({ scale: 'day', editable: true, onTasksChange: save })
+    const bar = row('Dig').querySelector('.dz-gantt-bar')
+    if (!bar) throw new Error('no bar')
+    const at = { pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0, buttons: 1 }
+    fireEvent.pointerDown(bar, { ...at, clientX: 300, clientY: 0 })
+    // One day is 36 px wide. A hand does not stop at once.
+    for (let i = 0; i < 4; i++) fireEvent.pointerMove(window, { ...at, clientX: 336, clientY: 0 })
+    fireEvent.pointerUp(window, { ...at, buttons: 0, clientX: 336, clientY: 0 })
+    expect(datesOf('Dig')).toEqual(['6 Oct 2026', '8 Oct 2026'])
+  })
 })
