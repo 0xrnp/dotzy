@@ -7,6 +7,7 @@ import remarkGfm from 'remark-gfm'
 import { readApi } from '../scripts/api.mjs'
 import { llmsOf, pageOf } from '../scripts/page.mjs'
 import { groupOf } from '../site/groups.ts'
+import { OTHER_NAMES } from './names.mjs'
 
 export const ADDRESS = 'https://dots.0xrnp.in'
 const root = resolve(import.meta.dirname, '..')
@@ -133,13 +134,13 @@ export function docs() {
   const list = () => {
     const { components, guides } = all()
     const pages = [
-      ...guides.map(({ slug, title, note }) => ({
+      ...guides.map(({ slug, title, note, headings }) => ({
         kind: 'guide',
         href: `/guides/${slug}`,
         title,
         note,
         group: 'Guides',
-        words: [],
+        words: [...(OTHER_NAMES[slug] ?? []), ...headings.map(({ text }) => text)],
       })),
       ...components.map(({ slug, demo, components, functions }) => ({
         kind: 'component',
@@ -149,6 +150,7 @@ export function docs() {
         group: groupOf(demo.order),
         words: [
           ...new Set([
+            ...(OTHER_NAMES[slug] ?? []),
             ...components.map(({ name }) => name),
             ...functions.map(({ name }) => name),
             ...components.flatMap(({ props }) => props.map(({ name }) => name)),

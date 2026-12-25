@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { groupOf } from '../site/groups.ts'
 import * as dotwork from '../src/index.ts'
 import { readComponents, readFiles, readGuides } from './docs.mjs'
+import { OTHER_NAMES } from './names.mjs'
 
 const components = readComponents()
 const guides = readGuides()
@@ -54,5 +55,10 @@ describe('the website', () => {
     expect(themes).not.toContain('<Gallery')
     // An import in an example stays.
     expect(files.get('/guides/install.md')).toContain("import { Button, Dotwork } from 'dotwork'")
+  })
+
+  it('knows other names only for pages that are there', () => {
+    const slugs = new Set([...components, ...guides].map(({ slug }) => slug))
+    expect(Object.keys(OTHER_NAMES).filter((slug) => !slugs.has(slug))).toEqual([])
   })
 })
