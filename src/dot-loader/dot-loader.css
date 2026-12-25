@@ -1,0 +1,123 @@
+@layer dotwork {
+  .dw-dot-loader {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    line-height: 0;
+    vertical-align: middle;
+  }
+  .dw-dot-loader > svg {
+    display: block;
+    fill: currentColor;
+    overflow: visible;
+  }
+  .dw-dot-loader circle {
+    scale: 0.42;
+    opacity: 0.3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dw-dot-loader-swell var(--dw-turn) calc(var(--dw-at) * var(--dw-turn)) infinite;
+  }
+  .dw-dot-loader[data-shape="wave"] {
+    --dw-turn: 1.3s;
+  }
+  .dw-dot-loader circle[data-twice] {
+    animation-duration: calc(var(--dw-turn) / 2);
+    animation-delay: calc(var(--dw-at) * var(--dw-turn) / 2);
+  }
+  .dw-dot-loader[data-shape="grid"] {
+    --dw-turn: 1.4s;
+  }
+  .dw-dot-loader[data-shape="pulse"] {
+    --dw-turn: 1.5s;
+  }
+  .dw-dot-loader[data-shape="orbit"] {
+    --dw-turn: 1.1s;
+  }
+  .dw-dot-loader[data-shape="orbit"] circle {
+    animation-name: dw-dot-loader-comet;
+  }
+  .dw-dot-loader[data-shape="snake"] {
+    --dw-turn: 1.7s;
+  }
+  .dw-dot-loader[data-shape="snake"] circle {
+    animation-name: dw-dot-loader-snake;
+    animation-timing-function: linear;
+  }
+
+  @keyframes dw-dot-loader-swell {
+    0%,
+    100% {
+      scale: 1;
+      opacity: 1;
+    }
+    32%,
+    68% {
+      scale: 0.42;
+      opacity: 0.3;
+    }
+  }
+  @keyframes dw-dot-loader-comet {
+    0% {
+      scale: 1.1;
+      opacity: 1;
+    }
+    80%,
+    90% {
+      scale: 0.42;
+      opacity: 0.3;
+    }
+    100% {
+      scale: 1.1;
+      opacity: 1;
+    }
+  }
+  @keyframes dw-dot-loader-snake {
+    0% {
+      scale: 1.15;
+      opacity: 1;
+    }
+    25% {
+      scale: 0.8;
+      opacity: 0.9;
+    }
+    34%,
+    94% {
+      scale: 0.42;
+      opacity: 0.3;
+    }
+    100% {
+      scale: 1.15;
+      opacity: 1;
+    }
+  }
+  /* Without motion it only gets lighter and darker, slowly. */
+  @keyframes dw-dot-loader-breathe {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  [data-dw-motion="off"] .dw-dot-loader {
+    & > svg {
+      animation: dw-dot-loader-breathe 1.8s ease-in-out infinite alternate;
+    }
+    & circle {
+      scale: 0.9;
+      opacity: 1;
+      animation: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dw-dot-loader > svg {
+      animation: dw-dot-loader-breathe 1.8s ease-in-out infinite alternate;
+    }
+    .dw-dot-loader[data-shape] circle {
+      scale: 0.9;
+      opacity: 1;
+      animation: none;
+    }
+  }
+}
