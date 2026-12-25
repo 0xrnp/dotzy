@@ -1,6 +1,7 @@
 import { Field as BaseField } from '@base-ui/react/field'
-import { type ComponentProps, type ReactNode, useRef, useState } from 'react'
+import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Wire } from '../wire'
+import { checks } from './checks'
 import { Head, Messages } from './parts'
 import { useReset } from './use-reset'
 import './field.css'
@@ -16,7 +17,10 @@ export interface FieldProps
   value?: string | undefined
   defaultValue?: string | undefined
   onValueChange?: ComponentProps<typeof BaseField.Control>['onValueChange']
-  /** Runs when the field loses focus and, after a first error, on every change. */
+  /**
+   * Runs when the field loses focus and, after a first error, on every change. A `Form` runs it for
+   * a field that nobody has touched as well.
+   */
   check?: ((value: string) => string | undefined) | undefined
   /** A message from elsewhere, such as a server. Wins over `check`. */
   error?: string | undefined
@@ -59,6 +63,15 @@ export function Field({
     setTyped(initial.current)
     setArmed(false)
   })
+
+  useEffect(() => {
+    const control = root.current?.querySelector('.dw-field-input')
+    if (!control || !check) return
+    checks.set(control, check)
+    return () => {
+      checks.delete(control)
+    }
+  }, [check])
 
   const message = disabled ? undefined : error || (armed ? check?.(value ?? typed) : undefined)
 

@@ -452,4 +452,26 @@ describe('Form', () => {
     await userEvent.type(email(), 'c{Enter}')
     await waitFor(() => expect(summary()).toBeNull())
   })
+
+  it('finds a field that fails its own check before anybody has touched it', async () => {
+    const send = vi.fn((_: FormData) => undefined)
+    const slug = (value: string) => (/^[a-z]+$/.test(value) ? undefined : 'Only letters.')
+    render(
+      <Form onSubmit={send}>
+        {(errors) => <Field label="place" name="place" check={slug} error={errors.place} />}
+      </Form>,
+    )
+    // Nothing is said until then.
+    expect(place().getAttribute('aria-invalid')).not.toBe('true')
+    await userEvent.click(button())
+    expect(send).not.toHaveBeenCalled()
+    expect(links().map((link) => link.textContent)).toEqual(['place: Only letters.'])
+    expect(place().getAttribute('aria-invalid')).toBe('true')
+    await userEvent.type(place(), 'a')
+    expect(place().getAttribute('aria-invalid')).not.toBe('true')
+    await userEvent.type(place(), '1{Enter}')
+    expect(send).not.toHaveBeenCalled()
+    await userEvent.type(place(), '{Backspace}{Enter}')
+    expect(send.mock.lastCall?.[0].get('place')).toBe('a')
+  })
 })

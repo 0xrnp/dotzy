@@ -1,3 +1,5 @@
+import { checks } from '../field/checks'
+
 /** What is wrong, by the `name` of a field. */
 export type FormErrors = Readonly<Record<string, string | undefined>>
 
@@ -135,9 +137,11 @@ export function problemsIn(
     if (message && said[nameIn(boxOf(note, controls, fields))] !== message) add(note, message)
   }
   for (const control of controls) {
-    if (part.contains(control) && control.willValidate && !control.validity.valid) {
-      add(control, control.validationMessage)
-    }
+    if (!part.contains(control) || !control.willValidate) continue
+    const message = control.validity.valid
+      ? checks.get(control)?.(control.value)
+      : control.validationMessage
+    if (message) add(control, message)
   }
   addNamed(more, true)
   return all()
