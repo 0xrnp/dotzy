@@ -63,7 +63,10 @@
   .dw-sources-excerpt {
     display: block;
   }
+  /* Its room is there before the first mark is, so that the words beside it stay where they are. */
   .dw-sources-back {
+    align-self: start;
+    min-width: 24px;
     text-align: end;
   }
   .dw-sources-end > .dw-button {
