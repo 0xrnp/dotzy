@@ -6,6 +6,7 @@ import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Field } from '../field'
 import type { FormErrors } from '../form'
+import { Select } from '../select'
 import { type FormStep, FormSteps, type FormStepsProps } from '.'
 
 const steps: FormStep[] = [
@@ -322,5 +323,26 @@ describe('FormSteps', () => {
     await press('Send')
     expect(send).not.toHaveBeenCalled()
     screen.getByRole('link', { name: 'note: Too short.' })
+  })
+
+  it('asks for a choice as well, but not for a list that was only opened', async () => {
+    const options = [
+      { value: 'air', label: 'air' },
+      { value: 'sea', label: 'sea' },
+    ]
+    const way = <Select label="way" name="way" options={options} />
+    const { container } = render(<View steps={[{ id: 'a', label: 'a', children: way }]} />)
+    const choose = async (name: string) => {
+      await userEvent.click(screen.getByRole('combobox', { name: 'way' }))
+      await userEvent.click(await screen.findByRole('option', { name }))
+      await waitFor(() => expect(screen.queryByRole('option')).toBeNull())
+    }
+    await userEvent.click(screen.getByRole('combobox', { name: 'way' }))
+    await userEvent.keyboard('{Escape}')
+    expect(asks()).toBe(false)
+    await choose('sea')
+    await waitFor(() => expect(asks()).toBe(true))
+    act(() => container.querySelector('form')?.reset())
+    expect(asks()).toBe(false)
   })
 })

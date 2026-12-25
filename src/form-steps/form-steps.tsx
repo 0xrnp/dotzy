@@ -53,6 +53,14 @@ const together = (all: readonly (FormErrors | undefined)[]): FormErrors =>
     all.flatMap((errors) => Object.entries(errors ?? {}).filter(([, message]) => message)),
   )
 
+/** What a form would send, as one text. */
+const textOf = (form: HTMLFormElement) =>
+  JSON.stringify(
+    [...new FormData(form)].map(([name, value]) =>
+      typeof value === 'string' ? [name, value] : [name, value.name, value.size],
+    ),
+  )
+
 const stepOf = (target: Element | undefined) =>
   target?.closest(`[${PART}]`)?.getAttribute(PART) ?? undefined
 
@@ -99,6 +107,20 @@ export function FormSteps({
   const typed = useRef(0)
   const [touched, setTouched] = useState(0)
   const [sent, setSent] = useState(0)
+  // A choice in a list that opens over the page gives no input event, but the focus comes back.
+  const seen = useRef<string>(undefined)
+  const [looks, setLooks] = useState(0)
+  const look = () => setLooks((n) => n + 1)
+  useEffect(() => {
+    const form = box.current?.closest('form')
+    if (!form) return
+    const now = textOf(form)
+    if (looks > 0 && seen.current !== undefined && seen.current !== now) {
+      typed.current += 1
+      setTouched(typed.current)
+    }
+    seen.current = now
+  }, [looks])
   const unsent = askBeforeLeaving && touched > sent
   useEffect(() => {
     if (!unsent) return
@@ -189,7 +211,12 @@ export function FormSteps({
         formProps.onReset?.(event)
         if (event.defaultPrevented || event.target !== event.currentTarget) return
         setSent(typed.current)
+        seen.current = undefined
         go(steps[0]?.id)
+      }}
+      onFocus={(event) => {
+        formProps.onFocus?.(event)
+        look()
       }}
       onSubmit={(event) => {
         formProps.onSubmit?.(event)
