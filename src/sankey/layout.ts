@@ -1,7 +1,7 @@
 import type { Point } from '../engine/geometry'
 import type { Signal } from '../engine/signal'
 import type { Tone } from '../engine/wire'
-import { amountOf } from '../plot/read'
+import { amountOf, field, signalAt, textAt } from '../plot/read'
 import { arrange, linkKey, type Slot } from '../wire-graph/layout'
 import { type Segment, untangle } from './untangle'
 
@@ -29,9 +29,11 @@ export interface NodeModel {
   id: string
   label: string
   column: number
-  /** What comes in and what goes out. */
+  /** What comes in from others, and what goes out to them. */
   in: number
   out: number
+  /** What flows into itself. It is told, and not drawn. */
+  self: number
   top: number
   height: number
 }
@@ -75,17 +77,27 @@ export interface CleanLink extends Omit<SankeyLink, 'value'> {
   value: number
 }
 
+/** Only the known fields, because a page may have others that nobody can write or compare. */
+export function readNodes(nodes: readonly SankeyNode[]): SankeyNode[] {
+  return nodes.flatMap((node): SankeyNode[] => {
+    const id = textAt(node, 'id')
+    return id === undefined
+      ? []
+      : [{ id, label: textAt(node, 'label'), color: textAt(node, 'color') }]
+  })
+}
+
 /** Adds up what runs between the same two nodes, and leaves out what is nothing. */
 export function readLinks(links: readonly SankeyLink[]): CleanLink[] {
   const known = new Map<string, CleanLink>()
   for (const link of links) {
-    const value = amountOf(link.value)
-    if (!value) continue
-    const [from, to] = [String(link.from), String(link.to)]
+    const value = amountOf(field(link, 'value'))
+    const [from, to] = [textAt(link, 'from'), textAt(link, 'to')]
+    if (!value || from === undefined || to === undefined) continue
     const key = linkKey({ from, to })
     const same = known.get(key)
     if (same) same.value += value
-    else known.set(key, { ...link, from, to, value })
+    else known.set(key, { from, to, value, signal: signalAt(link), color: textAt(link, 'color') })
   }
   return [...known.values()]
 }
@@ -115,15 +127,15 @@ export function readSankey(
   links: readonly CleanLink[],
   wanted: number | undefined,
 ): SankeyModel {
-  const all = links.toSorted((a, b) => b.value - a.value)
+  const others = links.filter(({ from, to }) => from !== to)
+  const all = others.toSorted((a, b) => b.value - a.value)
   const drawn = new Set(all.slice(0, MOST))
   // In the order of the page, which is the order of nodes that nothing else decides.
-  const shown = links.filter((link) => drawn.has(link))
-  const known = new Map(nodes.map((node) => [String(node.id), node]))
-  const used = new Set(shown.flatMap(({ from, to }) => [from, to]))
+  const between = others.filter((link) => drawn.has(link))
+  const known = new Map(nodes.map((node) => [node.id, node]))
+  const itself = links.filter(({ from, to }) => from === to)
+  const used = new Set([...between, ...itself].flatMap(({ from, to }) => [from, to]))
   const ids = new Set([...known.keys(), ...used])
-  // What flows into itself has no line of its own, and is told by the table.
-  const between = shown.filter(({ from, to }) => from !== to)
   const { columns: start, routes } = arrange(
     [...ids].filter((id) => used.has(id)),
     between.map(({ from, to }) => ({ from, to })),
@@ -249,13 +261,14 @@ export function readSankey(
     }
   }
 
-  const sums = new Map<string, { in: number; out: number }>()
+  const sums = new Map<string, { in: number; out: number; self: number }>()
   const sumOf = (id: string) => {
-    const sum = sums.get(id) ?? { in: 0, out: 0 }
+    const sum = sums.get(id) ?? { in: 0, out: 0, self: 0 }
     sums.set(id, sum)
     return sum
   }
-  for (const { from, to, value } of links) {
+  for (const { from, value } of itself) sumOf(from).self += value
+  for (const { from, to, value } of others) {
     sumOf(from).out += value
     sumOf(to).in += value
   }
@@ -264,7 +277,7 @@ export function readSankey(
     columns: columns.length,
     height,
     named,
-    hidden: links.length - shown.length,
+    hidden: others.length - between.length,
     nodes: places.flatMap((column) =>
       column.flatMap(({ slot, y, height: tall }): NodeModel[] => {
         if (slot.node === null) return []

@@ -1,3 +1,5 @@
+import type { Signal } from '../engine/signal'
+
 /** Larger than this cannot be added up or drawn without losing the rest of the picture. */
 const MOST = 1e300
 
@@ -8,6 +10,31 @@ export function field(row: unknown, key: string): unknown {
   } catch {
     return undefined
   }
+}
+
+/** A field that is text. A number is written out, and anything else is missing. */
+export function textAt(row: unknown, key: string): string | undefined {
+  const value = field(row, key)
+  return typeof value === 'string' || typeof value === 'number' ? String(value) : undefined
+}
+
+const SIGNALS: Readonly<Record<Signal, true>> = {
+  idle: true,
+  lit: true,
+  live: true,
+  busy: true,
+  done: true,
+  strained: true,
+  failed: true,
+  down: true,
+  open: true,
+}
+const isSignal = (text: string): text is Signal => Object.hasOwn(SIGNALS, text)
+
+/** The `signal` of a row, when it is one that there is. */
+export function signalAt(row: unknown): Signal | undefined {
+  const text = textAt(row, 'signal')
+  return text !== undefined && isSignal(text) ? text : undefined
 }
 
 export const numberOf = (value: unknown): number | null =>
@@ -62,9 +89,18 @@ export function shortWriter(locale: string | undefined, digits = 2): (value: num
 
 /** The smallest share that is written out. */
 const LEAST = 0.001
+/** From here on a share is written as a power of ten, or it fills the page. */
+const HUGE = 1e7
 /** Writes shares, and never says 0% of something that is there. */
 export function shareWriter(locale: string | undefined): (share: number) => string {
   const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 })
-  return (share) =>
-    share > 0 && share < LEAST ? `< ${percent.format(LEAST)}` : percent.format(share)
+  const huge = new Intl.NumberFormat(locale, {
+    style: 'percent',
+    notation: 'scientific',
+    maximumFractionDigits: 2,
+  })
+  return (share) => {
+    if (share > 0 && share < LEAST) return `< ${percent.format(LEAST)}`
+    return (share >= HUGE ? huge : percent).format(share)
+  }
 }

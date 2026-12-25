@@ -1,6 +1,7 @@
 import { Board } from '../engine/board'
 import { makeTrack, type Track } from '../engine/geometry'
 import { noise } from '../engine/painters/shared'
+import { traffic } from '../engine/painters/stipple'
 import type { Signal } from '../engine/signal'
 import { type Motion, type Tone, Wire } from '../engine/wire'
 import { columnAt, pathOf, type SankeyModel } from './layout'
@@ -15,6 +16,17 @@ const MOST = 420
 const MOVE_SECONDS = 0.35
 /** Strength of what does not move while nothing is pointed at. */
 const RESTING = 0.45
+/** All wires of a bundle look like this. */
+const WIRE = {
+  strands: 1,
+  weight: 1.25,
+  swell: 0,
+  sag: 6,
+  gap: 6,
+  glow: 0,
+  sparks: 0,
+  still: true,
+} as const
 const NOWHERE: Track = { points: [], length: 0 }
 
 export interface FlowsFrame {
@@ -30,6 +42,8 @@ interface Bundle {
   fromThick: number
   back: boolean
   wires: Wire[]
+  /** What runs along each of the wires, on a canvas of its own. */
+  runs: Wire[]
 }
 
 interface Bar {
@@ -42,11 +56,20 @@ interface Bar {
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 
-/** Draws every flow as a bundle of wires. How many there are says how much flows. */
+const isBusy = (signal: Signal) => signal === 'live' || signal === 'busy'
+
+/**
+ * Draws every flow as a bundle of wires. How many there are says how much flows. The wires are drawn
+ * when they change, and only what runs along them is drawn in every frame: with 300 flows that is
+ * a small part of all dots.
+ */
 export class Flows {
   readonly #board: Board
-  /** The board holds this same array. */
+  readonly #traffic: Board
+  /** The boards hold these same arrays. */
   readonly #wires: Wire[] = []
+  readonly #runs: Wire[] = []
+  #paused = false
   #bundles = new Map<string, Bundle>()
   #bars = new Map<string, Bar>()
   #frame: FlowsFrame | null = null
@@ -54,7 +77,7 @@ export class Flows {
   #width = 0
   #t = 1
 
-  constructor(canvas: HTMLCanvasElement, motion: Motion) {
+  constructor(canvas: HTMLCanvasElement, above: HTMLCanvasElement, motion: Motion) {
     this.#board = new Board(canvas, {
       wires: this.#wires,
       motion,
@@ -67,18 +90,31 @@ export class Flows {
         if (this.#t === 1) return false
         this.#t = now === 'off' ? 1 : Math.min(1, this.#t + dt / MOVE_SECONDS)
         this.#place()
+        this.#traffic.wake()
         return this.#t < 1
       },
     })
+    this.#traffic = new Board(above, {
+      wires: this.#runs,
+      painter: traffic,
+      motion,
+      tracks: () => this.#runs.map((wire) => wire.track ?? NOWHERE),
+    })
   }
 
-  adapt(motion: Motion, revision: string): void {
+  /** Paused, nothing runs, but what changes still moves there. */
+  adapt(motion: Motion, revision: string, paused: boolean): void {
+    this.#paused = paused
+    this.#show()
     this.#board.update({ motion })
+    this.#traffic.update({ motion: paused && motion === 'lively' ? 'calm' : motion })
     this.#board.refresh(revision)
+    this.#traffic.refresh(revision)
   }
 
   destroy(): void {
     this.#board.destroy()
+    this.#traffic.destroy()
   }
 
   update(frame: FlowsFrame): void {
@@ -96,26 +132,22 @@ export class Flows {
       const same = old?.stops.length === stops.length
       const count = Math.max(1, Math.round(thick / apart))
       const wires = old?.wires.slice(0, count) ?? []
-      while (wires.length < count) {
-        const wire = new Wire({
-          strands: 1,
-          weight: 1.25,
-          swell: 0,
-          sag: 6,
-          gap: 6,
-          glow: 0,
-          sparks: 0,
-          still: true,
-        })
-        // Spread, so that the traffic of neighbours does not march in step.
-        wire.phase = noise(wires.length * 5.3 + bundles.size * 17.9)
-        wires.push(wire)
+      // Spread, so that the marks of neighbours do not stand in step.
+      const make = (i: number) => {
+        const wire = new Wire(WIRE)
+        wire.phase = noise(i * 5.3 + bundles.size * 17.9)
+        return wire
       }
+      while (wires.length < count) wires.push(make(wires.length))
+      const busy = isBusy(frame.looks.get(key)?.signal ?? 'idle')
+      const runs = busy ? (old?.runs.slice(0, count) ?? []) : []
+      while (busy && runs.length < count) runs.push(make(runs.length))
       bundles.set(key, {
         stops,
         thick,
         back,
         wires,
+        runs,
         from:
           old && same
             ? old.stops.map((stop, i) => ({
@@ -148,10 +180,12 @@ export class Flows {
       ...[...bundles.values()].flatMap(({ wires }) => wires),
       ...[...bars.values()].map(({ wire }) => wire),
     )
+    this.#runs.splice(0, this.#runs.length, ...[...bundles.values()].flatMap(({ runs }) => runs))
     this.#t = first ? 1 : 0
     this.#show()
-    if (first) for (const wire of this.#wires) wire.jump()
+    if (first) for (const wire of [...this.#wires, ...this.#runs]) wire.jump()
     this.#board.layout()
+    this.#traffic.layout()
   }
 
   /** Lights some flows and nodes. `null` for none. */
@@ -167,14 +201,23 @@ export class Flows {
 
   #show(): void {
     const { looks } = this.#frame ?? {}
-    for (const [key, { wires }] of this.#bundles) {
+    for (const [key, { wires, runs }] of this.#bundles) {
       const { signal = 'idle', color } = looks?.get(key) ?? {}
       const lit = this.#lit?.has(key) ?? false
+      for (const run of runs) {
+        run.color = color
+        run.show(signal)
+        // Loading goes on in calm motion, but not when it is stopped.
+        run.essential = signal === 'busy' && !this.#paused
+      }
       for (const wire of wires) {
         wire.color = color
         // A gap in the middle would look like flows that end there.
         if (signal === 'failed') wire.show('down')
-        else if (lit) wire.show(signal === 'idle' ? 'lit' : signal, 1)
+        else if (lit) {
+          wire.show(signal === 'idle' ? 'lit' : signal, 1)
+          if (isBusy(signal)) wire.set({ flow: 0 })
+        } else if (isBusy(signal)) wire.show('idle')
         else if (signal === 'idle' && this.#lit === null) {
           // Lit, so that the picture stands out, but not as strong as what is pointed at.
           wire.show('idle', 1)
@@ -193,7 +236,7 @@ export class Flows {
     if (!model || this.#width <= 0) return
     const share = this.#share()
     const at = (column: number) => PAD + columnAt(column, model.columns, this.#width)
-    for (const { stops, from, thick, fromThick, back, wires } of this.#bundles.values()) {
+    for (const { stops, from, thick, fromThick, back, wires, runs } of this.#bundles.values()) {
       const now = stops.map(({ column, y }, i) => ({
         x: at(column),
         y: PAD + mix(from[i]?.y ?? y, y, share),
@@ -202,6 +245,8 @@ export class Flows {
       wires.forEach((wire, i) => {
         const path = pathOf(now, ((i + 0.5) / wires.length - 0.5) * wide)
         wire.track = makeTrack(back ? path.reverse() : path)
+        const run = runs[i]
+        if (run) run.track = wire.track
       })
     }
     for (const { column, top, height, from, wire } of this.#bars.values()) {

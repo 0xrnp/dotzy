@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import { Dotzy } from '../look/provider'
 import { Sankey, type SankeyLink, type SankeyProps } from '.'
 import { hit, readLinks, readSankey } from './layout'
 
@@ -95,9 +96,53 @@ describe('Sankey', () => {
     expect(container.innerHTML).not.toMatch(/NaN|Infinity/)
     // Only what flows into itself: nothing to draw a line for, but it is told.
     rerender(sankey({ links: [{ from: 'a', to: 'a', value: 5 }] }))
-    expect(said()).toBe('a: 5 in, 5 out')
+    expect(said()).toBe('a: 5 to itself')
     expect(problems).not.toHaveBeenCalled()
     problems.mockRestore()
+  })
+
+  it('reads only the fields that it knows', () => {
+    const itself: { id: string; loop?: unknown } = { id: 'shop' }
+    itself.loop = itself
+    const odd = [null, { from: 'a', to: 'b', value: 1, size: 3n }, 7] as unknown as SankeyLink[]
+    render(sankey({ links: odd, nodes: [itself, null, { id: 'a', label: 'A', n: 1n }] as never }))
+    act(() => slider().focus())
+    expect(said()).toBe('A: 1 out')
+  })
+
+  it('tells what flows into itself under the picture, and not in the sums', () => {
+    render(sankey({ links: [...links, { from: 'shop', to: 'shop', value: 7 }] }))
+    expect(screen.getByText('shop: 7 to itself')).toBeTruthy()
+    act(() => slider().focus())
+    const all = Array.from({ length: 8 }, (_, i) => {
+      fireEvent.change(slider(), { target: { value: String(i) } })
+      return said()
+    })
+    expect(all).toContain('shop: 80 in, 30 out, 7 to itself')
+    expect(all).toContain('shop to paid: 30, 100% of shop, strained')
+  })
+
+  it('writes in and out beside a name where they differ', () => {
+    render(sankey())
+    expect(screen.getByTitle('shop').textContent).toBe('shop80 in, 30 out')
+    expect(screen.getByTitle('paid').textContent).toBe('paid40')
+  })
+
+  it('has a table of the 200 largest at most', () => {
+    const many = Array.from({ length: 900 }, (_, i) => ({ from: 'a', to: `b${i}`, value: i + 1 }))
+    render(sankey({ links: many }))
+    expect(screen.getAllByRole('row')).toHaveLength(201)
+    expect(screen.getByRole('cell', { name: '900' })).toBeTruthy()
+  })
+
+  it('can be stopped while a flow is busy, also in calm motion', async () => {
+    const busy = [{ from: 'a', to: 'b', value: 1, signal: 'busy' as const }]
+    const { rerender } = render(<Dotzy motion="lively">{sankey({ links: busy })}</Dotzy>)
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeTruthy()
+    rerender(<Dotzy motion="calm">{sankey({ links: busy })}</Dotzy>)
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeTruthy()
+    rerender(<Dotzy motion="calm">{sankey({ live: true })}</Dotzy>)
+    expect(screen.queryByRole('button', { name: 'Pause' })).toBeNull()
   })
 
   it('tells empty from loading', () => {

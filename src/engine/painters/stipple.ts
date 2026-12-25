@@ -3,6 +3,27 @@ import { clamp, droop, noise, type Painter, smooth } from './shared'
 
 const spot: Spot = { x: 0, y: 0, nx: 0, ny: 0 }
 
+/** The marks that run along a wire, without the wire. */
+export const traffic: Painter = (ctx, wire, palette) => {
+  const { track, value, options } = wire
+  if (!track?.length) return
+  const { length } = track
+  const strength = value.flow * (1 - value.snap)
+  if (strength <= 0.02) return
+  const count = Math.max(1, Math.round(length / options.every))
+  ctx.fillStyle = palette.solid(value.weave > 0.5 ? 'strain' : wire.light)
+  for (let j = 0; j < count; j++) {
+    const p = ((wire.phase + j / count) % 1) * length
+    const alpha = strength * smooth(p / 18) * smooth((length - p) / 18)
+    for (let tail = 0; tail < 6 && p >= tail * 3.2; tail++) {
+      spotAt(track, p - tail * 3.2, spot)
+      const size = (2.6 - tail * 0.3) * (options.weight > 1.6 ? 1.3 : 1.1)
+      ctx.globalAlpha = alpha * (1 - tail / 6)
+      ctx.fillRect(spot.x - size / 2, spot.y - size / 2, size, size)
+    }
+  }
+}
+
 /** Strands made of small square dots. */
 export const stipple: Painter = (ctx, wire, palette) => {
   const { track, value, options } = wire
@@ -64,21 +85,7 @@ export const stipple: Painter = (ctx, wire, palette) => {
     }
   }
 
-  const traffic = value.flow * (1 - value.snap)
-  if (traffic > 0.02) {
-    const count = Math.max(1, Math.round(length / options.every))
-    ctx.fillStyle = palette.solid(value.weave > 0.5 ? 'strain' : wire.light)
-    for (let j = 0; j < count; j++) {
-      const p = ((wire.phase + j / count) % 1) * length
-      const alpha = traffic * smooth(p / 18) * smooth((length - p) / 18)
-      for (let tail = 0; tail < 6 && p >= tail * 3.2; tail++) {
-        spotAt(track, p - tail * 3.2, spot)
-        const size = (2.6 - tail * 0.3) * (weight > 1.6 ? 1.3 : 1.1)
-        ctx.globalAlpha = alpha * (1 - tail / 6)
-        ctx.fillRect(spot.x - size / 2, spot.y - size / 2, size, size)
-      }
-    }
-  }
+  traffic(ctx, wire, palette)
 
   if (wire.head > 0.02 && options.glow > 0 && lit > 1) {
     spotAt(track, lit, spot)
