@@ -81,8 +81,10 @@ export interface GameBoardProps
   onDraw?: ((board: GameScreen) => void) | undefined
   /** Called before a game that is over starts again. */
   onRestart?: (() => void) | undefined
-  /** Called for every dot a press or a drag passes. Swipes then steer nothing. */
-  onPointer?: ((at: GamePointer) => void) | undefined
+  /**
+   * Called for every dot a press or a drag passes, `first` at the press. Swipes then steer nothing.
+   */
+  onPointer?: ((at: GamePointer, first: boolean) => void) | undefined
   /** Called for every key at once, also while it rests. Return `true` to keep the key from the game. */
   onPress?: ((key: GameKey) => unknown) | undefined
   /** Time goes, when the page keeps it. */
@@ -491,8 +493,8 @@ export function GameBoard({
     } else start()
   }
 
-  const press = (key: GameKey, repeat = false) => {
-    if (onPress?.(key) === true || repeat) return
+  /** Gives the game a key for its next step, and starts it with a direction. */
+  const queue = (key: GameKey) => {
     const now = latest.current
     if (now.over || now.paused) return
     if (!now.running) {
@@ -500,6 +502,10 @@ export function GameBoard({
       start()
     }
     play.current.pressed = [...play.current.pressed.slice(-7), key]
+  }
+
+  const press = (key: GameKey, repeat = false) => {
+    if (onPress?.(key) !== true && !repeat) queue(key)
   }
 
   const startByHand = () => {
@@ -527,11 +533,15 @@ export function GameBoard({
     const onBoard = event.currentTarget === field.current
     if (!onBoard || (event.key !== 'Enter' && event.key !== ' ')) return
     event.preventDefault()
-    const acts = event.key === ' ' && actionLabel !== undefined
-    if (acts && latest.current.running) {
+    if (event.key === ' ') {
       play.current.held.add('action')
-      press('action', event.repeat)
-    } else if (!event.repeat) toggle()
+      if (!event.repeat && onPress?.('action') === true) return
+      if (actionLabel !== undefined && latest.current.running) {
+        if (!event.repeat) queue('action')
+        return
+      }
+    }
+    if (!event.repeat) toggle()
   }
 
   const keyUp = (event: KeyboardEvent<HTMLElement>) => {
@@ -550,7 +560,7 @@ export function GameBoard({
     const state = play.current
     state.swipe = { x: event.clientX, y: event.clientY, done: false }
     state.pointer = point(event, true)
-    if (state.pointer && onPointer) onPointer(state.pointer)
+    if (state.pointer && onPointer) onPointer(state.pointer, true)
   }
 
   const pointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -563,7 +573,7 @@ export function GameBoard({
     if (onPointer) {
       if (!at) return
       const passed = before ? cellsTo(before, at) : [at]
-      for (const cell of passed) onPointer({ ...cell, down: true })
+      for (const cell of passed) onPointer({ ...cell, down: true }, false)
       return
     }
     const [x, y] = [event.clientX - swipe.x, event.clientY - swipe.y]

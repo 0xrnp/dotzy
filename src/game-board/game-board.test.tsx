@@ -147,6 +147,17 @@ describe('GameBoard', () => {
     expect(pressed()).toEqual(['right'])
   })
 
+  it('asks the page about the space bar before it starts or pauses', async () => {
+    const onPress = vi.fn((pressed: GameKey) => pressed === 'action')
+    const { board, onRunningChange } = setup({ onPress })
+    key(board(), ' ')
+    key(board(), ' ', { repeat: true })
+    expect(onPress.mock.calls).toEqual([['action']])
+    expect(onRunningChange).not.toHaveBeenCalled()
+    key(board(), 'Enter')
+    expect(onRunningChange).toHaveBeenCalledWith(true)
+  })
+
   it('stops at once when a step says so', async () => {
     const onStep = vi.fn(() => false)
     const { onRunningChange } = setup({ onStep, rate: 60 })
@@ -380,6 +391,7 @@ describe('GameBoard', () => {
       Object.defineProperty(event, 'isPrimary', { value: true })
       fireEvent(board(), event)
     }
+    expect(onPointer.mock.calls.map(([, first]) => first)).toEqual([true, false, false, false])
     expect(onPointer.mock.calls.map(([at]) => [at.column, at.row])).toEqual([
       [0, 0],
       [1, 0],
