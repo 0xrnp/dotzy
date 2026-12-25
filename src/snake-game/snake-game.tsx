@@ -55,6 +55,7 @@ export interface SnakeGameProps
   columns?: number | undefined
   /** Dots from top to bottom, from 6 to 40. */
   rows?: number | undefined
+  /** How fast the snake moves. Give it to keep the speed yourself. */
   speed?: SnakeSpeed | undefined
   /** Where `speed` starts, when the component keeps it. */
   defaultSpeed?: SnakeSpeed | undefined

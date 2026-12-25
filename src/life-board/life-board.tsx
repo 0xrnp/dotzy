@@ -73,6 +73,7 @@ export interface LifeBoardProps
   patterns?: readonly LifePattern[] | undefined
   /** The name of the pattern that is on the board at first. An empty board for an unknown name. */
   defaultPattern?: string | undefined
+  /** How fast the generations follow. Give it to keep the speed yourself. */
   speed?: LifeSpeed | undefined
   /** Where `speed` starts, when the component keeps it. */
   defaultSpeed?: LifeSpeed | undefined
