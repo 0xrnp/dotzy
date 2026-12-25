@@ -172,7 +172,7 @@ export function TagField({
             {tags.map((tag, i) => (
               <li
                 // The one that was there already is drawn again, which makes it answer.
-                key={known.tag === tag ? `${tag} ${known.times}` : tag}
+                key={`${known.tag === tag ? known.times : 0} ${tag}`}
                 className="dw-combobox-chip dw-tag-field-tag"
                 data-known={(known.tag === tag && known.times > 0) || undefined}
                 data-locked={locked || undefined}

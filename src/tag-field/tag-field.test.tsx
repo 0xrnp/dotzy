@@ -270,4 +270,14 @@ describe('TagField', () => {
     act(() => form.reset())
     expect(tags()).toEqual(['a'])
   })
+
+  it('keeps tags apart that differ in a number at the end', async () => {
+    const complain = vi.spyOn(console, 'error').mockImplementation(() => {})
+    render(<View defaultValue={['step', 'step 1']} />)
+    await userEvent.type(input(), 'step{Enter}')
+    expect(complain).not.toHaveBeenCalled()
+    complain.mockRestore()
+    await userEvent.click(remover('step 1'))
+    expect(tags()).toEqual(['step'])
+  })
 })
