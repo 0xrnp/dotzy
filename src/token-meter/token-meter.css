@@ -1,0 +1,124 @@
+@layer dotwork {
+  .dw-tokens {
+    width: 100%;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .dw-tokens-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .dw-tokens-label {
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-tokens-reading {
+    color: var(--dw-quiet);
+    font-size: 0.875em;
+  }
+  .dw-tokens-warning {
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-tokens[data-level="near"] :is(.dw-tokens-reading, .dw-tokens-warning) {
+    color: var(--dw-strain);
+  }
+  .dw-tokens[data-level="over"] :is(.dw-tokens-reading, .dw-tokens-warning) {
+    color: var(--dw-hot);
+  }
+
+  /* Dots stand in rows of 4 pixels, and these are whole rows. */
+  .dw-tokens-track {
+    position: relative;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    height: 20px;
+    margin: 6px 0 8px;
+  }
+  .dw-tokens-part {
+    flex: 0 0 0;
+    min-width: 4px;
+    height: 100%;
+    transition: flex-grow var(--dw-move-reflow);
+  }
+  .dw-tokens-free {
+    flex: 0 0 0;
+    min-width: 0;
+    transition: flex-grow var(--dw-move-reflow);
+  }
+  .dw-tokens-free > .dw-wire {
+    height: 20px;
+  }
+  .dw-tokens-track:dir(rtl) .dw-wire {
+    transform: scaleX(-1);
+  }
+  .dw-tokens-limit {
+    position: absolute;
+    inset-block: -4px;
+    inset-inline-start: var(--dw-tokens-limit);
+    width: 3px;
+    outline: 2px solid var(--dw-ground);
+    background: var(--dw-hot);
+  }
+
+  /* Five drawings of the same dots. The colour is only a help. */
+  .dw-tokens [data-pattern] {
+    background: currentColor;
+    mask: var(--dw-fill-lit);
+  }
+  .dw-tokens [data-pattern="2"] {
+    mask: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 4px 8px round;
+  }
+  .dw-tokens [data-pattern="3"] {
+    mask: radial-gradient(circle, #000 2.4px, transparent 2.9px) 0 0 / 7px 7px round;
+  }
+  .dw-tokens [data-pattern="4"] {
+    mask: radial-gradient(circle, #000 1.3px, transparent 1.7px) 0 0 / 8px 4px round;
+  }
+  .dw-tokens [data-pattern="5"] {
+    mask:
+      radial-gradient(circle at 25% 25%, #000 1.2px, transparent 1.6px) 0 0 / 8px 8px,
+      radial-gradient(circle at 75% 75%, #000 1.2px, transparent 1.6px) 0 0 / 8px 8px;
+  }
+
+  .dw-tokens-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875em;
+  }
+  .dw-tokens-list > li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto 5ch;
+    gap: 0 12px;
+    align-items: baseline;
+    padding: 3px 0;
+    line-height: 1.5;
+  }
+  .dw-tokens-swatch {
+    align-self: start;
+    height: 16px;
+    margin-top: 3px;
+  }
+  .dw-tokens-rest,
+  .dw-tokens-note,
+  .dw-tokens-share {
+    color: var(--dw-quiet);
+  }
+  .dw-tokens-most {
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-tokens-count,
+  .dw-tokens-share {
+    text-align: end;
+  }
+  @media (forced-colors: active) {
+    .dw-tokens [data-pattern] {
+      background: CanvasText;
+    }
+  }
+}
