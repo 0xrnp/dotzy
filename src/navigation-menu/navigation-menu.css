@@ -157,6 +157,10 @@
     font-size: 0.875em;
     line-height: 1.45;
   }
+  /* Quiet text does not stand out enough from what marks the hover. */
+  .dw-nav-card:hover .dw-nav-card-text {
+    color: var(--dw-ink);
+  }
   @media (max-width: 500px) {
     .dw-nav-content > ul {
       grid-template-columns: minmax(0, 1fr);

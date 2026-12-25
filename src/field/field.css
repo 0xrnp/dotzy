@@ -36,7 +36,7 @@
     resize: vertical;
   }
   .dw-field-input::placeholder {
-    color: var(--dw-faint);
+    color: var(--dw-quiet);
   }
   .dw-field-input:disabled {
     color: var(--dw-quiet);

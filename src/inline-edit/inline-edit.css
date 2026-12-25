@@ -40,7 +40,7 @@
     outline-offset: 2px;
   }
   .dw-inline-text > [data-empty] {
-    color: var(--dw-faint);
+    color: var(--dw-quiet);
   }
   .dw-inline-size {
     visibility: hidden;
@@ -53,7 +53,7 @@
     resize: none;
   }
   .dw-inline-input::placeholder {
-    color: var(--dw-faint);
+    color: var(--dw-quiet);
   }
   .dw-inline[data-disabled] .dw-inline-text {
     color: var(--dw-quiet);

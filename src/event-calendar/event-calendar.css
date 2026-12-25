@@ -128,7 +128,7 @@
     margin-inline-start: -4px;
   }
   .dw-cal-cell[data-outside] {
-    color: var(--dw-faint);
+    color: var(--dw-quiet);
   }
   .dw-cal-cell[data-today] .dw-cal-number {
     border-color: var(--dw-accent);

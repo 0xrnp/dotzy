@@ -63,7 +63,7 @@
     padding-block: 2px;
   }
   .dw-combobox-input::placeholder {
-    color: var(--dw-faint);
+    color: var(--dw-quiet);
   }
   .dw-combobox-input:disabled {
     color: var(--dw-quiet);
