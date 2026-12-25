@@ -1,5 +1,6 @@
 import { Popover as Base } from '@base-ui/react/popover'
 import { type ReactNode, useId, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useDotwork } from '../look/provider'
 import { useLive } from '../look/use-live'
 import './definition.css'
@@ -58,6 +59,10 @@ export function Definition({
               if (!event.currentTarget.matches(':focus-visible') || open) return
               byFocus.current = true
               set(true)
+            }}
+            onKeyDown={(event) => {
+              // Gone before the focus moves on. A popup that is still open would catch it and drop it.
+              if (event.key === 'Tab') flushSync(() => set(false))
             }}
             onBlur={() => {
               byFocus.current = false

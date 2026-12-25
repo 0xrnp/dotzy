@@ -106,6 +106,7 @@ describe('Definition', () => {
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'fsync' }))
     await userEvent.tab()
     await waitFor(() => expect(popup()).toBeNull())
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'next' }))
   })
 
   it('opens on a press and closes on Escape', async () => {
