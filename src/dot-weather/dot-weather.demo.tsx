@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Demo } from '../../site/demo'
+import { Select } from '../select'
 import { Switch } from '../switch'
-import { SegmentedControl } from '../toggle'
 import { DotWeather, type DotWeatherKind } from '.'
 
 const places: Record<DotWeatherKind, { degrees: number; text: string }> = {
@@ -45,12 +45,11 @@ function DotWeatherDemo() {
         <p style={{ maxWidth: '27em', margin: 0 }}>{text}</p>
       </DotWeather>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 32px' }}>
-        <SegmentedControl
+        <Select
           label="weather"
           options={kinds.map((value) => ({ value, label: value }))}
           value={weather}
-          onValueChange={setWeather}
-          style={{ flex: '1 1 480px' }}
+          onValueChange={(value) => setWeather(value as DotWeatherKind)}
         />
         <Switch checked={night} onCheckedChange={setNight}>
           night

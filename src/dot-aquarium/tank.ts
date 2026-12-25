@@ -66,6 +66,8 @@ const TONES: readonly Tone[] = [
   'var(--dz-aquarium-blue)',
 ]
 
+/** Seconds that they have swum before anybody sees them. */
+const SETTLED = 9
 const MOST_CRUMBS = 42
 const MOST_BUBBLES = 60
 /** Seconds that food lies on the ground until it is gone. */
@@ -167,6 +169,7 @@ export class Tank implements Scene {
   #stock(): void {
     const [width, height] = [this.#width, this.#height]
     if (width === 0) return
+    const first = this.#fish.length === 0
     const wanted = this.#look.fish ?? locals(width)
     const colors = new Map<Tone, number>(TONES.map((tone, i) => [tone, i]))
     for (const { color } of wanted)
@@ -210,6 +213,8 @@ export class Tank implements Scene {
     })
     // Those that are far away are behind the others.
     this.#fish.sort((a, b) => a.near - b.near)
+    // They have been here for a while, so that they are not in a pile where nothing moves.
+    if (first) for (let i = 0; i < SETTLED * 30; i++) this.#swim(1 / 30)
   }
 
   step(dt: number, motion: Motion): boolean {
