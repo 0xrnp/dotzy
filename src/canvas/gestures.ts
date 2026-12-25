@@ -18,6 +18,11 @@ const HEADINGS: Partial<Record<string, readonly [Heading, number, number]>> = {
   ArrowUp: ['up', 0, -1],
   ArrowDown: ['down', 0, 1],
 }
+/** What Safari sends for two fingers on a trackpad, where others send a wheel with Ctrl. */
+interface TrackpadPinch extends MouseEvent {
+  /** How far the fingers are apart, next to how far they were at the start. */
+  scale: number
+}
 /** Pixels a press may wander before it is a drag. */
 const SLOP = 4
 /** Pixels that an arrow key moves the view. */
@@ -89,6 +94,21 @@ export function listen(root: HTMLElement, stage: Stage, handlers: GestureHandler
     },
     { ...options, passive: false },
   )
+
+  let zoomed = 1
+  const spread = (event: Event) => {
+    if (event.target instanceof Element && isOver(event.target)) return
+    event.preventDefault()
+    // An iPhone sends these as well, and its fingers are followed below.
+    if (pointers.size > 0) return
+    if (event.type === 'gesturestart') zoomed = stage.aim.zoom
+    else {
+      const pinched = event as TrackpadPinch
+      stage.zoomTo(zoomed * pinched.scale, at(pinched), false)
+    }
+  }
+  root.addEventListener('gesturestart', spread, { ...options, passive: false })
+  root.addEventListener('gesturechange', spread, { ...options, passive: false })
 
   root.addEventListener(
     'pointerdown',

@@ -118,6 +118,30 @@ describe('Canvas', () => {
     expect(wheel()).toBe(false)
   })
 
+  it('zooms with two fingers on a trackpad in Safari, and leaves fingers on glass to the pointers', async () => {
+    const onViewChange = vi.fn()
+    render(
+      <Canvas
+        label="Letters"
+        nodes={nodes}
+        defaultView={{ x: 0, y: 0, zoom: 1 }}
+        onViewChange={onViewChange}
+      />,
+    )
+    const pinch = (type: string, scale: number) => {
+      const event = new Event(type, { bubbles: true, cancelable: true })
+      return fireEvent(button('inbox'), Object.assign(event, { scale, clientX: 0, clientY: 0 }))
+    }
+    fireEvent.pointerDown(button('inbox'), { pointerType: 'touch', pointerId: 1 })
+    expect(pinch('gesturestart', 1)).toBe(false)
+    expect(pinch('gesturechange', 0.5)).toBe(false)
+    fireEvent.pointerUp(window, { pointerType: 'touch', pointerId: 1 })
+    expect(pinch('gesturestart', 1)).toBe(false)
+    expect(pinch('gesturechange', 1.5)).toBe(false)
+    await waitFor(() => expect(onViewChange).toHaveBeenCalled(), { timeout: 3000 })
+    expect(onViewChange.mock.lastCall?.[0].zoom).toBeCloseTo(1.5)
+  })
+
   it('folds a group, which takes its nodes out of reach', async () => {
     const onFoldedChange = vi.fn()
     render(<Canvas label="Letters" nodes={nodes} groups={groups} onFoldedChange={onFoldedChange} />)
