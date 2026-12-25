@@ -13,6 +13,7 @@ const GROUPS: [from: number, name: string][] = [
   [93, 'Data'],
   [100, 'AI and tools'],
   [110, 'Explaining'],
+  [118, 'Canvas'],
   [120, 'Writing'],
   [130, 'Your own site'],
 ]
