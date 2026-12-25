@@ -24,6 +24,7 @@ import { Reader } from '../plot/reader'
 import {
   type AxisModel,
   axisAt,
+  cleanRadar,
   outline,
   placeOn,
   type RadarAxis,
@@ -41,7 +42,12 @@ export interface RadarProps extends Omit<ComponentPropsWithoutRef<'figure'>, 'ch
   axes: readonly RadarAxis[]
   /** One shape each. Up to 5 can be told apart. */
   series: readonly RadarSeries[]
-  /** The value at the edge of every axis that has no `max` of its own. */
+  /**
+   * The value at the edge of every axis that has no `max` of its own. When it is left out and no
+   * axis has one, all axes share a scale that fits the largest value, so that further out is always
+   * more. When axes are in different units, give each its own `max`: then only values on the same
+   * axis can be compared.
+   */
   max?: number | undefined
   /** Writes a value of an axis. */
   format?: ((value: number, axis: string) => string) | undefined
@@ -218,6 +224,7 @@ function Picture(props: PictureProps) {
               className="dz-radar-name"
               data-picked={i === axis || undefined}
               data-beside={Math.abs(x) > 0.8 || undefined}
+              data-over={Math.abs(x) < 0.3 || undefined}
               title={label}
               aria-hidden="true"
               style={{
@@ -288,16 +295,7 @@ export function Radar({
   const [only, setOnly] = useState<string | null>(null)
 
   // These lists are usually written inline, so they are compared by what is in them.
-  const key = JSON.stringify([
-    axes,
-    series.map((one) => ({
-      key: one.key,
-      label: one.label,
-      signal: one.signal,
-      color: one.color,
-      values: axes.map((_, i) => (Number.isFinite(one.values?.[i]) ? one.values[i] : null)),
-    })),
-  ])
+  const key = JSON.stringify(cleanRadar(axes, series))
   const model = useMemo(() => {
     const [allAxes, allSeries] = JSON.parse(key) as [RadarAxis[], RadarSeries[]]
     return readRadar(allAxes, allSeries, max)
@@ -309,7 +307,7 @@ export function Radar({
   const number = useMemo(() => writer(locale), [locale])
   const read = (value: number | null, at: number) =>
     value === null ? missingText : (format?.(value, model.axes[at]?.key ?? '') ?? number(value))
-  const named = model.shapes.length > 1 || series.some(({ signal }) => wordOf(signal))
+  const named = model.shapes.length > 1 || model.shapes.some((shape) => wordOf(shape.series.signal))
 
   return (
     <PlotFigure

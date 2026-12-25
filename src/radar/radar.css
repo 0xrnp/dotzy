@@ -15,7 +15,7 @@
     justify-items: center;
     max-width: 600px;
     min-width: 0;
-    padding: 50px var(--dz-radar-names);
+    padding: 62px var(--dz-radar-names) 58px;
     font-size: 0.8125em;
     font-variant-numeric: tabular-nums;
   }
@@ -91,6 +91,10 @@
     overflow-wrap: anywhere;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
+  }
+  /* Above and below there is more room to the sides, and less to the text around it. */
+  .dz-radar-name[data-over] > span:first-child {
+    -webkit-line-clamp: 2;
   }
   .dz-radar-range {
     color: var(--dz-quiet);

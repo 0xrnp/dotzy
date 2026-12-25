@@ -46,6 +46,31 @@ describe('Radar', () => {
     ])
   })
 
+  it('reads only the fields that it knows', () => {
+    const loop: Record<string, unknown> = { key: 'loop', label: 'loop' }
+    loop.self = loop
+    const odd = [axes[0], null, { ...axes[1], size: 3n }, loop] as never
+    const series = [null, { key: 'a', label: 'Harbour', values: [1, 2, 3, 4] }] as never
+    render(radar({ axes: odd, series }))
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '1' } })
+    // The value of an axis that is none goes with it.
+    expect(said()).toBe('design: Harbour 3')
+  })
+
+  it('has one scale for all axes until one of them has its own', () => {
+    const plain = [
+      { key: 'a', label: 'a' },
+      { key: 'b', label: 'b' },
+      { key: 'c', label: 'c' },
+    ]
+    const series = [{ key: 's', label: 's', values: [1, 5, 10] }]
+    const far = (all: typeof plain) => readRadar(all, series, undefined).shapes[0]?.far
+    expect(far(plain)).toEqual([0.1, 0.5, 1])
+    expect(readRadar(plain, series, undefined).shared).toBe(true)
+    const own = plain.map((axis, i) => (i === 2 ? { ...axis, max: 100 } : axis))
+    expect(far(own)).toEqual([1, 5 / 6, 0.1])
+  })
+
   it('stays on its axis when there are fewer', () => {
     const { rerender } = render(radar())
     act(() => screen.getByRole('slider').focus())

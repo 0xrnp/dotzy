@@ -1,20 +1,59 @@
 import type { ChartSeries } from '../chart/model'
 import { valueAxis } from '../chart/scale'
 import type { Point } from '../engine/geometry'
-import { numberOf, uniqueKeys } from '../plot/read'
+import { field, numberOf, signalAt, textAt, uniqueKeys } from '../plot/read'
 
 export interface RadarAxis {
   key: string
   label: string
   /** The value in the middle. 0, or the lowest value when that is less. */
   min?: number | undefined
-  /** The value at the edge. Chosen from the values when left out. */
+  /**
+   * The value at the edge. Without one on any axis, all of them share one scale. When some have
+   * one, each of the others gets a scale from its own values.
+   */
   max?: number | undefined
 }
 
 export interface RadarSeries extends ChartSeries {
   /** One for each axis, in the same order. What is not a number is missing, and leaves a gap. */
   values: readonly (number | null | undefined)[]
+}
+
+/**
+ * Only the known fields, because a page may have others that nobody can write or compare. The
+ * values of an axis that is none go with it.
+ */
+export function cleanRadar(
+  axes: readonly RadarAxis[],
+  series: readonly RadarSeries[],
+): [RadarAxis[], RadarSeries[]] {
+  const isRow = (row: unknown) => typeof row === 'object' && row !== null
+  const kept = axes.flatMap((axis, i) => (isRow(axis) ? [{ axis, i }] : []))
+  const nameOf = (row: unknown, i: number) => {
+    const key = textAt(row, 'key') ?? String(i)
+    return { key, label: textAt(row, 'label') ?? key }
+  }
+  return [
+    kept.map(({ axis, i }) => ({
+      ...nameOf(axis, i),
+      min: numberOf(field(axis, 'min')) ?? undefined,
+      max: numberOf(field(axis, 'max')) ?? undefined,
+    })),
+    series.flatMap((one, k): RadarSeries[] => {
+      if (!isRow(one)) return []
+      const values = field(one, 'values')
+      const list: readonly unknown[] = Array.isArray(values) ? values : []
+      return [
+        {
+          ...nameOf(one, k),
+          signal: signalAt(one),
+          color: textAt(one, 'color'),
+          values: kept.map(({ i }) => numberOf(list[i])),
+        },
+      ]
+    }),
+  ]
 }
 
 export interface AxisModel {
@@ -47,8 +86,11 @@ export function readRadar(
 ): RadarModel {
   const lists = series.map(({ values }) => axes.map((_, i) => numberOf(values?.[i])))
   const axisKeys = uniqueKeys(axes.map(({ key }) => String(key)))
+  // A shape says that one value is larger than another, so without other orders all are measured
+  // alike: 1 is never further out than 5.
+  const alike = axes.every(({ max }) => numberOf(max) === null)
   const scales = axes.map((axis, i): AxisModel => {
-    const known = lists.flatMap((list) => list[i] ?? [])
+    const known = lists.flatMap((list) => (alike ? list.flatMap((n) => n ?? []) : (list[i] ?? [])))
     const low = Math.min(0, ...known)
     const top = valueAxis(low, Math.max(low, ...known), 4)
     const min = numberOf(axis.min) ?? top.min
