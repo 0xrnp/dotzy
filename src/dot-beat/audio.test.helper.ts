@@ -21,10 +21,16 @@ class FakeNode {
 const param = () => {
   const own = {
     value: 0,
-    setValueAtTime: () => own,
+    setValueAtTime: (value: number) => {
+      own.value = value
+      return own
+    },
     linearRampToValueAtTime: () => own,
     exponentialRampToValueAtTime: () => own,
-    setTargetAtTime: () => own,
+    setTargetAtTime: (value: number) => {
+      own.value = value
+      return own
+    },
     cancelScheduledValues: () => own,
   }
   return own
@@ -80,6 +86,7 @@ export class FakeAudio extends EventTarget {
   readonly sampleRate = 48_000
   readonly destination = new FakeNode(this)
   readonly tones: FakeTone[] = []
+  readonly gains: (FakeNode & { gain: ReturnType<typeof param> })[] = []
   readonly #start = performance.now()
 
   constructor() {
@@ -116,7 +123,9 @@ export class FakeAudio extends EventTarget {
     return new FakeNode(this)
   }
   createGain() {
-    return Object.assign(new FakeNode(this), { gain: param() })
+    const made = Object.assign(new FakeNode(this), { gain: param() })
+    this.gains.push(made)
+    return made
   }
   createBiquadFilter() {
     return Object.assign(new FakeNode(this), { type: '', frequency: param(), Q: param() })

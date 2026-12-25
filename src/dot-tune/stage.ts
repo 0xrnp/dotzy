@@ -3,6 +3,7 @@ import { Sheet, sharpnessOf } from '../dot-morph/sheet'
 import { forget, wake } from '../engine/loop'
 import { type Palette, readPalette } from '../engine/palette'
 import type { Motion, Tone } from '../engine/wire'
+import { PageTurner } from './follow'
 import type { Listener } from './listen'
 import { BAR } from './play'
 import { sameNote, type TuneNote } from './tune'
@@ -60,6 +61,7 @@ export class TuneStage {
   readonly #brush: Brush
   readonly #resize: ResizeObserver
   readonly #visibility: IntersectionObserver
+  readonly #pages: PageTurner | null
   readonly #player: { readonly plays: boolean; position: () => number | null }
   #scene: TuneScene
   #rowOf = new Map<number, number>()
@@ -93,6 +95,8 @@ export class TuneStage {
     this.#scene = scene
     this.#motion = motion
     this.#player = player
+    const scroll = box.closest<HTMLElement>('.dz-dot-tune-scroll')
+    this.#pages = scroll && new PageTurner(scroll, box)
     this.#place()
     this.#shown = scene.tune.map((note) => this.#new(note, 1, 0))
     this.#resize = new ResizeObserver(() => this.#fit())
@@ -164,6 +168,12 @@ export class TuneStage {
     this.wake()
   }
 
+  /** The tune begins. */
+  begin(): void {
+    this.#pages?.begin()
+    this.wake()
+  }
+
   /** Something begins to sound. */
   strike(notes: readonly TuneNote[]): void {
     for (const note of notes) {
@@ -190,6 +200,9 @@ export class TuneStage {
       return false
     }
     this.#at = this.#player.position()
+    const { steps } = this.#scene
+    if (this.#at !== null) this.#pages?.show(this.#at / steps, 1 / steps, this.#motion === 'lively')
+    else if (!this.#player.plays) this.#pages?.end()
     // Also in the moment before the first note, or nobody would wake it for that.
     let moves = this.#player.plays || this.#listener !== null
     if (this.#motion === 'off') this.#arrive()
@@ -225,6 +238,7 @@ export class TuneStage {
   destroy(): void {
     this.#gone = true
     forget(this)
+    this.#pages?.destroy()
     this.#resize.disconnect()
     this.#visibility.disconnect()
   }

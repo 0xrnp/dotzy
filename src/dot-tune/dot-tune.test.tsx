@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { StrictMode, useState } from 'react'
+import { Activity, StrictMode, useState } from 'react'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -92,6 +92,36 @@ describe('the notes', () => {
     expect(document.activeElement).toBe(cell('D 4, step 2'))
   })
 
+  it('goes over others of the same pitch with keys, and none is lost', async () => {
+    const one = (step: number, length = 1) => ({ step, note: 60, length })
+    const seen = vi.fn()
+    render(<Page first={[one(0), one(1, 2), one(5)]} seen={seen} />)
+    const keys = user()
+    act(() => cell('C 4, step 1').focus())
+    await keys.keyboard('{Shift>}{ArrowRight}{/Shift}')
+    expect(seen).toHaveBeenLastCalledWith([one(1, 2), one(3), one(5)])
+    expect(document.activeElement).toBe(cell('C 4, step 4'))
+    await keys.keyboard('+')
+    expect(seen).toHaveBeenLastCalledWith([one(1, 2), one(3, 2), one(5)])
+    seen.mockClear()
+    // There is no room left before the next one.
+    await keys.keyboard('+')
+    expect(seen).not.toHaveBeenCalled()
+  })
+
+  it('that are not on the board are handed back as they were', () => {
+    const many = Array.from({ length: 32 }, (_, step) => ({ step, note: 60, length: 1 }))
+    const long = { step: 15, note: 62, length: 4 }
+    const seen = vi.fn()
+    render(<DotTune value={[...many, long]} onValueChange={seen} />)
+    fireEvent.click(cell('C 4, step 1'))
+    expect(seen.mock.lastCall?.[0]).toHaveLength(32)
+    expect(seen.mock.lastCall?.[0]).toContainEqual(long)
+    expect(seen.mock.lastCall?.[0]).toContainEqual(many[31])
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    expect(seen.mock.lastCall?.[0]).toEqual(many.slice(16))
+  })
+
   it('leaves keys with Alt, Ctrl and Cmd to the browser, and stays on the board', async () => {
     render(<Page />)
     act(() => cell('C 4, step 1').focus())
@@ -124,6 +154,7 @@ describe('the notes', () => {
       { step: Number.NaN, note: 60 },
       { step: 1, note: 1e9 },
       { step: 1n },
+      { step: 1, note: 1e9, length: Symbol('long') },
     ]
     for (const value of [null, 7, 'abc', odd]) {
       const page = render(
@@ -140,7 +171,43 @@ describe('the notes', () => {
   it('never overlap on one pitch', () => {
     const one = (step: number, length: number) => ({ step, note: 60, length })
     expect(readTune([one(2, 9), one(0, 5), one(2, 1)], 8)).toEqual([one(0, 2), one(2, 6)])
+    const strange = { step: 0, note: 60, length: Symbol('long') }
+    expect(readTune([strange], 8)).toEqual([one(0, 1)])
     expect(put([one(0, 4), one(5, 1)], null, one(2, 4))).toEqual([one(0, 2), one(2, 4)])
+  })
+})
+
+describe('undo', () => {
+  const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+  const isOff = () =>
+    screen.getByRole('button', { name: 'Undo' }).getAttribute('aria-disabled') === 'true'
+
+  it('takes back every change, one after another, with the button and with keys', async () => {
+    const seen = vi.fn()
+    render(<Page seen={seen} />)
+    expect(isOff()).toBe(true)
+    fireEvent.click(cell('C 4, step 1'))
+    press('Clear')
+    expect(screen.queryAllByRole('button', { pressed: true })).toEqual([])
+    press('Undo')
+    expect(seen).toHaveBeenLastCalledWith(three.slice(1))
+    expect(screen.getByText('Taken back. 2 notes on the board')).toBeTruthy()
+    act(() => cell('E 4, step 3').focus())
+    fireEvent.keyDown(cell('E 4, step 3'), { key: 'z', metaKey: true })
+    expect(seen).toHaveBeenLastCalledWith(three)
+    expect(isOff()).toBe(true)
+    // Nothing is left, so the key is one for the page again.
+    expect(fireEvent.keyDown(cell('E 4, step 3'), { key: 'z', ctrlKey: true })).toBe(true)
+  })
+
+  it('forgets when the page brings another tune', () => {
+    const seen = vi.fn()
+    const page = render(<DotTune steps={8} value={three} onValueChange={seen} />)
+    press('Clear')
+    page.rerender(<DotTune steps={8} value={[]} onValueChange={seen} />)
+    expect(isOff()).toBe(false)
+    page.rerender(<DotTune steps={8} value={three.slice(2)} onValueChange={seen} />)
+    expect(isOff()).toBe(true)
   })
 })
 
@@ -192,6 +259,12 @@ describe('a pointer', () => {
     send('pointerUp', at(3, 7))
     fireEvent.click(board(), at(3, 7))
     expect(seen).toHaveBeenLastCalledWith([three[1], three[2]])
+    // The whole way of a note is one change.
+    const undo = screen.getByRole('button', { name: 'Undo' })
+    fireEvent.click(undo)
+    fireEvent.click(undo)
+    expect(seen).toHaveBeenLastCalledWith(three)
+    expect(undo.getAttribute('aria-disabled')).toBe('true')
   })
 
   it('puts everything back when the browser takes the finger', () => {
@@ -201,6 +274,7 @@ describe('a pointer', () => {
     send('pointerMove', at(4, 3))
     send('pointerCancel', at(4, 3))
     expect(seen).toHaveBeenLastCalledWith(three)
+    expect(screen.getByRole('button', { name: 'Undo' }).getAttribute('aria-disabled')).toBe('true')
   })
 
   it('scrolls with a finger beside the notes, and adds with a tap', () => {
@@ -243,6 +317,40 @@ describe('playing', () => {
     expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy()
     await pass(3)
     expect(FakeAudio.all[0]?.state).toBe('suspended')
+  })
+
+  it('gets louder and quieter while it plays', async () => {
+    const page = render(<DotTune value={three} loop chords={false} volume={1} />)
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Play' })))
+    await pass(0.2)
+    const [out] = FakeAudio.all[0]?.gains ?? []
+    const loud = out?.gain.value ?? 0
+    page.rerender(<DotTune value={three} loop chords={false} volume={0.5} />)
+    await pass(0.2)
+    expect(out?.gain.value).toBeCloseTo(loud / 2)
+  })
+
+  it('brings what plays into view, until somebody scrolls', async () => {
+    sizeOf(300, 220)
+    vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(1200)
+    const page = render(<DotTune steps={32} tempo={240} loop chords={false} />)
+    const box = page.container.querySelector('.dz-dot-tune-scroll')
+    if (!(box instanceof HTMLElement)) throw new Error('no board')
+    const to = vi.spyOn(box, 'scrollTo').mockImplementation(((where: ScrollToOptions) => {
+      box.scrollLeft = where.left ?? 0
+      box.dispatchEvent(new Event('scroll'))
+    }) as typeof box.scrollTo)
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Play' })))
+    await pass(1.6)
+    expect(to).toHaveBeenCalled()
+    expect(box.scrollLeft).toBeGreaterThan(100)
+    to.mockClear()
+    await pass(1.2)
+    box.scrollLeft = 0
+    box.dispatchEvent(new Event('scroll'))
+    to.mockClear()
+    await pass(3)
+    expect(to).not.toHaveBeenCalled()
   })
 
   it('goes round when asked, until it is stopped or gone', async () => {
@@ -308,6 +416,46 @@ describe('humming', () => {
     expect(screen.getByText('4 notes written down')).toBeTruthy()
     await pass(1)
     expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy()
+    // One press brings back the tune and its tempo.
+    await press('Undo')
+    expect(tempo).toHaveBeenLastCalledWith(100)
+    expect(seen.mock.lastCall?.[0]).toHaveLength(11)
+  })
+
+  it('stops another one that plays, because it would hear it', async () => {
+    fakeMicrophone()
+    render(<DotTune value={three} loop />)
+    await press('Play')
+    render(<DotTune label="Second" />)
+    await act(async () =>
+      fireEvent.click(screen.getAllByRole('button', { name: 'Hum a tune' })[1] ?? document.body),
+    )
+    expect(screen.queryByRole('button', { name: 'Stop' })).toBeNull()
+  })
+
+  it('ends when its button is gone, or the page hides it', async () => {
+    const { tracks, yes } = fakeMicrophone()
+    const inside = (mode: 'visible' | 'hidden', microphone = true) => (
+      <Activity mode={mode}>
+        <DotTune value={three} loop microphone={microphone} />
+      </Activity>
+    )
+    const page = render(inside('visible'))
+    await press('Hum a tune')
+    await act(async () => yes())
+    page.rerender(inside('visible', false))
+    expect(tracks[0]?.stopped).toBe(true)
+    page.rerender(inside('visible'))
+    await press('Hum a tune')
+    await act(async () => yes())
+    page.rerender(inside('hidden'))
+    expect(tracks[1]?.stopped).toBe(true)
+    page.rerender(inside('visible'))
+    expect(screen.getByRole('button', { name: 'Hum a tune' })).toBeTruthy()
+    await press('Play')
+    page.rerender(inside('hidden'))
+    page.rerender(inside('visible'))
+    expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy()
   })
 
   it('keeps the old tune when nothing was heard, and says so', async () => {

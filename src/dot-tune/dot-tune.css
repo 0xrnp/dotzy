@@ -6,8 +6,10 @@
     width: 100%;
     min-width: 0;
   }
-  /* A phone is narrower than a tune. */
+  /* A phone is narrower than a tune. The direction is that of the board, or a page that runs from
+     right to left could not reach its end. */
   .dz-dot-tune-scroll {
+    direction: ltr;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: thin;
@@ -16,6 +18,8 @@
   .dz-dot-tune-board {
     display: grid;
     grid-template-columns: auto minmax(calc(var(--dz-tune-steps) * 28px), 1fr);
+    /* As wide as all steps, because the names stay only as far as this box goes. */
+    min-width: max-content;
     /* So that the outline of a place at the edge is not cut off. */
     padding: 3px 3px 3px 0;
   }
@@ -82,10 +86,10 @@
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
-  /* A finger on a note moves the note. Beside the notes it scrolls. */
+  /* A finger that goes sideways from a note moves it. Up and down it scrolls the page. */
   .dz-dot-tune-grid td > button[aria-pressed="true"] {
     cursor: grab;
-    touch-action: none;
+    touch-action: pan-y;
   }
   .dz-dot-tune-grid td > button[aria-pressed="true"]:active {
     cursor: grabbing;

@@ -152,6 +152,9 @@ const MODEST = 0.34
 /** Only one plays at a time on a page. */
 let current: TunePlayer | null = null
 
+/** For somebody who begins to hum, and would hear it as well. */
+export const stopTunes = (): void => current?.stop()
+
 export class TunePlayer {
   readonly #now: () => Playing
   readonly #onEnd: () => void
@@ -159,6 +162,7 @@ export class TunePlayer {
   #timer: ReturnType<typeof setInterval> | undefined
   #release = () => {}
   #out: GainNode | null = null
+  #volume = 0
   /** The steps that are planned and not over. */
   #planned: { step: number; at: number; pace: number; told: boolean }[] = []
   #next = 0
@@ -239,7 +243,8 @@ export class TunePlayer {
     this.#release()
     this.#release = holdAudio()
     const out = context.createGain()
-    out.gain.setValueAtTime(MODEST * this.#now().volume, context.currentTime)
+    this.#volume = this.#now().volume
+    out.gain.setValueAtTime(MODEST * this.#volume, context.currentTime)
     // Several notes at once are not louder than the page wants.
     const limit = context.createDynamicsCompressor()
     out.connect(limit)
@@ -270,6 +275,11 @@ export class TunePlayer {
     const out = this.#out
     if (out?.context.state !== 'running') return
     const { currentTime } = out.context
+    const { volume } = this.#now()
+    if (volume !== this.#volume) {
+      this.#volume = volume
+      out.gain.setTargetAtTime(MODEST * volume, currentTime, 0.03)
+    }
     if (currentTime >= this.#ends) {
       this.stop()
       return

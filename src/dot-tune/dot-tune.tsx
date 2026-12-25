@@ -14,15 +14,17 @@ import {
 } from 'react'
 import { Button } from '../button'
 import { type MicrophoneState, useMicrophone } from '../dot-beat/microphone'
+import { useOffScreen } from '../dot-beat/off-screen'
 import type { Tone } from '../engine/wire'
 import { useDotzy } from '../look/provider'
 import { SegmentedControl } from '../toggle'
 import { VoiceInput } from '../voice-input'
 import { Listener } from './listen'
-import { isSound, type Playing, TunePlayer, type TuneSound } from './play'
+import { isSound, type Playing, stopTunes, TunePlayer, type TuneSound } from './play'
 import { TuneStage } from './stage'
 import {
   countSteps,
+  covers,
   nameInEnglish,
   noteAt,
   put,
@@ -32,6 +34,7 @@ import {
   type TuneNote,
   type TuneScale,
   within,
+  withRest,
 } from './tune'
 import { findTones, writeDown } from './write-down'
 import './dot-tune.css'
@@ -46,6 +49,7 @@ export interface DotTuneLabels {
   done: string
   cancel: string
   clear: string
+  undo: string
   sound: string
   soft: string
   bell: string
@@ -58,6 +62,8 @@ export interface DotTuneLabels {
   length: (note: string, steps: number) => string
   /** Said when what was hummed is on the board. */
   written: (notes: number) => string
+  /** Said after an undo. */
+  undone: (notes: number) => string
   /** How to change the tune with a keyboard. */
   keys: string
   asking: string
@@ -77,6 +83,7 @@ const LABELS: DotTuneLabels = {
   done: 'That is my tune',
   cancel: 'Cancel',
   clear: 'Clear',
+  undo: 'Undo',
   sound: 'Sound',
   soft: 'soft',
   bell: 'bell',
@@ -85,7 +92,8 @@ const LABELS: DotTuneLabels = {
   place: (note, step, held) => `${note}, step ${step}${held ? ', held' : ''}`,
   length: (note, steps) => `${note}, ${steps} ${steps === 1 ? 'step' : 'steps'} long`,
   written: (notes) => `${notes} ${notes === 1 ? 'note' : 'notes'} written down`,
-  keys: 'Arrow keys go over the board and Enter adds or removes a note. Shift and an arrow key move it, plus and minus change its length.',
+  undone: (notes) => `Taken back. ${notes} ${notes === 1 ? 'note' : 'notes'} on the board`,
+  keys: 'Arrow keys go over the board and Enter adds or removes a note. Shift and an arrow key move it, plus and minus change its length, and Ctrl or Cmd with Z takes a change back.',
   asking: 'Allow the microphone in your browser',
   listening: 'Listening. Hum or whistle, one note after another',
   silent: 'Nothing heard yet. Is this the right microphone?',
@@ -100,7 +108,10 @@ export interface DotTuneProps
   extends Omit<ComponentPropsWithoutRef<'div'>, 'children' | 'color' | 'defaultValue'> {
   /** Names the board. */
   label?: string | undefined
-  /** The notes, when the page keeps them. Each has a `step`, a `note` as in MIDI, and a `length`. */
+  /**
+   * The notes, when the page keeps them. Each has a `step`, a `note` as in MIDI, and a `length`.
+   * Those that are beside the board stay in the tune, and do not sound.
+   */
   value?: readonly TuneNote[] | undefined
   /** The notes at the start. A small tune when left out. */
   defaultValue?: readonly TuneNote[] | undefined
@@ -150,9 +161,16 @@ const FIRST: readonly TuneNote[] = [
 const SOUNDS = ['soft', 'bell', 'string'] as const
 /** Seconds of a step at the most while somebody hums. */
 const SLOWEST = 0.5
+/** Changes that can be taken back. */
+const MOST_UNDOS = 100
 /** Of the last cell of a note, the part that pulls it longer and does not move it. */
 const GRIP = 0.36
 
+/** The tune before a change, and the tempo where that was another one too. */
+interface Before {
+  tune: readonly TuneNote[]
+  tempo: number | null
+}
 interface Place {
   step: number
   note: number
@@ -167,6 +185,8 @@ interface Drag {
   note: TuneNote
   from: Place
   now: TuneNote
+  /** Whether it is a change already that can be taken back. */
+  counts: boolean
   /** What it is on the board now. Another tune there is not from here, and ends the drag. */
   sent: readonly TuneNote[]
 }
@@ -203,6 +223,7 @@ export function DotTune({
   color = 'live',
   labels,
   className,
+  onKeyDown: onKeyDownOutside,
   ...rest
 }: DotTuneProps) {
   const words = { ...LABELS, ...labels }
@@ -217,6 +238,7 @@ export function DotTune({
   const sound = isSound(asked) ? asked : 'soft'
   const given = value === undefined ? own : value
   const tune = useMemo(() => readTune(given, steps), [given, steps])
+  const whole = useMemo(() => withRest(tune, given, steps), [tune, given, steps])
 
   // A note that is not in the scale gets a row as well, which stays until the scale is another one.
   const key = `${scale} ${home}`
@@ -232,6 +254,7 @@ export function DotTune({
   const [playing, setPlaying] = useState(false)
   const [said, setSaid] = useState('')
   const [nothing, setNothing] = useState(false)
+  const [undos, setUndos] = useState(0)
   const [at, setAt] = useState<Place | null>(null)
   /** What was hummed last, until the dots of its line are in the notes. */
   const [landed, setLanded] = useState<{ heard: Listener; from: readonly number[] } | null>(null)
@@ -294,18 +317,59 @@ export function DotTune({
   /** What it is after the last change, which may not be drawn yet. */
   const latest = useRef(tune)
   latest.current = tune
-  const change = (next: TuneNote[]) => {
-    latest.current = next
+  /** The same with the notes that are not on the board. */
+  const full = useRef<readonly TuneNote[]>(whole)
+  full.current = whole
+  const before = useRef<Before[]>([])
+  const send = (next: readonly TuneNote[]) => {
+    full.current = next
+    latest.current = readTune(next, steps)
+    ours.current.sent = next
     setNothing(false)
     setSaid('')
+    setLanded(null)
     setOwn(next)
-    onValueChange?.(next)
+    onValueChange?.([...next])
   }
+  /** `goesOn` is for the next part of a change that can be taken back as a whole. */
+  const change = (next: TuneNote[], { goesOn = false, oldTempo = null as number | null } = {}) => {
+    if (!goesOn) {
+      before.current = [
+        ...before.current.slice(1 - MOST_UNDOS),
+        { tune: full.current, tempo: oldTempo },
+      ]
+      setUndos(before.current.length)
+    }
+    send(withRest(next, full.current, steps))
+  }
+  const takeBack = () => {
+    const last = before.current.pop()
+    if (!last) return
+    setUndos(before.current.length)
+    send(last.tune)
+    if (last.tempo === null) return
+    setTempo(last.tempo)
+    onTempoChange?.(last.tempo)
+  }
+  const undo = () => {
+    drag.current = null
+    takeBack()
+    setSaid(words.undone(latest.current.length))
+  }
+  // Another tune that did not come from here has nothing to do with the changes of the old one.
+  const ours = useRef<Record<'seen' | 'sent', readonly TuneNote[]>>({ seen: whole, sent: whole })
+  useEffect(() => {
+    const { seen, sent } = ours.current
+    ours.current.seen = whole
+    if (same(whole, seen) || same(whole, sent)) return
+    before.current = []
+    setUndos(0)
+  }, [whole])
 
   const start = () => {
     if (!player.current?.start()) return
     setPlaying(true)
-    stage.current?.wake()
+    stage.current?.begin()
   }
 
   const write = useRef(() => {})
@@ -328,7 +392,7 @@ export function DotTune({
       setNothing(true)
       return
     }
-    change(notes)
+    change(notes, { oldTempo: tempo })
     setSaid(words.written(notes.length))
     const sung = Math.round(30 / step)
     setTempo(sung)
@@ -344,10 +408,23 @@ export function DotTune({
     const timer = setTimeout(() => {
       if (!player.current?.plays) begin.current()
     }, 900)
-    return () => clearTimeout(timer)
+    return () => {
+      clearTimeout(timer)
+      setLanded((now) => (now === landed ? null : now))
+    }
   }, [landed])
 
-  const { stream, stop: letGo } = mic
+  const { state: micState, stream, stop: letGo } = mic
+  // Nothing listens or plays that has no button to stop it.
+  useEffect(() => {
+    if (!microphone && micState !== 'off') letGo()
+  }, [microphone, micState, letGo])
+  const root = useRef<HTMLDivElement>(null)
+  useOffScreen(root, () => {
+    if (micState !== 'off') letGo()
+    setLanded(null)
+    player.current?.stop()
+  })
   useEffect(() => {
     if (!stream) return
     try {
@@ -404,6 +481,7 @@ export function DotTune({
         note,
         from: place,
         now: note,
+        counts: true,
         sent: latest.current,
       }
     } else {
@@ -416,6 +494,7 @@ export function DotTune({
         note: hit,
         from: place,
         now: hit,
+        counts: false,
         sent: start,
       }
     }
@@ -453,20 +532,22 @@ export function DotTune({
     if (sameNote(next, held.now)) return
     if (next.note !== held.now.note) player.current?.sample(next.note)
     const sent = put(held.before, null, next)
+    const goesOn = held.counts
     held.now = next
     held.sent = sent
+    held.counts = true
     spent.current = true
     setAt({
       step: Math.min(next.step + next.length - 1, Math.max(next.step, place.step)),
       note: next.note,
     })
-    change(sent)
+    change(sent, { goesOn })
   }
 
   const cancel = () => {
     const held = drag.current
     drag.current = null
-    if (held && held.sent !== held.start && same(latest.current, held.sent)) change([...held.start])
+    if (held?.counts && same(latest.current, held.sent)) takeBack()
   }
 
   const click = (event: MouseEvent<HTMLElement>) => {
@@ -493,6 +574,25 @@ export function DotTune({
       ?.focus()
   }
 
+  /** The next free place for a note in this direction, over others of its pitch. */
+  const beyond = (note: TuneNote, across: number, up: number): TuneNote | null => {
+    let next = note
+    do {
+      const to = rows[rows.indexOf(next.note) + up]
+      next = { ...next, step: next.step + across, note: to ?? next.note }
+      if (to === undefined || next.step < 0 || next.step + next.length > steps) return null
+    } while (covers(latest.current, note, next))
+    return next
+  }
+
+  const onUndoKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    onKeyDownOutside?.(event)
+    if (event.defaultPrevented || event.shiftKey || event.altKey || undos === 0) return
+    if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'z') return
+    event.preventDefault()
+    undo()
+  }
+
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.nativeEvent.isComposing) return
     const pressed = event.target instanceof HTMLElement ? event.target.dataset : {}
@@ -505,25 +605,26 @@ export function DotTune({
     const longer = event.key === '+' || event.key === '=' ? 1 : event.key === '-' ? -1 : 0
     if (by) {
       const [across, up] = by
-      const toRow = Math.max(0, Math.min(rows.length - 1, row + up))
-      const to = rows[toRow] ?? note
       if (event.shiftKey && hit) {
-        const moved = {
-          ...hit,
-          step: Math.max(0, Math.min(steps - hit.length, hit.step + across)),
-          note: to,
-        }
-        if (!sameNote(moved, hit)) {
+        const moved = beyond(hit, across, up)
+        if (moved) {
           change(put(latest.current, hit, moved))
           if (moved.note !== hit.note) player.current?.sample(moved.note)
-          go({ step: step + moved.step - hit.step, note: to })
+          go({ step: step + moved.step - hit.step, note: moved.note })
         }
-      } else go({ step: Math.max(0, Math.min(steps - 1, step + across)), note: to })
+      } else {
+        const toRow = Math.max(0, Math.min(rows.length - 1, row + up))
+        go({ step: Math.max(0, Math.min(steps - 1, step + across)), note: rows[toRow] ?? note })
+      }
     } else if (event.key === 'Home') go({ step: 0, note })
     else if (event.key === 'End') go({ step: steps - 1, note })
     else if (hit && longer !== 0) {
-      const length = Math.max(1, Math.min(steps - hit.step, hit.length + longer))
-      change(put(latest.current, hit, { ...hit, length }))
+      const next = {
+        ...hit,
+        length: Math.max(1, Math.min(steps - hit.step, hit.length + longer)),
+      }
+      const { length } = covers(latest.current, hit, next) ? hit : next
+      if (length !== hit.length) change(put(latest.current, hit, next))
       setSaid(words.length(words.note(note), length))
       if (step >= hit.step + length) go({ step: hit.step + length - 1, note })
     } else if (hit && (event.key === 'Delete' || event.key === 'Backspace'))
@@ -551,10 +652,17 @@ export function DotTune({
   const level = useCallback(() => listener.current?.level() ?? 0, [])
   // A table whose cells take the focus one at a time. Then a screen reader leaves the arrows to it.
   const asGrid = { role: 'grid', 'aria-label': label }
+  // The keys belong to everything inside, and this itself is nothing to press.
+  const asRoot = { onKeyDown: onUndoKey }
   const size = { '--dz-tune-steps': steps } as CSSProperties
 
   return (
-    <div {...rest} className={className ? `dz-dot-tune ${className}` : 'dz-dot-tune'}>
+    <div
+      {...rest}
+      ref={root}
+      className={className ? `dz-dot-tune ${className}` : 'dz-dot-tune'}
+      {...asRoot}
+    >
       <div className="dz-dot-tune-scroll">
         {/* Time goes from left to right in every language that writes music down. */}
         <div className="dz-dot-tune-board" dir="ltr" style={size}>
@@ -636,7 +744,7 @@ export function DotTune({
             level={level}
             color={color}
             onStart={() => {
-              player.current?.stop()
+              stopTunes()
               setLanded(null)
               setNothing(false)
               mic.start()
@@ -673,6 +781,9 @@ export function DotTune({
           onClick={() => change([])}
         >
           {words.clear}
+        </Button>
+        <Button variant="quiet" disabled={undos === 0} focusableWhenDisabled onClick={undo}>
+          {words.undo}
         </Button>
       </div>
       <p id={`${id}-keys`} className="dz-dot-tune-keys">

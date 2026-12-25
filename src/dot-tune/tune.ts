@@ -63,15 +63,25 @@ export const sameNote = (a: TuneNote, b: TuneNote): boolean =>
 export const inOrder = (notes: readonly TuneNote[]): TuneNote[] =>
   [...notes].sort((a, b) => a.step - b.step || a.note - b.note)
 
-/** A page may give anything, also what throws when it is looked at. */
-function partsOf(one: unknown): readonly unknown[] {
-  if (typeof one !== 'object' || one === null) return []
+/** A note as a page gives it, or `null` for what is none. A page may give anything. */
+function noteOf(one: unknown): TuneNote | null {
+  if (typeof one !== 'object' || one === null) return null
   try {
     const { step, note, length } = one as Partial<Record<keyof TuneNote, unknown>>
-    return [step, note, length]
+    if (typeof step !== 'number' || typeof note !== 'number') return null
+    if (!Number.isFinite(step) || !Number.isFinite(note)) return null
+    return { step, note, length: typeof length === 'number' ? length : 1 }
   } catch {
-    return []
+    return null
   }
+}
+
+/** Where a note is on a board of this many steps, or `null` for one that is beside it. */
+function onBoard({ step, note, length }: TuneNote, steps: number): TuneNote | null {
+  const at = Math.round(step)
+  const key = Math.round(note)
+  if (at < 0 || at >= steps || key < LOWEST_NOTE || key > HIGHEST_NOTE) return null
+  return { step: at, note: key, length: Math.round(within(length, 1, steps - at, 1)) }
 }
 
 /** What can be drawn and played of what a page gives. Two of the same pitch never overlap. */
@@ -80,13 +90,9 @@ export function readTune(value: unknown, steps: number): TuneNote[] {
   const read: TuneNote[] = []
   // Nobody hears more, and a page may give anything.
   for (const one of value.slice(0, 2000)) {
-    const [step, note, length = 1] = partsOf(one)
-    if (typeof step !== 'number' || typeof note !== 'number') continue
-    if (!Number.isFinite(step) || !Number.isFinite(note)) continue
-    const at = Math.round(step)
-    const key = Math.round(note)
-    if (at < 0 || at >= steps || key < LOWEST_NOTE || key > HIGHEST_NOTE) continue
-    read.push({ step: at, note: key, length: Math.round(within(Number(length), 1, steps - at, 1)) })
+    const note = noteOf(one)
+    const placed = note && onBoard(note, steps)
+    if (placed) read.push(placed)
   }
   const free = new Map<number, TuneNote>()
   return inOrder(read).filter((one) => {
@@ -97,6 +103,39 @@ export function readTune(value: unknown, steps: number): TuneNote[] {
     return true
   })
 }
+
+/**
+ * The tune of the board, and with it what the page gave and the board has no room for: notes beside
+ * it, and the ends of those that are longer. A page with 32 steps of music gets them all back.
+ */
+export function withRest(tune: readonly TuneNote[], value: unknown, steps: number): TuneNote[] {
+  if (!Array.isArray(value)) return [...tune]
+  const beside: TuneNote[] = []
+  const longer = new Map<string, number>()
+  for (const one of value) {
+    const note = noteOf(one)
+    if (!note) continue
+    const placed = onBoard(note, steps)
+    if (!placed) beside.push(note)
+    else if (Number.isFinite(note.length) && placed.step + note.length > steps)
+      longer.set(`${placed.step} ${placed.note}`, note.length)
+  }
+  const back = tune.map((one) => {
+    const length = longer.get(`${one.step} ${one.note}`)
+    return length !== undefined && one.step + one.length === steps ? { ...one, length } : one
+  })
+  return inOrder([...back, ...beside])
+}
+
+/** Whether `next` would cover another note of the same pitch than `old`. */
+export const covers = (tune: readonly TuneNote[], old: TuneNote | null, next: TuneNote): boolean =>
+  tune.some(
+    (one) =>
+      one !== old &&
+      one.note === next.note &&
+      one.step < next.step + next.length &&
+      one.step + one.length > next.step,
+  )
 
 /** The note that sounds there. */
 export const noteAt = (tune: readonly TuneNote[], step: number, note: number) =>
