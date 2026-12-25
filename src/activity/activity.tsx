@@ -271,7 +271,7 @@ export function Activity({
       </div>
 
       <div className="dw-activity-foot" aria-hidden="true">
-        <span className="dw-activity-reading">
+        <span className="dw-activity-reading" suppressHydrationWarning>
           {at !== null && shown
             ? read(shown)
             : totals.busiest
@@ -306,10 +306,12 @@ export function Activity({
               const best = days.reduce((a, b) => (b.count > a.count ? b : a))
               return (
                 <tr key={key}>
-                  <th scope="row">{write.longMonth.format(first)}</th>
+                  <th scope="row" suppressHydrationWarning>
+                    {write.longMonth.format(first)}
+                  </th>
                   <td>{counted(days.reduce((sum, day) => sum + day.count, 0))}</td>
                   <td>{days.filter((day) => day.count > 0).length}</td>
-                  <td>{best.count > 0 ? read(best) : ''}</td>
+                  <td suppressHydrationWarning>{best.count > 0 ? read(best) : ''}</td>
                 </tr>
               )
             })}

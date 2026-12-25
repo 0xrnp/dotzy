@@ -1,5 +1,13 @@
 import { type DayButtonProps, DayPicker, type Matcher } from '@daypicker/react'
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  type ComponentProps,
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { intlFor, toLocalDay } from '../date-picker/dates'
 import { cssColor } from '../engine/palette'
 import type { Tone } from '../engine/wire'
@@ -142,6 +150,9 @@ const PARTS = {
     <Icon name={orientation ?? 'right'} />
   ),
   DayButton,
+  // Browsers write the same date a little differently, and what a server wrote is right as well.
+  Weekday: (props: ComponentProps<'th'>) => <th {...props} suppressHydrationWarning />,
+  CaptionLabel: (props: ComponentProps<'span'>) => <span {...props} suppressHydrationWarning />,
 }
 
 const monthOf = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 1)
