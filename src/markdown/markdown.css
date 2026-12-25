@@ -4,17 +4,20 @@
     width: 100%;
     overflow-wrap: anywhere;
   }
-  /* Boxes and drawings, which `Prose` leaves to whoever puts them there. */
-  .dz-markdown :where(.dz-snippet, .dz-callout, .dz-equation) {
+  /*
+   * Boxes and drawings, which `Prose` leaves to whoever puts them there. Stronger than their own
+   * margin, whichever file comes first.
+   */
+  .dz-markdown :is(.dz-snippet, .dz-callout, .dz-equation, .dz-fig) {
     margin-block: 1.5em;
   }
-  .dz-markdown :where(li, blockquote, .dz-callout-body) > :where(:last-child) {
+  .dz-markdown :where(li, blockquote, .dz-callout-body) > :last-child {
     margin-bottom: 0;
   }
-  .dz-markdown > :where(:first-child) {
+  .dz-markdown > :first-child {
     margin-top: 0;
   }
-  .dz-markdown > :where(:last-child) {
+  .dz-markdown > :last-child {
     margin-bottom: 0;
   }
   /* Each quote is larger than the text around it, so one in another would grow and grow. */
