@@ -20,6 +20,7 @@ is the shadcn/ui list as read on 24 Dec 2026 (66 entries and its AI section).
 | Canvas           | Canvas with pan, zoom, groups and links that find their way, CanvasControls, CanvasMinimap, SchemaMap                                                                                                                                                            |
 | Made of dots     | DotDisplay, DotClock, DotImage, DotMap, DotField, DotLoader, ProgressRing, Gauge, Burst, useBurst                                                                                                                                                                |
 | Wires themselves | Wire (also the spinner), WireText                                                                                                                                                                                                                                |
+| Small games      | GameBoard, SnakeGame, LifeBoard, NotFound                                                                                                                                                                                                                        |
 
 ## Left out on purpose
 
