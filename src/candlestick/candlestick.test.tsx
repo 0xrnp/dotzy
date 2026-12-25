@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
+import { Dotzy } from '../look/provider'
 import { Candlestick, type CandlestickDay, type CandlestickProps } from '.'
 import { columnsFor } from './candles'
 import { cut, daysIn, dayTicks, PITCH, readDays } from './days'
@@ -22,7 +23,9 @@ const many = (count: number): CandlestickDay[] =>
     volume: 10,
   }))
 const chart = (props: Partial<CandlestickProps> = {}) => (
-  <Candlestick label="price" data={week} {...props} />
+  <Dotzy locale="en-GB">
+    <Candlestick label="price" data={week} {...props} />
+  </Dotzy>
 )
 const slider = () => screen.getByRole('slider', { name: 'price' })
 const said = () => slider().getAttribute('aria-valuetext')
