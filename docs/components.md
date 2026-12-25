@@ -5,22 +5,22 @@ is the shadcn/ui list as read on 24 Dec 2026 (66 entries and its AI section).
 
 ## Ready
 
-| Group            | Components                                                                                                                                                                                                                                                                     |
+| Group | Components |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------, ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actions          | Button, Toggle, SegmentedControl, Toolbar, HoldButton, ConfirmDialog, Command                                                                                                                                                                                                  |
-| Forms            | Field, NumberField, PasswordField, OneTimeCode, TimeField, DatePicker, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, FileUpload, CodeField, Sentence, Form, FormSteps, RangeSlider, Calendar, DateRangeField, ColorField, Rating, TagField, InlineEdit, MentionField |
-| Layers           | Dialog, Drawer, Popover, HoverCard, Tooltip, Menu, ContextMenu, Toasts, Tour, NotificationCentre                                                                                                                                                                               |
-| Finding your way | Tabs, Accordion, Breadcrumb, Pagination, Sidebar, NavigationMenu, Menubar, Dock                                                                                                                                                                                                |
-| Showing things   | Status, Badge, Avatar, Card, List, Separator, Kbd, Skeleton, Callout, Empty, Progress, Meter, ScrollArea, Prose, Carousel, SplitPane, Marquee, CountUp                                                                                                                         |
-| Data             | Table, DataTable, Chart, Sparkline, BarChart, Candlestick, Stat, Tree, Timeline, Steps, WireGraph, Donut, Scatter, Heatmap, Histogram, Radar, Funnel, Treemap, Sankey, VirtualList, SortableList, Kanban, EventCalendar, JsonView, LogView, Pipeline, Trace                    |
-| AI               | Conversation, PromptInput, AgentRun, Terminal, Thinking, ToolCall, Sources, SourceMark, ModelPicker, TokenMeter, PlanList, Suggestions, VoiceInput, ArtifactFrame, DiffReview                                                                                                  |
-| Writing          | Article, Contents, SideNote, Footnotes, Definition, Cite, References, Figure, Equation, CodeBlock, StepThrough, PaperBreakdown, Compare, Quiz, Reveal, Heading, Quote, CodeTabs, Gallery, BeforeAfter, LinkCard, ReadingProgress, Markdown, mdxComponents                      |
-| Your own site    | Hero, ProjectList, PostList, Activity, Experience, SiteHeader, SiteFooter, SiteSearch, ThemePicker, useSavedTheme, PostNav, ShareLinks, Subscribe, Quotes, Pricing                                                                                                             |
-| Explaining       | Player, ArrayView, TreeView, GraphView, GridView, LinkedListView, Sequence, StateMachine, QueueView, CacheView, HashTableView, MemoryView, EventLoopView                                                                                                                       |
-| Canvas           | Canvas with pan, zoom, groups and links that find their way, CanvasControls, CanvasMinimap, SchemaMap                                                                                                                                                                          |
-| Made of dots     | DotDisplay, DotClock, WallClock, DotImage, DotMorph, DotMap, DotGlobe, SolarSystem, DotField, Particles, DotLoader, DotPet, ProgressRing, Gauge, Burst, useBurst, DotFireworks, useFireworks                                                                                   |
-| Wires themselves | Wire (also the spinner), WireText, WireBeam                                                                                                                                                                                                                                    |
-| Small games      | GameBoard, SnakeGame, LifeBoard, NotFound                                                                                                                                                                                                                                      |
+| Actions | Button, Toggle, SegmentedControl, Toolbar, HoldButton, ConfirmDialog, Command |
+| Forms | Field, NumberField, PasswordField, OneTimeCode, TimeField, DatePicker, Select, Combobox, Checkbox, RadioGroup, Switch, Slider, FileUpload, CodeField, Sentence, Form, FormSteps, RangeSlider, Calendar, DateRangeField, ColorField, Rating, TagField, InlineEdit, MentionField |
+| Layers | Dialog, Drawer, Popover, HoverCard, Tooltip, Menu, ContextMenu, Toasts, Tour, NotificationCentre |
+| Finding your way | Tabs, Accordion, Breadcrumb, Pagination, Sidebar, NavigationMenu, Menubar, Dock |
+| Showing things | Status, Badge, Avatar, Card, List, Separator, Kbd, Skeleton, Callout, Empty, Progress, Meter, ScrollArea, Prose, Carousel, SplitPane, Marquee, CountUp |
+| Data | Table, DataTable, Chart, Sparkline, BarChart, Candlestick, Stat, Tree, Timeline, Steps, WireGraph, Donut, Scatter, Heatmap, Histogram, Radar, Funnel, Treemap, Sankey, VirtualList, SortableList, Kanban, EventCalendar, JsonView, LogView, Pipeline, Trace |
+| AI | Conversation, PromptInput, AgentRun, Terminal, Thinking, ToolCall, Sources, SourceMark, ModelPicker, TokenMeter, PlanList, Suggestions, VoiceInput, ArtifactFrame, DiffReview |
+| Writing | Article, Contents, SideNote, Footnotes, Definition, Cite, References, Figure, Equation, CodeBlock, StepThrough, PaperBreakdown, Compare, Quiz, Reveal, Heading, Quote, CodeTabs, Gallery, BeforeAfter, LinkCard, ReadingProgress, Markdown, mdxComponents |
+| Your own site | Hero, ProjectList, PostList, Activity, Experience, SiteHeader, SiteFooter, SiteSearch, ThemePicker, useSavedTheme, PostNav, ShareLinks, Subscribe, Quotes, Pricing |
+| Explaining | Player, ArrayView, TreeView, GraphView, GridView, LinkedListView, Sequence, StateMachine, QueueView, CacheView, HashTableView, MemoryView, EventLoopView |
+| Canvas | Canvas with pan, zoom, groups and links that find their way, CanvasControls, CanvasMinimap, SchemaMap |
+| Made of dots | DotDisplay, DotClock, WallClock, DotImage, DotMorph, DotMap, DotGlobe, SolarSystem, DotField, Particles, DotLoader, DotPet, ProgressRing, Gauge, Burst, useBurst, DotFireworks, useFireworks |
+| Wires themselves | Wire (also the spinner), WireText, WireBeam |
+| Small games | GameBoard, SnakeGame, LifeBoard, NotFound |
 
 ## Left out on purpose
 
