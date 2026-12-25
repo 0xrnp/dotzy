@@ -18,7 +18,7 @@ import { usePicked } from '../plot/picked'
 import { shareWriter, writer } from '../plot/read'
 import { Reader } from '../plot/reader'
 import { BETWEEN, Rain, STEP } from './rain'
-import { type FunnelStep, readSteps, type StepModel } from './steps'
+import { cleanSteps, type FunnelStep, readSteps, type StepModel, splitShare } from './steps'
 import './funnel.css'
 
 export interface FunnelLabels {
@@ -168,7 +168,7 @@ function Picture({ id, steps, color, runs, flows, words, read, share }: PictureP
               {next ? (
                 <>
                   <span className="dz-funnel-on" data-back={(back && index !== i + 1) || undefined}>
-                    {on == null || on > 1 ? null : words.goOn(share(on))}
+                    {on == null || on > 1 ? null : words.goOn(share(splitShare(on).on))}
                   </span>
                   <span
                     className="dz-funnel-slope"
@@ -183,7 +183,7 @@ function Picture({ id, steps, color, runs, flows, words, read, share }: PictureP
                       ? null
                       : on > 1
                         ? words.joined(share(on - 1))
-                        : words.lost(share(1 - on))}
+                        : words.lost(share(splitShare(on).lost))}
                   </span>
                 </>
               ) : null}
@@ -240,13 +240,7 @@ export function Funnel({
   const scripts = useLive()
   const [paused, setPaused] = useState(false)
   // The list is usually written inline, so it is compared by what is in it.
-  const key = JSON.stringify(
-    steps.map((step) => ({
-      key: step.key,
-      label: step.label,
-      value: Number.isFinite(step.value) ? step.value : null,
-    })),
-  )
+  const key = JSON.stringify(cleanSteps(steps))
   const model = useMemo(() => readSteps(JSON.parse(key) as FunnelStep[]), [key])
   const words = { ...LABELS, ...labels }
   const number = useMemo(() => writer(locale), [locale])

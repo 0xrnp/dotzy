@@ -1,11 +1,28 @@
 import { largest } from '../engine/geometry'
-import { amountOf, uniqueKeys } from '../plot/read'
+import { amountOf, field, textAt, uniqueKeys } from '../plot/read'
 
 export interface FunnelStep {
   key: string
   label: string
   /** How many got here. Not a number, or below zero, is a missing value. */
   value: number | null | undefined
+}
+
+/** Only the known fields, because a page may have others that nobody can write or compare. */
+export function cleanSteps(steps: readonly FunnelStep[]): FunnelStep[] {
+  return steps.flatMap((step, i): FunnelStep[] => {
+    if (typeof step !== 'object' || step === null) return []
+    const key = textAt(step, 'key') ?? String(i)
+    return [{ key, label: textAt(step, 'label') ?? key, value: amountOf(field(step, 'value')) }]
+  })
+}
+
+/** Rounded as they are written, so that what goes on and what is lost are 100% together. */
+export function splitShare(share: number): { on: number; lost: number } {
+  if (share <= 0 || share >= 1) return { on: share, lost: 1 - share }
+  const on = Math.min(0.999, Math.max(0.001, Math.round(share * 1000) / 1000))
+  // Less than can be written says so.
+  return { on: share < 0.001 ? share : on, lost: 1 - on }
 }
 
 export interface StepModel {

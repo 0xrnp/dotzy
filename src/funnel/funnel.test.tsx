@@ -34,6 +34,27 @@ describe('Funnel', () => {
       expect(screen.getByText(text)).toBeTruthy()
   })
 
+  it('writes shares that are 100% together', () => {
+    render(
+      funnel({
+        steps: [
+          { key: 'a', label: 'came', value: 16 },
+          { key: 'b', label: 'looked', value: 1 },
+          { key: 'c', label: 'paid', value: 0.0001 },
+        ],
+      }),
+    )
+    for (const text of ['6.3% go on', '93.7% lost', '< 0.1% go on', '99.9% lost'])
+      expect(screen.getByText(text)).toBeTruthy()
+  })
+
+  it('writes a huge share in a few letters, and leaves out rows that are none', () => {
+    const odd = [null, steps[0], { key: 'x', label: 'all', value: 1e300 }, 5] as never
+    const { container } = render(funnel({ steps: odd }))
+    expect(screen.getByText('5E299% more')).toBeTruthy()
+    expect(container.textContent).not.toMatch(/\d{9}/)
+  })
+
   it('has the same in a table', () => {
     render(funnel({ steps: [...steps, { key: 'd', label: 'came back', value: null }] }))
     const rows = within(screen.getByRole('table', { name: 'visitors' })).getAllByRole('row')
