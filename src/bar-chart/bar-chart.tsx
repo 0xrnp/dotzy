@@ -19,7 +19,15 @@ import { PlotMark } from '../plot/mark'
 import { usePicked } from '../plot/picked'
 import { numberOf, shareWriter, shortWriter, uniqueKeys, writer } from '../plot/read'
 import { Reader, Readout } from '../plot/reader'
-import { type BarChartKind, type BarModel, type BarRow, readBars } from './bars'
+import {
+  type BarChartKind,
+  type BarModel,
+  type BarRow,
+  isTight,
+  MOST,
+  readBars,
+  rowsFor,
+} from './bars'
 import './bar-chart.css'
 
 export interface BarChartProps<Row extends object>
@@ -27,8 +35,8 @@ export interface BarChartProps<Row extends object>
   /** Names the chart. Say what is measured, and in what. */
   label: ReactNode
   /**
-   * One object for each group or stack. 200 are drawn at most: the last ones along `x` when it is
-   * numbers or dates, and otherwise the first.
+   * One object for each group or stack. 200 are drawn at most, and fewer where they would be too
+   * thin to see: the last ones along `x` when it is numbers or dates, and otherwise the first.
    */
   data: readonly Row[]
   /** The field that names a group or stack: text, numbers or dates. */
@@ -295,20 +303,24 @@ export function BarChart<Row extends object>({
   // These lists are usually written inline, so they are compared by what is in them.
   const seriesKey = JSON.stringify(given)
   const limitsKey = JSON.stringify(kind === 'share' ? [] : (thresholds ?? []))
+  const beside = kind === 'grouped' ? given.length : 1
+  const fits = horizontal || width === 0 ? MOST : rowsFor(width, beside)
+  // Another width reads the data again only when that changes how much is drawn.
+  const most = data.length > fits ? fits : MOST
   const { model, series, limits } = useMemo(() => {
     const all = JSON.parse(seriesKey) as ChartSeries[]
     // What is no number has become `null` on the way.
     const lines = (JSON.parse(limitsKey) as ChartThreshold[]).filter(
       ({ value }) => numberOf(value) !== null,
     )
-    const read = readBars(data, x, all, lines, kind, locale)
+    const read = readBars(data, x, all, lines, kind, locale, most)
     const keys = uniqueKeys(all.map(({ key }) => key))
     return {
       model: read,
       limits: lines,
       series: all.map((one, i) => ({ ...one, key: keys[i] ?? one.key })),
     }
-  }, [data, x, seriesKey, limitsKey, kind, locale])
+  }, [data, x, seriesKey, limitsKey, kind, locale, most])
   const tableModel = useLater(model, 300)
 
   const share = useMemo(() => shareWriter(locale), [locale])
@@ -398,6 +410,9 @@ export function BarChart<Row extends object>({
       <div
         className="dz-bars-body"
         data-across={horizontal || undefined}
+        data-tight={
+          (!horizontal && width > 0 && isTight(width, model.rows.length, beside)) || undefined
+        }
         data-paused={(moves && paused) || undefined}
         data-totals={(sums && !horizontal) || undefined}
         style={{ '--dz-bars-after': `${after}px` } as CSSProperties}

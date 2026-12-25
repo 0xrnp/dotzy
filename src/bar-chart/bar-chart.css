@@ -142,6 +142,9 @@
     padding-block: 1px;
     padding-inline: 0 1px;
   }
+  .dz-bars-body[data-tight] .dz-bars-bar {
+    padding-inline: 0;
+  }
   .dz-bars-bar > .dz-plot-mark {
     height: 100%;
   }

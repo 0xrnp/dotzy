@@ -51,15 +51,27 @@ export interface BarModel {
 }
 
 const TICKS = 4
-/** More are thinner than a line, and tens of thousands stop the page. */
-const MOST = 200
+/** Rows that are drawn at most. Tens of thousands stop the page. */
+export const MOST = 200
+/** Share of its row that the bars take. The style sheet has the rest at both sides. */
+const WIDE = 0.76
+/** A bar thinner than this cannot be seen, and one thinner than `ROOMY` has no room around it. */
+const THIN = 2
+const ROOMY = 5
+
+/** How many rows have room in a width, with so many bars beside each other in each. */
+export const rowsFor = (width: number, bars: number) =>
+  Math.min(MOST, Math.max(1, Math.floor((width * WIDE) / (THIN * Math.max(1, bars)))))
+
+export const isTight = (width: number, rows: number, bars: number) =>
+  (width * WIDE) / Math.max(1, rows * bars) < ROOMY
 
 /** The newest rows where there are times or numbers, and the first ones of a list of names. */
-function lastRows(all: ChartModel): ChartModel & { hidden: number } {
-  const hidden = Math.max(0, all.values.length - MOST)
+function lastRows(all: ChartModel, most: number): ChartModel & { hidden: number } {
+  const hidden = Math.max(0, all.values.length - most)
   if (hidden === 0) return { ...all, hidden }
   const from = typeof all.values[0] === 'string' ? 0 : hidden
-  const some = <T>(list: readonly T[]) => list.slice(from, from + MOST)
+  const some = <T>(list: readonly T[]) => list.slice(from, from + most)
   return {
     ...all,
     hidden,
@@ -82,9 +94,10 @@ export function readBars(
   thresholds: readonly ChartThreshold[],
   kind: BarChartKind,
   locale: string | undefined,
+  most = MOST,
 ): BarModel {
   const fields = [x, ...series.map(({ key }) => key)]
-  const read = lastRows(readChart(plainRows(data, fields), x, series, [], 'bar', locale))
+  const read = lastRows(readChart(plainRows(data, fields), x, series, [], 'bar', locale), most)
   const count = read.values.length
   // Every row has the same room. A day that is missing in the data is no empty place here.
   const names: ChartModel = {

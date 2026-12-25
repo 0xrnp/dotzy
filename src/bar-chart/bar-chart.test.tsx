@@ -97,6 +97,19 @@ describe('BarChart', () => {
     expect(said()).toMatch(/^n0:/)
   })
 
+  it('draws as many rows as can be seen in the width', () => {
+    const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(290)
+    const days = Array.from({ length: 150 }, (_, i) => ({ month: i, web: i, shop: 1 }))
+    const { container, rerender } = render(chart({ data: days as never, kind: 'stacked' }))
+    expect(container.querySelectorAll('.dz-bars-row')).toHaveLength(110)
+    // A year of five series has room on a phone.
+    const series = ['a', 'b', 'c', 'd', 'e'].map((key) => ({ key: 'web', label: key }) as const)
+    rerender(chart({ data: days.slice(0, 12) as never, series }))
+    expect(container.querySelectorAll('.dz-bars-row')).toHaveLength(12)
+    expect(container.querySelector('.dz-bars-body')?.hasAttribute('data-tight')).toBe(true)
+    width.mockRestore()
+  })
+
   it('can be stopped while bars are live', async () => {
     const live = [{ key: 'web', label: 'website', signal: 'live' }] as const
     const { container } = render(<Dotzy motion="lively">{chart({ series: live })}</Dotzy>)
