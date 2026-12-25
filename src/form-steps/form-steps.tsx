@@ -25,6 +25,7 @@ export interface FormStepsProps extends FormWork {
   className?: string | undefined
   /** Name of the list of steps. */
   label: string
+  /** The parts of the form, in order. All of them stay on the page, and one is shown. */
   steps: readonly FormStep[]
   /** The `id` of the step to show, when the page keeps it, such as in the address. */
   step?: string | undefined
