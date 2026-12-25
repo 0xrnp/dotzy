@@ -59,6 +59,21 @@ describe('registry', () => {
     expect(missing).toEqual([])
   })
 
+  test('brings the tokens along, also to what imports nothing from look', () => {
+    for (const [name, item] of items)
+      if (name !== 'engine' && name !== 'look')
+        expect(item.registryDependencies, name).toContain(`${url}/look.json`)
+  })
+
+  test('marks a copied file for the client as the package build does', () => {
+    const contentOf = (name, file) =>
+      items.get(name).files.find(({ path }) => path === `src/${name}/${file}`).content
+    expect(contentOf('button', 'button.tsx')).toMatch(/^'use client';\n/)
+    expect(contentOf('button', 'index.ts')).not.toContain('use client')
+    expect(contentOf('button', 'button.css')).not.toContain('use client')
+    expect(contentOf('avatar', 'initials.ts')).not.toContain('use client')
+  })
+
   test('keeps the tree of src, without tests and demos', () => {
     for (const item of items.values())
       for (const { path, target } of item.files) {
