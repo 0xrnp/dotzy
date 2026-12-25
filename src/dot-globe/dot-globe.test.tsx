@@ -116,13 +116,14 @@ describe('Turn', () => {
 })
 
 describe('settle', () => {
-  const room = { width: 400, height: 400, away: 10, wires: () => [], dt: 0.1 }
+  const room = { width: 400, height: 400, wires: () => [], dt: 0.1 }
   const name = (x: number, y: number, side: Name['side'] = null): Name => ({
     x,
     y,
     front: true,
     width: 60,
     height: 20,
+    away: 10,
     side,
     rests: 0,
   })

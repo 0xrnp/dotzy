@@ -1,0 +1,153 @@
+@layer dotzy {
+  .dz-solar {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    container-type: inline-size;
+  }
+  .dz-solar-view {
+    position: relative;
+    contain: inline-size;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    cursor: grab;
+    /* A finger that goes up or down scrolls the page. */
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* The same width as `NARROW` in stage.ts. */
+  @container (width < 560px) {
+    .dz-solar-view {
+      aspect-ratio: 1;
+    }
+  }
+  .dz-solar-view[data-turning] {
+    cursor: grabbing;
+  }
+  .dz-solar-view:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -2px;
+  }
+  .dz-solar-dots > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .dz-solar-dots path {
+    fill: none;
+    stroke-linecap: round;
+  }
+  /* Before scripts run the names are a line of text under the picture. */
+  .dz-solar-view > ul {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dz-solar-view[data-placed] > ul {
+    display: contents;
+  }
+  .dz-solar-body {
+    display: block;
+    min-width: 24px;
+    min-height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--dz-ink);
+    font: inherit;
+    font-size: 0.875em;
+    font-variation-settings: inherit;
+    line-height: 24px;
+    cursor: pointer;
+  }
+  .dz-solar-body:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 0;
+  }
+  .dz-solar-view[data-placed] .dz-solar-body {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+  }
+  .dz-solar-name {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 0 3px;
+    /* The orbits step back behind a name. */
+    background: color-mix(in srgb, var(--dz-ground) 72%, transparent);
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity var(--dz-move-settle);
+  }
+  [data-side="right"] > .dz-solar-name {
+    transform: translate(var(--dz-solar-away), -50%);
+  }
+  [data-side="left"] > .dz-solar-name {
+    transform: translate(calc(-100% - var(--dz-solar-away)), -50%);
+  }
+  [data-side="above"] > .dz-solar-name {
+    transform: translate(-50%, calc(-100% - var(--dz-solar-away) + 3px));
+  }
+  [data-side="below"] > .dz-solar-name {
+    transform: translate(-50%, calc(var(--dz-solar-away) - 3px));
+  }
+  [data-side="none"] > .dz-solar-name {
+    opacity: 0;
+  }
+  .dz-solar-view:not([data-placed]) .dz-solar-name {
+    position: static;
+  }
+  .dz-solar-said {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    width: min(46%, 26em);
+    max-height: 100%;
+    padding: var(--dz-pad);
+    overflow: auto;
+    border: 1px solid var(--dz-edge);
+    background: var(--dz-ground);
+    cursor: auto;
+    -webkit-user-select: text;
+    user-select: text;
+    transform: translateY(-50%);
+    animation: dz-solar-in var(--dz-move-reflow) backwards;
+  }
+  .dz-solar-said > strong {
+    font-weight: var(--dz-weight-strong);
+  }
+  @container (width < 560px) {
+    .dz-solar-said {
+      top: auto;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: auto;
+      max-height: 58%;
+      padding: 14px;
+      transform: none;
+    }
+  }
+  @keyframes dz-solar-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

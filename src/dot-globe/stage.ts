@@ -40,6 +40,8 @@ const RING_REACH = 5.5
 const RING_STEP = 0.13
 const RING_SWELL = 0.42
 const RING_EVERY = 3.2
+/** Pixels from a place to its name. */
+const AWAY = 11
 /** Pixels of one field in the list of what is covered by names. */
 const FIELD = 4
 
@@ -215,7 +217,17 @@ export class GlobeStage {
       }
       if (old?.vector.some((n, i) => n !== vector[i])) this.#around.delete(id)
       spots.set(id, {
-        ...(old ?? { x: 0, y: 0, z: 0, front: false, side: null, rests: 0, width: 0, height: 0 }),
+        ...(old ?? {
+          x: 0,
+          y: 0,
+          z: 0,
+          front: false,
+          side: null,
+          rests: 0,
+          width: 0,
+          height: 0,
+          away: AWAY,
+        }),
         said: old?.element === element ? (old?.said ?? '') : '',
         id,
         vector,
@@ -440,24 +452,22 @@ export class GlobeStage {
       ...spots.filter(({ id }) => id === this.#focus),
       ...spots.filter(({ id }) => id !== this.#focus),
     ]
-    const away = 11
     settle(order, {
       width,
       height: width,
-      away,
       dt,
       wires: () => [...this.#lines.values()].flatMap(({ parts }) => parts.flat()),
     })
     this.#covered.fill(0)
-    for (const spot of spots) this.#write(spot, away)
+    for (const spot of spots) this.#write(spot)
     this.#view.dataset.placed = ''
     return spots.some(({ front, side, rests }) => front && !side && rests > 0)
   }
 
-  #write(spot: Spot, away: number): void {
+  #write(spot: Spot): void {
     const { element, side, front } = spot
     if (!element) return
-    const box = boxOf(spot, side ?? 'right', away)
+    const box = boxOf(spot, side ?? 'right')
     const left = Math.max(0, Math.min(box.left, this.#width - spot.width))
     const state = side ?? (front ? 'crowded' : 'behind')
     const move = `translate(${left.toFixed(1)}px, ${box.top.toFixed(1)}px)`

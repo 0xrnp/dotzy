@@ -17,6 +17,8 @@ export interface Name {
   front: boolean
   width: number
   height: number
+  /** Pixels from the middle of its place to where it begins. */
+  away: number
   /** Where it is, or `null` while there is no room for it. */
   side: Side | null
   /** Seconds until it may look for a side again, so that it does not come and go. */
@@ -29,8 +31,8 @@ const meets = (a: Box, b: Box) =>
   a.top < b.top + b.height &&
   b.top < a.top + a.height
 
-/** Where a name is on a side of its place, whose middle is `away` pixels from it. */
-export function boxOf({ x, y, width, height }: Name, side: Side, away: number): Box {
+/** Where a name is on a side of its place. */
+export function boxOf({ x, y, width, height, away }: Name, side: Side): Box {
   if (side === 'right') return { left: x + away, top: y - height / 2, width, height }
   if (side === 'left') return { left: x - away - width, top: y - height / 2, width, height }
   const top = side === 'above' ? y - away - height + 3 : y + away - 3
@@ -48,13 +50,11 @@ export function settle(
   {
     width,
     height,
-    away,
     wires,
     dt,
   }: {
     width: number
     height: number
-    away: number
     wires: () => readonly Point[]
     dt: number
   },
@@ -84,7 +84,7 @@ export function settle(
       continue
     }
     if (name.side) {
-      const box = boxOf(name, name.side, away)
+      const box = boxOf(name, name.side)
       // It needs a little less room to stay than to come.
       if (free(box, name, 1)) {
         taken.push(box)
@@ -99,7 +99,7 @@ export function settle(
     let best: Box | null = null
     const outwards = name.x >= width / 2
     for (const side of outwards ? RIGHT_FIRST : LEFT_FIRST) {
-      const box = boxOf(name, side, away)
+      const box = boxOf(name, side)
       if (!free(box, name, 6)) continue
       let crossed = 0
       for (const [left, top] of points)

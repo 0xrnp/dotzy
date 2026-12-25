@@ -16,6 +16,8 @@ export type ParticlePattern = keyof typeof PATTERNS
 const MOST = 400
 const MOST_SPEED = 5
 const MOST_WAVES = 4
+/** Milliseconds between two looks at where the words are, at the least. */
+const READ_EVERY = 250
 /** Seconds that a new pattern has moved already when it is first seen. */
 const BEFORE = 6
 
@@ -56,6 +58,9 @@ export class ParticleStage {
   #waves: Wave[] = []
   #pointer: { x: number; y: number } | null = null
   #request = 0
+  #timer: ReturnType<typeof setTimeout> | undefined
+  #waits = false
+  #lastRead = Number.NEGATIVE_INFINITY
 
   constructor(box: HTMLElement, canvas: HTMLCanvasElement, look: ParticleLook, motion: Motion) {
     this.#box = box
@@ -121,6 +126,7 @@ export class ParticleStage {
   }
 
   destroy(): void {
+    clearTimeout(this.#timer)
     cancelAnimationFrame(this.#request)
     this.#box.removeEventListener('scroll', this.#scrolled, { capture: true })
     this.#words.disconnect()
@@ -153,13 +159,24 @@ export class ParticleStage {
     for (let i = 0; i < 80 && this.#pattern.step(before, 0, 0.05); i++);
   }
 
-  /** Finds the words. Waits a frame, because many things can change at once. */
+  /**
+   * Finds the words. Waits a frame, because many things can change at once, and longer after the
+   * last time, because what moves inside changes its style in every frame.
+   */
   #read(): void {
-    cancelAnimationFrame(this.#request)
-    this.#request = requestAnimationFrame(() => {
-      this.#pen.hush = new Hush(linesIn(this.#box), this.#canvas.getBoundingClientRect())
-      this.#board.wake()
-    })
+    if (this.#waits) return
+    this.#waits = true
+    this.#timer = setTimeout(
+      () => {
+        this.#request = requestAnimationFrame(() => {
+          this.#waits = false
+          this.#lastRead = performance.now()
+          this.#pen.hush = new Hush(linesIn(this.#box), this.#canvas.getBoundingClientRect())
+          this.#board.wake()
+        })
+      },
+      Math.max(0, this.#lastRead + READ_EVERY - performance.now()),
+    )
   }
 
   #step(dt: number, motion: Motion): boolean {
