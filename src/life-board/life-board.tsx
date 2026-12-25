@@ -200,9 +200,15 @@ export function LifeBoard({
     setHeldRunning(next)
     onRunningChange?.(next)
   }
-  const offered = (Array.isArray(patterns) ? patterns : NONE).filter(
-    (one) => typeof one?.name === 'string' && one.name && fits(one, across, down),
-  )
+  // The first of each name, as the name is all that tells them apart.
+  const names = new Set<string>()
+  const offered = (Array.isArray(patterns) ? patterns : NONE).filter((one) => {
+    const name = one?.name
+    if (typeof name !== 'string' || !name || names.has(name) || !fits(one, across, down))
+      return false
+    names.add(name)
+    return true
+  })
   const [chosen, setChosen] = useState<string | null>(defaultPattern)
   const [cursor, setCursor] = useState<GameCell>({
     column: Math.floor(across / 2),

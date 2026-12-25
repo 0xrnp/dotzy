@@ -142,6 +142,18 @@ describe('LifeBoard', () => {
     expect(onRunningChange).not.toHaveBeenCalled()
   })
 
+  it('keeps the first of two patterns with the same name', async () => {
+    const again = { name: 'Blinker', rows: ['OO', 'OO'] }
+    const { container } = show({ patterns: [...patterns, again] })
+    expect(line(container)).toBe('Generation 0, 3 alive')
+    await act(async () => {
+      fireEvent.click(screen.getByRole('combobox', { name: 'Pattern' }))
+      await vi.advanceTimersByTimeAsync(50)
+    })
+    const names = screen.getAllByRole('option').map((option) => option.textContent)
+    expect(names).toEqual(['Blinker', 'Block'])
+  })
+
   it('offers the patterns that fit, and puts the chosen one on the board', async () => {
     const { container } = show({ defaultPattern: 'Huge' })
     expect(line(container)).toContain('0 alive')
