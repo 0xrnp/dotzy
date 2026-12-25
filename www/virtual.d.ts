@@ -19,6 +19,8 @@ declare module 'virtual:dotwork/pages' {
     about: string
   }
   export interface ComponentInfo {
+    /** Its folder in `src`, and its name for the shadcn command. */
+    folder: string
     title: string
     note: string
     code: string
@@ -33,7 +35,7 @@ declare module 'virtual:dotwork/pages' {
     headings: { id: string; text: string; level: number }[]
   }
   type LoadedComponent = [{ default: import('../site/demo').Demo }, { default: ComponentInfo }]
-  interface LoadedGuide {
+  export interface LoadedGuide {
     default: import('react').ComponentType<{ components?: object }>
     guide: GuideInfo
   }

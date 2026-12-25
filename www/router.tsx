@@ -1,7 +1,5 @@
-import type { ComponentInfo, LoadedGuide } from 'virtual:dotwork/pages'
-import { type GuideInfo, loads, type PageInfo, pages } from 'virtual:dotwork/pages'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import type { Demo } from '../site/demo'
+import { loads, pages } from 'virtual:dotwork/pages'
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { type LinkProps, type RenderLink, Wire } from '../src'
 
 /** The pages of each group, in the order of the site. */
@@ -11,56 +9,72 @@ export const byGroup = [...new Set(pages.map(({ group }) => group))].map((group)
 }))
 
 /** An address with everything that is needed to draw it. */
-export type View = { path: string; title: string; note: string } & (
-  | { kind: 'home' | 'components' | 'guides' | 'missing' }
-  | { kind: 'component'; page: PageInfo; info: ComponentInfo; Demo: Demo['Demo'] }
-  | { kind: 'guide'; page: PageInfo; guide: GuideInfo; Body: LoadedGuide['default'] }
-)
-
-export const TAGLINE = 'React components drawn with dots'
+export interface View {
+  kind: 'home' | 'overview' | 'component' | 'guide' | 'missing'
+  path: string
+  title: string
+  note: string
+  page: ReactNode
+  /** An example on the page listens for Cmd K itself. */
+  takesKey?: boolean
+}
 
 /** `/components/button/` and `/components/button.html` are the same page. */
 const clean = (path: string) => path.replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/'
 
+/** Loads what the address needs and nothing else. */
 export async function open(address: string): Promise<View> {
   const path = clean(address)
-  if (path === '/')
+  if (path === '/') {
+    const { Home } = await import('./home')
     return {
       kind: 'home',
       path,
-      title: TAGLINE,
+      title: 'React components drawn with dots',
       note: 'React components drawn with dots. A wire shows every state: it flows, runs, frays or breaks.',
+      page: <Home />,
     }
-  if (path === '/components')
+  }
+  if (path === '/components' || path === '/guides') {
+    const { ComponentsPage, GuidesPage } = await import('./overview')
+    const guides = path === '/guides'
     return {
-      kind: 'components',
+      kind: 'overview',
       path,
-      title: 'Components',
-      note: 'Every component of Dotwork, by what it is for.',
+      title: guides ? 'Guides' : 'Components',
+      note: guides
+        ? 'How to install Dotwork, give it your colours and build with it.'
+        : 'Every component of Dotwork, by what it is for.',
+      page: guides ? <GuidesPage /> : <ComponentsPage />,
     }
-  if (path === '/guides')
-    return {
-      kind: 'guides',
-      path,
-      title: 'Guides',
-      note: 'How to install Dotwork, give it your colours and build with it.',
-    }
-  const page = pages.find(({ href }) => href === path)
+  }
+  const info = pages.find(({ href }) => href === path)
   const loaded = await loads[path]?.()
-  if (!page || !loaded)
-    return { kind: 'missing', path, title: 'Not found', note: 'There is no page here.' }
-  const { title, note } = page
-  if ('guide' in loaded)
-    return { kind: 'guide', path, title, note, page, guide: loaded.guide, Body: loaded.default }
-  const [demo, info] = loaded
+  if (!info || !loaded) {
+    const { NotFound } = await import('../src/not-found')
+    return {
+      kind: 'missing',
+      path,
+      title: 'Not found',
+      note: 'There is no page here.',
+      page: <NotFound renderLink={renderLink} />,
+    }
+  }
+  const { title, note } = info
+  if ('guide' in loaded) {
+    const { GuidePage } = await import('./guide-page')
+    const page = <GuidePage path={path} guide={loaded.guide} Body={loaded.default} />
+    return { kind: 'guide', path, title, note, page }
+  }
+  const [{ default: demo }, { default: data }] = loaded
+  const { ComponentPage } = await import('./component-page')
   return {
     kind: 'component',
     path,
     title,
     note,
-    page,
-    info: info.default,
-    Demo: demo.default.Demo,
+    page: <ComponentPage path={path} info={data} Demo={demo.Demo} />,
+    takesKey: data.example.includes('hotkey="mod+k"'),
   }
 }
 

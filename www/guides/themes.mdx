@@ -1,0 +1,47 @@
+---
+title: Themes, live
+description: Every scheme in light and dark, a colour of your own, and how much moves.
+order: 2.5
+---
+
+import { Gallery, Movement, OwnColour } from '/theme-gallery.tsx'
+
+## Every scheme
+
+Each has a light and a dark side. Press one to put it on this whole site.
+
+<Gallery />
+
+```tsx
+<Dotwork theme="gruvbox" mode="system">…</Dotwork>
+```
+
+`mode` is `light`, `dark` or `system`, which follows the visitor's setting, also
+when it changes. To let visitors choose, use the
+[ThemePicker](/components/theme-picker) with `useSavedTheme`, as this site does.
+
+## A colour of your own
+
+`colors` goes over the colours of the scheme. Any CSS colour works, also a variable
+of yours.
+
+<OwnColour />
+
+```tsx
+<Dotwork colors={{ accent: 'light-dark(#7a3e00, #ffb86b)', done: 'var(--dw-good)' }}>…</Dotwork>
+```
+
+Damage keeps its own colours, `hot` and `strain`, so that it always looks like
+damage.
+
+## How much moves
+
+Only work keeps moving. `lively` lets everything that works flow, `calm` moves on a
+change and while something loads, and `off` stands still. A visitor who asks the
+system for less movement always gets it.
+
+<Movement />
+
+```tsx
+<Dotwork motion="calm">…</Dotwork>
+```

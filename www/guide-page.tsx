@@ -1,7 +1,8 @@
+import type { GuideInfo, LoadedGuide } from 'virtual:dotwork/pages'
 import type { ComponentProps } from 'react'
 import { Article, mdxComponents } from '../src'
 import { Neighbours, PageTools } from './component-page'
-import { Link, type View } from './router'
+import { Link } from './router'
 
 /** Guides link to each other as files, such as `theming.md`. */
 const pageOf = (href: string) => href.replace(/^(?:\.\/)?([\w-]+)\.mdx?(#.*)?$/, '/guides/$1$2')
@@ -17,7 +18,13 @@ const components = {
     ),
 }
 
-export function GuidePage({ path, guide, Body }: Extract<View, { kind: 'guide' }>) {
+interface GuideProps {
+  path: string
+  guide: GuideInfo
+  Body: LoadedGuide['default']
+}
+
+export function GuidePage({ path, guide, Body }: GuideProps) {
   return (
     <div className="www-guide">
       <Article title={guide.title} summary={guide.note} contents headings={guide.headings}>

@@ -79,10 +79,14 @@ export function readGuides(folders = [join(root, 'docs/guides'), join(root, 'www
   return [...found.values()].sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
 }
 
-const guideMarkdown = ({ title, note, body }) =>
-  [`# ${title}`, note, body.replace(/^(import|export) .*\n/gm, '').trim(), '']
-    .filter((part, i) => part || i === 3)
-    .join('\n\n')
+/** Without what only works on the site: imports and components on lines of their own. */
+const guideMarkdown = ({ title, note, body }) => {
+  const plain = body
+    .split(/(^```[\s\S]*?^```$)/m)
+    .map((part, i) => (i % 2 ? part : part.replace(/^(import .*|<[A-Z].*\/>)\n/gm, '')))
+    .join('')
+  return `${[`# ${title}`, note, plain.trim()].filter(Boolean).join('\n\n')}\n`
+}
 
 /** Files beside the pages, for agents: their path and their text. */
 export function readFiles(components, guides) {
@@ -158,12 +162,13 @@ export function docs() {
       const [kind, slug] = id.slice(NAME.length + 1).split('/')
       if (kind === 'pages') return list()
       if (kind === 'component') {
-        const { demo, components, functions, types } = all().components.find(
+        const { folder, demo, components, functions, types } = all().components.find(
           (page) => page.slug === slug,
         )
         const own = new Set(components.map(({ name }) => `${name}Props`))
         const { example, code, title, note } = demo
         return `export default ${JSON.stringify({
+          folder,
           title,
           note,
           code,

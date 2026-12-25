@@ -1,0 +1,82 @@
+---
+title: Install
+description: As a package, or as source that you own and change.
+order: 0
+---
+
+Dotwork needs React 19. There are two ways to add it, and both draw the same.
+
+| | Package | Copied source |
+| --- | --- | --- |
+| Where the code is | in `node_modules` | in your own `components` folder |
+| Updates | with your package manager | by copying again |
+| Changing a component | with props, classes and variables | by editing its file |
+
+## The package
+
+```sh
+npm install dotwork
+```
+
+Import the styles once, and put `<Dotwork>` around the page, once. It gives
+everything in it the theme, and popups and messages need it too.
+
+```tsx
+import { Button, Dotwork } from 'dotwork'
+import 'dotwork/styles.css'
+
+export function App() {
+  return (
+    <Dotwork theme="ink" mode="system">
+      <Button run={save}>save changes</Button>
+    </Dotwork>
+  )
+}
+```
+
+An app only gets the components it uses. To load fewer styles as well, take
+`dotwork/base.css` and one file for each component, such as `dotwork/button.css`.
+
+## Copy the source
+
+The shadcn command copies a component and what it needs into your project:
+
+```sh
+npx shadcn@latest add https://dots.0xrnp.in/r/button.json
+```
+
+Every component page has its own command under "Add it to your page". The files go
+to `components/dotwork`, one folder for each component. The provider comes along:
+
+```tsx
+import { Button } from '@/components/dotwork/button'
+import { Dotwork } from '@/components/dotwork/look/provider'
+```
+
+The project needs a `components.json`. If it has none, run `npx shadcn@latest init`
+first. With Tailwind 4, put this line above `@import "tailwindcss"`, or Tailwind's
+reset takes the outlines away:
+
+```css
+@layer theme, base, dotwork, components, utilities;
+```
+
+## The font
+
+The look uses the font Recursive, which comes with neither of them. Load it with
+all its axes, or set `--dw-font` to a font of your own.
+
+```html
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&display=swap"
+/>
+```
+
+Nothing here changes the page outside the components, so remove the margin that
+browsers put around it yourself: `body { margin: 0 }`.
+
+## For coding agents
+
+[llms.txt](/llms.txt) says how to start and leads to a Markdown page for each
+component. The package brings the same files along in `dist`.

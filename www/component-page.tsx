@@ -1,7 +1,16 @@
 import { type ComponentInfo, type PropInfo, pages } from 'virtual:dotwork/pages'
-import type { ReactNode } from 'react'
-import { Button, CodeBlock, CodeTabs, Heading, PostNav, Table, type TableColumn } from '../src'
-import { renderLink, type View } from './router'
+import type { ComponentType, ReactNode } from 'react'
+import {
+  Accordion,
+  Button,
+  CodeBlock,
+  CodeTabs,
+  Heading,
+  PostNav,
+  Table,
+  type TableColumn,
+} from '../src'
+import { renderLink } from './router'
 
 /** The comments in the code are written in Markdown, of which only `code` is used. */
 export const written = (text: string): ReactNode =>
@@ -115,7 +124,34 @@ export function Neighbours({ path }: { path: string }) {
   )
 }
 
-export function ComponentPage({ path, info, Demo }: Extract<View, { kind: 'component' }>) {
+/** The package brings everything. The other way copies the files of this one and what it needs. */
+function Install({ folder, components, functions }: ComponentInfo) {
+  const names = [...components, ...functions].map(({ name }) => name).join(', ')
+  return (
+    <CodeTabs
+      group="install"
+      label="Ways to add it"
+      items={[
+        { label: 'Package', code: `import { ${names} } from 'dotwork'`, lang: 'tsx' },
+        {
+          label: 'Copy the source',
+          code: `npx shadcn@latest add https://dots.0xrnp.in/r/${folder}.json`,
+          lang: 'sh',
+        },
+      ]}
+    />
+  )
+}
+
+export function ComponentPage({
+  path,
+  info,
+  Demo,
+}: {
+  path: string
+  info: ComponentInfo
+  Demo: ComponentType
+}) {
   const { title, note, code, example, components, functions, types } = info
   return (
     <article className="www-page">
@@ -125,11 +161,16 @@ export function ComponentPage({ path, info, Demo }: Extract<View, { kind: 'compo
       <div className="www-demo">
         <Demo />
       </div>
-      <CodeTabs
-        label="Code"
+      <CodeBlock code={code} language="tsx" />
+      <Accordion
+        headingLevel={2}
         items={[
-          { label: 'In short', code, lang: 'tsx' },
-          { label: 'Whole example', code: example, lang: 'tsx' },
+          {
+            value: 'example',
+            title: 'The whole example',
+            content: <CodeBlock code={example} language="tsx" />,
+          },
+          { value: 'install', title: 'Add it to your page', content: <Install {...info} /> },
         ]}
       />
       {components.map((component) => (

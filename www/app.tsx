@@ -1,9 +1,8 @@
 import { pages } from 'virtual:dotwork/pages'
-import { useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import {
   createSidebarHandle,
   Dotwork,
-  NotFound,
   Sidebar,
   SidebarTrigger,
   SiteFooter,
@@ -15,10 +14,6 @@ import {
   useSavedTheme,
   Wire,
 } from '../src'
-import { ComponentPage } from './component-page'
-import { GuidePage } from './guide-page'
-import { Home } from './home'
-import { ComponentsPage, GuidesPage } from './overview'
 import { byGroup, navigate, renderLink, useRouter, type View } from './router'
 import './www.css'
 
@@ -49,14 +44,12 @@ export function App({ first }: { first: View }) {
   const saved = useSavedTheme()
   const { view, loading } = useRouter(first)
   const hasSidebar = view.kind !== 'home' && view.kind !== 'missing'
-  // An example on the page may listen for the same keys.
-  const taken = view.kind === 'component' && /hotkey="mod\+k"/.test(view.info.example)
   const search = (
     <SiteSearch
       pages={searched}
       onNavigate={navigate}
       placeholder="A component, a prop or a guide"
-      {...(taken ? { hotkey: null } : {})}
+      {...(view.takesKey ? { hotkey: null } : {})}
     />
   )
   return (
@@ -75,7 +68,7 @@ export function App({ first }: { first: View }) {
       <div className="www-body" data-sidebar={hasSidebar || undefined}>
         {hasSidebar ? <Side current={view.path} /> : null}
         <main id="content">
-          <Page key={view.path} view={view} />
+          <Fragment key={view.path}>{view.page}</Fragment>
         </main>
       </div>
       <SiteFooter
@@ -90,23 +83,6 @@ export function App({ first }: { first: View }) {
       </SiteFooter>
     </Dotwork>
   )
-}
-
-function Page({ view }: { view: View }) {
-  switch (view.kind) {
-    case 'home':
-      return <Home />
-    case 'components':
-      return <ComponentsPage />
-    case 'guides':
-      return <GuidesPage />
-    case 'component':
-      return <ComponentPage {...view} />
-    case 'guide':
-      return <GuidePage {...view} />
-    case 'missing':
-      return <NotFound renderLink={renderLink} />
-  }
 }
 
 /** Beside the page, or in a drawer where there is no room. */
