@@ -1,0 +1,52 @@
+@layer dotwork {
+  .dw-sortable {
+    width: 100%;
+    min-width: 0;
+  }
+  .dw-sortable-area {
+    position: relative;
+  }
+  .dw-sortable-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dw-sortable-row {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: var(--dw-control);
+    /* The edge is always there, so that a held row is as high as before. */
+    border: 1px solid transparent;
+    border-radius: var(--dw-radius);
+    transition: translate var(--dw-move-reflow);
+  }
+  .dw-sortable-row:not(:last-child) {
+    border-bottom-color: var(--dw-line);
+  }
+  .dw-sortable-row[data-held] {
+    border-color: var(--dw-edge);
+    background: var(--dw-raised);
+  }
+  .dw-sortable-row[data-held="pointer"] {
+    transition: none;
+  }
+  .dw-sortable-content {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 8px 8px 0;
+    overflow-wrap: anywhere;
+  }
+  .dw-sortable-wire {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -7px;
+    height: 12px;
+  }
+  .dw-sortable-empty {
+    margin: 0;
+    padding: 16px 4px;
+    color: var(--dw-quiet);
+  }
+}

@@ -1,0 +1,96 @@
+@layer dotwork {
+  .dw-grip {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    min-height: var(--dw-control);
+    padding: 0;
+    border: 0;
+    border-radius: var(--dw-radius);
+    background: none;
+    color: var(--dw-faint);
+    cursor: grab;
+    /* A finger here moves the row and not the page. */
+    touch-action: none;
+  }
+  .dw-grip:hover {
+    color: var(--dw-ink);
+  }
+  .dw-grip[aria-pressed="true"] {
+    color: var(--dw-accent);
+    cursor: grabbing;
+  }
+  .dw-grip:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: -2px;
+  }
+  .dw-grip:is(:disabled, [aria-disabled="true"]) {
+    color: var(--dw-line);
+    cursor: not-allowed;
+  }
+  /* The dots spread when they are pressed, as if they gave way. */
+  .dw-grip-dots {
+    width: 8px;
+    height: 16px;
+    background: currentColor;
+    mask: var(--dw-fill-lit);
+    transition: scale var(--dw-move-spring);
+  }
+  .dw-grip:active > .dw-grip-dots,
+  .dw-grip[aria-pressed="true"] > .dw-grip-dots {
+    scale: 1.3;
+  }
+  /* Stands on the row, because on it there would be no room for the text. */
+  .dw-grip-steps {
+    position: absolute;
+    bottom: 100%;
+    inset-inline-end: -1px;
+    display: flex;
+    border: 1px solid var(--dw-edge);
+    border-bottom: 0;
+    border-radius: var(--dw-radius) var(--dw-radius) 0 0;
+    background: var(--dw-raised);
+  }
+  .dw-grip-steps > button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--dw-radius);
+    background: none;
+    color: var(--dw-ink);
+    cursor: pointer;
+  }
+  .dw-grip-steps > button:hover {
+    color: var(--dw-accent);
+  }
+  .dw-grip-steps > button:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: -2px;
+  }
+  .dw-grip-steps > button:is([data-sign="left"], [data-sign="right"]):dir(rtl) {
+    scale: -1 1;
+  }
+  /* Where the row will be when it is let go. */
+  .dw-sort-slot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+    background: var(--dw-edge);
+    mask: var(--dw-fill);
+    pointer-events: none;
+    transition: translate var(--dw-move-snap);
+  }
+  [data-sorting] > .dw-sort-slot {
+    display: block;
+  }
+  [data-sorting="pointer"],
+  [data-sorting="pointer"] * {
+    cursor: grabbing;
+    user-select: none;
+  }
+}
