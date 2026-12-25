@@ -44,7 +44,7 @@ export function Inspector({
   read,
   markOf,
 }: InspectorProps) {
-  const [picked, setPicked] = useState<number | null>(null)
+  const [picked, setPicked] = useState<ScatterPoint | null>(null)
   const input = useRef<HTMLInputElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const leads = useRef<Leads | null>(null)
@@ -54,7 +54,10 @@ export function Inspector({
   const last = points.length - 1
   const inReach = (i: number) => only === null || points[i]?.group === only
   const start = points.findIndex((_, i) => inReach(i))
-  const index = picked !== null && picked <= last && inReach(picked) ? picked : null
+  // With other data it is another object, at another place.
+  const same = picked ? points.indexOf(picked) : -1
+  const now = same < 0 && picked ? points.findIndex(({ key }) => key === picked.key) : same
+  const index = now >= 0 && inReach(now) ? now : null
   const shown = points[index ?? Math.max(0, start)]
   const point = index === null ? undefined : shown
   const x = point?.at[0]
@@ -76,12 +79,13 @@ export function Inspector({
 
   if (!shown) return null
 
+  const pick = (i: number | null) => setPicked(i === null ? null : (points[i] ?? null))
   const find = (event: PointerEvent) => {
     const box = event.currentTarget.getBoundingClientRect()
     if (box.width === 0) return
     const near = event.pointerType === 'touch' ? NEAR.touch : NEAR.mouse
     const place = [event.clientX - box.left, event.clientY - box.top] as const
-    setPicked(closest(points, place, [box.width, box.height], near, only))
+    pick(closest(points, place, [box.width, box.height], near, only))
   }
   const keys = (event: KeyboardEvent) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return
@@ -94,7 +98,7 @@ export function Inspector({
     else if (event.key === 'ArrowRight') next = points.findIndex((_, i) => i > from && inReach(i))
     else return
     event.preventDefault()
-    if (next !== null && next >= 0) setPicked(next)
+    if (next !== null && next >= 0) pick(next)
   }
 
   const { title, rows } = read(shown)
@@ -127,10 +131,10 @@ export function Inspector({
         onChange={(event) => {
           const asked = event.currentTarget.valueAsNumber
           const next = points.findIndex((_, i) => i >= asked && inReach(i))
-          setPicked(next < 0 ? points.findLastIndex((_, i) => inReach(i)) : next)
+          pick(next < 0 ? points.findLastIndex((_, i) => inReach(i)) : next)
         }}
         onKeyDown={keys}
-        onFocus={() => setPicked((now) => now ?? Math.max(0, start))}
+        onFocus={() => setPicked((now) => now ?? points[Math.max(0, start)] ?? null)}
         onBlur={() => setPicked(null)}
       />
       <span className="dw-scatter-canvas" style={{ inset: -PAD }} aria-hidden="true">

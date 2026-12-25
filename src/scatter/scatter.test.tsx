@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { Scatter, type ScatterProps } from '.'
@@ -42,6 +42,15 @@ describe('readPoints', () => {
       expect(Math.min(...at)).toBeGreaterThanOrEqual(0)
       expect(Math.max(...at)).toBeLessThanOrEqual(1)
     }
+  })
+
+  it('has a place for every mark when some sizes are negative', () => {
+    const { points } = readPoints(
+      towns.map((town) => ({ ...town, people: town.town === 'Fennick' ? -4 : town.people })),
+      fields,
+      [],
+    )
+    expect(points.map(({ reach }) => reach)).toEqual([1, 1, 5])
   })
 
   it('keeps two points with one name apart', () => {
@@ -88,6 +97,19 @@ describe('Scatter', () => {
     expect(reading()).toContain('Corrin')
     await userEvent.keyboard('{ArrowDown}')
     expect(reading()).toContain('Oxley')
+  })
+
+  it('goes on reading the same point when another one comes before it', async () => {
+    const { rerender } = render(scatter())
+    act(() => slider().focus())
+    await userEvent.keyboard('{ArrowRight}')
+    expect(reading()).toContain('Oxley')
+    const first = { town: 'Aldmoor', pay: 20, rent: 9, people: 12, area: 'hills' }
+    rerender(scatter({ data: [first, ...towns] }))
+    expect(reading()).toContain('Oxley')
+    expect(slider()).toHaveProperty('value', '2')
+    rerender(scatter({ data: towns.filter(({ town }) => town !== 'Oxley') }))
+    expect(reading()).toContain('Fennick')
   })
 
   it('stays inside a group that is kept in front', async () => {

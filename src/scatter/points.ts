@@ -56,12 +56,15 @@ const range = (values: readonly number[]) => {
   return [min, max] as const
 }
 
-/** The area of a mark follows its value, so twice as much looks twice as large. */
+/**
+ * The area of a mark follows its value, so twice as much looks twice as large. Less than nothing is
+ * drawn as nothing.
+ */
 export const reachOf = (size: number, most: number) =>
   most > 0
     ? Math.min(
         LARGEST,
-        Math.max(1, Math.round((Math.sqrt(size / most) * (2 * LARGEST + 1) - 1) / 2)),
+        Math.max(1, Math.round((Math.sqrt(Math.max(0, size) / most) * (2 * LARGEST + 1) - 1) / 2)),
       )
     : 1
 
