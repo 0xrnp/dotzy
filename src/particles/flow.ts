@@ -90,8 +90,9 @@ export class Flow implements Pattern {
       if (far < AROUND) {
         const share = smooth(1 - far / AROUND) * pointer.on
         const inwards = (vx * dx + vy * dy) / far
-        const turned = vx * -dy + vy * dx > 0 ? 1 : -1
-        // What would run into it turns to the side it is on already.
+        // What would run into it turns to the side it is on already. What comes straight at it does
+        // not turn at all, or it would tremble between the two sides.
+        const turned = (vx * -dy + vy * dx) / far / (Math.hypot(vx, vy) || 1)
         vx += (dx / far) * (share * 80 - Math.min(0, inwards) * share * 1.2)
         vy += (dy / far) * (share * 80 - Math.min(0, inwards) * share * 1.2)
         vx += (-dy / far) * turned * share * 55
@@ -115,8 +116,8 @@ export class Flow implements Pattern {
         const lift = waveAt([wave], x, y)
         if (lift === 0) continue
         const far = Math.hypot(x - wave.x, y - wave.y) || 1
-        mx += ((x - wave.x) / far) * lift * 260 * dt
-        my += ((y - wave.y) / far) * lift * 260 * dt
+        mx += ((x - wave.x) / far) * lift * 120 * dt
+        my += ((y - wave.y) / far) * lift * 120 * dt
       }
       x += mx
       y += my

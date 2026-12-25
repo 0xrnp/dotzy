@@ -7,8 +7,9 @@ const MOST_USUAL = 400
 /** Pixels outside of what is seen where stars turn up and leave. */
 const EDGE = 24
 /** How far from the pointer stars are joined to a figure, and how long its lines are at the most. */
-const FIGURE = 190
-const LINE = 92
+const FIGURE = 210
+const LINE = 130
+const MOST_IN_FIGURE = 40
 /** Seconds between two shooting stars, and how long one is seen. */
 const EVERY = 9
 const FLIGHT = 1.15
@@ -132,34 +133,55 @@ export class Stars implements Pattern {
     for (const shot of this.#shots) this.#trail(shot, pen)
   }
 
-  /** Joins the brighter stars around the pointer, stronger the nearer they are to it. */
+  /**
+   * Joins the brighter stars around the pointer, stronger the nearer they are to it. Two of them are
+   * joined only if no third is nearer to both, so that it looks like a figure and not like a knot.
+   */
   #figure({ pointer }: World, pen: Pen): void {
     const close: number[] = []
-    const nearness: number[] = []
-    for (let i = 0; i < this.#x.length; i++) {
-      if ((this.#depth[i] ?? 0) < 0.012) continue
-      const dx = (this.#px[i] ?? 0) - pointer.x
-      const dy = (this.#py[i] ?? 0) - pointer.y
-      const near = 1 - Math.sqrt(dx * dx + dy * dy) / FIGURE
-      if (near <= 0) continue
-      close.push(i)
-      nearness.push(near)
-    }
-    close.forEach((a, i) => {
-      for (let j = i + 1; j < close.length; j++) {
-        const b = close[j] ?? 0
-        const x = this.#px[a] ?? 0
-        const y = this.#py[a] ?? 0
-        const dx = (this.#px[b] ?? 0) - x
-        const dy = (this.#py[b] ?? 0) - y
-        const far = Math.sqrt(dx * dx + dy * dy)
-        if (far >= LINE || far < 12) continue
-        const near = Math.min(nearness[i] ?? 0, nearness[j] ?? 0)
-        const strength = smooth((1 - far / LINE) * 2.2) * smooth(near * 1.8) * pointer.on
-        for (let at = 7, k = a + b; at < far - 5; at += 4.4, k++)
-          pen.dot(x + (dx / far) * at, y + (dy / far) * at, 1.5, strength * 0.72 * grain(k), true)
+    for (let i = 0; i < this.#x.length && close.length < MOST_IN_FIGURE; i++)
+      if ((this.#depth[i] ?? 0) > 0.03 && this.#far(i, pointer.x, pointer.y) < FIGURE) close.push(i)
+    for (const a of close) {
+      const x = this.#px[a] ?? 0
+      const y = this.#py[a] ?? 0
+      for (const b of close) {
+        if (b <= a) continue
+        const toX = this.#px[b] ?? 0
+        const toY = this.#py[b] ?? 0
+        const far = this.#far(a, toX, toY)
+        if (far >= LINE || far < 14) continue
+        let between = 2
+        for (const c of close) {
+          if (c === a || c === b) continue
+          between = Math.min(between, Math.max(this.#far(c, x, y), this.#far(c, toX, toY)) / far)
+        }
+        const outside = Math.max(
+          this.#far(a, pointer.x, pointer.y),
+          this.#far(b, pointer.x, pointer.y),
+        )
+        // Each of these grows from nothing, so no line appears or leaves at once.
+        const strength =
+          smooth((between - 1) * 9) *
+          smooth((1 - far / LINE) * 5) *
+          smooth((1 - outside / FIGURE) * 2.2) *
+          pointer.on
+        if (strength < 0.02) continue
+        for (let at = 8, k = a + b; at < far - 6; at += 4.4, k++)
+          pen.dot(
+            x + ((toX - x) / far) * at,
+            y + ((toY - y) / far) * at,
+            1.6,
+            strength * 0.8 * grain(k),
+            true,
+          )
       }
-    })
+    }
+  }
+
+  #far(i: number, x: number, y: number): number {
+    const dx = (this.#px[i] ?? 0) - x
+    const dy = (this.#py[i] ?? 0) - y
+    return Math.sqrt(dx * dx + dy * dy)
   }
 
   #trail({ x, y, dx, dy, far, age }: Shot, pen: Pen): void {
