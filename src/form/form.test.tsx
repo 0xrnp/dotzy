@@ -475,3 +475,25 @@ describe('Form', () => {
     expect(send.mock.lastCall?.[0].get('place')).toBe('a')
   })
 })
+
+it('keeps a draft that is not finished', async () => {
+  const send = vi.fn()
+  render(
+    <Form
+      onSubmit={send}
+      check={() => ({ email: 'Never good enough' })}
+      actions={
+        <button type="submit" name="as" value="draft" formNoValidate>
+          keep a draft
+        </button>
+      }
+    >
+      <Field label="email" name="email" required />
+    </Form>,
+  )
+  await userEvent.click(button())
+  expect(send).not.toHaveBeenCalled()
+  await userEvent.click(button('keep a draft'))
+  expect(send).toHaveBeenCalledOnce()
+  expect(send.mock.lastCall?.[0].get('as')).toBe('draft')
+})

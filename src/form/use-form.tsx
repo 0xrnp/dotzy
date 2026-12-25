@@ -54,7 +54,7 @@ export interface FormWork
   changedLabel?: string | undefined
   /** Said when `onSubmit` rejects. */
   failedMessage?: ((error: unknown) => string) | undefined
-  /** Beside the button, such as a quiet one to cancel. */
+  /** Beside the button. One with `formNoValidate`, such as for a draft, sends without the checks. */
   actions?: ReactNode
 }
 
@@ -99,6 +99,9 @@ interface Act {
 
 /** Ends the work of the button when the form itself has said why. */
 class Refused extends Error {}
+
+/** A button with `formNoValidate`, such as one that keeps a draft. */
+const unchecked = (button: HTMLElement | null) => button?.hasAttribute('formnovalidate') ?? false
 
 /** Checks, sends, and says what is wrong. `Form` and `FormSteps` draw it. */
 export function useForm(
@@ -218,7 +221,7 @@ export function useForm(
     // Focus leaves the field where Enter was pressed, so that it checks itself like any other.
     flushSync(() => from.focus())
     const values = new FormData(form, from)
-    const wrong = problemsIn(form, { more: check?.(values), said: errors })
+    const wrong = unchecked(from) ? [] : problemsIn(form, { more: check?.(values), said: errors })
     setFailure(undefined)
     if (wrong.length > 0) {
       show(wrong, values)
@@ -280,7 +283,9 @@ export function useForm(
     if (!run || (!onSubmit && submitter?.hasAttribute('formaction'))) {
       const form = event.currentTarget
       const values = new FormData(form, submitter)
-      const wrong = problemsIn(form, { more: check?.(values), said: errors })
+      const wrong = unchecked(submitter)
+        ? []
+        : problemsIn(form, { more: check?.(values), said: errors })
       sender.current = submitter
       if (wrong.length === 0) {
         old.current = given
