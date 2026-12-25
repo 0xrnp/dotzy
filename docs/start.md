@@ -13,7 +13,12 @@ It needs React 19.
 import { Button, Dotwork } from 'dotwork'
 import 'dotwork/styles.css'
 
-export function App() {
+/** Your own work. The button stays busy until it ends. */
+async function save() {
+  await new Promise((done) => setTimeout(done, 1500))
+}
+
+export default function App() {
   return (
     <Dotwork theme="ink" mode="system">
       <Button run={save}>save changes</Button>
