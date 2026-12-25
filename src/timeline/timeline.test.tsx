@@ -78,6 +78,17 @@ describe('Timeline', () => {
     expect(ahead()).toEqual([])
   })
 
+  it('sends the same page from a server at any time', () => {
+    vi.useFakeTimers()
+    const page = () =>
+      renderToString(<Timeline label="plan" items={[{ id: 'a', title: 'a', time: 5000 }]} />)
+    vi.setSystemTime(1000)
+    const before = page()
+    vi.setSystemTime(9000)
+    expect(page()).toBe(before)
+    vi.useRealTimers()
+  })
+
   it('does not guess the zone of the visitor on a server', () => {
     const html = renderToString(
       <Timeline

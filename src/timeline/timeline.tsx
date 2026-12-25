@@ -65,7 +65,7 @@ function readTime(time: TimelineItem['time']) {
 }
 
 /** The time now, renewed when `next` arrives. */
-function useNow(fixed: number | undefined, times: readonly number[]) {
+function useNow(fixed: number | undefined, times: readonly number[], live: boolean) {
   const [now, setNow] = useState(() => fixed ?? Date.now())
   const next = Math.min(...times.filter((time) => time > now))
   useEffect(() => {
@@ -79,7 +79,8 @@ function useNow(fixed: number | undefined, times: readonly number[]) {
     wait()
     return () => clearTimeout(timer)
   }, [fixed, next])
-  return fixed ?? now
+  // A server may draw a page once and send it for weeks, so it does not say what is to come.
+  return fixed ?? (live ? now : Number.POSITIVE_INFINITY)
 }
 
 export function Timeline({
@@ -97,7 +98,7 @@ export function Timeline({
   const live = useLive()
   const read = items.map((item) => ({ item, time: readTime(item.time) }))
   const times = read.flatMap(({ time }) => (time ? [time.at.getTime()] : []))
-  const now = useNow(fixed?.valueOf(), times)
+  const now = useNow(fixed?.valueOf(), times, live)
   const newestFirst = (times[0] ?? 0) > (times.at(-1) ?? 0)
 
   const format =
