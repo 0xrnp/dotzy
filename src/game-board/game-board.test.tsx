@@ -79,6 +79,24 @@ function EndsAtOnce({ onRestart }: { onRestart: () => void }) {
   )
 }
 
+/** A game that the page ends at a press. */
+function Ended({ onPressed }: { onPressed: (keys: readonly GameKey[]) => void }) {
+  const [over, setOver] = useState(false)
+  return (
+    <>
+      <button type="button" onClick={() => setOver(true)}>
+        end
+      </button>
+      <GameBoard
+        defaultRunning
+        over={over}
+        onStep={(_, { keys }) => onPressed(keys.pressed)}
+        onRestart={() => setOver(false)}
+      />
+    </>
+  )
+}
+
 describe('GameBoard', () => {
   it('waits for a start, then steps at its rate until it is paused', async () => {
     const { onStep, board } = setup()
@@ -155,7 +173,9 @@ describe('GameBoard', () => {
     key(board(), 'Enter')
     key(board(), 'Enter', { repeat: true })
     key(board(), 'p')
+    key(board(), 'p', { repeat: true })
     key(board(), ' ')
+    key(board(), ' ', { repeat: true })
     expect(onRunningChange.mock.calls).toEqual([[true], [false], [true]])
   })
 
@@ -529,6 +549,80 @@ describe('GameBoard', () => {
     fireEvent.pointerDown(screen.getByRole('button', { name: 'Jump' }), { button: 0 })
     await pass(0.4)
     expect(pressed()).toEqual(['up', 'left', 'action'])
+  })
+
+  it('makes up only a few steps after a slow frame', () => {
+    const frames: FrameRequestCallback[] = []
+    vi.stubGlobal('requestAnimationFrame', (frame: FrameRequestCallback) => frames.push(frame))
+    const { onStep, unmount } = setup({ defaultRunning: true, rate: 60 })
+    // A tenth of a second is the most that the loop hands on, and six steps at this rate.
+    act(() => frames.shift()?.(performance.now() + 100))
+    expect(onStep).toHaveBeenCalledTimes(4)
+    unmount()
+    // The loop is shared, so it is let come to rest.
+    for (const frame of frames.splice(0)) frame(performance.now())
+  })
+
+  it('forgets the held keys when the keyboard leaves', async () => {
+    const { steps, board } = setup({ defaultRunning: true, pauseOnLeave: false })
+    render(<button type="button">elsewhere</button>)
+    act(() => board().focus())
+    key(board(), 'ArrowRight')
+    act(() => screen.getByRole('button', { name: 'elsewhere' }).focus())
+    await pass(0.15)
+    expect(steps.at(-1)?.keys.held.size).toBe(0)
+  })
+
+  it('stops a game that started by itself when motion is reduced', () => {
+    const see = fakeSight()
+    const onRunningChange = vi.fn()
+    const game = (motion: 'lively' | 'off') => (
+      <Dotwork motion={motion}>
+        <GameBoard autoStart onRunningChange={onRunningChange} />
+      </Dotwork>
+    )
+    const { rerender } = render(game('lively'))
+    see(true)
+    rerender(game('off'))
+    expect(onRunningChange.mock.calls).toEqual([[true], [false]])
+  })
+
+  it('does not give a new game the keys of the one before', async () => {
+    const pressed: GameKey[] = []
+    render(<Ended onPressed={(keys) => pressed.push(...keys)} />)
+    key(screen.getByRole('application'), 'ArrowUp')
+    press('end')
+    press('Play again')
+    await pass(0.5)
+    expect(pressed).toEqual([])
+  })
+
+  it('listens to the first finger only', async () => {
+    const { board, pressed } = setup({ defaultRunning: true })
+    const second = { isPrimary: false }
+    point(board(), 'pointerDown', 100, 100)
+    point(board(), 'pointerDown', 200, 200, second)
+    point(board(), 'pointerMove', 200, 100, second)
+    point(board(), 'pointerUp', 200, 100, second)
+    point(board(), 'pointerMove', 100, 140)
+    await pass(0.4)
+    expect(pressed()).toEqual(['down'])
+  })
+
+  it('drops a swipe that the browser takes over', async () => {
+    const { board, pressed } = setup({ defaultRunning: true })
+    point(board(), 'pointerDown', 100, 100)
+    point(board(), 'pointerCancel', 100, 100)
+    point(board(), 'pointerMove', 100, 40)
+    await pass(0.4)
+    expect(pressed()).toEqual([])
+  })
+
+  it('keeps the keyboard where it is at a press of the mouse on its buttons', () => {
+    setup()
+    for (const name of ['Start', 'Up']) {
+      expect(fireEvent.mouseDown(screen.getByRole('button', { name }))).toBe(false)
+    }
   })
 
   it('has no large buttons when the page wants none', () => {

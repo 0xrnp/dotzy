@@ -154,6 +154,45 @@ describe('LifeBoard', () => {
     expect(names).toEqual(['Blinker', 'Block'])
   })
 
+  it.each([
+    [true, 27],
+    [false, 21],
+  ])('plays with edges that wrap: %s', async (wrap, alive) => {
+    // A line from edge to edge, whose ends are neighbours only when the edges are.
+    const across = [{ name: 'Across', rows: ['O'.repeat(9)] }]
+    const { container } = show({ patterns: across, defaultPattern: 'Across', wrap })
+    press('Play')
+    await pass(0.45)
+    expect(line(container)).toBe(`Generation 1, ${alive} alive`)
+  })
+
+  it('does not come to rest while someone draws', async () => {
+    vi.spyOn(GameStage.prototype, 'cellAt').mockReturnValue({ column: 4, row: 4 })
+    const onRunningChange = vi.fn()
+    show({ defaultPattern: '', onRunningChange })
+    press('Play')
+    const at = (type: 'pointerDown' | 'pointerUp') => {
+      const event = createEvent[type](board(), { button: 0 })
+      Object.defineProperty(event, 'isPrimary', { value: true })
+      fireEvent(board(), event)
+    }
+    at('pointerDown')
+    await pass(1)
+    expect(onRunningChange.mock.calls).toEqual([[true]])
+    at('pointerUp')
+    await pass(0.5)
+    expect(onRunningChange.mock.calls).toEqual([[true], [false]])
+  })
+
+  it('plays on when the keyboard goes elsewhere', () => {
+    const onRunningChange = vi.fn()
+    show({ onRunningChange })
+    render(<button type="button">elsewhere</button>)
+    press('Play')
+    act(() => screen.getByRole('button', { name: 'elsewhere' }).focus())
+    expect(onRunningChange.mock.calls).toEqual([[true]])
+  })
+
   it('offers the patterns that fit, and puts the chosen one on the board', async () => {
     const { container } = show({ defaultPattern: 'Huge' })
     expect(line(container)).toContain('0 alive')

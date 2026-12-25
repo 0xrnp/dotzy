@@ -99,6 +99,14 @@ describe('SnakeGame', () => {
     expect(line(second.container)).toContain('A new best')
   })
 
+  it('does not write a lower score over the best', async () => {
+    localStorage.setItem('dotwork-snake:walls-medium', '5')
+    const { container } = render(<SnakeGame defaultRunning />)
+    await pass(1)
+    expect(line(container)).toBe('Score 1Best 5')
+    expect(localStorage.getItem('dotwork-snake:walls-medium')).toBe('5')
+  })
+
   it('takes a stored best that is no number as none', () => {
     localStorage.setItem('dotwork-snake:walls-medium', '12.5')
     expect(line(render(<SnakeGame />).container)).toBe('Score 0')
