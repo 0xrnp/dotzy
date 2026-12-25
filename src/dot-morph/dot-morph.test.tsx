@@ -8,8 +8,10 @@ import { Dotzy } from '../look/provider'
 import { DotMorph, type DotMorphShape } from '.'
 import { fakeLetters } from './letters.test.helper'
 import { pair } from './pair'
+import type { Pen } from './scene'
 import { gapFor, readViewBox, wrap } from './shape'
 import { MorphStage } from './stage'
+import { StillPicture } from './still'
 import { type Cloud, Swarm } from './swarm'
 
 afterEach(stop)
@@ -409,4 +411,24 @@ describe('the drawing', () => {
     expect(bad).toEqual([])
     expect(report).not.toHaveBeenCalled()
   })
+})
+
+it('is right before scripts on a light page as on a dark one', () => {
+  const make = () => {
+    let dark = false
+    return {
+      tones: ['ink'] as const,
+      fit: (_width: number, _height: number, onDark: boolean) => {
+        dark = onDark
+      },
+      step: () => false,
+      draw: (pen: Pen) => {
+        pen.dot(10, 10, 2, 1, 0)
+        pen.dot(dark ? 20 : 30, 20, 2, dark ? 1 : 0.5, 0)
+      },
+    }
+  }
+  const html = renderToString(<StillPicture make={make} width={40} height={40} />)
+  expect(html).toContain('light-dark(transparent, var(--dz-ink))')
+  expect(html).toContain('light-dark(var(--dz-ink), transparent)')
 })

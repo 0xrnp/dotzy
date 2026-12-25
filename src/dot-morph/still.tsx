@@ -56,9 +56,9 @@ export function pathsOf(dots: readonly StillDot[]): StillDots[] {
 }
 
 /** The first frame of a scene, in a room of this size. */
-export function stillOf(scene: Scene, width: number, height: number): StillDots[] {
+export function stillOf(scene: Scene, width: number, height: number, onDark: boolean): StillDots[] {
   const dots: StillDot[] = []
-  scene.fit(width, height, true)
+  scene.fit(width, height, onDark)
   scene.step(0, 'off')
   scene.draw({
     dot: (x, y, radius, strength, tone) => {
@@ -92,23 +92,48 @@ export function StillPicture({
   fill?: boolean | undefined
 }) {
   // Once, because it is gone as soon as scripts run.
-  const [paths] = useState(() => stillOf(make(), width, height))
+  const [paths] = useState(() => eitherWay(make, width, height))
   return (
     <svg
       viewBox={`0 0 ${width * FINE} ${height * FINE}`}
       preserveAspectRatio={fill ? 'xMidYMax slice' : undefined}
       aria-hidden="true"
     >
-      {paths.map(({ key, tone, strength, size, path }) => (
+      {paths.map(({ key, stroke, strength, size, path }) => (
         <path
           key={key}
           d={path}
           fill="none"
           strokeLinecap="round"
           strokeWidth={size}
-          style={{ stroke: cssColor(tone), opacity: strength }}
+          style={{ stroke, opacity: strength }}
         />
       ))}
     </svg>
   )
+}
+
+/**
+ * Light falls the other way on a light page, and nobody knows yet which this one is. Where the two
+ * pictures differ, both are there, and the colour scheme of the page shows one of them.
+ */
+function eitherWay(make: () => Scene, width: number, height: number) {
+  const dark = stillOf(make(), width, height, true)
+  const light = stillOf(make(), width, height, false)
+  const same = ({ key, path }: StillDots, others: StillDots[]) =>
+    others.some((other) => other.key === key && other.path === path)
+  return [
+    ...dark.map((dots) => {
+      const color = cssColor(dots.tone)
+      const stroke = same(dots, light) ? color : `light-dark(transparent, ${color})`
+      return { ...dots, key: `dark ${dots.key}`, stroke }
+    }),
+    ...light
+      .filter((dots) => !same(dots, dark))
+      .map((dots) => ({
+        ...dots,
+        key: `light ${dots.key}`,
+        stroke: `light-dark(${cssColor(dots.tone)}, transparent)`,
+      })),
+  ]
 }
