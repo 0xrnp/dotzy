@@ -56,9 +56,6 @@
   .dz-sankey-name[data-back] {
     color: var(--dz-quiet);
   }
-  .dz-sankey-readout {
-    width: max-content;
-  }
   .dz-sankey-sheet > .dz-plot-reader > .dz-plot-input:focus-visible {
     outline-offset: 4px;
   }

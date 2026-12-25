@@ -18,6 +18,7 @@ import { useLive } from '../look/use-live'
 import { PlotData, PlotFigure } from '../plot/figure'
 import { SeriesName, type SignalLabels, wordOf } from '../plot/legend'
 import { lookOf, PlotMark } from '../plot/mark'
+import { usePicked } from '../plot/picked'
 import { writer } from '../plot/read'
 import { Reader } from '../plot/reader'
 import {
@@ -284,7 +285,6 @@ export function Radar({
 }: RadarProps) {
   const id = useId()
   const locale = useLocale()
-  const [axis, setAxis] = useState<number | null>(null)
   const [only, setOnly] = useState<string | null>(null)
 
   // These lists are usually written inline, so they are compared by what is in them.
@@ -302,7 +302,8 @@ export function Radar({
     const [allAxes, allSeries] = JSON.parse(key) as [RadarAxis[], RadarSeries[]]
     return readRadar(allAxes, allSeries, max)
   }, [key, max])
-  const picked = axis === null ? null : Math.min(axis, model.axes.length - 1)
+  const axisKeys = useMemo(() => model.axes.map((one) => one.key), [model])
+  const [picked, setAxis] = usePicked(axisKeys)
   const chosen = model.shapes.some((shape) => shape.key === only) ? only : null
 
   const number = useMemo(() => writer(locale), [locale])

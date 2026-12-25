@@ -262,6 +262,7 @@ function Picture(props: PictureProps) {
   }
   const tile = index === null ? undefined : tiles[index]
   const cells = tile?.cells
+  const late = cells !== undefined && cells.left + cells.right > columns
   return (
     <div ref={box} className="dz-treemap-box" style={{ minHeight: height }}>
       <div
@@ -342,14 +343,13 @@ function Picture(props: PictureProps) {
                     text: share(tile.branch.value / total),
                   },
                 ]}
-                style={{
-                  ...(cells.left + cells.right > columns
-                    ? { right: percent(1 - cells.left / columns) }
-                    : { left: percent(cells.right / columns) }),
-                  ...(cells.top + cells.bottom > rows
+                side={late ? 'end' : 'start'}
+                distance={percent(late ? 1 - cells.left / columns : cells.right / columns)}
+                style={
+                  cells.top + cells.bottom > rows
                     ? { bottom: percent(1 - cells.bottom / rows) }
-                    : { top: percent(cells.top / rows) }),
-                }}
+                    : { top: percent(cells.top / rows) }
+                }
               />
             ) : null}
           </Reader>

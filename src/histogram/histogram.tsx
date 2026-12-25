@@ -1,7 +1,7 @@
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
-  type PointerEvent,
+  type MouseEvent,
   type ReactNode,
   useEffect,
   useId,
@@ -182,7 +182,7 @@ export function Histogram({
     : []
   const tail = bins.at(-1)
 
-  const point = (event: PointerEvent) => {
+  const point = (event: MouseEvent) => {
     const box = event.currentTarget.getBoundingClientRect()
     if (box.width === 0) return
     const at = Math.floor(((event.clientX - box.left) / box.width) * bins.length)
@@ -264,9 +264,11 @@ export function Histogram({
                 if (document.activeElement !== input.current) setPicked(null)
               }}
               // A press gives the keyboard this place to go on from. The default would take focus away.
+              // It is read again, because a finger has left before its press arrives.
               onMouseDown={(event) => {
                 event.preventDefault()
                 input.current?.focus({ preventScroll: true })
+                point(event)
               }}
             >
               <input

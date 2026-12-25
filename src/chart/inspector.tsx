@@ -1,4 +1,5 @@
-import { type PointerEvent, useEffect, useRef, useState } from 'react'
+import { type MouseEvent, useEffect, useRef } from 'react'
+import { usePicked } from '../plot/picked'
 import { markOf } from './marks'
 import { type ChartModel, nearest } from './model'
 import type { ChartX } from './scale'
@@ -27,10 +28,9 @@ export function Inspector({
   bars,
   onInspect,
 }: InspectorProps) {
-  const [picked, setPicked] = useState<number | null>(null)
+  const [index, setPicked] = usePicked(model.keys)
   const input = useRef<HTMLInputElement>(null)
   const last = model.values.length - 1
-  const index = picked === null ? null : Math.min(picked, last)
   const at = index === null ? null : (model.places[index] ?? null)
   const shown = index ?? last
   const x = model.values[shown]
@@ -45,7 +45,7 @@ export function Inspector({
 
   useEffect(() => onInspect(at), [at, onInspect])
 
-  const point = (event: PointerEvent) => {
+  const point = (event: MouseEvent) => {
     const box = event.currentTarget.getBoundingClientRect()
     if (box.width > 0) setPicked(nearest(model.places, (event.clientX - box.left) / box.width))
   }
@@ -61,9 +61,11 @@ export function Inspector({
         if (document.activeElement !== input.current) setPicked(null)
       }}
       // A press gives the keyboard this place to go on from. The default would take focus away.
+      // It is read again, because a finger has left before its press arrives.
       onMouseDown={(event) => {
         event.preventDefault()
         input.current?.focus({ preventScroll: true })
+        point(event)
       }}
     >
       <input
@@ -79,7 +81,7 @@ export function Inspector({
           .map(({ series, text }) => `${series.label} ${text}`)
           .join(', ')}`}
         onChange={(event) => setPicked(event.currentTarget.valueAsNumber)}
-        onFocus={() => setPicked((now) => now ?? last)}
+        onFocus={() => setPicked(shown)}
         onBlur={() => setPicked(null)}
       />
       {at === null ? null : (

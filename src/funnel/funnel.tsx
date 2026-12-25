@@ -14,6 +14,7 @@ import { useLocale } from '../look/locale'
 import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import { PlotData, PlotFigure } from '../plot/figure'
+import { usePicked } from '../plot/picked'
 import { shareWriter, writer } from '../plot/read'
 import { Reader } from '../plot/reader'
 import { BETWEEN, Rain, STEP } from './rain'
@@ -113,8 +114,8 @@ interface PictureProps {
 
 function Picture({ id, steps, color, runs, flows, words, read, share }: PictureProps) {
   const live = useLive()
-  const [picked, setPicked] = useState<number | null>(null)
-  const index = picked === null ? null : Math.min(picked, steps.length - 1)
+  const keys = useMemo(() => steps.map(({ key }) => key), [steps])
+  const [index, setPicked] = usePicked(keys)
   const wide = useMemo(() => steps.map((step) => step.wide), [steps])
   const { box, canvas } = useRain(wide, color ?? 'live', runs)
   const textOf = (i: number, seen = false) => {

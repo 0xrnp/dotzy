@@ -138,9 +138,18 @@
     height: 0;
     border: 0;
   }
-  .dz-plot-readout {
+  .dz-plot-readout-room {
     position: absolute;
+    inset-inline: 0;
     z-index: 2;
+    display: flex;
+    pointer-events: none;
+  }
+  .dz-plot-readout-room[data-side="end"] {
+    flex-direction: row-reverse;
+  }
+  .dz-plot-readout {
+    flex: none;
     display: grid;
     gap: 2px;
     min-width: 120px;
@@ -152,21 +161,26 @@
     color: var(--dz-ink);
     font-variant-numeric: tabular-nums;
     line-height: 1.5;
-    pointer-events: none;
   }
   .dz-plot-readout-title {
     color: var(--dz-quiet);
     overflow-wrap: anywhere;
   }
+  /* A value without room beside its name goes under it. */
   .dz-plot-readout-row {
     display: flex;
-    gap: 16px;
+    flex-wrap: wrap;
+    column-gap: 16px;
     justify-content: space-between;
+  }
+  .dz-plot-readout-row > * {
+    max-width: 100%;
     overflow-wrap: anywhere;
   }
   .dz-plot-readout-row > :last-child {
-    flex: none;
+    margin-inline-start: auto;
     font-weight: var(--dz-weight-strong);
+    text-align: end;
   }
   /* Up to thousands of cells, so they must not take part in the page's layout. */
   .dz-plot-data {

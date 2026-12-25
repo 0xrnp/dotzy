@@ -305,15 +305,13 @@ function Picture(props: PictureProps) {
           >
             {told && spot ? (
               <Readout
-                className="dz-sankey-readout"
                 title={told.title}
                 rows={told.rows}
-                style={{
-                  ...(right ? { right: width - spot.x + 14 } : { left: spot.x + 14 }),
-                  ...(spot.y > height / 2
-                    ? { bottom: height - spot.y + 10 }
-                    : { top: spot.y + 10 }),
-                }}
+                side={right ? 'end' : 'start'}
+                distance={`${(right ? width - spot.x : spot.x) + 14}px`}
+                style={
+                  spot.y > height / 2 ? { bottom: height - spot.y + 10 } : { top: spot.y + 10 }
+                }
               />
             ) : null}
           </Reader>

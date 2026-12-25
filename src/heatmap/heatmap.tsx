@@ -258,11 +258,14 @@ export function Heatmap({
               onPointerLeave={() => {
                 if (document.activeElement !== input.current) setPicked(null)
               }}
-              // A press gives the keyboard this place to go on from.
+              // A press gives the keyboard this place to go on from. It is read again, because a
+              // finger has left before its press arrives.
               onMouseDown={(event) => {
-                if (!spotOf(event.target)) return
+                const found = spotOf(event.target)
+                if (!found) return
                 event.preventDefault()
                 input.current?.focus({ preventScroll: true })
+                setPicked(found)
               }}
             >
               <thead>

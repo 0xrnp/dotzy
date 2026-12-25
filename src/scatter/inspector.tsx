@@ -1,6 +1,7 @@
 import {
   type CSSProperties,
   type KeyboardEvent,
+  type MouseEvent,
   type PointerEvent,
   type ReactNode,
   useEffect,
@@ -50,6 +51,7 @@ export function Inspector({
   const leads = useRef<Leads | null>(null)
   const { motion, revision } = useDotzy()
   const first = useRef(motion)
+  const touches = useRef(false)
 
   const last = points.length - 1
   const inReach = (i: number) => only === null || points[i]?.group === only
@@ -80,10 +82,12 @@ export function Inspector({
   if (!shown) return null
 
   const pick = (i: number | null) => setPicked(i === null ? null : (points[i] ?? null))
-  const find = (event: PointerEvent) => {
+  const find = (event: PointerEvent | MouseEvent) => {
     const box = event.currentTarget.getBoundingClientRect()
     if (box.width === 0) return
-    const near = event.pointerType === 'touch' ? NEAR.touch : NEAR.mouse
+    // The press after a tap says that it comes from a mouse, and has to find what the finger found.
+    if ('pointerType' in event) touches.current = event.pointerType === 'touch'
+    const near = touches.current ? NEAR.touch : NEAR.mouse
     const place = [event.clientX - box.left, event.clientY - box.top] as const
     pick(closest(points, place, [box.width, box.height], near, only))
   }
@@ -113,9 +117,11 @@ export function Inspector({
         if (document.activeElement !== input.current) setPicked(null)
       }}
       // A press gives the keyboard this place to go on from. The default would take focus away.
+      // It is read again, because a finger has left before its press arrives.
       onMouseDown={(event) => {
         event.preventDefault()
         input.current?.focus({ preventScroll: true })
+        find(event)
       }}
     >
       <input

@@ -5,7 +5,6 @@ import {
   type ReactNode,
   useId,
   useMemo,
-  useState,
 } from 'react'
 import { type ChartSeries, type ChartThreshold, xTicks } from '../chart/model'
 import { type ChartX, decimals } from '../chart/scale'
@@ -15,6 +14,7 @@ import { useLive } from '../look/use-live'
 import { PlotData, PlotFigure } from '../plot/figure'
 import { Legend, LegendItem, SeriesName, type SignalLabels, wordOf } from '../plot/legend'
 import { PlotMark } from '../plot/mark'
+import { usePicked } from '../plot/picked'
 import { shareWriter, shortWriter, uniqueKeys, writer } from '../plot/read'
 import { Reader, Readout } from '../plot/reader'
 import { type BarChartKind, type BarModel, type BarRow, readBars } from './bars'
@@ -185,8 +185,8 @@ interface PointsProps {
 function Points(props: PointsProps) {
   const { id, model, horizontal, series, totalLabel, missingText, nameOf, read } = props
   const { rows } = model
-  const [picked, setPicked] = useState<number | null>(null)
-  const index = picked === null ? null : Math.min(picked, rows.length - 1)
+  const keys = useMemo(() => rows.map(({ key }) => key), [rows])
+  const [index, setPicked] = usePicked(keys)
   const rowsOf = (i: number) => {
     const row = rows[i]
     if (!row) return []
@@ -203,6 +203,7 @@ function Points(props: PointsProps) {
   }
   const band = 1 / Math.max(1, rows.length)
   const at = (index ?? 0) * band
+  const late = at + band / 2 > 0.5
   return (
     <Reader
       labelledBy={id}
@@ -233,17 +234,14 @@ function Points(props: PointsProps) {
             className="dz-bars-readout"
             title={nameOf(index)}
             rows={rowsOf(index)}
+            side={horizontal || late ? 'end' : 'start'}
+            distance={horizontal ? '0px' : percent(late ? 1 - at : at + band)}
             style={
-              horizontal
-                ? {
-                    insetInlineEnd: 0,
-                    ...(at + band / 2 > 0.5
-                      ? { bottom: percent(1 - at) }
-                      : { top: percent(at + band) }),
-                  }
-                : at + band / 2 > 0.5
-                  ? { top: 0, right: percent(1 - at) }
-                  : { top: 0, left: percent(at + band) }
+              !horizontal
+                ? { top: 0 }
+                : late
+                  ? { bottom: percent(1 - at) }
+                  : { top: percent(at + band) }
             }
           />
         </span>

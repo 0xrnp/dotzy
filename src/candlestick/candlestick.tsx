@@ -155,11 +155,19 @@ function Points({ id, shown, tell }: PointsProps) {
     })
     return best
   }
-  const index = picked === null ? null : nearest(picked)
+  // Kept by its day, which is in the same candle or in a larger one when the picture changes.
+  const index =
+    picked === null
+      ? null
+      : Math.max(
+          0,
+          candles.findLastIndex(({ from }) => from <= picked),
+        )
   const candle = index === null ? undefined : candles[index]
   const told = candle && tell(candle)
   const at = candle ? (candle.at - merged / 2 - view.left) / slots : 0
   const band = merged / slots
+  const late = at + band / 2 > 0.5
   return (
     <Reader
       labelledBy={id}
@@ -167,7 +175,7 @@ function Points({ id, shown, tell }: PointsProps) {
       index={index}
       // The last day is what most people come for.
       first={candles.length - 1}
-      onRead={(next) => setPicked(next === null ? null : (candles[next]?.at ?? null))}
+      onRead={(next) => setPicked(next === null ? null : (candles[next]?.from ?? null))}
       textOf={(i) => {
         const one = candles[i]
         if (!one) return ''
@@ -183,7 +191,9 @@ function Points({ id, shown, tell }: PointsProps) {
             className="dz-candles-readout"
             title={told.title}
             rows={told.rows}
-            style={at + band / 2 > 0.5 ? { right: percent(1 - at) } : { left: percent(at + band) }}
+            side={late ? 'end' : 'start'}
+            distance={percent(late ? 1 - at : at + band)}
+            style={{ top: 0 }}
           />
         </span>
       ) : null}

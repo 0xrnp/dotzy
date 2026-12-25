@@ -1,7 +1,7 @@
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
-  type PointerEvent,
+  type MouseEvent,
   type ReactNode,
   useId,
   useMemo,
@@ -135,7 +135,7 @@ export function Donut({
   )
   useRing(canvas, arcs, slice?.key ?? null)
 
-  const point = (event: PointerEvent) => {
+  const point = (event: MouseEvent) => {
     const box = event.currentTarget.getBoundingClientRect()
     const x = event.clientX - box.left - box.width / 2
     const y = event.clientY - box.top - box.height / 2
@@ -193,9 +193,11 @@ export function Donut({
                 if (document.activeElement !== input.current) setPicked(null)
               }}
               // A press gives the keyboard this place to go on from. The default would take focus away.
+              // It is read again, because a finger has left before its press arrives.
               onMouseDown={(event) => {
                 event.preventDefault()
                 input.current?.focus({ preventScroll: true })
+                point(event)
               }}
             >
               <input

@@ -1,4 +1,5 @@
 import {
+  type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
@@ -71,9 +72,11 @@ export function Reader({
         if (document.activeElement !== input.current) onRead(null)
       }}
       // A press gives the keyboard this place to go on from. The default would take focus away.
+      // It is read again, because a finger has left before its press arrives.
       onMouseDown={(event) => {
         event.preventDefault()
         input.current?.focus({ preventScroll: true })
+        onRead(at(event))
       }}
       onClick={(event) => {
         // The label sends a second click to its input.
@@ -120,31 +123,40 @@ export interface ReadoutRow {
   signal?: string | undefined
 }
 
-/** The box with values beside the place that is read. */
+/**
+ * The box with values beside the place that is read. It begins so far from one side of the picture,
+ * and never reaches over the other: the room before it gives way first.
+ */
 export function Readout({
   title,
   rows,
+  side,
+  distance,
   className,
   style,
 }: {
   title: string
   rows: readonly ReadoutRow[]
+  /** The side of the picture that the distance is counted from. */
+  side: 'start' | 'end'
+  /** In CSS, such as `40%`. */
+  distance: string
   className?: string | undefined
-  style?: React.CSSProperties | undefined
+  /** Where it is from the top or the bottom. */
+  style?: CSSProperties | undefined
 }) {
   return (
-    <span
-      className={className ? `dz-plot-readout ${className}` : 'dz-plot-readout'}
-      style={style}
-      aria-hidden="true"
-    >
-      <span className="dz-plot-readout-title">{title}</span>
-      {rows.map(({ key, label, text, signal }) => (
-        <span key={key} className="dz-plot-readout-row" data-signal={signal}>
-          <span>{label}</span>
-          <span>{text}</span>
-        </span>
-      ))}
+    <span className="dz-plot-readout-room" data-side={side} style={style} aria-hidden="true">
+      <span style={{ flex: `0 1 ${distance}` }} />
+      <span className={className ? `dz-plot-readout ${className}` : 'dz-plot-readout'}>
+        <span className="dz-plot-readout-title">{title}</span>
+        {rows.map(({ key, label, text, signal }) => (
+          <span key={key} className="dz-plot-readout-row" data-signal={signal}>
+            <span>{label}</span>
+            <span>{text}</span>
+          </span>
+        ))}
+      </span>
     </span>
   )
 }
