@@ -1,5 +1,6 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { useRef } from 'react'
+import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { pass, stop } from '../dot-board/canvas.test.helper'
@@ -231,6 +232,24 @@ describe('WireBeam', () => {
     expect(container.textContent).toBe('abcThe tides reach the plan')
     for (const canvas of container.querySelectorAll('canvas'))
       expect(canvas.closest('[aria-hidden="true"]')).toBeTruthy()
+  })
+
+  it('draws on a page that came from a server', async () => {
+    const page = <Boxes beams={[{ from: 'a', to: 'b' }]} />
+    const home = document.body.appendChild(document.createElement('div'))
+    home.innerHTML = renderToString(page)
+    let leave = () => {}
+    act(() => {
+      const root = hydrateRoot(home, page)
+      leave = () => root.unmount()
+    })
+    await pass(1)
+    expect(endsOf(wires[0])).toEqual([
+      [103, 20],
+      [397, 220],
+    ])
+    act(leave)
+    home.remove()
   })
 
   it('is empty in the HTML of a server', () => {

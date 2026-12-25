@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeCanvases, pass, sizeOf, stop } from '../dot-board/canvas.test.helper'
@@ -135,6 +136,22 @@ describe('DotFireworks', () => {
     expect(html).toContain('>Happy birthday, Mira</span>')
     expect(html).not.toContain('dz-hidden')
     expect(html).not.toMatch(/<(canvas|button)/)
+  })
+
+  it('plays on a page that came from a server', async () => {
+    const page = <DotFireworks>Hi</DotFireworks>
+    const home = document.body.appendChild(document.createElement('div'))
+    home.innerHTML = renderToString(page)
+    const start = vi.spyOn(Sky.prototype, 'start')
+    let leave = () => {}
+    act(() => {
+      const root = hydrateRoot(home, page)
+      leave = () => root.unmount()
+    })
+    await pass(3)
+    expect(start).toHaveBeenCalledTimes(1)
+    act(leave)
+    home.remove()
   })
 
   it('has its words as text once, and works without any', async () => {

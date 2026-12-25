@@ -109,6 +109,8 @@ export function DotFireworks({
   useEffect(() => stage.current?.refresh(revision), [revision])
   useEffect(() => stage.current?.pause(paused), [paused])
   useEffect(() => {
+    // On a page from a server there is no stage before scripts run.
+    if (!live) return
     setOver(false)
     stage.current?.play({
       words,
@@ -117,7 +119,7 @@ export function DotFireworks({
       colors: JSON.parse(palette) as Tone[],
       stays: after === 'words',
     })
-  }, [words, count, color, palette, after])
+  }, [live, words, count, color, palette, after])
 
   const letters = { '--dz-morph-letters': lettersOf(words) } as CSSProperties
   const hidden = live && !plain

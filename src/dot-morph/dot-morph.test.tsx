@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeCanvases, pass, sizeOf, stop } from '../dot-board/canvas.test.helper'
@@ -303,6 +304,26 @@ describe('DotMorph', () => {
 })
 
 describe('the drawing', () => {
+  it('takes the place of the words on a page that came from a server', async () => {
+    vi.useFakeTimers()
+    const read = fakeCanvases()
+    sizeOf(300, 120)
+    const page = <DotMorph shapes={shapes} />
+    const home = document.body.appendChild(document.createElement('div'))
+    home.innerHTML = renderToString(page)
+    let leave = () => {}
+    act(() => {
+      const root = hydrateRoot(home, page)
+      leave = () => root.unmount()
+    })
+    await pass(1)
+    const ink = read(home.querySelector('canvas'), 30).reduce((sum, dot) => sum + dot.ink, 0)
+    expect(ink).toBeGreaterThan(5)
+    expect(screen.getByText('good bread').className).toContain('dz-hidden')
+    act(leave)
+    home.remove()
+  })
+
   it('hides the words once there are dots, and tells the stage of a press and the pointer', () => {
     fakeCanvases()
     sizeOf(300, 120)
