@@ -193,6 +193,14 @@ describe('LogView', () => {
     ])
   })
 
+  it('writes large whole numbers, and what cannot be written at all', async () => {
+    const bare = Object.assign(Object.create(null), { id: 7n })
+    const loop = Object.create(null)
+    loop.self = loop
+    render(log({ lines: [{ id: 1, text: 'odd', fields: { order: { id: 5n }, bare, loop } }] }))
+    expect(fold('odd').textContent).toBe('order={"id":"5"} bare={"id":"7"} loop=[object Object]')
+  })
+
   it('is there without scripts', () => {
     expect(renderToString(log())).toContain('fuel low')
   })

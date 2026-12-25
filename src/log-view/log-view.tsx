@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { writeJson } from '../json-view/nodes'
 import { Icon } from '../look/icon'
 import { useLocale } from '../look/locale'
 import { useLive } from '../look/use-live'
@@ -65,12 +66,12 @@ const SHORT = 90
 
 /** A text as it is, anything else as JSON. */
 function write(value: unknown, space?: number): string {
-  if (typeof value === 'string') return value
+  if (typeof value === 'string' || typeof value === 'bigint') return String(value)
   try {
-    return JSON.stringify(value, null, space) ?? String(value)
+    return writeJson(value, space) ?? String(value)
   } catch {
-    // Some things contain themselves, or cannot be written as JSON.
-    return String(value)
+    // It contains itself, or cannot be read. Not `String(value)`, which can throw as well.
+    return '[object Object]'
   }
 }
 const fieldsOf = ({ fields }: LogLine) => Object.entries(fields ?? {})
