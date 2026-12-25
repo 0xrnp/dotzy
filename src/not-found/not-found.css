@@ -45,7 +45,15 @@
     margin-top: 24px;
   }
   .dw-not-found-home {
+    max-width: 100%;
     text-decoration: none;
+  }
+  /* A long label takes another line. It does not push the page sideways. */
+  .dw-not-found-home > .dw-button-label {
+    /* Room above and below two lines. One line stays inside the height of a control. */
+    padding-block: 6px;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .dw-not-found-play {
     margin-top: 8px;
