@@ -73,4 +73,8 @@
     color: var(--dz-quiet);
     font-size: 0.875em;
   }
+  /* It runs the way of the picture, which is the same for every language. */
+  .dz-candles-range .dz-slider-control {
+    direction: ltr;
+  }
 }

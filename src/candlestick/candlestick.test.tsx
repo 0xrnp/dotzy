@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { Candlestick, type CandlestickDay, type CandlestickProps } from '.'
 import { columnsFor } from './candles'
@@ -25,7 +26,7 @@ const chart = (props: Partial<CandlestickProps> = {}) => (
 )
 const slider = () => screen.getByRole('slider', { name: 'price' })
 const said = () => slider().getAttribute('aria-valuetext')
-const thumb = (end: 'from' | 'to') => screen.getByRole('slider', { name: `days shown ${end}` })
+const thumb = (end: 'from' | 'to') => screen.getByRole('slider', { name: `range shown ${end}` })
 
 describe('Candlestick', () => {
   it('begins at the last day and reads each one', () => {
@@ -98,6 +99,19 @@ describe('Candlestick', () => {
     problems.mockRestore()
   })
 
+  it('has no dates from a server, which may be in another time zone', () => {
+    const page = renderToString(chart({ data: many(40) }))
+    expect(page).toContain('range shown')
+    expect(page).not.toMatch(/2010|Jan/)
+  })
+
+  it('has a look for days that end where they began', () => {
+    const { rerender } = render(chart())
+    expect(screen.getByRole('list').textContent).toBe('updownunchanged')
+    rerender(chart({ data: week.slice(0, 2) }))
+    expect(screen.getByRole('list').textContent).toBe('updown')
+  })
+
   it('tells empty from loading', () => {
     const { rerender } = render(chart({ data: [] }))
     expect(screen.getByText('Nothing to show')).toBeTruthy()
@@ -158,6 +172,15 @@ describe('the days', () => {
     expect(daysIn(days, [a + 1, c - 1])).toEqual([1, 1])
     expect(daysIn(days, [c + 5, c + 9])).toEqual([2, 2])
     expect(daysIn(days, [0, 5])).toEqual([0, 0])
+  })
+
+  it('names no hours when there are only days', () => {
+    const days = readDays(week)
+    const names = dayTicks(days, 0, 2, cut(days, 0, 2, 900, true), 900, 'en')
+    expect(names.map(({ label }) => label)).toEqual(['Mar 5', 'Mar 6', 'Mar 9'])
+    const hours = readDays([9, 12, 15].map((h) => ({ ...week[0], day: new Date(2026, 2, 5, h) })))
+    const shown = cut(hours, 0, 2, 900, true)
+    expect(dayTicks(hours, 0, 2, shown, 900, 'en')[0]?.label).toMatch(/9:00/)
   })
 
   it('names days under the axis without names that touch', () => {

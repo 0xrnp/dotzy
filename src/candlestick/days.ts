@@ -189,10 +189,21 @@ export function cut(
   }
 }
 
+const DAY = 24 * 60 * 60 * 1000
+
+/** All of them begin at midnight. */
+function isPlain(days: readonly Day[], from: number, to: number): boolean {
+  for (let i = from; i <= to; i++) {
+    const at = new Date(days[i]?.from ?? 0)
+    if (at.getHours() + at.getMinutes() + at.getSeconds() > 0) return false
+  }
+  return true
+}
+
 /** Pixels of a character of a name on the axis. Generous, so that names never touch. */
 const CHARACTER = 8
 
-/** Names under the axis, each at a share of the width, which is 0 while it is not known. */
+/** Names under the axis, each at a share of the width. None while the width is not known. */
 export function dayTicks(
   days: readonly Day[],
   from: number,
@@ -202,19 +213,23 @@ export function dayTicks(
   locale: string | undefined,
 ): { key: number; at: number; label: string }[] {
   const [first, last] = [days[from], days[to]]
-  if (!first || !last) return []
-  const room = width || 640
+  if (!first || !last || width === 0) return []
+  // Without hours in the data there are none to name, however much room there is.
+  const most = (last.from - first.from) / DAY
+  const count = Math.max(3, width / 64)
+  const plain = most < count && isPlain(days, from, to)
   let edge = Number.NEGATIVE_INFINITY
-  return dateTicks(first.from, last.from, Math.max(3, room / 64)).flatMap(({ at, unit }) => {
+  return dateTicks(first.from, last.from, plain ? most : count).flatMap(({ at, unit }) => {
     const time = at.getTime()
     // A day without trade is named at the next one with it.
     const i = Math.min(to, dayAt(days, time))
-    const share = ((gaps ? (days[i]?.slot ?? 0) : i) + 0.5 - left) / (right - left)
-    const label = dateLabel(at, unit, locale)
-    // Before that, a server may write longer names than the browser, but not more of them.
-    const half = ((width > 0 ? label.length : 7) * CHARACTER) / 2
-    const middle = share * room
-    if (middle - half < edge || middle + half > room + 10) return []
+    const day = days[i]
+    if (!day) return []
+    const share = ((gaps ? day.slot : i) + 0.5 - left) / (right - left)
+    const label = dateLabel(unit === 2 ? new Date(day.from) : at, unit, locale)
+    const half = (label.length * CHARACTER) / 2
+    const middle = share * width
+    if (middle - half < edge || middle + half > width + 10) return []
     edge = middle + half + 8
     return [{ key: time, at: share, label }]
   })

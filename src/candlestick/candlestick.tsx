@@ -40,9 +40,9 @@ export interface CandlestickLabels {
   day: string
   /** Names a candle that holds more than one day. */
   span: (from: string, to: string) => string
-  /** Under the picture, when a candle holds more than one day of trade. */
+  /** Under the picture, when a candle holds more than one row of the data. */
   merged: (count: string) => string
-  /** Names the slider that chooses the days. */
+  /** Names the slider that chooses what is shown. */
   range: string
 }
 
@@ -88,17 +88,11 @@ const LABELS: CandlestickLabels = {
   same: 'unchanged',
   day: 'day',
   span: (from, to) => `${from} to ${to}`,
-  merged: (count) => `${count} days in a candle`,
-  range: 'days shown',
+  merged: (count) => `${count} candles in one`,
+  range: 'range shown',
 }
 /** Fewer days than this need no slider. */
 const FEW = 10
-/** A server may write dates in another way than the browser, which would not find its own text then. */
-const plainDay = (time: number) => {
-  const day = new Date(time)
-  const parts = [day.getFullYear(), day.getMonth() + 1, day.getDate()]
-  return parts.map((part) => String(part).padStart(2, '0')).join('-')
-}
 const percent = (share: number) => `${(share * 100).toFixed(3)}%`
 
 /** Of its own, because it is not there while there is nothing to show. */
@@ -326,6 +320,10 @@ export function Candlestick({
     },
     [words, write, amount, change, dayOf],
   )
+  const still = useMemo(
+    () => [...days, ...shown.candles].some(({ open, close }) => open === close),
+    [days, shown],
+  )
   const traded = view.volume > 0
   const whole = height + (traded ? BETWEEN + VOLUME : 0)
   const place = (value: number) => ({
@@ -360,6 +358,11 @@ export function Candlestick({
         <LegendItem index={0} look={0} series={{ color: downColor }}>
           {words.down}
         </LegendItem>
+        {still ? (
+          <LegendItem index={0} look={4} series={{ color: 'var(--dz-quiet)' }}>
+            {words.same}
+          </LegendItem>
+        ) : null}
       </Legend>
       <div className="dz-candles-body">
         <div className="dz-candles-side" aria-hidden="true" style={{ height: whole }}>
@@ -383,7 +386,7 @@ export function Candlestick({
         </div>
         <div className="dz-candles-foot" aria-hidden="true">
           {names.map(({ key, at, label: text }) => (
-            <span key={key} style={{ left: percent(at) }} suppressHydrationWarning>
+            <span key={key} style={{ left: percent(at) }}>
               {text}
             </span>
           ))}
@@ -402,8 +405,10 @@ export function Candlestick({
               max={last}
               value={[from, to]}
               onValueChange={choose}
-              format={(i) => (live || formatX ? dayOf : plainDay)(days[i]?.from ?? 0)}
-              valueText={words.span}
+              // A server may be in another time zone, so it writes no dates.
+              format={(i) => (live ? dayOf(days[i]?.from ?? 0) : '')}
+              valueText={(first, final) => (live ? words.span(first, final) : '')}
+              className="dz-candles-range"
             />
           ) : null}
         </>

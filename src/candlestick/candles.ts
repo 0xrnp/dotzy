@@ -51,7 +51,10 @@ const mixCandle = (a: Placed, b: Placed, t: number): Placed => ({
   volume: b.volume === null ? null : mix(a.volume ?? 0, b.volume, t),
 })
 
-/** Draws candles as dots: an outline for a day that went up, all dots for one that went down. */
+/**
+ * Draws candles as dots: an outline for a day that went up, all dots for one that went down, and a
+ * quiet line for one that ended where it began.
+ */
 export class Candles implements Moving {
   readonly #canvas: HTMLCanvasElement
   readonly #box: HTMLElement
@@ -59,7 +62,7 @@ export class Candles implements Moving {
   readonly #resize: ResizeObserver
   #motion: Motion
   #revision = ''
-  #paints: { up: Paint; down: Paint; volume: Paint } | null = null
+  #paints: { up: Paint; down: Paint; quiet: Paint } | null = null
   #size: readonly [number, number] = [0, 0]
   #frame: CandlesFrame | null = null
   /** What was shown when the last change came: the view, and candles that are still there. */
@@ -146,7 +149,7 @@ export class Candles implements Moving {
       const color = paper.paint(tone)
       return [color & 255, (color >> 8) & 255, (color >> 16) & 255]
     }
-    this.#paints = { up: paint(up), down: paint(down), volume: paint('quiet') }
+    this.#paints = { up: paint(up), down: paint(down), quiet: paint('var(--dz-quiet)') }
     return this.#paints
   }
 
@@ -166,8 +169,8 @@ export class Candles implements Moving {
     for (const candle of candles) {
       const x = PAD + (candle.at - view.left) * perSlot
       const { open, close, high, low, volume } = candle
-      const rises = close >= open
-      const paint = rises ? paints.up : paints.down
+      const rises = close > open
+      const paint = rises ? paints.up : close < open ? paints.down : paints.quiet
       const [top, bottom] = [yOf(Math.max(open, close)), yOf(Math.min(open, close))]
       this.#column(x, yOf(high), top - APART, paint, 0.75)
       this.#column(x, bottom + APART, yOf(low), paint, 0.75)
@@ -175,7 +178,7 @@ export class Candles implements Moving {
       if (volume !== null && view.volume > 0) {
         const base = PAD + height
         const y = base - (volume / view.volume) * VOLUME
-        this.#body(x, y, base, columns, false, paints.volume, 0.6)
+        this.#body(x, y, base, columns, false, paints.quiet, 0.85)
       }
     }
     this.#sheet.show()
