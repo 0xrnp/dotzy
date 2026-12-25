@@ -24,10 +24,7 @@ export function DayList<E extends CalendarEvent>({
   const filled = shown
     .map((day) => ({
       day,
-      // The day on which a night began may not be here, so it is on the first one.
-      own: spans.filter(
-        (one) => isOn(one, day) || (day === shown[0] && one.from < day && day <= one.to),
-      ),
+      own: spans.filter((one) => isOn(one, day, shown[0] ?? day)),
     }))
     .filter(({ own }) => own.length > 0)
   if (filled.length === 0) return <p className="dw-cal-nothing">{words.nothing}</p>

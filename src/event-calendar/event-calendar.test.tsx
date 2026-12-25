@@ -259,6 +259,16 @@ describe('EventCalendar', () => {
     expect(findDay('Wednesday 30 September')).toBeUndefined()
   })
 
+  it('shows such a night in the wide month as well, and in its first row only', () => {
+    const month = { defaultView: 'month' } as const
+    const early = event('early', at(27, 22, 0, 8), at(28, 6, 0, 8))
+    const later = event('later', at(11, 22), at(12, 6))
+    render(calendar({ events: [early, later], ...month }))
+    expect(eventsOn('Monday 28 September')).toEqual(['early'])
+    expect(eventsOn('Sunday 11 October')).toEqual(['later'])
+    expect(eventsOn('Monday 12 October')).toEqual([])
+  })
+
   it('takes events without a title at the same time', () => {
     const untitled = ['a', 'b'].map((id) => ({ id, start: at(14, 9) }) as CalendarEvent)
     render(calendar({ events: untitled }))

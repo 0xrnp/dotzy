@@ -21,7 +21,7 @@ export function Month<E extends CalendarEvent>({
   const { first, write, words } = shared
   const weeks = Array.from({ length: days / 7 }, (_, i) => first + i * 7).map((start) => ({
     start,
-    pieces: lanes(spans, start, 7),
+    pieces: lanes(spans, start, 7, first),
   }))
   const room = Number.isFinite(most)
     ? most

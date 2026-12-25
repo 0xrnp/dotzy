@@ -53,9 +53,15 @@ export interface Span<E> {
   whole: boolean
 }
 
-/** An evening that goes on after midnight is one evening, on the day it begins. */
-export const isOn = ({ from, to, whole }: Span<unknown>, day: number) =>
-  from <= day && day <= (whole ? to : from)
+/**
+ * An evening that goes on after midnight is one evening, on the day it begins. When that day is
+ * before `first`, the first one that is shown, it is on that one.
+ */
+const lastOf = ({ from, to, whole }: Span<unknown>, first: number) =>
+  whole ? to : from < first && first <= to ? first : from
+
+export const isOn = (span: Span<unknown>, day: number, first: number) =>
+  span.from <= day && day <= lastOf(span, first)
 
 /** Events with a start that is a date, in the order in which they are read. */
 export function readSpans<E extends CalendarEvent>(events: readonly E[]): Span<E>[] {
@@ -92,13 +98,20 @@ export interface Piece<E> {
   after: boolean
 }
 
-/** Puts events under each other, so that none covers another. */
-export function lanes<E>(spans: readonly Span<E>[], first: number, days: number): Piece<E>[] {
+/**
+ * Puts the events of one row under each other, so that none covers another. `opening` is the first
+ * day of all rows.
+ */
+export function lanes<E>(
+  spans: readonly Span<E>[],
+  first: number,
+  days: number,
+  opening = first,
+): Piece<E>[] {
   /** The last day that is taken in each lane. */
   const taken: number[] = []
   return spans.flatMap((span): Piece<E>[] => {
-    // An evening that goes on after midnight is one evening.
-    const last = span.whole ? span.to : span.from
+    const last = lastOf(span, opening)
     if (last < first || span.from >= first + days) return []
     const from = Math.max(0, span.from - first)
     const to = Math.min(days - 1, last - first)

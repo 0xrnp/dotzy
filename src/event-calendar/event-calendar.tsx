@@ -169,13 +169,14 @@ export function EventCalendar<E extends CalendarEvent>({
   // A server has another time zone than its visitors, so it would put events on other days.
   const date = minute === null ? null : known
   const spans = useMemo(() => readSpans(events), [events])
+  const range = date && period(view, date, weekStartsOn ?? write.weekStartsOn)
 
   // Its words stay while it fades away.
   const last = useRef<Shown<E> | null>(null)
   if (opened) {
     const { anchor, place, of } = opened
     if ('day' in of) {
-      const own = spans.filter((one) => isOn(one, of.day))
+      const own = spans.filter((one) => isOn(one, of.day, range?.first ?? of.day))
       last.current = { anchor, place, title: write.full(dayAt(of.day)), spans: own, day: true }
     } else {
       const own = spans.filter(({ key }) => key === of.event)
@@ -222,8 +223,7 @@ export function EventCalendar<E extends CalendarEvent>({
 
   let title = ''
   let page: ReactNode = null
-  if (date) {
-    const range = period(view, date, weekStartsOn ?? write.weekStartsOn)
+  if (date && range) {
     const shared = { spans, first: range.first, today, write, words, press }
     title = view === 'month' ? write.month(date) : write.week(range.first)
     if (narrow) {
