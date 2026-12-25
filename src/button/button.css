@@ -6,6 +6,8 @@
     display: inline-grid;
     align-items: center;
     justify-items: center;
+    /* A label of one sign must still be easy to hit. */
+    min-width: 24px;
     min-height: var(--dw-control);
     margin: 0 0 14px;
     padding: 0 var(--dw-pad);
