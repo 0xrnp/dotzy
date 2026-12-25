@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -169,5 +169,60 @@ describe('PlanList', () => {
     expect(screen.getByRole('listitem').textContent).toBe(
       'Read\\u202EitRe\\u200Bad: waitingno\\u2066te',
     )
+  })
+
+  it('keeps the words of a lost step beside those that wait to be added', async () => {
+    render(<Page />)
+    await userEvent.type(screen.getByRole('textbox', { name: 'Add a step' }), 'my draft')
+    await choose('Test', 'Rename')
+    const field = await screen.findByRole('textbox', { name: /New words/ })
+    await userEvent.clear(field)
+    await userEvent.type(field, 'long words')
+    act(() => update(plan.slice(0, 2)))
+    const add = screen.getByRole('textbox', { name: 'Add a step' })
+    expect(add).toHaveProperty('value', 'my draft; long words')
+  })
+
+  it('does not take the old words of a lost step for new ones', async () => {
+    render(<Page />)
+    await choose('Test', 'Rename')
+    await screen.findByRole('textbox', { name: /New words/ })
+    act(() => update(plan.slice(0, 2)))
+    expect(screen.getByRole('textbox', { name: 'Add a step' })).toHaveProperty('value', '')
+  })
+
+  it.each([{ isComposing: true }, { keyCode: 229 }])(
+    'leaves Escape and Enter to someone who composes a word: %o',
+    async (composing) => {
+      changed.mockClear()
+      render(<Page />)
+      await choose('Test', 'Rename')
+      const field = await screen.findByRole('textbox', { name: /New words/ })
+      await userEvent.type(field, 'x')
+      fireEvent.keyDown(field, { key: 'Enter', ...composing })
+      expect(changed).not.toHaveBeenCalled()
+      fireEvent.keyDown(field, { key: 'Escape', ...composing })
+      expect(field.isConnected).toBe(true)
+    },
+  )
+
+  it('adds the new words of a step that has begun in the meantime as another step', async () => {
+    changed.mockClear()
+    render(<Page />)
+    await choose('Test', 'Rename')
+    const field = await screen.findByRole('textbox', { name: /New words/ })
+    await userEvent.clear(field)
+    await userEvent.type(field, 'Test twice')
+    act(() => update(plan.map((step) => (step.id === 'c' ? { ...step, state: 'running' } : step))))
+    await userEvent.type(field, '{Enter}')
+    expect(titles()).toEqual(['Read', 'Write', 'Test', 'Ship', 'Test twice'])
+  })
+
+  it('is not busy around the words that say what changed', () => {
+    render(<PlanList label="Plan" steps={plan} />)
+    expect(document.querySelector('[aria-busy]')?.textContent).toContain('Write')
+    for (const status of screen.getAllByRole('status')) {
+      expect(status.closest('[aria-busy]')).toBeNull()
+    }
   })
 })

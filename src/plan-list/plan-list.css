@@ -39,11 +39,6 @@
   .dw-planlist li {
     position: relative;
   }
-  /* Chrome takes 100cqh for 0 in a link that is only as high as its `min-height`. */
-  .dw-planlist ol[data-direction="vertical"] .dw-steps-link {
-    flex-basis: 24px;
-    min-height: 0;
-  }
   .dw-planlist .dw-steps-label {
     font-weight: normal;
   }

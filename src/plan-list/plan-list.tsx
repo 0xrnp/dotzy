@@ -102,9 +102,9 @@ const STATES: Record<PlanStepState, StepState> = {
 }
 const WIRE = { taper: false, swell: 0.4, sag: 4, every: 60, still: true } as const
 
-/** Not one that ends a composition. Safari sends 229 for that, and nothing else tells it. */
-const isEnter = (event: KeyboardEvent) =>
-  event.key === 'Enter' && !event.nativeEvent.isComposing && event.keyCode !== 229
+/** Not one that belongs to a composition. Safari sends 229 for its end, and nothing else tells it. */
+const isKey = (event: KeyboardEvent, key: 'Enter' | 'Escape') =>
+  event.key === key && !event.nativeEvent.isComposing && event.keyCode !== 229
 
 /** What an agent is going to do, and how far it is. */
 export function PlanList({
@@ -119,7 +119,7 @@ export function PlanList({
 }: PlanListProps) {
   const words = { ...LABELS, ...labels }
   const steps = unique(given)
-  const [editing, setEditing] = useState<{ id: string; text: string } | null>(null)
+  const [editing, setEditing] = useState<{ id: string; was: string; text: string } | null>(null)
   const [draft, setDraft] = useState('')
   const [adding, setAdding] = useState(false)
   const [moved, setMoved] = useState('')
@@ -139,11 +139,11 @@ export function PlanList({
 
   // The agent took the step away while someone was writing in it. The words go where they can stay.
   const lost = editing !== null && !steps.some(({ id }) => id === editing.id)
-  const orphan = lost ? editing.text : null
+  const orphan = lost ? (editing.text === editing.was ? '' : editing.text.trim()) : null
   useEffect(() => {
     if (orphan === null) return
     setEditing(null)
-    setDraft((text) => text || orphan)
+    setDraft((text) => [text.trim(), orphan].filter(Boolean).join('; '))
     adder.current?.focus()
   }, [orphan])
 
@@ -202,7 +202,7 @@ export function PlanList({
     return [
       {
         label: words.rename,
-        onSelect: () => setEditing({ id: step.id, text: step.title }),
+        onSelect: () => setEditing({ id: step.id, was: step.title, text: step.title }),
       },
       { label: words.moveUp, ...move(-1) },
       { label: words.moveDown, ...move(1) },
@@ -222,14 +222,14 @@ export function PlanList({
             value={editing.text}
             enterKeyHint="done"
             onFocus={(event) => event.target.select()}
-            onChange={(event) => setEditing({ id: step.id, text: event.target.value })}
+            onChange={(event) => setEditing({ ...editing, text: event.target.value })}
             onBlur={() => finish(true, false)}
             onKeyDown={(event) => {
-              if (event.key === 'Escape') {
+              if (isKey(event, 'Escape')) {
                 // It closes the field, and not the window that the plan may stand in.
                 event.stopPropagation()
                 finish(false, true)
-              } else if (isEnter(event)) {
+              } else if (isKey(event, 'Enter')) {
                 event.preventDefault()
                 finish(true, true)
               }
@@ -261,7 +261,6 @@ export function PlanList({
       ref={root}
       tabIndex={-1}
       className={className ? `dw-planlist ${className}` : 'dw-planlist'}
-      aria-busy={running || undefined}
     >
       <div className="dw-planlist-head">
         <span className="dw-planlist-label">{label}</span>
@@ -275,6 +274,7 @@ export function PlanList({
         <Steps
           label={label}
           direction="vertical"
+          aria-busy={running || undefined}
           color={color}
           stateLabels={{ ...words.states, skipped: words.states.dropped }}
           items={steps.map((step, i) => ({
@@ -301,7 +301,7 @@ export function PlanList({
               onFocus={() => setAdding(true)}
               onBlur={() => setAdding(false)}
               onKeyDown={(event) => {
-                if (!isEnter(event)) return
+                if (!isKey(event, 'Enter')) return
                 // A plan inside a form is not the form's button.
                 event.preventDefault()
                 add()

@@ -156,7 +156,7 @@ describe('Sources', () => {
       </Sources>,
     )
     const mark = screen.getByRole('link', { name: 'Source 9: Page 8' })
-    let hidden: boolean | undefined
+    let hidden: HTMLElement['hidden'] | undefined
     // The browser goes there right after the last one who hears of the click.
     const look = () => {
       hidden = target(mark)?.hidden
