@@ -145,6 +145,16 @@ const placeOf = (state: unknown) =>
     ? state.y
     : undefined
 
+/** What a `#` in the address points at. */
+function partOf(hash: string) {
+  try {
+    return document.getElementById(decodeURIComponent(hash.slice(1)))
+  } catch {
+    // Somebody typed a `%` that means nothing.
+    return null
+  }
+}
+
 /** Follows links and the back button. `loading` is true while a page is on its way. */
 export function useRouter(first: View) {
   const [view, setView] = useState(first)
@@ -153,6 +163,7 @@ export function useRouter(first: View) {
   const asked = useRef(0)
   /** Where to be on the page once it is drawn: a height, or the top or a part of it. */
   const arrive = useRef<{ y: number | undefined } | null>(null)
+  const shown = useRef(first.path)
 
   const show = useCallback(async (address: string, y: number | undefined, before: () => void) => {
     const turn = ++asked.current
@@ -162,6 +173,7 @@ export function useRouter(first: View) {
       if (turn !== asked.current) return
       before()
       arrive.current = { y }
+      shown.current = next.path
       setView(next)
     } catch {
       // The site was built again since this page was opened, or the network is gone.
@@ -183,7 +195,16 @@ export function useRouter(first: View) {
       })
     }
     const back = ({ state }: PopStateEvent) => {
-      show(location.pathname, placeOf(state), () => {})
+      const y = placeOf(state)
+      if (clean(location.pathname) !== shown.current)
+        return void show(location.pathname, y, () => {})
+      // A link to a part of this page, also one in an example that leads nowhere. Whatever else was
+      // on its way is no longer wanted.
+      asked.current++
+      setLoading(false)
+      if (y !== undefined) scrollTo(0, y)
+      else if (location.hash) partOf(location.hash)?.scrollIntoView()
+      else scrollTo(0, 0)
     }
     const keep = () => history.replaceState({ y: scrollY }, '')
     addEventListener('popstate', back)
@@ -203,8 +224,7 @@ export function useRouter(first: View) {
     if (!arrive.current) return
     const { y } = arrive.current
     arrive.current = null
-    const part =
-      y === undefined && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    const part = y === undefined && partOf(location.hash)
     if (part) part.scrollIntoView()
     else scrollTo(0, y ?? 0)
     // Without a new document, nothing else tells a screen reader that the page is another one.
