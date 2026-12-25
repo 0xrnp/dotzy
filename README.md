@@ -115,6 +115,9 @@ setting always wins. The drawing engine has no React in it and is available from
 - [dots.0xrnp.in](https://dots.0xrnp.in): every component with a live demo.
 - [docs/start.md](https://github.com/0xrnp/dotwork/blob/main/docs/start.md): the guide.
 - [docs/components.md](https://github.com/0xrnp/dotwork/blob/main/docs/components.md): what there is.
+- [docs/guides](https://github.com/0xrnp/dotwork/tree/main/docs/guides): how to use it well.
+  [skills/dotwork](https://github.com/0xrnp/dotwork/tree/main/skills/dotwork) teaches a
+  coding agent the same, and comes with the package.
 - The package brings its docs along for people and coding agents:
   `node_modules/dotwork/dist/llms.txt` leads to a page for each component with its
   props, types and a whole example.

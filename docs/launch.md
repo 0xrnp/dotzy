@@ -1,0 +1,112 @@
+# Launch
+
+For the owner, by hand. Do these in order, on one day: the README and the website
+point at each other. Nothing here happens by itself. The only workflow runs checks.
+
+## Before
+
+```sh
+git switch main && git pull
+git status                      # nothing to commit
+pnpm install --frozen-lockfile
+pnpm check                      # lint, types, tests, build
+pnpm build:www                  # the website, in www/dist
+```
+
+- Test on your phone.
+- `ls www/dist/r/button.json` shows the file that `shadcn add` reads.
+
+## 1. Make the repository public
+
+All of the history becomes public, with the name and email on every commit. Look
+first:
+
+```sh
+git log --all --format='%an <%ae>' | sort -u
+git log --all -p | grep -inE 'api[_-]?key|secret|password *=|BEGIN [A-Z ]*PRIVATE KEY'
+git branch -r                   # delete branches that should not be seen
+```
+
+Then on GitHub: Settings, General, Danger Zone, Change visibility.
+
+Check, signed out:
+
+- <https://github.com/0xrnp/dotwork> opens, the README reads well and the licence
+  shows as MIT.
+- The `check` workflow is green under Actions.
+- Issues are on. Turn on secret scanning and private vulnerability reporting
+  under Settings, Code security.
+
+## 2. Publish to npm
+
+On 25 Dec 2026 the name `dotwork` was free. npm can still refuse a name that is
+too close to another one, and only says so when you publish. If it does, use the
+scoped name `@0xrnp/dotwork`: change `name` in `package.json` and every
+`from 'dotwork'` in the README, the guides, the skill and the website.
+
+1. Have an npm account with two-factor sign-in, then `npm login`.
+2. `npm view dotwork` should still answer 404.
+3. Delete `"private": true` from `package.json`. It is there so that nothing is
+   published by accident. Commit and push.
+4. Look, then publish. The build runs by itself before packing. A version can
+   never be published twice.
+
+   ```sh
+   pnpm publish --dry-run          # LICENSE, README, CHANGELOG, dist, skills
+   pnpm publish
+   git tag v0.1.0 && git push origin v0.1.0
+   ```
+
+Check, in an empty folder elsewhere:
+
+```sh
+npm view dotwork version        # 0.1.0
+npm create vite@latest try -- --template react-ts
+cd try && npm install && npm install dotwork
+```
+
+Put the example of the README in `src/App.tsx`, then `npm run dev` and
+`npm run build`.
+
+## 3. Put the website on Cloudflare Pages
+
+Once, by hand, from your own machine:
+
+```sh
+pnpm build:www
+npx wrangler login
+npx wrangler pages project create dotwork --production-branch main
+npx wrangler pages deploy www/dist --project-name dotwork --branch main
+```
+
+Run the first and last line again for every change. To have Cloudflare build on
+every push instead, make the project from Workers & Pages, Create, Pages, Connect
+to Git (choose one way at the start: a project cannot be switched later), with
+build command `pnpm build:www`, output directory `www/dist` and the variables
+`NODE_VERSION=24` and `PNPM_VERSION=12.29.0`.
+
+Check the `pages.dev` address that it prints, then add the domain: Workers &
+Pages, the project, Custom domains, Set up a custom domain, `dots.0xrnp.in`. If
+the DNS of `0xrnp.in` is on Cloudflare, it writes the record itself. If not, add a
+`CNAME` for `dots` to the `pages.dev` address at your DNS host, after the step in
+the dashboard and not before it.
+
+Check:
+
+- <https://dots.0xrnp.in> opens with a valid certificate, and so does a component
+  page opened directly, such as `/components/button`.
+- A wrong address shows the not-found page.
+- <https://dots.0xrnp.in/r/button.json> and <https://dots.0xrnp.in/llms.txt>
+  answer.
+- In a fresh project with a `components.json` (`npx shadcn@latest init`),
+  `npx shadcn@latest add https://dots.0xrnp.in/r/canvas.json` adds
+  `components/dotwork/` and the project builds.
+- On your phone, in light and in dark.
+
+## If something is wrong
+
+- Website: in the project's Deployments, roll back to the one before.
+- npm: publish a fix as `0.1.1`. `npm deprecate dotwork@0.1.0 "reason"` warns
+  those who install the broken one. Unpublishing is limited and the number stays
+  used.
+- Repository: it can be made private again, but what was copied stays copied.
