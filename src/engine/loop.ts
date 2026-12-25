@@ -12,7 +12,15 @@ let last = 0
 function frame(now: number): void {
   const dt = Math.min(0.1, Math.max(0, (now - last) / 1000))
   last = now
-  for (const thing of awake) if (!thing.step(dt)) awake.delete(thing)
+  for (const thing of awake) {
+    try {
+      if (!thing.step(dt)) awake.delete(thing)
+    } catch (error) {
+      // One that fails rests, and the others go on.
+      awake.delete(thing)
+      reportError(error)
+    }
+  }
   request = awake.size > 0 ? requestAnimationFrame(frame) : 0
 }
 
