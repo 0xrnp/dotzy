@@ -1,0 +1,152 @@
+@layer dotzy {
+  .dz-dot-globe {
+    width: 100%;
+    max-width: 640px;
+    min-width: 0;
+    margin: 0;
+    container-type: inline-size;
+    direction: ltr;
+  }
+  .dz-dot-globe-view {
+    position: relative;
+    /* The canvas follows the width of its container, so it must not also set it. */
+    contain: inline-size;
+    width: 100%;
+    aspect-ratio: 1;
+    cursor: grab;
+    /* A finger that goes up or down scrolls the page. */
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .dz-dot-globe-view[data-turning] {
+    cursor: grabbing;
+  }
+  .dz-dot-globe-view:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 2px;
+  }
+  .dz-dot-globe-dots > canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  /* Before scripts run the places are a plain list, not a pile in one corner. */
+  .dz-dot-globe-view > ul {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dz-dot-globe-view[data-placed] > ul {
+    display: block;
+  }
+  .dz-dot-globe-view[data-placed] > ul > li {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    will-change: transform;
+  }
+  .dz-dot-globe-name {
+    position: relative;
+    display: block;
+    height: 24px;
+    margin: 0;
+    padding: 0 3px;
+    border: 0;
+    background: none;
+    color: var(--dz-ink);
+    font: inherit;
+    font-size: clamp(12px, 2.6cqi, 0.875em);
+    font-variation-settings: inherit;
+    line-height: 24px;
+    white-space: nowrap;
+    transition:
+      color var(--dz-move-settle),
+      opacity var(--dz-move-settle);
+  }
+  button.dz-dot-globe-name {
+    cursor: pointer;
+  }
+  button.dz-dot-globe-name:hover:not([data-disabled]),
+  .dz-dot-globe-name[aria-current] {
+    text-decoration: underline 1px;
+    text-underline-offset: 4px;
+  }
+  .dz-dot-globe-name[aria-current] {
+    font-weight: var(--dz-weight-strong);
+    text-decoration-thickness: 2px;
+  }
+  button.dz-dot-globe-name[data-disabled] {
+    cursor: not-allowed;
+    color: var(--dz-quiet);
+  }
+  .dz-dot-globe-name:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 0;
+  }
+  /* The place itself can be pressed as well as its name. */
+  .dz-dot-globe-name::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+  [data-side="right"] > .dz-dot-globe-name::after {
+    left: -20px;
+  }
+  [data-side="left"] > .dz-dot-globe-name::after {
+    right: -20px;
+  }
+  [data-side="above"] > .dz-dot-globe-name::after {
+    bottom: -14px;
+  }
+  [data-side="below"] > .dz-dot-globe-name::after {
+    top: -14px;
+  }
+  [data-signal="strained"] > .dz-dot-globe-name {
+    color: var(--dz-strain);
+  }
+  :is([data-signal="failed"], [data-signal="down"]) > .dz-dot-globe-name {
+    color: var(--dz-hot);
+    font-weight: var(--dz-weight-strong);
+  }
+
+  /* Behind the world. It can still be reached with the keyboard, and then the world turns to it. */
+  .dz-dot-globe-view > ul > li:is([data-side="behind"], [data-side="crowded"]) {
+    pointer-events: none;
+  }
+  [data-side="behind"] > .dz-dot-globe-name {
+    opacity: 0;
+  }
+  /* No room for this name. It waits until somebody points at its place. */
+  [data-side="crowded"] > .dz-dot-globe-name {
+    background: var(--dz-ground);
+  }
+  [data-side="crowded"] > .dz-dot-globe-name:not(:hover, :focus-visible) {
+    color: transparent;
+    background: none;
+    text-decoration: none;
+  }
+  [data-side="crowded"] > .dz-dot-globe-name::after {
+    right: auto;
+    left: -21px;
+    width: 24px;
+    pointer-events: auto;
+  }
+  [data-side="crowded"]:has(:hover, :focus-visible) {
+    z-index: 1;
+  }
+  .dz-dot-globe-view > ul > li[data-side="nowhere"] {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
