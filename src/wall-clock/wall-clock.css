@@ -1,0 +1,48 @@
+@layer dotzy {
+  .dz-wall-clock {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: bottom;
+  }
+  .dz-wall-clock > svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    fill: none;
+    stroke: var(--dz-ink);
+    stroke-linecap: round;
+  }
+  .dz-wall-clock-rim {
+    stroke: var(--dz-quiet);
+  }
+  .dz-wall-clock-hand {
+    /* It goes a little too far and comes back, as a real one does. */
+    transition: transform var(--dz-move-pop);
+  }
+  .dz-wall-clock-second,
+  .dz-wall-clock-pendulum {
+    stroke: var(--dz-wall-clock-color);
+  }
+  /* Two seconds there and back, as in a tall clock. */
+  .dz-wall-clock-pendulum {
+    animation: dz-wall-clock-swing 1s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  }
+  /* Nothing depends on it, so it hangs still wherever less movement is asked for. */
+  :is([data-dz-motion="off"], [data-dz-motion="calm"]) .dz-wall-clock-pendulum {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dz-wall-clock-pendulum {
+      animation: none;
+    }
+  }
+  @keyframes dz-wall-clock-swing {
+    from {
+      transform: rotate(8deg);
+    }
+    to {
+      transform: rotate(-8deg);
+    }
+  }
+}
