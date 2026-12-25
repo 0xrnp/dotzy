@@ -34,8 +34,8 @@ export interface MarqueeProps extends Omit<ComponentPropsWithoutRef<'div'>, 'chi
   playLabel?: string | undefined
 }
 
-/** Enough for a wide screen. More would only be copies of something with hardly any width. */
-const MOST_COPIES = 60
+/** Pixels. A row that is shorter has nothing to see in it, and would need copies without an end. */
+const THIN = 4
 /** How far the dots at both ends reach, as drawn in `marquee.css`. */
 const FADE = { horizontal: 48, vertical: 24 }
 
@@ -110,7 +110,7 @@ export function Marquee({
       // Not rounded, or the copies would jump by a part of a pixel.
       const long = Number.parseFloat(getComputedStyle(set)[vertical ? 'height' : 'width']) || 0
       const room = vertical ? box.clientHeight : box.clientWidth
-      const next = long > 0 && room > 0 ? Math.min(MOST_COPIES, Math.ceil(room / long)) : 0
+      const next = long > 0 && room > 0 ? Math.ceil(room / Math.max(THIN, long)) : 0
       const found = { length: next > 0 ? long : 0, copies: next }
       setSize((old) => (old?.length === found.length && old.copies === next ? old : found))
       mark()

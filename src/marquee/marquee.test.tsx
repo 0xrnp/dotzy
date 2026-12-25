@@ -7,12 +7,14 @@ import { Dotzy } from '../look/provider'
 import { Marquee } from '.'
 
 /** The test browser lays nothing out, so a row of 200 in a view of 500 is said here. */
+let width = '200px'
 beforeEach(() => {
+  width = '200px'
   const real = window.getComputedStyle.bind(window)
   vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
     const style = real(element, pseudo)
     if (!element.matches('.dz-marquee-set')) return style
-    return new Proxy(style, { get: (_, name) => (name === 'width' ? '200px' : undefined) })
+    return new Proxy(style, { get: (_, name) => (name === 'width' ? width : undefined) })
   })
   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(500)
   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500)
@@ -38,6 +40,16 @@ describe('Marquee', () => {
     expect(screen.getAllByRole('link')).toHaveLength(2)
     expect(copies(container).every((copy) => copy.hasAttribute('inert'))).toBe(true)
     expect(row(container)?.hasAttribute('data-running')).toBe(true)
+  })
+
+  it('covers a wide view with one small thing, and does not try with one of no width', () => {
+    width = '20px'
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(2560)
+    const { container } = render(<Marquee label="Works with">{links.slice(0, 1)}</Marquee>)
+    expect(copies(container)).toHaveLength(128)
+    width = '0.01px'
+    const thin = render(<Marquee label="Works with">{links.slice(0, 1)}</Marquee>)
+    expect(copies(thin.container).length).toBeLessThan(700)
   })
 
   it('stops and starts by a button that says what it does', async () => {
