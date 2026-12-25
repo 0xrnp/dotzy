@@ -14,9 +14,14 @@ const reply =
   'Shall I make that change?'
 
 /** Outside the component, so that it stays the same and only the growing message is drawn. */
-const renderContent = ({ role, content, state }: ConversationMessage) =>
+const renderContent = ({ id, role, content, state }: ConversationMessage) =>
   role === 'assistant' ? (
-    <Markdown streaming={state === 'streaming'} headingLevel={3} dir="auto">
+    <Markdown
+      streaming={state === 'streaming'}
+      headingLevel={3}
+      idPrefix={`answer-${id}-`}
+      dir="auto"
+    >
       {content}
     </Markdown>
   ) : (

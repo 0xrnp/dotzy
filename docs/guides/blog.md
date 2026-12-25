@@ -86,7 +86,9 @@ library. To use your own, give `highlight` a function that returns tokens.
 `Markdown` draws a post from its text, with tables, tasks, footnotes, notes such as
 `> [!TIP]`, and code with a title and marked lines (`ts title="queue.ts" {2,4-6}`
 after the fence). Take off the lines between `---` at the start of a file first.
-Only pictures of your own site load, unless you say `images="all"`.
+Only pictures of your own site load, unless you say `images="all"`. For text that
+readers write, see what the [guide for agents](agents.md#an-answer-in-markdown) says
+about `images` and `idPrefix`.
 
 ```tsx
 import { Article, Markdown } from 'dotzy'

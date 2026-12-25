@@ -87,9 +87,14 @@ every message is drawn each time one grows.
 ```tsx
 import { Conversation, type ConversationMessage, Markdown } from 'dotzy'
 
-const renderContent = ({ role, content, state }: ConversationMessage) =>
+const renderContent = ({ id, role, content, state }: ConversationMessage) =>
   role === 'assistant' ? (
-    <Markdown streaming={state === 'streaming'} headingLevel={3} dir="auto">
+    <Markdown
+      streaming={state === 'streaming'}
+      headingLevel={3}
+      idPrefix={`answer-${id}-`}
+      dir="auto"
+    >
       {content}
     </Markdown>
   ) : (
@@ -105,6 +110,17 @@ A model's answer is not trusted input, and `Markdown` does not trust it. HTML is
 shown as text, links go only to the web, to mail and to your own site, and a picture
 on another site is a link until somebody presses it: an address can carry away what
 the model has read. `images` says which sites you trust.
+
+Pictures from your own site load by default, so the reader's browser asks for the
+address, with its cookies, as soon as the text is drawn. If something on your site
+acts on a GET, such as `/logout`, a text can set it off. Turn all pictures off with
+`images={() => false}`, or let only your folder of pictures through with
+`images={(url) => /^\/pictures\/[\w-]+\.png$/.test(url)}`.
+
+`idPrefix` keeps the headings of an answer apart from the rest of the page. Without
+it `# Email` gets the id `email`: a script that looks for your field `email` can find
+the heading first, and `# config` becomes `window.config`. Give each message its own,
+and links between the headings of one answer still work.
 
 ## Asking before a tool runs
 

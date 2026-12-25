@@ -25,9 +25,10 @@ export interface MarkdownProps
   /** HTML in the text is never used as HTML. It is shown as `text`, or left out with `drop`. */
   html?: 'text' | 'drop' | undefined
   /**
-   * Pictures that load. `own` are those with an address on the page's own site, such as `/hills.png`.
-   * Others are a link, because an address elsewhere can carry away what a model has read. Use `all`
-   * for a text that you wrote, or a function for the sites that you trust.
+   * Pictures that load. `own` are those with an address on the page's own site, such as `/hills.png`,
+   * and each is asked for as soon as it is drawn. Others are a link, because an address elsewhere
+   * can carry away what a model has read. Use `all` for a text that you wrote, or a function for the
+   * sites that you trust. `() => false` loads none.
    */
   images?: MarkdownImages | undefined
   /**
@@ -40,7 +41,8 @@ export interface MarkdownProps
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6 | undefined
   /**
    * Stands before the ids of the headings, and before links to them in the text. Without it an id
-   * that is taken gets a number, once scripts run.
+   * that is taken gets a number, once scripts run. Give one for text that you did not write: a
+   * heading `# Email` would otherwise have the id `email`, which a script or a label may look for.
    */
   idPrefix?: string | undefined
   labels?: Partial<MarkdownLabels> | undefined
