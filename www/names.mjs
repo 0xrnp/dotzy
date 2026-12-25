@@ -45,6 +45,7 @@ export const OTHER_NAMES = {
   dotzy: ['provider', 'theme', 'dark mode', 'root'],
   drawer: ['sheet', 'bottom sheet', 'side panel', 'offcanvas'],
   empty: ['empty state', 'no results', 'blank slate'],
+  editor: ['rich text', 'wysiwyg', 'markdown editor', 'prosemirror', 'tiptap'],
   field: ['input', 'text field', 'textarea', 'text box', 'label'],
   'file-upload': ['dropzone', 'drag and drop', 'attachment'],
   form: ['validation', 'submit'],

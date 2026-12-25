@@ -3,6 +3,9 @@
     flex-wrap: wrap;
     margin-block: 4px;
   }
+  .dz-editor-toolbar .dz-toolbar-group {
+    flex-wrap: wrap;
+  }
   .dz-editor-mark-strong {
     font-weight: var(--dz-weight-strong);
   }
@@ -34,11 +37,23 @@
     box-sizing: border-box;
     min-height: 8em;
     padding-block: 12px 4px;
-    max-width: none;
     overflow-wrap: anywhere;
+  }
+  .dz-editor-box > :is(.dz-editor-wrap, .dz-editor-still) {
+    max-width: none;
+  }
+  .dz-editor-content > :first-child {
+    margin-top: 0;
+  }
+  .dz-editor-content > :last-child {
+    margin-bottom: 0;
   }
   /* The wire under it is the focus mark. */
   .dz-editor-content {
+    position: relative;
+    /* What `prosemirror-view` needs of its own sheet. */
+    white-space: pre-wrap;
+    font-variant-ligatures: none;
     outline: none;
     caret-color: var(--dz-accent);
   }
@@ -129,6 +144,19 @@
     outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
+  .dz-editor-content li {
+    position: relative;
+  }
+  .dz-editor-content .ProseMirror-hideselection {
+    caret-color: transparent;
+  }
+  .dz-editor-content .ProseMirror-hideselection ::selection {
+    background: transparent;
+  }
+  .dz-editor-content img.ProseMirror-separator {
+    display: inline;
+    margin: 0;
+  }
   .dz-editor-content .ProseMirror-selectednode {
     outline: 2px solid var(--dz-accent);
   }
@@ -141,6 +169,7 @@
     background: var(--dz-raised);
   }
   .dz-editor-bubble {
+    width: max-content;
     max-width: 100%;
   }
   .dz-editor-blocks {

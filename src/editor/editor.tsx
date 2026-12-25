@@ -8,7 +8,6 @@ import {
   deleteTable,
 } from 'prosemirror-tables'
 import { EditorView } from 'prosemirror-view'
-import 'prosemirror-view/style/prosemirror.css'
 import {
   type ComponentPropsWithoutRef,
   type ReactNode,
@@ -24,6 +23,7 @@ import { Markdown } from '../markdown'
 import { safeLink } from '../markdown/address'
 import type { MarkdownImages } from '../markdown/draw'
 import { Menu, type MenuItem } from '../menu'
+import { Prose } from '../prose'
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarToggle } from '../toolbar'
 import { Wire } from '../wire'
 import { type BlockName, blockAt, hasMark, type MarkName, setBlock, toggle } from './commands'
@@ -189,7 +189,7 @@ export function Editor({
   /** The block picked in the list of `/`, for what was typed when it was picked. */
   const [chosen, setChosen] = useState({ query: '', at: 0 })
   const [dismissed, setDismissed] = useState<number>()
-  const [place, setPlace] = useState<{ x: number; y: number }>()
+  const [place, setPlace] = useState<{ x: number; y: number; share: number }>()
   const root = useRef<HTMLDivElement>(null)
   const box = useRef<HTMLDivElement>(null)
   const content = useRef<HTMLDivElement>(null)
@@ -450,10 +450,11 @@ export function Editor({
   })
 
   const hasBubble = editable && focused && shown.selected && linking === undefined
+  const floats = hasBubble || listed
   useLayoutEffect(() => {
     const view = held.current?.view
     const outer = box.current
-    if (!view || !outer || !hasBubble) {
+    if (!view || !outer || !floats) {
       setPlace(undefined)
       return
     }
@@ -462,11 +463,13 @@ export function Editor({
       const end = view.coordsAtPos(shown.to)
       const frame = outer.getBoundingClientRect()
       // Below the selection: above it a phone has its own menu.
-      setPlace({ x: Math.max(0, start.left - frame.left), y: end.bottom - frame.top + 4 })
+      const x = Math.max(0, start.left - frame.left)
+      // It moves back by as much of its own width as it stands along, so it never leaves the box.
+      setPlace({ x, y: end.bottom - frame.top + 4, share: Math.min(1, x / (frame.width || 1)) })
     } catch {
       setPlace(undefined)
     }
-  }, [hasBubble, shown.from, shown.to])
+  }, [floats, shown.from, shown.to])
 
   useEffect(() => {
     if (shown.slash !== undefined) return
@@ -615,17 +618,19 @@ export function Editor({
         </div>
       ) : null}
       <div ref={box} className="dz-editor-box">
-        <div ref={content} className="dz-prose dz-editor-content" hidden={!ready} />
+        <Prose className="dz-editor-wrap" hidden={!ready}>
+          <div ref={content} className="dz-editor-content" />
+        </Prose>
         {ready ? null : (
           <Markdown className="dz-editor-still" images={images}>
             {value ?? first}
           </Markdown>
         )}
-        {place ? (
+        {place && hasBubble ? (
           <div
             className="dz-editor-bubble"
             aria-hidden="true"
-            style={{ left: place.x, top: place.y }}
+            style={{ left: place.x, top: place.y, translate: `${-100 * place.share}%` }}
           >
             <Toolbar label={words.toolbar} onMouseDown={keepSelection}>
               {controls(true)}
@@ -638,6 +643,7 @@ export function Editor({
             role="listbox"
             aria-label={words.blocks}
             className="dz-editor-blocks"
+            style={place && { top: place.y }}
           >
             {matching.map(([name, key], at) => (
               // biome-ignore lint/a11y/useKeyWithClickEvents: the keys are those of the text

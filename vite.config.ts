@@ -143,6 +143,7 @@ export default defineConfig({
         /^@base-ui\//,
         /^@daypicker\//,
         /^(mdast-util|micromark-extension)-/,
+        /^prosemirror-/,
       ],
       // One file for each of ours, so that an app leaves out what it does not use.
       output: {
