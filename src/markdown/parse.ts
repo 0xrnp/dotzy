@@ -470,12 +470,27 @@ export class Reader {
 
 /** An address in the text that still grows leads to the wrong place, so it is only words yet. */
 function withoutLastAddress(node: MarkdownNode) {
-  const leaf = lastLeaf([node])
-  if (leaf?.type !== 'paragraph' && leaf?.type !== 'heading' && leaf?.type !== 'tableCell') return
-  const last = leaf.children.at(-1)
-  const words = last?.type === 'link' ? last.children[0] : undefined
-  if (last?.type !== 'link' || words?.type !== 'text' || !last.url.endsWith(words.value)) return
-  leaf.children = [...leaf.children.slice(0, -1), words]
+  let within: MarkdownNode | undefined = lastLeaf([node])
+  while (
+    within?.type === 'paragraph' ||
+    within?.type === 'heading' ||
+    within?.type === 'tableCell' ||
+    within?.type === 'strong' ||
+    within?.type === 'emphasis' ||
+    within?.type === 'delete'
+  ) {
+    const last = within.children.at(-1)
+    // A full stop at the end does not belong to the address, until more comes after it.
+    const isMore = last?.type === 'text' && !/\s/.test(last.value)
+    const at = within.children.length - (isMore ? 2 : 1)
+    const link = within.children[at]
+    const words = link?.type === 'link' ? link.children[0] : undefined
+    if (link?.type === 'link' && words?.type === 'text' && link.url.endsWith(words.value)) {
+      within.children = within.children.with(at, words)
+      return
+    }
+    within = last
+  }
 }
 
 /** Marks what comes after the text has become too much. */
