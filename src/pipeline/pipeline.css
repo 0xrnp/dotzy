@@ -1,0 +1,210 @@
+@layer dotwork {
+  .dw-pipeline {
+    container-type: inline-size;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    direction: ltr;
+  }
+  .dw-pipeline-job {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--dw-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+    text-align: start;
+  }
+  button.dw-pipeline-job {
+    cursor: pointer;
+  }
+  /* Over the mark as well, and high enough for a finger. */
+  button.dw-pipeline-job::before {
+    position: absolute;
+    inset: -4px 0 -4px -21px;
+    content: "";
+  }
+  .dw-pipeline-label {
+    position: relative;
+    z-index: 0;
+    max-width: min(24ch, 100cqw - 120px);
+    padding: 3px 7px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+    text-decoration: none 1px;
+    text-underline-offset: 5px;
+    transition:
+      color var(--dw-move-settle),
+      font-weight var(--dw-move-settle);
+  }
+  /* Holds the width of the heaviest weight, so a failure never moves a name. */
+  .dw-pipeline-label::after {
+    display: block;
+    height: 0;
+    overflow: hidden;
+    content: attr(data-text);
+    font-weight: calc(var(--dw-weight-strong) + 200);
+    visibility: hidden;
+  }
+  .dw-pipeline-label::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--dw-hot);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dw-move-settle);
+  }
+  .dw-pipeline-job[aria-current] > .dw-pipeline-label {
+    text-decoration: underline 2px;
+  }
+  /* The time counts, so its length must not move what is beside it. */
+  .dw-pipeline-state {
+    width: 0;
+    padding: 2px 0 0 7px;
+    color: var(--dw-quiet);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  .dw-pipeline-note {
+    width: 0;
+    min-width: 100%;
+    color: var(--dw-quiet);
+    font-size: 13px;
+    line-height: 17px;
+  }
+  .dw-pipeline-note > span {
+    display: block;
+    width: max(18ch, 100%);
+    padding-left: 7px;
+    overflow-wrap: anywhere;
+  }
+
+  .dw-pipeline-job:is([data-state="waiting"], [data-state="skipped"]) > .dw-pipeline-label {
+    color: var(--dw-quiet);
+  }
+  .dw-pipeline-job[data-state="running"] > .dw-pipeline-label {
+    font-weight: var(--dw-weight-strong);
+  }
+  .dw-pipeline-job[data-state="failed"] > .dw-pipeline-label {
+    color: var(--dw-ground);
+    font-weight: calc(var(--dw-weight-strong) + 200);
+  }
+  .dw-pipeline-job[data-state="failed"] > .dw-pipeline-label::before {
+    transform: none;
+  }
+  .dw-pipeline-job[data-state="failed"] > :is(.dw-pipeline-state, .dw-pipeline-note) {
+    color: var(--dw-hot);
+  }
+
+  .dw-pipeline-job:focus-visible {
+    outline: 0;
+  }
+  .dw-pipeline-job:focus-visible > .dw-pipeline-label {
+    outline: 2px solid var(--dw-accent);
+    outline-offset: 1px;
+  }
+  button.dw-pipeline-job:hover > .dw-pipeline-label {
+    text-decoration-line: underline;
+  }
+  button.dw-pipeline-job:active > .dw-pipeline-label {
+    translate: 0 1px;
+  }
+
+  .dw-pipeline-mark {
+    background: var(--dw-ground);
+    color: var(--dw-pipeline-work, var(--dw-done, var(--dw-accent)));
+    transition:
+      color var(--dw-move-settle),
+      scale var(--dw-move-pop);
+  }
+  .dw-pipeline-mark[data-state="waiting"] {
+    color: var(--dw-faint);
+  }
+  .dw-pipeline-mark[data-state="skipped"] {
+    border-style: dotted;
+    color: var(--dw-faint);
+  }
+  .dw-pipeline-mark[data-state="failed"] {
+    place-items: center;
+    color: var(--dw-hot);
+  }
+  .dw-pipeline-mark > .dw-icon {
+    width: 15px;
+    height: 15px;
+    stroke-width: 3;
+    animation: dw-pipeline-broken var(--dw-move-pop) backwards;
+  }
+  /* Its dots take turns while it works, around the one in the middle. */
+  .dw-pipeline-mark[data-state="running"] {
+    color: var(--dw-pipeline-work, var(--dw-busy, var(--dw-accent)));
+  }
+  .dw-pipeline-mark[data-state="running"] circle {
+    translate: 0 0;
+    scale: 1;
+    opacity: 0.25;
+    animation: dw-pipeline-turn 1.2s calc(var(--dw-pipeline-turn) * 0.15s - 1.2s) linear infinite;
+  }
+  .dw-pipeline-mark circle:nth-of-type(1) {
+    --dw-pipeline-turn: 0;
+  }
+  .dw-pipeline-mark circle:nth-of-type(2) {
+    --dw-pipeline-turn: 1;
+  }
+  .dw-pipeline-mark circle:nth-of-type(3) {
+    --dw-pipeline-turn: 2;
+  }
+  .dw-pipeline-mark circle:nth-of-type(6) {
+    --dw-pipeline-turn: 3;
+  }
+  .dw-pipeline-mark circle:nth-of-type(9) {
+    --dw-pipeline-turn: 4;
+  }
+  .dw-pipeline-mark circle:nth-of-type(8) {
+    --dw-pipeline-turn: 5;
+  }
+  .dw-pipeline-mark circle:nth-of-type(7) {
+    --dw-pipeline-turn: 6;
+  }
+  .dw-pipeline-mark circle:nth-of-type(4) {
+    --dw-pipeline-turn: 7;
+  }
+  .dw-pipeline-mark[data-state="running"] circle:nth-of-type(5) {
+    animation: none;
+  }
+  [data-dw-motion="off"] .dw-pipeline-mark[data-state="running"] circle {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dw-pipeline-mark[data-state="running"] circle {
+      animation: none;
+    }
+  }
+  @keyframes dw-pipeline-turn {
+    0% {
+      opacity: 0.25;
+      scale: 1;
+    }
+    12% {
+      opacity: 1;
+      scale: 1.35;
+    }
+    60%,
+    100% {
+      opacity: 0.25;
+      scale: 1;
+    }
+  }
+  @keyframes dw-pipeline-broken {
+    from {
+      scale: 0;
+    }
+  }
+}
