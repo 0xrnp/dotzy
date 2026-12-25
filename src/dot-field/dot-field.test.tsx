@@ -68,7 +68,7 @@ describe('DotField', () => {
     const down = vi.fn()
     const ring = vi.spyOn(FieldStage.prototype, 'press')
     render(
-      <DotField className="mine" data-testid="field" onPointerDown={down}>
+      <DotField className="mine" data-testid="field" onClick={down}>
         <button type="button" onClick={press}>
           go
         </button>
@@ -77,6 +77,8 @@ describe('DotField', () => {
     await userEvent.click(screen.getByRole('button', { name: 'go' }))
     expect(press).toHaveBeenCalledTimes(1)
     expect(down).toHaveBeenCalledTimes(1)
+    // A button that is worked with the keyboard rings nothing.
+    fireEvent.click(screen.getByRole('button', { name: 'go' }))
     expect(ring).toHaveBeenCalledTimes(1)
     expect(screen.getByTestId('field').className).toBe('dz-dot-field mine')
   })
