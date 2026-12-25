@@ -45,6 +45,8 @@
   }
   .dz-dot-tune-grid {
     position: relative;
+    /* The board says how wide it is, and not its table. */
+    contain: inline-size;
   }
   .dz-dot-tune-dots {
     position: absolute;
@@ -126,6 +128,10 @@
     gap: 16px 40px;
     align-items: start;
     margin-top: 16px;
+  }
+  .dz-dot-tune-edits {
+    display: flex;
+    gap: 28px;
   }
   .dz-dot-tune-foot > .dz-dot-tune-voice {
     flex: 1 1 240px;

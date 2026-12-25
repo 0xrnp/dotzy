@@ -4,6 +4,8 @@ export class PageTurner {
   readonly #grid: HTMLElement
   /** Where it scrolls to now, by itself. */
   #to: number | null = null
+  /** Where that was the last time. The browser can tell of its last pixel after it is there. */
+  #was = Number.NaN
   #far = 0
   #isLeft = true
 
@@ -38,6 +40,7 @@ export class PageTurner {
     const left = Math.min(most, Math.max(0, at - step * wide * 0.5))
     if (Math.abs(left - scrollLeft) < 2) return
     this.#to = left
+    this.#was = left
     this.#far = Math.abs(left - scrollLeft)
     this.#scroll.scrollTo({ left, behavior: smooth ? 'smooth' : 'instant' })
   }
@@ -47,11 +50,12 @@ export class PageTurner {
   }
 
   readonly #scrolled = () => {
+    const { scrollLeft } = this.#scroll
     if (this.#to === null) {
-      this.#isLeft = true
+      if (!(Math.abs(scrollLeft - this.#was) < 3)) this.#isLeft = true
       return
     }
-    const far = Math.abs(this.#scroll.scrollLeft - this.#to)
+    const far = Math.abs(scrollLeft - this.#to)
     // Away from where it was going: that is a finger or a wheel.
     if (far > this.#far + 2) this.#isLeft = true
     this.#far = far

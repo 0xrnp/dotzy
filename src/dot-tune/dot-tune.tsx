@@ -774,17 +774,19 @@ export function DotTune({
             onSoundChange?.(next)
           }}
         />
-        <Button
-          variant="quiet"
-          disabled={tune.length === 0}
-          focusableWhenDisabled
-          onClick={() => change([])}
-        >
-          {words.clear}
-        </Button>
-        <Button variant="quiet" disabled={undos === 0} focusableWhenDisabled onClick={undo}>
-          {words.undo}
-        </Button>
+        <div className="dz-dot-tune-edits">
+          <Button
+            variant="quiet"
+            disabled={tune.length === 0}
+            focusableWhenDisabled
+            onClick={() => change([])}
+          >
+            {words.clear}
+          </Button>
+          <Button variant="quiet" disabled={undos === 0} focusableWhenDisabled onClick={undo}>
+            {words.undo}
+          </Button>
+        </div>
       </div>
       <p id={`${id}-keys`} className="dz-dot-tune-keys">
         {words.keys}

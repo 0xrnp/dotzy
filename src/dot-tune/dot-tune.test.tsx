@@ -337,15 +337,19 @@ describe('playing', () => {
     const box = page.container.querySelector('.dz-dot-tune-scroll')
     if (!(box instanceof HTMLElement)) throw new Error('no board')
     const to = vi.spyOn(box, 'scrollTo').mockImplementation(((where: ScrollToOptions) => {
-      box.scrollLeft = where.left ?? 0
-      box.dispatchEvent(new Event('scroll'))
+      // A browser that glides there tells of the last pixel as well.
+      for (const beside of [1, 0]) {
+        box.scrollLeft = (where.left ?? 0) - beside
+        box.dispatchEvent(new Event('scroll'))
+      }
     }) as typeof box.scrollTo)
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Play' })))
     await pass(1.6)
     expect(to).toHaveBeenCalled()
     expect(box.scrollLeft).toBeGreaterThan(100)
     to.mockClear()
-    await pass(1.2)
+    await pass(1.6)
+    expect(to).toHaveBeenCalled()
     box.scrollLeft = 0
     box.dispatchEvent(new Event('scroll'))
     to.mockClear()
