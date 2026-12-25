@@ -41,6 +41,7 @@ export const OTHER_NAMES = {
   'dot-reveal': ['scroll animation', 'appear', 'fade in', 'text effect', 'entrance', 'dissolve'],
   'dot-wave': ['sea', 'ocean', 'water', 'hero background', 'waves'],
   'dot-weather': ['rain', 'snow', 'storm', 'lightning', 'fog', 'clouds', 'forecast', 'background'],
+  'dot-tune': ['music', 'sequencer', 'piano roll', 'melody', 'hum', 'whistle', 'synthesizer'],
   dotzy: ['provider', 'theme', 'dark mode', 'root'],
   drawer: ['sheet', 'bottom sheet', 'side panel', 'offcanvas'],
   empty: ['empty state', 'no results', 'blank slate'],
