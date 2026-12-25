@@ -39,7 +39,9 @@ export interface MachineFrame extends Frame {
 }
 
 export interface StateMachineProps extends Omit<PictureProps<MachineFrame, Mark>, 'markLabels'> {
+  /** The states it can be in. */
   states: readonly MachineState[]
+  /** What leads from one state to another. */
   transitions: readonly MachineTransition[]
   /** A story to play. Without it the reader fires the events with buttons. */
   frames?: readonly MachineFrame[] | undefined

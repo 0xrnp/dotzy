@@ -14,15 +14,18 @@ export interface CodeToken {
 export interface CodeBlockProps
   extends Omit<ComponentPropsWithoutRef<'pre'>, 'children' | 'className'> {
   className?: string | undefined
+  /** The text, with its line breaks. */
   code: string
   /** Shown when there is no `filename`, and set as a `language-` class on the code. */
   language?: string | undefined
+  /** Shown above the code. */
   filename?: string | undefined
   /**
    * Splits the code into tokens. Their texts, joined, must be the code again. Without it, the
    * `language` is coloured by `highlightCode`.
    */
   highlight?: ((code: string) => readonly CodeToken[]) | undefined
+  /** Shows the number of each line. */
   lineNumbers?: boolean | undefined
   /** Counts from 1. */
   highlightLines?: readonly number[] | undefined

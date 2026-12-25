@@ -10,6 +10,7 @@ export interface PaginationProps extends Omit<ComponentPropsWithoutRef<'nav'>, '
   page: number
   /** Leave it out when the total is unknown, and give `hasNext`. */
   pageCount?: number | undefined
+  /** There is a page after this one. For when `pageCount` is unknown. */
   hasNext?: boolean | undefined
   /** Without `hrefFor` the pages are buttons. */
   onPageChange?: ((page: number) => void) | undefined

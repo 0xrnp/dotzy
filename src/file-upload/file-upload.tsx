@@ -63,9 +63,11 @@ export interface FileUploadProps
    * The server must check the type again.
    */
   accept?: string | undefined
+  /** Takes more than one file. */
   multiple?: boolean | undefined
   /** In bytes. A convenience only. The server must check the size again. */
   maxSize?: number | undefined
+  /** How many files at most, with `multiple`. */
   maxFiles?: number | undefined
   description?: ReactNode
   /** About the field as a whole, such as a missing file. A file that fails says so itself. */

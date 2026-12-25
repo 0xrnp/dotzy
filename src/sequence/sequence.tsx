@@ -65,6 +65,7 @@ export interface SequenceWords {
 export interface SequenceProps extends Omit<PictureProps<SequenceFrame, Mark>, 'markLabels'> {
   /** From left to right. */
   actors: readonly SequenceActor[]
+  /** One picture for each step. */
   frames: readonly SequenceFrame[]
   /** Words for assistive technology. */
   words?: Partial<SequenceWords> | undefined

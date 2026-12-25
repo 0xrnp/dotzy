@@ -28,9 +28,13 @@ export interface CodeStep {
 export interface StepThroughProps
   extends Omit<ComponentPropsWithoutRef<'section'>, 'children' | 'className'> {
   className?: string | undefined
+  /** The code that is explained. */
   code: string
+  /** Such as `ts`, for the `highlight` function. */
   language?: string | undefined
+  /** Shown above the code. */
   filename?: string | undefined
+  /** The lines of each step and what they do. */
   steps: readonly CodeStep[]
   /** Counts from 0. */
   step?: number | undefined

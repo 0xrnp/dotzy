@@ -32,6 +32,7 @@ export interface ExperienceProps
   presentLabel?: string | undefined
   /** Read before the outcome. */
   outcomeLabel?: string | undefined
+  /** Writes a month in another way. */
   formatMonth?: ((date: string) => string) | undefined
   durationText?: ((months: number) => string) | undefined
   /** Said for a role that began while another was going on. */

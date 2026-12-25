@@ -19,6 +19,7 @@ export interface ListProps extends Omit<ComponentPropsWithoutRef<'ul'>, 'childre
   /** Use your router's link. */
   renderLink?: RenderLink | undefined
   emptyText?: ReactNode
+  /** A thin line between items. */
   dividers?: boolean | undefined
 }
 

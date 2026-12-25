@@ -17,6 +17,7 @@ export interface SitePage {
 export interface SiteSearchProps
   extends Omit<ComponentPropsWithoutRef<'button'>, 'children' | 'className' | 'type'> {
   className?: string | undefined
+  /** Pages that can be found. */
   pages?: readonly SitePage[] | undefined
   /** The same ones as in `PostList`. They are found by summary, tag and series too. */
   posts?: readonly Post[] | undefined

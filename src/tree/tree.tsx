@@ -18,8 +18,10 @@ export interface TreeProps
   /** Names the tree for assistive technology. */
   label: string
   items: readonly TreeItem[]
+  /** Id of the chosen item, when the page keeps it. Null is none. */
   selected?: string | null | undefined
   defaultSelected?: string | null | undefined
+  /** Called with the item that was chosen. */
   onSelect?: ((id: string, item: TreeItem) => void) | undefined
   /** The ids of the open items. */
   expanded?: readonly string[] | undefined

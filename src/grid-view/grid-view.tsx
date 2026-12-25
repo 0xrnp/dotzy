@@ -36,8 +36,11 @@ export interface GridFrame extends Frame {
 }
 
 export interface GridViewProps extends PictureProps<GridFrame, Mark> {
+  /** One picture for each step. */
   frames: readonly GridFrame[]
+  /** Names in front of the rows. */
   rowHeaders?: readonly string[] | undefined
+  /** Names above the columns. */
   columnHeaders?: readonly string[] | undefined
   /**
    * Fills every cell with a number as strongly as the number is large, between the smallest and the

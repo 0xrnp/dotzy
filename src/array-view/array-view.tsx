@@ -53,6 +53,7 @@ export interface ArrayFrame extends Frame {
 }
 
 export interface ArrayViewProps extends PictureProps<ArrayFrame, Mark> {
+  /** One picture for each step. */
   frames: readonly ArrayFrame[]
   /** A stack stands up and names its top. A queue names its front and back. */
   kind?: 'array' | 'stack' | 'queue' | undefined

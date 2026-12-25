@@ -13,6 +13,7 @@ export interface MenubarMenu {
 
 export interface MenubarProps extends Omit<ComponentProps<typeof Base>, 'className' | 'children'> {
   className?: string | undefined
+  /** Each with a name and its items. */
   menus: readonly MenubarMenu[]
   /** Names the bar for assistive technology. */
   label?: string | undefined

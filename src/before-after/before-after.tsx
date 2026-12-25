@@ -14,6 +14,7 @@ export interface BeforeAfterProps
   className?: string | undefined
   /** A picture or anything else. Both take the same place, so give them the same size. */
   before: ReactNode
+  /** What is seen on the other side of the handle. */
   after: ReactNode
   /** How much of `before` shows, from 0 to 100. */
   value?: number | undefined

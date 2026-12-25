@@ -13,6 +13,7 @@ import './heading.css'
 
 export interface HeadingProps extends Omit<ComponentPropsWithoutRef<'h2'>, 'className'> {
   className?: string | undefined
+  /** From 1 to 6. */
   level?: 1 | 2 | 3 | 4 | 5 | 6 | undefined
   /**
    * Made from the words when left out. Give one to keep links working when the words change, and when

@@ -56,6 +56,7 @@ export interface TreeWords {
 }
 
 export interface TreeViewProps extends PictureProps<TreeFrame, Mark> {
+  /** One picture for each step. */
   frames: readonly TreeFrame[]
   /** Words for an empty tree and for assistive technology. */
   words?: Partial<TreeWords> | undefined

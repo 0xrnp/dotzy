@@ -14,7 +14,9 @@ export interface PostNavProps
   className?: string | undefined
   /** The one written before this one. */
   previous?: PostLink | undefined
+  /** The one written after this one. */
   next?: PostLink | undefined
+  /** Others that a reader may want. */
   related?: readonly PostLink[] | undefined
   renderLink?: RenderLink | undefined
   headingLevel?: 2 | 3 | 4 | undefined

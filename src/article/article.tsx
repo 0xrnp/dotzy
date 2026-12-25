@@ -8,12 +8,15 @@ export interface ArticleProps
   extends Omit<ComponentPropsWithoutRef<'article'>, 'children' | 'className' | 'title'> {
   className?: string | undefined
   title: ReactNode
+  /** One or two sentences under the title. */
   summary?: ReactNode
   /** When it was first written, such as `2026-11-02`. */
   date?: string | undefined
+  /** ISO date of the last change. */
   updated?: string | undefined
   /** In minutes. */
   readingTime?: number | undefined
+  /** What it is about. */
   tags?: readonly string[] | undefined
   children?: ReactNode
   /** Lists the headings beside the text. */
@@ -25,6 +28,7 @@ export interface ArticleProps
   updatedLabel?: string | undefined
   readingTimeLabel?: ((minutes: number) => string) | undefined
   tagsLabel?: string | undefined
+  /** Writes the dates in another way. */
   formatDate?: ((date: string) => string) | undefined
 }
 

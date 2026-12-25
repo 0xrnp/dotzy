@@ -31,6 +31,7 @@ export interface ChartProps<Row extends object>
   extends Omit<ComponentPropsWithoutRef<'figure'>, 'children'> {
   /** Names the chart. Say what is measured, and in what. */
   label: ReactNode
+  /** One object for each point along the bottom. */
   data: readonly Row[]
   /**
    * The field along x: numbers, dates, or text for categories. Turn date strings into `Date`
@@ -44,10 +45,13 @@ export interface ChartProps<Row extends object>
   series: readonly (ChartSeries & { key: Extract<keyof NoInfer<Row>, string> })[]
   /** `bar` and `area` always start at zero. Bars suit up to about 100 values. */
   kind?: ChartKind | undefined
+  /** Writes a value, on the axis and in the tooltip. */
   format?: ((value: number) => string) | undefined
+  /** Writes a point along the bottom. */
   formatX?: ((value: ChartX) => string) | undefined
   /** Height of the plot in pixels, without the labels around it. */
   height?: number | undefined
+  /** Lines across at a value, such as a limit. */
   thresholds?: readonly ChartThreshold[] | undefined
   /** Keeps what is shown. With nothing to show yet, the wires wait flat and then take shape. */
   loading?: boolean | undefined

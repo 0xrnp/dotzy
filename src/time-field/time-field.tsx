@@ -33,6 +33,7 @@ export interface TimeFieldProps
   onValueChange?: ((value: string | null) => void) | undefined
   /** "HH:MM". A `min` later than `max` is a range over midnight. */
   min?: string | undefined
+  /** "HH:MM". */
   max?: string | undefined
   /** In minutes, counted from `min`. */
   step?: number | undefined

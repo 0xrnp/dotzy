@@ -35,6 +35,7 @@ interface CommonProps {
   openLabel?: string | undefined
   description?: ReactNode
   error?: string | undefined
+  /** Its name in a form. */
   name?: string | undefined
   disabled?: boolean | undefined
   required?: boolean | undefined
@@ -49,6 +50,7 @@ interface SingleProps extends CommonProps {
 }
 
 interface MultipleProps extends CommonProps {
+  /** More than one can be chosen. */
   multiple: true
   value?: readonly string[] | undefined
   defaultValue?: readonly string[] | undefined

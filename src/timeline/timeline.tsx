@@ -34,6 +34,7 @@ export interface TimelineProps
   items: readonly TimelineItem[]
   /** Where the light ends. The current time if left out, and then it moves by itself. */
   now?: Date | number | undefined
+  /** Writes a time. `wholeDay` says that only the day is known. */
   formatTime?: ((time: Date, wholeDay: boolean) => string) | undefined
   /** Said beside an item that is still to come. */
   upcomingLabel?: ReactNode

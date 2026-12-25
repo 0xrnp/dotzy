@@ -44,8 +44,11 @@ export interface GraphFrame extends Frame {
 }
 
 export interface GraphViewProps extends PictureProps<GraphFrame, GraphMark> {
+  /** The same in every step, so they stay where they are. */
   nodes: readonly GraphNode[]
+  /** The same in every step. */
   links: readonly GraphLink[]
+  /** What is marked and written at each step. */
   frames: readonly GraphFrame[]
   /** Links go one way, and get an arrow. */
   directed?: boolean | undefined

@@ -13,6 +13,7 @@ import './link-card.css'
 export interface LinkCardProps
   extends Omit<ComponentPropsWithoutRef<'div'>, 'children' | 'className' | 'title'> {
   className?: string | undefined
+  /** Where it goes. */
   href: string
   title: string
   description?: ReactNode

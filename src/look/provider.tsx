@@ -51,6 +51,7 @@ function useMedia(query: string) {
 const NOTHING: Partial<ThemeTokens> = {}
 
 export interface DotworkProps extends ComponentPropsWithoutRef<'div'> {
+  /** A name from the library, or a theme of your own. */
   theme?: Theme
   /**
    * Colours of your own over those of the theme, for example `{ done: 'var(--dw-good)' }` for green

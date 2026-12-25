@@ -5,6 +5,7 @@ import './stat.css'
 export interface StatProps extends ComponentPropsWithoutRef<'dl'> {
   label: ReactNode
   value: number
+  /** How the number is written, as in `Intl.NumberFormat`. */
   format?: RollingNumberProps['format']
   locale?: RollingNumberProps['locale']
   /** How it moved, in words, such as "up 4% this week". */

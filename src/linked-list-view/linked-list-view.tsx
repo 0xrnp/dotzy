@@ -38,6 +38,7 @@ export interface LinkedListFrame extends Frame {
 }
 
 export interface LinkedListViewProps extends PictureProps<LinkedListFrame, Mark> {
+  /** One picture for each step. */
   frames: readonly LinkedListFrame[]
   /** Words for the drawing and for assistive technology. */
   nullLabel?: string | undefined

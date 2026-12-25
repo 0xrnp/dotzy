@@ -32,11 +32,15 @@ export interface TableSort {
 export interface TableProps<Row>
   extends Omit<ComponentPropsWithoutRef<'table'>, 'children' | 'className'> {
   className?: string | undefined
+  /** Names the table, and is shown above it. */
   caption: ReactNode
   /** The first column without `control` names its row. */
   columns: readonly TableColumn<NoInfer<Row>>[]
+  /** One object for each row. */
   rows: readonly Row[]
+  /** What makes a row itself, such as its id. */
   rowKey: (row: NoInfer<Row>) => string | number
+  /** The sorted column and its direction, when the page keeps it. Null is unsorted. */
   sort?: TableSort | null | undefined
   defaultSort?: TableSort | null | undefined
   onSortChange?: ((sort: TableSort) => void) | undefined

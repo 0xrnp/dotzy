@@ -19,6 +19,7 @@ export interface FieldProps
   check?: ((value: string) => string | undefined) | undefined
   /** A message from elsewhere, such as a server. Wins over `check`. */
   error?: string | undefined
+  /** A box for longer text. */
   multiline?: boolean | undefined
   /** Height in lines when `multiline`. */
   rows?: number | undefined

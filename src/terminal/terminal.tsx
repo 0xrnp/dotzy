@@ -33,13 +33,24 @@ const labelsIn = (locale: string | undefined): TerminalLabels => ({
       : `${lines.toLocaleString(locale)} new ${lines === 1 ? 'line' : 'lines'}`,
 })
 
-type Source = { lines: readonly string[]; text?: undefined } | { text: string; lines?: undefined }
+type Source =
+  | {
+      /** The output, line by line. Or give `text`. */
+      lines: readonly string[]
+      text?: undefined
+    }
+  | {
+      /** The output as one text. Or give `lines`. */
+      text: string
+      lines?: undefined
+    }
 
 export type TerminalProps = Omit<ComponentPropsWithoutRef<'div'>, 'children' | 'className'> &
   Source & {
     className?: string | undefined
     /** What the output is from, such as the command. */
     label: string
+    /** Whether the command still runs, and how it ended. */
     state?: TerminalState | undefined
     /** How many of the last lines are kept on the page. Copying still takes them all. */
     limit?: number | undefined

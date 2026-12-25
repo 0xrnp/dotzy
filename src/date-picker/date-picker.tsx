@@ -21,11 +21,15 @@ export interface DatePickerProps
   defaultValue?: Date | null | undefined
   /** Gets local midnight of the chosen day, or null when cleared. */
   onValueChange?: ((value: Date | null) => void) | undefined
+  /** The first day that can be chosen. */
   min?: Date | undefined
+  /** The last day that can be chosen. */
   max?: Date | undefined
+  /** Days that cannot be chosen: a list, or a function that says so. */
   disabledDates?: readonly Date[] | ((date: Date) => boolean) | undefined
   /** A language tag such as "en-IN". Defaults to the visitor's. */
   locale?: string | undefined
+  /** Adds a button that empties it. */
   clearable?: boolean | undefined
   description?: ReactNode
   error?: string | undefined

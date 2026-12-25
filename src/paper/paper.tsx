@@ -55,12 +55,17 @@ const LABELS: PaperLabels = {
 export interface PaperBreakdownProps
   extends Omit<ComponentPropsWithoutRef<'section'>, 'children' | 'className'> {
   className?: string | undefined
+  /** Title, authors, year and where to find it. */
   paper: Paper
+  /** What the paper says, and how well it shows it. */
   claims: readonly PaperClaim[]
   /** A warning that belongs above everything, such as that the paper is a preprint. */
   notice?: string | undefined
+  /** The whole paper in one sentence. */
   inOneSentence?: string | undefined
+  /** What a reader might think it shows, and it does not. */
   doesNotShow?: readonly string[] | undefined
+  /** What you would try next. */
   wouldTry?: readonly string[] | undefined
   headingLevel?: 2 | 3 | 4 | undefined
   labels?: Partial<PaperLabels> | undefined

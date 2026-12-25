@@ -33,6 +33,7 @@ export interface GalleryPicture {
 export interface GalleryProps
   extends Omit<ComponentPropsWithoutRef<'ul'>, 'children' | 'className'> {
   className?: string | undefined
+  /** What is shown, in order. */
   pictures: readonly GalleryPicture[]
   /** About how high a row is, in pixels. A row is made to fit, and is lower on a phone. */
   rowHeight?: number | undefined

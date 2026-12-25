@@ -4,6 +4,7 @@ import './stat.css'
 
 export interface RollingNumberProps extends Omit<ComponentPropsWithoutRef<'span'>, 'children'> {
   value: number
+  /** How the number is written, as in `Intl.NumberFormat`. */
   format?: Intl.NumberFormatOptions | undefined
   locale?: string | undefined
 }

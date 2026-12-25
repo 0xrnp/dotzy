@@ -58,7 +58,9 @@ export interface WireGraphHandle {
 export interface WireGraphProps extends Omit<ComponentPropsWithoutRef<'figure'>, 'children'> {
   /** Names the graph for assistive technology. */
   label: string
+  /** What is connected. */
   nodes: readonly WireGraphNode[]
+  /** What depends on what, by the ids of the nodes. */
   links: readonly WireGraphLink[]
   /** The colour of every wire that works, runs or is finished, unless the link has its own. */
   color?: Tone | undefined
@@ -70,6 +72,7 @@ export interface WireGraphProps extends Omit<ComponentPropsWithoutRef<'figure'>,
   describe?:
     | ((node: WireGraphNode, dependencies: readonly WireGraphDependency[]) => string)
     | undefined
+  /** Gives `scrollToNode(id)`. */
   ref?: Ref<WireGraphHandle> | undefined
 }
 

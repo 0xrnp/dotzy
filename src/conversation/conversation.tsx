@@ -85,6 +85,7 @@ export interface ConversationProps
   onRetry?: ((id: string) => void) | undefined
   /** Adds a button at the top. Leave out when there is nothing older. */
   onLoadOlder?: (() => Promise<unknown>) | undefined
+  /** Called when `onLoadOlder` fails. */
   onLoadOlderError?: ((error: unknown) => void) | undefined
   empty?: ReactNode
   labels?: Partial<ConversationLabels> | undefined

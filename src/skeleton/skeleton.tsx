@@ -4,7 +4,9 @@ import './skeleton.css'
 export interface SkeletonProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
   /** Lines of text to stand in for. */
   lines?: number | undefined
+  /** Any CSS width. */
   width?: CSSProperties['width'] | undefined
+  /** Any CSS height. */
   height?: CSSProperties['height'] | undefined
 }
 

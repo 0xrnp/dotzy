@@ -23,7 +23,9 @@ export interface SiteHeaderProps
   className?: string | undefined
   /** Links to the first page. */
   name?: ReactNode
+  /** Where the name goes. */
   homeHref?: string | undefined
+  /** The pages of the site. */
   links?: readonly SiteLink[] | undefined
   /** `href` of the page being shown. */
   current?: string | undefined

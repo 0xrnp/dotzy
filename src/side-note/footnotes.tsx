@@ -45,6 +45,7 @@ export function Footnotes({
 }
 
 export interface FootnoteRefProps {
+  /** The id of the note in `Footnotes`. */
   id: string
   label?: ((number: number) => string) | undefined
   missingLabel?: string | undefined

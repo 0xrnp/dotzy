@@ -66,15 +66,18 @@ export interface PromptInputProps
   onSubmit: (value: string) => unknown
   /** Called when sending fails, after the reader has been told. */
   onSubmitError?: ((error: unknown) => void) | undefined
+  /** Stops the answer. While one is coming, the send button calls this. */
   onStop?: (() => void) | undefined
   /** `streaming` turns the send button into a stop button. */
   state?: 'idle' | 'streaming' | undefined
   value?: string | undefined
   defaultValue?: string | undefined
   onValueChange?: ((value: string) => void) | undefined
+  /** Files that go with the message. */
   attachments?: readonly PromptAttachment[] | undefined
   /** Receives files that are chosen, pasted or dropped. Without it, files are ignored. */
   onAttach?: ((files: File[]) => void) | undefined
+  /** Called with the id of the file to take off. */
   onRemoveAttachment?: ((id: string) => void) | undefined
   /** Controls beside the attach button, such as a choice of model. */
   actions?: ReactNode

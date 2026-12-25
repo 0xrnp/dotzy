@@ -14,6 +14,7 @@ export interface QuizOption {
 export interface QuizProps
   extends Omit<ComponentPropsWithoutRef<'section'>, 'children' | 'className'> {
   className?: string | undefined
+  /** What is asked. */
   question: ReactNode
   options: readonly QuizOption[]
   /** The id of the chosen option. */

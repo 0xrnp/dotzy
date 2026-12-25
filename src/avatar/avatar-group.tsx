@@ -11,9 +11,11 @@ export interface AvatarPerson {
 }
 
 export interface AvatarGroupProps extends Omit<ComponentPropsWithoutRef<'ul'>, 'children'> {
+  /** Who is in it. */
   people: readonly AvatarPerson[]
   /** How many faces to show before counting the rest. */
   max?: number | undefined
+  /** Width and height of each in pixels. */
   size?: number | undefined
   signalLabels?: AvatarProps['signalLabels']
   /** Names the count of people not shown. */

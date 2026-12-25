@@ -13,6 +13,7 @@ export interface ButtonTask {
 
 export interface ButtonProps extends Omit<ComponentProps<typeof BaseButton>, 'className'> {
   className?: string | undefined
+  /** `solid` for the one thing to do here, `quiet` for the rest. */
   variant?: 'solid' | 'quiet' | undefined
   /** `small` is for tight places, such as the head of a code block or a table row. */
   size?: 'medium' | 'small' | undefined

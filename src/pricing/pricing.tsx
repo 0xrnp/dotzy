@@ -32,6 +32,7 @@ export interface Plan {
 export interface PricingProps
   extends Omit<ComponentPropsWithoutRef<'div'>, 'children' | 'className'> {
   className?: string | undefined
+  /** What there is to buy, from small to large. */
   plans: readonly Plan[]
   /** A code such as `EUR`. */
   currency: string
@@ -39,6 +40,7 @@ export interface PricingProps
   locale?: string | undefined
   /** With two or more there is a switch. */
   periods?: readonly PricingPeriod[] | undefined
+  /** The chosen period, when the page keeps it. */
   period?: string | undefined
   defaultPeriod?: string | undefined
   onPeriodChange?: ((period: string) => void) | undefined

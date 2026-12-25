@@ -9,7 +9,9 @@ export interface AvatarProps
   extends Omit<ComponentProps<typeof Base.Root>, 'className' | 'children' | 'style'> {
   className?: string | undefined
   style?: CSSProperties | undefined
+  /** Of the person. Gives the initials and the name for screen readers. */
   name: string
+  /** The picture. Without one, or when it fails, the initials are shown. */
   src?: string | undefined
   /** Width and height in pixels. */
   size?: number | undefined

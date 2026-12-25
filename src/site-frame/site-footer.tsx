@@ -5,6 +5,7 @@ import './site-frame.css'
 
 export interface SiteFooterProps extends Omit<ComponentPropsWithoutRef<'footer'>, 'className'> {
   className?: string | undefined
+  /** Pages and places elsewhere. */
   links?: readonly SiteLink[] | undefined
   renderLink?: RenderLink | undefined
   /** Names the links. */

@@ -13,6 +13,7 @@ export interface HeroProps
   name: string
   /** What you do, in a few words. Not called `role`, which is an ARIA attribute. */
   tagline?: ReactNode
+  /** A few sentences under the name. */
   intro?: ReactNode
   /** Buttons or links. */
   actions?: ReactNode

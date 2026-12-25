@@ -13,6 +13,7 @@ export interface ToggleProps
   className?: string | undefined
   /** Submitted with a form while pressed, when there is a `name`. */
   value?: string | undefined
+  /** Its name in a form. */
   name?: string | undefined
 }
 

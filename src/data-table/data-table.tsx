@@ -50,21 +50,27 @@ export interface DataTableBulkAction {
 }
 
 export interface DataTableProps<Row> extends Omit<TableProps<Row>, 'columns' | 'presorted'> {
+  /** The first column without `control` names its row. */
   columns: readonly DataTableColumn<NoInfer<Row>>[]
   /** Adds a checkbox to every row. A choice survives sorting, searching and paging. */
   selectable?: boolean | undefined
+  /** The chosen rows, when the page keeps them. */
   selected?: DataTableSelected | undefined
   defaultSelected?: DataTableSelected | undefined
   onSelectedChange?: ((selected: DataTableSelected) => void) | undefined
+  /** What can be done with all chosen rows. */
   bulkActions?: readonly DataTableBulkAction[] | undefined
+  /** Adds a search field. */
   searchable?: boolean | undefined
   /** Lets people hide columns. */
   hideable?: boolean | undefined
+  /** Keys of the hidden columns, when the page keeps them. */
   hiddenColumns?: readonly string[] | undefined
   defaultHiddenColumns?: readonly string[] | undefined
   onHiddenColumnsChange?: ((keys: readonly string[]) => void) | undefined
   /** Splits the rows into pages of this many. */
   pageSize?: number | undefined
+  /** The page shown, from 1, when the page keeps it. */
   page?: number | undefined
   defaultPage?: number | undefined
   /**

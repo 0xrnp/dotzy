@@ -6,7 +6,9 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   description?: ReactNode
   /** Sits beside the title. */
   action?: ReactNode
+  /** Under the content, for buttons or a small note. */
   footer?: ReactNode
+  /** The element, for example `li` in a list. */
   as?: 'div' | 'article' | 'section' | 'li' | undefined
   headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined
 }

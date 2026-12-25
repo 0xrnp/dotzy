@@ -7,6 +7,7 @@ import './figure.css'
 export interface FigureProps
   extends Omit<ComponentPropsWithoutRef<'figure'>, 'className' | 'children'> {
   className?: string | undefined
+  /** Shown under the picture. */
   caption: ReactNode
   /** Counted by itself if left out. Give it when the text refers to the figure by number. */
   number?: number | undefined

@@ -8,6 +8,7 @@ import './wire-text.css'
 export interface WireTextProps extends Omit<ComponentPropsWithoutRef<'h1'>, 'children'> {
   /** A few words. A line break starts a new line; otherwise it shrinks to fit its box. */
   children: string
+  /** The element. A heading by default. */
   as?: 'h1' | 'h2' | 'h3' | 'p' | 'span' | 'div' | undefined
   /** Letters are wires, so they can carry traffic, fray or break. */
   signal?: Signal | undefined

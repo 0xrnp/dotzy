@@ -6,6 +6,7 @@ import './sidebar.css'
 
 export interface SidebarTriggerProps
   extends Omit<ComponentProps<typeof Base.Trigger>, 'className' | 'handle' | 'children'> {
+  /** The one given to the Sidebar, from `createSidebarHandle()`. */
   handle: SidebarHandle
   label?: string | undefined
   className?: string | undefined

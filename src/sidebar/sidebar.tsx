@@ -42,6 +42,7 @@ export interface SidebarProps extends Omit<ComponentPropsWithoutRef<'nav'>, 'chi
   renderLink?: RenderLink | undefined
   /** Above the list, for a name or a logo. */
   header?: ReactNode
+  /** Narrow, with only the icons, when the page keeps it. */
   collapsed?: boolean | undefined
   defaultCollapsed?: boolean | undefined
   /** Keep the value if it should be remembered. */

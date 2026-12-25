@@ -53,6 +53,7 @@ export function ToolbarButton({ className, ...rest }: ToolbarButtonProps) {
 type ToggleProps = ComponentProps<typeof Toggle>
 
 export interface ToolbarToggleProps extends Omit<ToolbarButtonProps, 'value' | 'defaultValue'> {
+  /** On or off, when the page keeps it. */
   pressed?: boolean | undefined
   defaultPressed?: boolean | undefined
   onPressedChange?: ToggleProps['onPressedChange'] | undefined
@@ -95,6 +96,7 @@ export function ToolbarToggle({
 export interface ToolbarLinkProps
   extends Omit<ComponentProps<typeof Base.Link>, 'className' | 'href' | 'render'> {
   className?: string | undefined
+  /** Where it goes. */
   href: string
   /** This link leads to the page being shown. */
   current?: boolean | undefined

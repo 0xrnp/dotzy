@@ -29,7 +29,9 @@ export interface CompareProps
   /** What is being compared. */
   label: string
   options: readonly CompareOption[]
+  /** One question for each row, with an answer for each option. */
   rows: readonly CompareRow[]
+  /** What you would choose, and why. */
   verdict?: ReactNode
   /** The option the verdict picks. */
   pick?: string | undefined

@@ -18,6 +18,7 @@ export interface QuotedPerson {
 export interface QuotesProps
   extends Omit<ComponentPropsWithoutRef<'ul'>, 'children' | 'className'> {
   className?: string | undefined
+  /** What people said, and who they are. */
   quotes: readonly QuotedPerson[]
   /** The link of a quote that has an address and no `where`. */
   whereLabel?: string | undefined

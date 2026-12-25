@@ -26,7 +26,9 @@ export interface SplitPaneProps
   size?: number | undefined
   defaultSize?: number | undefined
   onSizeChange?: ((size: number) => void) | undefined
+  /** The first pane is never smaller: a share from 0 to 100, or pixels such as `200px`. */
   min?: PaneLimit | undefined
+  /** The first pane is never larger: a share from 0 to 100, or pixels such as `600px`. */
   max?: PaneLimit | undefined
   /** The first pane closes when it is made much smaller than `min`, or with Enter. */
   collapsible?: boolean | undefined
