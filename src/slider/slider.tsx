@@ -1,6 +1,7 @@
 import { DirectionProvider } from '@base-ui/react/direction-provider'
 import { Slider as BaseSlider } from '@base-ui/react/slider'
 import { type ComponentProps, type ReactNode, useRef } from 'react'
+import { useHeld } from '../field/parts'
 import { useDirection } from '../form/direction'
 import { useLocale } from '../look/locale'
 import { Wire } from '../wire'
@@ -37,11 +38,14 @@ export function Slider({
   locale,
   min = 0,
   max = 100,
+  value,
   defaultValue = min,
+  onValueChange,
   ...rest
 }: SliderProps) {
   const track = useRef<HTMLDivElement>(null)
   const direction = useDirection(track)
+  const [held, setHeld, ref] = useHeld(value, defaultValue)
   const custom = typeof format === 'function' ? format : undefined
   const read = (formatted: string, value: number) => (custom ? custom(value) : formatted)
   return (
@@ -50,7 +54,11 @@ export function Slider({
         {...rest}
         min={min}
         max={max}
-        defaultValue={defaultValue}
+        value={held}
+        onValueChange={(next, details) => {
+          onValueChange?.(next, details)
+          if (!details.isCanceled) setHeld(next)
+        }}
         locale={useLocale(locale)}
         {...(typeof format === 'object' ? { format } : {})}
         className={className ? `dw-slider ${className}` : 'dw-slider'}
@@ -62,6 +70,7 @@ export function Slider({
           </BaseSlider.Value>
         </div>
         <BaseSlider.Control
+          ref={ref}
           className="dw-slider-control"
           render={(props, { values: [value = min] }) => (
             <div {...props}>

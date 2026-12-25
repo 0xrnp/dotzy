@@ -1,5 +1,6 @@
 import { Switch as BaseSwitch } from '@base-ui/react/switch'
 import { type ComponentProps, type ReactNode, useId } from 'react'
+import { useHeld } from '../field/parts'
 import { Wire } from '../wire'
 import './switch.css'
 
@@ -13,13 +14,27 @@ export interface SwitchProps
 // Turning a switch off is a choice, so it breaks without sparks.
 const WIRE = { sparks: 0, sag: 7, gap: 8, every: 36 } as const
 
-export function Switch({ children, className, id, ...rest }: SwitchProps) {
+export function Switch({
+  children,
+  className,
+  id,
+  checked,
+  defaultChecked = false,
+  onCheckedChange,
+  ...rest
+}: SwitchProps) {
+  const [on, setOn, ref] = useHeld(checked, defaultChecked)
   const ownId = useId()
   const inputId = id ?? ownId
   return (
-    <div className={className ? `dw-switch ${className}` : 'dw-switch'}>
+    <div ref={ref} className={className ? `dw-switch ${className}` : 'dw-switch'}>
       <BaseSwitch.Root
         {...rest}
+        checked={on}
+        onCheckedChange={(next, details) => {
+          onCheckedChange?.(next, details)
+          if (!details.isCanceled) setOn(next)
+        }}
         id={inputId}
         className="dw-switch-control"
         nativeButton

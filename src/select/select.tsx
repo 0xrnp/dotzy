@@ -1,7 +1,7 @@
 import { Field } from '@base-ui/react/field'
 import { Select as Base } from '@base-ui/react/select'
 import { type ComponentProps, type ReactNode, useState } from 'react'
-import { Head, Messages } from '../field/parts'
+import { Head, Messages, useHeld } from '../field/parts'
 import { Icon } from '../look/icon'
 import { useDotwork } from '../look/provider'
 import { Wire } from '../wire'
@@ -58,19 +58,22 @@ export function Select<V extends string = string>({
   const { portal } = useDotwork()
   const message = disabled ? undefined : error || undefined
   const [open, setOpen] = useState(false)
+  const [chosen, setChosen, ref] = useHeld<V | null>(value, defaultValue ?? null)
 
   return (
     <Field.Root
+      ref={ref}
       className={className ? `dw-select ${className}` : 'dw-select'}
       disabled={disabled}
       invalid={Boolean(message)}
     >
       <Base.Root<V>
         items={options}
-        value={value}
-        defaultValue={defaultValue}
+        value={chosen}
         onValueChange={(next) => {
-          if (next !== null) onValueChange?.(next)
+          if (next === null) return
+          setChosen(next)
+          onValueChange?.(next)
         }}
         onOpenChange={setOpen}
         disabled={disabled}
