@@ -1,3 +1,4 @@
+import { Changes, meet, reach } from './changes'
 import { makeTrack, type Track } from './geometry'
 import { forget, wake } from './loop'
 import type { Painter } from './painters/shared'
@@ -40,6 +41,7 @@ export class Board {
   readonly #ctx: CanvasRenderingContext2D | null
   readonly #resize: ResizeObserver
   readonly #visibility: IntersectionObserver
+  readonly #changes = new Changes()
   #options: BoardOptions
   #palette: Palette | null = null
   #paletteKey = ''
@@ -93,6 +95,7 @@ export class Board {
     if (width === 0 || height === 0) return
     this.#drawn = this.#look()
     const scale = sharpness(width, height, devicePixelRatio)
+    this.#changes.forget()
     this.#canvas.width = Math.floor(width * scale)
     this.#canvas.height = Math.floor(height * scale)
     const tracks = this.#options.tracks?.(width, height)
@@ -140,13 +143,35 @@ export class Board {
     const ctx = this.#ctx
     const { width, height, clientWidth } = this.#canvas
     if (!ctx || clientWidth === 0) return
+    if (!this.#palette) this.#changes.forget()
     this.#palette ??= readPalette(this.#canvas)
+    const palette = this.#palette
     const scale = width / clientWidth
+    const { wires, painter = stipple } = this.#options
+    const areas = painter === stipple ? this.#changes.take(wires) : null
     ctx.setTransform(1, 0, 0, 1, 0, 0)
+    if (areas) {
+      for (const area of areas) {
+        // Whole pixels of the screen, or the edge of the area would show.
+        const [left, top] = [Math.floor(area[0] * scale), Math.floor(area[1] * scale)]
+        const size = [Math.ceil(area[2] * scale) - left, Math.ceil(area[3] * scale) - top] as const
+        ctx.save()
+        ctx.beginPath()
+        ctx.rect(left, top, ...size)
+        ctx.clip()
+        ctx.clearRect(left, top, ...size)
+        ctx.setTransform(scale, 0, 0, scale, 0, 0)
+        for (const wire of wires) {
+          const place = reach(wire)
+          if (place && meet(place, area)) painter(ctx, wire, palette)
+        }
+        ctx.restore()
+      }
+      return
+    }
     ctx.clearRect(0, 0, width, height)
     ctx.setTransform(scale, 0, 0, scale, 0, 0)
-    const { wires, painter = stipple } = this.#options
-    for (const wire of wires) painter(ctx, wire, this.#palette)
+    for (const wire of wires) painter(ctx, wire, palette)
     ctx.globalAlpha = 1
   }
 }
