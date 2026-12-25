@@ -102,4 +102,14 @@ describe('themes', () => {
     )
     expect(faint).toEqual([])
   })
+
+  it('draws in the colours of the system when the system forces them', () => {
+    const forced = readFileSync('src/look/tokens.css', 'utf8').split('(forced-colors: active)')[1]
+    const painted = readFileSync('src/engine/palette.ts', 'utf8')
+      .split('const VARIABLES')[1]
+      ?.split('}')[0]
+    const names = [...(painted ?? '').matchAll(/'(--dw-\w+)'/g)].map((found) => found[1])
+    expect(names.length).toBeGreaterThan(5)
+    for (const name of names) expect(forced, name).toContain(`${name}: `)
+  })
 })

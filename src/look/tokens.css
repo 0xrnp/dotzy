@@ -88,6 +88,30 @@
     --dw-series-5: var(--dw-number);
   }
 
+  /*
+   * With forced colours the page is repainted, but a canvas is not. Without this the wires keep the
+   * theme's dots, and light dots on a white page cannot be seen.
+   */
+  @media (forced-colors: active) {
+    :where(:root),
+    [data-dw],
+    [data-dw-theme] {
+      --dw-ground: Canvas;
+      --dw-raised: Canvas;
+      --dw-ink: CanvasText;
+      --dw-quiet: CanvasText;
+      --dw-accent: Highlight;
+      --dw-hot: CanvasText;
+      --dw-strain: CanvasText;
+      --dw-good: CanvasText;
+      --dw-keyword: CanvasText;
+      --dw-string: CanvasText;
+      --dw-function: CanvasText;
+      --dw-number: CanvasText;
+      --dw-type: CanvasText;
+    }
+  }
+
   /* A size includes its edge. Many pages say so for everything, but not all of them. */
   :where([data-dw]),
   :where([class^="dw-"], [class*=" dw-"]),
