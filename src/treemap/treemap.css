@@ -1,0 +1,131 @@
+@layer dotzy {
+  .dz-treemap-path {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 32px;
+    margin-top: 6px;
+  }
+  .dz-treemap-path > ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-width: 0;
+    margin: 0 0 0 -4px;
+    padding: 0;
+    list-style: none;
+  }
+  .dz-treemap-path li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .dz-treemap-path li > :is(button, [aria-current]) {
+    display: block;
+    min-width: 24px;
+    max-width: 24ch;
+    min-height: 32px;
+    padding: 0 4px;
+    overflow: hidden;
+    border: 0;
+    background: none;
+    color: var(--dz-quiet);
+    font: inherit;
+    line-height: 32px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dz-treemap-path li > button {
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--dz-faint);
+    text-underline-offset: 4px;
+  }
+  .dz-treemap-path li > button:hover {
+    color: var(--dz-ink);
+  }
+  .dz-treemap-path li > button:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -2px;
+  }
+  .dz-treemap-path li > [aria-current] {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-treemap-join {
+    flex: none;
+    width: 20px;
+    height: 16px;
+    margin-inline: 3px;
+  }
+  .dz-treemap-join > .dz-wire {
+    height: 100%;
+  }
+  .dz-treemap-sum {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .dz-treemap-box {
+    margin-top: 8px;
+  }
+  .dz-treemap-board {
+    position: relative;
+    direction: ltr;
+    font-size: 0.8125em;
+    font-variant-numeric: tabular-nums;
+  }
+  /* As large as the canvas, which has whole pixels for every dot. */
+  .dz-treemap-board[data-live] {
+    width: fit-content;
+  }
+  .dz-treemap-board canvas {
+    display: block;
+  }
+  .dz-treemap-still {
+    position: absolute;
+    border: 1px solid var(--dz-line);
+  }
+  .dz-treemap-name {
+    position: absolute;
+    padding-inline: 3px;
+    overflow: hidden;
+    line-height: 18px;
+    text-align: start;
+    white-space: nowrap;
+    animation: dz-treemap-in var(--dz-move-glide) backwards;
+    pointer-events: none;
+  }
+  .dz-treemap-name > span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    unicode-bidi: plaintext;
+  }
+  .dz-treemap-value {
+    color: var(--dz-quiet);
+  }
+  .dz-treemap-name[data-open] {
+    display: flex;
+    gap: 1ch;
+    padding-inline: 0;
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-treemap-name[data-open] > .dz-treemap-value {
+    flex: none;
+    font-weight: 400;
+  }
+  .dz-treemap-board[data-enter] > .dz-plot-reader {
+    cursor: pointer;
+  }
+  .dz-treemap-readout {
+    margin-inline: 8px;
+    font-size: 1.05em;
+  }
+  @keyframes dz-treemap-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

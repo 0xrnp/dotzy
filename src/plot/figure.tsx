@@ -74,3 +74,8 @@ export function PlotFigure({
     </figure>
   )
 }
+
+/** Holds the table that says the same as the picture. */
+export const PlotData = ({ children }: { children: ReactNode }) => (
+  <div className="dz-hidden dz-plot-data">{children}</div>
+)

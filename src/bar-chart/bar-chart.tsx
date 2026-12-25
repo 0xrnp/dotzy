@@ -12,7 +12,7 @@ import { type ChartX, decimals } from '../chart/scale'
 import { useLater, useWidth } from '../chart/use-plot'
 import { useLocale } from '../look/locale'
 import { useLive } from '../look/use-live'
-import { PlotFigure } from '../plot/figure'
+import { PlotData, PlotFigure } from '../plot/figure'
 import { SeriesName, type SignalLabels, wordOf } from '../plot/legend'
 import { PlotMark } from '../plot/mark'
 import { shareWriter, shortWriter, uniqueKeys, writer } from '../plot/read'
@@ -440,7 +440,7 @@ export function BarChart<Row extends object>({
               ))}
         </div>
       </div>
-      <div className="dz-hidden dz-plot-data">
+      <PlotData>
         {tableModel && !tableModel.empty ? (
           <Data
             model={tableModel}
@@ -452,7 +452,7 @@ export function BarChart<Row extends object>({
             read={read}
           />
         ) : null}
-      </div>
+      </PlotData>
     </PlotFigure>
   )
 }

@@ -13,7 +13,7 @@ import type { Tone } from '../engine/wire'
 import { useLocale } from '../look/locale'
 import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
-import { PlotFigure } from '../plot/figure'
+import { PlotData, PlotFigure } from '../plot/figure'
 import { shareWriter, writer } from '../plot/read'
 import { Reader } from '../plot/reader'
 import { BETWEEN, Rain, STEP } from './rain'
@@ -284,7 +284,7 @@ export function Funnel({
         read={read}
         share={share}
       />
-      <div className="dz-hidden">
+      <PlotData>
         <table>
           <caption>{label}</caption>
           <thead>
@@ -306,7 +306,7 @@ export function Funnel({
             ))}
           </tbody>
         </table>
-      </div>
+      </PlotData>
     </PlotFigure>
   )
 }

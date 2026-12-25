@@ -15,7 +15,7 @@ import type { Tone } from '../engine/wire'
 import { useLocale } from '../look/locale'
 import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
-import { PlotFigure } from '../plot/figure'
+import { PlotData, PlotFigure } from '../plot/figure'
 import { SeriesName, type SignalLabels, wordOf } from '../plot/legend'
 import { lookOf, PlotMark } from '../plot/mark'
 import { writer } from '../plot/read'
@@ -361,7 +361,7 @@ export function Radar({
           </ul>
         </div>
       </div>
-      <div className="dz-hidden">
+      <PlotData>
         <table>
           <caption>{label}</caption>
           <thead>
@@ -388,7 +388,7 @@ export function Radar({
             ))}
           </tbody>
         </table>
-      </div>
+      </PlotData>
     </PlotFigure>
   )
 }

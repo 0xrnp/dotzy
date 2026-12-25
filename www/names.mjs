@@ -90,6 +90,7 @@ export const OTHER_NAMES = {
   tooltip: ['hint', 'title', 'popup'],
   tour: ['product tour', 'onboarding', 'walkthrough', 'spotlight', 'coach marks'],
   tree: ['file tree', 'explorer', 'hierarchy'],
+  treemap: ['tree map', 'disk usage', 'area chart of parts', 'drill down'],
   'virtual-list': ['infinite scroll', 'windowing', 'long list'],
   wire: ['spinner', 'loader', 'line', 'divider'],
   'wire-beam': ['animated beam', 'connector', 'arrow', 'line between elements'],

@@ -1,4 +1,11 @@
-import { type KeyboardEvent, type PointerEvent, type ReactNode, useRef } from 'react'
+import {
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+  type Ref,
+  useImperativeHandle,
+  useRef,
+} from 'react'
 import './plot.css'
 
 export interface ReaderProps {
@@ -17,7 +24,8 @@ export interface ReaderProps {
   onPress?: ((index: number) => void) | undefined
   /** Returns true for a key that it took. */
   onKey?: ((event: KeyboardEvent) => boolean) | undefined
-  describedBy?: string | undefined
+  /** To give it the focus. */
+  ref?: Ref<HTMLInputElement> | undefined
   children?: ReactNode
 }
 
@@ -35,10 +43,15 @@ export function Reader({
   first = 0,
   onPress,
   onKey,
-  describedBy,
+  ref,
   children,
 }: ReaderProps) {
   const input = useRef<HTMLInputElement>(null)
+  useImperativeHandle<HTMLInputElement | null, HTMLInputElement | null>(
+    ref,
+    () => input.current,
+    [],
+  )
   const shown = Math.min(count - 1, Math.max(0, index ?? first))
   const at = (event: { clientX: number; clientY: number; currentTarget: Element }) => {
     const box = event.currentTarget.getBoundingClientRect()
@@ -49,7 +62,6 @@ export function Reader({
     // A label, because a press anywhere in it is a press on the input.
     <label
       className="dz-plot-reader"
-      data-press={onPress ? '' : undefined}
       onPointerMove={point}
       onPointerDown={point}
       onPointerLeave={() => {
@@ -82,7 +94,6 @@ export function Reader({
         step={1}
         value={shown}
         aria-labelledby={labelledBy}
-        aria-describedby={describedBy}
         aria-valuetext={textOf(shown)}
         onChange={(event) => onRead(event.currentTarget.valueAsNumber)}
         onFocus={() => {
