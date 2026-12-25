@@ -7,7 +7,6 @@ import {
   type ComponentProps,
   type CSSProperties,
   type ReactNode,
-  useId,
   useRef,
   useState,
 } from 'react'
@@ -90,7 +89,6 @@ export function Rating({
   const [at, setAt] = useState<number | null>(null)
   const { input, changed } = useTell(String(chosen))
   const row = useRef<HTMLDivElement>(null)
-  const stem = useId()
   const direction = useDirection(row)
   const number = new Intl.NumberFormat(useLocale(), { maximumFractionDigits: 1 })
   const say = (n: number) => names?.[n - 1] ?? valueText(number.format(n), max)
@@ -188,23 +186,23 @@ export function Rating({
               style={{ '--dw-rating-max': max } as CSSProperties}
             >
               {stars.map((star) => (
-                <Radio.Root
-                  key={star}
-                  // Without one, a server gives every star the id of the field.
-                  id={`${stem}${star}`}
-                  value={star}
-                  inputRef={star === 1 ? input : undefined}
-                  aria-label={say(star)}
-                  className="dw-rating-pick"
-                  onPointerEnter={(event) => {
-                    if (event.pointerType === 'mouse' && !disabled) setAt(star)
-                  }}
-                  onClick={() => {
-                    if (clearable && star === chosen) clear()
-                  }}
-                >
-                  <Star lit={litAt(shown, star)} order={star} />
-                </Radio.Root>
+                // Without an item of its own, a server gives every star the id of the field.
+                <Field.Item key={star} className="dw-rating-item">
+                  <Radio.Root
+                    value={star}
+                    inputRef={star === 1 ? input : undefined}
+                    aria-label={say(star)}
+                    className="dw-rating-pick"
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === 'mouse' && !disabled) setAt(star)
+                    }}
+                    onClick={() => {
+                      if (clearable && star === chosen) clear()
+                    }}
+                  >
+                    <Star lit={litAt(shown, star)} order={star} />
+                  </Radio.Root>
+                </Field.Item>
               ))}
               <Wire
                 className="dw-rating-wire"

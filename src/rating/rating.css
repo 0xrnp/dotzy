@@ -31,6 +31,9 @@
     margin-inline-start: -5px;
     padding-block: 4px 14px;
   }
+  .dw-rating-item {
+    display: contents;
+  }
   .dw-rating-pick {
     display: grid;
     place-items: center;
