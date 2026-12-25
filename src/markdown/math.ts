@@ -1,9 +1,9 @@
 import type { gfm } from 'micromark-extension-gfm'
 
-type Syntax = ReturnType<typeof gfm>
-type Construct = Exclude<NonNullable<NonNullable<Syntax['text']>[string]>, unknown[]>
+export type Syntax = ReturnType<typeof gfm>
+export type Construct = Exclude<NonNullable<NonNullable<Syntax['text']>[string]>, unknown[]>
 type Tokenizer = Construct['tokenize']
-type Context = ThisParameterType<Tokenizer>
+export type Context = ThisParameterType<Tokenizer>
 type State = ReturnType<Tokenizer>
 type Code = Parameters<State>[0]
 

@@ -101,6 +101,7 @@ export function CodeBlock({
     highlight ?? (language ? (text) => highlightCode(text, language) : undefined),
   )
   const title = filename ?? language
+  const marks = new Set(highlightLines)
 
   return (
     <div className={className ? `dz-snippet ${className}` : 'dz-snippet'}>
@@ -131,7 +132,7 @@ export function CodeBlock({
           style={{ '--dz-snippet-digits': String(last).length } as CSSProperties}
         >
           {lines.map(({ key, number, change, pieces }, i) => {
-            const marked = number !== undefined && highlightLines.includes(number)
+            const marked = number !== undefined && marks.has(number)
             const Line = change ? ELEMENTS[change] : marked ? 'mark' : 'span'
             return (
               <Fragment key={key}>

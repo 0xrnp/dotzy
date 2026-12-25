@@ -1,3 +1,4 @@
+import { hasTooManySigns } from './limits'
 import { isMath } from './math'
 import type { MarkdownNode } from './parse'
 
@@ -74,6 +75,7 @@ export function held(
   const isOver =
     leaf.type === 'paragraph' ? /\n[ \t>]*\n/.test(own) : /\n/.test(own) || /\|[ \t]*$/.test(own)
   if (isOver || !['paragraph', 'heading', 'tableCell'].includes(leaf.type)) return shown
+  if (hasTooManySigns(own)) return shown
   const from = leaf.type === 'paragraph' ? heldLines(own) : own
   const done = completed(from, options)
   // Space at the end changes nothing, and what is the same does not have to be read again.
@@ -246,9 +248,10 @@ export function completed(text: string, { backslashMath, dropHtml }: PendingOpti
 
   for (const { at, image } of brackets) {
     if (at >= end) continue
+    // Longer than the words of a link or a picture have ever been.
+    if (end - at > (image ? 1000 : 300)) continue
     if (image) end = at
-    // Longer than a link has ever been.
-    else if (end - at < 300) cuts.push([at, at + 1])
+    else cuts.push([at, at + 1])
   }
   // The name of a sign, such as `&nbsp;`.
   if (codeEnd === '') {

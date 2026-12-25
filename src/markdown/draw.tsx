@@ -86,8 +86,8 @@ const isAlert = (name: string): name is keyof typeof ALERTS => Object.hasOwn(ALE
 const h5 = (props: ComponentPropsWithoutRef<'h5'>) => <Heading {...props} level={5} />
 const h6 = (props: ComponentPropsWithoutRef<'h6'>) => <Heading {...props} level={6} />
 const OURS: Partial<Record<Tag, ElementType>> = { ...mdxComponents, h5, h6 }
-const elementOf = (tag: Tag, { components }: Style): ElementType =>
-  components[tag] ?? OURS[tag] ?? tag
+const elementOf = (tag: Tag, { style, block }: Scene): ElementType =>
+  style.components[tag] ?? (block.plain ? undefined : OURS[tag]) ?? tag
 const HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const
 
 /**
@@ -111,7 +111,11 @@ export const isLoose = (list: List) =>
 export function drawList(first: Block, style: Style, items: ReactNode) {
   const { node } = first
   if (node.type !== 'list') return null
-  return createElement(elementOf(node.ordered ? 'ol' : 'ul', style), startOf(node), items)
+  return createElement(
+    elementOf(node.ordered ? 'ol' : 'ul', { block: first, style }),
+    startOf(node),
+    items,
+  )
 }
 
 const startOf = ({ ordered, start }: List) =>
@@ -147,7 +151,7 @@ function draw(node: MarkdownNode, scene: Scene, key: number, depth = 0, inLink =
   if (depth > DEEPEST && 'children' in node)
     return block.source.slice(start, node.position?.end.offset)
   const make = (tag: Tag, props: object, children?: ReactNode) =>
-    createElement(elementOf(tag, style), { ...props, key }, children)
+    createElement(elementOf(tag, scene), { ...props, key }, children)
   const inside = (nodes: readonly MarkdownNode[], isLink = inLink) =>
     drawAll(nodes, scene, depth + 1, isLink)
   /** Of a list, a quote or a heading there may only be the sign yet. */
@@ -205,7 +209,7 @@ function draw(node: MarkdownNode, scene: Scene, key: number, depth = 0, inLink =
           return <Wire key={key} className="dz-markdown-wait" signal="busy" options={WAIT} />
         return drawMath(node.value, true, scene, key, make)
       }
-      return make('pre', {}, drawCode(node.value, node.lang, node.meta, style))
+      return make('pre', {}, drawCode(node.value, node.lang, node.meta, scene))
     }
 
     case 'link':
@@ -217,6 +221,7 @@ function draw(node: MarkdownNode, scene: Scene, key: number, depth = 0, inLink =
     case 'imageReference':
       return drawPicture(targetOf(node.identifier), node.alt)
     case 'footnoteReference':
+      if (block.plain) return `[^${node.label ?? node.identifier}]`
       return block.targets.get(`^${node.identifier}`) === 'waiting' ? (
         <WaitingMark key={key} label={node.identifier} />
       ) : (
@@ -224,7 +229,9 @@ function draw(node: MarkdownNode, scene: Scene, key: number, depth = 0, inLink =
       )
 
     case 'blockquote':
-      return isEmpty ? null : (drawAlert() ?? make('blockquote', {}, inside(node.children)))
+      return isEmpty
+        ? null
+        : ((block.plain ? null : drawAlert()) ?? make('blockquote', {}, inside(node.children)))
     case 'list': {
       const loose = isLoose(node)
       const items = node.children.map((item, i) => drawItem(item, scene, loose, i, depth, inLink))
@@ -235,32 +242,37 @@ function draw(node: MarkdownNode, scene: Scene, key: number, depth = 0, inLink =
       const width = first?.children.length ?? 0
       const row = (cells: readonly MarkdownNode[], tag: 'th' | 'td', i: number) =>
         createElement(
-          elementOf('tr', style),
+          elementOf('tr', scene),
           { key: i },
           // A row may have fewer cells than the first one, or more.
-          Array.from({ length: width }, (_, column) => {
-            const cell = cells[column]
-            const align = node.align?.[column]
-            return createElement(
-              elementOf(tag, style),
-              {
-                key: column,
-                ...(tag === 'th' && { scope: 'col' }),
-                ...(align && { style: { textAlign: align } }),
-              },
-              cell && 'children' in cell ? drawAll(cell.children, scene, depth + 3, inLink) : null,
-            )
-          }),
+          Array.from(
+            { length: block.plain ? Math.min(width, cells.length) : width },
+            (_, column) => {
+              const cell = cells[column]
+              const align = node.align?.[column]
+              return createElement(
+                elementOf(tag, scene),
+                {
+                  key: column,
+                  ...(tag === 'th' && { scope: 'col' }),
+                  ...(align && { style: { textAlign: align } }),
+                },
+                cell && 'children' in cell
+                  ? drawAll(cell.children, scene, depth + 3, inLink)
+                  : null,
+              )
+            },
+          ),
         )
       return make('table', {}, [
         createElement(
-          elementOf('thead', style),
+          elementOf('thead', scene),
           { key: 'head' },
           row(first?.children ?? [], 'th', 0),
         ),
         rows.length > 0 &&
           createElement(
-            elementOf('tbody', style),
+            elementOf('tbody', scene),
             { key: 'body' },
             rows.map(({ children }, i) => row(children, 'td', i)),
           ),
@@ -272,6 +284,7 @@ function draw(node: MarkdownNode, scene: Scene, key: number, depth = 0, inLink =
   }
 
   function targetOf(label: string): Definition | undefined {
+    if (block.plain) return undefined
     const target = block.targets.get(label)
     return typeof target === 'object' ? target : undefined
   }
@@ -344,7 +357,6 @@ function drawItem(
   depth: number,
   inLink: boolean,
 ) {
-  const { style } = scene
   const isTask = typeof item.checked === 'boolean'
   const content: ReactNode[] = item.children.map((child, n) =>
     loose || child.type !== 'paragraph'
@@ -357,14 +369,15 @@ function drawItem(
         ),
   )
   return createElement(
-    elementOf('li', style),
-    isTask ? { key, className: 'dz-markdown-task' } : { key },
-    isTask ? drawTask(item.checked === true, style) : null,
-    isTask ? <div className="dz-markdown-task-text">{content}</div> : content,
+    elementOf('li', scene),
+    isTask && !scene.block.plain ? { key, className: 'dz-markdown-task' } : { key },
+    isTask ? drawTask(item.checked === true, scene) : null,
+    isTask && !scene.block.plain ? <div className="dz-markdown-task-text">{content}</div> : content,
   )
 }
 
-function drawTask(done: boolean, { components, words }: Style) {
+function drawTask(done: boolean, { block, style: { components, words } }: Scene) {
+  if (block.plain) return done ? '[x] ' : '[ ] '
   const own: ElementType | undefined = components.input
   if (own)
     return createElement(own, { type: 'checkbox', checked: done, disabled: true, readOnly: true })
@@ -390,15 +403,16 @@ const isBlockHtml = (node: MarkdownNode, block: Block) =>
 
 type Make = (tag: Tag, props: object, children?: ReactNode) => ReactNode
 
-function drawMath(tex: string, display: boolean, { style }: Scene, key: number, make: Make) {
+function drawMath(tex: string, display: boolean, scene: Scene, key: number, make: Make) {
+  const { block, style } = scene
   let drawn: ReactNode
   try {
-    drawn = style.renderMath?.(tex.trim(), display)
+    drawn = block.plain ? undefined : style.renderMath?.(tex.trim(), display)
   } catch {
     // A formula with a mistake in it. What was written says more than nothing.
   }
   if (drawn === undefined || drawn === null || drawn === false)
-    return display ? make('pre', {}, drawCode(tex, 'tex', undefined, style)) : make('code', {}, tex)
+    return display ? make('pre', {}, drawCode(tex, 'tex', undefined, scene)) : make('code', {}, tex)
   if (display)
     return (
       <Equation key={key} text={tex.trim()} dir="ltr">
@@ -417,12 +431,12 @@ function drawCode(
   code: string,
   language: string | null | undefined,
   meta: string | null | undefined,
-  style: Style,
+  scene: Scene,
 ) {
   const [, , title] = /(?:^|\s)(?:title|filename)=(["'])(.*?)\1/.exec(meta ?? '') ?? []
   const [, lines] = /\{([\d,\s-]+)\}/.exec(meta ?? '') ?? []
   return createElement(
-    elementOf('code', style),
+    elementOf('code', scene),
     {
       ...(language && { className: `language-${language}` }),
       ...(title && { 'data-title': title }),

@@ -2,6 +2,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown'
 import { gfmFromMarkdown } from 'mdast-util-gfm'
 import { gfm } from 'micromark-extension-gfm'
 import { slugOf } from '../heading/text'
+import { fewerSigns, roomFor, weightOf } from './limits'
 import { isMath, math } from './math'
 import { held, isClosed, lastLeaf } from './pending'
 
@@ -42,6 +43,10 @@ export interface Block {
   open: boolean
   /** A list whose next items are the next block, so that one more item is all there is to read. */
   goesOn: boolean
+  /** About how much HTML it becomes, beyond its words. */
+  weight: number
+  /** The text has become too much before it, so it is drawn without anything around its words. */
+  plain: boolean
   /** Ids of its headings, for those that do not find one themselves. */
   ids?: ReadonlyMap<MarkdownNode, string> | undefined
 }
@@ -68,11 +73,13 @@ export interface ParseOptions {
 }
 
 /** The parser is slower than linear in long texts, so it gets them in pieces. */
-const PIECE = 16_000
-/** These would be something else without their first line. A longer paragraph goes on as another. */
+const PIECE = 4000
+/** A paragraph that is longer than this goes on as another one. */
+const LONGEST_PARAGRAPH = 16_000
+/** These would be something else without their first line. */
 const INDIVISIBLE: readonly string[] = ['code', 'html', 'table']
-/** A hundred lists in each other on one line. The parser takes a second for a few thousand. */
-const TOO_DEEP = /^(?:[ \t]*(?:[-+*]|\d{1,9}[.)])(?=[ \t])){100}/m
+/** A hundred lists and quotes in each other. The parser takes a second for a few thousand. */
+const TOO_DEEP = /^(?:[ \t]*(?:>|(?:[-+*]|\d{1,9}[.)])(?=[ \t]))){100}/m
 /** Where a line is too long to wait for its end. */
 const LONGEST_LINE = 64_000
 
@@ -100,6 +107,19 @@ function labelsIn(text: string): Labels {
     if (label) labels.set(label, points || (labels.get(label) ?? false))
   }
   return labels
+}
+
+/** What looks like an address or a note of its own, though it may stand in code. */
+function hopedIn(text: string): Targets {
+  const starts = text.matchAll(
+    /^(?:[ \t>]|(?:[-+*]|\d{1,9}[.)])[ \t]){0,20}\[((?:[^[\]\\]|\\[\s\S]){1,999})\]:/gm,
+  )
+  return new Map(
+    [...starts].map(([, written = '']) => {
+      const label = labelOf(written)
+      return [label, label.startsWith('^') ? 'note' : 'waiting'] as const
+    }),
+  )
 }
 
 /** Stands before a text and tells the parser which labels lead somewhere. */
@@ -140,6 +160,7 @@ function blockOf(nodes: MarkdownNode[], source: string, place: Place, targets: T
   const all = [...within(nodes)]
   const node = nodes.at(-1)
   if (!node) return []
+  const notes = all.filter((each) => each.type === 'footnoteDefinition')
   const block: Block = {
     ...place,
     node,
@@ -147,9 +168,11 @@ function blockOf(nodes: MarkdownNode[], source: string, place: Place, targets: T
     labels,
     open: false,
     goesOn: false,
+    plain: false,
+    weight: weightIn(all, notes, targets),
     targets: new Map([...targets].filter(([label]) => labels.has(label))),
     definitions: all.filter((each) => each.type === 'definition'),
-    notes: all.filter((each) => each.type === 'footnoteDefinition'),
+    notes,
     marks: all.flatMap((each) => (each.type === 'footnoteReference' ? each.identifier : [])),
     headings: new Map(
       all.flatMap((each) =>
@@ -160,12 +183,21 @@ function blockOf(nodes: MarkdownNode[], source: string, place: Place, targets: T
   return [block]
 }
 
+const weightIn = (all: readonly MarkdownNode[], notes: readonly Note[], targets: Targets) =>
+  weightOf([...all, ...within(notes.flatMap((note) => note.children))], (label) => {
+    const target = targets.get(label)
+    return typeof target === 'object' ? target.url.length + (target.title?.length ?? 0) : 0
+  })
+
 const sameTarget = (a: Target | undefined, b: Target | undefined) =>
   a === b ||
   (typeof a === 'object' && typeof b === 'object' && a.url === b.url && a.title === b.title)
 
 const sameTargets = (a: Targets, b: Targets) =>
   a.size === b.size && [...a].every(([label, target]) => sameTarget(target, b.get(label)))
+
+const sameLabels = (a: Targets, b: Targets) =>
+  a.size === b.size && [...a.keys()].every((label) => b.has(label))
 
 /** How many characters two texts have in common at their start. */
 function common(a: string, b: string) {
@@ -258,10 +290,13 @@ export class Reader {
         for (const note of notes) seen.set(`^${note.identifier}`, 'note')
       }
     }
-    const targetsOf = (labels: Labels) =>
+    const targetsOf = (labels: Labels, hoped?: Targets) =>
       new Map(
         [...labels].flatMap(([label, points]) => {
-          const target = seen.get(label) ?? (options.streaming && points ? 'waiting' : undefined)
+          const target =
+            seen.get(label) ??
+            hoped?.get(label) ??
+            (options.streaming && points ? 'waiting' : undefined)
           return target ? [[label, target] as const] : []
         }),
       )
@@ -272,10 +307,12 @@ export class Reader {
     let tail: readonly Block[] = []
     let at = finished.at(-1)?.end ?? 0
     let size = PIECE
+    // A piece is read once when what comes after it is known, and twice when it is not.
+    const hoped = hopedIn(text.slice(at))
     while (at < text.length) {
       const piece = text.slice(at, cutNear(text, at, at + size))
       const isLast = at + piece.length === text.length
-      const read = this.#blocks(piece, at, targetsOf(labelsIn(piece)), isLast)
+      const read = this.#blocks(piece, at, targetsOf(labelsIn(piece), hoped), isLast)
       const blocks = withoutOver(read.blocks, read.head, at)
       const over = blocks.findIndex((_, i) => !isOver(blocks, i))
       let whole = read.failed || over < 0 ? blocks : blocks.slice(0, over)
@@ -290,7 +327,8 @@ export class Reader {
         break
       }
       const kind = blocks[0]?.node.type ?? ''
-      if (whole.length === 0 && !INDIVISIBLE.includes(kind)) whole = blocks
+      const isLong = piece.length >= LONGEST_PARAGRAPH && !INDIVISIBLE.includes(kind)
+      if (whole.length === 0 && isLong) whole = blocks
       const end = whole.at(-1)?.end ?? (blocks.length === 0 ? at + piece.length : at)
       size = end === at ? size * 4 : PIECE
       finished.push(...whole)
@@ -302,6 +340,11 @@ export class Reader {
     const settled = (block: Block): Block => {
       const targets = targetsOf(block.labels)
       if (sameTargets(targets, block.targets)) return block
+      // The parser only asks whether a label leads somewhere, not where.
+      if (sameLabels(targets, block.targets)) {
+        const weight = weightIn([...within([block.node])], block.notes, targets)
+        return { ...block, targets, weight }
+      }
       const { blocks } = this.#blocks(block.own, block.at, targets, true)
       const [again] = blocks
       if (!again || blocks.length > 1) return block
@@ -325,7 +368,8 @@ export class Reader {
             sameTargets(other.targets, block.targets),
         ) ?? block,
     )
-    const blocks = withIds([...settle(finished, news), ...kept], options.idPrefix)
+    const all = withinRoom([...settle(finished, news), ...kept], roomFor(text))
+    const blocks = withIds(all, options.idPrefix)
     this.#known = seen
     this.#finished = blocks.slice(0, finished.length)
     this.#result = { blocks, notes: notesOf(blocks) }
@@ -338,7 +382,8 @@ export class Reader {
     const source = head + text
     const syntax = math(options?.backslashMath ?? false, blockMath)
     const { children } = fromMarkdown(source, {
-      extensions: [plainGfm, syntax],
+      // The last one is asked first.
+      extensions: [plainGfm, syntax, fewerSigns()],
       mdastExtensions: tree,
     })
     return {
@@ -433,6 +478,16 @@ function withoutLastAddress(node: MarkdownNode) {
   leaf.children = [...leaf.children.slice(0, -1), words]
 }
 
+/** Marks what comes after the text has become too much. */
+function withinRoom(blocks: readonly Block[], room: number): readonly Block[] {
+  let left = room
+  return blocks.map((block) => {
+    left -= block.weight
+    const plain = left < 0 && block.weight > 0
+    return plain === block.plain ? block : { ...block, plain }
+  })
+}
+
 /** `Heading` looks through the page for each id that is taken, so it does not get a hundred of one. */
 const SAME_WORDS = 20
 
@@ -467,8 +522,9 @@ function notesOf(blocks: readonly Block[]): NoteEntry[] {
     if (!entries.has(label))
       entries.set(label, written.get(label) ?? { label, note: undefined, block: undefined })
   }
-  for (const block of blocks) block.marks.forEach(point)
+  for (const block of blocks) if (!block.plain) block.marks.forEach(point)
   // A note may point at another one. The map grows while this goes through it.
-  for (const { note } of entries.values()) if (note) marksIn(note.children).forEach(point)
+  for (const { note, block } of entries.values())
+    if (note && !block?.plain) marksIn(note.children).forEach(point)
   return [...entries.values()]
 }

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import type { ComponentType, JSX } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { mdxComponents as md } from '.'
 import { readLines } from './mdx'
 
@@ -35,6 +35,12 @@ describe('mdxComponents', () => {
     expect(readLines('2,4-6')).toEqual([2, 4, 5, 6])
     expect(readLines('')).toEqual([])
     expect(readLines('x, 9-3, 0, 1-99999999, 7')).toEqual([7])
+    expect(readLines('1-3,2-4,2')).toEqual([1, 2, 3, 4])
+    expect(readLines('1-999,'.repeat(5000))).toHaveLength(999)
+    const steps = vi.spyOn(Set.prototype, 'add')
+    readLines('1-999,'.repeat(5000))
+    expect(steps.mock.calls.length).toBeLessThan(20_000)
+    steps.mockRestore()
   })
 
   it('makes a figure of a picture with a title, and takes it out of its paragraph', () => {

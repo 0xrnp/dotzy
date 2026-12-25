@@ -26,15 +26,24 @@ const h2 = ({ node: _, ...rest }: Md<'h2'>) => <Heading {...rest} level={2} />
 const h3 = ({ node: _, ...rest }: Md<'h3'>) => <Heading {...rest} level={3} />
 const h4 = ({ node: _, ...rest }: Md<'h4'>) => <Heading {...rest} level={4} />
 
+/** Without a limit a slip of the finger, such as 1-99999999, would stop the page. */
+const MOST_IN_RANGE = 1000
+const MOST_LINES = 10_000
+
 /** `2,4-6` is the lines 2, 4, 5 and 6. */
 export function readLines(text: string): number[] {
-  return text.split(',').flatMap((part) => {
+  const lines = new Set<number>()
+  let left = MOST_LINES
+  for (const part of text.split(',')) {
     const [from = Number.NaN, to = from] = part.split('-').map((n) => Number.parseInt(n, 10))
-    // Without a limit a slip of the finger, such as 1-99999999, would stop the page.
-    return from > 0 && to >= from && to - from < 1000
-      ? Array.from({ length: to - from + 1 }, (_, i) => from + i)
-      : []
-  })
+    if (!(from > 0 && to >= from && to - from < MOST_IN_RANGE)) continue
+    for (let line = from; line <= to; line++) {
+      if (left === 0) return [...lines]
+      left -= 1
+      lines.add(line)
+    }
+  }
+  return [...lines]
 }
 
 interface CodeProps {
