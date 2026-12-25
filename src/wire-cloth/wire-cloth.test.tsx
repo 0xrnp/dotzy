@@ -55,6 +55,50 @@ describe('the cloth', () => {
   })
 })
 
+describe('the wind', () => {
+  const made = (hang: 'top' | 'side') => {
+    const net = new Net()
+    net.show({ hang, wind: 2, color: 'accent', flat: false })
+    net.fit(360, 270, true)
+    const dots = () => {
+      const found: [number, number][] = []
+      net.draw({ dot: (x, y) => found.push([x, y]) })
+      return found
+    }
+    return { net, dots }
+  }
+
+  it.each(['top', 'side'] as const)('keeps a %s cloth in its box in a storm', (hang) => {
+    const { net, dots } = made(hang)
+    let [left, right, top, foot] = [360, 0, 270, 0]
+    for (let i = 0; i < 150; i++) {
+      net.step(1 / 30, 'lively')
+      if (i % 10) continue
+      for (const [x, y] of dots()) {
+        ;[left, right] = [Math.min(left, x), Math.max(right, x)]
+        ;[top, foot] = [Math.min(top, y), Math.max(foot, y)]
+      }
+    }
+    expect(Math.min(left, top)).toBeGreaterThan(-4)
+    expect(right).toBeLessThan(364)
+    expect(foot).toBeLessThan(274)
+  })
+
+  it('leaves it as it is when it is paused, and a flag out after a stroke', () => {
+    const { net, dots } = made('side')
+    net.step(0.5, 'lively')
+    const before = dots()
+    expect(net.step(1 / 60, 'calm')).toBe(false)
+    expect(dots()).toEqual(before)
+    net.stroke({ x: 180, y: 90 }, 40, 20)
+    let frames = 0
+    while (net.step(1 / 60, 'calm') && frames < 60 * 40) frames++
+    expect(frames).toBeLessThan(60 * 40)
+    const right = Math.max(...dots().map(([x]) => x))
+    expect(right).toBeGreaterThan(Math.max(...before.map(([x]) => x)) * 0.8)
+  })
+})
+
 describe('WireCloth', () => {
   const page = (motion: Motion) => (
     <Dotzy motion={motion}>

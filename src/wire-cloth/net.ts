@@ -51,6 +51,7 @@ export class Net implements Scene {
   #onDark = true
   #time = 6
   #moves = false
+  #blew = false
   #rings: (Spot & { age: number })[] = []
   /** Where each knot is seen, how near it is, and how much light it has. */
   #x = new Float32Array(0)
@@ -79,13 +80,14 @@ export class Net implements Scene {
     if (width === 0) return
     const { hang, wind, flat } = this.#look
     const side = hang === 'side'
-    const wide = side ? Math.min(width * 0.84, height * 1.36) : width * 0.9
+    // Room beside and under it for what the wind makes of it.
+    const wide = side ? Math.min(width * 0.84, height * 1.3) : width * (hang === 'top' ? 0.78 : 0.9)
     const tall = side
-      ? Math.min(height * 0.58, wide * 0.6)
-      : height * (hang === 'top' ? 0.74 : 0.52)
+      ? Math.min(height * 0.5, wide * 0.58)
+      : height * (hang === 'top' ? 0.74 : 0.49)
     this.#size = {
       left: side ? width * 0.06 : (width - wide) / 2,
-      top: side ? height * 0.13 : height * 0.07,
+      top: side ? height * 0.15 : height * 0.07,
       width: wide,
       height: tall,
     }
@@ -176,13 +178,18 @@ export class Net implements Scene {
     }
     const { hang, flat, wind: own } = this.#look
     const wind = motion === 'lively' ? own * (flat && hang !== 'side' ? CALMER : 1) : 0
-    this.#time += dt
+    const blows = wind > 0
+    // A wind that stops leaves it as it is, and does not let it fall into other folds.
+    if (this.#blew && !blows && cloth.held === null) this.#moves = false
+    this.#blew = blows
+    if (blows) this.#time += dt
     for (const ring of this.#rings) ring.age += dt
     this.#rings = this.#rings.filter(({ age }) => age < 1.5)
-    const blows = wind > 0
     if (!blows && !this.#moves && this.#rings.length === 0) return false
-    // Without a wind it hangs as it was left, until somebody touches it.
-    if (blows || this.#moves) this.#moves = cloth.step(dt, this.#time, wind) || cloth.held !== null
+    // Without a wind it hangs as it was left, until somebody touches it. A flag is then held out
+    // by a wind that does not change, or it would fold into its pole.
+    const holds = motion !== 'lively' && hang === 'side' ? 1 : wind
+    if (blows || this.#moves) this.#moves = cloth.step(dt, this.#time, holds) || cloth.held !== null
     return true
   }
 

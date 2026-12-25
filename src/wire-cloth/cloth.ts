@@ -140,17 +140,19 @@ export class Cloth {
       let windY = 0
       let windZ = 0
       if (wind > 0) {
+        // A stronger wind folds it more, and carries it no further, or it would leave its box.
+        const carries = Math.min(wind, 1)
         // Gusts go over it from one side to the other.
         const gust =
           Math.sin(time * 1.15 - x * 0.0065) + 0.55 * Math.sin(time * 2.3 - x * 0.011 + 2)
         const small = Math.sin(time * 3.7 - x * 0.021 + y * 0.013)
         if (flag) {
           windX = wind * (980 + 190 * gust)
-          windY = -wind * (110 + 70 * gust)
+          windY = -carries * (102 + 50 * gust)
           windZ = wind * (690 * Math.sin(time * 4.4 - x * 0.024 + y * 0.007) + 160 * small)
         } else {
-          windX = wind * (62 + 74 * gust)
-          windZ = wind * (150 * gust + 70 * small - 30)
+          windX = carries * (4 + 34 * gust)
+          windZ = Math.min(wind, 1.4) * (150 * gust + 70 * small - 30)
         }
       }
       at[i] = x + vx + windX * STEP * STEP
