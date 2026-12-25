@@ -136,11 +136,12 @@ function subject(selector) {
 /** `padding` also sets `padding-left`. */
 const overlap = (a, b) => a === b || a.startsWith(`${b}-`) || b.startsWith(`${a}-`)
 
+const order = sheetsOf('index.ts')
+const files = readdirSync(src)
+  .filter((name) => existsSync(join(src, name, 'index.ts')))
+  .map((name) => sheetsOf(`${name}/index.ts`))
+
 test('a rule that wins in styles.css wins in every order of the files of components', () => {
-  const order = sheetsOf('index.ts')
-  const files = readdirSync(src)
-    .filter((name) => existsSync(join(src, name, 'index.ts')))
-    .map((name) => sheetsOf(`${name}/index.ts`))
   const ranks = ranksOf(order, files)
   const rulesBySheet = new Map(
     order.map((sheet) => {

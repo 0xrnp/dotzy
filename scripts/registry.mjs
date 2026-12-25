@@ -71,8 +71,10 @@ function fileOf(from, spec) {
   return relative(src, found)
 }
 
+let known
 /** Every file that a page can reach: no tests, no demos, nothing that only they use. */
 function sources() {
+  if (known) return known
   const found = new Map()
   const visit = (file) => {
     if (found.has(file)) return
@@ -87,6 +89,7 @@ function sources() {
   for (const name of readdirSync(src))
     if (existsSync(join(src, name, 'index.ts'))) visit(`${name}/index.ts`)
   found.delete('index.ts')
+  known = found
   return found
 }
 
