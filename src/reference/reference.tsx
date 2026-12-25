@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { HoverCard } from '../hover-card'
 import { NumberedList, numberedContext, useMarkOf, useNumbered } from '../side-note/numbered'
 import '../side-note/numbered.css'
@@ -30,7 +30,7 @@ function Entry({ source }: { source: Source }) {
   )
 }
 
-export interface ReferencesProps {
+export interface ReferencesProps extends ComponentPropsWithoutRef<'section'> {
   /** Numbered in this order. */
   sources: readonly Source[]
   /** The text that holds the `Cite` marks. The list follows it. */
@@ -38,7 +38,6 @@ export interface ReferencesProps {
   label?: string | undefined
   headingLevel?: 2 | 3 | 4 | undefined
   backLabel?: ((number: number, place: number) => string) | undefined
-  className?: string | undefined
 }
 
 export function References({
@@ -48,12 +47,14 @@ export function References({
   headingLevel = 2,
   backLabel = (number, place) => `Back to the text, reference ${number}, place ${place}`,
   className,
+  ...rest
 }: ReferencesProps) {
   const list = useNumbered(sources)
   return (
     <Context value={list}>
       {children}
       <NumberedList
+        {...rest}
         list={list}
         className={
           className ? `dz-notes-list dz-source-list ${className}` : 'dz-notes-list dz-source-list'
@@ -67,7 +68,7 @@ export function References({
   )
 }
 
-export interface CiteProps {
+export interface CiteProps extends Omit<ComponentPropsWithoutRef<'span'>, 'children' | 'id'> {
   /** The id of a source in the `References` around it. */
   id: string
   label?: ((number: number, title: string) => string) | undefined
@@ -78,17 +79,22 @@ export function Cite({
   id,
   label = (number, title) => `Reference ${number}: ${title}`,
   missingLabel = 'missing reference',
+  className,
+  ...rest
 }: CiteProps) {
   const mark = useMarkOf(Context, id)
   if (!mark)
     return (
-      <span className="dz-mark dz-mark-missing">
+      <span
+        {...rest}
+        className={className ? `dz-mark dz-mark-missing ${className}` : 'dz-mark dz-mark-missing'}
+      >
         [{missingLabel}: {id}]
       </span>
     )
   const { item, number, anchor, target } = mark
   return (
-    <span className="dz-mark">
+    <span {...rest} className={className ? `dz-mark ${className}` : 'dz-mark'}>
       <HoverCard
         trigger={
           <a id={anchor} href={`#${target}`} aria-label={label(number, item.title)}>

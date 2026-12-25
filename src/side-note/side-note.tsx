@@ -1,15 +1,14 @@
-import { type ReactNode, useId, useState } from 'react'
+import { type ComponentPropsWithoutRef, type ReactNode, useId, useState } from 'react'
 import { useLive } from '../look/use-live'
 import './side-note.css'
 
-export interface SideNoteProps {
+export interface SideNoteProps extends ComponentPropsWithoutRef<'span'> {
   /** Keep it to text, links and code. It sits inside a paragraph. */
   children: ReactNode
   label?: string | undefined
   open?: boolean | undefined
   defaultOpen?: boolean | undefined
   onOpenChange?: ((open: boolean) => void) | undefined
-  className?: string | undefined
 }
 
 /**
@@ -23,6 +22,7 @@ export function SideNote({
   defaultOpen = false,
   onOpenChange,
   className,
+  ...rest
 }: SideNoteProps) {
   const live = useLive()
   const [own, setOwn] = useState(defaultOpen)
@@ -30,6 +30,7 @@ export function SideNote({
   const id = useId()
   return (
     <span
+      {...rest}
       className={className ? `dz-aside ${className}` : 'dz-aside'}
       data-live={live || undefined}
       data-open={open || undefined}

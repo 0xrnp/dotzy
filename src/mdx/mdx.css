@@ -17,6 +17,10 @@
     border-collapse: collapse;
     font-variant-numeric: tabular-nums;
   }
+  /* A word stays whole, and the table scrolls instead. */
+  .dz-mdx-table :is(th, td, code) {
+    overflow-wrap: break-word;
+  }
   /* Narrower than this it scrolls, instead of setting one word on a line. */
   .dz-mdx-table :is(th, td) {
     min-width: 7.5rem;

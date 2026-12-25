@@ -205,13 +205,13 @@ export function Sources({
   )
 }
 
-export interface SourceMarkProps {
+export interface SourceMarkProps extends Omit<ComponentPropsWithoutRef<'span'>, 'children' | 'id'> {
   /** The id of a source in the `Sources` around it. */
   id: string
 }
 
 /** A number in the text. It shows its source to who points at it or comes with the keyboard. */
-export function SourceMark({ id }: SourceMarkProps) {
+export function SourceMark({ id, className, ...rest }: SourceMarkProps) {
   const shared = use(Context)
   const key = useId()
   const register = shared?.list.register
@@ -223,7 +223,13 @@ export function SourceMark({ id }: SourceMarkProps) {
   if (!shared || !source || number === undefined) {
     const word = shared?.streaming ? words.waiting : words.missing
     return (
-      <span className="dz-mark dz-sources-unknown" title={word}>
+      <span
+        title={word}
+        {...rest}
+        className={
+          className ? `dz-mark dz-sources-unknown ${className}` : 'dz-mark dz-sources-unknown'
+        }
+      >
         <span aria-hidden="true">[?]</span>
         <span className="dz-hidden">({word})</span>
       </span>
@@ -239,7 +245,7 @@ export function SourceMark({ id }: SourceMarkProps) {
     if (!event.metaKey && !event.ctrlKey && !event.shiftKey) reveal(number)
   }
   return (
-    <span className="dz-mark">
+    <span {...rest} className={className ? `dz-mark ${className}` : 'dz-mark'}>
       <HoverCard
         delay={250}
         trigger={

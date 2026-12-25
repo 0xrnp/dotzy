@@ -1,4 +1,5 @@
 import {
+  type ComponentPropsWithoutRef,
   createContext,
   type ReactNode,
   use,
@@ -58,9 +59,9 @@ export function useMarkOf<Item extends { id: string }>(
   }
 }
 
-export interface NumberedListProps<Item extends { id: string }> {
+export interface NumberedListProps<Item extends { id: string }>
+  extends Omit<ComponentPropsWithoutRef<'section'>, 'children'> {
   list: Numbered<Item>
-  className: string
   heading: ReactNode
   headingLevel: 2 | 3 | 4
   backLabel: (number: number, place: number) => string
@@ -70,17 +71,17 @@ export interface NumberedListProps<Item extends { id: string }> {
 /** The list at the end, with a way back to each place that pointed here. */
 export function NumberedList<Item extends { id: string }>({
   list,
-  className,
   heading,
   headingLevel,
   backLabel,
   render,
+  ...rest
 }: NumberedListProps<Item>) {
   const live = useLive()
   const Heading = `h${headingLevel}` as const
   if (list.items.length === 0) return null
   return (
-    <section className={className}>
+    <section {...rest}>
       <Heading>{heading}</Heading>
       <ol>
         {list.items.map((item, i) => {

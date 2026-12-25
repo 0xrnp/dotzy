@@ -1,6 +1,6 @@
 import { Combobox as Base } from '@base-ui/react/combobox'
 import { Field } from '@base-ui/react/field'
-import { type ReactNode, useRef, useState } from 'react'
+import { type ComponentPropsWithoutRef, type ReactNode, useRef, useState } from 'react'
 import { Head, Messages, useHeld } from '../field/parts'
 import { Icon } from '../look/icon'
 import { useDotzy } from '../look/provider'
@@ -13,7 +13,11 @@ export interface ComboboxOption {
   disabled?: boolean | undefined
 }
 
-interface CommonProps {
+interface CommonProps
+  extends Omit<
+    ComponentPropsWithoutRef<'input'>,
+    'value' | 'defaultValue' | 'onChange' | 'multiple' | 'type' | 'children' | 'list' | 'style'
+  > {
   className?: string | undefined
   label: ReactNode
   options: readonly ComboboxOption[]
@@ -90,6 +94,14 @@ export function Combobox(props: ComboboxProps) {
     required = false,
     requiredLabel,
     multiple = false,
+    value: _value,
+    defaultValue: _defaultValue,
+    onValueChange: _onValueChange,
+    form,
+    readOnly = false,
+    onFocus,
+    onBlur,
+    ...rest
   } = props
   const { portal } = useDotzy()
   const [picked, setPicked, ref] = useHeld<Picked>(
@@ -134,10 +146,17 @@ export function Combobox(props: ComboboxProps) {
 
   const input = (
     <Base.Input
+      {...rest}
       className="dz-combobox-input"
       placeholder={chosen.length > 0 && multiple ? '' : placeholder}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
+      onFocus={(event) => {
+        setFocused(true)
+        onFocus?.(event)
+      }}
+      onBlur={(event) => {
+        setFocused(false)
+        onBlur?.(event)
+      }}
     />
   )
 
@@ -174,6 +193,8 @@ export function Combobox(props: ComboboxProps) {
         itemToStringLabel={labelOf}
         autoHighlight
         required={required}
+        readOnly={readOnly}
+        {...(form ? { form } : {})}
       >
         <Head required={required} requiredLabel={requiredLabel}>
           <Field.Label className="dz-field-label">{label}</Field.Label>
