@@ -37,7 +37,8 @@ control after one complaint about a dropdown, and had to be taken back.
    recall the API. Write your own behaviour only where Base UI has none.
 2. Say state with a `Signal` and draw it with `<Wire>`, or with `Diagram` from
    `src/picture/` for wires between nodes. Pictures made only of dots use
-   `DotBoard` from `src/dot-board/`. Never draw on a canvas in a component in any other
+   `DotBoard` from `src/dot-board/`, and dots that leave the grid and fly use `Sheet`
+   from `src/dot-morph/sheet.ts`. Never draw on a canvas in a component in any other
    way, and never check which theme is active. `lit` is for chosen or focused, `done`
    for work that is finished: a page can give the two different colours.
 3. Wires are hidden from assistive technology. The same state must be in text or
