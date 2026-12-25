@@ -130,9 +130,8 @@
     background: var(--dz-ground);
   }
   [data-side="crowded"] > .dz-dot-globe-name:not(:hover, :focus-visible) {
-    color: transparent;
-    background: none;
-    text-decoration: none;
+    /* As behind the world, or it would flash on its way there. */
+    opacity: 0;
     /* At once, because something else is there now. */
     transition: none;
   }

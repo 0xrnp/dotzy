@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderToString } from 'react-dom/server'
@@ -288,6 +289,19 @@ describe('DotGlobe', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     render(<DotGlobe label="Offices" places={places} routes={[{ from: 'osa', to: 'x' }]} />)
     expect(warn.mock.calls.map(([text]) => text)).toEqual([expect.stringContaining('places`: x')])
+  })
+
+  it('hides a name in one way, so that it does not flash from one to the other', () => {
+    const css = readFileSync('src/dot-globe/dot-globe.css', 'utf8')
+    const hidden = [
+      ...css.matchAll(
+        /\[data-side="(?:behind|crowded)"\][^{}]*name[^{}:]*(?::not[^{]*)?\{([^}]*)\}/g,
+      ),
+    ]
+      .map(([, rules = '']) => rules)
+      .filter((rules) => !rules.includes('background'))
+    expect(hidden).toHaveLength(2)
+    for (const rules of hidden) expect(rules).toContain('opacity: 0')
   })
 
   it('keeps its place and lists its places without scripts', () => {
