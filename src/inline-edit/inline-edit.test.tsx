@@ -269,4 +269,22 @@ describe('InlineEdit', () => {
     await press('elsewhere')
     expect(Object.values(on).map(({ mock }) => mock.calls.length)).toEqual([1, 1, 1])
   })
+
+  it('holds a form back while it saves', async () => {
+    const answer = deferred<undefined>()
+    const send = vi.fn((_: FormData) => undefined)
+    render(
+      <Form onSubmit={send}>
+        <View name="title" onSave={() => answer.promise} />
+      </Form>,
+    )
+    await change('Oat')
+    await press('Send')
+    expect(send).not.toHaveBeenCalled()
+    screen.getByRole('link', { name: 'Title: This is still being saved.' })
+    await act(async () => answer.resolve(undefined))
+    screen.getByRole('region', { name: 'All of it changed. Send it again.' })
+    await userEvent.click(screen.getByRole('button', { name: /^Not sent/ }))
+    expect(send.mock.lastCall?.[0].get('title')).toBe('Oat')
+  })
 })

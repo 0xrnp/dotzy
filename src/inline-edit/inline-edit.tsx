@@ -72,6 +72,8 @@ export interface InlineEditProps
   keysText?: string | undefined
   saveLabel?: string | undefined
   cancelLabel?: string | undefined
+  /** Said by a form that is sent while the text is being saved. */
+  busyText?: string | undefined
   /** Read out when it is saved. */
   savedText?: string | undefined
   /** Said when `onSave` rejects. */
@@ -101,6 +103,7 @@ export function InlineEdit({
   keysText = 'Enter saves, Escape goes back',
   saveLabel = 'Save',
   cancelLabel = 'Go back',
+  busyText = 'This is still being saved.',
   savedText = 'Saved',
   failedMessage = () => 'It could not be saved. Your text is still here.',
   placeholder = 'Nothing yet',
@@ -141,6 +144,8 @@ export function InlineEdit({
   })
   // A text that is not saved is not sent, so no form is sent as if it were.
   useEffect(() => areaIn(row.current)?.setCustomValidity(refusal ?? ''), [refusal])
+  // A field that is read-only is not checked, so this is up to the input that holds the old text.
+  useEffect(() => input.current?.setCustomValidity(busy ? busyText : ''), [busy, busyText, input])
   useEffect(
     () => () => {
       work.current?.abort()
