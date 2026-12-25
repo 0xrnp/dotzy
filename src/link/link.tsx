@@ -9,4 +9,5 @@ export type LinkProps = ComponentPropsWithRef<'a'> & { href: string }
  */
 export type RenderLink = (props: LinkProps) => ReactElement
 
+/** An ordinary link. What is used without `renderLink`, and a start for one of your own. */
 export const plainLink: RenderLink = (props) => <a {...props} />

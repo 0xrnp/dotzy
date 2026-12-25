@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import type { Demo } from '../../site/demo'
-import type { RenderLink } from '../link'
-import { plainLink } from '../link/link'
+import { plainLink, type RenderLink } from '../link'
 import { NavigationMenu, type NavigationMenuEntry } from '.'
 
 const items: NavigationMenuEntry[] = [

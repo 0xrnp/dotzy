@@ -1,6 +1,5 @@
 import type { Demo } from '../../site/demo'
-import type { RenderLink } from '../link'
-import { plainLink } from '../link/link'
+import { plainLink, type RenderLink } from '../link'
 import { Breadcrumb } from '.'
 
 // The demo stays on this page. An app passes its router's link, or nothing.

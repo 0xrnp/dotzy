@@ -1,6 +1,5 @@
-import { useMemo } from 'react'
+import { useEffect, useState } from 'react'
 import type { Demo } from '../../site/demo'
-import { useLive } from '../look/use-live'
 import { Timeline, type TimelineItem } from '.'
 
 const MINUTE = 60_000
@@ -34,9 +33,9 @@ const order: TimelineItem[] = [
 ]
 
 function TimelineDemo() {
-  const live = useLive()
   // A server cannot know when the page is read.
-  const now = useMemo(() => (live ? Date.now() : Date.UTC(2026, 10, 2, 9)), [live])
+  const [now, setNow] = useState(Date.UTC(2026, 10, 2, 9))
+  useEffect(() => setNow(Date.now()), [])
   return (
     <>
       <Timeline label="release 41" items={release(now)} />
