@@ -224,17 +224,15 @@ describe('text that nobody has checked', () => {
     expect(container.textContent).toBe('a  b')
   })
 
-  it('survives what is far too much', () => {
-    for (const text of [
-      `${'>'.repeat(10_000)} a\n\n# after`,
-      `# before\n\n${'- '.repeat(10_000)}a\n\n# after`,
-      `${'['.repeat(20_000)}\n\n# after`,
-      `${'**a _b '.repeat(5000)}\n\n# after`,
-      `${'a'.repeat(200_000)}\n\n# after`,
-    ]) {
-      expect(html(text).includes('after</span>'), text.slice(0, 9)).toBe(true)
-      expect(html(text, { streaming: true }).includes('after</span>'), text.slice(0, 9)).toBe(true)
-    }
+  it.each([
+    ['quotes', `${'>'.repeat(10_000)} a\n\n# after`],
+    ['lists', `# before\n\n${'- '.repeat(10_000)}a\n\n# after`],
+    ['brackets', `${'['.repeat(20_000)}\n\n# after`],
+    ['open signs', `${'**a _b '.repeat(5000)}\n\n# after`],
+    ['one word', `${'a'.repeat(200_000)}\n\n# after`],
+  ])('survives what is far too much: %s', (_, text) => {
+    expect(html(text).includes('after</span>')).toBe(true)
+    expect(html(text, { streaming: true }).includes('after</span>')).toBe(true)
   })
 })
 
@@ -282,13 +280,18 @@ describe('formulas', () => {
 })
 
 describe('while it streams', () => {
+  // In parts, because all of it takes too long for one test on a slow machine.
   it.each([
-    ['as code', 1, undefined],
-    ['drawn', 5, (tex: string) => <i>{tex}</i>],
-  ])('never shows half of anything, with formulas %s', (_, step, renderMath) => {
+    ['as code, first quarter', 1, 0, 0.25, undefined],
+    ['as code, second quarter', 1, 0.25, 0.5, undefined],
+    ['as code, third quarter', 1, 0.5, 0.75, undefined],
+    ['as code, last quarter', 1, 0.75, 1, undefined],
+    ['drawn', 5, 0, 1, (tex: string) => <i>{tex}</i>],
+  ])('never shows half of anything, with formulas %s', (_, step, from, to, renderMath) => {
     const whole = words(everything, { renderMath })
     let before = ''
-    for (let i = 1; i <= everything.length; i += step) {
+    const last = Math.ceil(everything.length * to)
+    for (let i = Math.max(1, Math.floor(everything.length * from)); i <= last; i += step) {
       const now = words(everything.slice(0, i), { streaming: true, renderMath })
       const end = JSON.stringify(everything.slice(Math.max(0, i - 20), i))
       expect(whole.startsWith(now), `${end} shows ${now.slice(-30)}`).toBe(true)
