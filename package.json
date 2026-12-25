@@ -34,6 +34,7 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit --emitDeclarationOnly false",
     "test": "vitest run",
     "docs:check": "node scripts/docs.mjs --check && node scripts/guides.mjs",
+    "registry": "node scripts/registry.mjs",
     "check": "pnpm agent:verify && pnpm build",
     "agent:verify": "pnpm lint && pnpm typecheck && pnpm docs:check && pnpm test"
   },

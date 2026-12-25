@@ -15,7 +15,7 @@ const isBase = (id: string) => dirname(id) === resolve(src, 'look')
  * Files that a page may read while it renders on a server, where everything from a file marked with
  * `'use client'` is only a reference. They hold no state, and lead to files that do.
  */
-const ON_A_SERVER = [
+export const ON_A_SERVER = [
   'avatar/initials',
   'heading/text',
   'highlight/highlight',
