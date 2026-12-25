@@ -48,38 +48,59 @@ Next.js, saved themes and theming: [references/setup.md](references/setup.md).
 
 ## Which component
 
-| Need                                   | Use                                                                         |
-| -------------------------------------- | --------------------------------------------------------------------------- |
-| do something                           | `Button` (`run` shows the progress)                                         |
-| destroy something                      | `ConfirmDialog`, `HoldButton`                                               |
-| on or off, now                         | `Switch`                                                                    |
-| agree, or several of a list            | `Checkbox`, `CheckboxGroup`                                                 |
-| one of 2 to 4                          | `SegmentedControl`, `RadioGroup`                                            |
-| one of many                            | `Select`; `Combobox` to type and filter                                     |
-| text, long text                        | `Field`, `Field multiline`                                                  |
-| number, date, time, code, tags         | `NumberField`, `DatePicker`, `TimeField`, `OneTimeCode`, `TagField`         |
-| a form                                 | `Form`; `FormSteps` when long                                               |
-| a panel over the page                  | `Dialog`, `Drawer`, `Popover`                                               |
-| actions behind a button                | `Menu`; commands to search: `Command`                                       |
-| a message that stays, or passes        | `Callout`; `Toasts` with `useToast`                                         |
-| nothing there, or on its way           | `Empty`, `Skeleton`                                                         |
-| state of a thing                       | `Status`; `Badge` for a label                                               |
-| work that ends, or a level             | `Progress`, `Meter`                                                         |
-| one number, a trend                    | `Stat`, `Sparkline`, `Chart`                                                |
-| rows                                   | `Table`; `DataTable` for search and pages; `List`                           |
-| a log                                  | `LogView`                                                                   |
-| connected parts, jobs, tables          | `WireGraph`, `Pipeline`, `SchemaMap`, `Canvas`                              |
-| explain step by step                   | `Player` with `ArrayView`, `TreeView`, `Sequence` and others                |
-| chat, agent at work, program output    | `Conversation` with `PromptInput`, `AgentRun`, `Terminal`                   |
-| model thinking, tool call to approve   | `Thinking`, `ToolCall`                                                      |
-| sources, plan, changes to accept       | `Sources`, `PlanList`, `DiffReview`                                         |
-| model choice, context use, made things | `ModelPicker`, `TokenMeter`, `ArtifactFrame`                                |
-| article                                | `Article`, `Heading`, `CodeBlock`, `Quiz`, `Prose`                          |
-| personal site                          | `SiteHeader`, `Hero`, `ProjectList`, `PostList`, `Experience`, `SiteFooter` |
-| sections of an app                     | `Tabs`, `Sidebar`, `Breadcrumb`                                             |
+| Need                                       | Use                                                                         |
+| ------------------------------------------ | --------------------------------------------------------------------------- |
+| do something                               | `Button` (`run` shows the progress)                                         |
+| destroy something                          | `ConfirmDialog`, `HoldButton`                                               |
+| on or off, now                             | `Switch`                                                                    |
+| agree, or several of a list                | `Checkbox`, `CheckboxGroup`                                                 |
+| one of 2 to 4                              | `SegmentedControl`, `RadioGroup`                                            |
+| one of many                                | `Select`; `Combobox` to type and filter                                     |
+| text, long text                            | `Field`, `Field multiline`                                                  |
+| text with formatting, as Markdown          | `Editor` to write, `Markdown` to show                                       |
+| people or places named in a text           | `MentionField`                                                              |
+| number, date, time, code, tags             | `NumberField`, `DatePicker`, `TimeField`, `OneTimeCode`, `TagField`         |
+| a form                                     | `Form`; `FormSteps` when long                                               |
+| a panel over the page                      | `Dialog`, `Drawer`, `Popover`                                               |
+| actions behind a button                    | `Menu`; commands to search: `Command`                                       |
+| a message that stays, or passes            | `Callout`; `Toasts` with `useToast`                                         |
+| what has happened, to look up later        | `NotificationCentre`                                                        |
+| show somebody round a page                 | `Tour`                                                                      |
+| nothing there, or on its way               | `Empty`, `Skeleton`                                                         |
+| state of a thing                           | `Status`; `Badge` for a label                                               |
+| work that ends, or a level                 | `Progress`, `Meter`                                                         |
+| one number, a trend                        | `Stat`, `Sparkline`, `Chart`                                                |
+| a number that counts up                    | `CountUp`                                                                   |
+| values beside each other, parts of a whole | `BarChart`, `Donut`, `Treemap`                                              |
+| one thing over many qualities              | `Radar`                                                                     |
+| who goes on, and what flows where          | `Funnel`, `Sankey`                                                          |
+| prices of a day                            | `Candlestick`                                                               |
+| two numbers, how often, how much where     | `Scatter`, `Histogram`, `Heatmap`, `DotMap`                                 |
+| rows                                       | `Table`; `DataTable` for search and pages; `List`                           |
+| a log                                      | `LogView`                                                                   |
+| connected parts, jobs, tables              | `WireGraph`, `Pipeline`, `SchemaMap`, `Canvas`                              |
+| a plan with days; cards by state           | `Gantt`; `Kanban`                                                           |
+| dates of a month or week                   | `EventCalendar`                                                             |
+| explain step by step                       | `Player` with `ArrayView`, `TreeView`, `Sequence` and others                |
+| chat, agent at work, program output        | `Conversation` with `PromptInput`, `AgentRun`, `Terminal`                   |
+| model thinking, tool call to approve       | `Thinking`, `ToolCall`                                                      |
+| sources, plan, changes to accept           | `Sources`, `PlanList`, `DiffReview`                                         |
+| model choice, context use, made things     | `ModelPicker`, `TokenMeter`, `ArtifactFrame`                                |
+| article                                    | `Article`, `Heading`, `CodeBlock`, `Quiz`, `Prose`                          |
+| personal site                              | `SiteHeader`, `Hero`, `ProjectList`, `PostList`, `Experience`, `SiteFooter` |
+| sections of an app                         | `Tabs`, `Sidebar`, `Breadcrumb`                                             |
+| a few places, always at hand               | `Dock`                                                                      |
+| names that run past                        | `Marquee`                                                                   |
+| one beautiful thing on a page              | `DotGlobe`, `DotGalaxy`, `SolarSystem`, `Dot3D`, `DotAquarium`, `WireCloth` |
+| a background behind words                  | `DotField`, `Particles`, `DotWeather`, `DotWave`                            |
+| something that appears, or changes shape   | `DotReveal`, `DotMorph`                                                     |
+| something to celebrate; company            | `useFireworks`, `useBurst`; `DotPet`                                        |
+| the time                                   | `DotClock`, `WallClock`                                                     |
+| music, or a tune to hum                    | `DotBeat`, `DotTune`                                                        |
 
 ## Rules that are often broken
 
+- **One beautiful thing on a page.** Two that move cost frames on a slow computer and fight for the eye.
 - **One `<Dotzy>`**, around the whole page. Never a second one for a part.
 - **State is a `signal`**, not a colour: `idle`, `lit`, `live`, `busy`, `done`,
   `strained`, `failed`, `down`, `open`. `Steps` and `Pipeline` take `state`
