@@ -15,6 +15,11 @@
   .dz-dot-pet[data-decorative] {
     pointer-events: none;
   }
+  /* Under the animal they would make a box that fits it scroll by a pixel. */
+  .dz-dot-pet > .dz-hidden {
+    top: 0;
+    left: 0;
+  }
   .dz-dot-pet-body {
     position: relative;
     display: block;
