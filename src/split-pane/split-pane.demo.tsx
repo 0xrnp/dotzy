@@ -32,7 +32,7 @@ function SplitPaneDemo() {
 
 export default {
   title: 'SplitPane',
-  order: 104,
+  order: 80.5,
   wide: true,
   note: 'Two panes with a wire between them. Put one inside another for more.',
   code: '<SplitPane defaultSize={30} min="120px" collapsible>{list}{editor}</SplitPane>',

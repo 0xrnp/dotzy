@@ -33,7 +33,7 @@ function CarouselDemo() {
 
 export default {
   title: 'Carousel',
-  order: 105,
+  order: 81.5,
   wide: true,
   note: 'Built on the scrolling the browser already does. It never moves by itself.',
   code: '<Carousel label="What is new" items={items} />',

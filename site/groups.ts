@@ -6,6 +6,8 @@ const GROUPS: [from: number, name: string][] = [
   [32, 'Data'],
   [40, 'Data'],
   [41, 'Forms'],
+  [41.1, 'Data'],
+  [50, 'Forms'],
   [60, 'Finding your way'],
   [70, 'Showing things'],
   [90, 'Data'],

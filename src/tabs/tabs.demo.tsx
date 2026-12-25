@@ -34,7 +34,7 @@ function TabsDemo() {
 
 export default {
   title: 'Tabs',
-  order: 12,
+  order: 60.5,
   note: 'One wire slides under the tab you pick and stretches to fit it.',
   code: '<Tabs label="Service" items={[{ value, label, content }]} />',
   Demo: TabsDemo,
