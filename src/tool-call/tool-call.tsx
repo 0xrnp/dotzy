@@ -1,8 +1,12 @@
 import {
   type ComponentPropsWithoutRef,
   isValidElement,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
   type ReactNode,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -17,7 +21,9 @@ import { useLocale } from '../look/locale'
 import { ScrollArea } from '../scroll-area'
 import { Fold } from '../thinking/fold'
 import { useTook } from '../thinking/took'
-import { countLines, start, written } from './written'
+import { exact, readable, visibleIn } from '../thinking/visible'
+import { useQuestions } from './questions'
+import { countLines, start, type Written, written } from './written'
 import './tool-call.css'
 
 export type ToolCallState = 'approval' | 'running' | 'done' | 'failed' | 'refused'
@@ -42,6 +48,14 @@ export interface ToolCallLabels {
   approved: string
   refused: string
   decisionFailed: string
+  /** When the call is another one than the reader saw first, before they gave an answer. */
+  changed: string
+  /** Beside the buttons, when the input is out of sight. */
+  inputFolded: string
+  /** The same for a long input of which only the start is there. */
+  inputCut: (shown: number, all: number) => string
+  /** For an input that is too long or too deep to show, or that cannot be read. */
+  inputPartly: string
   duration: (milliseconds: number) => string
 }
 
@@ -68,6 +82,13 @@ const labelsIn = (locale: string | undefined): ToolCallLabels => ({
   approved: 'Approved',
   refused: 'Refused',
   decisionFailed: 'Try again',
+  changed: 'This has changed. Read it again',
+  inputFolded: 'The input is folded',
+  inputCut: (shown, all) =>
+    shown < all
+      ? `${shown} of ${all.toLocaleString(locale)} lines of the input shown`
+      : 'Only the start of the input is shown',
+  inputPartly: 'Some of the input cannot be shown',
   duration: formatDuration,
 })
 
@@ -78,7 +99,10 @@ export interface ToolCallProps
   name: string
   /** What it does this time, in a few words, such as the file it reads. */
   summary?: ReactNode
-  /** `approval` waits for `onDecision`, and `refused` is a call that never ran. */
+  /**
+   * `approval` waits for `onDecision`, and `refused` is a call that never ran. Give each call a
+   * `key` of its own, so that the answer to one is never taken for that to the next.
+   */
   state: ToolCallState
   /** What the tool gets: any value, a text that is still streaming in, or an element of your own. */
   input?: unknown
@@ -88,10 +112,10 @@ export interface ToolCallProps
   /** Why it asks, and what will happen. Shown above the two buttons. */
   reason?: ReactNode
   /**
-   * Called when the reader answers. Change `state` in turn. If it returns a promise that rejects,
-   * the reader can answer again.
+   * Called when the reader answers, with the `input` that they saw. Run that one, and change
+   * `state` in turn. If it returns a promise that rejects, the reader can answer again.
    */
-  onDecision?: ((decision: ToolCallDecision) => unknown) | undefined
+  onDecision?: ((decision: ToolCallDecision, input: unknown) => unknown) | undefined
   /** Called when `onDecision` fails. Without it the error goes to the global error handler. */
   onDecisionError?: ((error: unknown) => void) | undefined
   /** When it began, as `Date.now()` gives it. Counted from its first moment here when left out. */
@@ -149,9 +173,48 @@ export function ToolCall({
     if (!over) setWitnessed(true)
   }, [over])
 
-  const part = (key: 'input' | 'output' | 'error', value: unknown, own: ReactNode) => (
-    <Part key={key} kind={key} value={value} own={own} words={words} />
+  const asks = state === 'approval'
+  const given = useMemo(
+    () => (input === undefined || isValidElement(input) ? undefined : written(input)),
+    [input],
   )
+  // All that someone goes by. When one of these is another, so is the question.
+  const about = asks ? JSON.stringify([name, textOf(summary), textOf(reason), given?.text]) : null
+  const [question, setQuestion] = useState({ about, count: 0, isChanged: false })
+  const [answered, setAnswered] = useState(-1)
+  if (question.about !== about) {
+    const isOpen = question.about !== null && about !== null && answered !== question.count
+    setQuestion({ about, count: question.count + 1, isChanged: isOpen })
+  }
+
+  const [whole, setWhole] = useState<ReadonlySet<PartKind>>(new Set())
+  const part = (kind: PartKind, value: unknown, own: ReactNode) => (
+    <Part
+      key={kind}
+      kind={kind}
+      value={value}
+      known={kind === 'input' ? given : undefined}
+      own={own}
+      words={words}
+      busy={running && kind === 'output'}
+      whole={whole.has(kind)}
+      onWhole={(next) =>
+        setWhole(
+          (before) => new Set(next ? [...before, kind] : [...before].filter((k) => k !== kind)),
+        )
+      }
+    />
+  )
+  const unseen: string[] = []
+  if (question.isChanged) unseen.push(words.changed)
+  if (input !== undefined && !open) unseen.push(words.inputFolded)
+  else if (given && !whole.has('input')) {
+    const some = start(given.text, FEW_LINES, FEW_CHARACTERS)
+    if (some.length < given.text.length) {
+      unseen.push(words.inputCut(countLines(some), countLines(given.text)))
+    }
+  }
+  if (given && !given.isWhole) unseen.push(words.inputPartly)
   const parts: ReactNode[] = []
   if (input !== undefined) parts.push(part('input', input, elementOf(input)))
   if (output !== undefined) parts.push(part('output', output, elementOf(output)))
@@ -166,7 +229,6 @@ export function ToolCall({
       {...rest}
       className={className ? `dw-tool ${className}` : 'dw-tool'}
       data-state={state}
-      aria-busy={running || undefined}
       open={open}
       onOpenChange={(next) => {
         setChosen(next)
@@ -176,8 +238,13 @@ export function ToolCall({
       color={color}
       title={
         <>
-          <span className="dw-tool-name">{name}</span>
-          {summary ? <span className="dw-tool-summary"> {summary}</span> : null}
+          <bdi className="dw-tool-name">{readable(name)}</bdi>
+          {summary ? (
+            <span className="dw-tool-summary">
+              {' '}
+              <bdi>{visibleIn(summary, exact)}</bdi>
+            </span>
+          ) : null}
           <span className="dw-hidden">, </span>
           <span className={plain ? 'dw-hidden' : 'dw-tool-state'}>{words.states[state]}</span>
           {time && !running ? <span className="dw-hidden">, {time}</span> : null}
@@ -194,14 +261,28 @@ export function ToolCall({
       }
       after={
         <>
-          {state === 'approval' ? (
-            <Ask reason={reason} words={words} onDecision={onDecision} onError={onDecisionError} />
+          {asks ? (
+            <Ask
+              key={question.count}
+              reason={visibleIn(reason, readable)}
+              unseen={unseen}
+              words={words}
+              onDecision={onDecision && ((decision) => onDecision(decision, input))}
+              onAnswered={() => setAnswered(question.count)}
+              onError={onDecisionError}
+            />
           ) : null}
           <span role="status" className="dw-hidden">
-            {witnessed && over ? `${name}: ${words.states[state]}` : null}
+            {witnessed && over ? `${readable(name)}: ${words.states[state]}` : null}
           </span>
           <span role="alert" className="dw-hidden">
-            {witnessed && state === 'approval' ? `${words.approvalNeeded}: ${name}` : null}
+            {witnessed && asks ? (
+              // Another element for another question, so that it is read out again.
+              <span key={question.count}>
+                {question.isChanged ? `${words.changed}: ` : null}
+                {words.approvalNeeded}: {readable(name)}
+              </span>
+            ) : null}
           </span>
         </>
       }
@@ -218,27 +299,38 @@ const COLOURED = 20_000
 
 const elementOf = (value: unknown): ReactNode => (isValidElement(value) ? value : undefined)
 
+/** Only text can be compared. An element is another one in every render. */
+const textOf = (node: ReactNode) =>
+  typeof node === 'string' || typeof node === 'number' ? node : undefined
+
+type PartKind = 'input' | 'output' | 'error'
 interface PartProps {
-  kind: 'input' | 'output' | 'error'
+  kind: PartKind
   value: unknown
+  /** The value as text, when it is known already. */
+  known: Written | undefined
   /** Drawn as it is, in place of the value. */
   own: ReactNode
   words: ToolCallLabels
+  /** Also what is folded because it is long. */
+  whole: boolean
+  /** More of it is on its way. */
+  busy: boolean
+  onWhole: (whole: boolean) => void
 }
 
-function Part({ kind, value, own, words }: PartProps) {
+function Part({ kind, value, known, own, words, whole, busy, onWhole }: PartProps) {
   const name = words[kind]
-  const [whole, setWhole] = useState(false)
   const { text, json } = useMemo(
-    () => (own === undefined ? written(value) : { text: '', json: false }),
-    [own, value],
+    () => known ?? (own === undefined ? written(value) : { text: '', json: false }),
+    [known, own, value],
   )
   const some = start(text, FEW_LINES, FEW_CHARACTERS)
   const long = some.length < text.length
   const shown = whole ? text : some
   const code = (
-    <pre className="dw-tool-text dw-syntax">
-      {json && shown.length <= COLOURED ? <Coloured text={shown} /> : shown}
+    <pre className="dw-tool-text dw-syntax" aria-busy={busy || undefined}>
+      {json && shown.length <= COLOURED ? <Coloured text={shown} /> : exact(shown)}
       {long && !whole ? <span className="dw-tool-more"> …</span> : null}
     </pre>
   )
@@ -279,7 +371,7 @@ function Part({ kind, value, own, words }: PartProps) {
           size="small"
           className="dw-tool-all"
           aria-expanded={whole}
-          onClick={() => setWhole(!whole)}
+          onClick={() => onWhole(!whole)}
         >
           {whole ? words.showLess : words.showAll(countLines(text))}
         </Button>
@@ -295,7 +387,7 @@ function Coloured({ text }: { text: string }) {
     at += token.text.length
     return (
       <span key={key} data-kind={token.kind}>
-        {token.text}
+        {exact(token.text)}
       </span>
     )
   })
@@ -303,12 +395,25 @@ function Coloured({ text }: { text: string }) {
 
 interface AskProps {
   reason: ReactNode
+  /** What the reader does not see of what they decide about. */
+  unseen: readonly string[]
   words: ToolCallLabels
-  onDecision: ToolCallProps['onDecision']
+  onDecision: ((decision: ToolCallDecision) => unknown) | undefined
+  onAnswered: () => void
   onError: ToolCallProps['onDecisionError']
 }
 
-function Ask({ reason, words, onDecision, onError }: AskProps) {
+function Ask({ reason, unseen, words, onDecision, onAnswered, onError }: AskProps) {
+  const unseenId = useId()
+  const questions = useQuestions()
+  useLayoutEffect(() => questions.show([['', []]]), [questions])
+  const isGone = useRef(false)
+  useEffect(() => {
+    isGone.current = false
+    return () => {
+      isGone.current = true
+    }
+  }, [])
   const [answer, setAnswer] = useState<ToolCallDecision>()
   const [settled, setSettled] = useState(false)
 
@@ -317,21 +422,41 @@ function Ask({ reason, words, onDecision, onError }: AskProps) {
     try {
       await onDecision?.(decision)
       setSettled(true)
+      onAnswered()
     } catch (error) {
       setAnswer(undefined)
+      // The button says nothing any more once another question has taken its place.
+      if (isGone.current) (onError ?? reportError)(error)
       throw error
     }
+  }
+
+  const answers = {
+    'aria-describedby': unseen.length > 0 ? unseenId : undefined,
+    onClick: (event: MouseEvent) => {
+      if (!questions.counts('', event)) event.preventDefault()
+    },
+    onKeyDown: (event: KeyboardEvent) => {
+      // A button that is held down would be pressed again and again.
+      if (event.repeat && event.key === 'Enter') event.preventDefault()
+    },
   }
 
   return (
     <div className="dw-tool-ask">
       <span className="dw-tool-ask-label">{words.approvalNeeded}</span>
       {reason ? <div className="dw-tool-reason">{reason}</div> : null}
+      {settled || unseen.length === 0 ? null : (
+        <div id={unseenId} className="dw-tool-ask-label">
+          {unseen.join('. ')}
+        </div>
+      )}
       {settled ? (
         <strong role="status">{answer === 'refuse' ? words.refused : words.approved}</strong>
       ) : onDecision ? (
-        <Buttons>
+        <Buttons onEnter={(event) => questions.enter('', event)}>
           <Button
+            {...answers}
             run={decide('approve')}
             // Only the other one, because a disabled button loses the focus.
             disabled={answer === 'refuse'}
@@ -343,6 +468,7 @@ function Ask({ reason, words, onDecision, onError }: AskProps) {
           </Button>
           <Button
             variant="quiet"
+            {...answers}
             run={decide('refuse')}
             disabled={answer === 'approve'}
             doneLabel={words.refused}
@@ -358,7 +484,13 @@ function Ask({ reason, words, onDecision, onError }: AskProps) {
 }
 
 /** They go once they are used, and the line they belong to takes the focus over. */
-function Buttons({ children }: { children: ReactNode }) {
+function Buttons({
+  children,
+  onEnter,
+}: {
+  children: ReactNode
+  onEnter: (event: PointerEvent) => void
+}) {
   const box = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const element = box.current
@@ -372,7 +504,7 @@ function Buttons({ children }: { children: ReactNode }) {
     }
   }, [])
   return (
-    <div ref={box} className="dw-tool-buttons">
+    <div ref={box} className="dw-tool-buttons" onPointerEnter={onEnter}>
       {children}
     </div>
   )

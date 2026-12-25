@@ -64,6 +64,10 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
+  /* Each word in its place, also between words that are read from the right. */
+  .dw-tool-text [data-kind] {
+    unicode-bidi: isolate;
+  }
   .dw-tool-scroll {
     max-height: min(420px, 60vh);
   }
