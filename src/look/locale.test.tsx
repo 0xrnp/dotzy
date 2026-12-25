@@ -24,6 +24,24 @@ it('writes as the component asks, or else as the page does', () => {
   ).toBe('1.234.567,5')
 })
 
+it('puts a locale right that is written with a line, and goes past one that is none', () => {
+  const inIndia = (own: string) =>
+    shown(
+      <Dotzy locale="en_IN">
+        <Amount own={own} />
+      </Dotzy>,
+    )
+  expect(inIndia('de_DE')).toBe('1.234.567,5')
+  expect(inIndia('not a language')).toBe('12,34,567.5')
+  expect(
+    shown(
+      <Dotzy locale="?">
+        <Amount />
+      </Dotzy>,
+    ),
+  ).toBe((1234567.5).toLocaleString())
+})
+
 it('writes as the visitor does when nobody asks, and in English on a server', () => {
   expect(shown(<Amount />)).toBe((1234567.5).toLocaleString())
   expect(renderToString(<Amount />)).toBe('1,234,567.5')

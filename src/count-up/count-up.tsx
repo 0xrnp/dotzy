@@ -17,7 +17,7 @@ export interface CountUpProps extends Omit<ComponentPropsWithoutRef<'span'>, 'ch
   /** How the number is written, as in `Intl.NumberFormat`. */
   format?: Intl.NumberFormatOptions | undefined
   locale?: string | undefined
-  /** Milliseconds that counting takes. */
+  /** Milliseconds that counting takes. With 0 it only rolls when the number changes. */
   duration?: number | undefined
 }
 
@@ -48,7 +48,11 @@ export function CountUp({
   // An object written in place is a new one each time, so its content decides.
   const options = JSON.stringify(format)
   const { text, places, digits } = useMemo(() => {
-    const formatter = new Intl.NumberFormat(written, options ? JSON.parse(options) : undefined)
+    // Nobody means the minus of a zero, or of what was rounded to one.
+    const formatter = new Intl.NumberFormat(written, {
+      signDisplay: 'negative',
+      ...(options ? JSON.parse(options) : undefined),
+    })
     const plain = new Intl.NumberFormat(`en-u-nu-${formatter.resolvedOptions().numberingSystem}`)
     return {
       text: formatter.format(value),
@@ -65,8 +69,8 @@ export function CountUp({
     setLast({ value, places, shown, changed })
   }
 
-  const counts = motion === 'lively' && phase !== 'done' && duration > 0
-  const mayCount = motion === 'lively'
+  const mayCount = motion === 'lively' && duration > 0
+  const counts = mayCount && phase !== 'done'
   useEffect(() => {
     if (!root.current || !mayCount) return
     const sight = new IntersectionObserver(

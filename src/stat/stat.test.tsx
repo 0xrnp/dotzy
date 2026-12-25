@@ -10,15 +10,14 @@ function read(element: Element) {
 }
 
 /** What the digits are showing. */
-function seen(element: Element) {
-  return [...(element.querySelector('[aria-hidden]')?.children ?? [])]
-    .map((part) => {
-      const strip = part.querySelector<HTMLElement>('.dz-roll-strip')
-      if (!strip) return part.textContent
-      return strip.children[Number(strip.style.getPropertyValue('--dz-digit'))]?.textContent
-    })
+const seen = (element: Element) =>
+  [...element.querySelectorAll<HTMLElement>('.dz-count-place:not([data-gone]) > *')]
+    .map(({ dataset, style }) =>
+      dataset.sign === undefined
+        ? dataset.digits?.split('\n')[Number(style.getPropertyValue('--dz-count-digit'))]
+        : dataset.sign,
+    )
     .join('')
-}
 
 describe('RollingNumber', () => {
   it.each([
@@ -26,6 +25,8 @@ describe('RollingNumber', () => {
     [1250000, { style: 'currency', currency: 'INR' }, 'en-IN', '₹12,50,000.00'],
     [1200, { notation: 'compact' }, 'en-US', '1.2K'],
     [42, undefined, 'ar-EG', '٤٢'],
+    [-0.2, { maximumFractionDigits: 0 }, 'en-US', '0'],
+    [1234.5, undefined, 'en_US', '1,234.5'],
   ] as const)('is read once and shows %s', (value, format, locale, expected) => {
     const { container } = render(<RollingNumber value={value} format={format} locale={locale} />)
     expect(read(container)).toBe(expected)
@@ -34,9 +35,9 @@ describe('RollingNumber', () => {
 
   it('keeps each place when the length changes', () => {
     const { container, rerender } = render(<RollingNumber value={999} locale="en-US" />)
-    const units = [...container.querySelectorAll('.dz-roll-place')].at(-1)
+    const units = [...container.querySelectorAll('.dz-count-place:not([data-gone])')].at(-1)
     rerender(<RollingNumber value={1000} locale="en-US" />)
-    expect([...container.querySelectorAll('.dz-roll-place')].at(-1)).toBe(units)
+    expect([...container.querySelectorAll('.dz-count-place:not([data-gone])')].at(-1)).toBe(units)
     expect(seen(container)).toBe('1,000')
   })
 })

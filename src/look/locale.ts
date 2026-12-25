@@ -1,3 +1,4 @@
+import { knownLocale } from './known-locale'
 import { useDotzy } from './provider'
 import { useLive } from './use-live'
 
@@ -8,5 +9,5 @@ import { useLive } from './use-live'
 export function useLocale(own?: string): string | undefined {
   const { locale } = useDotzy()
   const live = useLive()
-  return own ?? locale ?? (live ? undefined : 'en-GB')
+  return knownLocale(own) ?? locale ?? (live ? undefined : 'en-GB')
 }

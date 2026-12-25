@@ -47,6 +47,10 @@ describe('CountUp', () => {
     [1200, { notation: 'compact' }, 'en-US', '1.2K'],
     [0.42, { style: 'percent' }, 'de-DE', '42\u00a0%'],
     [42, undefined, 'ar-EG', '٤٢'],
+    [-0, undefined, 'en-US', '0'],
+    [-0.2, { maximumFractionDigits: 0 }, 'en-US', '0'],
+    [-0.2, { maximumFractionDigits: 0, signDisplay: 'always' }, 'en-US', '-0'],
+    [1234.5, undefined, 'en_US', '1,234.5'],
     [Number.NaN, undefined, 'en-US', 'NaN'],
     [Number.NEGATIVE_INFINITY, undefined, 'en-US', '-∞'],
   ] as const)('is read as the final number and ends on it: %s', (value, format, locale, text) => {

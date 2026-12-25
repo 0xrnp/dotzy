@@ -8,13 +8,14 @@ import {
   useSyncExternalStore,
 } from 'react'
 import type { Motion } from '../engine/wire'
+import { knownLocale } from './known-locale'
 import { colorStyle, type Mode, type Theme, type ThemeTokens } from './theme'
 import './themes.css'
 import './tokens.css'
 
 interface DotzyContext {
   motion: Motion
-  /** As the page asked for. Use `useLocale` to write something. */
+  /** As the page asked for, if there is such a one. Use `useLocale` to write something. */
   locale: string | undefined
   /** Changes when the variables may have changed, so canvases read them again. */
   revision: string
@@ -88,7 +89,12 @@ export function Dotzy({
   const side = mode === 'system' ? (systemIsDark ? 'dark' : 'light') : mode
   const revision = `${side}/${theme}/${JSON.stringify(colors)}`
   const value = useMemo<DotzyContext>(
-    () => ({ motion: reduced ? 'off' : motion, locale, revision, portal }),
+    () => ({
+      motion: reduced ? 'off' : motion,
+      locale: knownLocale(locale),
+      revision,
+      portal,
+    }),
     [motion, reduced, locale, revision, portal],
   )
   return (

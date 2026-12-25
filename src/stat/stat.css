@@ -18,34 +18,4 @@
     font-size: 2em;
     font-weight: var(--dz-weight-strong);
   }
-  .dz-roll {
-    position: relative;
-    display: inline-block;
-    line-height: 1.3;
-    font-variant-numeric: tabular-nums;
-  }
-  /* Numbers run left to right in every script. A very long one scrolls, never wraps. */
-  .dz-roll-shown {
-    display: flex;
-    direction: ltr;
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    white-space: pre;
-  }
-  .dz-roll-place {
-    height: 1.3em;
-    overflow: hidden;
-    user-select: none;
-  }
-  .dz-roll-strip {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    transform: translateY(calc(var(--dz-digit) * -1.3em));
-    transition: transform var(--dz-move-reflow);
-  }
-  .dz-roll-strip > span {
-    height: 1.3em;
-  }
 }

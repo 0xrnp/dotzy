@@ -6,7 +6,6 @@
     max-width: 100%;
     line-height: var(--dz-count-line);
     font-variant-numeric: tabular-nums;
-    vertical-align: bottom;
   }
   /* Numbers run left to right in every script. A very long one scrolls, never wraps. */
   .dz-count-shown {
@@ -16,6 +15,10 @@
     overflow: auto hidden;
     scrollbar-width: none;
     white-space: pre;
+  }
+  /* The first thing in it decides where it stands in a line of text, and a strip is moved about. */
+  .dz-count-shown::before {
+    content: "\200b";
   }
   /* A one column grid can open from nothing without a fixed width. */
   .dz-count-place {
