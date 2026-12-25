@@ -2,9 +2,7 @@ import { useState } from 'react'
 import type { Demo } from '../../site/demo'
 import { DatePicker } from '.'
 
-const today = new Date()
-const day = (offset: number) =>
-  new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset)
+const day = (offset: number) => new Date(2027, 2, 8 + offset)
 const weekend = (date: Date) => date.getDay() === 0 || date.getDay() === 6
 
 function DatePickerDemo() {
@@ -12,7 +10,7 @@ function DatePickerDemo() {
   return (
     <>
       <DatePicker
-        label="Site visit, weekdays in the next 30 days"
+        label="Site visit, a weekday from 8 March on"
         value={visit}
         onValueChange={setVisit}
         min={day(0)}
