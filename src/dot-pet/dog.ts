@@ -161,8 +161,9 @@ _###..`,
 ###..###..###..##`,
   legs2: `
 ..#####....#####.
+..#####....#####.
 ...####....####..
-...####....####..
+...#####...#####.
 ...#####...#####.`,
   legs3: `
 .###.###...###.##
@@ -234,119 +235,27 @@ export const DOG = animal({
   rows: 21,
   parts,
   poses: {
-    sit: [
-      ['tail', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 0],
-    ],
-    sitUp: [
-      ['tailUp', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 0],
-    ],
-    sitOut: [
-      ['tailOut', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 0],
-    ],
-    nod: [
-      ['tailUp', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 1],
-    ],
-    nodOut: [
-      ['tailOut', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 1],
-    ],
-    pant: [
-      ['tailUp', 19, 14],
-      ['body', 5, 11],
-      ['panting', 5, 0],
-    ],
-    pantOut: [
-      ['tailOut', 19, 14],
-      ['body', 5, 11],
-      ['panting', 5, 1],
-    ],
-    tilt: [
-      ['tailUp', 19, 14],
-      ['body', 5, 11],
-      ['tilted', 5, 0],
-    ],
-    yawn: [
-      ['tail', 19, 14],
-      ['body', 5, 11],
-      ['yawning', 5, 0],
-    ],
-    worried: [
-      ['body', 5, 11],
-      ['sad', 5, 3],
-    ],
-    scratch1: [
-      ['tail', 0, 15],
-      ['body', 5, 11],
-      ['tilted', 5, 1],
-      ['scratch1', 17, 9],
-    ],
-    scratch2: [
-      ['tail', 0, 15],
-      ['body', 5, 11],
-      ['tilted', 5, 1],
-      ['scratch2', 17, 8],
-    ],
-    crouch: [
-      ['tailUp', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 3],
-    ],
-    leap: [
-      ['hold', 2, 5],
-      ['panting', 5, 0],
-    ],
-    walk1: [
-      ['tailUp', 1, 6],
-      ['side', 2, 11],
-      ['legs1', 2, 17],
-      ['turned', 10, 1],
-    ],
-    walk2: [
-      ['tailOut', 0, 5],
-      ['side', 2, 10],
-      ['legs2', 2, 16],
-      ['legs2', 2, 17],
-      ['turned', 10, 0],
-    ],
-    walk3: [
-      ['tailUp', 1, 6],
-      ['side', 2, 11],
-      ['legs3', 2, 17],
-      ['turned', 10, 1],
-    ],
-    dig1: [
-      ['pile1', 0, 18],
-      ['tailUp', 2, 3],
-      ['rump', 2, 9],
-      ['turned', 10, 7],
-      ['dig1', 14, 18],
-    ],
-    dig2: [
-      ['pile2', 0, 18],
-      ['tailOut', 1, 3],
-      ['rump', 2, 9],
-      ['turned', 10, 6],
-      ['dig2', 14, 18],
-    ],
-    lie: [
-      ['lying', 8, 11],
-      ['head', 0, 8],
-      ['paws', 2, 18],
-    ],
-    lieIn: [
-      ['lyingIn', 8, 11],
-      ['head', 0, 8],
-      ['paws', 2, 18],
-    ],
+    sit: { tail: [19, 14], body: [5, 11], head: [5, 0] },
+    sitUp: { tailUp: [19, 14], body: [5, 11], head: [5, 0] },
+    sitOut: { tailOut: [19, 14], body: [5, 11], head: [5, 0] },
+    nod: { tailUp: [19, 14], body: [5, 11], head: [5, 1] },
+    nodOut: { tailOut: [19, 14], body: [5, 11], head: [5, 1] },
+    pant: { tailUp: [19, 14], body: [5, 11], panting: [5, 0] },
+    pantOut: { tailOut: [19, 14], body: [5, 11], panting: [5, 1] },
+    tilt: { tailUp: [19, 14], body: [5, 11], tilted: [5, 0] },
+    yawn: { tail: [19, 14], body: [5, 11], yawning: [5, 0] },
+    worried: { body: [5, 11], sad: [5, 3] },
+    scratch1: { tail: [0, 15], body: [5, 11], tilted: [5, 1], scratch1: [17, 9] },
+    scratch2: { tail: [0, 15], body: [5, 11], tilted: [5, 1], scratch2: [17, 8] },
+    crouch: { tailUp: [19, 14], body: [5, 11], head: [5, 3] },
+    leap: { hold: [2, 5], panting: [5, 0] },
+    walk1: { tailUp: [1, 6], side: [2, 11], legs1: [2, 17], turned: [10, 1] },
+    walk2: { tailOut: [0, 5], side: [2, 10], legs2: [2, 16], turned: [10, 0] },
+    walk3: { tailUp: [1, 6], side: [2, 11], legs3: [2, 17], turned: [10, 1] },
+    dig1: { pile1: [0, 18], tailUp: [2, 3], rump: [2, 9], turned: [10, 7], dig1: [14, 18] },
+    dig2: { pile2: [0, 18], tailOut: [1, 3], rump: [2, 9], turned: [10, 6], dig2: [14, 18] },
+    lie: { lying: [8, 11], head: [0, 8], paws: [2, 18] },
+    lieIn: { lyingIn: [8, 11], head: [0, 8], paws: [2, 18] },
   },
   movements: {
     busy: [

@@ -3,7 +3,7 @@ import type { Demo } from '../../site/demo'
 import { Button } from '../button'
 import { Card } from '../card'
 import { Progress } from '../progress'
-import { SegmentedControl } from '../toggle'
+import { Select } from '../select'
 import { DotPet, type DotPetKind, type DotPetMood } from '.'
 
 const goods = [
@@ -137,12 +137,14 @@ function All() {
   const mood = chosen === 'as it likes' ? undefined : chosen
   return (
     <div>
-      <SegmentedControl
-        label="mood"
-        options={moods.map((value) => ({ value, label: value }))}
-        value={chosen}
-        onValueChange={setChosen}
-      />
+      <div style={{ maxWidth: 260 }}>
+        <Select
+          label="mood"
+          options={moods.map((value) => ({ value, label: value }))}
+          value={chosen}
+          onValueChange={setChosen}
+        />
+      </div>
       <div
         style={{
           display: 'flex',

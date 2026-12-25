@@ -1,8 +1,10 @@
 import { type Cells, type Eyes, mirror, parse, paste, withEyes } from './picture'
 import type { SparkName } from './sparks'
 
-/** A part of the animal, and where its left upper corner is. */
-export type Layer<Part extends string = string> = readonly [part: Part, column: number, row: number]
+/** The parts of the animal, from the back to the front, and where their left upper corners are. */
+export type Layers<Part extends string = string> = {
+  readonly [Name in Part]?: readonly [column: number, row: number]
+}
 
 export interface Glance {
   eyes?: Eyes | undefined
@@ -52,8 +54,8 @@ export interface Animal {
   rows: number
   /** `head` becomes `turned` when it looks to the side. That one is drawn as it looks to the right. */
   parts: Readonly<Record<string, string>>
-  /** From the back to the front. `sit` is where everything begins and ends. */
-  poses: Readonly<Record<string, readonly Layer[]>>
+  /** `sit` is where everything begins and ends. In a pose that begins with it, it looks around. */
+  poses: Readonly<Record<string, Layers>>
   movements: Movements
   /** What it does by itself now and then, one after the other. */
   habits: readonly Movement[]
@@ -65,7 +67,7 @@ export interface Animal {
 export const animal = <Part extends string, Pose extends string>(
   drawn: Omit<Animal, 'parts' | 'poses' | 'movements' | 'habits'> & {
     parts: Readonly<Record<Part, string>>
-    poses: Readonly<Record<Pose, readonly Layer<NoInfer<Part>>[]>>
+    poses: Readonly<Record<Pose, Layers<NoInfer<Part>>>>
     movements: { [Name in keyof Movements]: readonly Beat<NoInfer<Pose>>[] }
     habits: readonly (readonly Beat<NoInfer<Pose>>[])[]
   },
@@ -107,7 +109,9 @@ export function compose(animal: Animal, pose: string, look: Look = AHEAD): Cells
   // Everything is drawn as it stands to the right, and turned round as a whole in the end.
   const side = look.flipped ? -1 : 1
   const head = look.head * side
-  for (const [name, column, row] of animal.poses[pose] ?? animal.poses.sit ?? []) {
+  for (const [name, place] of Object.entries(animal.poses[pose] ?? animal.poses.sit ?? {})) {
+    if (!place) continue
+    const [column, row] = place
     const turns = name === 'head' && head !== 0 && 'turned' in animal.parts
     let part = partOf(animal, turns ? 'turned' : name)
     if (turns && head < 0) part = mirror(part)

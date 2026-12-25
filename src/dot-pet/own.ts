@@ -9,22 +9,35 @@ export type DotPetPicture = string | DotPetPictures
 
 const POSES = ['sit', 'happy', 'busy', 'worried', 'asleep'] as const
 
-/** What is wrong with it, one line for each picture that cannot be used. */
-export function problemsOf(picture: DotPetPicture): string[] {
-  const drawn: Partial<Record<string, unknown>> =
-    typeof picture === 'string' ? { sit: picture } : picture
-  return POSES.flatMap((pose) => {
-    if (pose !== 'sit' && drawn[pose] === undefined) return []
-    const problem = problemOf(drawn[pose])
-    return problem ? [`The picture "${pose}" cannot be used: ${problem}.`] : []
-  })
+type Drawn = Partial<Record<(typeof POSES)[number], string>>
+
+/** The pictures of a page and what is wrong with them, whatever it was that the page sent. */
+export function readPictures(picture: unknown): { drawn: Drawn; problems: string[] } {
+  const drawn: Drawn = {}
+  const problems: string[] = []
+  for (const pose of POSES) {
+    let text: unknown
+    try {
+      text =
+        typeof picture !== 'string'
+          ? Reflect.get(Object(picture), pose)
+          : pose === 'sit'
+            ? picture
+            : undefined
+    } catch {
+      // It stays without a picture.
+    }
+    if (pose !== 'sit' && text === undefined) continue
+    const problem = problemOf(text)
+    if (problem) problems.push(`The picture "${pose}" cannot be used: ${problem}.`)
+    else if (typeof text === 'string') drawn[pose] = text
+  }
+  return { drawn, problems }
 }
 
-/** An animal from a page. `null` when there is no picture of how it sits. */
-export function ownAnimal(picture: DotPetPicture): Animal | null {
-  const drawn: Partial<Record<(typeof POSES)[number], string>> =
-    typeof picture === 'string' ? { sit: picture } : picture
-  const good = POSES.filter((pose) => problemOf(drawn[pose]) === '')
+/** An animal from the pictures of a page. `null` when there is none of how it sits. */
+export function ownAnimal(drawn: Drawn): Animal | null {
+  const good = POSES.filter((pose) => drawn[pose] !== undefined)
   if (!good.includes('sit')) return null
   const parts = Object.fromEntries(good.map((pose) => [pose, drawn[pose] ?? '']))
   const sizes = good.map((pose) => ({ pose, ...parse(drawn[pose] ?? '') }))
@@ -33,7 +46,7 @@ export function ownAnimal(picture: DotPetPicture): Animal | null {
   const poses = Object.fromEntries(
     sizes.map(({ pose, columns: wide, rows: high }) => [
       pose,
-      [[pose, Math.floor((columns - wide) / 2), rows - high] as const],
+      { [pose]: [Math.floor((columns - wide) / 2), rows - high] as const },
     ]),
   )
   const has = (pose: (typeof POSES)[number]) => (good.includes(pose) ? pose : 'sit')

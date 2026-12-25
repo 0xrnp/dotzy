@@ -100,7 +100,7 @@ const parts = {
 .###.
 ##...`,
   tailHigh: `
-..##
+..##.
 ...##
 ...##
 ...##
@@ -136,16 +136,17 @@ __####_
 ###++++++++#####
 ###+++++++++####`,
   legs1: `
-###.###...###.###
-##...##...##..###
+###.###...###.###.
+##...##...##..###.
 ###..###..###..###`,
   legs2: `
 .#####.....######
-..####......####.
+.#####.....######
+..#####.....#####
 ..#####.....#####`,
   legs3: `
-.###.###...##.###
-###...##..##...##
+.###.###...##.###.
+###...##..##...##.
 ###...###.###..###`,
   walkTail: `
 .##...
@@ -234,130 +235,30 @@ export const CAT = animal({
   rows: 21,
   parts,
   poses: {
-    sit: [
-      ['tail', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 0],
-    ],
-    sitUp: [
-      ['tailUp', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 0],
-    ],
-    sitOut: [
-      ['tailOut', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 0],
-    ],
-    nod: [
-      ['tailUp', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 1],
-    ],
-    yawn: [
-      ['tail', 19, 14],
-      ['body', 5, 11],
-      ['yawning', 5, 0],
-    ],
-    worried: [
-      ['tail', 19, 14],
-      ['low', 5, 12],
-      ['flat', 5, 2],
-    ],
-    lick: [
-      ['tail', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 1],
-      ['paw', 10, 10],
-    ],
-    rub: [
-      ['tail', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 1],
-      ['pawHigh', 14, 5],
-    ],
-    rubLow: [
-      ['tail', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 1],
-      ['pawHigh', 13, 7],
-    ],
-    stretch: [
-      ['tailHigh', 0, 2],
-      ['bow', 0, 11],
-      ['head', 10, 7],
-    ],
-    crouch: [
-      ['tail', 19, 14],
-      ['low', 5, 12],
-      ['head', 5, 4],
-    ],
-    wiggleLeft: [
-      ['tailUp', 19, 14],
-      ['low', 4, 12],
-      ['head', 5, 4],
-    ],
-    wiggleRight: [
-      ['tailOut', 19, 14],
-      ['low', 6, 12],
-      ['head', 5, 4],
-    ],
-    leap: [
-      ['reach', 2, 5],
-      ['head', 5, 0],
-    ],
-    walk1: [
-      ['walkTail', 0, 6],
-      ['side', 2, 12],
-      ['legs1', 2, 18],
-      ['turned', 10, 2],
-    ],
-    walk2: [
-      ['walkTail2', 0, 5],
-      ['side', 2, 11],
-      ['legs2', 2, 17],
-      ['legs2', 2, 18],
-      ['turned', 10, 1],
-    ],
-    walk3: [
-      ['walkTail', 0, 6],
-      ['side', 2, 12],
-      ['legs3', 2, 18],
-      ['turned', 10, 2],
-    ],
-    curl: [['curl', 1, 10]],
-    curlIn: [['curlIn', 1, 10]],
-    ballLow: [
-      ['tail', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 0],
-      ['ball', 0, 17],
-    ],
-    ballPat: [
-      ['tailUp', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 0],
-      ['patLeft', 2, 13],
-      ['ball', 0, 13],
-    ],
-    ballMid: [
-      ['tailUp', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 0],
-      ['ball', 0, 9],
-    ],
-    ballHigh: [
-      ['tail', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 0],
-      ['ball', 0, 5],
-    ],
-    ballDown: [
-      ['tailOut', 19, 14],
-      ['body', 5, 11],
-      ['head', 5, 0],
-      ['ball', 0, 12],
-    ],
+    sit: { tail: [19, 14], body: [5, 11], head: [5, 0] },
+    sitUp: { tailUp: [19, 14], body: [5, 11], head: [5, 0] },
+    sitOut: { tailOut: [19, 14], body: [5, 11], head: [5, 0] },
+    nod: { tailUp: [19, 14], body: [5, 11], head: [5, 1] },
+    yawn: { tail: [19, 14], body: [5, 11], yawning: [5, 0] },
+    worried: { tail: [19, 14], low: [5, 12], flat: [5, 2] },
+    lick: { tail: [19, 14], body: [5, 11], head: [5, 1], paw: [10, 10] },
+    rub: { tail: [19, 14], body: [5, 11], head: [5, 1], pawHigh: [14, 5] },
+    rubLow: { tail: [19, 14], body: [5, 11], head: [5, 1], pawHigh: [13, 7] },
+    stretch: { tailHigh: [0, 2], bow: [0, 11], head: [10, 7] },
+    crouch: { tail: [19, 14], low: [5, 12], head: [5, 4] },
+    wiggleLeft: { tailUp: [19, 14], low: [4, 12], head: [5, 4] },
+    wiggleRight: { tailOut: [19, 14], low: [6, 12], head: [5, 4] },
+    leap: { reach: [2, 5], head: [5, 0] },
+    walk1: { walkTail: [0, 6], side: [2, 12], legs1: [2, 18], turned: [10, 2] },
+    walk2: { walkTail2: [0, 5], side: [2, 11], legs2: [2, 17], turned: [10, 1] },
+    walk3: { walkTail: [0, 6], side: [2, 12], legs3: [2, 18], turned: [10, 2] },
+    curl: { curl: [1, 10] },
+    curlIn: { curlIn: [1, 10] },
+    ballLow: { tail: [19, 14], body: [5, 11], head: [5, 0], ball: [0, 17] },
+    ballPat: { tailUp: [19, 14], body: [5, 11], head: [5, 0], patLeft: [2, 13], ball: [0, 13] },
+    ballMid: { tailUp: [19, 14], body: [5, 11], head: [5, 0], ball: [0, 9] },
+    ballHigh: { tail: [19, 14], body: [5, 11], head: [5, 0], ball: [0, 5] },
+    ballDown: { tailOut: [19, 14], body: [5, 11], head: [5, 0], ball: [0, 12] },
   },
   movements: {
     busy: [

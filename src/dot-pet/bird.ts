@@ -37,7 +37,7 @@ const parts = {
 ....#######..
 ...#########.
 ..####@@####.
-_ooo#@@####.
+_ooo##@@####.
 ooo_########.
 ooo_########.
 ___#########.`,
@@ -175,86 +175,20 @@ export const BIRD = animal({
   rows: 18,
   parts,
   poses: {
-    sit: [
-      ['legs', 9, 15],
-      ['body', 1, 6],
-      ['head', 10, 0],
-    ],
-    sitLow: [
-      ['legs', 9, 15],
-      ['body', 1, 7],
-      ['head', 10, 1],
-    ],
-    sing: [
-      ['legs', 9, 15],
-      ['body', 1, 6],
-      ['singing', 10, 0],
-    ],
-    singLow: [
-      ['legs', 9, 15],
-      ['body', 1, 7],
-      ['turned', 10, 1],
-    ],
-    aside: [
-      ['legs', 9, 15],
-      ['body', 1, 6],
-      ['turned', 10, 0],
-    ],
-    fluff: [
-      ['legs', 9, 15],
-      ['fluffy', 1, 6],
-      ['head', 10, 1],
-    ],
-    fluffLeft: [
-      ['legs', 9, 15],
-      ['fluffy', 0, 6],
-      ['head', 9, 1],
-    ],
-    preen: [
-      ['legs', 9, 15],
-      ['fluffy', 1, 6],
-      ['back', 6, 1],
-    ],
-    preenLow: [
-      ['legs', 9, 15],
-      ['fluffy', 1, 6],
-      ['back', 5, 3],
-    ],
-    peckUp: [
-      ['seeds', 14, 17],
-      ['legs', 7, 15],
-      ['bent', 0, 6],
-      ['turned', 10, 3],
-    ],
-    peckDown: [
-      ['fewer', 14, 17],
-      ['legs', 7, 15],
-      ['bent', 0, 6],
-      ['pecking', 12, 8],
-    ],
-    worried: [
-      ['legs', 10, 15],
-      ['tight', 1, 6],
-      ['thin', 10, 0],
-    ],
-    flapUp: [
-      ['legsUp', 7, 14],
-      ['wingsUp', 1, 2],
-      ['front', 6, 1],
-    ],
-    flapDown: [
-      ['legsUp', 7, 14],
-      ['wingsDown', 1, 2],
-      ['front', 6, 0],
-    ],
-    ball: [
-      ['legs', 8, 15],
-      ['ball', 2, 4],
-    ],
-    ballIn: [
-      ['legs', 8, 15],
-      ['ballIn', 2, 4],
-    ],
+    sit: { legs: [9, 15], body: [1, 6], head: [10, 0] },
+    sitLow: { legs: [9, 15], body: [1, 7], head: [10, 1] },
+    sing: { legs: [9, 15], body: [1, 6], singing: [10, 0] },
+    fluff: { legs: [9, 15], fluffy: [1, 6], head: [10, 1] },
+    fluffLeft: { legs: [9, 15], fluffy: [0, 6], head: [9, 1] },
+    preen: { legs: [9, 15], fluffy: [1, 6], back: [6, 1] },
+    preenLow: { legs: [9, 15], fluffy: [1, 6], back: [5, 3] },
+    peckUp: { seeds: [14, 17], legs: [7, 15], bent: [0, 6], turned: [10, 3] },
+    peckDown: { fewer: [14, 17], legs: [7, 15], bent: [0, 6], pecking: [12, 8] },
+    worried: { legs: [10, 15], tight: [1, 6], thin: [10, 0] },
+    flapUp: { legsUp: [7, 14], wingsUp: [1, 2], front: [6, 1] },
+    flapDown: { legsUp: [7, 14], wingsDown: [1, 2], front: [6, 0] },
+    ball: { legs: [8, 15], ball: [2, 4] },
+    ballIn: { legs: [8, 15], ballIn: [2, 4] },
   },
   movements: {
     busy: [
@@ -273,11 +207,11 @@ export const BIRD = animal({
     ],
     happy: [
       ['sing', 0.3, { eyes: 'arc', sends: ['note', 20, 2] }],
-      ['singLow', 0.16, { eyes: 'arc' }],
+      ['sitLow', 0.16, { eyes: 'arc' }],
       ['sing', 0.22, { eyes: 'arc' }],
-      ['singLow', 0.16, { eyes: 'arc' }],
+      ['sitLow', 0.16, { eyes: 'arc' }],
       ['sing', 0.5, { eyes: 'arc', sends: ['note', 20, 2] }],
-      ['aside', 0.9, { eyes: 'arc' }],
+      ['sit', 0.9, { eyes: 'arc' }],
       ['sit', 1.8, { eyes: 'arc' }],
     ],
     worried: [
@@ -326,13 +260,13 @@ export const BIRD = animal({
     stroked: [
       ['fluff', 0.4, { eyes: 'arc', sends: ['heart', 17, 0] }],
       ['sing', 0.2, { eyes: 'arc' }],
-      ['singLow', 0.14, { eyes: 'arc' }],
+      ['sitLow', 0.14, { eyes: 'arc' }],
       ['sing', 0.3, { eyes: 'arc', sends: ['note', 20, 2] }],
       ['fluff', 0.6, { eyes: 'arc' }],
     ],
     walks: [
-      ['aside', 0.17, { jump: 3 }],
-      ['singLow', 0.08],
+      ['sit', 0.17, { jump: 3, head: 1 }],
+      ['sitLow', 0.08, { head: 1 }],
     ],
     jumps: [
       ['sitLow', 0.24, { look: [0, -1] }],
@@ -357,7 +291,7 @@ export const BIRD = animal({
       ['preen', 0.3],
     ],
     [
-      ['aside', 0.7],
+      ['sit', 0.7],
       ['sit', 0.4],
       ['sitLow', 0.12],
       ['sit', 0.12],
@@ -366,11 +300,11 @@ export const BIRD = animal({
     ],
     [
       ['sing', 0.24, { sends: ['note', 20, 2] }],
-      ['singLow', 0.12],
+      ['sitLow', 0.12],
       ['sing', 0.16],
-      ['singLow', 0.12],
+      ['sitLow', 0.12],
       ['sing', 0.5, { sends: ['note', 20, 2] }],
-      ['aside', 0.4],
+      ['sit', 0.4],
     ],
     [
       ['fluff', 0.3, { eyes: 'line' }],

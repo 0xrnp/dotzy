@@ -18,8 +18,8 @@ import { BIRD } from './bird'
 import { CAT } from './cat'
 import { DOG } from './dog'
 import { FROG } from './frog'
-import { type DotPetPicture, ownAnimal, problemsOf } from './own'
-import { BIG, type DotPetMood, FAINT, Pet, posterOf, SMALL } from './pet'
+import { type DotPetPicture, ownAnimal, readPictures } from './own'
+import { BIG, type DotPetMood, FAINT, MOODS, Pet, posterOf, SMALL } from './pet'
 import { ACCENT, COAT, SHADE } from './picture'
 import './dot-pet.css'
 
@@ -80,22 +80,23 @@ export interface DotPetProps extends Omit<HTMLAttributes<HTMLElement>, 'children
 /** Milliseconds that the words for a press stay. */
 const SAID_FOR = 2400
 
-/** The animal of a page, also when its pictures are new objects in every render. */
+/** Also when the page makes new objects of the same pictures in every render. */
 function useAnimal(kind: DotPetKind, picture: DotPetPicture | undefined): Animal {
-  const written = picture === undefined ? '' : JSON.stringify(picture)
-  const own = useMemo(() => (written ? ownAnimal(JSON.parse(written)) : null), [written])
+  const read = picture == null ? null : readPictures(picture)
+  const written = JSON.stringify(read?.drawn ?? {})
+  const own = useMemo(() => ownAnimal(JSON.parse(written)), [written])
+  const problems = read?.problems.join('\n') ?? ''
   useEffect(() => {
-    if (!written || !inDevelopment()) return
-    for (const problem of problemsOf(JSON.parse(written))) console.error(`DotPet: ${problem}`)
-  }, [written])
-  return own ?? KINDS[kind] ?? CAT
+    if (problems && inDevelopment()) console.error(`DotPet: ${problems}`)
+  }, [problems])
+  return own ?? (Object.hasOwn(KINDS, kind) ? KINDS[kind] : CAT)
 }
 
 /** A small animal of dots that looks at the pointer, has habits of its own, and can be stroked. */
 export function DotPet({
   kind = 'cat',
   name,
-  mood,
+  mood: asked,
   walks = false,
   decorative = false,
   size = 3,
@@ -106,6 +107,7 @@ export function DotPet({
   ...rest
 }: DotPetProps) {
   const animal = useAnimal(kind, picture)
+  const mood = MOODS.find((known) => known === asked)
   const gap = Math.min(40, Math.max(2, Math.round(size) || 3))
   const live = useLive()
   const wasThere = useRef(!live)

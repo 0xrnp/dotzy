@@ -5,7 +5,9 @@ import { AHEAD, type Animal, type Beat, compose, type Movement } from './animal'
 import { ACCENT, NOTHING, SHADE } from './picture'
 import { drawSpark, type Spark, sparksOf } from './sparks'
 
-export type DotPetMood = 'happy' | 'busy' | 'worried' | 'asleep'
+export const MOODS = ['happy', 'busy', 'worried', 'asleep'] as const
+
+export type DotPetMood = (typeof MOODS)[number]
 
 /** Rows of dots over the animal, for hearts and the like. They take no room on the page. */
 export const ABOVE = 10
@@ -38,6 +40,12 @@ const BLINKS_TWICE: Movement = [
   ['sit', 0.14],
   ['sit', 0.1, { eyes: 'line' }],
 ]
+
+/** Pixels between dots, as near to what was asked for as whole pixels of this screen allow. */
+function onScreen(gap: number): number {
+  const density = Math.min(3, devicePixelRatio || 1)
+  return Math.round(gap * density) / density
+}
 
 /** The pose for a mood where nothing moves, and on a server. */
 export const posterOf = (animal: Animal, mood: DotPetMood | undefined): Beat =>
@@ -73,6 +81,8 @@ export class Pet {
   #age = 0
   #timer: ReturnType<typeof setTimeout> | undefined
   #sparks: Spark[] = []
+  /** Until somebody sees it, it has not come to the page yet. */
+  #here = false
   #paused = false
   #inSight = true
 
@@ -122,10 +132,11 @@ export class Pet {
     this.#board = new DotBoard(canvas, {
       columns: animal.columns,
       rows: animal.rows + ABOVE,
-      gap,
+      gap: onScreen(gap),
       motion,
       grain: 0,
       onStep: (dt, now) => this.#step(dt, now),
+      onScreen: () => this.#board.update({ gap: onScreen(this.#options.gap) }),
     })
     this.#coat = this.#board.tone(color)
     this.#accent = this.#board.tone('accent')
@@ -133,6 +144,7 @@ export class Pet {
     this.#sleeps = options.mood === 'asleep'
     this.#fill()
     if (wasThere || motion === 'off') {
+      this.#here = true
       this.#board.go()
       this.#board.settle()
     } else this.#board.whenSeen(() => this.#arrive())
@@ -151,11 +163,17 @@ export class Pet {
 
   update(options: PetOptions): void {
     const old = this.#options
-    this.#options = options
     const { animal, gap, motion, color, mood, walks } = options
+    if (Object.entries(old).every(([key, value]) => Reflect.get(options, key) === value)) return
+    this.#options = options
     this.#coat = this.#board.tone(color)
-    this.#board.update({ columns: animal.columns, rows: animal.rows + ABOVE, gap, motion })
-    if (gap !== old.gap || walks !== old.walks) this.#place(!walks)
+    this.#board.update({
+      columns: animal.columns,
+      rows: animal.rows + ABOVE,
+      gap: onScreen(gap),
+      motion,
+    })
+    this.#place(walks !== old.walks)
     if (mood === old.mood && motion === old.motion && animal === old.animal) {
       this.#draw()
       return
@@ -318,6 +336,8 @@ export class Pet {
         this.#go(this.#any() * this.#room)
       } else this.#play(habits[this.#nextHabit++ % habits.length] ?? BLINK, () => this.#sit())
     })
+    // The pointer may have moved while it was doing something else.
+    if (this.#alone < BORED_AFTER) this.#see()
   }
 
   #show(beat: Beat): void {
@@ -330,7 +350,7 @@ export class Pet {
   }
 
   #send([, , glance]: Beat, held?: number): void {
-    if (!glance?.sends || this.#options.motion === 'off') return
+    if (!glance?.sends || (held === undefined && this.#options.motion !== 'lively')) return
     const [name, column, row] = glance.sends
     const { columns } = this.#options.animal
     const left = this.#flipped ? columns - 1 - column : column
@@ -375,6 +395,7 @@ export class Pet {
 
   #draw(): void {
     this.#fill()
+    if (!this.#here) return
     const [, seconds, glance] = this.#beat
     this.#board.next.delay.fill(0)
     this.#board.go(
@@ -385,6 +406,7 @@ export class Pet {
   }
 
   #arrive(): void {
+    this.#here = true
     const { columns, rows } = this.#board
     const { delay } = this.#board.next
     for (let dot = 0; dot < delay.length; dot++)
@@ -495,13 +517,14 @@ export class Pet {
   #move(dt: number): void {
     const { animal, gap } = this.#options
     const { walks } = animal.movements
-    // One that hops stands still between two hops.
+    // One that hops stands still between two hops, and lands before it sits.
     const hops = walks.some(([, , glance]) => glance?.jump)
+    const flies = Boolean(this.#beat[2]?.jump)
     if (this.#goesTo === null || !walks.includes(this.#beat)) return
-    if (hops && !this.#beat[2]?.jump) return
     const far = this.#goesTo - this.#x
-    const step = animal.pace * gap * dt
+    const step = !hops || flies ? animal.pace * gap * dt : 0
     if (Math.abs(far) > step && !this.#body.matches(':focus-visible')) {
+      if (step === 0) return
       this.#x += Math.sign(far) * step
       this.#place()
       if (far < 0 !== this.#flipped) this.#go(this.#goesTo)
@@ -509,8 +532,8 @@ export class Pet {
     }
     if (Math.abs(far) <= step) this.#x = this.#goesTo
     this.#place()
+    if (flies && this.#age < this.#beat[1]) return
     this.#goesTo = null
-    this.#canvas.style.transform = ''
     this.#sit()
   }
 

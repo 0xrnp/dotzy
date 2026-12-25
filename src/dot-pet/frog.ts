@@ -44,7 +44,7 @@ const parts = {
 .#################.
 ###################
 ####___________####
-##_____________oo##
+##_______________##
 .#####_____#######.
 ...#############...`,
   body: `
@@ -107,53 +107,17 @@ export const FROG = animal({
   rows: 17,
   parts,
   poses: {
-    sit: [
-      ['body', 3, 10],
-      ['head', 3, 1],
-    ],
-    sitThroat: [
-      ['throat', 3, 10],
-      ['head', 3, 1],
-    ],
-    squat: [
-      ['squat', 3, 13],
-      ['head', 3, 4],
-    ],
-    doze: [
-      ['doze', 3, 13],
-      ['head', 3, 5],
-    ],
-    mouth: [
-      ['body', 3, 10],
-      ['mouth', 3, 1],
-    ],
-    gulp: [
-      ['body', 3, 10],
-      ['gulp', 3, 1],
-    ],
-    worried: [
-      ['squat', 3, 13],
-      ['scared', 4, 2],
-    ],
-    leap: [
-      ['leaping', 3, 9],
-      ['head', 3, 0],
-    ],
-    fly1: [
-      ['body', 3, 10],
-      ['head', 3, 1],
-      ['fly', 22, 1],
-    ],
-    fly2: [
-      ['body', 3, 10],
-      ['head', 3, 1],
-      ['fly2', 21, 0],
-    ],
-    tongue: [
-      ['body', 3, 10],
-      ['mouth', 3, 1],
-      ['tongue', 18, 1],
-    ],
+    sit: { body: [3, 10], head: [3, 1] },
+    sitThroat: { throat: [3, 10], head: [3, 1] },
+    squat: { squat: [3, 13], head: [3, 4] },
+    doze: { doze: [3, 13], head: [3, 5] },
+    mouth: { body: [3, 10], mouth: [3, 1] },
+    gulp: { body: [3, 10], gulp: [3, 1] },
+    worried: { squat: [3, 13], scared: [4, 2] },
+    leap: { leaping: [3, 9], head: [3, 0] },
+    fly1: { body: [3, 10], head: [3, 1], fly: [22, 1] },
+    fly2: { body: [3, 10], head: [3, 1], fly2: [21, 0] },
+    tongue: { body: [3, 10], mouth: [3, 1], tongue: [18, 1] },
   },
   movements: {
     busy: [
