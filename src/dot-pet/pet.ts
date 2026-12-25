@@ -330,7 +330,7 @@ export class Pet {
       if (this.#alone > TIRED_AFTER) {
         this.#sleeps = true
         this.#play(movements.liesDown, () => this.#live())
-      } else if (this.#rests % 3 > 0 || habits.length === 0) {
+      } else if (this.#rests % 2 > 0 || habits.length === 0) {
         this.#play(this.#any() < 0.25 ? BLINKS_TWICE : BLINK, () => this.#sit())
       } else if (this.#room > 0 && this.#alone > BORED_AFTER && this.#any() < 0.4) {
         this.#go(this.#any() * this.#room)
@@ -400,7 +400,7 @@ export class Pet {
     this.#board.next.delay.fill(0)
     this.#board.go(
       glance?.slow
-        ? { seconds: seconds * 0.85, ease: 'glide' }
+        ? { seconds: seconds * 0.65, ease: 'glide' }
         : { seconds: Math.min(0.12, seconds * 0.8), ease: 'settle' },
     )
   }

@@ -223,6 +223,8 @@ export const BIRD = animal({
     asleep: [
       ['ball', 1.6, { eyes: 'bowl', slow: true }],
       ['ballIn', 1.5, { eyes: 'bowl', slow: true, sends: ['z', 13, 3] }],
+      ['ball', 1.6, { eyes: 'bowl', slow: true }],
+      ['ballIn', 1.5, { eyes: 'bowl', slow: true }],
     ],
     cheers: [
       ['sitLow', 0.1, { eyes: 'arc' }],

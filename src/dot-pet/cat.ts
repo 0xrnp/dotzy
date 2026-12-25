@@ -293,6 +293,8 @@ export const CAT = animal({
     asleep: [
       ['curl', 1.9, { eyes: 'bowl', slow: true }],
       ['curlIn', 1.7, { eyes: 'bowl', slow: true, sends: ['z', 8, 8] }],
+      ['curl', 1.9, { eyes: 'bowl', slow: true }],
+      ['curlIn', 1.7, { eyes: 'bowl', slow: true }],
     ],
     cheers: [
       ['crouch', 0.12, { eyes: 'arc' }],

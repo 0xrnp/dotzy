@@ -147,6 +147,8 @@ export const FROG = animal({
     asleep: [
       ['squat', 1.9, { eyes: 'bowl', slow: true }],
       ['doze', 1.6, { eyes: 'bowl', slow: true, sends: ['z', 14, 4] }],
+      ['squat', 1.9, { eyes: 'bowl', slow: true }],
+      ['doze', 1.6, { eyes: 'bowl', slow: true }],
     ],
     cheers: [
       ['squat', 0.14, { eyes: 'arc' }],

@@ -292,6 +292,8 @@ export const DOG = animal({
     asleep: [
       ['lie', 2, { eyes: 'bowl', slow: true }],
       ['lieIn', 1.7, { eyes: 'bowl', slow: true, sends: ['z', 9, 7] }],
+      ['lie', 2, { eyes: 'bowl', slow: true }],
+      ['lieIn', 1.7, { eyes: 'bowl', slow: true }],
     ],
     cheers: [
       ['crouch', 0.1],

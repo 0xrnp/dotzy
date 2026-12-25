@@ -14,7 +14,7 @@ export interface Glance {
   head?: number | undefined
   /** Leaves the ground for this moment, and is this many dots high in the middle of it. */
   jump?: number | undefined
-  /** The dots take all of the moment to change, as in a breath. */
+  /** The dots take most of the moment to change, as in a breath. */
   slow?: boolean | undefined
   /** Small dots that leave from here. */
   sends?: readonly [spark: SparkName, column: number, row: number] | undefined
