@@ -1,0 +1,84 @@
+@layer dotwork {
+  .dw-suggestions {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    container-type: inline-size;
+  }
+  /* The room around it is for the outline of a chip, which a box that scrolls would cut off. */
+  .dw-suggestions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 10px;
+    margin: -5px;
+    padding: 5px 5px 12px;
+  }
+  .dw-suggestions-chip {
+    position: relative;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 5px 12px;
+    border: 1px solid var(--dw-edge);
+    border-radius: var(--dw-radius);
+    background: none;
+    color: var(--dw-ink);
+    font: inherit;
+    font-size: 0.875em;
+    font-variation-settings: inherit;
+    line-height: 1.5;
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition:
+      border-color var(--dw-move-snap),
+      translate var(--dw-move-snap);
+  }
+  .dw-suggestions-chip:focus-visible {
+    outline: 2px solid var(--dw-accent);
+    /* Inside, to keep off the wire. */
+    outline-offset: -2px;
+  }
+  .dw-suggestions-chip:hover:not([aria-disabled]) {
+    border-color: var(--dw-ink);
+  }
+  .dw-suggestions-chip:active:not([aria-disabled]) {
+    translate: 0 1px;
+  }
+  .dw-suggestions-chip[aria-disabled] {
+    border-color: var(--dw-line);
+    color: var(--dw-quiet);
+    cursor: not-allowed;
+  }
+  .dw-suggestions-chip[aria-busy] {
+    cursor: progress;
+  }
+  .dw-suggestions-wire {
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    height: 12px;
+  }
+  .dw-suggestions-chip:dir(rtl) > .dw-suggestions-wire {
+    transform: scaleX(-1);
+  }
+  .dw-suggestions-failed {
+    color: var(--dw-hot);
+    font-size: 0.875em;
+  }
+  /* On a phone they stay in one row, which goes on past the edge of the screen. */
+  @container (max-width: 30rem) {
+    .dw-suggestions-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: 5px 40px;
+      scrollbar-width: none;
+    }
+    .dw-suggestions-chip {
+      flex: none;
+      max-width: 82cqw;
+    }
+  }
+}
