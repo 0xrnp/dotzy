@@ -83,9 +83,29 @@ library. To use your own, give `highlight` a function that returns tokens.
 
 ## Markdown and MDX
 
-`mdxComponents` makes a post in MDX out of these components:
+`Markdown` draws a post from its text, with tables, tasks, footnotes, notes such as
+`> [!TIP]`, and code with a title and marked lines (`ts title="queue.ts" {2,4-6}`
+after the fence). Take off the lines between `---` at the start of a file first.
+Only pictures of your own site load, unless you say `images="all"`.
+
+```tsx
+import { Article, Markdown } from 'dotzy'
+
+export function Post({ title, text }: { title: string; text: string }) {
+  return (
+    <Article title={title} contents>
+      <Markdown images="all">{text}</Markdown>
+    </Article>
+  )
+}
+```
+
+For formulas, `renderMath` gets the TeX of each one and returns what KaTeX or Temml
+makes of it. Without it the source is shown as code.
+
+`mdxComponents` makes a post in MDX out of the same components:
 `<Content components={mdxComponents} />`. It needs no MDX package of its own.
-For HTML from a Markdown tool, wrap it in `Prose`.
+For HTML from another tool, use `Prose`.
 
 ```tsx
 import { Prose } from 'dotzy'

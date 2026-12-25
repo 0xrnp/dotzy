@@ -13,6 +13,7 @@ the key stays.
 | For                                  | Use                                |
 | ------------------------------------ | ---------------------------------- |
 | a chat                               | `Conversation`, `PromptInput`      |
+| an answer in Markdown                | `Markdown`                         |
 | next questions, speaking             | `Suggestions`, `VoiceInput`        |
 | what the model thought               | `Thinking`                         |
 | one call of a tool, and asking first | `ToolCall`                         |
@@ -73,10 +74,37 @@ export function Chat({ ask }: { ask: (text: string, signal: AbortSignal) => Prom
 }
 ```
 
-Text is shown as plain text. Give `renderContent` to show Markdown, and only as
-HTML that you have cleaned: a model's answer is not trusted input. Without
-`onStop` the stop button cannot be pressed. Pass the signal on to your request, so
-that it really ends.
+Without `onStop` the stop button cannot be pressed. Pass the signal on to your
+request, so that it really ends.
+
+## An answer in Markdown
+
+Text is shown as plain text until `renderContent` draws it. `Markdown` draws an
+answer while it is written: what is still open is shown as if it were closed, and
+what is finished is not drawn again. Keep the function outside your component, or
+every message is drawn each time one grows.
+
+```tsx
+import { Conversation, type ConversationMessage, Markdown } from 'dotzy'
+
+const renderContent = ({ role, content, state }: ConversationMessage) =>
+  role === 'assistant' ? (
+    <Markdown streaming={state === 'streaming'} headingLevel={3} dir="auto">
+      {content}
+    </Markdown>
+  ) : (
+    <div style={{ whiteSpace: 'pre-wrap' }}>{content}</div>
+  )
+
+export function Answers({ messages }: { messages: ConversationMessage[] }) {
+  return <Conversation label="chat" messages={messages} renderContent={renderContent} />
+}
+```
+
+A model's answer is not trusted input, and `Markdown` does not trust it. HTML is
+shown as text, links go only to the web, to mail and to your own site, and a picture
+on another site is a link until somebody presses it: an address can carry away what
+the model has read. `images` says which sites you trust.
 
 ## Asking before a tool runs
 
