@@ -24,6 +24,7 @@ export const OTHER_NAMES = {
   'date-picker': ['calendar', 'date input'],
   'date-range': ['period', 'from to'],
   dialog: ['modal', 'popup', 'lightbox', 'overlay'],
+  dock: ['mac dock', 'magnify', 'taskbar', 'app launcher'],
   donut: ['pie chart'],
   'dot-fireworks': ['celebration', 'confetti', 'launch', 'birthday'],
   'dot-globe': ['earth', 'world', 'globe', '3d'],

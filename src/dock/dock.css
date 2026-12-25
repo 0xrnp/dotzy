@@ -1,0 +1,163 @@
+@layer dotzy {
+  /* As wide as there is room, because that is how far the row may swell. */
+  .dz-dock {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+  }
+  .dz-dock-row {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    padding: 10px 10px 4px;
+    /* A swipe up or down is still for the page. */
+    touch-action: pan-y;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+  /* The box around it opens with the row, so only this one thing is laid out again. */
+  .dz-dock-row::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--dz-dock-left, 0px);
+    right: var(--dz-dock-right, 0px);
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-raised);
+    content: "";
+  }
+  .dz-dock-item {
+    position: relative;
+    flex: 0 1 48px;
+    width: 48px;
+    min-width: 24px;
+    transform: translateX(var(--dz-dock-shift, 0px));
+  }
+  .dz-dock-press {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--dz-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+    text-decoration: none;
+    outline: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-drag: none;
+  }
+  .dz-dock-press[data-disabled] {
+    color: var(--dz-faint);
+    cursor: not-allowed;
+  }
+  /* It grows up, away from its wire. */
+  .dz-dock-box {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    border: 1px solid var(--dz-line);
+    border-radius: var(--dz-radius);
+    background: var(--dz-ground);
+    transform: scale(var(--dz-dock-scale, 1));
+    transform-origin: bottom;
+  }
+  .dz-dock-item[data-near] {
+    z-index: 1;
+  }
+  .dz-dock-item[data-near] .dz-dock-box {
+    border-color: var(--dz-edge);
+  }
+  /* Dots come up in the one that is reached. */
+  .dz-dock-box::before {
+    position: absolute;
+    inset: 2px;
+    background: var(--dz-line);
+    mask: var(--dz-fill);
+    opacity: 0;
+    transition: opacity var(--dz-move-settle);
+    content: "";
+  }
+  .dz-dock-item[data-near] .dz-dock-press:not([data-disabled]) .dz-dock-box::before {
+    opacity: 1;
+  }
+  .dz-dock-press:focus-visible .dz-dock-box {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 2px;
+  }
+  .dz-dock-icon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 1.5em;
+    line-height: 1;
+    transition: scale var(--dz-move-pop);
+  }
+  .dz-dock-press:active:not([data-disabled]) .dz-dock-icon {
+    scale: 0.8;
+  }
+  .dz-dock-icon > :is(svg, img) {
+    width: 50%;
+    height: 50%;
+    object-fit: contain;
+  }
+  .dz-dock-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 16px;
+    padding: 0 3px;
+    background: var(--dz-accent);
+    color: var(--dz-ground);
+    font-size: 0.7em;
+    font-weight: var(--dz-weight-strong);
+    line-height: 16px;
+    text-align: center;
+  }
+  /* It is inside the box that grows, and keeps its own size. */
+  .dz-dock-name {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: max-content;
+    max-width: min(220px, 100vw - 8px);
+    padding: 5px 10px;
+    border-radius: var(--dz-radius);
+    background: var(--dz-accent);
+    color: var(--dz-ground);
+    font-size: 0.875em;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(calc(-50% + var(--dz-dock-aside, 0px)))
+      scale(calc(1 / var(--dz-dock-scale, 1))) translateY(-8px);
+    transform-origin: bottom;
+    transition: opacity var(--dz-move-snap);
+  }
+  .dz-dock-item[data-near] .dz-dock-name {
+    opacity: 1;
+  }
+  /* Read out all the time, but a long one would make the page wider while nobody sees it. */
+  .dz-dock-item:not([data-near]) .dz-dock-name {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: none;
+  }
+  .dz-dock-wire.dz-wire {
+    width: 100%;
+    height: 14px;
+    /* In a full row the far ones get smaller than their place, and so do their wires. */
+    clip-path: inset(0 calc(50% * (1 - min(1, var(--dz-dock-scale, 1)))));
+  }
+}
