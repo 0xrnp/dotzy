@@ -1,7 +1,9 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Tour, type TourProps, type TourStep } from '.'
+import { cramped } from './light'
 
 const steps: TourStep[] = [
   { id: 'hello', title: 'Hello', children: 'Two things to see.' },
@@ -137,8 +139,79 @@ describe('Tour', () => {
     expect(heading()).toBe('Hello')
   })
 
+  it('begins at the start again when the page opens it', async () => {
+    const { rerender } = render(<Page open />)
+    await press('Next')
+    expect(heading()).toBe('Your inbox')
+    rerender(<Page open={false} />)
+    rerender(<Page open />)
+    expect(heading()).toBe('Hello')
+  })
+
+  it.each([undefined, 'a'])('comes past two steps with one id, with step %s', async (first) => {
+    const twice = ['a', 'b', 'b', 'c'].map((id, i) => ({ id, title: `Stop ${i + 1}` }))
+    function Kept() {
+      const [step, setStep] = useState(first)
+      return <Page steps={twice} open step={step} onStepChange={first ? setStep : undefined} />
+    }
+    render(<Kept />)
+    const seen = [heading()]
+    for (let i = 0; i < 3; i++) {
+      await press('Next')
+      seen.push(heading())
+    }
+    await press('Back')
+    expect([...seen, heading()]).toEqual(['Stop 1', 'Stop 2', 'Stop 3', 'Stop 4', 'Stop 3'])
+  })
+
+  it('takes the focus back when the page goes on from an element in use', async () => {
+    const { rerender } = render(<Page open step="write" />)
+    await vi.waitFor(() => expect(document.activeElement?.textContent).toContain('Done'))
+    screen.getByText('write').focus()
+    rerender(<Page open step="inbox" />)
+    expect(document.activeElement?.textContent).toContain('Next')
+    // Something of the page may bring the focus back there, such as a menu that closes.
+    const write = screen.getByText('write')
+    const pressed = vi.fn()
+    write.addEventListener('click', pressed)
+    write.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(pressed).not.toHaveBeenCalled()
+    expect(document.activeElement?.textContent).toContain('Next')
+  })
+
+  it('waits for ever if asked to', () => {
+    vi.useFakeTimers()
+    render(<Page parts={false} open defaultStep="inbox" wait={Infinity} />)
+    act(() => vi.advanceTimersByTime(100_000))
+    expect(heading()).toBe('Your inbox')
+  })
+
+  it('leaves out a step whose target cannot be looked for', () => {
+    vi.useFakeTimers()
+    const target = () => {
+      throw new Error('no such thing')
+    }
+    render(<Page steps={[{ id: 'a', title: 'A', target }, ...steps]} open wait={100} />)
+    expect(screen.getByRole('dialog').textContent).toContain('Waiting')
+    act(() => vi.advanceTimersByTime(101))
+    expect(heading()).toBe('Hello')
+  })
+
   it('has nothing to show without steps', () => {
     render(<Page steps={[]} defaultOpen />)
     expect(screen.queryByRole('dialog')).toBeNull()
+  })
+})
+
+describe('cramped', () => {
+  const words = { width: 340, height: 200 }
+  const view = { width: 1280, height: 800 }
+  it('is what has no room for the words on any side', () => {
+    expect(cramped([0, 200, 1280, 700], words, view)).toBe(true)
+    expect(cramped([0, 0, 1280, 500], words, view)).toBe(false)
+    expect(cramped([0, 300, 1280, 800], words, view)).toBe(false)
+    expect(cramped([0, 0, 300, 800], words, view)).toBe(false)
+    expect(cramped([980, 0, 1280, 800], words, view)).toBe(false)
   })
 })

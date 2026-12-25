@@ -10,6 +10,21 @@ const LINGER = 0.4
 const EVENTS = ['scroll', 'transitionrun', 'animationstart', 'load'] as const
 
 type Box = readonly [left: number, top: number, right: number, bottom: number]
+interface Size {
+  width: number
+  height: number
+}
+
+/** Room for the wire between the words and the element. */
+export const APART = 56
+/** Room between the words and the edge of the window. */
+export const EDGE = 12
+
+/** No side of the element has room for the words, so they have to stand on it. */
+export function cramped([left, top, right, bottom]: Box, words: Size, view: Size): boolean {
+  const [across, down] = [words.width + APART + EDGE, words.height + APART + EDGE]
+  return Math.max(left, view.width - right) < across && Math.max(top, view.height - bottom) < down
+}
 
 /** The dark over the page, with a hole where the light is. It measures only while something moves. */
 export class Light implements Moving {
@@ -23,6 +38,8 @@ export class Light implements Moving {
   /** Share of the way from one element to the next that is still to go. */
   #flying = 0
   motion: Motion = 'lively'
+  /** Hears where the light has to be, in every frame in which something may move. */
+  onLook: ((box: Box) => void) | null = null
 
   constructor(layer: HTMLElement) {
     this.#layer = layer
@@ -61,6 +78,7 @@ export class Light implements Moving {
   step(dt: number): boolean {
     this.#looking -= dt
     const want = this.#where()
+    this.onLook?.(want)
     const old = this.#shown ?? shrunk(want)
     if (this.motion === 'off') this.#flying = 0
     // The page may scroll while it flies, so it follows what is left of the way.

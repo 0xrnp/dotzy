@@ -12,7 +12,7 @@ import type { Tone } from '../engine/wire'
 import { useDotzy } from '../look/provider'
 import { Wire } from '../wire'
 import { WireBeam } from '../wire-beam'
-import { Light } from './light'
+import { APART, cramped, EDGE, Light } from './light'
 import { type TourTarget, useTarget } from './use-target'
 import './tour.css'
 
@@ -71,16 +71,18 @@ export interface TourProps
   onDone?: (() => void) | undefined
   /** Called with the `id` of the step where someone had enough. */
   onSkip?: ((step: string) => void) | undefined
-  /** Milliseconds to wait for an element that is not on the page yet. Then the step is left out. */
+  /**
+   * Milliseconds to wait for an element that is not on the page yet. Then the step is left out.
+   * `Infinity` waits until it comes.
+   */
   wait?: number | undefined
   color?: Tone | undefined
   labels?: Partial<TourLabels> | undefined
 }
 
-/** Room for the wire between the words and the element. */
-const APART = 56
 /** The words stand a little aside, so that the wire has a curve to run along. */
 const ASIDE = 36
+const ONTO = { side: 'shift', align: 'shift' } as const
 const BEAM = { weight: 1.6, taper: false, every: 44 } as const
 const WIRE = { taper: false, swell: 0.4, glow: 0 } as const
 const REACHED =
@@ -122,13 +124,24 @@ export function Tour({
   const words = { ...LABELS, ...labels }
   const { portal, motion } = useDotzy()
   const [openState, setOpenState] = useState(defaultOpen)
-  const [stepState, setStepState] = useState(defaultStep)
   const open = (openProp ?? openState) && steps.length > 0
-  const at = Math.max(
-    0,
-    steps.findIndex(({ id }) => id === (stepProp ?? stepState)),
-  )
+  /** With its place, because an id may be there twice. */
+  const [stop, setStop] = useState({ id: defaultStep, place: -1 })
+  const [wasOpen, setWasOpen] = useState(open)
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    if (open) setStop({ id: defaultStep, place: -1 })
+  }
+  const wanted = stepProp ?? stop.id
+  const at =
+    wanted !== undefined && steps[stop.place]?.id === wanted
+      ? stop.place
+      : Math.max(
+          0,
+          steps.findIndex(({ id }) => id === wanted),
+        )
   const step = steps[at]
+  const key = open && step ? `${at} ${step.id}` : undefined
   const last = at === steps.length - 1
 
   const [layer, setLayer] = useState<HTMLDivElement | null>(null)
@@ -145,12 +158,11 @@ export function Tour({
   const goTo = (index: number) => {
     const next = steps[index]
     if (!next) return
-    if (stepProp === undefined) setStepState(next.id)
+    setStop({ id: next.id, place: index })
     onStepChange?.(next.id)
   }
   const begin = () => {
     back.current = false
-    if (stepProp === undefined) setStepState(defaultStep)
     setOpen(true)
   }
   const end = () => {
@@ -162,7 +174,7 @@ export function Tour({
     setOpen(false)
   }
 
-  const target = useTarget(open ? step?.id : undefined, step?.target, wait, () => {
+  const target = useTarget(key, step?.target, wait, () => {
     // Nothing comes before the first, so from there it goes on.
     if (at === 0) back.current = false
     if (back.current) goTo(at - 1)
@@ -172,9 +184,15 @@ export function Tour({
   const waiting = step?.target !== undefined && target === null
 
   const light = useRef<Light | null>(null)
+  const [tight, setTight] = useState(false)
   useEffect(() => {
     if (!layer) return
     const own = new Light(layer)
+    own.onLook = (box) => {
+      if (!popup.current) return
+      const { offsetWidth: width, offsetHeight: height } = popup.current
+      setTight(cramped(box, { width, height }, { width: innerWidth, height: innerHeight }))
+    }
     light.current = own
     return () => {
       own.destroy()
@@ -191,10 +209,15 @@ export function Tour({
     if (!target || !layer) return
     const { top, bottom, left, right } = target.getBoundingClientRect()
     // The words need room as well.
+    const words = (popup.current?.offsetHeight ?? 0) + APART + EDGE
     const seen =
-      top >= innerHeight * 0.15 && bottom <= innerHeight * 0.7 && left >= 0 && right <= innerWidth
+      top >= innerHeight * 0.15 &&
+      bottom <= innerHeight * 0.7 &&
+      Math.max(top, innerHeight - bottom) >= words &&
+      left >= 0 &&
+      right <= innerWidth
     if (seen) return
-    const large = bottom - top > innerHeight * 0.6
+    const large = bottom - top + 2 * words > innerHeight
     target.scrollIntoView({
       behavior: motion === 'off' ? 'instant' : 'smooth',
       block: large ? 'start' : 'center',
@@ -207,11 +230,19 @@ export function Tour({
   useEffect(() => {
     if (!layer) return
     const turn = (event: KeyboardEvent) => {
-      if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return
+      if (event.altKey || event.ctrlKey || event.metaKey) return
+      const presses = event.key === 'Enter' || event.key === ' '
+      if (event.key !== 'Tab' && !presses) return
       const now = document.activeElement
       const outside = now && now !== document.body && !layer.contains(now) && !free?.contains(now)
       // Such as a menu that the element has opened.
       if (outside && portal?.contains(now)) return
+      if (presses) {
+        if (!outside) return
+        event.preventDefault()
+        onward.current?.focus()
+        return
+      }
       const ring = [...reachable(popup.current), ...reachable(free)]
       const place = now instanceof HTMLElement ? ring.indexOf(now) : -1
       const next = place + (event.shiftKey ? -1 : 1)
@@ -230,6 +261,17 @@ export function Tour({
       layer.removeEventListener('mousedown', stay)
     }
   }, [layer, free, portal])
+
+  // The page may go on while the focus is in the element of the step before, now behind the dark.
+  const before = useRef(key)
+  useEffect(() => {
+    if (key === before.current) return
+    const first = before.current === undefined
+    before.current = key
+    const now = document.activeElement
+    if (first || key === undefined || popup.current?.contains(now) || free?.contains(now)) return
+    onward.current?.focus()
+  }, [key, free])
 
   return (
     <Popover.Root
@@ -262,7 +304,8 @@ export function Tour({
             align={target ? 'start' : 'center'}
             alignOffset={target ? ASIDE : 0}
             sideOffset={target ? APART : ({ positioner }) => -positioner.height / 2}
-            collisionPadding={12}
+            collisionPadding={EDGE}
+            collisionAvoidance={target && tight ? ONTO : undefined}
           >
             <Popover.Popup
               initialFocus={onward}
@@ -318,7 +361,8 @@ export function Tour({
               </div>
             </Popover.Popup>
           </Popover.Positioner>
-          {target ? (
+          {/* Words that stand on the element need no wire, and it would run across them. */}
+          {target && !tight ? (
             <WireBeam from={popup} to={spot} signal="live" color={color} options={BEAM} />
           ) : null}
         </div>

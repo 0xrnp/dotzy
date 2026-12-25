@@ -4,13 +4,24 @@ import { type RefObject, useEffect, useRef, useState } from 'react'
 export type TourTarget = RefObject<Element | null> | string | (() => Element | null)
 
 const SOON = 60
+/** A timer that is asked for more fires at once. */
+const LONGEST = 2 ** 31 - 1
+
+const ask = (target: () => Element | null): Element | null => {
+  try {
+    return target()
+  } catch {
+    // Often it reads something of an element that is not there yet.
+    return null
+  }
+}
 
 const find = (target: TourTarget): Element | null => {
   const found =
     typeof target === 'string'
       ? document.getElementById(target)
       : typeof target === 'function'
-        ? target()
+        ? ask(target)
         : target.current
   // One that is hidden, such as in a closed menu, cannot be shown to anybody.
   return found?.isConnected && (found.checkVisibility?.() ?? true) ? found : null
@@ -44,7 +55,7 @@ export function useTarget(
       if (element) {
         clearTimeout(timer)
         timer = undefined
-      } else timer ??= setTimeout(() => latest.current.onMissing(), wait)
+      } else if (wait <= LONGEST) timer ??= setTimeout(() => latest.current.onMissing(), wait)
     }
     look()
     // A page may change a hundred things at once, and one look at the end of it is enough.
