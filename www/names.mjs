@@ -61,6 +61,7 @@ export const OTHER_NAMES = {
   popover: ['popup', 'dropdown', 'floating'],
   progress: ['progress bar', 'loading', 'meter'],
   'prompt-input': ['chat input', 'composer', 'ai'],
+  radar: ['spider chart', 'web chart', 'star plot'],
   'radio-group': ['radio button', 'options'],
   rating: ['stars', 'review'],
   'scroll-area': ['scrollbar'],

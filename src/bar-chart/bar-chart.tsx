@@ -14,7 +14,8 @@ import { useLocale } from '../look/locale'
 import { useLive } from '../look/use-live'
 import { PlotFigure } from '../plot/figure'
 import { SeriesName, type SignalLabels, wordOf } from '../plot/legend'
-import { lookOf, shareWriter, shortWriter, uniqueKeys, writer } from '../plot/read'
+import { PlotMark } from '../plot/mark'
+import { shareWriter, shortWriter, uniqueKeys, writer } from '../plot/read'
 import { Reader, Readout } from '../plot/reader'
 import { type BarChartKind, type BarModel, type BarRow, readBars } from './bars'
 import './bar-chart.css'
@@ -87,7 +88,6 @@ const Bars = memo(function Bars({ model, series, horizontal, totals }: BarsProps
         <div className="dz-bars-inner">
           {row.bars.map((bar) => {
             const size = percent(bar.to - bar.from)
-            const look = lookOf(bar.series, series[bar.series])
             return (
               <div
                 key={bar.key}
@@ -109,7 +109,7 @@ const Bars = memo(function Bars({ model, series, horizontal, totals }: BarsProps
                       }
                 }
               >
-                <div className="dz-plot-mark" {...look} />
+                <PlotMark index={bar.series} series={series[bar.series]} />
               </div>
             )
           })}
@@ -364,7 +364,7 @@ export function BarChart<Row extends object>({
         <ul className="dz-plot-legend">
           {series.map((one, i) => (
             <li key={one.key}>
-              <span className="dz-plot-mark dz-plot-swatch" {...lookOf(i, one)} />
+              <PlotMark index={i} series={one} className="dz-plot-swatch" />
               <SeriesName series={one} labels={signalLabels} />
             </li>
           ))}

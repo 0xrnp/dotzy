@@ -1,10 +1,3 @@
-import type { CSSProperties } from 'react'
-import { markOf } from '../chart/marks'
-import type { ChartSeries } from '../chart/model'
-import { cssColor } from '../engine/palette'
-import type { Signal } from '../engine/signal'
-import type { Tone } from '../engine/wire'
-
 /** Larger than this cannot be added up or drawn without losing the rest of the picture. */
 const MOST = 1e300
 
@@ -75,19 +68,3 @@ export function shareWriter(locale: string | undefined): (share: number) => stri
   return (share) =>
     share > 0 && share < LEAST ? `< ${percent.format(LEAST)}` : percent.format(share)
 }
-
-/** The attributes and the colour of an area with the pattern of its place in the list. */
-export function lookOf(index: number, one: Pick<ChartSeries, 'color' | 'signal'> = {}) {
-  const { color, signal } = one
-  const works = signal === 'live' || signal === 'busy' || signal === 'done'
-  // The first one has the colour of what it says, as in a `Chart`.
-  const tone: Tone | undefined = color ?? (markOf(index) === 0 && works ? signal : undefined)
-  return {
-    'data-look': markOf(index),
-    'data-signal': signal,
-    style: tone ? ({ '--dz-plot-tone': cssColor(tone) } as CSSProperties) : undefined,
-  }
-}
-
-export const isDamage = (signal: Signal | undefined) =>
-  signal === 'strained' || signal === 'failed' || signal === 'down'

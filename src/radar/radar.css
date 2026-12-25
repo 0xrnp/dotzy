@@ -1,0 +1,169 @@
+@layer dotzy {
+  .dz-radar-body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+    align-items: center;
+    margin-top: 16px;
+  }
+  /* Room for the names on all sides. The picture takes what is left. */
+  .dz-radar-room {
+    --dz-radar-names: 78px;
+    direction: ltr;
+    flex: 1 1 320px;
+    display: grid;
+    justify-items: center;
+    max-width: 600px;
+    min-width: 0;
+    padding: 50px var(--dz-radar-names);
+    font-size: 0.8125em;
+    font-variant-numeric: tabular-nums;
+  }
+  .dz-radar-web {
+    position: relative;
+    width: min(var(--dz-radar-size), 100%);
+    aspect-ratio: 1;
+  }
+  .dz-radar-grid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--dz-line);
+  }
+  .dz-radar-grid > * {
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+    transition: stroke var(--dz-move-settle);
+  }
+  .dz-radar-grid > [data-picked] {
+    stroke: var(--dz-ink);
+  }
+  .dz-radar-area {
+    position: absolute;
+    inset: 0;
+    opacity: 0.3;
+    transition: clip-path var(--dz-move-reflow);
+  }
+  .dz-radar-area > .dz-plot-mark {
+    height: 100%;
+  }
+  .dz-radar-canvas {
+    position: absolute;
+    pointer-events: none;
+  }
+  :is(.dz-radar-canvas, .dz-radar-swatch) > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* Also over the names, which are easier to find with a finger than the end of a line. */
+  .dz-radar-web > .dz-plot-reader {
+    inset: -46px calc(8px - var(--dz-radar-names));
+  }
+  .dz-radar-tick {
+    position: absolute;
+    left: 50%;
+    margin-left: 5px;
+    padding-inline: 2px;
+    background: var(--dz-ground);
+    color: var(--dz-quiet);
+    font-size: 0.92em;
+    line-height: 1.2;
+    translate: 0 -50%;
+  }
+  .dz-radar-name {
+    position: absolute;
+    display: grid;
+    width: max-content;
+    max-width: calc(var(--dz-radar-names) + 40px);
+    line-height: 1.25;
+    unicode-bidi: plaintext;
+  }
+  .dz-radar-name[data-beside] {
+    max-width: calc(var(--dz-radar-names) - 10px);
+  }
+  .dz-radar-name > span:first-child {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .dz-radar-range {
+    color: var(--dz-quiet);
+    font-size: 0.92em;
+  }
+  .dz-radar-name[data-picked] > span:first-child {
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-radar-node {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--dz-ground);
+    background: var(--dz-plot-tone);
+    box-sizing: content-box;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  .dz-radar-node:is([data-signal="failed"], [data-signal="down"]) {
+    background: var(--dz-hot);
+  }
+  .dz-radar-node[data-signal="strained"] {
+    background: var(--dz-strain);
+  }
+
+  .dz-radar-side {
+    flex: 1 1 240px;
+    max-width: 420px;
+    min-width: 0;
+  }
+  .dz-radar-hint {
+    display: block;
+    min-height: 1.5em;
+    color: var(--dz-quiet);
+    overflow-wrap: anywhere;
+  }
+  .dz-radar-hint[data-picked] {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-radar-list {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dz-radar-list > li {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    min-height: 38px;
+  }
+  .dz-radar-list > li + li {
+    border-top: 1px solid var(--dz-line);
+  }
+  .dz-radar-swatch {
+    flex: none;
+    width: 46px;
+    height: 14px;
+  }
+  .dz-radar-list > li > * {
+    transition: opacity var(--dz-move-settle);
+  }
+  /* The others step back, as their shapes do. */
+  .dz-radar-list > li[data-back] > .dz-radar-swatch {
+    opacity: 0.5;
+  }
+  .dz-radar-list > li[data-back] {
+    color: var(--dz-quiet);
+  }
+  .dz-radar-value {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--dz-weight-strong);
+    white-space: nowrap;
+  }
+}
