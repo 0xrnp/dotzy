@@ -18,6 +18,8 @@ export const FAINT = 0.8
 /** Dots appear from the feet up when a pet comes to a page. */
 const ARRIVES: Move = { seconds: 0.4, ease: 'pop' }
 
+const FLIES: Move = { seconds: 0.1, ease: 'settle' }
+
 /** Seconds without anybody before it falls asleep. */
 const TIRED_AFTER = 40
 /** It loses interest in a pointer that rests for so many seconds. */
@@ -406,7 +408,9 @@ export class Pet {
     if (this.#sparks.length > 0) {
       for (const spark of this.#sparks) spark.age += dt
       this.#sparks = this.#sparks.filter(({ age, drawing }) => age < drawing.seconds)
-      this.#draw()
+      this.#fill()
+      // Quick, also in the middle of a slow breath, or they would be gone before they are there.
+      this.#board.go(FLIES)
     }
     return this.#sparks.length > 0 || this.#goesTo !== null || (jump > 0 && this.#age < seconds)
   }

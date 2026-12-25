@@ -14,13 +14,16 @@ import { inDevelopment } from '../look/dev'
 import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import { AHEAD, type Animal, compose } from './animal'
+import { BIRD } from './bird'
 import { CAT } from './cat'
+import { DOG } from './dog'
+import { FROG } from './frog'
 import { type DotPetPicture, ownAnimal, problemsOf } from './own'
 import { BIG, type DotPetMood, FAINT, Pet, posterOf, SMALL } from './pet'
 import { ACCENT, COAT, SHADE } from './picture'
 import './dot-pet.css'
 
-const KINDS = { cat: CAT } as const
+const KINDS = { cat: CAT, dog: DOG, bird: BIRD, frog: FROG } as const
 
 export type DotPetKind = keyof typeof KINDS
 
