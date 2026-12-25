@@ -52,6 +52,12 @@ describe('finding a star', () => {
     expect(change.mock.calls).toEqual([['a'], [null]])
   })
 
+  it('has no more names than it draws stars', () => {
+    const many = Array.from({ length: 4005 }, (_, i) => ({ id: `${i}`, name: `Star ${i}` }))
+    render(<DotGalaxy stars={many} selected="4002" />)
+    expect(option()).toBeNull()
+  })
+
   it('shows the one that the page keeps, and nothing for one that is not there', () => {
     const { rerender } = render(<DotGalaxy stars={people} selected="b" />)
     expect(option()?.textContent).toBe('Bruno')

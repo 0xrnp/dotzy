@@ -12,13 +12,14 @@ import {
 } from 'react'
 import { turnByHand, turnByKey } from '../dot-globe/turn'
 import { itemsOf } from '../dot-map/shared'
+import { within } from '../dot-morph/scene'
 import { StillPicture } from '../dot-morph/still'
 import { Turn } from '../dot-morph/turn'
 import { useScene } from '../dot-morph/use-scene'
 import type { Tone } from '../engine/wire'
 import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
-import { Galaxy, type GalaxyLook } from './galaxy'
+import { Galaxy, type GalaxyLook, MOST_STARS } from './galaxy'
 import './dot-galaxy.css'
 
 export interface DotGalaxyStar {
@@ -112,7 +113,8 @@ export function DotGalaxy({
   const { all, places } = useMemo(() => {
     const places = new Map<string, number>()
     const all = itemsOf(stars).filter(({ id }) => {
-      if (places.has(id)) return false
+      // No more than are drawn, or a name would stand where no star of it is.
+      if (places.has(id) || places.size === MOST_STARS) return false
       places.set(id, places.size)
       return true
     })
@@ -166,6 +168,11 @@ export function DotGalaxy({
       label.dataset.side = `${left ? 'left' : 'right'}-${below ? 'below' : 'above'}`
       label.style.setProperty('--dz-galaxy-away', `${Math.round(radius)}px`)
       label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`
+      const said = label.firstElementChild
+      if (!(said instanceof HTMLElement)) return
+      const start = x + said.offsetLeft
+      const room = Math.max(2 - start, Math.min(0, clientWidth - 2 - start - said.offsetWidth))
+      label.style.setProperty('--dz-galaxy-aside', `${room.toFixed(0)}px`)
     }
     stage.wake()
     const end = turnByHand(view, scene.turn, {
@@ -324,7 +331,7 @@ export function DotGalaxy({
             </div>
           ) : null}
         </div>
-        {live && motion === 'lively' && speed > 0 ? (
+        {live && motion === 'lively' && within(speed, 0, 5, 1) > 0 ? (
           <Turn
             paused={paused}
             label={paused ? playLabel : pauseLabel}

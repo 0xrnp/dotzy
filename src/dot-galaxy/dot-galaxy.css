@@ -84,7 +84,11 @@
     background: color-mix(in srgb, var(--dz-ground) 76%, transparent);
     font-size: 0.875em;
     line-height: 22px;
-    white-space: nowrap;
+    width: max-content;
+    max-width: calc(100cqw - 4px);
+    overflow-wrap: anywhere;
+    /* Back into sight at the edge of the sky. */
+    translate: var(--dz-galaxy-aside, 0px);
   }
   .dz-dot-galaxy-name[data-open] > span {
     font-weight: var(--dz-weight-strong);
@@ -121,6 +125,7 @@
     overflow: auto;
     border: 1px solid var(--dz-edge);
     background: var(--dz-ground);
+    overflow-wrap: anywhere;
     cursor: auto;
     -webkit-user-select: text;
     user-select: text;

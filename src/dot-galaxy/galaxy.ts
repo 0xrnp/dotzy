@@ -17,7 +17,7 @@ const MOST_SPEED = 20
 /** All dots together. A phone still draws that many sixty times a second. */
 const MOST = 7600
 /** Of a page with more stars than this only the first are drawn. */
-const MOST_STARS = 4000
+export const MOST_STARS = 4000
 /** Pixels of the box for one dot. */
 const ROOM = 62
 
