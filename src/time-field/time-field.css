@@ -24,9 +24,8 @@
     }
   }
   /* Safari dims a locked time a second time. */
-  .dw-time-input:disabled::-webkit-datetime-edit {
-    color: var(--dw-quiet);
-    opacity: 1;
+  .dw-time-input:disabled {
+    -webkit-text-fill-color: var(--dw-quiet);
   }
   .dw-time-open {
     display: grid;
