@@ -8,7 +8,10 @@ export interface CalendarEvent {
   start: Date
   /** When it ends. For whole days: the last day, which belongs to it. */
   end?: Date | undefined
-  /** Whole days. The time of `start` and `end` is ignored. */
+  /**
+   * Whole days. The time of `start` and `end` is ignored. The days are those of the visitor: write
+   * `new Date(2026, 11, 25)`, because `new Date('2026-12-25')` is the 24th in America.
+   */
   allDay?: boolean | undefined
   /** More about it, shown when it is pressed. */
   description?: ReactNode
@@ -50,6 +53,10 @@ export interface Span<E> {
   whole: boolean
 }
 
+/** An evening that goes on after midnight is one evening, on the day it begins. */
+export const isOn = ({ from, to, whole }: Span<unknown>, day: number) =>
+  from <= day && day <= (whole ? to : from)
+
 /** Events with a start that is a date, in the order in which they are read. */
 export function readSpans<E extends CalendarEvent>(events: readonly E[]): Span<E>[] {
   const keys = namesOf(events, ({ id }) => id)
@@ -70,7 +77,7 @@ export function readSpans<E extends CalendarEvent>(events: readonly E[]): Span<E
         Number(b.whole) - Number(a.whole) ||
         b.to - a.to ||
         a.start.getTime() - b.start.getTime() ||
-        a.event.title.localeCompare(b.event.title),
+        String(a.event.title).localeCompare(String(b.event.title)),
     )
 }
 

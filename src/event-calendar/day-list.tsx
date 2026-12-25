@@ -1,4 +1,4 @@
-import { type CalendarEvent, dayAt } from './days'
+import { type CalendarEvent, dayAt, isOn } from './days'
 import { EventButton, type ViewProps } from './view'
 
 interface DayListProps<E> extends ViewProps<E> {
@@ -18,11 +18,16 @@ export function DayList<E extends CalendarEvent>({
   words,
   press,
 }: DayListProps<E>) {
-  const filled = Array.from({ length: days }, (_, i) => first + i)
-    .filter((day) => month === null || dayAt(day).getMonth() === month)
+  const shown = Array.from({ length: days }, (_, i) => first + i).filter(
+    (day) => month === null || dayAt(day).getMonth() === month,
+  )
+  const filled = shown
     .map((day) => ({
       day,
-      own: spans.filter((one) => one.from <= day && day <= (one.whole ? one.to : one.from)),
+      // The day on which a night began may not be here, so it is on the first one.
+      own: spans.filter(
+        (one) => isOn(one, day) || (day === shown[0] && one.from < day && day <= one.to),
+      ),
     }))
     .filter(({ own }) => own.length > 0)
   if (filled.length === 0) return <p className="dw-cal-nothing">{words.nothing}</p>

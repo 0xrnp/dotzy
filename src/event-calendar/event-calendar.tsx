@@ -23,6 +23,7 @@ import {
   type CalendarView,
   dayAt,
   dayNumber,
+  isOn,
   period,
   readSpans,
   type Span,
@@ -79,9 +80,27 @@ const everyMinute = (tell: () => void) => {
 const minuteNow = () => Math.floor(Date.now() / 60_000)
 const unknown = () => null
 
-/** What an opened window shows: one event, or all those of a day. */
-interface Opened<E> {
+const placeOf = (anchor: HTMLElement) => {
+  let box = anchor.getBoundingClientRect()
+  return {
+    contextElement: anchor,
+    getBoundingClientRect: () => {
+      if (anchor.isConnected) box = anchor.getBoundingClientRect()
+      return box
+    },
+  }
+}
+
+/** What an opened window is about: one event by its key, or all those of a day. */
+interface Opened {
   anchor: HTMLElement
+  /** Where the window stands: also once the button is gone, while the window fades away. */
+  place: ReturnType<typeof placeOf>
+  of: { event: string } | { day: number }
+}
+
+/** What an opened window shows. */
+interface Shown<E> extends Pick<Opened, 'anchor' | 'place'> {
   title: string
   spans: readonly Span<E>[]
   day: boolean
@@ -142,11 +161,7 @@ export function EventCalendar<E extends CalendarEvent>({
   const [keptView, setView] = useState(defaultView)
   const [keptDate, setDate] = useState(defaultDate)
   const [turned, setTurned] = useState<'back' | 'on' | null>(null)
-  const [opened, setOpened] = useState<Opened<E> | null>(null)
-  // Its words stay while it fades away.
-  const last = useRef(opened)
-  if (opened) last.current = opened
-  const shown = last.current
+  const [opened, setOpened] = useState<Opened | null>(null)
   const scrolled = useRef<number | null>(null)
   const view = viewProp ?? keptView
   const asked = dateProp ?? keptDate
@@ -154,6 +169,25 @@ export function EventCalendar<E extends CalendarEvent>({
   // A server has another time zone than its visitors, so it would put events on other days.
   const date = minute === null ? null : known
   const spans = useMemo(() => readSpans(events), [events])
+
+  // Its words stay while it fades away.
+  const last = useRef<Shown<E> | null>(null)
+  if (opened) {
+    const { anchor, place, of } = opened
+    if ('day' in of) {
+      const own = spans.filter((one) => isOn(one, of.day))
+      last.current = { anchor, place, title: write.full(dayAt(of.day)), spans: own, day: true }
+    } else {
+      const own = spans.filter(({ key }) => key === of.event)
+      const [span] = own
+      if (span) last.current = { anchor, place, title: span.event.title, spans: own, day: false }
+    }
+  }
+  const shown = last.current
+  // The page was turned, or the event is gone, and with it the button that the window stands at.
+  useLayoutEffect(() => {
+    if (opened && !opened.anchor.isConnected) setOpened(null)
+  })
 
   const go = (next: Date, way: 'back' | 'on' | null) => {
     setTurned(way)
@@ -170,20 +204,21 @@ export function EventCalendar<E extends CalendarEvent>({
         ? null
         : ({
             'aria-haspopup': 'dialog',
-            'aria-expanded': opened?.day === false && opened.spans.includes(span),
+            'aria-expanded':
+              opened !== null && 'event' in opened.of && opened.of.event === span.key,
           } as const)),
       onClick: ({ currentTarget }) => {
         if (onEventPress) {
           setOpened(null)
           onEventPress(span.event)
         } else {
-          toggle({ anchor: currentTarget, title: span.event.title, spans: [span], day: false })
+          toggle(currentTarget, { event: span.key })
         }
       },
     }
   }
-  const toggle = (next: Opened<E>) =>
-    setOpened((old) => (old?.anchor === next.anchor ? null : next))
+  const toggle = (anchor: HTMLElement, of: Opened['of']) =>
+    setOpened((old) => (old?.anchor === anchor ? null : { anchor, place: placeOf(anchor), of }))
 
   let title = ''
   let page: ReactNode = null
@@ -201,9 +236,7 @@ export function EventCalendar<E extends CalendarEvent>({
           days={range.days}
           month={date.getMonth()}
           most={Math.max(1, Math.floor(maxPerDay) || 1)}
-          onMore={(anchor, day, all) =>
-            toggle({ anchor, title: write.full(dayAt(day)), spans: all, day: true })
-          }
+          onMore={(anchor, day) => toggle(anchor, { day })}
         />
       )
     } else page = <Week {...shared} now={now} firstHour={firstHour} scrolled={scrolled} />
@@ -296,7 +329,7 @@ export function EventCalendar<E extends CalendarEvent>({
         <Popover.Portal container={portal}>
           <Popover.Positioner
             className="dw-popover-positioner"
-            anchor={shown?.anchor ?? null}
+            anchor={shown?.place ?? null}
             sideOffset={6}
             collisionPadding={8}
           >

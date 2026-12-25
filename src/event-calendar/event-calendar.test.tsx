@@ -194,6 +194,11 @@ describe('EventCalendar', () => {
     expect(title()).toMatch(/^5.+11 October 2026$/)
   })
 
+  it('marks the time now with a line that rests, because nothing is at work', () => {
+    render(calendar({ defaultView: 'week' }))
+    expect(document.querySelector('.dw-cal-now')?.getAttribute('data-signal')).toBe('lit')
+  })
+
   it('stays where the page keeps it', async () => {
     render(calendar({ view: 'month', date: at(14), onDateChange: () => {} }))
     await userEvent.click(screen.getByRole('button', { name: 'Next month' }))
@@ -238,6 +243,58 @@ describe('EventCalendar', () => {
     expect(findDay('Wednesday 14 October')).toBeUndefined()
     rerender(calendar({ events: [] }))
     expect(screen.getByText('Nothing planned')).toBeTruthy()
+  })
+
+  it('lists a night that began before the first day that is shown', () => {
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(340)
+    const night = event('watch', at(11, 22), at(12, 6))
+    const { rerender } = render(calendar({ events: [night], defaultView: 'week' }))
+    expect(eventsOn('Monday 12 October')).toEqual(['watch'])
+    // Once, where it begins, when that day is there as well.
+    rerender(calendar({ events: [night], view: 'month' }))
+    expect(eventsOn('Sunday 11 October')).toEqual(['watch'])
+    expect(findDay('Monday 12 October')).toBeUndefined()
+    rerender(calendar({ events: [event('watch', at(30, 22, 0, 8), at(1, 6))], view: 'month' }))
+    expect(eventsOn('Thursday 1 October')).toEqual(['watch'])
+    expect(findDay('Wednesday 30 September')).toBeUndefined()
+  })
+
+  it('takes events without a title at the same time', () => {
+    const untitled = ['a', 'b'].map((id) => ({ id, start: at(14, 9) }) as CalendarEvent)
+    render(calendar({ events: untitled }))
+    expect(within(dayOf('Wednesday 14 October')).getAllByRole('button')).toHaveLength(2)
+  })
+
+  it('has as many lanes as it needs when every event of a day is wanted', () => {
+    const many = Array.from({ length: 5 }, (_, i) => event(`e${i}`, at(14, 9 + i)))
+    render(calendar({ events: many, maxPerDay: Number.POSITIVE_INFINITY }))
+    expect(eventsOn('Wednesday 14 October')).toHaveLength(5)
+    const row = dayOf('Wednesday 14 October').closest<HTMLElement>('.dw-cal-row')
+    expect(row?.style.gridTemplateRows).toContain('repeat(5,')
+  })
+
+  it('goes on telling about an event when the page draws again', async () => {
+    const talk = (description: string) => [event('talk', at(14, 9), undefined, { description })]
+    const { rerender } = render(calendar({ events: talk('first'), date: at(14) }))
+    const button = () => screen.getByRole('button', { name: /^talk/ })
+    await userEvent.click(button())
+    expect((await screen.findByRole('dialog', { name: 'talk' })).textContent).toContain('first')
+    rerender(calendar({ events: talk('second'), date: at(14) }))
+    expect(button().getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByRole('dialog', { name: 'talk' }).textContent).toContain('second')
+    // The page turns it to another month, and the button is gone.
+    rerender(calendar({ events: talk('second'), date: at(14, 0, 0, 10) }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    rerender(calendar({ events: talk('second'), date: at(14) }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('stops telling about an event that is taken away', async () => {
+    const { rerender } = render(calendar({ events: [event('talk', at(14, 9))] }))
+    await userEvent.click(screen.getByRole('button', { name: /^talk/ }))
+    await screen.findByRole('dialog', { name: 'talk' })
+    rerender(calendar({ events: [] }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   })
 
   it('follows the clock', () => {

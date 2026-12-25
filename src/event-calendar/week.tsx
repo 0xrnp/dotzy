@@ -110,7 +110,7 @@ export function Week<E extends CalendarEvent>({
                 {now && day === dayNumber(now) ? (
                   <Wire
                     className="dw-cal-now"
-                    signal="live"
+                    signal="lit"
                     options={NOW}
                     style={{ top: share(minuteOf(now)) }}
                   />
