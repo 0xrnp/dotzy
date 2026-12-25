@@ -15,7 +15,9 @@ Choose by what you have:
 | database tables and their references | `SchemaMap` |
 | your own boxes, to pan, zoom, move and group | `Canvas` |
 
-Each one needs a `label`, which is its name for screen readers.
+Each one needs a `label`, which is its name for screen readers. A `Canvas` is as
+wide as its place and 560px high; give it `className` and set another `height`
+there. A `SchemaMap` is 85% of the window, at most 780px.
 
 ## WireGraph
 
@@ -72,22 +74,20 @@ import { SchemaMap } from 'dotwork'
 
 export function Schema() {
   return (
-    <div style={{ height: 480 }}>
-      <SchemaMap
-        label="shop database"
-        tables={[
-          { name: 'users', columns: [{ name: 'id', type: 'uuid', key: 'primary' }] },
-          {
-            name: 'orders',
-            columns: [
-              { name: 'id', type: 'uuid', key: 'primary' },
-              { name: 'user_id', type: 'uuid', key: 'foreign' },
-            ],
-          },
-        ]}
-        relations={[{ from: ['orders', 'user_id'], to: ['users', 'id'] }]}
-      />
-    </div>
+    <SchemaMap
+      label="shop database"
+      tables={[
+        { name: 'users', columns: [{ name: 'id', type: 'uuid', key: 'primary' }] },
+        {
+          name: 'orders',
+          columns: [
+            { name: 'id', type: 'uuid', key: 'primary' },
+            { name: 'user_id', type: 'uuid', key: 'foreign' },
+          ],
+        },
+      ]}
+      relations={[{ from: ['orders', 'user_id'], to: ['users', 'id'] }]}
+    />
   )
 }
 ```
@@ -103,20 +103,18 @@ import { Canvas, CanvasControls, CanvasMinimap } from 'dotwork'
 
 export function Board() {
   return (
-    <div style={{ height: 480 }}>
-      <Canvas
-        label="plan of the trip"
-        nodes={[
-          { id: 'train', label: 'night train' },
-          { id: 'ferry', label: 'ferry' },
-        ]}
-        links={[{ from: 'train', to: 'ferry', label: '2 h', signal: 'live' }]}
-        renderNode={(node) => <strong>{node.label}</strong>}
-      >
-        <CanvasControls />
-        <CanvasMinimap />
-      </Canvas>
-    </div>
+    <Canvas
+      label="plan of the trip"
+      nodes={[
+        { id: 'train', label: 'night train' },
+        { id: 'ferry', label: 'ferry' },
+      ]}
+      links={[{ from: 'train', to: 'ferry', label: '2 h', signal: 'live' }]}
+      renderNode={(node) => <strong>{node.label}</strong>}
+    >
+      <CanvasControls />
+      <CanvasMinimap />
+    </Canvas>
   )
 }
 ```
