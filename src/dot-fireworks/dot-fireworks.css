@@ -1,0 +1,71 @@
+@layer dotzy {
+  .dz-dot-fireworks {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    overflow: clip;
+    font-weight: 800;
+    container-type: inline-size;
+    touch-action: manipulation;
+  }
+  @media (max-width: 520px) {
+    .dz-dot-fireworks {
+      aspect-ratio: 1;
+    }
+  }
+  /* What a page without scripts shows, about as large as the dots would be. */
+  .dz-dot-fireworks-words:not(.dz-hidden) {
+    font-size: clamp(20px, calc(150cqi / var(--dz-morph-letters)), 14cqi);
+    line-height: 1.1;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  .dz-dot-fireworks-dots {
+    position: absolute;
+    inset: 0;
+    /* A box that has become smaller must not be held open by its dots. */
+    contain: strict;
+    pointer-events: none;
+  }
+  .dz-dot-fireworks-dots > canvas,
+  .dz-dot-fireworks-over > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* Over the sky, at its lower edge, where rockets leave and nothing is written. */
+  .dz-dot-fireworks-front {
+    position: relative;
+    align-self: end;
+    padding-bottom: 20px;
+    font-weight: 400;
+    text-align: center;
+  }
+
+  .dz-dot-fireworks-over {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    font-weight: 800;
+    pointer-events: none;
+  }
+  /* The page steps back a little, or nobody could read words over words. */
+  .dz-dot-fireworks-over[data-words] {
+    background: color-mix(in srgb, var(--dz-ground) 64%, transparent);
+    transition: opacity var(--dz-move-burst);
+    animation: dz-dot-fireworks-in var(--dz-move-burst) backwards;
+  }
+  .dz-dot-fireworks-over[data-ending] {
+    opacity: 0;
+  }
+  @keyframes dz-dot-fireworks-in {
+    from {
+      background-color: transparent;
+    }
+  }
+}
