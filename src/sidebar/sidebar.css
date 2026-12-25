@@ -12,18 +12,20 @@
   }
   .dz-sidebar-list {
     position: relative;
-    padding-left: 14px;
+    padding-inline-start: 14px;
   }
   /* The rail holds a wire, which is drawn left to right, so it is turned. */
   .dz-sidebar-rail {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 12px;
     container-type: size;
   }
   .dz-sidebar-rail > .dz-wire {
+    position: absolute;
+    left: 0;
     width: 100cqh;
     height: 12px;
     transform-origin: 0 0;
@@ -61,18 +63,18 @@
     content: "";
   }
   .dz-sidebar:not([data-collapsed]) .dz-sidebar-heading + ul {
-    padding-left: 10px;
+    padding-inline-start: 10px;
   }
   .dz-sidebar[data-collapsed] .dz-sidebar-group + .dz-sidebar-group {
     border-top: 1px solid var(--dz-line);
     padding-top: 14px;
   }
   .dz-sidebar-children {
-    padding-left: 18px;
+    padding-inline-start: 18px;
   }
   /* Under the parent's name, past its icon. */
   .dz-sidebar-children[data-icons] {
-    padding-left: 30px;
+    padding-inline-start: 30px;
   }
   .dz-sidebar-link {
     position: relative;
@@ -161,6 +163,9 @@
     outline: 2px solid var(--dz-accent);
     outline-offset: -2px;
   }
+  .dz-sidebar > .dz-sidebar-button:dir(rtl) > .dz-icon {
+    scale: -1 1;
+  }
   .dz-sidebar-backdrop {
     position: fixed;
     inset: 0;
@@ -172,7 +177,7 @@
     position: fixed;
     top: 0;
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     z-index: 50;
     display: flex;
     flex-direction: column;
@@ -180,7 +185,7 @@
     padding: 8px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    border-right: 1px solid var(--dz-line);
+    border-inline-end: 1px solid var(--dz-line);
     background: var(--dz-raised);
     color: var(--dz-ink);
     transition: translate var(--dz-move-glide);
@@ -199,5 +204,8 @@
   .dz-sidebar-drawer[data-starting-style],
   .dz-sidebar-drawer[data-ending-style] {
     translate: -100% 0;
+  }
+  .dz-sidebar-drawer:dir(rtl):is([data-starting-style], [data-ending-style]) {
+    translate: 100% 0;
   }
 }
