@@ -88,25 +88,44 @@ export function Rating({
   const say = (n: number) => names?.[n - 1] ?? valueText(number.format(n), max)
   const stars = Array.from({ length: max }, (_, i) => i + 1)
 
+  const message = disabled ? undefined : error || undefined
+
   if (readOnly) {
-    return (
-      <span
-        id={id}
-        style={style}
-        className={className ? `dw-rating-shown ${className}` : 'dw-rating-shown'}
-      >
-        <span className="dw-hidden">{label}: </span>
+    const { form, inputRef: _inputRef, ...given } = rest
+    const shown = (
+      <>
+        <span className="dw-hidden">
+          <span className="dw-field-label">{label}</span>:{' '}
+        </span>
         <span className="dw-rating-stars" aria-hidden="true">
           {stars.map((star) => (
             <Star key={star} lit={litAt(chosen ?? 0, star)} order={star} />
           ))}
         </span>
         {chosen === null ? null : <span className="dw-rating-text">{say(chosen)}</span>}
-      </span>
+        {name && chosen !== null ? (
+          <input type="hidden" name={name} form={form} disabled={disabled} value={chosen} />
+        ) : null}
+      </>
+    )
+    const more = Boolean(description || message)
+    const own = more ? 'dw-rating' : 'dw-rating-shown'
+    return (
+      <Field.Root
+        {...given}
+        id={id}
+        style={style}
+        className={className ? `${own} ${className}` : own}
+        disabled={disabled}
+        invalid={Boolean(message)}
+        render={more ? <div /> : <span />}
+      >
+        {more ? <span className="dw-rating-shown">{shown}</span> : shown}
+        {more ? <Messages description={description} message={message} /> : null}
+      </Field.Root>
     )
   }
 
-  const message = disabled ? undefined : error || undefined
   const shown = at ?? chosen ?? 0
   const change = (next: number | null) => {
     setHeld(next)

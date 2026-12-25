@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { Form } from '../form'
 import { Dotwork } from '../look/provider'
@@ -164,5 +165,33 @@ describe('Rating', () => {
     stays = false
     act(() => form.reset())
     expect(checked()).toEqual(['2 of 5'])
+  })
+
+  it('only shows, and still sends its value and keeps what the page gives it', () => {
+    const own = createRef<HTMLDivElement>()
+    const all = { name: 'stars', value: 3.6, readOnly: true, ref: own, title: 'Of 12 readers' }
+    const { container, rerender } = render(
+      <form>
+        <View {...all} />
+      </form>,
+    )
+    const sent = () => [...new FormData(container.querySelector('form') ?? undefined)]
+    expect(sent()).toEqual([['stars', '3.6']])
+    expect(own.current).toBe(screen.getByTitle('Of 12 readers'))
+    // It stands in a line of text.
+    expect(own.current?.tagName).toBe('SPAN')
+    rerender(
+      <form>
+        <View {...all} value={null} description="By readers." error="Too few." />
+      </form>,
+    )
+    expect(sent()).toEqual([])
+    screen.getByText('Too few.')
+    rerender(
+      <form>
+        <View {...all} disabled />
+      </form>,
+    )
+    expect(sent()).toEqual([])
   })
 })
