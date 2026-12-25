@@ -1,0 +1,68 @@
+@layer dotwork {
+  .dw-not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+  /* A display takes its width from what is around it, so it needs one. */
+  .dw-not-found-code {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  .dw-not-found-cut {
+    width: min(100%, 420px);
+    height: 40px;
+    margin-top: 12px;
+  }
+  .dw-not-found-title {
+    margin: 12px 0 0;
+    font-size: 1.5em;
+    font-weight: var(--dw-weight-strong);
+    line-height: 1.25;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .dw-not-found-body {
+    max-width: 34rem;
+    margin-top: 8px;
+    color: var(--dw-quiet);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .dw-not-found-body > p {
+    margin: 0 0 0.6em;
+  }
+  .dw-not-found-ways {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px 24px;
+    margin-top: 24px;
+  }
+  .dw-not-found-home {
+    text-decoration: none;
+  }
+  .dw-not-found-play {
+    margin-top: 8px;
+  }
+  .dw-not-found-game {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    text-align: start;
+  }
+  /* As wide as the board of the game that comes with it, so its settings line up under it. */
+  .dw-not-found-game > * {
+    width: 100%;
+    max-width: 342px;
+    margin-top: 16px;
+  }
+  .dw-not-found-game .dw-game-body {
+    justify-self: center;
+  }
+}
