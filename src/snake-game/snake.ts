@@ -91,6 +91,8 @@ export function move(snake: Snake, random: () => number): Moved {
   if (!to || solid.some((part) => same(part, to))) {
     if (snake.warned) return 'died'
     snake.warned = true
+    // They were meant to follow the turn that was not made, and could lead back into the body.
+    snake.turns = []
     return 'wait'
   }
   snake.way = way

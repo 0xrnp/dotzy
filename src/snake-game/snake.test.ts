@@ -62,6 +62,24 @@ describe('snake', () => {
     expect(move(snake, never)).toBe('died')
   })
 
+  it('drops the turns that were to follow one that a wall refused', () => {
+    const snake: Snake = {
+      ...newSnake(ground),
+      body: [
+        { column: 3, row: 0 },
+        { column: 2, row: 0 },
+        { column: 1, row: 0 },
+      ],
+      food: null,
+    }
+    turn(snake, 'up')
+    turn(snake, 'left')
+    expect(move(snake, never)).toBe('wait')
+    // Left was to follow up. From heading right it would be into its own neck.
+    expect(move(snake, never)).toBe('moved')
+    expect(places(snake)[0]).toEqual([4, 0])
+  })
+
   it('comes back on the other side without walls', () => {
     const snake = newSnake({ ...ground, walls: false })
     snake.food = null
