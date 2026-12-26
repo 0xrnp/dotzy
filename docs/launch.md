@@ -93,9 +93,12 @@ Once, by hand, from your own machine:
 ```sh
 pnpm build:www
 npx wrangler login
-npx wrangler pages project create dotzy --production-branch main
+npx wrangler pages project create dotzy --production-branch main --force
 npx wrangler pages deploy www/dist --project-name dotzy --branch main
 ```
+
+`--force` makes a project of Cloudflare Pages. Without it Cloudflare makes a Worker,
+and a Worker can only have an address whose whole domain is on Cloudflare.
 
 Run the first and last line again for every change. To have Cloudflare build on
 every push instead, make the project from Workers & Pages, Create, Pages, Connect
