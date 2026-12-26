@@ -1,5 +1,9 @@
 # Changelog
 
+What came with each version, the newest first. A new component or prop raises the middle number, and
+a fix the last one. Until 1.0 the middle number can also mean that something has to be changed in
+your code, and then the version says what under "Change this".
+
 ## 0.1.0
 
 The first version.
@@ -7,8 +11,11 @@ The first version.
 - React 19 components drawn with dots: forms, layers, navigation, data, writing, pages of your own
   site, pictures that explain, a canvas and small games. Behaviour is built on Base UI.
 - Twelve charts, a Gantt plan, and an editor and a reader for Markdown.
-- Things made of dots for their own sake: a globe, a galaxy, weather, a sea, fish, cloth, a pet, and
-  two that hear music.
+- Things made of dots for their own sake: a globe, weather, a sea, fish, cloth, a pet, and two that
+  hear music.
+- Space: a [black hole](https://dotzy.0xrnp.in/components/black-hole) that bends light, a
+  [galaxy](https://dotzy.0xrnp.in/components/dot-galaxy) and a
+  [solar system](https://dotzy.0xrnp.in/components/solar-system).
 - Themes with a light and a dark side, set on one provider.
 - Two ways to install: the package, or a copy of one component's source through the shadcn CLI.
 - A page of docs for each component in the package, and `llms.txt` for coding agents.

@@ -11,7 +11,7 @@ import {
   type TableColumn,
 } from '../src'
 import { ReleaseNote } from './release-note'
-import { renderLink } from './router'
+import { Link, renderLink } from './router'
 
 /** The comments in the code are written in Markdown, of which only `code` is used. */
 export const written = (text: string): ReactNode =>
@@ -88,7 +88,7 @@ async function copyPage(path: string) {
   return navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })])
 }
 
-export function PageTools({ path }: { path: string }) {
+export function PageTools({ path, children }: { path: string; children?: ReactNode }) {
   return (
     <div className="www-tools">
       <Button
@@ -102,7 +102,19 @@ export function PageTools({ path }: { path: string }) {
         Copy page as Markdown
       </Button>
       <a href={`${path}.md`}>Open it</a>
+      {children}
     </div>
+  )
+}
+
+/** The version that it came with, and a way to what else did. */
+function Since({ path }: { path: string }) {
+  const since = pages.find(({ href }) => href === path)?.since
+  if (!since) return null
+  return (
+    <Link href={`/guides/whats-new#${since.replaceAll('.', '-')}`} className="www-since">
+      Since {since}
+    </Link>
   )
 }
 
@@ -162,7 +174,9 @@ export function ComponentPage({
     <article className="www-page">
       <h1>{title}</h1>
       <p className="www-note">{written(note)}</p>
-      <PageTools path={path} />
+      <PageTools path={path}>
+        <Since path={path} />
+      </PageTools>
       <div className="www-demo">
         <Demo />
       </div>

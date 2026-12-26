@@ -6,10 +6,14 @@ declare module 'virtual:dotzy/pages' {
     title: string
     note: string
     group: string
+    /** The version that a component came with. */
+    since?: string
     /** What else should find it: the names in it and their props. */
     words: string[]
   }
   export const pages: PageInfo[]
+  /** The newest version, once there is one after the first. */
+  export const latest: string | null
 
   export interface PropInfo {
     name: string

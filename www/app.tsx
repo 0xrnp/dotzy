@@ -22,6 +22,7 @@ const REPOSITORY = 'https://github.com/0xrnp/dotzy'
 const LINKS = [
   { label: 'Components', href: '/components' },
   { label: 'Guides', href: '/guides' },
+  { label: 'What’s new', href: '/guides/whats-new' },
   { label: 'GitHub', href: REPOSITORY },
 ]
 const HEADER_WIRE = { taper: false, swell: 0.4, glow: 0, every: 90 } as const
@@ -54,7 +55,9 @@ export function App({ first }: { first: View }) {
   const hasSidebar = view.kind !== 'home' && view.kind !== 'missing'
   // One file answers every wrong address, so it cannot know which part of the site was asked for.
   const section =
-    view.kind === 'missing' ? undefined : LINKS.find(({ href }) => view.path.startsWith(href))?.href
+    view.kind === 'missing'
+      ? undefined
+      : LINKS.findLast(({ href }) => view.path.startsWith(href))?.href
   const search = (
     <SiteSearch
       pages={searched}

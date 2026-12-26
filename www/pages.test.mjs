@@ -1,7 +1,15 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { groupOf } from '../site/groups.ts'
 import * as dotzy from '../src/index.ts'
-import { readComponents, readFiles, readGuides } from './docs.mjs'
+import {
+  readComponents,
+  readFiles,
+  readGuides,
+  readVersions,
+  sinceOf,
+  versionsOf,
+} from './docs.mjs'
 import { OTHER_NAMES } from './names.mjs'
 import { NOT_YET, RELEASED } from './released.ts'
 
@@ -57,6 +65,45 @@ describe('the website', () => {
     if (!RELEASED) expect(files.get('/guides/install.md')).toContain(NOT_YET)
     // An import in an example stays.
     expect(files.get('/guides/install.md')).toContain("import { Button, Dotzy } from 'dotzy'")
+  })
+
+  it('says what came with each version, with this one on top', () => {
+    const { version } = JSON.parse(readFileSync('package.json', 'utf8'))
+    const versions = readVersions()
+    expect(versions[0].version).toBe(version)
+    const slugs = components.map(({ slug }) => slug)
+    expect(versions.flatMap(({ added }) => added).filter((slug) => !slugs.includes(slug))).toEqual(
+      [],
+    )
+    expect(files.get('/guides/whats-new.md')).toContain(`## ${version}`)
+  })
+
+  it('finds the version of a component by the changelog', () => {
+    const versions = versionsOf(
+      [
+        '# Changelog',
+        '## 0.3.0 (2027-02-01)',
+        '### New components',
+        '- [Comet](https://dotzy.0xrnp.in/components/comet): it has a tail.',
+        '### Changes',
+        '- [Button](https://dotzy.0xrnp.in/components/button) is quicker.',
+        '## 0.2.0 (2027-01-20)',
+        '### New components',
+        '- [Moon](https://dotzy.0xrnp.in/components/moon)',
+        '## 0.1.0',
+        '- The first.',
+      ].join('\n'),
+    )
+    expect(versions.map(({ version, date }) => [version, date])).toEqual([
+      ['0.3.0', '2027-02-01'],
+      ['0.2.0', '2027-01-20'],
+      ['0.1.0', undefined],
+    ])
+    expect(['comet', 'moon', 'button'].map((slug) => sinceOf(versions, slug))).toEqual([
+      '0.3.0',
+      '0.2.0',
+      '0.1.0',
+    ])
   })
 
   it('knows other names only for pages that are there', () => {

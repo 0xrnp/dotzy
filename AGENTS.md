@@ -73,6 +73,15 @@ everywhere (`USUAL` in `scripts/api.mjs`). The demo is also the example that
 people copy, so it uses only what the package exports. `docs/start.md` is the
 start of `llms.txt`.
 
+## Versions
+
+`CHANGELOG.md` is the only place that says what is new. The website makes its "What's new" page,
+"Since 0.2.0" on a component's page and the list of new components from it. With a new component,
+write a line under `### New components` of the version that is not out yet, with a link to its page:
+`- [Comet](https://dotzy.0xrnp.in/components/comet): what it is, in one line.` Something that people
+have to change in their code goes under `### Change this`. The version on top is the one in
+`package.json`, and a date in brackets after it means that it is out.
+
 ## Tests
 
 Test what a user meets: roles, keyboard, focus, busy and failure. The test

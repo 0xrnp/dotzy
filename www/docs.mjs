@@ -61,35 +61,75 @@ const slugOf = (text) =>
     .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-|-$/g, '')
 
+/**
+ * The versions in the text of `CHANGELOG.md`, the newest first, each with the components that came
+ * with it: those that are linked under its heading "New components".
+ */
+export function versionsOf(text) {
+  return text
+    .split(/^## /m)
+    .slice(1)
+    .map((part) => {
+      const [, version, date] = /^(\S+)(?: \((\S+)\))?/.exec(part)
+      const [, added = ''] =
+        /^### New components\n([\s\S]*?)(?=^###? |(?![\s\S]))/m.exec(part) ?? []
+      return {
+        version,
+        date,
+        added: [...added.matchAll(/\/components\/([\w-]+)/g)].map((m) => m[1]),
+      }
+    })
+}
+const changelog = () => readFileSync(join(root, 'CHANGELOG.md'), 'utf8')
+export const readVersions = () => versionsOf(changelog())
+
+/** The version that a component came with. What none names was there from the start. */
+export const sinceOf = (versions, slug) =>
+  (versions.findLast(({ added }) => added.includes(slug)) ?? versions.at(-1)).version
+
+/** The changelog is a page too. Its links are whole, because npm and GitHub show it as well. */
+const news = () => {
+  const text = changelog()
+    .replace(/^# .*\n/, '')
+    .replaceAll(`](${ADDRESS}/`, '](/')
+  const [, note, body] = /^\s*([\s\S]*?)\n\n(?=## )([\s\S]*)$/.exec(text)
+  return `---\ntitle: "What's new"\norder: 1000\ndescription: ${note.replaceAll('\n', ' ')}\n---\n${body}`
+}
+
 /** Those of the site first, then every file in `docs/guides`. One with the same name wins there. */
 export function readGuides(folders = [join(root, 'docs/guides'), join(root, 'www/guides')]) {
   const found = new Map()
-  for (const folder of folders) {
-    if (!existsSync(folder)) continue
-    for (const file of readdirSync(folder)) {
-      const slug = basename(file, extname(file))
-      if (!/\.mdx?$/.test(file) || found.has(slug)) continue
-      const [, head = '', text] = /^(?:---\n([\s\S]*?)\n---\n)?([\s\S]*)$/.exec(
-        readFileSync(join(folder, file), 'utf8'),
-      )
-      const field = (name) =>
-        new RegExp(`^${name}: *(.*)$`, 'm').exec(head)?.[1].replace(/^(['"])(.*)\1$/, '$2')
-      const body = text.replace(/^\s*# (.*)\n/, '')
-      const idOf = namer()
-      const bare = body.replace(/^```[\s\S]*?^```/gm, '')
-      found.set(slug, {
-        slug,
-        title: field('title') ?? /^\s*# (.*)$/m.exec(text)?.[1] ?? slug,
-        note: field('description') ?? '',
-        order: Number(field('order') ?? 100),
-        format: file.endsWith('x') ? 'mdx' : 'md',
-        body,
-        headings: [...bare.matchAll(/^(##|###) (.*)$/gm)].map(([, marks, words]) => {
-          const said = words.replace(/[`*]|\[([^\]]*)\]\([^)]*\)/g, '$1')
-          return { id: idOf(said), text: said, level: marks.length }
-        }),
-      })
-    }
+  const files = folders
+    .filter((folder) => existsSync(folder))
+    .flatMap((folder) =>
+      readdirSync(folder).map((file) => [file, readFileSync(join(folder, file), 'utf8')]),
+    )
+  for (const [file, all] of [...files, ['whats-new.md', news()]]) {
+    const slug = basename(file, extname(file))
+    if (!/\.mdx?$/.test(file) || found.has(slug)) continue
+    const [, head = '', text] = /^(?:---\n([\s\S]*?)\n---\n)?([\s\S]*)$/.exec(all)
+    const field = (name) =>
+      new RegExp(`^${name}: *(.*)$`, 'm').exec(head)?.[1].replace(/^(['"])(.*)\1$/, '$2')
+    const body = text.replace(/^\s*# (.*)\n/, '')
+    const idOf = namer()
+    const bare = body.replace(/^```[\s\S]*?^```/gm, '')
+    found.set(slug, {
+      slug,
+      title: field('title') ?? /^\s*# (.*)$/m.exec(text)?.[1] ?? slug,
+      note: field('description') ?? '',
+      order: Number(field('order') ?? 100),
+      format: file.endsWith('x') ? 'mdx' : 'md',
+      body,
+      headings: [...bare.matchAll(/^(##|###) (.*)$/gm)].map(([, marks, words]) => {
+        const said = words.replace(/[`*]|\[([^\]]*)\]\([^)]*\)/g, '$1')
+        // A day behind a version is not part of its address.
+        return {
+          id: idOf(said.replace(/ \(\d{4}-\d\d-\d\d\)$/, '')),
+          text: said,
+          level: marks.length,
+        }
+      }),
+    })
   }
   return [...found.values()].sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
 }
@@ -136,6 +176,7 @@ export function docs() {
   }
   const list = () => {
     const { components, guides } = all()
+    const versions = readVersions()
     const pages = [
       ...guides.map(({ slug, title, note, headings }) => ({
         kind: 'guide',
@@ -151,6 +192,7 @@ export function docs() {
         title: demo.title,
         note: demo.note,
         group: groupOf(demo.order),
+        since: sinceOf(versions, slug),
         words: [
           ...new Set([
             ...(OTHER_NAMES[slug] ?? []),
@@ -169,7 +211,9 @@ export function docs() {
       }),
       ...guides.map(({ slug }) => `'/guides/${slug}': () => import('${NAME}guide/${slug}')`),
     ]
-    return `export const pages = ${JSON.stringify(pages)}\nexport const loads = {\n${loads.join(',\n')}\n}`
+    // In the first version everything is new, so nothing is.
+    const news = versions.length > 1 ? versions[0].version : null
+    return `export const pages = ${JSON.stringify(pages)}\nexport const latest = ${JSON.stringify(news)}\nexport const loads = {\n${loads.join(',\n')}\n}`
   }
   return {
     name: 'dotzy-docs',
@@ -207,13 +251,13 @@ export function docs() {
     },
     configureServer(server) {
       const again = (file) => {
-        if (!/\/(src|docs|www\/guides)\//.test(file)) return
+        if (!/\/(src|docs|www\/guides)\/|CHANGELOG\.md$/.test(file)) return
         read = undefined
         for (const [id, module] of server.moduleGraph.idToModuleMap)
           if (id.startsWith(`\0${NAME}`)) server.moduleGraph.invalidateModule(module)
       }
       for (const event of ['change', 'add', 'unlink']) server.watcher.on(event, again)
-      server.watcher.add([join(root, 'docs'), join(root, 'www/guides')])
+      server.watcher.add([join(root, 'docs'), join(root, 'www/guides'), join(root, 'CHANGELOG.md')])
       server.middlewares.use((request, response, next) => {
         const path = request.url?.split('?')[0] ?? ''
         if (!/\.(md|txt)$/.test(path)) return next()

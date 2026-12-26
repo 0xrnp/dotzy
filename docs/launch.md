@@ -55,7 +55,8 @@ the `paths` entry in `scripts/guides.mjs`. Run `pnpm check` afterwards.
 1. Have an npm account with two-factor sign-in, then `npm login`.
 2. `npm view dotzy` should still answer 404.
 3. Delete `"private": true` from `package.json`. It is there so that nothing is
-   published by accident. Commit and push.
+   published by accident. In `CHANGELOG.md`, write the day after the version:
+   `## 0.1.0 (2027-01-05)`. Commit and push.
 4. Look, then publish. The build runs by itself before packing. A version can
    never be published twice.
 
@@ -113,6 +114,16 @@ Check:
   `npx shadcn@latest add https://dotzy.0xrnp.in/r/canvas.json` adds
   `components/dotzy/` and the project builds.
 - On your phone, in light and in dark.
+
+## Every version after that
+
+1. In `CHANGELOG.md`, put the new version on top with its day and what came with
+   it: new components under `### New components`, each with a link to its page.
+   Set the same number in `package.json`.
+2. `pnpm check`, then commit, push, `pnpm publish`, and tag it as above.
+3. `gh release create v0.2.0 --notes "..."` with the text of that version, for
+   those who watch the repository.
+4. Put the website up again. It shows what is new by itself.
 
 ## If something is wrong
 
