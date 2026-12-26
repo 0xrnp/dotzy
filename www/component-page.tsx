@@ -10,7 +10,6 @@ import {
   Table,
   type TableColumn,
 } from '../src'
-import { ReleaseNote } from './release-note'
 import { Link, renderLink } from './router'
 
 /** The comments in the code are written in Markdown, of which only `code` is used. */
@@ -155,7 +154,6 @@ function Install({ folder, components, functions }: ComponentInfo) {
           },
         ]}
       />
-      <ReleaseNote />
     </>
   )
 }

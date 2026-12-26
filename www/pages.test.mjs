@@ -11,7 +11,6 @@ import {
   versionsOf,
 } from './docs.mjs'
 import { OTHER_NAMES } from './names.mjs'
-import { NOT_YET, RELEASED } from './released.ts'
 
 const components = readComponents()
 const guides = readGuides()
@@ -62,7 +61,6 @@ describe('the website', () => {
     expect(themes).toMatch(/^# Themes, live\n/)
     expect(themes).not.toContain('theme-gallery')
     expect(themes).not.toContain('<Gallery')
-    if (!RELEASED) expect(files.get('/guides/install.md')).toContain(NOT_YET)
     // An import in an example stays.
     expect(files.get('/guides/install.md')).toContain(
       "import { Button, Dotzy } from '@0xrnp/dotzy'",

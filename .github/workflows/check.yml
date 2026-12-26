@@ -1,4 +1,4 @@
-# Checks only. Publishing and deploying are done by hand, see docs/launch.md.
+# Checks only. Publishing and deploying are done by hand, see docs/releasing.md.
 name: check
 
 on:

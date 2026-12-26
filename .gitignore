@@ -5,3 +5,4 @@ www/dist
 www/.server
 *.tsbuildinfo
 .DS_Store
+.wrangler

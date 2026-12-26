@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
 import { registry } from '../scripts/registry.mjs'
 import { ADDRESS, readComponents, readFiles, readGuides } from './docs.mjs'
-import { LISTED, RELEASED } from './released.ts'
+import { LISTED } from './listed.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const out = join(root, 'www/dist')
@@ -101,7 +101,7 @@ const missing = ['registry', ...components.map(({ folder }) => folder)].filter(
   (name) => !items.has(`${name}.json`),
 )
 if (missing.length > 0) throw new Error(`No file to install from: ${missing.join(', ')}`)
-if (RELEASED) for (const [name, item] of items) write(`r/${name}`, JSON.stringify(item))
+for (const [name, item] of items) write(`r/${name}`, JSON.stringify(item))
 // Also for the files that are no pages, such as `llms.txt`.
 if (!LISTED) appendFileSync(join(out, '_headers'), '/*\n  X-Robots-Tag: noindex\n')
 console.log(`${paths.length} pages in ${out}`)

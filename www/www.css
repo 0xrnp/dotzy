@@ -186,7 +186,6 @@ html {
 }
 .www-props td:nth-child(n + 3),
 .www-texts,
-.www-quiet,
 .www-required {
   color: var(--dz-quiet);
 }

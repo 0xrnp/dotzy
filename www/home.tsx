@@ -2,7 +2,6 @@ import { pages } from 'virtual:dotzy/pages'
 import { type ReactNode, useState } from 'react'
 import { BlackHole, CodeTabs, Hero, type Signal, Wire, WireGraph } from '../src'
 import { groups, idOf } from './overview'
-import { ReleaseNote } from './release-note'
 import { ButtonLink, Link } from './router'
 import { ThemeStrip } from './theme-strip'
 import { Workbench } from './workbench'
@@ -155,7 +154,6 @@ export function Home() {
                 },
               ]}
             />
-            <ReleaseNote />
           </div>
           <ul>
             {guides.map(({ href, title, note }) => (

@@ -15,7 +15,6 @@ import {
   Wire,
 } from '../src'
 import { Icon } from '../src/look/icon'
-import { RELEASED } from './released'
 import { byGroup, navigate, renderLink, useRouter, type View } from './router'
 import './www.css'
 
@@ -24,7 +23,7 @@ const LINKS = [
   { label: 'Components', href: '/components' },
   { label: 'Guides', href: '/guides' },
   { label: 'What’s new', href: '/guides/whats-new' },
-  ...(RELEASED ? [{ label: 'GitHub', href: REPOSITORY }] : []),
+  { label: 'GitHub', href: REPOSITORY },
 ]
 const HEADER_WIRE = { taper: false, swell: 0.4, glow: 0, every: 90 } as const
 
@@ -91,7 +90,7 @@ export function App({ first }: { first: View }) {
         renderLink={renderLink}
         links={[
           { label: 'For agents: llms.txt', href: '/llms.txt' },
-          ...(RELEASED ? [{ label: 'Source', href: REPOSITORY }] : []),
+          { label: 'Source', href: REPOSITORY },
         ]}
       >
         Dotzy is free to use, under the MIT license.
