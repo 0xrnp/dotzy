@@ -1,4 +1,8 @@
 @layer dotzy {
+  /* What browsers do by themselves, said here because resets such as Tailwind's take it away. */
+  :where(.dz-compare-unknown) {
+    margin-block: 1em;
+  }
   .dz-compare {
     width: 100%;
     min-width: 0;

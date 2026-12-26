@@ -1,4 +1,17 @@
 @layer dotzy {
+  /* What browsers do by themselves, said here because resets such as Tailwind's take it away. */
+  :where(.dz-prose ul) {
+    list-style-type: disc;
+  }
+  :where(.dz-prose :is(ul, ol) ul) {
+    list-style-type: circle;
+  }
+  :where(.dz-prose :is(ul, ol) :is(ul, ol) ul) {
+    list-style-type: square;
+  }
+  :where(.dz-prose ol) {
+    list-style-type: decimal;
+  }
   /* Without --dz-font-prose it is the wire font without its mono axis. */
   .dz-prose {
     max-width: 68ch;

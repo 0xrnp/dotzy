@@ -1,4 +1,8 @@
 @layer dotzy {
+  /* What browsers do by themselves, said here because resets such as Tailwind's take it away. */
+  :where(.dz-subscribe-consent a) {
+    text-decoration-line: underline;
+  }
   .dz-subscribe {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

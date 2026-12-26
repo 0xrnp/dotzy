@@ -1,4 +1,12 @@
 @layer dotzy {
+  /* What browsers do by themselves, said here because resets such as Tailwind's take it away. */
+  :where(.dz-paper ul) {
+    padding-inline-start: 40px;
+    list-style-type: disc;
+  }
+  :where(.dz-paper :is(h2, h3, h4, h5)) {
+    font-weight: bold;
+  }
   .dz-paper {
     width: 100%;
     min-width: 0;

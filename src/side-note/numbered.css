@@ -1,4 +1,14 @@
 @layer dotzy {
+  /* What browsers do by themselves, said here because resets such as Tailwind's take it away. */
+  :where(.dz-notes-list ol) {
+    margin-block: 1em;
+    list-style-type: decimal;
+  }
+  :where(.dz-notes-list h3) {
+    margin-block: 1em;
+    font-size: 1.17em;
+    font-weight: bold;
+  }
   .dz-mark {
     line-height: 0;
     font-size: 0.75em;

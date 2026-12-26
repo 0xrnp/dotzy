@@ -1,4 +1,8 @@
 @layer dotzy {
+  /* What browsers do by themselves, said here because resets such as Tailwind's take it away. */
+  :where(.dz-sentence) {
+    margin-block: 1em;
+  }
   .dz-sentence {
     overflow-wrap: break-word;
   }

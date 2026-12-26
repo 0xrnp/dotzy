@@ -120,6 +120,11 @@
   :where([class^="dz-"], [class*=" dz-"])::after {
     box-sizing: border-box;
   }
+  /* Tailwind's reset turns the mono axis of the font off in code. */
+  :where([class^="dz-"], [class*=" dz-"]):where(code, kbd, samp, pre),
+  :where([class^="dz-"], [class*=" dz-"]) :where(code, kbd, samp, pre) {
+    font-variation-settings: inherit;
+  }
 
   /* Code, in the theme's own colours. */
   .dz-syntax [data-kind="keyword"] {
