@@ -1,21 +1,13 @@
 import { pages } from 'virtual:dotzy/pages'
-import { useState } from 'react'
-import { CodeTabs, Hero, List, type Signal, Wire, WireGraph } from '../src'
-import agentRun from '../src/agent-run/agent-run.demo'
-import button from '../src/button/button.demo'
-import chart from '../src/chart/chart.demo'
-import dotMap from '../src/dot-map/dot-map.demo'
+import { type ReactNode, useState } from 'react'
+import { BlackHole, CodeTabs, Hero, type Signal, Wire, WireGraph } from '../src'
 import { groups, idOf } from './overview'
 import { ReleaseNote } from './release-note'
-import { ButtonLink, Link, renderLink } from './router'
-
-/** Real examples from the pages they lead to. */
-const SHOWN = [
-  { title: 'Buttons that show their work', slug: 'button', demo: button },
-  { title: 'Agents and their tools', slug: 'agent-run', demo: agentRun },
-  { title: 'Charts', slug: 'chart', demo: chart },
-  { title: 'A map made of dots', slug: 'dot-map', demo: dotMap },
-]
+import { ButtonLink, Link } from './router'
+import { ThemeStrip } from './theme-strip'
+import { Workbench } from './workbench'
+import { Worlds } from './worlds'
+import './home.css'
 
 const SIGNALS: { signal: Signal; means: string }[] = [
   { signal: 'live', means: 'It works, and goes on working' },
@@ -25,6 +17,13 @@ const SIGNALS: { signal: Signal; means: string }[] = [
   { signal: 'failed', means: 'It broke here' },
   { signal: 'open', means: 'Not connected, on purpose' },
 ]
+
+/** The guides that most people need first. */
+const FIRST_GUIDES = ['getting-started', 'theming', 'forms', 'agents']
+const guides = FIRST_GUIDES.flatMap((slug) =>
+  pages.filter(({ href }) => href === `/guides/${slug}`),
+)
+const count = groups.reduce((sum, { found }) => sum + found.length, 0)
 
 /** A part that fails takes the ones after it along. */
 function Failure() {
@@ -52,87 +51,137 @@ function Failure() {
   )
 }
 
-export function Home() {
-  const guides = pages.filter(({ kind }) => kind === 'guide')
+/** A part of the page: what it is about, and the thing itself. */
+function Part({ title, text, children }: { title: string; text: ReactNode; children: ReactNode }) {
   return (
-    <div className="www-page www-home">
-      <Hero
-        name="dotzy"
-        tagline="React components drawn with dots"
-        intro="A dotted wire runs under everything you can use. It flows when things work, runs while they load, frays under strain and breaks when they fail."
-        actions={
+    <section className="www-part">
+      <header>
+        <h2 className="www-part-title">{title}</h2>
+        <p className="www-part-text">{text}</p>
+      </header>
+      {children}
+    </section>
+  )
+}
+
+export function Home() {
+  return (
+    <div className="www-home">
+      <div className="www-first">
+        <Hero
+          name="dotzy"
+          tagline="React components drawn with dots"
+          intro={`${count} of them, for tools, dashboards, AI apps and your own site. Each group is a world: press one to go in.`}
+          actions={
+            <>
+              <ButtonLink href="/components">See the components</ButtonLink>
+              <ButtonLink href="/guides/install" quiet>
+                Install it
+              </ButtonLink>
+            </>
+          }
+        />
+        <Worlds />
+      </div>
+
+      <Part
+        title="A wire says what is going on"
+        text="It runs under everything you can use and between everything that is connected, so nobody has to read a log to see where it broke."
+      >
+        <div className="www-idea">
+          <Failure />
+          <dl className="www-signals">
+            {SIGNALS.map(({ signal, means }) => (
+              <div key={signal}>
+                <dt>{signal}</dt>
+                <dd>
+                  <Wire signal={signal} />
+                  {means}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Part>
+
+      <Part
+        title="Made for work"
+        text="These are the real components with made-up data. Use them here, or follow a name to its page."
+      >
+        <Workbench />
+      </Part>
+
+      <Part
+        title="One theme, everywhere"
+        text="Press one and this whole site changes. Your own colours take one line, and each scheme has a light and a dark side."
+      >
+        <ThemeStrip />
+      </Part>
+
+      <Part
+        title="And some for wonder"
+        text={
           <>
-            <ButtonLink href="/components">See the components</ButtonLink>
-            <ButtonLink href="/guides/install" quiet>
-              Install it
-            </ButtonLink>
+            Drag the black hole to turn it, or press to throw a star at it. There is more in{' '}
+            <Link href="/components#space" className="www-link">
+              Space
+            </Link>{' '}
+            and{' '}
+            <Link href="/components#made-of-dots" className="www-link">
+              Made of dots
+            </Link>
+            .
           </>
         }
-        live={<Failure />}
-      />
-      <CodeTabs
-        group="install"
-        label="Ways to install"
-        items={[
-          { label: 'Package', code: 'npm install dotzy', lang: 'sh' },
-          {
-            label: 'Copy the source',
-            code: 'npx shadcn@latest add https://dotzy.0xrnp.in/r/button.json',
-            lang: 'sh',
-          },
-        ]}
-      />
-      <ReleaseNote />
-      <section>
-        <h2>One wire, every state</h2>
-        <dl className="www-signals">
-          {SIGNALS.map(({ signal, means }) => (
-            <div key={signal}>
-              <dt>{signal}</dt>
-              <dd>
-                <Wire signal={signal} />
-                {means}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-      {SHOWN.map(({ title, slug, demo: { Demo } }) => (
-        <section key={slug}>
-          <h2>
-            <Link href={`/components/${slug}`} className="www-link">
-              {title}
-            </Link>
-          </h2>
-          <div className="www-demo">
-            <Demo />
+      >
+        <BlackHole className="www-hole" />
+      </Part>
+
+      <Part
+        title="Start here"
+        text="Install the package, or copy the source of one component and make it yours."
+      >
+        <div className="www-start">
+          <div>
+            <CodeTabs
+              group="install"
+              label="Ways to install"
+              items={[
+                { label: 'Package', code: 'npm install dotzy', lang: 'sh' },
+                {
+                  label: 'Copy the source',
+                  code: 'npx shadcn@latest add https://dotzy.0xrnp.in/r/button.json',
+                  lang: 'sh',
+                },
+              ]}
+            />
+            <ReleaseNote />
           </div>
-        </section>
-      ))}
-      <section>
-        <h2>{groups.reduce((sum, { found }) => sum + found.length, 0)} pages of components</h2>
-        <List
-          items={groups.map(({ group, found }) => ({
-            id: group,
-            href: `/components#${idOf(group)}`,
-            title: group,
-            description: found.map(({ title }) => title).join(', '),
-          }))}
-          renderLink={renderLink}
-        />
-      </section>
-      <section>
-        <h2>Guides</h2>
-        <List
-          items={guides.map(({ href, title, note }) => ({
-            id: href,
-            href,
-            title,
-            description: note,
-          }))}
-          renderLink={renderLink}
-        />
-      </section>
+          <ul>
+            {guides.map(({ href, title, note }) => (
+              <li key={href}>
+                <Link href={href} className="www-link">
+                  {title}
+                </Link>
+                <p>{note}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Part>
+
+      <Part title="Everything" text={`${count} pages, each with a live example and every prop.`}>
+        <ul className="www-index">
+          {groups.map(({ group, found }) => (
+            <li key={group}>
+              <Link href={`/components#${idOf(group)}`} className="www-link">
+                {group}
+              </Link>
+              <span>{found.length}</span>
+            </li>
+          ))}
+        </ul>
+      </Part>
     </div>
   )
 }

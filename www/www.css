@@ -47,6 +47,9 @@ html {
 }
 .www {
   --www-gap: clamp(28px, 4vw, 64px);
+  /* One scale of titles for every page. */
+  --www-title: clamp(30px, 3.4vw, 44px);
+  --www-heading: clamp(22px, 2.2vw, 28px);
   box-sizing: border-box;
   min-height: 100vh;
   padding-inline: max(4vw, 16px);
@@ -117,8 +120,9 @@ html {
 }
 .www-page > h1 {
   margin: 0;
-  font-size: 32px;
-  line-height: 1.2;
+  font-size: var(--www-title);
+  line-height: 1.15;
+  text-wrap: balance;
 }
 .www main h1:focus {
   outline: none;
@@ -129,8 +133,9 @@ html {
   margin: 0;
 }
 .www-page .www-note {
-  margin-top: -12px;
+  margin-top: -8px;
   color: var(--dz-quiet);
+  font-size: 1.125em;
 }
 .www-page section:not(:where(.www-demo *)) {
   display: grid;
@@ -140,7 +145,8 @@ html {
 }
 .www-page h2:not(:where(.www-demo *)) {
   margin: 0;
-  font-size: 22px;
+  font-size: var(--www-heading);
+  line-height: 1.25;
 }
 .www-tools {
   display: flex;
@@ -200,7 +206,7 @@ html {
   margin-top: 40px;
 }
 
-/* The first page. */
+/* Links in running text, and those that look like buttons. */
 .www a.dz-button {
   text-decoration: none;
 }
@@ -211,35 +217,15 @@ html {
 .www-link:not(:hover) {
   text-decoration-color: var(--dz-faint);
 }
-.www-home > section {
-  margin-top: 48px;
-}
-.www-failure {
-  display: grid;
-  gap: 12px;
-}
-.www-failure p {
-  color: var(--dz-quiet);
-}
-.www-signals {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
-  gap: 24px 40px;
-  margin: 0;
-}
-.www-signals dt {
-  font-weight: var(--dz-weight-strong);
-}
-.www-signals dd {
-  margin: 0;
-  color: var(--dz-quiet);
-}
 
 /* Guides. */
 .www-guide {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 40px;
+}
+.www-guide .dz-article-title {
+  font-size: var(--www-title);
 }
 .www-guide .dz-article-grid {
   justify-content: start;

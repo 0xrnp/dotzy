@@ -1,0 +1,256 @@
+/* The first page. Everything in it is a component: this only says where things stand. */
+.www-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(72px, 10vw, 136px);
+}
+
+/* The name on one side, and the library as a picture on the other. */
+.www-first {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.www-first .dz-hero-tagline {
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.2;
+}
+.www-worlds .dz-space-view {
+  aspect-ratio: auto;
+  height: clamp(420px, 72svh, 700px);
+}
+.www-world {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Under its world instead of beside it, there is room for two. */
+@container (width < 560px) {
+  .www-world {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.www-world a {
+  display: inline-block;
+  padding-block: 2px;
+}
+@media (min-width: 1000px) {
+  .www-first {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: 24px 40px;
+    /* The whole picture is in sight without scrolling. */
+    min-height: min(720px, calc(100svh - 130px));
+  }
+}
+
+/* A title with its sentence, and the thing under it. */
+.www-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 40px);
+}
+.www-part > header {
+  display: grid;
+  gap: 10px;
+}
+.www-part-title {
+  margin: 0;
+  font-size: var(--www-title);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.www-part-text {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--dz-quiet);
+  font-size: 1.125em;
+}
+
+.www-idea {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 40px var(--www-gap);
+  align-items: center;
+}
+.www-failure {
+  display: grid;
+  gap: 12px;
+}
+.www-failure p {
+  margin: 0;
+  color: var(--dz-quiet);
+}
+.www-signals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 28px 40px;
+  margin: 0;
+}
+.www-signals dt {
+  font-weight: var(--dz-weight-strong);
+}
+.www-signals dd {
+  margin: 0;
+  color: var(--dz-quiet);
+}
+
+/* The bench: pieces with a thin line between them, and none around them. */
+.www-bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--dz-line);
+  border-block: 1px solid var(--dz-line);
+}
+.www-piece {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-content: start;
+  padding-block: 28px 32px;
+  background: var(--dz-ground);
+}
+.www-piece > h3 {
+  margin: 0;
+  font-size: 1em;
+  font-weight: var(--dz-weight-strong);
+}
+.www-piece > .dz-button {
+  justify-self: start;
+}
+@media (min-width: 1000px) {
+  .www-bench {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .www-piece {
+    grid-column: span 5;
+    padding-inline: 32px;
+  }
+  .www-piece[data-wide] {
+    grid-column: span 7;
+  }
+  /* What stands at an edge is in line with the rest of the page. */
+  .www-piece:nth-child(odd) {
+    padding-inline-start: 0;
+  }
+  .www-piece:nth-child(even) {
+    padding-inline-end: 0;
+  }
+}
+
+.www-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  justify-items: start;
+}
+.www-strip > :first-child {
+  max-width: 420px;
+}
+.www-strip ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(45%, 170px), 1fr));
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.www-theme {
+  box-sizing: border-box;
+  display: grid;
+  gap: 18px;
+  height: 100%;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--dz-edge);
+  background: var(--dz-ground);
+  color: var(--dz-ink);
+  font: inherit;
+  font-variation-settings: inherit;
+  text-align: start;
+  text-decoration: none;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+.www-theme:hover {
+  border-color: var(--dz-ink);
+}
+.www-theme[aria-pressed="true"] {
+  outline: 2px solid var(--dz-accent);
+  outline-offset: -2px;
+  font-weight: var(--dz-weight-strong);
+}
+.www-theme:focus-visible {
+  outline: 2px solid var(--dz-accent);
+  outline-offset: 3px;
+}
+/* The colours, filled with the dots that fill everything here. */
+.www-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.www-swatches > i {
+  height: 28px;
+  -webkit-mask: var(--dz-fill);
+  mask: var(--dz-fill);
+}
+/* Not coloured yet. */
+.www-theme[href] {
+  border-style: dashed;
+}
+
+.www-hole .dz-space-view {
+  aspect-ratio: auto;
+  height: clamp(360px, 52vw, 660px);
+}
+
+.www-start {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 32px var(--www-gap);
+}
+.www-start > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-content: start;
+}
+.www-start p {
+  margin: 0;
+  color: var(--dz-quiet);
+}
+.www-start ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 24px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.www-start li > a {
+  font-weight: var(--dz-weight-strong);
+}
+
+.www-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 0 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.www-index li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 10px;
+  border-top: 1px solid var(--dz-line);
+}
+.www-index span {
+  color: var(--dz-quiet);
+}
