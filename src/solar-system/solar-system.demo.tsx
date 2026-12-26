@@ -53,7 +53,7 @@ function SolarSystemDemo() {
 
 export default {
   title: 'SolarSystem',
-  order: 142.7,
+  order: 148.3,
   wide: true,
   note: 'Our solar system in dots, without a single prop, or one of your own: a product and its parts, a team, your projects. Drag to turn it, press a planet to go there.',
   code: "<SolarSystem />\n<SolarSystem center=\"me\" names bodies={[{ id: 'blog', name: 'Blog', content: 'Forty posts.' }]} />",

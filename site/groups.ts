@@ -26,6 +26,7 @@ const GROUPS: [from: number, name: string][] = [
   [120, 'Writing'],
   [130, 'Your own site'],
   [140, 'Made of dots'],
+  [148, 'Space'],
   [150, 'Small games'],
 ]
 

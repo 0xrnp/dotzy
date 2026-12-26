@@ -51,7 +51,7 @@ function DotGalaxyDemo() {
 
 export default {
   title: 'DotGalaxy',
-  order: 142.8,
+  order: 148.2,
   wide: true,
   note: 'A spiral galaxy whose stars run through its arms, without a single prop. Or make each star a person, a commit or a post, and find it by pointer or by name.',
   code: "<DotGalaxy />\n<DotGalaxy stars={[{ id: 'asha', name: 'Asha Rao', size: 3, content: '61 changes' }]} />",

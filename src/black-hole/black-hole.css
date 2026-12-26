@@ -1,0 +1,55 @@
+@layer dotzy {
+  .dz-black-hole {
+    /* From the coolest gas to the hottest: on a dark page towards white, on a light one towards
+       black. */
+    --dz-hole-1: light-dark(#e8a04a, #7a1c12);
+    --dz-hole-2: light-dark(#d97a26, #c4400f);
+    --dz-hole-3: light-dark(#bf4a10, #f0701a);
+    --dz-hole-4: light-dark(#85220d, #ffbb55);
+    --dz-hole-5: light-dark(#45060c, #fff6e8);
+    --dz-hole-star: light-dark(#2459b8, #9cc4ff);
+    --dz-hole-jet: light-dark(#3a4fc4, #86a8ff);
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    container-type: inline-size;
+  }
+  .dz-black-hole-view {
+    position: relative;
+    isolation: isolate;
+    contain: inline-size;
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+    cursor: grab;
+    /* A finger that goes up or down scrolls the page. */
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  @container (width < 560px) {
+    .dz-black-hole-view {
+      aspect-ratio: 1;
+    }
+  }
+  .dz-black-hole-view[data-turning] {
+    cursor: grabbing;
+  }
+  .dz-black-hole-view:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -2px;
+  }
+  .dz-black-hole-dots {
+    position: absolute;
+    inset: 0;
+    /* A box that has become smaller must not be held open by its dots. */
+    contain: strict;
+    pointer-events: none;
+  }
+  .dz-black-hole-dots > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}

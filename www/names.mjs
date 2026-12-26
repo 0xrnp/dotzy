@@ -32,6 +32,7 @@ export const OTHER_NAMES = {
   'dot-aquarium': ['fish', 'fish tank', 'sea', 'underwater', 'team'],
   'dot-beat': ['music visualizer', 'audio', 'equalizer', 'spectrum', 'sound', 'microphone'],
   'dot-fireworks': ['celebration', 'confetti', 'launch', 'birthday'],
+  'black-hole': ['space', 'gravity', 'universe', 'interstellar', 'event horizon', 'accretion disc'],
   'dot-galaxy': ['space', 'stars', 'universe', 'milky way', 'contributors'],
   'dot-globe': ['earth', 'world', 'globe', '3d'],
   'dot-loader': ['spinner', 'loading'],
