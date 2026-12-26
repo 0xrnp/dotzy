@@ -1,0 +1,96 @@
+@layer dotzy {
+  .dz-multiverse-all {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+  .dz-multiverse-one {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    /* Without scripts nobody knows where its bubble is. */
+    visibility: hidden;
+    pointer-events: auto;
+  }
+  .dz-multiverse-one[data-placed] {
+    visibility: visible;
+  }
+  .dz-multiverse-one:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 2px;
+  }
+  .dz-multiverse-one[data-open]:focus-visible {
+    outline-offset: -4px;
+  }
+  /* The others are far away while somebody is in one. */
+  .dz-multiverse-all[data-open] .dz-multiverse-one:not([data-open]) {
+    visibility: hidden;
+  }
+  .dz-multiverse-one > span {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    max-width: calc(100% + 24px);
+    padding: 0 4px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--dz-ground) 80%, transparent);
+    font-size: 0.8125em;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    translate: -50% 4px;
+  }
+  .dz-multiverse-one:is(:hover, :focus-visible) > span {
+    max-width: none;
+    background: var(--dz-ground);
+  }
+  .dz-multiverse-one[data-open] > span {
+    display: none;
+  }
+  .dz-multiverse-said {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    gap: 6px;
+    width: min(36%, 22em);
+    max-height: 100%;
+    padding: 16px var(--dz-pad);
+    overflow: auto;
+    border: 1px solid var(--dz-edge);
+    background: var(--dz-ground);
+    overflow-wrap: anywhere;
+    -webkit-user-select: text;
+    user-select: text;
+    animation: dz-multiverse-in var(--dz-move-reflow) backwards;
+  }
+  .dz-multiverse-said strong {
+    font-weight: var(--dz-weight-strong);
+  }
+  @container (width < 560px) {
+    .dz-multiverse-said {
+      right: 0;
+      width: auto;
+      max-height: 45%;
+      /* Room for the button that stops it. */
+      margin-inline-end: 44px;
+    }
+  }
+  @keyframes dz-multiverse-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

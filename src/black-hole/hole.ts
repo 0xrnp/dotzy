@@ -1,7 +1,8 @@
 import { Turn } from '../dot-globe/turn'
-import { type Pen, Pointer, type Scene, type Spot, within } from '../dot-morph/scene'
+import { type Pen, Pointer, type Spot, within } from '../dot-morph/scene'
 import { noise, smooth } from '../engine/painters/shared'
 import type { Motion, Tone } from '../engine/wire'
+import { BLUE, heatOf, type Sight } from '../space/space'
 import { SHADOW, seenAt } from './light'
 import { drawStar, moveStar, type Thrown, throwAt } from './star'
 
@@ -38,13 +39,14 @@ const MOST_THROWN = 6
 const HEATS = 5
 const STAR = HEATS
 const INK = HEATS + 1
-const BLUE = HEATS + 2
+const JETS = HEATS + 2
 
 export interface HoleLook {
   speed: number
-  /** Five colours of gas, then of a star that falls in, of the sky and of the jets. */
-  tones: readonly Tone[]
   sky: boolean
+  color?: Tone | undefined
+  /** Told when a star has gone in. */
+  onSwallow?: (() => void) | undefined
 }
 
 interface Seen extends Spot {
@@ -110,13 +112,11 @@ const sky = (() => {
  * A black hole with a ring of gas around it. Every dot goes around and slowly in, and is drawn where
  * its light arrives after the hole has bent it: over the top, underneath, or twice.
  */
-export class Hole implements Scene {
+export class Hole implements Sight {
   tones: readonly Tone[] = []
   readonly turn = new Turn(FIRST.yaw, FIRST.pitch, LIMITS)
   readonly pointer = new Pointer()
-  /** Told when a star has gone in. */
-  onSwallow: (() => void) | null = null
-  #look: HoleLook = { speed: 1, tones: [], sky: true }
+  #look: HoleLook = { speed: 1, sky: true }
   #width = 0
   #height = 0
   #time = 20
@@ -136,7 +136,8 @@ export class Hole implements Scene {
 
   show(look: HoleLook): void {
     this.#look = look
-    if (look.tones.some((tone, i) => tone !== this.tones[i])) this.tones = look.tones
+    const tones = [...heatOf(look.color), BLUE, 'ink', BLUE]
+    if (tones.some((tone, i) => tone !== this.tones[i])) this.tones = tones
   }
 
   fit(width: number, height: number): void {
@@ -154,14 +155,14 @@ export class Hole implements Scene {
     return this.#unit * SHADOW * 1.6
   }
 
-  /** Throws a star at it. False when there are enough already. */
-  press({ x, y }: Spot): boolean {
-    if (this.#thrown.length >= MOST_THROWN) return false
+  /** Throws a star at it, unless there are enough already. */
+  press(at: Spot | null): void {
+    if (this.#thrown.length >= MOST_THROWN) return
+    const { x, y } = at ?? { x: this.#width * 0.12, y: this.#height * 0.2 }
     const radius = this.#unit * SHADOW
     this.#thrown.push(
       throwAt({ x: (x - this.#width / 2) / radius, y: (y - this.#height / 2) / radius }),
     )
-    return true
   }
 
   step(dt: number, motion: Motion): boolean {
@@ -169,7 +170,7 @@ export class Hole implements Scene {
     const pointing = this.pointer.step(dt, motion === 'off')
     if (motion !== 'lively') {
       // What was falling is not left hanging there.
-      for (const _ of this.#thrown.splice(0)) this.onSwallow?.()
+      for (const _ of this.#thrown.splice(0)) this.#look.onSwallow?.()
       this.#flare = 0
       this.#jet = 0
       this.#wave = 99
@@ -185,7 +186,7 @@ export class Hole implements Scene {
       if (star.bits.length > 0) continue
       this.#thrown.splice(this.#thrown.indexOf(star), 1)
       this.#wave = INNER
-      this.onSwallow?.()
+      this.#look.onSwallow?.()
     }
     this.#flare *= Math.exp(-dt * 0.8)
     this.#jet *= Math.exp(-dt * 0.4)
@@ -332,7 +333,7 @@ export class Hole implements Scene {
         this.#height / 2 + this.#seen.y * unit,
         grain * (1.15 - 0.5 * way),
         this.#jet * (1 - way) ** 1.2 * 1.3,
-        way < 0.22 ? HEATS - 1 : BLUE,
+        way < 0.22 ? HEATS - 1 : JETS,
       )
     }
   }
