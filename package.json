@@ -1,7 +1,6 @@
 {
   "name": "dotzy",
   "version": "0.1.0",
-  "private": true,
   "description": "React components drawn with dots. Every state is a wire you can read.",
   "keywords": [
     "react",

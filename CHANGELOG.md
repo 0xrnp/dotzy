@@ -4,7 +4,7 @@ What came with each version, the newest first. A new component or prop raises th
 a fix the last one. Until 1.0 the middle number can also mean that something has to be changed in
 your code, and then the version says what under "Change this".
 
-## 0.1.0
+## 0.1.0 (2026-12-26)
 
 The first version.
 

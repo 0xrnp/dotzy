@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
 import { registry } from '../scripts/registry.mjs'
 import { ADDRESS, readComponents, readFiles, readGuides } from './docs.mjs'
-import { RELEASED } from './released.ts'
+import { LISTED, RELEASED } from './released.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const out = join(root, 'www/dist')
@@ -68,7 +68,7 @@ function headOf(path, { title, note }) {
     `<meta property="og:description" content="${safe(note)}" />`,
     isPage && `<link rel="canonical" href="${ADDRESS}${path}" />`,
     /^\/\w+\/./.test(path) && `<link rel="alternate" type="text/markdown" href="${path}.md" />`,
-    !(isPage && RELEASED) && '<meta name="robots" content="noindex" />',
+    !(isPage && LISTED) && '<meta name="robots" content="noindex" />',
     ...[...styles].map((file) => `<link rel="stylesheet" href="/${file}" />`),
     ...found.map(({ file }) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
   ]
@@ -103,6 +103,6 @@ const missing = ['registry', ...components.map(({ folder }) => folder)].filter(
 if (missing.length > 0) throw new Error(`No file to install from: ${missing.join(', ')}`)
 if (RELEASED) for (const [name, item] of items) write(`r/${name}`, JSON.stringify(item))
 // Also for the files that are no pages, such as `llms.txt`.
-else appendFileSync(join(out, '_headers'), '/*\n  X-Robots-Tag: noindex\n')
+if (!LISTED) appendFileSync(join(out, '_headers'), '/*\n  X-Robots-Tag: noindex\n')
 console.log(`${paths.length} pages in ${out}`)
 process.exit()

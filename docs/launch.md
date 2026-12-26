@@ -81,9 +81,12 @@ Put the example of the README in `src/App.tsx`, then `npm run dev` and
 
 In `www/released.ts` set `RELEASED = true`, then commit and push. Until then the
 website is a quiet one: it says beside every install command that nothing is
-released yet, search engines are asked not to list it, there are no links to the
-repository, and the files under `/r/` that hold the source are left out. It can be
-online like that before the launch, and anybody with the address can open it.
+released yet, there are no links to the repository, and the files under `/r/` that
+hold the source are left out. It can be online like that before the launch, and
+anybody with the address can open it.
+
+Search engines are asked not to list the website until `LISTED = true` in the same
+file. Set it when people may hear of Dotzy.
 
 Once, by hand, from your own machine:
 
