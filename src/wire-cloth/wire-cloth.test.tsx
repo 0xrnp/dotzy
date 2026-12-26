@@ -123,7 +123,8 @@ describe('WireCloth', () => {
 
   it('is pulled and let go, and rests again in calm', async () => {
     vi.useFakeTimers()
-    sizeOf(400, 260)
+    // Small, because it takes many frames until it rests, and every one is drawn.
+    sizeOf(160, 104)
     watchCanvas()
     HTMLElement.prototype.setPointerCapture ??= () => {}
     const letGo = vi.spyOn(Net.prototype, 'letGo')
