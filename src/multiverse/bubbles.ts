@@ -9,6 +9,8 @@ const COLORS: readonly Tone[] = [GOLD, BLUE, VIOLET, GREEN, ROSE]
 /** How much of the picture the bubbles fill. */
 const FULL = 0.52
 const GAP = 0.03
+/** The same, under a bubble that has its name there. */
+const NAMED_GAP = 0.085
 /** Dots of one that is open. */
 const MOST_DOTS = 4200
 
@@ -21,6 +23,8 @@ export interface Universe {
 export interface BubblesLook {
   speed: number
   universes: readonly Universe[]
+  /** Whether their names are written under them. */
+  named: boolean
   /** Which one somebody is in. */
   open: number | null
   /** Which one is pointed at or has the focus. */
@@ -131,7 +135,10 @@ export class Bubbles extends Space {
         if (!other || k === i) continue
         const [dx, dy] = [bubble.x - other.x, bubble.y - other.y]
         const far = Math.hypot(dx, dy) || 0.01
-        const over = bubble.radius + other.radius + GAP - far
+        // Beside each other they may be closer than one above the other.
+        const steep = Math.abs(dy) / far
+        const gap = this.#look?.named ? GAP + (NAMED_GAP - GAP) * steep : GAP
+        const over = bubble.radius + other.radius + gap - far
         if (over <= 0) continue
         bubble.vx += (dx / far) * over * 9 * dt
         bubble.vy += (dy / far) * over * 9 * dt
@@ -160,7 +167,9 @@ export class Bubbles extends Space {
     const aside = smooth(this.#aside)
     const middle = width * (0.5 + (narrow ? 0 : 0.17) * aside)
     const higher = narrow ? height * 0.2 * aside * zoom : 0
-    const wide = Math.min(width, height) * (0.46 - (narrow ? 0.18 : 0) * aside)
+    const full = Math.min(width, height) * 0.46
+    const beside = narrow ? Math.min(width, height) * 0.28 : Math.min(full, width * 0.31)
+    const wide = full + (beside - full) * aside
     const entered = this.#bubbles[this.#last]
     const scale = this.size * (1 + zoom * 2.4)
     this.#bubbles.forEach((bubble, i) => {

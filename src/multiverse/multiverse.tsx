@@ -105,6 +105,7 @@ export function Multiverse({
         bubbles.show({
           speed,
           universes: drawn,
+          named: latest.some(({ name }) => name),
           open,
           found: indexOf(found),
           aside: inside?.content != null,
