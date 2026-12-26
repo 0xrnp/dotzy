@@ -14,8 +14,12 @@ The first version.
 - Things made of dots for their own sake: a globe, weather, a sea, fish, cloth, a pet, and two that
   hear music.
 - Space: a [black hole](https://dotzy.0xrnp.in/components/black-hole) that bends light, a
-  [galaxy](https://dotzy.0xrnp.in/components/dot-galaxy) and a
-  [solar system](https://dotzy.0xrnp.in/components/solar-system).
+  [galaxy](https://dotzy.0xrnp.in/components/dot-galaxy), a
+  [solar system](https://dotzy.0xrnp.in/components/solar-system), a
+  [multiverse](https://dotzy.0xrnp.in/components/multiverse) whose worlds can be your projects,
+  [spacetime](https://dotzy.0xrnp.in/components/spacetime) that bends under planets, a
+  [supernova](https://dotzy.0xrnp.in/components/supernova) and a
+  [wormhole](https://dotzy.0xrnp.in/components/wormhole).
 - Themes with a light and a dark side, set on one provider.
 - Two ways to install: the package, or a copy of one component's source through the shadcn CLI.
 - A page of docs for each component in the package, and `llms.txt` for coding agents.
