@@ -51,7 +51,7 @@ export interface ChartProps<Row extends object>
   formatX?: ((value: ChartX) => string) | undefined
   /** Height of the plot in pixels, without the labels around it. */
   height?: number | undefined
-  /** Lines across at a value, such as a limit. */
+  /** Lines across at a value, such as a limit. One that is not a finite number is left out. */
   thresholds?: readonly ChartThreshold[] | undefined
   /** Keeps what is shown. With nothing to show yet, the wires wait flat and then take shape. */
   loading?: boolean | undefined
@@ -209,7 +209,8 @@ export function Chart<Row extends object>({
 
   // These lists are usually written inline, so they are compared by what is in them.
   const seriesKey = JSON.stringify(series)
-  const thresholdsKey = JSON.stringify(thresholds ?? [])
+  const limits = thresholds?.filter(({ value }) => Number.isFinite(value)) ?? []
+  const thresholdsKey = JSON.stringify(limits)
   const model = useMemo(
     () =>
       readChart(
@@ -391,7 +392,7 @@ export function Chart<Row extends object>({
           </span>
           {model.empty
             ? null
-            : thresholds?.map((limit) => (
+            : limits.map((limit) => (
                 <div
                   key={`${limit.label} ${limit.value}`}
                   className="dz-chart-limit"

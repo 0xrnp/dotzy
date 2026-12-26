@@ -64,7 +64,7 @@
     "build:www": "node www/build.mjs",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit --emitDeclarationOnly false",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit --emitDeclarationOnly false --target ES2017",
     "test": "vitest run",
     "docs:check": "node scripts/docs.mjs --check && node scripts/guides.mjs",
     "check": "pnpm agent:verify && pnpm build",

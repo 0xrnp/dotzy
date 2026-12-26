@@ -169,6 +169,23 @@ describe('Chart', () => {
     expect(screen.getByText('limit 25')).toBeTruthy()
   })
 
+  it('leaves out a threshold that is not a number, and keeps the axis where the data is', () => {
+    const data = [
+      { day: 1, hits: 1000 },
+      { day: 2, hits: 1010 },
+    ]
+    const series = [{ key: 'hits', label: 'hits' }] as const
+    const axis = (limits: { value: number; label: string }[]) => {
+      const { container, unmount } = render(
+        <Chart label="hits" data={data} x="day" series={series} thresholds={limits} />,
+      )
+      const text = container.textContent
+      unmount()
+      return text
+    }
+    expect(axis([{ value: Number.NaN, label: 'limit' }])).toBe(axis([]))
+  })
+
   it('stays on its place when the data gets shorter', () => {
     const { rerender } = render(chart())
     act(() => screen.getByRole('slider').focus())

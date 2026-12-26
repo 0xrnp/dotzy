@@ -52,7 +52,7 @@ export interface DiffPart {
   lines: readonly DiffLine[]
 }
 
-const HUNK = /^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@ ?(.*)$/s
+const HUNK = /^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@ ?([\s\S]*)$/
 
 /** Git writes a name with other letters as bytes in quotes: `"b/\303\251.ts"`. */
 function nameOf(written: string): string {
@@ -117,7 +117,7 @@ class Head {
   /** Whether all that the line says is in the notes now, or on the page anyway. */
   #knows(line: string): boolean {
     const [, word = '', rest = ''] =
-      /^(diff --git|index|(?:old|new|new file|deleted file) mode|(?:dis)?similarity index|(?:rename|copy) (?:from|to)|---|\+\+\+) (.*)$/s.exec(
+      /^(diff --git|index|(?:old|new|new file|deleted file) mode|(?:dis)?similarity index|(?:rename|copy) (?:from|to)|---|\+\+\+) ([\s\S]*)$/.exec(
         line,
       ) ?? []
     switch (word) {
@@ -159,7 +159,7 @@ class Head {
           return this.#has('deleted') || this.#note({ kind: 'deleted' })
         return isPath(rest, this.#path)
     }
-    const binary = /^Binary files (.+) and (.+) differ$/s.exec(line)?.slice(1)
+    const binary = /^Binary files ([\s\S]+) and ([\s\S]+) differ$/.exec(line)?.slice(1)
     if (line === 'GIT binary patch' || binary?.every((name) => this.#isKnown(name))) {
       if (!binary) this.#hasBytes = true
       return this.#has('binary') || this.#note({ kind: 'binary' })

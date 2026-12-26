@@ -199,7 +199,7 @@ function draw(node: MarkdownNode, scene: Scene, key: number, depth = 0, inLink =
 
     case 'inlineCode':
       return isMath(block.source, start)
-        ? drawMath(node.value.replace(/^`(.*)`$/s, '$1'), false, scene, key, make)
+        ? drawMath(node.value.replace(/^`([\s\S]*)`$/, '$1'), false, scene, key, make)
         : make('code', {}, node.value)
     case 'code': {
       if (node.lang === 'math' || (!node.lang && isMath(block.source, start))) {
