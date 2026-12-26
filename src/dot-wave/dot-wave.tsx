@@ -5,6 +5,7 @@ import { StillPicture } from '../dot-morph/still'
 import { Turn } from '../dot-morph/turn'
 import { useScene } from '../dot-morph/use-scene'
 import type { Tone } from '../engine/wire'
+import { followFinger } from '../look/finger'
 import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import { Hush } from '../particles/words'
@@ -103,7 +104,7 @@ export function DotWave({
       className={className ? `dz-dot-wave ${className}` : 'dz-dot-wave'}
       onPointerMove={(event) => {
         onPointerMove?.(event)
-        // A finger that scrolls is not pointing at anything.
+        // A finger is followed by its touch events.
         if (event.pointerType !== 'touch') point(event)
       }}
       onPointerLeave={(event) => {
@@ -114,6 +115,7 @@ export function DotWave({
         onPointerCancel?.(event)
         point(null)
       }}
+      {...followFinger(point, rest)}
       {...byHand}
     >
       <span className="dz-dot-wave-dots" aria-hidden="true">

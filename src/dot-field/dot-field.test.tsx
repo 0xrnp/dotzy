@@ -83,6 +83,16 @@ describe('DotField', () => {
     expect(screen.getByTestId('field').className).toBe('dz-dot-field mine')
   })
 
+  it('follows a finger that is down, and lets go when it lifts', () => {
+    const point = vi.spyOn(FieldStage.prototype, 'point')
+    render(<DotField data-testid="under-finger">Words</DotField>)
+    const field = screen.getByTestId('under-finger')
+    fireEvent.touchMove(field, { touches: [{ clientX: 5, clientY: 6 }] })
+    expect(point).toHaveBeenLastCalledWith({ x: 5, y: 6 })
+    fireEvent.touchEnd(field, { touches: [] })
+    expect(point).toHaveBeenLastCalledWith(null)
+  })
+
   it('follows a pointer, but not a finger that scrolls', () => {
     const point = vi.spyOn(FieldStage.prototype, 'point')
     render(<DotField data-testid="field">text</DotField>)

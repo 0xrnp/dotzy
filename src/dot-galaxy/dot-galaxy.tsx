@@ -17,6 +17,7 @@ import { StillPicture } from '../dot-morph/still'
 import { Turn } from '../dot-morph/turn'
 import { useScene } from '../dot-morph/use-scene'
 import type { Tone } from '../engine/wire'
+import { followFinger } from '../look/finger'
 import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import { Galaxy, type GalaxyLook, MOST_STARS } from './galaxy'
@@ -250,13 +251,14 @@ export function DotGalaxy({
       event.preventDefault()
       stage?.wake()
     },
-    // A finger that scrolls is not pointing at anything.
+    // A finger is followed by its touch events.
     onPointerMove: (event: PointerEvent) => {
       if (event.pointerType !== 'touch') point(event)
     },
     onPointerLeave: () => {
       point(null)
     },
+    ...followFinger(point),
     onClick: ({ target, clientX, clientY, detail }: MouseEvent) => {
       if (detail === 0 || !(target instanceof Element)) return
       if (target.closest('.dz-dot-galaxy-said, .dz-dot-turn')) return

@@ -1,5 +1,6 @@
 import { type ComponentPropsWithoutRef, type MouseEvent, useEffect, useRef } from 'react'
 import type { Tone } from '../engine/wire'
+import { followFinger } from '../look/finger'
 import { useDotzy } from '../look/provider'
 import type { DotFieldPattern } from './pattern'
 import { FieldStage } from './stage'
@@ -66,7 +67,7 @@ export function DotField({
       className={className ? `dz-dot-field ${className}` : 'dz-dot-field'}
       onPointerMove={(event) => {
         onPointerMove?.(event)
-        // A finger that scrolls is not pointing at anything.
+        // A finger is followed by its touch events.
         if (event.pointerType !== 'touch')
           stage.current?.point({ x: event.clientX, y: event.clientY })
       }}
@@ -78,6 +79,7 @@ export function DotField({
         onPointerCancel?.(event)
         stage.current?.point(null)
       }}
+      {...followFinger((at) => stage.current?.point(at && { x: at.clientX, y: at.clientY }), rest)}
       {...byHand}
     >
       <span className="dz-dot-field-dots" aria-hidden="true">

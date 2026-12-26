@@ -16,6 +16,7 @@ import { StillPicture } from '../dot-morph/still'
 import { Turn } from '../dot-morph/turn'
 import { useScene } from '../dot-morph/use-scene'
 import type { Tone } from '../engine/wire'
+import { followFinger } from '../look/finger'
 import { useDotzy } from '../look/provider'
 import { useLive } from '../look/use-live'
 import type { DotAquariumKind } from './fish'
@@ -193,10 +194,11 @@ export function DotAquarium({
   }
   const byHand = {
     onPointerMove: (event: PointerEvent) => {
-      // A finger that scrolls is not pointing at anything.
+      // A finger is followed by its touch events.
       if (event.pointerType !== 'touch') point(event)
     },
     onPointerLeave: () => point(null),
+    ...followFinger(point),
     onClick: ({ target, clientX, clientY }: MouseEvent) => {
       if (target instanceof Element && target.closest('button')) return
       const { scene, stage } = held.current ?? {}
