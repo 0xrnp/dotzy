@@ -79,8 +79,11 @@ Put the example of the README in `src/App.tsx`, then `npm run dev` and
 
 ## 3. Put the website on Cloudflare Pages
 
-In `www/released.ts` set `RELEASED = true`, then commit and push. Until then, the
-website says beside every install command that nothing is released yet.
+In `www/released.ts` set `RELEASED = true`, then commit and push. Until then the
+website is a quiet one: it says beside every install command that nothing is
+released yet, search engines are asked not to list it, there are no links to the
+repository, and the files under `/r/` that hold the source are left out. It can be
+online like that before the launch, and anybody with the address can open it.
 
 Once, by hand, from your own machine:
 
