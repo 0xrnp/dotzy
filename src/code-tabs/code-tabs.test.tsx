@@ -6,7 +6,7 @@ import { CodeTabs } from '.'
 
 beforeEach(() => localStorage.clear())
 
-const items = ['npm', 'pnpm', 'bun'].map((label) => ({ label, code: `${label} add dotzy` }))
+const items = ['npm', 'pnpm', 'bun'].map((label) => ({ label, code: `${label} add @0xrnp/dotzy` }))
 const set = (name: string) => within(screen.getByRole('tablist', { name }))
 const chosen = (name: string) => set(name).getByRole('tab', { selected: true }).textContent
 

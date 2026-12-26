@@ -19,15 +19,15 @@ Dotzy needs React 19. There are two ways to add it, and both draw the same.
 ## The package
 
 ```sh
-npm install dotzy
+npm install @0xrnp/dotzy
 ```
 
 Import the styles once, and put `<Dotzy>` around the page, once. It gives
 everything in it the theme, and popups and messages need it too.
 
 ```tsx
-import { Button, Dotzy } from 'dotzy'
-import 'dotzy/styles.css'
+import { Button, Dotzy } from '@0xrnp/dotzy'
+import '@0xrnp/dotzy/styles.css'
 
 /** Your own work. The button stays busy until it ends. */
 async function save() {
@@ -44,7 +44,7 @@ export default function App() {
 ```
 
 An app only gets the components it uses. To load fewer styles as well, take
-`dotzy/base.css` and one file for each component, such as `dotzy/button.css`.
+`@0xrnp/dotzy/base.css` and one file for each component, such as `@0xrnp/dotzy/button.css`.
 
 ## Copy the source
 

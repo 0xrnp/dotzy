@@ -16,7 +16,7 @@ what needs the visitor's clock waits for it: a `DotClock` is empty, and a
 `Timeline` without `now` marks nothing as upcoming and writes its times in UTC.
 
 ```tsx
-import { Card, Status } from 'dotzy'
+import { Card, Status } from '@0xrnp/dotzy'
 
 export default function Page() {
   return (
@@ -41,7 +41,7 @@ their browser writes them, and the server renders English. Set it on a server
 rendered site, so that both say the same.
 
 ```tsx
-import { Dotzy, Stat } from 'dotzy'
+import { Dotzy, Stat } from '@0xrnp/dotzy'
 
 export function App() {
   return (
@@ -57,7 +57,7 @@ A component of your own can write them the same way. `useDotzy` has the
 
 ```tsx
 'use client'
-import { useDotzy } from 'dotzy'
+import { useDotzy } from '@0xrnp/dotzy'
 
 export function Price({ rupees }: { rupees: number }) {
   const { locale = 'en-IN' } = useDotzy()
@@ -71,7 +71,7 @@ Every text that a component shows or reads out is a prop with an English default
 such as `busyLabel`, or a `labels` object.
 
 ```tsx
-import { Button, Dotzy, Field, Form } from 'dotzy'
+import { Button, Dotzy, Field, Form } from '@0xrnp/dotzy'
 
 export function Formulaire() {
   return (

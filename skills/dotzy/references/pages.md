@@ -9,7 +9,7 @@ phone.
 ## Portfolio
 
 ```tsx
-import { Hero, type Project, ProjectList, SiteFooter, SiteHeader, Button } from 'dotzy'
+import { Hero, type Project, ProjectList, SiteFooter, SiteHeader, Button } from '@0xrnp/dotzy'
 
 const projects: Project[] = [{ title: 'tidewatch', summary: 'Tides offline.', tags: ['web'] }]
 
@@ -35,7 +35,7 @@ export function Page() {
 Numbers first, then what needs attention, then the chart and the table.
 
 ```tsx
-import { Callout, Chart, DataTable, Stat, Status } from 'dotzy'
+import { Callout, Chart, DataTable, Stat, Status } from '@0xrnp/dotzy'
 
 const days = [
   { day: 'Mon', orders: 120 },
@@ -89,7 +89,7 @@ tables to two or three short columns, or look at them on a phone.
 One `Form` for each thing that is saved on its own.
 
 ```tsx
-import { Field, Form, SegmentedControl, Select, Switch } from 'dotzy'
+import { Field, Form, SegmentedControl, Select, Switch } from '@0xrnp/dotzy'
 
 const zones = [{ value: 'Asia/Kolkata', label: 'India' }]
 
@@ -121,5 +121,5 @@ export function Page({ save }: { save: (values: FormData) => Promise<void> }) {
 ## Article
 
 A post with contents, code, side notes and a quiz is in the blog guide:
-`node_modules/dotzy/dist/docs/guides/blog.md`, or
+`node_modules/@0xrnp/dotzy/dist/docs/guides/blog.md`, or
 `https://dotzy.0xrnp.in/docs/guides/blog.md`.

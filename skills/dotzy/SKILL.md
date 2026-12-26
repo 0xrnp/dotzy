@@ -1,7 +1,7 @@
 ---
 
 name: dotzy
-description: Build interfaces with Dotzy, the React 19 library of components drawn with dots (the `dotzy` package). Load it when a project depends on `dotzy`, or when asked to build or change a page, dashboard, blog, portfolio, form, diagram, explanation or agent screen with it.
+description: Build interfaces with Dotzy, the React 19 library of components drawn with dots (the `@0xrnp/dotzy` package). Load it when a project depends on `@0xrnp/dotzy`, or when asked to build or change a page, dashboard, blog, portfolio, form, diagram, explanation or agent screen with it.
 ---
 
 # Dotzy
@@ -14,8 +14,8 @@ the look by hand.
 
 1. Pick the component from the table.
 2. Read its page before using it. Props are not guessable.
-   - Installed: `node_modules/dotzy/dist/docs/<folder>.md`, all listed in
-     `node_modules/dotzy/dist/llms.txt`.
+   - Installed: `node_modules/@0xrnp/dotzy/dist/docs/<folder>.md`, all listed in
+     `node_modules/@0xrnp/dotzy/dist/llms.txt`.
    - Otherwise: `https://dotzy.0xrnp.in/llms.txt` and
      `https://dotzy.0xrnp.in/docs/<folder>.md`.
 3. For a whole page, start from [references/pages.md](references/pages.md).
@@ -24,14 +24,14 @@ the look by hand.
 Folder names are not always the component name: `ProjectList` is in `project`,
 `SiteHeader` in `site-frame`, `SegmentedControl` in `toggle`, `Meter` in
 `progress`, `CheckboxGroup` in `checkbox`. Find a name with
-`grep -l "^## Name$" node_modules/dotzy/dist/docs/*.md`.
+`grep -l "^## Name$" node_modules/@0xrnp/dotzy/dist/docs/*.md`.
 
 ## Setup, once
 
 ```tsx
-import { Button, Dotzy } from 'dotzy'
+import { Button, Dotzy } from '@0xrnp/dotzy'
 import type { ReactNode } from 'react'
-import 'dotzy/styles.css'
+import '@0xrnp/dotzy/styles.css'
 
 export function App({ children }: { children?: ReactNode }) {
   return (
@@ -124,7 +124,7 @@ Next.js, saved themes and theming: [references/setup.md](references/setup.md).
   Functions as props only from `'use client'` files.
 - **Lay out the page yourself.** Header, footer and side bar run to the edge of
   what holds them.
-- **Import from `dotzy`** only. Icons of the library and its locale hook are not
+- **Import from `@0xrnp/dotzy`** only. Icons of the library and its locale hook are not
   exported.
 - **A sortable column has `sortBy`**, not `sortable`. A `DataTable` column is a
   `TableColumn` with more, and `TableColumn` is described in `table.md`, not in

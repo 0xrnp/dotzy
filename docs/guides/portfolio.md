@@ -25,7 +25,7 @@ import {
   Status,
   ThemePicker,
   useSavedTheme,
-} from 'dotzy'
+} from '@0xrnp/dotzy'
 
 const links = [
   { label: 'work', href: '#work' },

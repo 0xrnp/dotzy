@@ -10,8 +10,8 @@ they fail.
 It needs React 19.
 
 ```tsx
-import { Button, Dotzy } from 'dotzy'
-import 'dotzy/styles.css'
+import { Button, Dotzy } from '@0xrnp/dotzy'
+import '@0xrnp/dotzy/styles.css'
 
 /** Your own work. The button stays busy until it ends. */
 async function save() {
@@ -43,8 +43,8 @@ with all its axes, or set `--dz-font` to a font of your own:
 Nothing here changes the page outside the components, so remove the margin that
 browsers put around it yourself: `body { margin: 0 }`.
 
-Styles come in one file, `dotzy/styles.css`. To load less, take
-`dotzy/base.css` and one file for each component, such as `dotzy/button.css`.
+Styles come in one file, `@0xrnp/dotzy/styles.css`. To load less, take
+`@0xrnp/dotzy/base.css` and one file for each component, such as `@0xrnp/dotzy/button.css`.
 
 ## Next.js
 
@@ -53,7 +53,7 @@ component when visitors choose their own theme:
 
 ```tsx
 'use client'
-import { Dotzy, savedThemeScript, useSavedTheme } from 'dotzy'
+import { Dotzy, savedThemeScript, useSavedTheme } from '@0xrnp/dotzy'
 
 export function Site({ children }: { children: React.ReactNode }) {
   const saved = useSavedTheme({ defaults: { theme: 'petrol' } })
@@ -108,7 +108,7 @@ text too.
 
 ## For agents
 
-- Import everything from `dotzy`. Do not copy the look by hand: use the
+- Import everything from `@0xrnp/dotzy`. Do not copy the look by hand: use the
   component, or `Wire` for a wire of your own.
 - Colours, fonts and sizes are `--dz-*` variables. Use those, not raw colours.
 - `hot` and `strain` mean damage. Never use them as decoration.

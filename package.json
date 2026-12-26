@@ -1,5 +1,5 @@
 {
-  "name": "dotzy",
+  "name": "@0xrnp/dotzy",
   "version": "0.1.0",
   "description": "React components drawn with dots. Every state is a wire you can read.",
   "keywords": [

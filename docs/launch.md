@@ -39,24 +39,13 @@ Check, signed out:
 
 ## 2. Publish to npm
 
-On 25 Dec 2026 the name `dotzy` was free. npm can still refuse a name that is
-too close to another one, and only says so when you publish. If it does, use the
-scoped name `@0xrnp/dotzy`: change `name` in `package.json`, then search for
-every import and install of `dotzy` and change those too:
-
-```sh
-git grep -nE "['\"\`]dotzy(/[^'\"\`]*)?['\"\`]|(install|add|i) dotzy|node_modules/dotzy|[{ ]dotzy:"
-```
-
-That finds imports such as `'dotzy'` and `'dotzy/styles.css'`, install
-commands, the line in `scripts/api.mjs` that writes the examples of the docs and
-the `paths` entry in `scripts/guides.mjs`. Run `pnpm check` afterwards.
+The package is `@0xrnp/dotzy`. npm refused plain `dotzy` on 26 Dec 2026, because it
+is too close to `dot` and `docz`. Everything else is called Dotzy.
 
 1. Have an npm account with two-factor sign-in, then `npm login`.
-2. `npm view dotzy` should still answer 404.
-3. Delete `"private": true` from `package.json`. It is there so that nothing is
-   published by accident. In `CHANGELOG.md`, write the day after the version:
-   `## 0.1.0 (2027-01-05)`. Commit and push.
+2. `npm view @0xrnp/dotzy` should still answer 404.
+3. In `CHANGELOG.md`, write the day after the version: `## 0.1.0 (2026-12-26)`.
+   Commit and push.
 4. Look, then publish. The build runs by itself before packing. A version can
    never be published twice.
 
@@ -69,9 +58,9 @@ the `paths` entry in `scripts/guides.mjs`. Run `pnpm check` afterwards.
 Check, in an empty folder elsewhere:
 
 ```sh
-npm view dotzy version        # 0.1.0
+npm view @0xrnp/dotzy version        # 0.1.0
 npm create vite@latest try -- --template react-ts
-cd try && npm install && npm install dotzy
+cd try && npm install && npm install @0xrnp/dotzy
 ```
 
 Put the example of the README in `src/App.tsx`, then `npm run dev` and
@@ -137,7 +126,7 @@ Check:
 ## If something is wrong
 
 - Website: in the project's Deployments, roll back to the one before.
-- npm: publish a fix as `0.1.1`. `npm deprecate dotzy@0.1.0 "reason"` warns
+- npm: publish a fix as `0.1.1`. `npm deprecate @0xrnp/dotzy@0.1.0 "reason"` warns
   those who install the broken one. Unpublishing is limited and the number stays
   used.
 - Repository: it can be made private again, but what was copied stays copied.

@@ -30,7 +30,7 @@ on Enter, turns into a stop button while `state` is `streaming`, and keeps the
 text when `onSubmit` rejects.
 
 ```tsx
-import { Conversation, type ConversationMessage, PromptInput } from 'dotzy'
+import { Conversation, type ConversationMessage, PromptInput } from '@0xrnp/dotzy'
 import { useRef, useState } from 'react'
 
 export function Chat({ ask }: { ask: (text: string, signal: AbortSignal) => Promise<string> }) {
@@ -85,7 +85,7 @@ what is finished is not drawn again. Keep the function outside your component, o
 every message is drawn each time one grows.
 
 ```tsx
-import { Conversation, type ConversationMessage, Markdown } from 'dotzy'
+import { Conversation, type ConversationMessage, Markdown } from '@0xrnp/dotzy'
 
 const renderContent = ({ id, role, content, state }: ConversationMessage) =>
   role === 'assistant' ? (
@@ -129,7 +129,7 @@ with it, and refuse on your server when it is not the one you would run. Give ea
 call a `key`, because two equal calls in a row cannot be told apart.
 
 ```tsx
-import { Thinking, ToolCall } from 'dotzy'
+import { Thinking, ToolCall } from '@0xrnp/dotzy'
 
 interface Call {
   id: string
@@ -170,7 +170,7 @@ Give `AgentRun` the steps as they are now, each with a `state`. A step of kind
 `running` asks the reader.
 
 ```tsx
-import { type AgentStep, AgentRun, Terminal } from 'dotzy'
+import { type AgentStep, AgentRun, Terminal } from '@0xrnp/dotzy'
 
 const steps: AgentStep[] = [
   { id: '1', kind: 'think', title: 'plan the change', state: 'done' },

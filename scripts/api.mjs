@@ -83,7 +83,7 @@ function asPage(text, end) {
   const names = [...new Set(ours)]
     .filter((name) => name !== 'scene')
     .sort((a, b) => bare(a).localeCompare(bare(b)))
-  const line = names.length > 0 ? `import { ${names.join(', ')} } from 'dotzy'\n` : ''
+  const line = names.length > 0 ? `import { ${names.join(', ')} } from '@0xrnp/dotzy'\n` : ''
   const others = /^(import [^\n]*\n)*/.exec(`${rest}\n`)[0]
   const body = `${draws}${rest.slice(others.length)}\n\n${end}`.trim()
   return {

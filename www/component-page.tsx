@@ -147,7 +147,7 @@ function Install({ folder, components, functions }: ComponentInfo) {
         group="install"
         label="Ways to add it"
         items={[
-          { label: 'Package', code: `import { ${names} } from 'dotzy'`, lang: 'tsx' },
+          { label: 'Package', code: `import { ${names} } from '@0xrnp/dotzy'`, lang: 'tsx' },
           {
             label: 'Copy the source',
             code: `npx shadcn@latest add https://dotzy.0xrnp.in/r/${folder}.json`,

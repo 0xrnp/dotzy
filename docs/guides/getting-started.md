@@ -7,7 +7,7 @@ order: 1
 
 # Getting started
 
-Dotzy needs React 19. Install the `dotzy` package, import its styles once and
+Dotzy needs React 19. Install the `@0xrnp/dotzy` package, import its styles once and
 put `<Dotzy>` around the page, once.
 
 The look uses the font Recursive, which does not come with the package. Load it
@@ -25,10 +25,10 @@ with all its axes, or set `--dz-font` to a font of your own.
 `src/main.tsx`:
 
 ```tsx
-import { Button, Card, Dotzy, Field } from 'dotzy'
+import { Button, Card, Dotzy, Field } from '@0xrnp/dotzy'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import 'dotzy/styles.css'
+import '@0xrnp/dotzy/styles.css'
 
 function App() {
   return (
@@ -64,7 +64,7 @@ component of your own, so that a visitor's theme can be saved.
 
 ```tsx
 'use client'
-import { Dotzy, savedThemeScript, useSavedTheme } from 'dotzy'
+import { Dotzy, savedThemeScript, useSavedTheme } from '@0xrnp/dotzy'
 import type { ReactNode } from 'react'
 
 export function Site({ children }: { children: ReactNode }) {
@@ -78,7 +78,7 @@ export function Site({ children }: { children: ReactNode }) {
 }
 ```
 
-In `app/layout.tsx`, import `dotzy/styles.css` and wrap `children` in `<Site>`.
+In `app/layout.tsx`, import `@0xrnp/dotzy/styles.css` and wrap `children` in `<Site>`.
 The script puts the saved theme on the page before the first paint.
 
 A prop that is a function, such as `run` or `onSubmit`, can only be given from a
@@ -87,11 +87,11 @@ client component.
 ## Load less
 
 Every component is in the one import, and what you do not use is left out of the
-build. For styles, `dotzy/styles.css` has everything. To load less, take
-`dotzy/base.css` and one file for each component you use, such as
-`dotzy/button.css`.
+build. For styles, `@0xrnp/dotzy/styles.css` has everything. To load less, take
+`@0xrnp/dotzy/base.css` and one file for each component you use, such as
+`@0xrnp/dotzy/button.css`.
 
 ## Where the props are
 
 Every component has a page with its props, types and a whole example:
-`node_modules/dotzy/dist/docs/<folder>.md`. `dist/llms.txt` lists them all.
+`node_modules/@0xrnp/dotzy/dist/docs/<folder>.md`. `dist/llms.txt` lists them all.

@@ -12,7 +12,7 @@ not what changed, and has a `caption` of one or two sentences. `Player` plays
 them, and a view inside it draws the frame of the current step.
 
 ```tsx
-import { type ArrayFrame, ArrayView, Player } from 'dotzy'
+import { type ArrayFrame, ArrayView, Player } from '@0xrnp/dotzy'
 
 const frames: ArrayFrame[] = [
   { caption: 'Look in the middle.', values: [2, 5, 9, 12], pointers: { lo: 0, mid: 1, hi: 3 } },
@@ -57,7 +57,7 @@ algorithm.
 step adds.
 
 ```tsx
-import { Player, Sequence, type SequenceFrame } from 'dotzy'
+import { Player, Sequence, type SequenceFrame } from '@0xrnp/dotzy'
 
 const frames: SequenceFrame[] = [
   {

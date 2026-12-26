@@ -16,12 +16,12 @@ your project.
 ### The package
 
 ```sh
-npm install dotzy
+npm install @0xrnp/dotzy
 ```
 
 ```tsx
-import { Button, Dotzy } from 'dotzy'
-import 'dotzy/styles.css'
+import { Button, Dotzy } from '@0xrnp/dotzy'
+import '@0xrnp/dotzy/styles.css'
 
 /** Your own work. The button stays busy until it ends. */
 async function save() {
@@ -37,9 +37,9 @@ export default function App() {
 }
 ```
 
-An app only gets the code of the components it uses. `dotzy/styles.css` holds
-the styles of all of them. To load less, take `dotzy/base.css` and one file for
-each component, such as `dotzy/button.css`.
+An app only gets the code of the components it uses. `@0xrnp/dotzy/styles.css` holds
+the styles of all of them. To load less, take `@0xrnp/dotzy/base.css` and one file for
+each component, such as `@0xrnp/dotzy/button.css`.
 
 ### The source
 
@@ -117,7 +117,7 @@ win over the look, and the look wins over the reset.
 The names of the themes are in `themeNames`. What works keeps flowing. In `calm`
 only loading moves, and in `off` nothing does. The visitor's reduced-motion
 setting always wins. The drawing engine has no React in it and is available from
-`dotzy/engine`.
+`@0xrnp/dotzy/engine`.
 
 ## Docs
 
@@ -128,7 +128,7 @@ setting always wins. The drawing engine has no React in it and is available from
   [skills/dotzy](https://github.com/0xrnp/dotzy/tree/main/skills/dotzy) teaches a
   coding agent the same, and comes with the package.
 - The package brings its docs along for people and coding agents:
-  `node_modules/dotzy/dist/llms.txt` leads to a page for each component with its
+  `node_modules/@0xrnp/dotzy/dist/llms.txt` leads to a page for each component with its
   props, types and a whole example.
 - [CHANGELOG.md](CHANGELOG.md), [issues](https://github.com/0xrnp/dotzy/issues).
 

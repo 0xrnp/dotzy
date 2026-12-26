@@ -23,7 +23,7 @@ component also says it in text for screen readers.
 | `open`     | Not connected, on purpose                      | a gap         |
 
 ```tsx
-import { Progress, Status } from 'dotzy'
+import { Progress, Status } from '@0xrnp/dotzy'
 
 export function Services() {
   return (
@@ -48,7 +48,7 @@ successes everywhere, set `done` on the provider. For one component, give it
 `color`.
 
 ```tsx
-import { Dotzy, Status } from 'dotzy'
+import { Dotzy, Status } from '@0xrnp/dotzy'
 
 export function App() {
   return (
@@ -71,7 +71,7 @@ any CSS colour. Damage keeps the colour of damage.
 readers, so say the state in words too.
 
 ```tsx
-import { Wire } from 'dotzy'
+import { Wire } from '@0xrnp/dotzy'
 
 export function Link() {
   return (
@@ -101,7 +101,7 @@ people stop it: `ThemePicker` has the movement choice when the saved theme holds
 `motion`.
 
 ```tsx
-import { Dotzy, Status } from 'dotzy'
+import { Dotzy, Status } from '@0xrnp/dotzy'
 
 export function App() {
   return (

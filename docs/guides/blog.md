@@ -10,7 +10,7 @@ order: 5
 ## The list of posts
 
 ```tsx
-import { type Post, PostList } from 'dotzy'
+import { type Post, PostList } from '@0xrnp/dotzy'
 
 const posts: Post[] = [
   {
@@ -34,7 +34,7 @@ export function Writing() {
 headings that follows the reader. `Heading` gives each part a link.
 
 ```tsx
-import { Article, Callout, CodeBlock, Heading, Quiz, ReadingProgress, SideNote } from 'dotzy'
+import { Article, Callout, CodeBlock, Heading, Quiz, ReadingProgress, SideNote } from '@0xrnp/dotzy'
 
 const code = `const queue: Job[] = []
 if (queue.length >= 100) throw new Error('full')`
@@ -91,7 +91,7 @@ readers write, see what the [guide for agents](agents.md#an-answer-in-markdown) 
 about `images` and `idPrefix`.
 
 ```tsx
-import { Article, Markdown } from 'dotzy'
+import { Article, Markdown } from '@0xrnp/dotzy'
 
 export function Post({ title, text }: { title: string; text: string }) {
   return (
@@ -110,7 +110,7 @@ makes of it. Without it the source is shown as code.
 For HTML from another tool, use `Prose`.
 
 ```tsx
-import { Prose } from 'dotzy'
+import { Prose } from '@0xrnp/dotzy'
 
 export function Rendered({ html }: { html: string }) {
   // Only HTML that you made or cleaned yourself.
@@ -121,7 +121,7 @@ export function Rendered({ html }: { html: string }) {
 ## After the post
 
 ```tsx
-import { PostNav, ShareLinks } from 'dotzy'
+import { PostNav, ShareLinks } from '@0xrnp/dotzy'
 
 export function After() {
   return (

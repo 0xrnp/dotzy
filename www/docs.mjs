@@ -22,7 +22,7 @@ const PROVIDER = {
   example: readFileSync(join(root, 'www/provider.demo.tsx'), 'utf8')
     .split('\nexport default')[0]
     .replace(/^import .* from '\.\.\/site\/demo'\n/m, '')
-    .replace("'../src'", "'dotzy'"),
+    .replace("'../src'", "'@0xrnp/dotzy'"),
   uses: [],
 }
 

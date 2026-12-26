@@ -147,7 +147,7 @@ export function Home() {
               group="install"
               label="Ways to install"
               items={[
-                { label: 'Package', code: 'npm install dotzy', lang: 'sh' },
+                { label: 'Package', code: 'npm install @0xrnp/dotzy', lang: 'sh' },
                 {
                   label: 'Copy the source',
                   code: 'npx shadcn@latest add https://dotzy.0xrnp.in/r/button.json',

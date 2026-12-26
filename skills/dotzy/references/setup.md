@@ -3,11 +3,11 @@
 ## Next.js
 
 `app/site.tsx` is a client component, used by `app/layout.tsx` around `children`,
-with `import 'dotzy/styles.css'` in the layout.
+with `import '@0xrnp/dotzy/styles.css'` in the layout.
 
 ```tsx
 'use client'
-import { Dotzy, savedThemeScript, ThemePicker, useSavedTheme } from 'dotzy'
+import { Dotzy, savedThemeScript, ThemePicker, useSavedTheme } from '@0xrnp/dotzy'
 import type { ReactNode } from 'react'
 
 export function Site({ children }: { children: ReactNode }) {

@@ -12,7 +12,7 @@ yours. It lists what is wrong at the top, with links to the fields, keeps what w
 typed when sending fails, and shows the work on its button.
 
 ```tsx
-import { Checkbox, Field, Form, NumberField, Select } from 'dotzy'
+import { Checkbox, Field, Form, NumberField, Select } from '@0xrnp/dotzy'
 
 const plans = [
   { value: 'free', label: 'free' },
@@ -47,7 +47,7 @@ field give `check`, which returns what is wrong or nothing. For rules about
 several fields give `check` to the `Form`, by field name.
 
 ```tsx
-import { Field, Form, PasswordField } from 'dotzy'
+import { Field, Form, PasswordField } from '@0xrnp/dotzy'
 
 const slug = (value: string) =>
   /^[a-z0-9-]*$/.test(value) ? undefined : 'Use lowercase letters, numbers and dashes.'
@@ -89,7 +89,7 @@ Return the problems from `onSubmit`, by field name. Throw when the request itsel
 fails: the button says so and nothing typed is lost.
 
 ```tsx
-import { Field, Form } from 'dotzy'
+import { Field, Form } from '@0xrnp/dotzy'
 
 async function send(values: FormData) {
   const answer = await fetch('/api/invite', { method: 'POST', body: values })
@@ -113,7 +113,7 @@ Give the action from `useActionState` as `action` and its answer as `errors`.
 
 ```tsx
 'use client'
-import { Field, Form, type FormErrors } from 'dotzy'
+import { Field, Form, type FormErrors } from '@0xrnp/dotzy'
 import { useActionState } from 'react'
 
 export function Subscribe({
@@ -138,7 +138,7 @@ A second button with `formNoValidate` sends without the checks. Its `name` and
 `value` tell `onSubmit` which button was pressed.
 
 ```tsx
-import { Button, Field, Form } from 'dotzy'
+import { Button, Field, Form } from '@0xrnp/dotzy'
 
 export function Post() {
   return (
@@ -167,7 +167,7 @@ export function Post() {
 with unsent changes.
 
 ```tsx
-import { Field, FormSteps } from 'dotzy'
+import { Field, FormSteps } from '@0xrnp/dotzy'
 
 export function Signup() {
   return (

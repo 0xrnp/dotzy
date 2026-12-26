@@ -64,7 +64,9 @@ describe('the website', () => {
     expect(themes).not.toContain('<Gallery')
     if (!RELEASED) expect(files.get('/guides/install.md')).toContain(NOT_YET)
     // An import in an example stays.
-    expect(files.get('/guides/install.md')).toContain("import { Button, Dotzy } from 'dotzy'")
+    expect(files.get('/guides/install.md')).toContain(
+      "import { Button, Dotzy } from '@0xrnp/dotzy'",
+    )
   })
 
   it('says what came with each version, with this one on top', () => {

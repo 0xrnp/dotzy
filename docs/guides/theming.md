@@ -15,7 +15,7 @@ Every scheme has both sides. The schemes are `ink`, `petrol`, `iris`,
 `everforest` and `kanagawa`, also listed in `themeNames`.
 
 ```tsx
-import { Button, Dotzy } from 'dotzy'
+import { Button, Dotzy } from '@0xrnp/dotzy'
 
 export function App() {
   return (
@@ -31,7 +31,7 @@ export function App() {
 `useSavedTheme` keeps the choice and `ThemePicker` changes it.
 
 ```tsx
-import { Dotzy, ThemePicker, useSavedTheme } from 'dotzy'
+import { Dotzy, ThemePicker, useSavedTheme } from '@0xrnp/dotzy'
 
 export function App() {
   const saved = useSavedTheme({ defaults: { theme: 'iris', mode: 'system' } })
@@ -53,7 +53,7 @@ inside the provider. See [Getting started](getting-started.md).
 colour is the same in light and dark, and check that text stays readable on each.
 
 ```tsx
-import { Button, Dotzy, Progress } from 'dotzy'
+import { Button, Dotzy, Progress } from '@0xrnp/dotzy'
 
 const colors = {
   accent: 'light-dark(#7a3e00, #ffb86b)',
