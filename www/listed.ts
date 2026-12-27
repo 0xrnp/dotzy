@@ -1,2 +1,2 @@
-/** Turn this on when people may hear of Dotzy. Until then search engines are asked to stay away. */
-export const LISTED = false
+/** Whether search engines may list the website. Off, they are asked to stay away. */
+export const LISTED = true

@@ -56,8 +56,8 @@ npx wrangler login
 npx wrangler pages deploy www/dist --project-name dotzy --branch main
 ```
 
-Search engines are asked not to list it until `LISTED = true` in `www/listed.ts`.
-Set that when people may hear of Dotzy.
+Search engines may list it. `LISTED = false` in `www/listed.ts` asks them to stay
+away. The picture that shows with a shared link is `www/public/og.png`.
 
 Check:
 

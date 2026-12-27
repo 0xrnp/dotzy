@@ -5,6 +5,8 @@ dotted wire runs under everything you can use and between everything that is
 connected. It flows when things are fine, runs while work is happening, frays
 under strain and breaks on failure.
 
+[![A black hole made of dots swallows a star](https://raw.githubusercontent.com/0xrnp/dotzy/main/.github/black-hole.gif)](https://dotzy.0xrnp.in/components/black-hole)
+
 Website: [dotzy.0xrnp.in](https://dotzy.0xrnp.in). Version 0.1.0: the first one, so
 names and props can still change.
 
