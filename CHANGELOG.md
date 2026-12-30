@@ -8,6 +8,10 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [Uptime](https://dotzy.0xrnp.in/components/uptime): a status page, with how each service was on
+  each of its last days.
+- [BoxPlot](https://dotzy.0xrnp.in/components/box-plot): groups of values compared by their spread,
+  with the median and what is far out.
 - [FilterBuilder](https://dotzy.0xrnp.in/components/filter-builder): rules that people put together,
   and `matchesFilter` to use them on the page or on a server.
 - [GitGraph](https://dotzy.0xrnp.in/components/git-graph): the history of a repository, with a lane
