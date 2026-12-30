@@ -112,6 +112,8 @@ const NONE: readonly KeyValue[] = []
 interface Row extends KeyValue {
   /** Stays with the row while others come and go. */
   id: number
+  /** Its value was a secret, and stays one while its name is changed. */
+  secret?: boolean
 }
 type Part = 'name' | 'value' | 'remove'
 
@@ -236,8 +238,11 @@ export function KeyValueField({
     changed()
     onValueChange?.(list)
   }
+  const isSecret = ({ name, secret: kept }: Row) =>
+    typeof secret === 'function' ? kept || (name.trim() !== '' && secret(name.trim())) : secret
   const edit = (row: Row, part: Partial<KeyValue>) => {
-    const next = { ...row, ...part }
+    const next: Row = { ...row, ...part }
+    next.secret = next.value !== '' && isSecret(row)
     setNews({ text: '' })
     if (shown?.id === row.id) setShown({ id: row.id, value: next.value })
     change(
@@ -312,7 +317,7 @@ export function KeyValueField({
     const own = row.name.trim()
     const place = words.row(count.format(i + 1))
     const title = own || place
-    const canHide = typeof secret === 'function' ? own !== '' && secret(own) : secret
+    const canHide = isSecret(row)
     const hides = canHide && !(shown?.id === row.id && shown.value === row.value)
     const several = row.value.includes('\n')
     const isLast = !locked && i === drawn.length - 1 && isEmpty(row)

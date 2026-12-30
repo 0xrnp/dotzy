@@ -158,6 +158,20 @@ describe('KeyValueField', () => {
     expect(valueIn('A').type).toBe('password')
   })
 
+  it('does not show a secret because its name is being changed', async () => {
+    const isSecret = (name: string) => name.endsWith('KEY')
+    render(<Kept secret={isSecret} start={[{ name: 'MAP_KEY', value: 'abc' }]} />)
+    await userEvent.type(nameAt(1), '{Backspace}{Backspace}')
+    expect(nameAt(1).value).toBe('MAP_K')
+    expect(valueIn('MAP_K').type).toBe('password')
+    await userEvent.click(button('Show the value of MAP_K'))
+    expect(valueIn('MAP_K').type).toBe('text')
+    // Nothing is left to hide.
+    await userEvent.clear(valueIn('MAP_K'))
+    await userEvent.type(valueIn('MAP_K'), 'x')
+    expect(screen.queryByRole('button', { name: /^Show the value/ })).toBeNull()
+  })
+
   it('keeps the lines of a value, and does not let them be changed unseen', async () => {
     const change = vi.fn()
     render(<Kept secret start={[{ name: 'KEY', value: '' }]} onValueChange={change} />)
