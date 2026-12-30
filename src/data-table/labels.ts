@@ -3,7 +3,7 @@ export interface DataTableLabels {
   search: string
   clearSearch: string
   noMatch: (search: string) => string
-  /** The rows there are, or that match while `searching`. */
+  /** The rows there are, or that match while `searching`. A filter is a search too. */
   rows: (count: number, searching: boolean) => string
   columns: string
   selectRow: (row: string) => string
@@ -23,6 +23,8 @@ export interface DataTableLabels {
   next: string
   /** The button that shows what stands under a row. */
   detail?: ((row: string) => string) | undefined
+  /** Stands in for the rows when a filter leaves out all of them. */
+  noneLeft?: string | undefined
 }
 
 export function labelsIn(locale: string | undefined): Required<DataTableLabels> {
@@ -51,5 +53,6 @@ export function labelsIn(locale: string | undefined): Required<DataTableLabels> 
     previous: 'Previous page',
     next: 'Next page',
     detail: (row) => `Details of ${row}`,
+    noneLeft: 'Nothing matches the filter',
   }
 }

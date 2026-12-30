@@ -10,20 +10,22 @@ import {
 } from 'react'
 import { Button } from '../button'
 import { Field } from '../field'
+import { type Filter, type FilterField, matchesFilter } from '../filter-builder/filter'
 import { Icon } from '../look/icon'
 import { useLocale } from '../look/locale'
 import { Menu, type MenuItem } from '../menu'
 import { Popover } from '../popover'
 import { Table, type TableColumn, type TableProps, type TableSort } from '../table'
 import { cellContent, sortRows } from '../table/table'
+import { askedBy } from './asked'
 import { type DataTableLabels, labelsIn } from './labels'
 import './data-table.css'
 
 export type RowKey = string | number
 
 /**
- * The chosen rows. `all` is everything that matches the search, including pages that were never
- * loaded. It only happens when a server does the paging, and a new search ends it.
+ * The chosen rows. `all` is everything that matches the search and the filter, including pages that
+ * were never loaded. It only happens when a server does the paging, and a new search or filter ends it.
  */
 export type DataTableSelected = readonly RowKey[] | 'all'
 
@@ -40,6 +42,8 @@ export interface DataTableQuery {
   pageSize: number
   search: string
   sort: TableSort | null
+  /** Only there when the table has one. */
+  filter?: Filter | undefined
 }
 
 export interface DataTableBulkAction {
@@ -63,6 +67,13 @@ export interface DataTableProps<Row>
   bulkActions?: readonly DataTableBulkAction[] | undefined
   /** Adds a search field. */
   searchable?: boolean | undefined
+  /**
+   * Leaves out the rows that do not match, for example the value of a `FilterBuilder` above the
+   * table. When a server pages, `onQueryChange` is called with it instead.
+   */
+  filter?: Filter | null | undefined
+  /** The same `fields` as those of the `FilterBuilder`, so that both read the rules alike. */
+  filterFields?: readonly FilterField[] | undefined
   /** Lets people hide columns. */
   hideable?: boolean | undefined
   /** Keys of the hidden columns, when the page keeps them. */
@@ -76,10 +87,10 @@ export interface DataTableProps<Row>
   defaultPage?: number | undefined
   /**
    * How many rows there are in all. Give it when a server pages, and `rows` is then one page,
-   * already searched and sorted.
+   * already searched, filtered and sorted.
    */
   rowCount?: number | undefined
-  /** Called for a new page, sort or search. A search waits until typing pauses. */
+  /** Called for a new page, sort, search or filter. The last two wait until typing pauses. */
   onQueryChange?: ((query: DataTableQuery) => void) | undefined
   /** Items for the menu at the end of a row. */
   rowActions?: ((row: NoInfer<Row>) => readonly MenuItem[]) | undefined
@@ -136,6 +147,8 @@ export function DataTable<Row>({
   onSelectedChange,
   bulkActions = [],
   searchable = false,
+  filter,
+  filterFields,
   hideable = false,
   hiddenColumns: controlledHidden,
   defaultHiddenColumns = [],
@@ -161,6 +174,7 @@ export function DataTable<Row>({
   const [ownPage, setOwnPage] = useState(defaultPage)
   const [ownSort, setOwnSort] = useState(defaultSort)
   const [search, setSearch] = useState('')
+  /** Set while a new search or filter waits to be asked for. */
   const typing = useRef<ReturnType<typeof setTimeout>>(undefined)
   const root = useRef<HTMLDivElement>(null)
   const bulk = useRef<HTMLDivElement>(null)
@@ -169,21 +183,24 @@ export function DataTable<Row>({
   const hidden = controlledHidden ?? ownHidden
   const sort = controlledSort === undefined ? ownSort : controlledSort
   const byServer = rowCount !== undefined
+  const asked = useMemo(() => askedBy(filter, filterFields), [filter, filterFields])
+  const narrowed = search !== '' || asked !== ''
 
   const matching = useMemo(() => {
     if (byServer) return rows
     const words = search.toLocaleLowerCase().split(/\s+/).filter(Boolean)
+    const left = asked ? rows.filter((row) => matchesFilter(row, filter, filterFields)) : rows
     const found = words.length
-      ? rows.filter((row) => {
+      ? left.filter((row) => {
           const all = columns
             .map((column) => textOf(column, row))
             .join('\n')
             .toLocaleLowerCase()
           return words.every((word) => all.includes(word))
         })
-      : rows
+      : left
     return sortRows(found, columns, sort, locale)
-  }, [byServer, rows, columns, search, sort, locale])
+  }, [byServer, rows, columns, search, asked, filter, filterFields, sort, locale])
 
   const total = rowCount ?? matching.length
   const pageSize = askedSize ?? Math.max(1, total)
@@ -192,7 +209,7 @@ export function DataTable<Row>({
   const page = Math.min(pages, Math.max(1, controlledPage ?? ownPage))
   const start = (page - 1) * pageSize
   const shown = byServer ? rows : matching.slice(start, start + pageSize)
-  const query: DataTableQuery = { page, pageSize, search, sort }
+  const query: DataTableQuery = { page, pageSize, search, sort, ...(filter ? { filter } : {}) }
 
   const chosen = useMemo(() => new Set(selected === 'all' ? [] : selected), [selected])
   const isChosen = (key: RowKey) => selected === 'all' || chosen.has(key)
@@ -221,18 +238,40 @@ export function DataTable<Row>({
     else choose([...new Set([...chosen, ...pageKeys])])
   }
 
-  const ask = (change: Partial<DataTableQuery>) => onQueryChange?.({ ...query, ...change })
-  const goTo = (next: number) => {
-    setOwnPage(next)
-    ask({ page: next })
+  const latest = useRef({ query, onQueryChange })
+  latest.current = { query, onQueryChange }
+  const ask = (change: Partial<DataTableQuery>) => {
+    // What waits goes along. Sent later by itself, it would not know of this change.
+    const first = typing.current === undefined ? {} : { page: 1 }
+    clearTimeout(typing.current)
+    typing.current = undefined
+    const { query, onQueryChange } = latest.current
+    onQueryChange?.({ ...query, ...first, ...change })
   }
-  const find = (next: string) => {
-    setSearch(next)
+  const goTo = (next: number) => {
+    // Whoever keeps the page has not heard yet that a new search or filter starts at the first.
+    const old = typing.current !== undefined && controlledPage !== undefined && page > 1
+    setOwnPage(next)
+    ask({ page: old ? 1 : next })
+  }
+  /** Other rows match now. */
+  const restart = () => {
     setOwnPage(1)
     if (selected === 'all') choose([])
     clearTimeout(typing.current)
-    typing.current = setTimeout(() => ask({ search: next, page: 1 }), TYPING_PAUSE)
+    typing.current = setTimeout(() => ask({}), TYPING_PAUSE)
   }
+  const find = (next: string) => {
+    setSearch(next)
+    restart()
+  }
+  const before = useRef(asked)
+  // Before it is painted, or the old page would be seen for a moment.
+  useLayoutEffect(() => {
+    if (before.current === asked) return
+    before.current = asked
+    restart()
+  })
   useEffect(() => () => clearTimeout(typing.current), [])
 
   // The bar goes away with the last chosen row. Focus in it would be lost to the page.
@@ -299,7 +338,9 @@ export function DataTable<Row>({
       : []),
   ]
 
-  const showsBar = selectable || searchable
+  const showsBar = selectable || searchable || filter !== undefined || filterFields !== undefined
+  // Without any rows it is not the filter that leaves them out.
+  const filteredOut = asked !== '' && (byServer || rows.length > 0)
   return (
     <div
       ref={root}
@@ -344,7 +385,7 @@ export function DataTable<Row>({
       {showsBar ? (
         <div className="dz-data-table-bar">
           <span role="status">
-            {count > 0 ? text.selected(count, count - onPage) : text.rows(total, search !== '')}
+            {count > 0 ? text.selected(count, count - onPage) : text.rows(total, narrowed)}
           </span>
           {selectable ? (
             // Always takes its place, so the table does not move when a row is chosen.
@@ -354,7 +395,7 @@ export function DataTable<Row>({
                   variant="quiet"
                   onClick={() => choose(byServer ? 'all' : matching.map(rowKey))}
                 >
-                  {text.selectAll(total, search !== '')}
+                  {text.selectAll(total, narrowed)}
                 </Button>
               ) : null}
               <Button variant="quiet" onClick={() => choose([])}>
@@ -396,6 +437,8 @@ export function DataTable<Row>({
                 {text.clearSearch}
               </Button>
             </>
+          ) : filteredOut ? (
+            text.noneLeft
           ) : (
             emptyText
           )

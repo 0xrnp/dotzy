@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Demo } from '../../site/demo'
 import type { Signal } from '../engine'
+import { type Filter, FilterBuilder, type FilterField } from '../filter-builder'
 import { Status } from '../status'
 import { DataTable, type DataTableColumn, type DataTableQuery } from '.'
 
@@ -46,43 +47,70 @@ const columns: DataTableColumn<Job>[] = [
   { key: 'tries', header: 'tries', align: 'end', sortBy: (job) => job.tries },
 ]
 
+const fields = [
+  {
+    key: 'state',
+    label: 'state',
+    type: 'choice',
+    options: ['healthy', 'slow', 'down'].map((value) => ({ value, label: value })),
+  },
+  { key: 'took', label: 'took (ms)', type: 'number' },
+  { key: 'region', label: 'region', type: 'text' },
+] satisfies FilterField[]
+
+const slowOnes: Filter = {
+  match: 'all',
+  rules: [{ field: 'took', operator: 'more-than', value: 1000 }],
+}
+
 function All() {
   const [rows, setRows] = useState(jobs)
+  const [filter, setFilter] = useState(slowOnes)
   const remove = (gone: (job: Job) => boolean) => setRows((now) => now.filter((job) => !gone(job)))
   return (
-    <DataTable
-      caption="jobs, all in the browser"
-      columns={columns}
-      rows={rows}
-      rowKey={(job) => job.id}
-      selectable
-      pinned
-      searchable
-      hideable
-      defaultHiddenColumns={['tries']}
-      pageSize={6}
-      hasDetail={(job) => job.state !== 'healthy'}
-      renderDetail={(job) =>
-        job.state === 'down'
-          ? `Number of tries: ${job.tries}. The last one ended with “connection refused”.`
-          : `Number of tries: ${job.tries}. It waited for a free worker in ${job.region}.`
-      }
-      bulkActions={[
-        {
-          label: 'delete',
-          busyLabel: 'deleting',
-          run: async (selected) => {
-            await wait(1200)
-            remove((job) => selected === 'all' || selected.includes(job.id))
+    <>
+      <FilterBuilder
+        label="Jobs that match"
+        fields={fields}
+        value={filter}
+        onValueChange={setFilter}
+      />
+      <DataTable
+        caption="jobs, all in the browser"
+        filter={filter}
+        filterFields={fields}
+        columns={columns}
+        rows={rows}
+        rowKey={(job) => job.id}
+        selectable
+        pinned
+        searchable
+        hideable
+        defaultHiddenColumns={['tries']}
+        pageSize={6}
+        hasDetail={(job) => job.state !== 'healthy'}
+        renderDetail={(job) =>
+          job.state === 'down'
+            ? `It ended with “connection refused” in ${job.region}.`
+            : `It waited for a free worker in ${job.region}.`
+        }
+        bulkActions={[
+          {
+            label: 'delete',
+            busyLabel: 'deleting',
+            run: async (selected) => {
+              await wait(1200)
+              remove((job) => selected === 'all' || selected.includes(job.id))
+            },
           },
-        },
-      ]}
-      rowActions={(job) => [
-        { label: 'Run again', onSelect: () => {} },
-        { separator: true },
-        { label: 'Delete', danger: true, onSelect: () => remove((other) => other === job) },
-      ]}
-    />
+        ]}
+        rowActions={(job) => [
+          { label: 'Run again', onSelect: () => {} },
+          { separator: true },
+          { label: 'Delete', danger: true, onSelect: () => remove((other) => other === job) },
+        ]}
+      />
+    </>
   )
 }
 
@@ -140,7 +168,7 @@ export default {
   title: 'DataTable',
   order: 91,
   wide: true,
-  note: 'A Table with search, choice, pages and menus. Turn on what you need.',
+  note: 'A Table with search, filters, choice, pages and menus. Turn on what you need.',
   code: '<DataTable caption="jobs" columns={columns} rows={jobs} rowKey={(j) => j.id} selectable searchable pageSize={10} />',
   Demo: DataTableDemo,
 } satisfies Demo

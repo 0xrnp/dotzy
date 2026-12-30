@@ -1,7 +1,8 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
-import { DataTable, type DataTableColumn, type DataTableProps } from '.'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { Filter, FilterField } from '../filter-builder'
+import { DataTable, type DataTableColumn, type DataTableProps, type DataTableQuery } from '.'
 
 interface Item {
   id: number
@@ -199,6 +200,64 @@ describe('DataTable', () => {
   })
 })
 
+const fields: FilterField[] = [
+  { key: 'size', label: 'size', type: 'number' },
+  { key: 'name', label: 'name', type: 'text' },
+]
+const atLeast = (value?: number): Filter => ({
+  match: 'all',
+  rules: [{ field: 'size', operator: 'at-least', value }],
+})
+
+describe('DataTable with a filter', () => {
+  it('leaves out what does not match, together with the search', async () => {
+    render(table({ searchable: true, filter: atLeast(20), filterFields: fields }))
+    expect(screen.getByText('5 rows found')).toBeTruthy()
+    expect(names()).toEqual(['node-4', 'node-8', 'node-11', 'node-15', 'node-22'])
+    await userEvent.type(screen.getByRole('searchbox'), 'node-1')
+    expect(names()).toEqual(['node-11', 'node-15'])
+  })
+
+  it('starts at the first page again, but not for a rule that is not finished', async () => {
+    const { rerender } = render(table({ filter: atLeast(1), filterFields: fields }))
+    await userEvent.click(button('Next page'))
+    expect(screen.getByText('11 to 20 of 24')).toBeTruthy()
+    const [rule] = atLeast(1).rules
+    const more: Filter = {
+      match: 'all',
+      rules: [rule as Filter['rules'][number], { field: 'name', operator: 'contains', value: '' }],
+    }
+    rerender(table({ filter: more, filterFields: fields }))
+    expect(screen.getByText('11 to 20 of 24')).toBeTruthy()
+    rerender(table({ filter: atLeast(2), filterFields: fields }))
+    expect(screen.getByText('1 to 10 of 23')).toBeTruthy()
+    rerender(table())
+    expect(screen.getByText('1 to 10 of 25')).toBeTruthy()
+  })
+
+  it('says that it is the filter that leaves out all rows', () => {
+    const { rerender } = render(table({ filter: atLeast(99), emptyText: 'no nodes yet' }))
+    expect(screen.getByText('Nothing matches the filter')).toBeTruthy()
+    rerender(table({ filter: atLeast(99), emptyText: 'no nodes yet', rows: [] }))
+    expect(screen.getByText('no nodes yet')).toBeTruthy()
+  })
+
+  it('gives the filter to bulk actions', async () => {
+    const run = vi.fn()
+    const filter = atLeast(20)
+    render(table({ selectable: true, filter, bulkActions: [{ label: 'delete', run }] }))
+    await userEvent.click(box('Select node-4'))
+    await userEvent.click(button('delete'))
+    expect(run.mock.lastCall?.[1]).toEqual({
+      page: 1,
+      pageSize: 10,
+      search: '',
+      sort: null,
+      filter,
+    })
+  })
+})
+
 describe('DataTable paged by a server', () => {
   const served = (props: Partial<DataTableProps<Item>> = {}) =>
     table({ rows: items.slice(0, 10).reverse(), rowCount: 4210, selectable: true, ...props })
@@ -241,5 +300,88 @@ describe('DataTable paged by a server', () => {
     // Taking one away leaves the rest of this page, which can be named.
     await userEvent.click(box('Select node-5'))
     expect(onSelectedChange.mock.lastCall?.[0]).toHaveLength(9)
+  })
+
+  describe('and filtered by it', () => {
+    beforeEach(() => void vi.useFakeTimers())
+    afterEach(() => void vi.useRealTimers())
+    const pause = () => act(() => void vi.advanceTimersByTime(300))
+    const type = (value: string) =>
+      fireEvent.change(screen.getByRole('searchbox'), { target: { value } })
+
+    it('asks for a new filter after a pause, and not for the same one', () => {
+      const onQueryChange = vi.fn()
+      const page = (filter?: Filter) => served({ onQueryChange, filter, defaultPage: 3 })
+      const { rerender } = render(page(atLeast(3)))
+      pause()
+      rerender(page(atLeast(3)))
+      pause()
+      expect(onQueryChange).not.toHaveBeenCalled()
+      rerender(page(atLeast(4)))
+      rerender(page(atLeast(5)))
+      expect(onQueryChange).not.toHaveBeenCalled()
+      pause()
+      expect(onQueryChange).toHaveBeenCalledTimes(1)
+      expect(onQueryChange).toHaveBeenLastCalledWith({
+        page: 1,
+        pageSize: 10,
+        search: '',
+        sort: null,
+        filter: atLeast(5),
+      })
+      // It is not its work to leave out rows.
+      expect(names()).toHaveLength(10)
+      rerender(page())
+      pause()
+      expect(onQueryChange).toHaveBeenCalledTimes(2)
+      expect(onQueryChange.mock.lastCall?.[0]).not.toHaveProperty('filter')
+    })
+
+    it.each(['search first', 'filter first'])(
+      'sends both when they change together: %s',
+      (order) => {
+        const onQueryChange = vi.fn()
+        const page = (filter: Filter) => served({ onQueryChange, filter, searchable: true })
+        const { rerender } = render(page(atLeast(1)))
+        if (order === 'search first') type('abc')
+        rerender(page(atLeast(2)))
+        if (order === 'filter first') type('abc')
+        pause()
+        expect(onQueryChange).toHaveBeenCalledTimes(1)
+        expect(onQueryChange.mock.lastCall?.[0]).toMatchObject({
+          search: 'abc',
+          filter: atLeast(2),
+        })
+      },
+    )
+
+    it('sends what waits along with a new order, and nothing old after it', () => {
+      const asked: DataTableQuery[] = []
+      const page = (filter: Filter) =>
+        served({ onQueryChange: (query) => asked.push(query), filter, page: 3 })
+      const { rerender } = render(page(atLeast(1)))
+      rerender(page(atLeast(2)))
+      fireEvent.click(button('name'))
+      pause()
+      expect(asked).toEqual([
+        {
+          page: 1,
+          pageSize: 10,
+          search: '',
+          sort: { key: 'name', direction: 'ascending' },
+          filter: atLeast(2),
+        },
+      ])
+    })
+
+    it('ends a choice of everything', () => {
+      const onSelectedChange = vi.fn()
+      const page = (filter: Filter) => served({ onSelectedChange, filter, defaultSelected: 'all' })
+      const { rerender } = render(page(atLeast(1)))
+      rerender(page(atLeast(1)))
+      expect(onSelectedChange).not.toHaveBeenCalled()
+      rerender(page(atLeast(2)))
+      expect(onSelectedChange).toHaveBeenCalledWith([])
+    })
   })
 })
