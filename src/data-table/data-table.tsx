@@ -49,7 +49,8 @@ export interface DataTableBulkAction {
   busyLabel?: string | undefined
 }
 
-export interface DataTableProps<Row> extends Omit<TableProps<Row>, 'columns' | 'presorted'> {
+export interface DataTableProps<Row>
+  extends Omit<TableProps<Row>, 'columns' | 'presorted' | 'detailLabel'> {
   /** The first column without `control` names its row. */
   columns: readonly DataTableColumn<NoInfer<Row>>[]
   /** Adds a checkbox to every row. A choice survives sorting, searching and paging. */
@@ -82,7 +83,7 @@ export interface DataTableProps<Row> extends Omit<TableProps<Row>, 'columns' | '
   onQueryChange?: ((query: DataTableQuery) => void) | undefined
   /** Items for the menu at the end of a row. */
   rowActions?: ((row: NoInfer<Row>) => readonly MenuItem[]) | undefined
-  /** Names a row for its checkbox and menu. Left out, it is the text of the first column. */
+  /** Names a row for its checkbox, menu and details. Left out, it is the text of the first column. */
   rowLabel?: ((row: NoInfer<Row>) => string) | undefined
   labels?: Partial<DataTableLabels> | undefined
 }
@@ -154,7 +155,7 @@ export function DataTable<Row>({
   ...rest
 }: DataTableProps<Row>) {
   const locale = useLocale()
-  const text: DataTableLabels = { ...labelsIn(locale), ...labels }
+  const text = { ...labelsIn(locale), ...labels }
   const [ownSelected, setOwnSelected] = useState(defaultSelected)
   const [ownHidden, setOwnHidden] = useState(defaultHiddenColumns)
   const [ownPage, setOwnPage] = useState(defaultPage)
@@ -379,6 +380,7 @@ export function DataTable<Row>({
         columns={all}
         rows={shown}
         rowKey={rowKey}
+        detailLabel={(row) => text.detail?.(nameOf(row)) ?? nameOf(row)}
         presorted
         sort={sort}
         onSortChange={(next) => {

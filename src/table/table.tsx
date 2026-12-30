@@ -1,5 +1,6 @@
 import {
   type ComponentPropsWithoutRef,
+  Fragment,
   type ReactNode,
   useEffect,
   useId,
@@ -10,6 +11,7 @@ import { Button } from '../button'
 import { Icon } from '../look/icon'
 import { useLocale } from '../look/locale'
 import { Wire } from '../wire'
+import { Detail, Opener } from './detail'
 import './table.css'
 
 export interface TableColumn<Row> {
@@ -46,6 +48,16 @@ export interface TableProps<Row>
   onSortChange?: ((sort: TableSort) => void) | undefined
   /** The rows come in the order of `sort`, for example from a server, and are shown as they are. */
   presorted?: boolean | undefined
+  /** What stands under a row once someone opens it, over the whole width. */
+  renderDetail?: ((row: NoInfer<Row>) => ReactNode) | undefined
+  /** Which rows have something to open. All of them, when left out. */
+  hasDetail?: ((row: NoInfer<Row>) => boolean) | undefined
+  /** Keys of the open rows, when the page keeps them. */
+  expanded?: readonly (string | number)[] | undefined
+  defaultExpanded?: readonly (string | number)[] | undefined
+  onExpandedChange?: ((keys: readonly (string | number)[]) => void) | undefined
+  /** Names the button that opens a row. */
+  detailLabel?: ((row: NoInfer<Row>) => string) | undefined
   loading?: boolean | undefined
   /** What went wrong. Replaces the rows. */
   error?: ReactNode
@@ -88,6 +100,13 @@ export function cellContent<Row>(column: TableColumn<Row>, row: Row): ReactNode 
   return typeof value === 'string' || typeof value === 'number' ? value : column.sortBy?.(row)
 }
 
+/** The words that a row is known by. */
+function nameOf<Row>(column: TableColumn<Row>, row: Row, key: string | number): string {
+  for (const name of [cellContent(column, row), column.sortBy?.(row)])
+    if (typeof name === 'number' || (typeof name === 'string' && name !== '')) return String(name)
+  return String(key)
+}
+
 /** True while the element has more in it than it shows, so that the keyboard must be able to scroll it. */
 export function useOverflows<E extends HTMLElement = HTMLElement>() {
   const ref = useRef<E>(null)
@@ -116,6 +135,12 @@ export function Table<Row>({
   defaultSort = null,
   onSortChange,
   presorted = false,
+  renderDetail,
+  hasDetail,
+  expanded: controlledExpanded,
+  defaultExpanded = [],
+  onExpandedChange,
+  detailLabel,
   loading = false,
   error,
   onRetry,
@@ -129,10 +154,14 @@ export function Table<Row>({
   const [own, setOwn] = useState<TableSort | null>(defaultSort)
   const sort = controlled === undefined ? own : controlled
   const [box, scrolls] = useOverflows()
+  const [ownExpanded, setOwnExpanded] = useState(defaultExpanded)
+  const expanded = controlledExpanded ?? ownExpanded
+  const [opening, setOpening] = useState<string | number | null>(null)
   const captionId = useId()
   const failed = !loading && error !== undefined && error !== null && error !== false
   const empty = !loading && !failed && rows.length === 0
   const naming = columns.findIndex((column) => !column.control)
+  const openKeys = new Set(expanded)
 
   const toggle = (key: string) => {
     const next: TableSort = {
@@ -141,6 +170,72 @@ export function Table<Row>({
     }
     setOwn(next)
     onSortChange?.(next)
+  }
+
+  const open = (key: string | number, on: boolean) => {
+    const others = expanded.filter((other) => other !== key)
+    const next = on ? [...others, key] : others
+    setOwnExpanded(next)
+    setOpening(on ? key : null)
+    onExpandedChange?.(next)
+  }
+
+  const draw = (row: Row, at: number) => {
+    const key = rowKey(row)
+    const opens = renderDetail !== undefined && (hasDetail?.(row) ?? true)
+    const isOpen = opens && openKeys.has(key)
+    const name = `${captionId}-name-${at}`
+    const under = `${captionId}-under-${at}`
+    return (
+      <Fragment key={key}>
+        <tr data-open={isOpen || undefined}>
+          {columns.map((column, i) => {
+            if (i !== naming) {
+              return (
+                <td key={column.key} data-align={column.align}>
+                  {cellContent(column, row)}
+                </td>
+              )
+            }
+            return (
+              <th
+                key={column.key}
+                scope="row"
+                data-align={column.align}
+                // Without the button, or its name would be read with every cell of the row.
+                aria-labelledby={opens ? name : undefined}
+              >
+                {renderDetail ? (
+                  <div className="dz-table-name">
+                    {opens ? (
+                      <Opener
+                        label={detailLabel?.(row) ?? `Details of ${nameOf(column, row, key)}`}
+                        open={isOpen}
+                        controls={under}
+                        onPress={() => open(key, !isOpen)}
+                      />
+                    ) : null}
+                    <div id={name}>{cellContent(column, row)}</div>
+                  </div>
+                ) : (
+                  cellContent(column, row)
+                )}
+              </th>
+            )
+          })}
+        </tr>
+        {isOpen ? (
+          <Detail
+            id={under}
+            columns={columns.length}
+            opening={opening === key}
+            onOpened={() => setOpening(null)}
+          >
+            {renderDetail(row)}
+          </Detail>
+        ) : null}
+      </Fragment>
+    )
   }
 
   const note = (children: ReactNode) => (
@@ -155,7 +250,7 @@ export function Table<Row>({
     <div className={className ? `dz-table ${className}` : 'dz-table'}>
       <section
         ref={box}
-        className="dz-table-scroll"
+        className={renderDetail ? 'dz-table-scroll dz-table-view' : 'dz-table-scroll'}
         aria-labelledby={scrolls ? captionId : undefined}
         // Always focusable by script, so focus has somewhere to go when Retry disappears.
         tabIndex={scrolls ? 0 : -1}
@@ -170,12 +265,13 @@ export function Table<Row>({
           </caption>
           <thead>
             <tr>
-              {columns.map((column) => {
+              {columns.map((column, i) => {
                 const direction = sort?.key === column.key ? sort.direction : undefined
                 return (
                   <th
                     key={column.key}
                     scope="col"
+                    className={renderDetail && i === naming ? 'dz-table-names' : undefined}
                     data-align={column.align}
                     aria-sort={column.sortBy ? direction : undefined}
                   >
@@ -228,22 +324,7 @@ export function Table<Row>({
                         <span className="dz-table-bar" />
                       </span>,
                     )
-                  : (presorted ? rows : sortRows(rows, columns, sort, locale)).map((row) => (
-                      <tr key={rowKey(row)}>
-                        {columns.map((column, i) => {
-                          const Cell = i === naming ? 'th' : 'td'
-                          return (
-                            <Cell
-                              key={column.key}
-                              scope={i === naming ? 'row' : undefined}
-                              data-align={column.align}
-                            >
-                              {cellContent(column, row)}
-                            </Cell>
-                          )
-                        })}
-                      </tr>
-                    ))}
+                  : (presorted ? rows : sortRows(rows, columns, sort, locale)).map(draw)}
           </tbody>
         </table>
       </section>

@@ -12,6 +12,8 @@ interface Service {
   status: Status
   errors: number
   region: string
+  /** Why it is not healthy. */
+  why?: string
 }
 
 const SIGNALS: Record<Status, Signal> = { healthy: 'live', slow: 'strained', down: 'failed' }
@@ -19,8 +21,20 @@ const WIRE = { taper: false, swell: 0.5, sag: 4, gap: 4, every: 24 } as const
 
 const start: Service[] = [
   { name: 'checkout', status: 'healthy', errors: 0.1, region: 'mumbai' },
-  { name: 'search', status: 'slow', errors: 2.4, region: 'singapore' },
-  { name: 'orders-db', status: 'down', errors: 38, region: 'mumbai' },
+  {
+    name: 'search',
+    status: 'slow',
+    errors: 2.4,
+    region: 'singapore',
+    why: 'The index is being built again. Until it is done, an answer takes 900 ms instead of 120.',
+  },
+  {
+    name: 'orders-db',
+    status: 'down',
+    errors: 38,
+    region: 'mumbai',
+    why: 'The disk is full since 09:40. New orders wait in a queue, and none of them is lost.',
+  },
   { name: 'mail', status: 'healthy', errors: 0.4, region: 'frankfurt' },
   { name: 'image-resizer-with-a-much-longer-name', status: 'healthy', errors: 0, region: 'mumbai' },
 ]
@@ -43,7 +57,9 @@ function TableDemo() {
   const restart = async (name: string) => {
     await wait(1400)
     setServices((list) =>
-      list.map((s) => (s.name === name ? { ...s, status: 'healthy', errors: 0.1 } : s)),
+      list.map((s) =>
+        s.name === name ? { name, status: 'healthy', errors: 0.1, region: s.region } : s,
+      ),
     )
   }
 
@@ -102,6 +118,8 @@ function TableDemo() {
         columns={columns}
         rows={view === 'empty' || view === 'loading' ? [] : view === '200 rows' ? many : services}
         rowKey={(s) => s.name}
+        hasDetail={(s) => s.why !== undefined}
+        renderDetail={(s) => s.why}
         loading={view === 'loading'}
         error={view === 'error' ? 'The status service did not answer.' : undefined}
         onRetry={() => setView('rows')}
@@ -115,7 +133,7 @@ export default {
   title: 'Table',
   order: 32,
   wide: true,
-  note: 'Status is a wire you can read from across the room. Sort by any heading.',
+  note: 'Status is a wire you can read from across the room. Sort by any heading, and open a row to see why.',
   code: '<Table caption="services" columns={columns} rows={services} rowKey={(s) => s.name} />',
   Demo: TableDemo,
 } satisfies Demo

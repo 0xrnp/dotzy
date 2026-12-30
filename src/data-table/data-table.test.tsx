@@ -163,6 +163,29 @@ describe('DataTable', () => {
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Restart' }))
     expect(onSelect).toHaveBeenCalledWith(6)
   })
+
+  it('keeps rows open while others are looked at', async () => {
+    render(
+      table({
+        selectable: true,
+        searchable: true,
+        renderDetail: (item) => `more about ${item.name}`,
+        rowLabel: (item) => `machine ${item.id}`,
+      }),
+    )
+    await userEvent.click(button('Details of machine 3'))
+    await userEvent.click(box('Select machine 3'))
+    expect(screen.getByText('more about node-3')).toBeTruthy()
+    await userEvent.click(button('Next page'))
+    expect(screen.queryByText('more about node-3')).toBeNull()
+    await userEvent.click(button('Previous page'))
+    expect(screen.getByText('more about node-3')).toBeTruthy()
+    await userEvent.type(screen.getByRole('searchbox'), 'node-4')
+    expect(screen.queryByText('more about node-3')).toBeNull()
+    await userEvent.clear(screen.getByRole('searchbox'))
+    expect(button('Details of machine 3').getAttribute('aria-expanded')).toBe('true')
+    expect(checked()).toEqual(['Select machine 3'])
+  })
 })
 
 describe('DataTable paged by a server', () => {

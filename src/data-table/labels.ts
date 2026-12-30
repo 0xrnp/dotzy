@@ -21,9 +21,11 @@ export interface DataTableLabels {
   range: (from: number, to: number, total: number) => string
   previous: string
   next: string
+  /** The button that shows what stands under a row. */
+  detail?: ((row: string) => string) | undefined
 }
 
-export function labelsIn(locale: string | undefined): DataTableLabels {
+export function labelsIn(locale: string | undefined): Required<DataTableLabels> {
   const number = (n: number) => n.toLocaleString(locale)
   const rows = (n: number) => `${number(n)} ${n === 1 ? 'row' : 'rows'}`
   return {
@@ -48,5 +50,6 @@ export function labelsIn(locale: string | undefined): DataTableLabels {
     range: (from, to, total) => `${number(from)} to ${number(to)} of ${number(total)}`,
     previous: 'Previous page',
     next: 'Next page',
+    detail: (row) => `Details of ${row}`,
   }
 }

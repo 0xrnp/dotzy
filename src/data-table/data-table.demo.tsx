@@ -60,6 +60,12 @@ function All() {
       hideable
       defaultHiddenColumns={['tries']}
       pageSize={6}
+      hasDetail={(job) => job.state !== 'healthy'}
+      renderDetail={(job) =>
+        job.state === 'down'
+          ? `Number of tries: ${job.tries}. The last one ended with “connection refused”.`
+          : `Number of tries: ${job.tries}. It waited for a free worker in ${job.region}.`
+      }
       bulkActions={[
         {
           label: 'delete',

@@ -93,6 +93,79 @@ describe('Table', () => {
     expect(document.activeElement).toBe(screen.getByRole('table').parentElement)
   })
 
+  describe('with rows that open', () => {
+    const detail = (r: Item) => <p>more about {r.name}</p>
+    const opener = (name: string) => screen.getByRole('button', { name: `Details of ${name}` })
+
+    it('shows what stands under a row while it is open, over all columns', async () => {
+      const onExpandedChange = vi.fn()
+      render(table({ renderDetail: detail, onExpandedChange }))
+      const button = opener('node-2')
+      expect(button.getAttribute('aria-expanded')).toBe('false')
+      expect(screen.queryByText('more about node-2')).toBeNull()
+      button.focus()
+      await userEvent.keyboard('{Enter}')
+      expect(button.getAttribute('aria-expanded')).toBe('true')
+      expect(onExpandedChange).toHaveBeenLastCalledWith([2])
+      const under = document.getElementById(button.getAttribute('aria-controls') ?? '')
+      expect(under?.textContent).toBe('more about node-2')
+      expect(under?.previousElementSibling).toBe(button.closest('tr'))
+      expect(within(under as HTMLElement).getByRole<HTMLTableCellElement>('cell').colSpan).toBe(3)
+      await userEvent.keyboard(' ')
+      expect(onExpandedChange).toHaveBeenLastCalledWith([])
+      expect(screen.queryByText('more about node-2')).toBeNull()
+      expect(button.hasAttribute('aria-controls')).toBe(false)
+    })
+
+    it('does not read the button with the name of the row', () => {
+      render(table({ renderDetail: detail }))
+      expect(screen.getByRole('rowheader', { name: 'node-10' })).toBeTruthy()
+    })
+
+    it('has a button only where there is something', () => {
+      render(
+        table({ renderDetail: detail, hasDetail: (r) => r.count === 9, defaultExpanded: [2, 4] }),
+      )
+      expect(screen.getAllByRole('button', { name: /Details/ })).toHaveLength(2)
+      expect(screen.getByText('more about beta')).toBeTruthy()
+      expect(screen.queryByText('more about node-2')).toBeNull()
+    })
+
+    it('keeps a row open under its own name when the order changes', async () => {
+      render(table({ renderDetail: detail, defaultExpanded: [2] }))
+      await userEvent.click(screen.getByRole('button', { name: 'name' }))
+      expect(names()).toEqual(['Alpha', 'beta', 'node-2', 'node-10'])
+      const under = opener('node-2').closest('tr')?.nextElementSibling
+      expect(under?.textContent).toBe('more about node-2')
+    })
+
+    it('leaves open rows to the page that keeps them', async () => {
+      const onExpandedChange = vi.fn()
+      render(table({ renderDetail: detail, expanded: [1], onExpandedChange }))
+      await userEvent.click(opener('beta'))
+      expect(onExpandedChange).toHaveBeenCalledWith([1, 4])
+      expect(screen.queryByText('more about beta')).toBeNull()
+      expect(screen.getByText('more about node-10')).toBeTruthy()
+    })
+
+    it('gives the focus back when something in it closes it', async () => {
+      const page = (expanded: number[], close = () => {}) =>
+        table({
+          expanded,
+          renderDetail: () => (
+            <button type="button" onClick={close}>
+              done
+            </button>
+          ),
+        })
+      const { rerender } = render(page([]))
+      rerender(page([2], () => rerender(page([]))))
+      await userEvent.click(screen.getByRole('button', { name: 'done' }))
+      expect(screen.queryByRole('button', { name: 'done' })).toBeNull()
+      expect(document.activeElement).toBe(opener('node-2'))
+    })
+  })
+
   it('infers the row type from the rows', () => {
     render(
       <Table

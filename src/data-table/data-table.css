@@ -122,8 +122,15 @@
   .dz-data-table :is(th, td):has(> .dz-data-table-check) {
     width: 40px;
   }
-  .dz-data-table tbody tr:has(> td > .dz-data-table-check:checked) {
+  .dz-data-table tbody tr:has(> td > .dz-data-table-check:checked),
+  .dz-data-table tbody tr:has(> td > .dz-data-table-check:checked) + .dz-table-detail {
     background: var(--dz-raised);
+  }
+  /* In line with the names, which have the checkboxes before them. */
+  @container (min-width: 641px) {
+    .dz-data-table tr:has(> td > .dz-data-table-check) + .dz-table-detail .dz-table-under > div {
+      padding-inline-start: 80px;
+    }
   }
   .dz-data-table-more {
     min-width: 36px;
