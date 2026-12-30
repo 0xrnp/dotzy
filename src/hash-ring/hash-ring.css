@@ -1,0 +1,140 @@
+@layer dotzy {
+  .dz-hash-ring-parts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 20px 32px;
+    align-items: center;
+  }
+  /* The buttons stay under the pointer when the list below them gets longer. */
+  .dz-hash-ring-parts:has(> .dz-hash-ring-side > .dz-hash-ring-buttons) {
+    align-items: start;
+  }
+  .dz-hash-ring-parts > * {
+    min-width: 0;
+  }
+  .dz-hash-ring-mark,
+  .dz-hash-ring-name {
+    display: block;
+    transition:
+      opacity var(--dz-move-settle),
+      visibility var(--dz-move-settle),
+      background-color var(--dz-move-settle),
+      border-color var(--dz-move-settle),
+      color var(--dz-move-settle);
+  }
+  .dz-hash-ring-mark {
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--dz-quiet);
+    border-radius: 50%;
+    background: var(--dz-ground);
+  }
+  .dz-hash-ring-mark[data-kind="server"] {
+    width: 14px;
+    height: 14px;
+    border-color: var(--dz-ink);
+    border-radius: 0;
+    background: var(--dz-ink);
+  }
+  .dz-hash-ring-name {
+    max-width: 14ch;
+    overflow: hidden;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dz-hash-ring-name[data-kind="server"] {
+    color: var(--dz-ink);
+    font-size: 1em;
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-hash-ring-name:is([data-moved], [data-mark="active"]) {
+    color: var(--dz-ink);
+  }
+  .dz-hash-ring-mark:is([data-moved], [data-mark="active"]) {
+    border-color: var(--dz-accent);
+    background: var(--dz-accent);
+  }
+  .dz-hash-ring :is(.dz-hash-ring-mark, .dz-hash-ring-name)[data-mark="muted"] {
+    opacity: 0.5;
+  }
+  .dz-hash-ring-name[data-mark="wrong"] {
+    color: var(--dz-hot);
+  }
+  .dz-hash-ring-mark[data-mark="wrong"] {
+    border-color: var(--dz-hot);
+    background: var(--dz-ground);
+  }
+  .dz-hash-ring :is([data-gone], [data-away]) {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .dz-hash-ring-side {
+    display: grid;
+    gap: 12px;
+  }
+  .dz-hash-ring-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .dz-hash-ring-status {
+    margin: 0;
+    font-weight: var(--dz-weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .dz-hash-ring-status > small {
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    font-weight: 400;
+  }
+  .dz-hash-ring-rows {
+    display: grid;
+  }
+  .dz-hash-ring-list {
+    display: grid;
+    grid-area: 1 / 1;
+    gap: 6px;
+    align-content: start;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--dz-quiet);
+    line-height: 1.5;
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+  .dz-hash-ring-list[data-room] {
+    visibility: hidden;
+  }
+  .dz-hash-ring-list strong {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-hash-ring-list strong[data-mark="wrong"] {
+    color: var(--dz-hot);
+  }
+  .dz-hash-ring-item {
+    display: inline-block;
+    max-width: 100%;
+  }
+  .dz-hash-ring-item:is([data-moved], [data-mark="active"]) {
+    color: var(--dz-accent);
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-hash-ring-item[data-mark="wrong"] {
+    color: var(--dz-hot);
+  }
+  .dz-hash-ring-item > small {
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    font-weight: 400;
+  }
+}
