@@ -88,7 +88,8 @@
     "prosemirror-schema-list": "1.6.1",
     "prosemirror-state": "1.4.4",
     "prosemirror-tables": "1.8.5",
-    "prosemirror-view": "1.44.4"
+    "prosemirror-view": "1.44.4",
+    "uqr": "0.1.3"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",

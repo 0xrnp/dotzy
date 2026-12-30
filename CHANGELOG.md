@@ -8,6 +8,9 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [QRCode](https://dotzy.0xrnp.in/components/qr-code): a code to scan, made of dots, dark on light in
+  every theme.
+
 ## 0.1.0 (2026-12-26)
 
 The first version.
