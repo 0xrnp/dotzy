@@ -247,6 +247,7 @@ export function Tree({
     if (!row || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return
     const at = reachable.indexOf(row)
     const typing = Date.now() - typed.current.at < TYPING_PAUSE
+    const rtl = getComputedStyle(event.currentTarget).direction === 'rtl'
     switch (event.key) {
       case 'ArrowDown':
         focus(reachable[at + 1])
@@ -260,11 +261,11 @@ export function Tree({
       case 'End':
         focus(reachable.at(-1))
         break
-      case 'ArrowRight':
+      case rtl ? 'ArrowLeft' : 'ArrowRight':
         if (row.open === false) toggle(row)
         else if (row.open && reachable[at + 1]?.parent === row.item.id) focus(reachable[at + 1])
         break
-      case 'ArrowLeft':
+      case rtl ? 'ArrowRight' : 'ArrowLeft':
         if (row.open) toggle(row)
         else focus(rows.find(({ kind, item }) => kind === 'item' && item.id === row.parent))
         break

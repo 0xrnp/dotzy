@@ -46,7 +46,7 @@
   .dz-tree-rails > span::after,
   .dz-tree-across {
     position: absolute;
-    left: 11px;
+    inset-inline-start: 11px;
     width: 2px;
     background: var(--dz-faint);
     mask: var(--dz-fill);
@@ -95,9 +95,16 @@
   .dz-tree-toggle[data-open="true"] {
     transform: rotate(90deg);
   }
+  .dz-tree-toggle[data-open="true"]:dir(rtl) {
+    transform: rotate(-90deg);
+  }
+  .dz-tree-toggle:dir(rtl) > .dz-icon {
+    scale: -1 1;
+  }
   .dz-tree-label {
     min-width: 0;
-    padding: 6px 12px 6px 6px;
+    padding: 6px;
+    padding-inline-end: 12px;
     line-height: 24px;
     overflow-wrap: anywhere;
   }
@@ -105,7 +112,7 @@
     flex: none;
     width: 52px;
     height: 36px;
-    margin-left: -13px;
+    margin-inline-start: -13px;
   }
   .dz-tree-row[data-kind="loading"] {
     color: var(--dz-quiet);

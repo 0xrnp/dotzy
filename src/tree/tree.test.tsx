@@ -213,3 +213,18 @@ describe('Tree that loads', () => {
     expect(screen.getByText('no files')).toBeTruthy()
   })
 })
+
+it('opens to the left on a page that reads from right to left', async () => {
+  render(<div dir="rtl">{tree()}</div>)
+  // The test browser does not work out the direction by itself.
+  screen.getByRole('tree').style.direction = 'rtl'
+  await userEvent.tab()
+  await press('{ArrowRight}')
+  expect(item('Fruit').getAttribute('aria-expanded')).toBe('false')
+  await press('{ArrowLeft}')
+  expect(item('Fruit').getAttribute('aria-expanded')).toBe('true')
+  await press('{ArrowLeft}')
+  expect(here()).toBe('Apple')
+  await press('{ArrowRight}')
+  expect(here()).toBe('Fruit')
+})

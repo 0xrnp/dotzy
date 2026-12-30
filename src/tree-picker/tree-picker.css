@@ -72,16 +72,6 @@
   .dz-tree-picker-row:not([aria-expanded]) .dz-tree-across {
     width: 34px;
   }
-  .dz-tree-picker-row:dir(rtl) .dz-tree-across {
-    right: 11px;
-    left: auto;
-  }
-  .dz-tree-picker-row:dir(rtl) .dz-tree-toggle > .dz-icon {
-    scale: -1 1;
-  }
-  .dz-tree-picker-row:dir(rtl) > .dz-tree-toggle[data-open="true"] {
-    transform: rotate(-90deg);
-  }
   .dz-tree-picker-note {
     margin: 0;
     color: var(--dz-quiet);
