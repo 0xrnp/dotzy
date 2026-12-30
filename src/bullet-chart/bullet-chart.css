@@ -1,0 +1,164 @@
+@layer dotzy {
+  .dz-bullet {
+    position: relative;
+    container-type: inline-size;
+    margin-top: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .dz-bullet-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dz-bullet-row {
+    display: grid;
+    gap: 4px 20px;
+    padding: 10px 0;
+    line-height: 1.4;
+  }
+  .dz-bullet-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    align-items: baseline;
+    justify-content: space-between;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .dz-bullet-name {
+    min-width: 0;
+  }
+  .dz-bullet-value {
+    margin-inline-start: auto;
+    font-weight: var(--dz-weight-strong);
+    text-align: end;
+  }
+  .dz-bullet-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    min-width: 0;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+  /* On a right-to-left page a minus or a unit would change its place. */
+  .dz-bullet-value,
+  .dz-bullet-words > span,
+  .dz-bullet-result > span {
+    unicode-bidi: plaintext;
+  }
+  .dz-bullet-result {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    color: var(--dz-ink);
+  }
+  .dz-bullet-result > .dz-icon {
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+  @container (min-width: 760px) {
+    .dz-bullet-row {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 3.6fr);
+      align-items: center;
+    }
+  }
+
+  .dz-bullet-track {
+    position: relative;
+    display: block;
+    height: 28px;
+    border-inline: 1px solid var(--dz-line);
+  }
+  /* How close the dots are says how bad the range is, so it needs no colour. */
+  .dz-bullet-range,
+  .dz-bullet-swatch {
+    background: var(--dz-faint);
+    mask:
+      radial-gradient(circle at 50% 50%, #000 0.8px, transparent 1.2px) 0 0 / var(--dz-bullet-gap)
+      var(--dz-bullet-gap);
+  }
+  .dz-bullet-range {
+    position: absolute;
+    inset-block: 0;
+    transition:
+      inset-inline-start var(--dz-move-reflow),
+      width var(--dz-move-reflow);
+  }
+  .dz-bullet-zero {
+    position: absolute;
+    inset-block: 0;
+    width: 1px;
+    background: var(--dz-quiet);
+  }
+  .dz-bullet-bar {
+    position: absolute;
+    inset-block: 8px;
+    /* A value of zero is a sliver. A missing one is nothing. */
+    min-width: 3px;
+    padding: 1px 0;
+    background: var(--dz-ground);
+    transition:
+      inset-inline-start var(--dz-move-reflow),
+      width var(--dz-move-reflow);
+  }
+  .dz-bullet-bar > .dz-plot-mark {
+    height: 100%;
+  }
+  /* It breaks off where the scale ends. */
+  .dz-bullet-bar[data-beyond]::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 8px;
+    width: 5px;
+    background: var(--dz-ground);
+    transform: skewX(-18deg);
+  }
+  .dz-bullet-bar[data-beyond="start"]::after {
+    inset-inline: 8px auto;
+  }
+  .dz-bullet-target {
+    position: absolute;
+    inset-block: 2px;
+    width: 3px;
+    margin-inline-start: -1.5px;
+    background: var(--dz-ink);
+    box-shadow: 0 0 0 2px var(--dz-ground);
+    transition: inset-inline-start var(--dz-move-reflow);
+  }
+  .dz-bullet-swatch {
+    width: 20px;
+  }
+  .dz-bullet-swatch[data-target] {
+    width: 3px;
+    background: var(--dz-ink);
+    mask: none;
+  }
+
+  .dz-bullet-band {
+    position: absolute;
+    inset-inline: 0;
+    background: var(--dz-ink);
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .dz-bullet-readout {
+    margin: 4px 0;
+    font-size: 0.875em;
+  }
+  .dz-bullet-note {
+    margin: 4px 0 0;
+    color: var(--dz-quiet);
+  }
+  @media (forced-colors: active) {
+    .dz-bullet-range,
+    .dz-bullet-target,
+    .dz-bullet-swatch,
+    .dz-bullet-zero {
+      forced-color-adjust: none;
+    }
+  }
+}
