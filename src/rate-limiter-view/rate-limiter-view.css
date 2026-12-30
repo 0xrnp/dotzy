@@ -1,0 +1,174 @@
+@layer dotzy {
+  .dz-limiter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 22px;
+  }
+
+  .dz-limiter-end,
+  .dz-limiter-box {
+    display: grid;
+    justify-items: center;
+    font-size: 0.875em;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .dz-limiter-end[data-start] {
+    justify-items: start;
+  }
+  .dz-limiter-end > strong {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    font-size: 1.15em;
+    font-variant-numeric: tabular-nums;
+  }
+  .dz-limiter-end .dz-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .dz-limiter-end[data-wrong] {
+    color: var(--dz-hot);
+  }
+  .dz-limiter-box > small {
+    color: var(--dz-quiet);
+    font-size: 0.93em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dz-limiter-places {
+    display: grid;
+    grid-template-columns: repeat(var(--dz-limiter-across, 1), 14px);
+    gap: 6px;
+    min-width: 62px;
+    min-height: 32px;
+    align-content: center;
+    justify-content: center;
+    margin: 6px 0;
+    padding: 8px 10px;
+    border: 1.5px dotted var(--dz-edge);
+  }
+  /* Open on top. */
+  .dz-limiter-places[data-bucket] {
+    border-style: solid;
+    border-top-color: transparent;
+  }
+  .dz-limiter-places[data-many] {
+    grid-template-columns: 96px;
+    justify-items: start;
+  }
+  .dz-limiter-bar {
+    height: 14px;
+    color: var(--dz-accent);
+  }
+  .dz-limiter-place {
+    height: 14px;
+    border: 1px dotted var(--dz-faint);
+    border-radius: 50%;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--dz-accent) 45%, transparent) var(--dz-limiter-part),
+      transparent 0
+    );
+  }
+  .dz-limiter-place[data-full] {
+    border: 1px solid var(--dz-accent);
+    background: var(--dz-accent);
+  }
+
+  /* Room at both ends, so that the first and the last dot are whole. */
+  .dz-limiter-time {
+    padding: 0 8px;
+    overflow: clip;
+    font-size: 0.8em;
+    font-variant-numeric: tabular-nums;
+    line-height: 20px;
+  }
+  .dz-limiter-field {
+    position: relative;
+    height: calc(var(--dz-limiter-levels) * 11px + 4px);
+  }
+  /* The windows say on top how full they are. */
+  .dz-limiter-field[data-named] {
+    height: calc(var(--dz-limiter-levels) * 11px + 26px);
+  }
+  .dz-limiter-window {
+    position: absolute;
+    inset-block: 0;
+    border-inline: 1px dashed var(--dz-line);
+    color: var(--dz-quiet);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .dz-limiter-window[data-now] {
+    background: var(--dz-raised);
+    color: var(--dz-ink);
+  }
+  .dz-limiter-dot {
+    position: absolute;
+    bottom: calc(var(--dz-limiter-level) * 11px + 2px);
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    border-radius: 50%;
+    background: var(--dz-accent);
+  }
+  .dz-limiter-dot[data-wrong] {
+    background: none;
+    color: var(--dz-hot);
+  }
+  .dz-limiter-dot > .dz-icon {
+    display: block;
+    width: 11px;
+    height: 11px;
+    margin: -2px;
+    stroke-width: 4;
+  }
+  .dz-limiter-wire {
+    height: 10px;
+  }
+  .dz-limiter-ticks,
+  .dz-limiter-most {
+    position: relative;
+    height: 20px;
+    color: var(--dz-quiet);
+  }
+  .dz-limiter-most {
+    height: 28px;
+    margin-top: 4px;
+  }
+  .dz-limiter-ticks > span,
+  .dz-limiter-most > span {
+    position: absolute;
+    white-space: nowrap;
+  }
+  .dz-limiter-most > span {
+    top: 7px;
+  }
+  .dz-limiter-most > .dz-limiter-reach {
+    top: 0;
+    height: 6px;
+    border: 1.5px solid;
+    border-top: 0;
+  }
+  .dz-limiter-most[data-over] {
+    color: var(--dz-strain);
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-limiter-most > small {
+    position: absolute;
+    right: 0;
+    top: 7px;
+    font-size: 1em;
+  }
+
+  .dz-limiter-verdict {
+    min-height: 2lh;
+    max-width: 68ch;
+    margin: 0;
+    line-height: 1.55;
+  }
+  .dz-limiter-verdict > [data-wrong] {
+    color: var(--dz-hot);
+  }
+}
