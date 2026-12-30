@@ -1,0 +1,103 @@
+@layer dotzy {
+  .dz-tree-picker-parts {
+    position: relative;
+  }
+  .dz-tree-picker-search {
+    margin-bottom: 6px;
+  }
+  /* Its name is the text in it, and it has nothing to say below. */
+  .dz-tree-picker-search > .dz-field-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .dz-tree-picker-search > .dz-field-messages {
+    display: none;
+  }
+  .dz-tree-picker-view {
+    overflow: hidden auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--dz-faint) transparent;
+  }
+  .dz-tree-picker-tree {
+    position: relative;
+    /* The rows are kept in place by hand. */
+    overflow-anchor: none;
+  }
+  .dz-tree-picker-row {
+    display: flex;
+    width: 100%;
+    min-height: 36px;
+    border-radius: var(--dz-radius);
+    outline: 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  [data-placed] > .dz-tree-picker-row {
+    position: absolute;
+    inset-inline-start: 0;
+  }
+  .dz-tree-picker-row:hover {
+    background: var(--dz-raised);
+  }
+  .dz-tree-picker-row:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -2px;
+  }
+  .dz-tree-picker-row[aria-disabled] {
+    color: var(--dz-quiet);
+    cursor: not-allowed;
+  }
+  .dz-tree-picker-row[data-kind="loading"] {
+    color: var(--dz-quiet);
+    cursor: progress;
+  }
+  .dz-tree-picker-row[data-kind="failed"] {
+    color: var(--dz-hot);
+  }
+  .dz-tree-picker-box {
+    margin-top: 9px;
+    border-color: var(--dz-ink);
+  }
+  .dz-tree-picker-box[data-disabled] {
+    border-color: var(--dz-faint);
+    color: var(--dz-faint);
+  }
+  .dz-tree-picker-row > .dz-tree-label {
+    padding-inline: 10px 12px;
+  }
+  /* A row without anything to open is joined all the way to its box. */
+  .dz-tree-picker-row:not([aria-expanded]) .dz-tree-across {
+    width: 34px;
+  }
+  .dz-tree-picker-row:dir(rtl) .dz-tree-across {
+    right: 11px;
+    left: auto;
+  }
+  .dz-tree-picker-row:dir(rtl) .dz-tree-toggle > .dz-icon {
+    scale: -1 1;
+  }
+  .dz-tree-picker-row:dir(rtl) > .dz-tree-toggle[data-open="true"] {
+    transform: rotate(-90deg);
+  }
+  .dz-tree-picker-note {
+    margin: 0;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+  .dz-tree-picker-counts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 20px;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (forced-colors: active) {
+    .dz-tree-picker-box {
+      border-color: CanvasText;
+    }
+  }
+}
