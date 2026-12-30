@@ -1,0 +1,137 @@
+@layer dotzy {
+  .dz-metro-map {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .dz-metro-map-sheet {
+    direction: ltr;
+  }
+  .dz-metro-map-station {
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    min-height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--dz-ink);
+  }
+  button.dz-metro-map-station {
+    cursor: pointer;
+  }
+  .dz-metro-map-mark {
+    display: block;
+    box-sizing: border-box;
+    border: 2px solid;
+    border-radius: 50%;
+    background: var(--dz-ground);
+    transition:
+      background-color var(--dz-move-settle),
+      scale var(--dz-move-pop);
+  }
+  /* One can change here, so it is a box around all lines, and not a point on one. */
+  .dz-metro-map-mark[data-changing] {
+    border-radius: 0;
+  }
+  .dz-metro-map-mark[data-route] {
+    background: currentColor;
+  }
+  .dz-metro-map-station:is([aria-current], [data-current]) > .dz-metro-map-mark {
+    background: var(--dz-accent);
+    outline: 1px solid var(--dz-accent);
+    outline-offset: 3px;
+  }
+  /* Close to the mark, because the name of the station stands right beside it. */
+  .dz-metro-map-station:focus-visible {
+    outline: none;
+  }
+  .dz-metro-map-station:focus-visible > .dz-metro-map-mark {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 2px;
+  }
+  button.dz-metro-map-station:hover > .dz-metro-map-mark {
+    scale: 1.15;
+  }
+
+  .dz-metro-map-name {
+    display: block;
+    max-width: 16ch;
+    color: var(--dz-ink);
+    font-size: 0.875em;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    unicode-bidi: plaintext;
+  }
+  label.dz-metro-map-name {
+    cursor: pointer;
+  }
+  .dz-metro-map-name[data-aside] {
+    color: var(--dz-quiet);
+  }
+  .dz-metro-map-name[data-current] {
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-metro-map-tag {
+    display: block;
+    max-width: 18ch;
+    padding: 1px 6px;
+    overflow: hidden;
+    border: 1px solid var(--dz-metro-map-tone);
+    color: var(--dz-ink);
+    font-size: 0.8125em;
+    font-weight: var(--dz-weight-strong);
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dz-metro-map-route {
+    margin: 0;
+    line-height: 1.5;
+  }
+  .dz-metro-map-route:not(:empty) {
+    margin-top: 12px;
+  }
+  .dz-metro-map-lines {
+    display: grid;
+    gap: 4px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dz-metro-map-lines > li {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    align-items: center;
+    min-width: 0;
+    padding-inline-start: 60px;
+  }
+  .dz-metro-map-swatch {
+    position: absolute;
+    top: 0.3em;
+    inset-inline-start: 0;
+    width: 48px;
+    height: 16px;
+  }
+  .dz-metro-map-line {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .dz-metro-map-fact {
+    min-width: 0;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+  .dz-metro-map-fact:is([data-signal="failed"], [data-signal="down"]) {
+    color: var(--dz-hot);
+  }
+  .dz-metro-map-fact[data-signal="strained"] {
+    color: var(--dz-strain);
+  }
+}
