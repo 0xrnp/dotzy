@@ -1,0 +1,69 @@
+@layer dotzy {
+  .dz-b-tree {
+    --dz-b-tree-key: calc(var(--dz-b-tree-letters) * 1ch + 20px);
+  }
+  .dz-b-tree-key {
+    width: var(--dz-b-tree-key);
+    min-width: 0;
+    height: 34px;
+    border-radius: 0;
+  }
+  /* As wide as ten keys, because a browser rounds the width that a script reads. */
+  .dz-b-tree-key[data-size] {
+    width: calc(10 * var(--dz-b-tree-key));
+    visibility: hidden;
+  }
+  .dz-b-tree-key > span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* The layout knows the size: the places, and an edge of one pixel. */
+  .dz-b-tree-node {
+    position: relative;
+    display: block;
+    width: calc(var(--dz-b-tree-places) * var(--dz-b-tree-key) + 2px);
+    height: 36px;
+    border: 1px solid var(--dz-edge);
+    background:
+      repeating-linear-gradient(
+        to right,
+        transparent 0 calc(var(--dz-b-tree-key) - 1px),
+        var(--dz-line) 0 var(--dz-b-tree-key)
+      ),
+      var(--dz-ground);
+    transition:
+      width var(--dz-move-settle),
+      border-color var(--dz-move-settle),
+      box-shadow var(--dz-move-settle);
+  }
+  .dz-b-tree-node[data-mark="active"] {
+    border-color: var(--dz-accent);
+    box-shadow: 0 0 0 1px var(--dz-accent);
+  }
+  .dz-b-tree-node[data-mark="wrong"] {
+    border-color: var(--dz-hot);
+    box-shadow: 0 0 0 1px var(--dz-hot);
+  }
+  /* The sign that the legend shows. */
+  .dz-b-tree-node[data-mark="wrong"]::after {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 5px);
+    width: 10px;
+    height: 10px;
+    background: var(--dz-hot);
+    mask: var(--dz-sign-cross);
+    content: "";
+  }
+  .dz-b-tree-node[data-mark="done"] {
+    border-color: var(--dz-quiet);
+  }
+  .dz-b-tree-node[data-mark="muted"] {
+    border-style: dotted;
+  }
+  .dz-b-tree-empty {
+    color: var(--dz-quiet);
+    white-space: nowrap;
+  }
+}
