@@ -1,0 +1,51 @@
+@layer dotzy {
+  .dz-chord-body {
+    direction: ltr;
+    margin-top: 16px;
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+  }
+  .dz-chord-sheet {
+    position: relative;
+    max-width: 100%;
+  }
+  .dz-chord-canvas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .dz-chord-canvas > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .dz-chord-name {
+    position: absolute;
+    top: 50%;
+    height: 20px;
+    overflow: hidden;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    unicode-bidi: plaintext;
+    translate: 0 -50%;
+    transition:
+      margin var(--dz-move-reflow),
+      color var(--dz-move-settle);
+  }
+  .dz-chord-name[data-back] {
+    color: var(--dz-quiet);
+  }
+  .dz-chord-name[data-picked] {
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-chord-note {
+    margin: 8px 0 0;
+    color: var(--dz-quiet);
+  }
+  @media (forced-colors: active) {
+    .dz-chord-canvas {
+      forced-color-adjust: none;
+    }
+  }
+}
