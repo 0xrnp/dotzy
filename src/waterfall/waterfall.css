@@ -222,10 +222,6 @@
     margin: 6px 10px;
     font-size: 1.05em;
   }
-  /* As in bars that stand, so that a minus stays in front of its number. */
-  .dz-fall-body[data-across] .dz-fall-readout {
-    direction: ltr;
-  }
   /* Under the names of the steps. */
   .dz-fall-readout.dz-fall-under {
     margin: 48px 0 0;

@@ -181,6 +181,8 @@
     margin-inline-start: auto;
     font-weight: var(--dz-weight-strong);
     text-align: end;
+    /* In a chart that lies on a right-to-left page, the minus would be behind its number. */
+    unicode-bidi: plaintext;
   }
   /* Up to thousands of cells, so they must not take part in the page's layout. */
   .dz-plot-data {

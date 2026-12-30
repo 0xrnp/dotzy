@@ -80,6 +80,8 @@ your code, and then the version says what under "Change this".
   list can be read to its end.
 - [DataTable](https://dotzy.0xrnp.in/components/data-table): the button for the columns keeps its
   width on a phone.
+- [BarChart](https://dotzy.0xrnp.in/components/bar-chart) with bars that lie: on pages that read from
+  right to left, the minus stands before its number.
 
 ## 0.1.0 (2026-12-26)
 
