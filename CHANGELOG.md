@@ -8,6 +8,12 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [CommentThread](https://dotzy.0xrnp.in/components/comment-thread): comments with replies on a
+  wire, which can be resolved and opened again.
+- [ShortcutField](https://dotzy.0xrnp.in/components/shortcut-field): people press the keys they
+  want, and it says which are used elsewhere.
+- [RecurrenceField](https://dotzy.0xrnp.in/components/recurrence-field): how often something
+  happens, in a sentence, with the next dates and the rule for calendars.
 - [ImageCrop](https://dotzy.0xrnp.in/components/image-crop): choose a part of a picture, such as for
   an avatar, without making a new file.
 - [SignaturePad](https://dotzy.0xrnp.in/components/signature-pad): sign with a finger, a pen or a

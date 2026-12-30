@@ -31,6 +31,7 @@ export const ON_A_SERVER = [
   'markdown/pending',
   'markdown/sheet',
   'mdx/mdx',
+  'recurrence-field/rule',
   'signature-pad/signature',
   'sources/address',
   'theme-picker/saved-theme-script',
