@@ -8,6 +8,14 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [RidgePlot](https://dotzy.0xrnp.in/components/ridge-plot): many curves one behind the other, from
+  heights or single values.
+- [ChordDiagram](https://dotzy.0xrnp.in/components/chord-diagram): flows both ways between the
+  members of one group.
+- [BumpChart](https://dotzy.0xrnp.in/components/bump-chart): who was first, second and third, from
+  one moment to the next.
+- [Waterfall](https://dotzy.0xrnp.in/components/waterfall): how a number came about, step by step,
+  with sums worked out.
 - [KeyValueField](https://dotzy.0xrnp.in/components/key-value-field): rows of a name and a value,
   with whole lists pasted at once and secrets hidden.
 - [DurationField](https://dotzy.0xrnp.in/components/duration-field): how long something takes, typed
