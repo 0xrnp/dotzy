@@ -1,0 +1,159 @@
+@layer dotzy {
+  .dz-uptime-summary {
+    margin-top: 8px;
+    font-size: 1.25em;
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-uptime-period {
+    margin: 4px 0 0;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+  }
+  .dz-uptime-list {
+    display: grid;
+    gap: 24px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dz-uptime-service {
+    min-width: 0;
+  }
+  .dz-uptime-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    align-items: baseline;
+  }
+  .dz-uptime-name {
+    min-width: 0;
+    font-weight: var(--dz-weight-strong);
+    overflow-wrap: anywhere;
+  }
+  /* The name has its own line where most of them would not fit beside the rest. */
+  .dz-uptime-head[data-narrow] > .dz-uptime-name {
+    flex-basis: 100%;
+  }
+  .dz-uptime-share {
+    margin-inline-start: auto;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+  }
+  .dz-uptime-share > strong {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
+  }
+
+  /* Time runs from left to right, also on a page that does not. */
+  .dz-uptime-bar {
+    direction: ltr;
+    position: relative;
+    height: 32px;
+    margin-top: 8px;
+  }
+  .dz-uptime-day {
+    position: absolute;
+    inset-block: 0;
+    width: 4px;
+  }
+  /*
+   * Bad days are heavier as well as in another colour: dots, a solid lower half, and a solid whole.
+   * A day without data is one dot, so it is never taken for a good or a bad one.
+   */
+  .dz-uptime-day::before {
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    content: "";
+  }
+  .dz-uptime-day[data-level="good"] {
+    color: var(--dz-uptime-tone, var(--dz-live, var(--dz-accent)));
+  }
+  .dz-uptime-day[data-level="good"]::before {
+    mask: var(--dz-fill);
+  }
+  .dz-uptime-day[data-level="some"] {
+    color: var(--dz-strain);
+  }
+  .dz-uptime-day[data-level="some"]::before {
+    top: 50%;
+  }
+  .dz-uptime-day[data-level="some"]::after {
+    position: absolute;
+    inset: 0 0 50%;
+    background: currentColor;
+    mask: var(--dz-fill);
+    content: "";
+  }
+  .dz-uptime-day[data-level="much"] {
+    color: var(--dz-hot);
+  }
+  .dz-uptime-day[data-level="none"] {
+    color: var(--dz-quiet);
+  }
+  .dz-uptime-day[data-level="none"]::before {
+    inset: auto auto 0 50%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    translate: -50% 0;
+  }
+  .dz-uptime-cursor {
+    position: absolute;
+    inset-block: -4px;
+    /* Around the mark, and not over it. */
+    margin-left: -2px;
+    padding-right: 4px;
+    box-sizing: content-box;
+    outline: 2px solid var(--dz-ink);
+    outline-offset: -1px;
+    border-radius: min(var(--dz-radius), 4px);
+    pointer-events: none;
+  }
+  .dz-uptime-readout {
+    margin-top: 10px;
+    font-size: 0.875em;
+  }
+  .dz-uptime-ends {
+    direction: ltr;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    margin-top: 8px;
+    color: var(--dz-quiet);
+    font-size: 0.8125em;
+  }
+  .dz-uptime-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 16px 0 0;
+    padding: 0;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    list-style: none;
+  }
+  .dz-uptime-legend > li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .dz-uptime-legend > li > .dz-uptime-day {
+    position: relative;
+    flex: none;
+    height: 16px;
+  }
+  @media print {
+    .dz-uptime-day::before,
+    .dz-uptime-day::after {
+      print-color-adjust: exact;
+    }
+  }
+  @media (forced-colors: active) {
+    .dz-uptime-day::before,
+    .dz-uptime-day::after {
+      forced-color-adjust: none;
+    }
+  }
+}
