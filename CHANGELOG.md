@@ -8,6 +8,10 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [CopyButton](https://dotzy.0xrnp.in/components/copy-button): copies a text and says so, and shows
+  it to copy by hand if the browser refuses.
+- [SplitButton](https://dotzy.0xrnp.in/components/split-button): one thing to do, and a menu with
+  other ways to do it.
 - [RegexView](https://dotzy.0xrnp.in/components/regex-view): a regular expression as a railroad,
   with every part in plain words.
 - [HashRing](https://dotzy.0xrnp.in/components/hash-ring): consistent hashing on a ring, with the
