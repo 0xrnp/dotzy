@@ -249,7 +249,8 @@ function readValues(
       return {
         heights,
         reads: stops.map(({ from, to }) => between(upTo, to) - between(upTo, from)),
-        peak: low + ((high - low) * best) / (GRID - 1),
+        // Nothing is seen of values that are all outside of the range.
+        peak: (heights[best] ?? 0) > 0 ? low + ((high - low) * best) / (GRID - 1) : null,
         median: percentile(group, 50),
         count,
       }
@@ -292,7 +293,7 @@ export function readRidges(
         high > low ? (height - low) / (high - low) : height * 0,
       ),
     })),
-    empty: read.rows.every(({ peak }) => peak === null),
+    empty: read.rows.every(({ peak, count }) => peak === null && !count),
     hidden: all.length - drawn.length,
   }
 }

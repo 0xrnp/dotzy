@@ -555,7 +555,7 @@ export function FlameGraph({
       height={Math.min(height, 240)}
       loading={loading}
       loadingText={loadingText}
-      emptyText={emptyText}
+      emptyText={skipped.length > 0 ? words.skipped(number(skipped.length)) : emptyText}
     >
       {searchable ? (
         <TextField

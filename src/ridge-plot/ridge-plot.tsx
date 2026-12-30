@@ -401,11 +401,11 @@ export function RidgePlot({
                 : [{ key: 'value', label: shares ? words.share : words.value, text: read(value) }],
           }
         }
-        if (peak === null) return { title: name, rows: none }
+        if (peak === null && !many) return { title: name, rows: none }
         return {
           title: name,
           rows: [
-            { key: 'peak', label: words.peak, text: write(peak) },
+            ...(peak === null ? [] : [{ key: 'peak', label: words.peak, text: write(peak) }]),
             ...(median === null
               ? []
               : [{ key: 'median', label: words.median, text: write(median) }]),

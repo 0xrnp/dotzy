@@ -214,6 +214,8 @@ export function BitView({
   const patternFor = (id: string) => {
     const kept = own.get(id) ?? 0
     const given = frame ? (frame.values[id] ?? 0) : values && (values[id] ?? 0)
+    // A pattern that is no number would come back from a number as another one.
+    if (given === undefined && kind === 'float') return kept
     if (given === undefined) return patternOf(numberOf(kept, shape), shape)
     return Object.is(numberOf(kept, shape), given) ? kept : patternOf(given, shape)
   }

@@ -295,7 +295,10 @@ export function readDuration(text: string, options?: ReadDurationOptions): numbe
   return understand(text, options)?.seconds ?? null
 }
 
-/** Writes seconds, such as "1h 30m" for 5400. `readDuration` reads it back. */
+/**
+ * Writes seconds, such as "1h 30m" for 5400. `readDuration` reads it back. Less than nothing gets a
+ * minus, which `readDuration` does not take.
+ */
 export function writeDuration(seconds: number, options?: WriteDurationOptions): string {
   return spell(seconds, options).text
 }

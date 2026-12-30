@@ -38,6 +38,9 @@ export interface MetroMapLabels {
   sum: (stops: number, changes: number) => string
   /** Said for a station of the route. */
   onRoute: string
+  /** Said when stations are no buttons, which say it themselves. */
+  selected: (station: string) => string
+  noLine: (stations: string) => string
 }
 
 export interface MetroMapProps extends Omit<ComponentPropsWithoutRef<'figure'>, 'children'> {
@@ -105,6 +108,8 @@ export function MetroMap({
     sum: (stops, changes) =>
       `${count(stops, 'stop', 'stops')}, ${count(changes, 'change', 'changes')}.`,
     onRoute: 'on the route',
+    selected: (station) => `selected: ${station}`,
+    noLine: (stations) => `on no line: ${stations}`,
     ...labels,
     signals: { ...SIGNALS, ...labels?.signals },
   }
@@ -266,6 +271,7 @@ export function MetroMap({
     ),
   ]
 
+  const alone = order.filter((station) => !tracks.some(({ stops }) => stops.includes(station)))
   return (
     <figure
       {...rest}
@@ -287,6 +293,16 @@ export function MetroMap({
       <p role="status" className="dz-metro-map-route">
         {sentence.length > 0 ? `${sentence.join(', ')}. ${words.sum(travelled, changes)}` : null}
       </p>
+      {onStationPress ? null : (
+        <>
+          {selected !== undefined && nameOf.has(selected) ? (
+            <p className="dz-hidden">{words.selected(labelOf(selected))}</p>
+          ) : null}
+          {alone.length > 0 ? (
+            <p className="dz-hidden">{words.noLine(alone.map(labelOf).join(', '))}</p>
+          ) : null}
+        </>
+      )}
       {tracks.length > 0 ? (
         <ul className="dz-metro-map-lines">
           {tracks.map(({ line, stops }) => {

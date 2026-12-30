@@ -194,3 +194,16 @@ describe('RidgePlot', () => {
     expect(screen.getByRole('status').textContent).toBe('Loading')
   })
 })
+
+it('names no peak for values that are all outside of the range, and still counts them', () => {
+  const rows = [
+    { label: 'far', values: [500, 520] },
+    { label: 'near', values: [40, 60] },
+  ]
+  const model = readRidges(rows, [0, 100], undefined)
+  expect(model.rows.map(({ peak, count }) => [peak === null, count])).toEqual([
+    [true, 2],
+    [false, 2],
+  ])
+  expect(readRidges(rows.slice(0, 1), [0, 100], undefined).empty).toBe(false)
+})

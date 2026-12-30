@@ -126,3 +126,9 @@ describe('FlameGraph', () => {
     expect(slider()).toBeTruthy()
   })
 })
+
+it('says that nothing could be read, instead of that nothing was recorded', () => {
+  render(graph({ frames: '{"nodes": []}\nnot a stack' }))
+  expect(screen.getByText('Lines that could not be read: 2')).toBeTruthy()
+  expect(screen.queryByText(/nothing was recorded/i)).toBeNull()
+})

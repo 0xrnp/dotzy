@@ -223,3 +223,14 @@ describe('BitView', () => {
     expect(screen.queryByRole('button')).toBeNull()
   })
 })
+
+it('keeps every bit of a pattern that is no number', async () => {
+  render(
+    <BitView label="Float" kind="float" defaultValues={{ number: Number.POSITIVE_INFINITY }} />,
+  )
+  const last = screen.getAllByRole('button')[31] as HTMLElement
+  await userEvent.click(last)
+  expect(meaning('hex')).toBe('0x7F800001')
+  await userEvent.click(last)
+  expect(meaning('hex')).toBe('0x7F800000')
+})

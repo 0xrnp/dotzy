@@ -150,3 +150,13 @@ describe('Waterfall', () => {
     expect(screen.getByRole('status').textContent).toBe('Loading')
   })
 })
+
+it('comes out at zero when nothing is left, and keeps what is small beside billions', () => {
+  const total = (...values: number[]) =>
+    readSteps(
+      [...values.map((value, i) => ({ label: `${i}`, value })), { label: 'end', total: true }],
+      200,
+    ).steps.at(-1)?.sum
+  expect(total(0.3, -0.1, -0.2)).toBe(0)
+  expect(total(1e9, -1e9, 0.5)).toBe(0.5)
+})

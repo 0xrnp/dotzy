@@ -158,3 +158,17 @@ describe('SplitButton', () => {
     expect(container.childElementCount).toBe(0)
   })
 })
+
+it('leaves the focus on the arrow when the first thing cannot be done', async () => {
+  render(
+    <SplitButton
+      label="Merge the changes"
+      actions={[
+        { value: 'merge', label: 'Merge', onSelect: () => {}, disabled: true },
+        { value: 'close', label: 'Close', onSelect: () => {} },
+      ]}
+    />,
+  )
+  await pick('Close')
+  await waitFor(() => expect(document.activeElement).toBe(more()))
+})

@@ -136,3 +136,12 @@ describe('DurationField', () => {
     expect(screen.queryByText('Too short.')).toBeNull()
   })
 })
+
+it('stops at nothing, also when the page allows less', async () => {
+  render(<Estimate defaultValue={60} min={-3600} />)
+  field().focus()
+  await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}')
+  expect(field().value).toBe('0m')
+  await userEvent.keyboard('{ArrowUp}')
+  expect(field().value).toBe('1m')
+})

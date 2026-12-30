@@ -43,6 +43,8 @@ export interface WaterfallModel {
 const TICKS = 4
 /** Sums of decimals are off by less than this share of what was added. */
 const CLOSE = 1e-9
+/** What is left of 0.3 - 0.1 - 0.2 is less than this share of them, and is nothing. */
+const NOTHING = 1e-14
 
 export function readSteps(rows: readonly WaterfallRow[], most: number): WaterfallModel {
   const drawn = rows.slice(0, most)
@@ -67,6 +69,7 @@ export function readSteps(rows: readonly WaterfallRow[], most: number): Waterfal
       wrong.push({ label, given: value, sum })
     started = true
     size += Math.abs(value ?? 0)
+    if (Math.abs(sum) <= size * NOTHING) sum = 0
     low = Math.min(low, sum)
     high = Math.max(high, sum)
     if (row.total) return { ...same, kind: 'total', change: null, sum, from: 0, to: sum }

@@ -135,3 +135,12 @@ describe('MetroMap', () => {
     expect(screen.getByRole('listitem').textContent).toContain('stops at Mill, Park')
   })
 })
+
+it('says which station is selected and which are on no line, also without buttons', () => {
+  const { rerender } = render(map({ selected: 'c' }))
+  expect(screen.getByText('selected: Market')).toBeTruthy()
+  expect(screen.getByText('on no line: Island')).toBeTruthy()
+  // The buttons say both themselves.
+  rerender(map({ selected: 'c', onStationPress: () => {} }))
+  expect(screen.queryByText('selected: Market')).toBeNull()
+})

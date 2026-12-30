@@ -56,7 +56,7 @@ export interface DurationFieldProps
   units?: readonly DurationUnit[] | undefined
   /** What a number without a unit counts. Minutes, or the smallest of `units` without them. */
   bareUnit?: DurationUnit | undefined
-  /** In seconds. */
+  /** In seconds, and never less than 0. */
   min?: number | undefined
   /** In seconds. */
   max?: number | undefined
@@ -96,7 +96,7 @@ export function DurationField({
   onValueChange,
   units = SHOWN,
   bareUnit,
-  min,
+  min: least,
   max,
   step,
   display = 'narrow',
@@ -120,6 +120,7 @@ export function DurationField({
   const [held, setHeld, ref] = useHeld(value, defaultValue)
   const seconds = held !== null && Number.isFinite(held) ? held : null
   const language = useLocale(locale)
+  const min = least === undefined ? undefined : Math.max(0, least)
   const options = { units, locale: language, bareUnit, display }
   const write = (one: number) => writeDuration(one, options)
 

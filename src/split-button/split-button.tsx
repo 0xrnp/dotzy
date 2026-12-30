@@ -186,7 +186,8 @@ export function SplitButton({
             if (wanted) picked.current = false
             setOpen(wanted && !busy)
           }}
-          finalFocus={() => (picked.current ? button.current : true)}
+          // Not to a button that is disabled, or the focus would be lost.
+          finalFocus={() => (picked.current && !button.current?.disabled ? button.current : true)}
           trigger={
             <Button
               {...look}
