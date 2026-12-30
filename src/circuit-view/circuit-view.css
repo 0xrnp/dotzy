@@ -1,0 +1,87 @@
+@layer dotzy {
+  .dz-circuit-gate,
+  .dz-circuit-end,
+  .dz-circuit .dz-circuit-input {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0 1ch;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.25;
+  }
+  .dz-circuit-gate {
+    min-width: var(--dz-circuit-pins);
+    min-height: max(36px, var(--dz-circuit-pins));
+    padding: 5px 11px;
+    border: 1px solid var(--dz-edge);
+    border-radius: min(var(--dz-radius), 6px);
+    background: var(--dz-ground);
+    transition: border-color var(--dz-move-settle);
+  }
+  .dz-circuit-gate[data-restless] {
+    border-color: var(--dz-strain);
+  }
+  .dz-circuit-end {
+    min-height: 30px;
+    padding: 0 4px;
+  }
+  /* The value stays beside its name when words below are wider. */
+  .dz-circuit-gate:has(> small),
+  .dz-circuit-end:has(> small) {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+  }
+  /* The drawing gives a wire of its own room below, so the box alone is what the wires meet. */
+  .dz-circuit .dz-circuit-input {
+    min-width: 0;
+    min-height: 36px;
+    margin: 0;
+    padding: 4px 11px;
+  }
+  :is(.dz-circuit-gate, .dz-circuit-end, .dz-circuit-input) > :first-child {
+    max-width: 16ch;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .dz-circuit-gate > small,
+  .dz-circuit-end > small {
+    grid-column: 1 / -1;
+    max-width: 18ch;
+    color: var(--dz-quiet);
+    font-size: 0.8em;
+    overflow-wrap: anywhere;
+  }
+  :is(.dz-circuit-gate, .dz-circuit-end) > small[data-restless] {
+    color: var(--dz-strain);
+  }
+  .dz-circuit-value {
+    min-width: 1ch;
+    color: var(--dz-quiet);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    transition: color var(--dz-move-settle);
+  }
+  .dz-circuit-value[data-one] {
+    color: var(--dz-accent);
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-circuit .dz-diagram-head[data-signal="live"] {
+    background: var(--dz-live, var(--dz-accent));
+  }
+
+  .dz-circuit-table {
+    margin-top: 8px;
+  }
+  .dz-circuit-table tr:has(.dz-circuit-now) {
+    background: var(--dz-raised);
+  }
+  .dz-circuit-table :is(th, td) {
+    --dz-control: 34px;
+    --dz-pad: 10px;
+  }
+  .dz-circuit-now {
+    display: flex;
+  }
+}
