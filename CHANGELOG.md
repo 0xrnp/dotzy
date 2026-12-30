@@ -8,6 +8,8 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [FilterBuilder](https://dotzy.0xrnp.in/components/filter-builder): rules that people put together,
+  and `matchesFilter` to use them on the page or on a server.
 - [GitGraph](https://dotzy.0xrnp.in/components/git-graph): the history of a repository, with a lane
   for each branch.
 - [AudioPlayer](https://dotzy.0xrnp.in/components/audio-player): a player whose bar is the sound
