@@ -95,9 +95,11 @@ export function useAudio(
   useEffect(() => {
     // Another sound begins at its start.
     if (known.current !== src) wanted.current = null
+    // Without an address the browser plays the old sound on, and the button that stops it is off.
+    if (known.current && !src) ref.current?.load()
     known.current = src
     look()
-  }, [src, look])
+  }, [ref, src, look])
 
   const setSpeed = useCallback(
     (speed: number) => {

@@ -111,6 +111,16 @@ describe('a history that is not whole', () => {
     expect(low[1]).toBeGreaterThan(high[1])
   })
 
+  it('stays in one lane when the list leaves out most parents, as a log of one file does', () => {
+    const { rows, links, lanes } = arrangeCommits(
+      Array.from({ length: 40 }, (_, i) => ({ id: `c${i}`, parents: [`left out ${i}`] })),
+    )
+    expect(lanes).toBe(1)
+    expect(new Set(rows.map(({ lane }) => lane))).toEqual(new Set([0]))
+    // Each wire ends before the next commit, because it does not lead there. The last goes on.
+    expect(links.map(({ short }) => short)).toEqual([...Array(39).fill(true), false])
+  })
+
   it('takes no lane for what was merged when the list has only one branch', () => {
     const layout = arrangeCommits(
       Array.from({ length: 40 }, (_, i) => ({ id: `${i}`, parents: [`${i + 1}`, `gone${i}`] })),
@@ -206,8 +216,9 @@ describe('where everything goes', () => {
   })
 
   it('brings many lanes closer together, and asks for more room only after that', () => {
-    const heads = Array.from({ length: 30 }, (_, i) => ({ id: `${i}`, parents: ['gone'] }))
-    const layout = arrangeCommits(heads)
+    const heads = Array.from({ length: 30 }, (_, i) => ({ id: `${i}`, parents: [`root ${i}`] }))
+    const roots = heads.map((_, i) => ({ id: `root ${i}`, parents: [] }))
+    const layout = arrangeCommits([...heads, ...roots])
     expect(layout.lanes).toBe(30)
     const narrow = placeCommits(layout, { ...sizes, node: () => ({ width: 512, height: 54 }) }, 320)
     expect(narrow.width).toBe(512)

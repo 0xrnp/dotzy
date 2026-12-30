@@ -101,6 +101,28 @@ describe('QRCode', () => {
     expect(second).toEqual(next)
   })
 
+  it('keeps the plain code where whole pixels would make it much smaller', async () => {
+    vi.useFakeTimers()
+    fakeCanvases()
+    const page = (value: string) => (
+      <Dotzy>
+        <QRCode value={value} label="Opens the website" />
+      </Dotzy>
+    )
+    sizeOf(120)
+    // Whole pixels take most of the room.
+    const { rerender } = render(page(ADDRESS))
+    await pass(1)
+    expect(screen.getByRole('img').dataset.drawn).toBe('true')
+    // A finer code would lose a quarter of its size.
+    rerender(page(ADDRESS.repeat(3)))
+    await pass(1)
+    expect(screen.getByRole('img').dataset.drawn).toBeUndefined()
+    rerender(page(ADDRESS))
+    await pass(1)
+    expect(screen.getByRole('img').dataset.drawn).toBe('true')
+  })
+
   it('says in words that there is nothing yet, or too much', () => {
     const { rerender } = render(<QRCode value="" label="Opens the website" />)
     expect(screen.queryByRole('img')).toBeNull()

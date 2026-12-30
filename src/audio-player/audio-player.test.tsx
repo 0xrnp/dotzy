@@ -255,6 +255,16 @@ describe('trouble', () => {
     box.remove()
   })
 
+  it('stops the old sound when its address is taken away', async () => {
+    const { rerender } = render(<AudioPlayer label="Tides" src="/tides.mp3" />)
+    await userEvent.click(screen.getByRole('button', { name: 'Play' }))
+    rerender(<AudioPlayer label="Tides" />)
+    expect(tapeOf(audioOf()).loads).toBe(1)
+    expect(tapeOf(audioOf()).paused).toBe(true)
+    rerender(<AudioPlayer label="Tides" src="/winds.mp3" />)
+    expect(tapeOf(audioOf()).loads).toBe(1)
+  })
+
   it('begins the next sound at its start', () => {
     const page = (src: string) => <AudioPlayer label="Tides" src={src} duration={99} />
     const { rerender } = render(page('/a.mp3'))

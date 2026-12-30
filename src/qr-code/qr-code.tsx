@@ -71,16 +71,15 @@ export function QRCode({
     const box = panel.current
     // A browser that cannot draw keeps the plain code.
     if (!has || !live || !box || !canvas.current?.getContext('2d')) return
-    const made = new CodeStage(canvas.current, latest.current.motion, wasThere)
-    stage.current = made
     const draw = () => {
-      if (latest.current.code && box.clientWidth > 0)
-        made.draw(latest.current.code, box.clientWidth)
+      const { code } = latest.current
+      if (code && box.clientWidth > 0) setDrawn(made.draw(code, box.clientWidth))
     }
+    const made = new CodeStage(canvas.current, latest.current.motion, wasThere, draw)
+    stage.current = made
     const observer = new ResizeObserver(draw)
     observer.observe(box)
     draw()
-    setDrawn(true)
     return () => {
       observer.disconnect()
       made.destroy()
@@ -92,7 +91,8 @@ export function QRCode({
   useEffect(() => stage.current?.setMotion(motion), [motion])
   useEffect(() => stage.current?.refresh(revision), [revision])
   useEffect(() => {
-    if (code && panel.current) stage.current?.draw(code, panel.current.clientWidth)
+    const width = panel.current?.clientWidth
+    if (code && width && stage.current) setDrawn(stage.current.draw(code, width))
   }, [code])
 
   const all = {

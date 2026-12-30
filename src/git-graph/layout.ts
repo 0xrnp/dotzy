@@ -125,6 +125,8 @@ interface Lane {
   branch: string | undefined
   /** For a wire that ends in nothing: the last row beside which its place is taken. */
   until?: number
+  /** The place in `links` of a wire to a commit that is not in the list. It gives way to others. */
+  loose?: number
 }
 
 /**
@@ -149,6 +151,15 @@ export function arrangeCommits(
     open[at] = lane
     return at
   }
+  /** In a log of one file most parents are missing, and a lane for each would fill the page. */
+  const begin = (lane: Lane) => {
+    const at = open.findIndex((other) => other?.loose !== undefined)
+    const link = links[open[at]?.loose ?? -1]
+    if (!link) return take(lane)
+    links[links.indexOf(link)] = { ...link, short: true }
+    open[at] = lane
+    return at
+  }
   let lanes = 0
   const rows: GraphRow[] = []
   const links: GraphLink[] = []
@@ -159,7 +170,7 @@ export function arrangeCommits(
     const found = open.findIndex((lane) => lane?.awaits === id && lane.until === undefined)
     const own = knot.refs?.find((ref) => !isTag(ref))
     const branch = own ?? open[found]?.branch
-    const lane = found < 0 ? take({ awaits: id, branch }) : found
+    const lane = found < 0 ? begin({ awaits: id, branch }) : found
     open.forEach((other, at) => {
       if (at !== lane && (other?.until === undefined ? other?.awaits === id : other.until <= row))
         open[at] = undefined
@@ -178,7 +189,9 @@ export function arrangeCommits(
       })
     if (line === undefined) open[lane] = undefined
     else {
-      open[lane] = { awaits: line, branch }
+      open[lane] = known.has(line)
+        ? { awaits: line, branch }
+        : { awaits: line, branch, loose: links.length }
       add(line, lane, true, false)
     }
     for (const parent of merged) {
@@ -237,7 +250,9 @@ export function placeCommits(
     height += size.height
     widest = Math.max(widest, size.width)
   }
-  if (links.some(({ to }) => to === null)) height += OUT - LINE
+  const last = rows.length - 1
+  if (links.some(({ from, to, short }) => to === null && (!short || from === last)))
+    height += OUT - LINE
 
   const paths = new Map<string, readonly Point[]>()
   for (const { key, from, to, lane: runs, short } of links) {
@@ -255,6 +270,8 @@ export function placeCommits(
       if (end[0] === x) path.push(end)
       else path.push(...curveDown([x, (lines[to - 1] ?? 0) + AWAY], end))
     } else if (!short) path.push([x, height])
+    // Another commit stands below it in the same lane, and is not the one it leads to.
+    else if (path.length === 1) path.push([x, (start[1] + below) / 2])
     // What works runs up, to the commit that it is about.
     paths.set(key, path.reverse())
   }

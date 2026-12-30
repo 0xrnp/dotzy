@@ -4,6 +4,11 @@ import { CORNER, type Code, LIGHT, QUIET } from './code'
 
 /** The dots run into each other. A simple scanner misses every third code when there are gaps. */
 const DOT = 1.1
+/**
+ * The least share of its room that a code of dots takes. Its dots are whole pixels, so on a screen
+ * with few of them a fine code would get much smaller, and hard to scan.
+ */
+const LEAST = 0.8
 const ARRIVE: Move = { seconds: 0.4, ease: 'pop' }
 const CHANGE: Move = { seconds: 0.3, ease: 'settle' }
 /** Seconds the wave takes from one corner to the other. */
@@ -16,27 +21,35 @@ export class CodeStage {
   /** It was in the HTML of a server, so it is there already and does not arrive. */
   #there: boolean
 
-  constructor(canvas: HTMLCanvasElement, motion: Motion, wasThere: boolean) {
+  /** `onScreen` runs after the page was zoomed. Then `draw` again. */
+  constructor(canvas: HTMLCanvasElement, motion: Motion, wasThere: boolean, onScreen: () => void) {
     this.#there = wasThere
     // Without grain, because every dot has to be as dark as the others.
-    this.#board = new DotBoard(canvas, { columns: 1, rows: 1, gap: 1, motion, grain: 0 })
+    this.#board = new DotBoard(canvas, { columns: 1, rows: 1, gap: 1, motion, grain: 0, onScreen })
   }
 
-  /** `width` is that of the whole panel, with the empty edge. */
-  draw(code: Code, width: number): void {
+  /**
+   * `width` is that of the whole panel, with the empty edge. False when the code would be too small
+   * in dots, and is better left as it is.
+   */
+  draw(code: Code, width: number): boolean {
+    const gap = width / (code.size + 2 * QUIET)
+    const pixels = gap * Math.min(3, devicePixelRatio || 1)
+    if (Math.floor(pixels + 0.01) < pixels * LEAST) return false
     const before = this.#code
     this.#board.update({
       columns: code.size,
       rows: code.size,
-      gap: Math.max(1, width / (code.size + 2 * QUIET)),
+      gap,
     })
-    if (code === before) return
+    if (code === before) return true
     this.#code = code
     if (before) this.#go(code, CHANGE)
     else if (this.#there) {
       this.#go(code)
       this.#board.settle()
     } else this.#board.whenSeen(() => this.#code && this.#go(this.#code, ARRIVE))
+    return true
   }
 
   refresh(revision: string): void {
