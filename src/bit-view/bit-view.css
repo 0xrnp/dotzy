@@ -1,0 +1,196 @@
+@layer dotzy {
+  .dz-bits {
+    container-type: inline-size;
+  }
+  .dz-bits-rows {
+    --dz-bits-cell: 28px;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 26px 12px;
+    align-items: end;
+    justify-content: start;
+    padding-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  /* One number may go on in the next line. Rows that belong together scroll instead. */
+  .dz-bits-rows[data-alone] {
+    display: block;
+    max-width: 100cqw;
+    padding-bottom: 12px;
+  }
+  .dz-bits-rows[data-alone][data-byte] {
+    --dz-bits-cell: 36px;
+  }
+  .dz-bits-row {
+    display: contents;
+  }
+  .dz-bits-name {
+    display: block;
+    max-width: 9ch;
+    overflow: hidden;
+    line-height: var(--dz-bits-cell);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dz-bits-rows[data-alone] .dz-bits-name {
+    max-width: none;
+  }
+  .dz-bits-line {
+    display: flex;
+    gap: 16px 10px;
+  }
+  .dz-bits-row[data-sum] > .dz-bits-line {
+    margin-top: 8px;
+  }
+  .dz-bits-rows[data-alone] .dz-bits-line {
+    flex-wrap: wrap;
+  }
+  .dz-bits-group {
+    display: grid;
+    align-content: end;
+  }
+  .dz-bits-field {
+    min-height: 1lh;
+    color: var(--dz-quiet);
+    font-size: 0.8em;
+    white-space: nowrap;
+  }
+  .dz-bits-places {
+    display: flex;
+    gap: 3px;
+  }
+  .dz-bits-place {
+    display: grid;
+    justify-items: center;
+    width: var(--dz-bits-cell);
+  }
+  .dz-bits-worth {
+    color: var(--dz-quiet);
+    font-size: 0.7em;
+    min-height: 20px;
+    line-height: 20px;
+    white-space: nowrap;
+    transition: color var(--dz-move-settle);
+  }
+  .dz-bits-worth[data-on] {
+    color: var(--dz-ink);
+  }
+  .dz-bits-worth > sup {
+    font-size: 0.85em;
+  }
+  .dz-bits-carry {
+    height: 16px;
+    color: var(--dz-quiet);
+    font-size: 0.75em;
+    line-height: 16px;
+  }
+  .dz-bits-cell {
+    display: grid;
+    place-content: center;
+    width: var(--dz-bits-cell);
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--dz-edge);
+    border-radius: min(var(--dz-radius), 6px);
+    background: var(--dz-ground);
+    color: var(--dz-quiet);
+    font: inherit;
+    font-variation-settings: inherit;
+    transition:
+      background-color var(--dz-move-snap),
+      border-color var(--dz-move-snap),
+      color var(--dz-move-snap);
+  }
+  button.dz-bits-cell {
+    cursor: pointer;
+  }
+  span.dz-bits-cell {
+    border-color: var(--dz-line);
+  }
+  .dz-bits-cell[data-on] {
+    border-color: var(--dz-ink);
+    background: var(--dz-raised);
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-bits-cell:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 1px;
+  }
+  .dz-bits-cell[data-mark="active"] {
+    border-color: var(--dz-accent);
+    background: var(--dz-accent);
+    color: var(--dz-ground);
+  }
+  .dz-bits-cell[data-mark="wrong"] {
+    border-color: var(--dz-hot);
+    color: var(--dz-hot);
+  }
+  .dz-bits-cell[data-mark="muted"] {
+    border-style: dotted;
+    background: none;
+    color: var(--dz-quiet);
+  }
+  .dz-bits-cell[data-mark="done"] {
+    border-color: var(--dz-quiet);
+  }
+
+  .dz-bits-list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 2ch;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .dz-bits-list > div {
+    display: contents;
+  }
+  .dz-bits-list dt {
+    color: var(--dz-quiet);
+  }
+  .dz-bits-list dd {
+    margin: 0;
+  }
+  /* A sum of eight numbers needs two lines on a phone. It keeps them, so nothing below moves. */
+  @container (width < 480px) {
+    .dz-bits-list[data-sum] > :first-child > dd {
+      min-height: 2lh;
+    }
+  }
+  .dz-bits sup {
+    line-height: 0;
+  }
+  .dz-bits-table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+  .dz-bits-table :is(th, td) {
+    padding: 4px 22px 4px 0;
+    font-weight: 400;
+    text-align: start;
+    vertical-align: top;
+  }
+  .dz-bits-table tbody > tr > * {
+    border-top: 1px solid var(--dz-line);
+  }
+  .dz-bits-table thead th {
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+  }
+  .dz-bits-table tbody th {
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-bits-table small {
+    display: block;
+    color: var(--dz-quiet);
+    font-size: 0.8em;
+    font-weight: 400;
+  }
+  .dz-bits-table td:not(:last-child) {
+    white-space: nowrap;
+  }
+}
