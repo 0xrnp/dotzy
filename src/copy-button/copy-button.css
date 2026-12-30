@@ -1,0 +1,23 @@
+@layer dotzy {
+  .dz-copy-button-offer {
+    width: min(320px, var(--available-width));
+  }
+  .dz-copy-button-text {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+    background: var(--dz-ground);
+    color: var(--dz-ink);
+    font: inherit;
+    font-family: var(--dz-font-code);
+    font-variation-settings: inherit;
+    overflow-wrap: anywhere;
+    resize: none;
+  }
+  .dz-copy-button-text:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 2px;
+  }
+}
