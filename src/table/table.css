@@ -25,7 +25,7 @@
   }
   .dz-table caption > span {
     position: sticky;
-    left: 0;
+    inset-inline-start: 0;
   }
   .dz-table th,
   .dz-table td {
@@ -168,6 +168,61 @@
     overflow-wrap: anywhere;
   }
 
+  .dz-table-pins {
+    isolation: isolate;
+    /* What gets the focus is not left under the columns that stay. */
+    scroll-padding-inline-start: var(--dz-table-pins, 0px);
+  }
+  /* Around it, because the cells that stay cover what is inside. */
+  .dz-table-pins:focus-visible {
+    outline-offset: 0;
+  }
+  /* Lines that are shared by two cells would scroll away from the one that stays. */
+  .dz-table-pins > table {
+    border-collapse: separate;
+    border-spacing: 0;
+    /* A row that ends between two pixels has its line on one here, and on the other over there. */
+    line-height: round(1lh, 1px);
+  }
+  /* A row that is chosen has another colour, and the cells that stay always have that of their row. */
+  .dz-table-pins > table > * > tr {
+    background: var(--dz-ground);
+  }
+  .dz-table-pins > table > * > tr > [data-pinned] {
+    position: sticky;
+    inset-inline-start: var(--dz-table-pin);
+    z-index: 1;
+    background: inherit;
+  }
+  /* The last of them names the row. Together they leave room for the others on a small screen. */
+  .dz-table-pins > table > * > tr > [data-pinned="last"] {
+    max-width: calc(55cqi - var(--dz-table-pin));
+    overflow: clip;
+  }
+  /* Not a border, which would leave a gap in the line under the row. */
+  .dz-table-pins > table > * > tr > [data-pinned="last"]::after {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 1px;
+    background: var(--dz-edge);
+    opacity: 0;
+    transition: opacity var(--dz-move-snap);
+    content: "";
+  }
+  .dz-table-pins[data-under] > table > * > tr > [data-pinned="last"]::after {
+    opacity: 1;
+  }
+  /* A long heading takes more lines, but its arrow never has one of its own. */
+  .dz-table-pins > table > thead > tr > [data-pinned] > button {
+    padding-inline-end: 20px;
+    text-align: start;
+    white-space: normal;
+  }
+  .dz-table-pins > table > thead > tr > [data-pinned] .dz-table-arrow {
+    margin-inline-end: -20px;
+  }
+
   .dz-table-busy {
     height: 10px;
     border-bottom: 1px solid var(--dz-line);
@@ -196,7 +251,7 @@
   /* Stays in view while the table is scrolled sideways. */
   .dz-table-note > div {
     position: sticky;
-    left: 4px;
+    inset-inline-start: 4px;
     display: grid;
     justify-items: start;
     gap: 8px;

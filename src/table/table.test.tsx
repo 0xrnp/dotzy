@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { Table, type TableColumn, type TableProps } from '.'
@@ -163,6 +163,39 @@ describe('Table', () => {
       await userEvent.click(screen.getByRole('button', { name: 'done' }))
       expect(screen.queryByRole('button', { name: 'done' })).toBeNull()
       expect(document.activeElement).toBe(opener('node-2'))
+    })
+  })
+
+  describe('with a column that stays', () => {
+    const withBox: TableColumn<Item>[] = [
+      { key: 'box', header: 'box', control: true, cell: () => 'x' },
+      ...columns,
+    ]
+    const staying = () =>
+      [...document.querySelectorAll('[data-pinned]')].map((cell) => cell.textContent)
+
+    it('keeps the column that names the row, and the controls before it', () => {
+      const { rerender } = render(table({ pinned: true, columns: withBox, rows: rows.slice(0, 1) }))
+      expect(staying()).toEqual(['box', 'name', 'x', 'node-10'])
+      rerender(table({ columns: withBox, rows: rows.slice(0, 1) }))
+      expect(staying()).toEqual([])
+    })
+
+    it('has an edge only while something is under it', () => {
+      const { rerender } = render(table({ pinned: true }))
+      const box = screen.getByRole('table').parentElement as HTMLElement
+      const scrollTo = (left: number) => {
+        box.scrollLeft = left
+        fireEvent.scroll(box)
+        return box.hasAttribute('data-under')
+      }
+      expect(box.hasAttribute('data-under')).toBe(false)
+      expect(scrollTo(40)).toBe(true)
+      expect(scrollTo(0)).toBe(false)
+      // From right to left.
+      expect(scrollTo(-40)).toBe(true)
+      rerender(table())
+      expect(box.hasAttribute('data-under')).toBe(false)
     })
   })
 

@@ -118,6 +118,7 @@ function TableDemo() {
         columns={columns}
         rows={view === 'empty' || view === 'loading' ? [] : view === '200 rows' ? many : services}
         rowKey={(s) => s.name}
+        pinned
         hasDetail={(s) => s.why !== undefined}
         renderDetail={(s) => s.why}
         loading={view === 'loading'}

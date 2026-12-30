@@ -12,6 +12,7 @@ import { Icon } from '../look/icon'
 import { useLocale } from '../look/locale'
 import { Wire } from '../wire'
 import { Detail, Opener } from './detail'
+import { pinAt, usePinned } from './pinned'
 import './table.css'
 
 export interface TableColumn<Row> {
@@ -58,6 +59,8 @@ export interface TableProps<Row>
   onExpandedChange?: ((keys: readonly (string | number)[]) => void) | undefined
   /** Names the button that opens a row. */
   detailLabel?: ((row: NoInfer<Row>) => string) | undefined
+  /** Keeps the column that names the row, and any before it, in place while the table scrolls sideways. */
+  pinned?: boolean | undefined
   loading?: boolean | undefined
   /** What went wrong. Replaces the rows. */
   error?: ReactNode
@@ -141,6 +144,7 @@ export function Table<Row>({
   defaultExpanded = [],
   onExpandedChange,
   detailLabel,
+  pinned = false,
   loading = false,
   error,
   onRetry,
@@ -162,6 +166,16 @@ export function Table<Row>({
   const empty = !loading && !failed && rows.length === 0
   const naming = columns.findIndex((column) => !column.control)
   const openKeys = new Set(expanded)
+  const pins = pinned ? naming + 1 : 0
+  usePinned(
+    box,
+    columns
+      .slice(0, pins)
+      .map((column) => column.key)
+      .join(),
+  )
+  const pin = (i: number) =>
+    i < pins ? { 'data-pinned': i === naming ? 'last' : '', style: pinAt(i) } : undefined
 
   const toggle = (key: string) => {
     const next: TableSort = {
@@ -192,7 +206,7 @@ export function Table<Row>({
           {columns.map((column, i) => {
             if (i !== naming) {
               return (
-                <td key={column.key} data-align={column.align}>
+                <td key={column.key} data-align={column.align} {...pin(i)}>
                   {cellContent(column, row)}
                 </td>
               )
@@ -204,6 +218,7 @@ export function Table<Row>({
                 data-align={column.align}
                 // Without the button, or its name would be read with every cell of the row.
                 aria-labelledby={opens ? name : undefined}
+                {...pin(i)}
               >
                 {renderDetail ? (
                   <div className="dz-table-name">
@@ -250,7 +265,13 @@ export function Table<Row>({
     <div className={className ? `dz-table ${className}` : 'dz-table'}>
       <section
         ref={box}
-        className={renderDetail ? 'dz-table-scroll dz-table-view' : 'dz-table-scroll'}
+        className={[
+          'dz-table-scroll',
+          renderDetail || pins > 0 ? 'dz-table-view' : '',
+          pins > 0 ? 'dz-table-pins' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
         aria-labelledby={scrolls ? captionId : undefined}
         // Always focusable by script, so focus has somewhere to go when Retry disappears.
         tabIndex={scrolls ? 0 : -1}
@@ -274,6 +295,7 @@ export function Table<Row>({
                     className={renderDetail && i === naming ? 'dz-table-names' : undefined}
                     data-align={column.align}
                     aria-sort={column.sortBy ? direction : undefined}
+                    {...pin(i)}
                   >
                     {column.sortBy ? (
                       <button type="button" onClick={() => toggle(column.key)}>

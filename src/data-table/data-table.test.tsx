@@ -186,6 +186,17 @@ describe('DataTable', () => {
     expect(button('Details of machine 3').getAttribute('aria-expanded')).toBe('true')
     expect(checked()).toEqual(['Select machine 3'])
   })
+
+  it('keeps the checkboxes in place together with the names', () => {
+    render(table({ selectable: true, pinned: true }))
+    const row = box('Select node-1').closest('tr')
+    expect([...(row?.children ?? [])].map((cell) => cell.hasAttribute('data-pinned'))).toEqual([
+      true,
+      true,
+      false,
+      false,
+    ])
+  })
 })
 
 describe('DataTable paged by a server', () => {

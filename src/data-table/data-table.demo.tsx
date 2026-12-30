@@ -56,6 +56,7 @@ function All() {
       rows={rows}
       rowKey={(job) => job.id}
       selectable
+      pinned
       searchable
       hideable
       defaultHiddenColumns={['tries']}
