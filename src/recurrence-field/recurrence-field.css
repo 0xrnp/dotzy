@@ -1,0 +1,67 @@
+@layer dotzy {
+  .dz-recurrence {
+    max-width: 560px;
+  }
+  .dz-recurrence-parts {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .dz-recurrence-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+  /* Two beside each other on a phone, and three where there is room. */
+  .dz-recurrence-row > * {
+    flex: 1 1 130px;
+    width: auto;
+    min-width: 0;
+  }
+  /* The name of the whole field is the one that counts. */
+  .dz-recurrence-parts .dz-field-label {
+    color: var(--dz-quiet);
+    font-weight: inherit;
+  }
+  /* The parts say what is wrong in one place, under the field. */
+  .dz-recurrence-parts .dz-field-messages {
+    display: none;
+  }
+  .dz-recurrence-days {
+    display: flex;
+    gap: 4px;
+  }
+  /* Seven have to fit on a phone. */
+  .dz-recurrence-days > .dz-toggle {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+  }
+  /* The wires of a row at the same height. */
+  .dz-recurrence-row > .dz-number > .dz-field-wire {
+    margin-top: -7px;
+  }
+  .dz-recurrence-row > .dz-date {
+    gap: 0;
+  }
+  .dz-recurrence-row .dz-date-wire {
+    margin-top: -6px;
+  }
+  .dz-recurrence-sentence {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .dz-recurrence-next {
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+  }
+  .dz-recurrence-next > ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
