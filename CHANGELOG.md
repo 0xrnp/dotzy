@@ -8,6 +8,8 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [CircuitView](https://dotzy.0xrnp.in/components/circuit-view): logic gates wired together, with
+  inputs that a reader flips and latches that remember.
 - [QRCode](https://dotzy.0xrnp.in/components/qr-code): a code to scan, made of dots, dark on light in
   every theme.
 

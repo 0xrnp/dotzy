@@ -47,6 +47,7 @@ algorithm.
 | linked list                       | `LinkedListView` |
 | who says what to whom             | `Sequence`       |
 | states and events                 | `StateMachine`   |
+| logic gates                       | `CircuitView`    |
 | producers, a queue and workers    | `QueueView`      |
 | cache hits and misses             | `CacheView`      |
 | hash table                        | `HashTableView`  |
