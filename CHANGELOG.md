@@ -8,6 +8,8 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [DateTimeField](https://dotzy.0xrnp.in/components/date-time-field): a day and a time in one field,
+  with limits that hold for the moment.
 - [Uptime](https://dotzy.0xrnp.in/components/uptime): a status page, with how each service was on
   each of its last days.
 - [BoxPlot](https://dotzy.0xrnp.in/components/box-plot): groups of values compared by their spread,
@@ -33,6 +35,11 @@ your code, and then the version says what under "Change this".
 - [DataTable](https://dotzy.0xrnp.in/components/data-table): `filter` takes the rules of a
   [FilterBuilder](https://dotzy.0xrnp.in/components/filter-builder), on the page or through
   `onQueryChange` for a server.
+- [Menu](https://dotzy.0xrnp.in/components/menu) and
+  [ContextMenu](https://dotzy.0xrnp.in/components/context-menu): items that are on or off, and a
+  choice of one. The menu stays open while people set them.
+- [VirtualList](https://dotzy.0xrnp.in/components/virtual-list): `onEndReached`, to load more when the
+  end comes near. It says that it is loading, or that it failed, with a button to try again.
 
 ## 0.1.0 (2026-12-26)
 
