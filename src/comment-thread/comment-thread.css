@@ -152,7 +152,7 @@
   .dz-thread-state[data-failed] > span {
     color: var(--dz-hot);
   }
-  .dz-thread-state > .dz-wire {
+  .dz-thread-state-wire {
     flex: none;
     width: 72px;
     height: 14px;
@@ -188,7 +188,7 @@
     height: 20px;
   }
   /* A wire is drawn left to right, so a vertical one is turned. */
-  :is(.dz-thread-stem, .dz-thread-trunk) > .dz-wire {
+  .dz-thread-rail {
     position: absolute;
     top: 0;
     left: 0;

@@ -294,7 +294,7 @@ export function CommentThread({
         </div>
         {signal ? (
           <div className="dz-thread-state" data-failed={failed || undefined}>
-            <Wire signal={signal} options={STATE} />
+            <Wire className="dz-thread-state-wire" signal={signal} options={STATE} />
             <span>{state}</span>
             {failed && onRetry ? (
               <Button variant="quiet" size="small" onClick={() => onRetry(comment)}>
@@ -329,7 +329,7 @@ export function CommentThread({
   const joint = (signal: Signal) => (
     <>
       <span className="dz-thread-trunk" aria-hidden="true">
-        <Wire signal={rail} options={RAIL} />
+        <Wire className="dz-thread-rail" signal={rail} options={RAIL} />
       </span>
       <Wire className="dz-thread-branch" signal={signal} options={BRANCH} />
     </>
@@ -349,7 +349,7 @@ export function CommentThread({
             {face(comment, 32)}
             {replies.length > 0 || goesOn ? (
               <span className="dz-thread-stem" aria-hidden="true">
-                <Wire signal={rail} options={RAIL} />
+                <Wire className="dz-thread-rail" signal={rail} options={RAIL} />
               </span>
             ) : null}
           </div>
