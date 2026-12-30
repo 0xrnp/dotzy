@@ -1,0 +1,57 @@
+@layer dotzy {
+  .dz-shortcut {
+    max-width: 380px;
+  }
+  .dz-shortcut-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .dz-shortcut-trigger {
+    flex: 1;
+    min-width: 0;
+    min-height: var(--dz-control);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--dz-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .dz-shortcut-trigger [data-empty] {
+    color: var(--dz-quiet);
+  }
+  .dz-shortcut-trigger .dz-kbd {
+    flex-wrap: wrap;
+  }
+  .dz-shortcut-trigger .dz-kbd-key {
+    font-size: 0.9375em;
+    color: var(--dz-ink);
+  }
+  .dz-shortcut-trigger:disabled {
+    color: var(--dz-faint);
+    cursor: not-allowed;
+  }
+  .dz-shortcut-trigger:disabled :is([data-empty], .dz-kbd-key) {
+    color: inherit;
+  }
+  .dz-shortcut-clear {
+    min-width: 24px;
+    min-height: 32px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--dz-quiet);
+    font: inherit;
+    font-variation-settings: inherit;
+    font-size: 0.85em;
+    cursor: pointer;
+  }
+  .dz-shortcut-trigger:focus-visible,
+  .dz-shortcut-clear:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 2px;
+  }
+}
