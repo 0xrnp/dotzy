@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { createRef } from 'react'
+import { createRef, StrictMode, useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { VirtualList, type VirtualListHandle, type VirtualListProps } from '.'
 import { Heights } from './heights'
@@ -379,5 +379,186 @@ describe('VirtualList', () => {
     act(() => screen.getByRole('button', { name: 'line 1' }).focus())
     expect(onFocus).toHaveBeenCalledTimes(1)
     expect(document.querySelector('#mine')?.className).toBe('dz-virtual own')
+  })
+})
+
+/** Loads five lines at a time. */
+function Page({ onAsk }: { onAsk: (count: number) => void }) {
+  const [count, setCount] = useState(0)
+  return list({
+    items: lines(0, count),
+    onEndReached: async () => {
+      onAsk(count)
+      await Promise.resolve()
+      setCount((now) => now + 5)
+    },
+  })
+}
+
+describe('onEndReached', () => {
+  /** Lets what a promise has set off happen. */
+  const settled = () => act(async () => {})
+  const end = () => scroll(view().scrollHeight - VIEW)
+  /** Something to settle by hand, for each call. */
+  function calls() {
+    const open: { resolve: () => void; reject: (why: Error) => void }[] = []
+    const load = vi.fn(() => new Promise<void>((resolve, reject) => open.push({ resolve, reject })))
+    return { load, open }
+  }
+
+  it('is called when the end comes near, once for each number of items', async () => {
+    const load = vi.fn()
+    const { rerender } = render(list({ items: lines(0, 100), onEndReached: load }))
+    scroll(600)
+    expect(load).not.toHaveBeenCalled()
+    end()
+    expect(load).toHaveBeenCalledTimes(1)
+    scroll(600)
+    end()
+    rerender(list({ items: lines(0, 100), onEndReached: load }))
+    expect(load).toHaveBeenCalledTimes(1)
+    rerender(list({ items: lines(0, 200), onEndReached: load }))
+    expect(load).toHaveBeenCalledTimes(1)
+    end()
+    expect(load).toHaveBeenCalledTimes(2)
+  })
+
+  it('goes on until the box is full, and works from no items at all', async () => {
+    const asked: number[] = []
+    render(
+      <StrictMode>
+        <Page onAsk={(count) => asked.push(count)} />
+      </StrictMode>,
+    )
+    for (let i = 0; i < 20; i++) await settled()
+    // Five rows are 210 high, and the view with what is close to it is 700.
+    expect(asked).toEqual([0, 5, 10, 15])
+    expect(screen.queryByText('Loading more')).toBeNull()
+  })
+
+  it('says that it loads, and does not ask again before that has ended', async () => {
+    const { load, open } = calls()
+    const { rerender } = render(list({ items: [], onEndReached: load }))
+    expect(screen.getByRole('status').textContent).toBe('Loading more')
+    expect(screen.queryByText('Nothing here yet')).toBeNull()
+    rerender(list({ items: lines(0, 3), onEndReached: load }))
+    expect(load).toHaveBeenCalledTimes(1)
+    open[0]?.resolve()
+    await settled()
+    expect(load).toHaveBeenCalledTimes(2)
+    open[1]?.resolve()
+    await settled()
+    // Nothing came, so this is all there is.
+    expect(load).toHaveBeenCalledTimes(2)
+    expect(screen.getByRole('status').textContent).toBe('')
+  })
+
+  it('says that it failed, and tries again only when it is asked to', async () => {
+    const { load, open } = calls()
+    const items = lines(0, 3)
+    const { rerender } = render(list({ items, onEndReached: load }))
+    open[0]?.reject(new Error('offline'))
+    await settled()
+    expect(screen.getByRole('status').textContent).toBe('Could not load more.')
+    rerender(list({ items: [...items], onEndReached: load }))
+    resized()
+    expect(load).toHaveBeenCalledTimes(1)
+    const again = screen.getByRole('button', { name: 'Try again' })
+    again.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(load).toHaveBeenCalledTimes(2)
+    expect(screen.getByRole('status').textContent).toBe('Loading more')
+    expect(document.activeElement).toBe(view())
+    open[1]?.resolve()
+    await settled()
+    expect(screen.getByRole('status').textContent).toBe('')
+  })
+
+  it('begins anew for another list, also one of the same length, and forgets the old one', async () => {
+    const { load, open } = calls()
+    const { rerender } = render(list({ items: lines(0, 8), onEndReached: load }))
+    rerender(list({ items: lines(500, 8), onEndReached: load }))
+    expect(load).toHaveBeenCalledTimes(2)
+    open[0]?.reject(new Error('too late'))
+    await settled()
+    expect(screen.getByRole('status').textContent).toBe('Loading more')
+    open[1]?.reject(new Error('offline'))
+    await settled()
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy()
+    rerender(list({ items: lines(500, 4), onEndReached: load }))
+    expect(load).toHaveBeenCalledTimes(3)
+    expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
+  })
+
+  it('is one list when old rows make room for new ones', () => {
+    const { load } = calls()
+    const { rerender } = render(list({ items: lines(0, 8), onEndReached: load }))
+    for (let from = -1; from > -5; from--) {
+      rerender(list({ items: lines(from, 8), onEndReached: load }))
+    }
+    expect(load).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not load while only the found rows are shown', async () => {
+    const load = vi.fn()
+    const items = lines(0, 100)
+    const props = { searchBy: ({ text }: Line) => text, filterable: true, onEndReached: load }
+    const { rerender } = render(list({ items, ...props }))
+    await userEvent.click(screen.getByRole('button', { name: 'Only these' }))
+    await userEvent.type(screen.getByRole('searchbox'), 'line 42')
+    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(1))
+    rerender(list({ items: lines(0, 120), ...props }))
+    expect(load).not.toHaveBeenCalled()
+    await userEvent.clear(screen.getByRole('searchbox'))
+    end()
+    await waitFor(() => expect(load).toHaveBeenCalledTimes(1))
+  })
+
+  it('leaves a list alone that follows its own end', () => {
+    const load = vi.fn()
+    const { rerender } = render(list({ items: lines(0, 5), follow: true, onEndReached: load }))
+    rerender(list({ items: lines(0, 6), follow: true, onEndReached: load }))
+    expect(load).not.toHaveBeenCalled()
+    rerender(list({ items: lines(0, 6), onEndReached: load }))
+    expect(load).toHaveBeenCalledTimes(1)
+  })
+
+  it('shows nothing once it is left out, also while it still works', async () => {
+    const { load, open } = calls()
+    const items = lines(0, 3)
+    const { rerender } = render(list({ items, onEndReached: load }))
+    rerender(list({ items }))
+    expect(screen.queryByText('Loading more')).toBeNull()
+    open[0]?.reject(new Error('offline'))
+    await settled()
+    expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
+  })
+
+  it('keeps the words at the end in view, and then the row above them where it is', async () => {
+    const MORE = 40
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this.hasAttribute('data-now') ? MORE : 0
+    })
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      const rows = Number.parseFloat(this.querySelector('ul')?.style.height ?? '') || 0
+      return rows + (this.querySelector('[data-now]') ? MORE : 0)
+    })
+    const { load, open } = calls()
+    const { rerender } = render(list({ items: lines(0, 100), onEndReached: load }))
+    act(() => view().focus())
+    fireEvent.keyDown(view(), { key: 'End' })
+    end()
+    rest()
+    resized()
+    expect(placeOf('line 99')).toBe(VIEW - MORE - 30)
+    rerender(list({ items: lines(0, 200), onEndReached: load }))
+    expect(placeOf('line 99')).toBe(VIEW - MORE - 30)
+    open[0]?.resolve()
+    await settled()
+    expect(placeOf('line 99')).toBe(VIEW - MORE - 30)
   })
 })

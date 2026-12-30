@@ -44,6 +44,24 @@
   .dz-virtual-row[data-found] {
     background: var(--dz-raised);
   }
+  .dz-virtual-more {
+    /* As in the list: it must not be what the browser holds in place. */
+    overflow-anchor: none;
+  }
+  .dz-virtual-more[data-now] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px;
+    color: var(--dz-quiet);
+  }
+  .dz-virtual-more-wire {
+    flex: 1 1 64px;
+    max-width: 160px;
+    height: 12px;
+  }
   .dz-virtual-empty {
     margin: 0;
     padding: 16px 4px;

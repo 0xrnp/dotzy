@@ -16,8 +16,11 @@ export type VirtualListAlign = 'start' | 'center' | 'end' | 'nearest'
 /** What stays where it is on the screen when anything above it changes. */
 type Anchor =
   | { key: string; align: 'start' | 'center' | 'end' }
-  /** `after` are the rows below it, in case it is taken away. */
-  | { key: string; from: number; after: readonly string[] }
+  /**
+   * `after` are the rows below it, in case it is taken away. With `end` the reader is below the
+   * last row, at the very end.
+   */
+  | { key: string; from: number; after: readonly string[]; end?: boolean }
 
 /** Rows this close to the view are ready before they are in it, in pixels. */
 const AROUND = 400
@@ -67,6 +70,9 @@ export function useVirtualRows<Item>({
   const seen = useRef(0)
   const watch = useRef<{ observer: ResizeObserver; rows: Set<Element> } | null>(null)
 
+  /** What stands below the rows. */
+  const below = useRef<HTMLDivElement>(null)
+
   /** A row that gets the focus as soon as it is on the page. */
   const wanted = useRef<string | null>(null)
 
@@ -107,7 +113,11 @@ export function useVirtualRows<Item>({
       // There is no more way to scroll up, so the position has to be put right now.
       if (scrollTop <= 0) scrolling.current = false
       if (!top && still && scrollHeight - clientHeight - scrollTop <= 1) {
-        anchor.current = { key: rows.keys[last] ?? '', align: 'end' }
+        const key = rows.keys[last] ?? ''
+        const from = rows.offset(last) - scrollTop
+        anchor.current = below.current?.offsetHeight
+          ? { key, from, after: [], end: true }
+          : { key, align: 'end' }
         return
       }
       const above = scrollTop - shift.current
@@ -128,22 +138,28 @@ export function useVirtualRows<Item>({
       const now = anchor.current
       if (!view) return
       const high = view.clientHeight
+      const more = below.current?.offsetHeight ?? 0
+      const all = rows.total + more
       // The browser scrolls first and tells later. A list that got shorter moves by itself.
       const shorter = seen.current > view.scrollHeight - high
       const moved = shorter ? 0 : view.scrollTop - seen.current
       let top: number | null = null
-      if (follows) top = rows.total - high
+      const atLast = now !== null && rows.indexOf(now.key) === rows.count - 1
+      if (follows) top = all - high
       else if (now && 'align' in now) {
         const at = rows.indexOf(now.key)
         const room = high - rows.height(at)
         const above = { start: 0, center: room / 2, end: room }[now.align]
-        if (at >= 0) top = rows.offset(at) - Math.max(0, above)
+        if (more > 0 && atLast && now.align === 'end') top = all - high
+        else if (at >= 0) top = rows.offset(at) - Math.max(0, above)
+      } else if (now?.end && atLast) {
+        top = all - high
       } else if (now) {
         const next = [now.key, ...now.after].find((key) => rows.indexOf(key) >= 0)
         if (next !== undefined) top = rows.offset(rows.indexOf(next)) - now.from
       }
       if (top !== null && !follows) top += moved
-      top = Math.max(0, Math.min(top ?? view.scrollTop, rows.total - high))
+      top = Math.max(0, Math.min(top ?? view.scrollTop, all - high))
       const off = view.scrollTop - top
       const waits = scrolling.current && !follows && now !== null && 'from' in now
       if (!waits && Math.abs(off) > HALF) view.scrollTop = top
@@ -290,11 +306,20 @@ export function useVirtualRows<Item>({
     rows,
     places,
     list,
+    /** For an element below the one that holds the rows. */
+    below,
     box,
     following,
     away,
     toEnd,
     scrollTo,
+    /** Whether the last row is ready, because it is in view or close to it. */
+    nearEnd: () => {
+      const view = box()
+      if (!view) return false
+      const end = view.scrollTop - shift.current + (view.clientHeight || UNKNOWN)
+      return rows.at(end + AROUND) >= rows.count - 1
+    },
     /** The first row that is in view. */
     first: () => rows.at((box()?.scrollTop ?? 0) - shift.current),
     /** Brings a row into view, unless all of it is. Someone reads it now, so following stops. */
@@ -316,6 +341,7 @@ export function useVirtualRows<Item>({
       scrollTo(index, 'nearest')
       measured()
     },
+    shift: shift.current,
     topOf: (index: number) => rows.offset(index) + shift.current,
     /** For the `ScrollArea`. */
     onKeyDown: keys,

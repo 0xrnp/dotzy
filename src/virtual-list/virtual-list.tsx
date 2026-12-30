@@ -15,6 +15,7 @@ import { JumpButton } from '../scroll-area/follow'
 import { Toggle } from '../toggle'
 import { FindBar, type FindLabels, findLabels, nextFound, useFound } from './find'
 import { useMarks } from './marks'
+import { More, useMore } from './more'
 import { useVirtualRows, type VirtualListAlign } from './use-virtual-rows'
 import './virtual-list.css'
 
@@ -32,6 +33,12 @@ export interface VirtualListLabels extends FindLabels {
   jump: (rows: number) => string
   /** Shows only the rows that were found. */
   only: string
+  /** Stands at the end while `onEndReached` works. */
+  loading?: string | undefined
+  /** Stands at the end when `onEndReached` failed. */
+  loadFailed?: string | undefined
+  /** The button that calls `onEndReached` once more. */
+  retry?: string | undefined
 }
 
 export interface VirtualListProps<Item>
@@ -54,6 +61,13 @@ export interface VirtualListProps<Item>
   filterable?: boolean | undefined
   /** Called with each row that was found and brought into view, such as to open it. The text is in lower case. */
   onFind?: ((item: NoInfer<Item>, text: string) => void) | undefined
+  /**
+   * Called when the end is in view or close to it, to add more rows to `items`: once for each number
+   * of items, also when there are none yet. Return a promise, and the end says that it is loading, or
+   * that it failed with a button to try again. Leave it out when there is no more. It is not called
+   * while `follow` is on, nor while only the found rows are shown.
+   */
+  onEndReached?: (() => unknown) | undefined
   /** Keeps the end in view while rows are added, until the reader scrolls away. */
   follow?: boolean | undefined
   /** A line between the rows. */
@@ -64,13 +78,16 @@ export interface VirtualListProps<Item>
   ref?: Ref<VirtualListHandle> | undefined
 }
 
-const labelsIn = (locale: string | undefined): VirtualListLabels => ({
+const labelsIn = (locale: string | undefined) => ({
   ...findLabels(locale),
-  jump: (rows) =>
+  jump: (rows: number) =>
     rows === 0
       ? 'Back to the end'
       : `${rows.toLocaleString(locale)} new ${rows === 1 ? 'row' : 'rows'}`,
   only: 'Only these',
+  loading: 'Loading more',
+  loadFailed: 'Could not load more.',
+  retry: 'Try again',
 })
 
 interface RowProps<Item> {
@@ -113,6 +130,7 @@ export function VirtualList<Item>({
   searchBy,
   filterable = false,
   onFind,
+  onEndReached,
   follow = false,
   dividers = true,
   emptyText = 'Nothing here yet',
@@ -135,6 +153,13 @@ export function VirtualList<Item>({
 
   const virtual = useVirtualRows({ items, itemKey, estimateHeight, follow })
   const { rows, list, box, following, away, toEnd, scrollTo, focus, stay } = virtual
+  const more = useMore({
+    load: onEndReached,
+    rows,
+    waits: filtered || follow,
+    nearEnd: virtual.nearEnd,
+  })
+  const loads = onEndReached ? more.now : null
   const [left, setLeft] = useState<number | null>(null)
   if (following && left !== null) setLeft(null)
   if (follow && !following && left === null) setLeft(items.length)
@@ -211,7 +236,20 @@ export function VirtualList<Item>({
             />
           ))}
         </ul>
-        {items.length === 0 ? <p className="dz-virtual-empty">{emptyText}</p> : null}
+        {items.length === 0 && !loads ? <p className="dz-virtual-empty">{emptyText}</p> : null}
+        {onEndReached ? (
+          <More
+            ref={virtual.below}
+            now={loads}
+            words={{
+              busy: words.loading ?? '',
+              failed: words.loadFailed ?? '',
+              retry: words.retry ?? '',
+            }}
+            onRetry={more.ask}
+            shift={virtual.shift}
+          />
+        ) : null}
       </ScrollArea>
       <JumpButton
         shown={away}

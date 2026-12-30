@@ -29,6 +29,33 @@ const note = (id: number): Note => ({
 })
 const all = Array.from({ length: 100_000 }, (_, i) => note(i + 1))
 
+const PAGE = 20
+const pause = () => new Promise((done) => setTimeout(done, 900))
+
+/** Comes from somewhere slow, a page at a time, and the second page fails once. */
+function Loaded() {
+  const [notes, setNotes] = useState<readonly Note[]>(all.slice(0, PAGE))
+  const failed = useRef(false)
+  const load = async () => {
+    await pause()
+    if (notes.length === PAGE * 2 && !failed.current) {
+      failed.current = true
+      throw new Error('offline')
+    }
+    setNotes(all.slice(0, notes.length + PAGE))
+  }
+  return (
+    <VirtualList
+      label="notes from a server"
+      height={240}
+      items={notes}
+      itemKey={({ id }) => id}
+      renderItem={({ id, text }) => `${id}. ${text}`}
+      onEndReached={notes.length < PAGE * 5 ? load : undefined}
+    />
+  )
+}
+
 function VirtualListDemo() {
   const list = useRef<VirtualListHandle>(null)
   const [notes, setNotes] = useState<readonly Note[]>(all)
@@ -81,6 +108,8 @@ function VirtualListDemo() {
           add 10 above
         </Button>
       </div>
+      <p>Below, more notes are loaded when the end comes near.</p>
+      <Loaded />
     </div>
   )
 }
@@ -88,7 +117,7 @@ function VirtualListDemo() {
 export default {
   title: 'VirtualList',
   order: 36,
-  note: '100,000 rows of any height. Only what is in view is on the page, and yet finding, Tab and screen readers work as if all of it were.',
+  note: '100,000 rows of any height. Only what is in view is on the page, and yet finding, Tab and screen readers work as if all of it were. It can load more when the end comes near.',
   code: '<VirtualList label="notes" items={notes} itemKey={(note) => note.id} renderItem={(note) => note.text} />',
   Demo: VirtualListDemo,
 } satisfies Demo
