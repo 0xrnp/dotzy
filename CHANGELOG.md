@@ -8,6 +8,10 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [RegexView](https://dotzy.0xrnp.in/components/regex-view): a regular expression as a railroad,
+  with every part in plain words.
+- [HashRing](https://dotzy.0xrnp.in/components/hash-ring): consistent hashing on a ring, with the
+  keys that move when a server comes or goes.
 - [CommentThread](https://dotzy.0xrnp.in/components/comment-thread): comments with replies on a
   wire, which can be resolved and opened again.
 - [ShortcutField](https://dotzy.0xrnp.in/components/shortcut-field): people press the keys they
