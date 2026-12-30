@@ -48,6 +48,6 @@ export default {
   order: 117.6,
   wide: true,
   note: 'A regular expression as a railroad. Follow the track from left to right: every way through is a text that matches.',
-  code: String.raw`<RegexView label="A time" pattern={/^(\d{1,2}):(\d{2})$/} />`,
+  code: '<RegexView label="A time" pattern={/^(\\d{1,2}):(\\d{2})$/} />',
   Demo: RegexViewDemo,
 } satisfies Demo
