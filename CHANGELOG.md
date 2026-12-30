@@ -8,6 +8,10 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [GitGraph](https://dotzy.0xrnp.in/components/git-graph): the history of a repository, with a lane
+  for each branch.
+- [AudioPlayer](https://dotzy.0xrnp.in/components/audio-player): a player whose bar is the sound
+  itself, in dots.
 - [CircuitView](https://dotzy.0xrnp.in/components/circuit-view): logic gates wired together, with
   inputs that a reader flips and latches that remember.
 - [QRCode](https://dotzy.0xrnp.in/components/qr-code): a code to scan, made of dots, dark on light in
