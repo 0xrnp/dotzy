@@ -8,6 +8,10 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [KeyValueField](https://dotzy.0xrnp.in/components/key-value-field): rows of a name and a value,
+  with whole lists pasted at once and secrets hidden.
+- [DurationField](https://dotzy.0xrnp.in/components/duration-field): how long something takes, typed
+  as people write it and kept in seconds.
 - [CopyButton](https://dotzy.0xrnp.in/components/copy-button): copies a text and says so, and shows
   it to copy by hand if the browser refuses.
 - [SplitButton](https://dotzy.0xrnp.in/components/split-button): one thing to do, and a menu with

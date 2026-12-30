@@ -17,10 +17,12 @@ const isBase = (id: string) => dirname(id) === resolve(src, 'look')
  */
 export const ON_A_SERVER = [
   'avatar/initials',
+  'duration-field/duration',
   'filter-builder/filter',
   'heading/text',
   'highlight/highlight',
   'image-crop/area',
+  'key-value-field/read',
   'look/theme',
   'markdown/address',
   'markdown/draw',
