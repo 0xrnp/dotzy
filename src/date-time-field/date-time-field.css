@@ -1,0 +1,27 @@
+@layer dotzy {
+  .dz-datetime {
+    width: min(380px, 100%);
+  }
+  .dz-datetime-parts {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+  }
+  .dz-datetime-parts > .dz-date-trigger {
+    flex: 1 1 104px;
+  }
+  /* Wide enough for a time with AM or PM and the button. */
+  .dz-datetime-parts > .dz-time-group {
+    flex: 0 1 8.5em;
+    min-width: 0;
+  }
+  /* Safari writes the time of now into an empty one, as if it was chosen. */
+  .dz-datetime .dz-time-input[data-empty]:not(:focus) {
+    color: var(--dz-quiet);
+  }
+  .dz-datetime-parts > .dz-date-clear {
+    margin-inline-start: -8px;
+  }
+}
