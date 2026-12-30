@@ -8,6 +8,14 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [BloomFilterView](https://dotzy.0xrnp.in/components/bloom-filter-view): a row of bits that says
+  "certainly not" or "perhaps" about a word.
+- [PacketView](https://dotzy.0xrnp.in/components/packet-view): the fields of a header in rows of 32
+  bits, each with an explanation.
+- [BitView](https://dotzy.0xrnp.in/components/bit-view): a number as bits that a reader flips, with
+  masks, shifts, sums and floats.
+- [BTreeView](https://dotzy.0xrnp.in/components/b-tree-view): B-trees and B+ trees, whose full nodes
+  split and send a key up.
 - [RidgePlot](https://dotzy.0xrnp.in/components/ridge-plot): many curves one behind the other, from
   heights or single values.
 - [ChordDiagram](https://dotzy.0xrnp.in/components/chord-diagram): flows both ways between the

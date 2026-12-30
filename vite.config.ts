@@ -17,6 +17,7 @@ const isBase = (id: string) => dirname(id) === resolve(src, 'look')
  */
 export const ON_A_SERVER = [
   'avatar/initials',
+  'b-tree-view/frames',
   'duration-field/duration',
   'filter-builder/filter',
   'heading/text',
