@@ -8,6 +8,10 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [MetroMap](https://dotzy.0xrnp.in/components/metro-map): lines and stations as wires, with routes
+  that find their own changes.
+- [FlameGraph](https://dotzy.0xrnp.in/components/flame-graph): where the time goes in a program,
+  from a tree or the folded stacks of a profiler.
 - [BloomFilterView](https://dotzy.0xrnp.in/components/bloom-filter-view): a row of bits that says
   "certainly not" or "perhaps" about a word.
 - [PacketView](https://dotzy.0xrnp.in/components/packet-view): the fields of a header in rows of 32
