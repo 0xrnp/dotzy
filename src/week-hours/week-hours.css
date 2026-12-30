@@ -1,0 +1,153 @@
+@layer dotzy {
+  .dz-week-hours {
+    container-type: inline-size;
+    max-width: 560px;
+  }
+  .dz-week-hours-box {
+    position: relative;
+  }
+  .dz-week-hours-days,
+  .dz-week-hours-spans {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dz-week-hours-day {
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: start;
+    border-bottom: 1px solid var(--dz-line);
+  }
+  .dz-week-hours-name,
+  .dz-week-hours-closed {
+    padding-block: calc((var(--dz-control) - 1lh) / 2);
+    overflow-wrap: anywhere;
+  }
+  .dz-week-hours-closed {
+    color: var(--dz-quiet);
+  }
+  .dz-week-hours-tools {
+    grid-row: 1;
+    grid-column: 3;
+    display: flex;
+  }
+  .dz-week-hours-span {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8px minmax(0, 1fr) 32px;
+    column-gap: 8px;
+    align-items: start;
+  }
+  /* A name for each time would be the same fourteen times. The day stands beside them. */
+  .dz-week-hours-time > .dz-field-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .dz-week-hours-time > .dz-field-messages {
+    display: none;
+  }
+  .dz-week-hours-dash {
+    height: 1px;
+    margin-top: calc(var(--dz-control) / 2);
+    background: var(--dz-quiet);
+  }
+  .dz-week-hours-button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: var(--dz-control);
+    padding: 0;
+    border: 0;
+    border-radius: var(--dz-radius);
+    background: none;
+    color: var(--dz-quiet);
+    cursor: pointer;
+  }
+  .dz-week-hours-button:is(:hover, [data-popup-open]) {
+    color: var(--dz-ink);
+  }
+  .dz-week-hours-button:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -2px;
+  }
+  .dz-week-hours-notes {
+    grid-column: 1 / -1;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+  .dz-week-hours-notes:not(:empty) {
+    padding-bottom: 6px;
+  }
+  .dz-week-hours-wrong {
+    color: var(--dz-strain);
+  }
+  /* It has its place also when it says nothing, so that nothing moves under the pointer. */
+  .dz-week-hours-news {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 16px;
+    min-height: 44px;
+    padding-top: 6px;
+    box-sizing: border-box;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+  }
+
+  .dz-week-hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .dz-week-hours-table :is(th, td) {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--dz-line);
+    font-weight: inherit;
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .dz-week-hours-table td {
+    padding-inline-start: 16px;
+    text-align: end;
+  }
+  .dz-week-hours-table td[data-closed] {
+    color: var(--dz-quiet);
+  }
+  .dz-week-hours-table [aria-current] :is(th, td),
+  .dz-week-hours-table [aria-current] > :is(th, td) {
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-week-hours-today {
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+  }
+
+  /* The day above its times, or two times and three buttons would not fit on a phone. */
+  @container (max-width: 480px) {
+    .dz-week-hours-day {
+      grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+    }
+    .dz-week-hours-spans {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+    /* Firefox needs all of it to show AM and PM. */
+    .dz-week-hours-span {
+      grid-template-columns: minmax(0, 1fr) 6px minmax(0, 1fr) 28px;
+      column-gap: 4px;
+    }
+    .dz-week-hours-span > .dz-week-hours-button {
+      width: 28px;
+    }
+    /* All the room for the times, so that one of them stays on its line. */
+    .dz-week-hours-table th {
+      width: 1%;
+      overflow-wrap: normal;
+    }
+  }
+}
