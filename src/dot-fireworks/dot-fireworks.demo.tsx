@@ -53,7 +53,10 @@ function DotFireworksDemo() {
           <div style={{ flex: '1 1 200px' }}>
             <Field label="whose birthday" value={name} onValueChange={setName} />
           </div>
-          <Button type="submit">light it</Button>
+          {/* As high as the line under a field that is kept for errors. */}
+          <div style={{ marginBottom: '1.55em' }}>
+            <Button type="submit">light it</Button>
+          </div>
         </form>
       </div>
       <Launch />

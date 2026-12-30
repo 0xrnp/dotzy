@@ -17,7 +17,7 @@
     flex-wrap: wrap;
     gap: 0 22px;
     /* In line with the box of the field, below its name. */
-    padding-top: 1.5lh;
+    padding-top: 1lh;
   }
 
   .dz-bloom-word,

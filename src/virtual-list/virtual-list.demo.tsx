@@ -95,18 +95,23 @@ function VirtualListDemo() {
             onValueChange={setGoal}
           />
         </div>
-        <Button onClick={() => list.current?.scrollTo((goal ?? 1) - 1, 'center')}>go there</Button>
-        <Button
-          variant="quiet"
-          onClick={() =>
-            setNotes((now) => {
-              const first = now[0]?.id ?? 1
-              return [...Array.from({ length: 10 }, (_, i) => note(first - 10 + i)), ...now]
-            })
-          }
-        >
-          add 10 above
-        </Button>
+        {/* As high as the line under a field that is kept for errors. */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 24px', marginBottom: '1.55em' }}>
+          <Button onClick={() => list.current?.scrollTo((goal ?? 1) - 1, 'center')}>
+            go there
+          </Button>
+          <Button
+            variant="quiet"
+            onClick={() =>
+              setNotes((now) => {
+                const first = now[0]?.id ?? 1
+                return [...Array.from({ length: 10 }, (_, i) => note(first - 10 + i)), ...now]
+              })
+            }
+          >
+            add 10 above
+          </Button>
+        </div>
       </div>
       <p>Below, more notes are loaded when the end comes near.</p>
       <Loaded />
