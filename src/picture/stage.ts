@@ -143,6 +143,8 @@ export class Stage {
   #progress = 1
   #available = 0
   #request = 0
+  /** As the board has them. */
+  #wires: readonly Wire[] = []
 
   constructor(parts: StageParts, motion: Motion) {
     this.#parts = parts
@@ -178,7 +180,10 @@ export class Stage {
     this.#place = scene.place
     const lines = this.#join(scene.links)
     this.#arrange(true, nodes || labels || lines)
-    if (lines) this.#board.update({ wires: [...this.#lines.values()].map(({ wire }) => wire) })
+    const wires = [...this.#lines.values()].map(({ wire }) => wire)
+    // The board finds the path of a wire by its place in the list, so another order counts too.
+    if (lines || wires.some((wire, i) => wire !== this.#wires[i])) this.#board.update({ wires })
+    this.#wires = wires
     for (const line of this.#lines.values()) this.#light(line)
     this.#board.wake()
 
