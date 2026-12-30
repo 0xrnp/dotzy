@@ -20,6 +20,7 @@ export const ON_A_SERVER = [
   'filter-builder/filter',
   'heading/text',
   'highlight/highlight',
+  'image-crop/area',
   'look/theme',
   'markdown/address',
   'markdown/draw',
@@ -30,6 +31,7 @@ export const ON_A_SERVER = [
   'markdown/pending',
   'markdown/sheet',
   'mdx/mdx',
+  'signature-pad/signature',
   'sources/address',
   'theme-picker/saved-theme-script',
 ]

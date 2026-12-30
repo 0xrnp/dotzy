@@ -8,6 +8,10 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [ImageCrop](https://dotzy.0xrnp.in/components/image-crop): choose a part of a picture, such as for
+  an avatar, without making a new file.
+- [SignaturePad](https://dotzy.0xrnp.in/components/signature-pad): sign with a finger, a pen or a
+  mouse, or type a name, and keep it as JSON.
 - [DateTimeField](https://dotzy.0xrnp.in/components/date-time-field): a day and a time in one field,
   with limits that hold for the moment.
 - [Uptime](https://dotzy.0xrnp.in/components/uptime): a status page, with how each service was on
