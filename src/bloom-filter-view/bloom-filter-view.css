@@ -1,0 +1,116 @@
+@layer dotzy {
+  .dz-bloom {
+    container-type: inline-size;
+  }
+  .dz-bloom-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    align-items: start;
+  }
+  .dz-bloom-form > :first-child {
+    flex: 1 1 220px;
+    max-width: 340px;
+  }
+  .dz-bloom-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 22px;
+    /* In line with the box of the field, below its name. */
+    padding-top: 1.5lh;
+  }
+
+  .dz-bloom-word,
+  .dz-bloom-hash {
+    display: block;
+    line-height: 26px;
+    white-space: nowrap;
+  }
+  .dz-bloom-word {
+    min-width: 6ch;
+    max-width: 18ch;
+    height: 26px;
+    overflow: hidden;
+    font-weight: var(--dz-weight-strong);
+    text-align: center;
+    text-overflow: ellipsis;
+  }
+  .dz-bloom-word[data-nothing] {
+    border-bottom: 1.5px dotted var(--dz-line);
+  }
+  .dz-bloom-hash {
+    padding: 0 8px;
+    border: 1px solid var(--dz-edge);
+    border-radius: min(var(--dz-radius), 6px);
+    background: var(--dz-ground);
+    font-size: 0.875em;
+  }
+  /* The layout takes the width apart again, so all places are equally wide and have no gaps. */
+  .dz-bloom-row {
+    display: grid;
+    grid-template-columns: repeat(var(--dz-bloom-bits), minmax(0, 1fr));
+    width: calc(var(--dz-bloom-bits) * clamp(20px, 100cqw / var(--dz-bloom-bits), 38px));
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .dz-bloom-place > small {
+    display: block;
+    color: var(--dz-quiet);
+    font-size: 0.7em;
+    line-height: 20px;
+  }
+  .dz-bloom-bit {
+    display: block;
+    height: 32px;
+    margin: 0 1px;
+    border: 1px solid var(--dz-line);
+    border-radius: min(var(--dz-radius), 6px);
+    color: var(--dz-quiet);
+    line-height: 30px;
+    transition:
+      background-color var(--dz-move-settle),
+      border-color var(--dz-move-settle),
+      color var(--dz-move-settle);
+  }
+  .dz-bloom-bit[data-on] {
+    border-color: var(--dz-ink);
+    background: var(--dz-raised);
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-bloom-bit[data-hit] {
+    border-color: var(--dz-accent);
+    box-shadow: inset 0 0 0 1px var(--dz-accent);
+  }
+  .dz-bloom-bit[data-hit][data-on] {
+    background: var(--dz-accent);
+    color: var(--dz-ground);
+  }
+
+  /* As high as its longest text, so the page does not move with every answer. */
+  .dz-bloom-verdict {
+    min-height: 2lh;
+    max-width: 68ch;
+    margin: 0;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .dz-bloom-verdict[data-wrong] {
+    color: var(--dz-hot);
+  }
+  @container (width < 520px) {
+    .dz-bloom-buttons {
+      padding-top: 0;
+    }
+    .dz-bloom-verdict {
+      min-height: 4lh;
+    }
+  }
+  .dz-bloom-added {
+    margin: 0;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+}
