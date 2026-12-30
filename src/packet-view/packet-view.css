@@ -1,0 +1,225 @@
+@layer dotzy {
+  .dz-packet {
+    container-type: inline-size;
+  }
+  /* Bits in a row. The others are switched off, and each piece has its edges for all three. */
+  .dz-packet-parts {
+    --dz-packet-row: 32;
+    --dz-packet-is-32: 1;
+    --dz-packet-is-16: 0;
+    --dz-packet-is-8: 0;
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  @container (width < 620px) {
+    .dz-packet-parts {
+      --dz-packet-row: 16;
+      --dz-packet-is-32: 0;
+      --dz-packet-is-16: 1;
+    }
+  }
+  /* With a field of one bit, a bit is never narrower than what a finger can hit. */
+  @container (width < 768px) {
+    .dz-packet-parts[data-fine] {
+      --dz-packet-row: 16;
+      --dz-packet-is-32: 0;
+      --dz-packet-is-16: 1;
+    }
+  }
+  @container (width < 386px) {
+    .dz-packet-parts[data-fine] {
+      --dz-packet-row: 8;
+      --dz-packet-is-16: 0;
+      --dz-packet-is-8: 1;
+    }
+  }
+  .dz-packet-ruler,
+  .dz-packet-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--dz-packet-row), minmax(0, 1fr));
+  }
+  /* The numbers that do not fit would stand in a second line. */
+  .dz-packet-ruler {
+    height: 1lh;
+    overflow: hidden;
+    color: var(--dz-quiet);
+    font-size: 0.7em;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  /* The outer edge on the right and below. Each piece draws its own above and on the left. */
+  .dz-packet-grid {
+    padding: 0 1px 1px 0;
+    border-left: 1px solid var(--dz-edge);
+    background:
+      linear-gradient(var(--dz-edge) 0 0) right / 1px 100% no-repeat,
+      linear-gradient(var(--dz-edge) 0 0) bottom / 100% 1px no-repeat;
+  }
+  .dz-packet-piece {
+    position: relative;
+    display: block;
+    min-width: 0;
+    height: calc(56px - 12px * var(--dz-packet-is-8));
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--dz-edge);
+    border-top-width: calc(
+      1px *
+      (
+        var(--dz-packet-is-32) *
+        var(--dz-packet-top-32) +
+        var(--dz-packet-is-16) *
+        var(--dz-packet-top-16) +
+        var(--dz-packet-is-8) *
+        var(--dz-packet-top-8)
+      )
+    );
+    border-left-width: calc(
+      1px *
+      (
+        var(--dz-packet-is-32) *
+        var(--dz-packet-left-32) +
+        var(--dz-packet-is-16) *
+        var(--dz-packet-left-16) +
+        var(--dz-packet-is-8) *
+        var(--dz-packet-left-8)
+      )
+    );
+    border-radius: 0;
+    background: none;
+    color: var(--dz-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color var(--dz-move-snap);
+  }
+  .dz-packet-piece[data-active] {
+    background: var(--dz-raised);
+  }
+  /* As wide as the part of the field in this row, which can be several pieces. */
+  .dz-packet-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: grid;
+    align-content: center;
+    width: calc(
+      100% *
+      (
+        var(--dz-packet-is-32) *
+        var(--dz-packet-share-32) +
+        var(--dz-packet-is-16) *
+        var(--dz-packet-share-16) +
+        var(--dz-packet-is-8) *
+        var(--dz-packet-share-8)
+      )
+    );
+    height: 100%;
+    padding: 0 3px 4px;
+    overflow: hidden;
+    line-height: 1.25;
+    pointer-events: none;
+  }
+  .dz-packet-name {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.8em;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .dz-packet-value {
+    overflow: hidden;
+    color: var(--dz-quiet);
+    font-size: 0.75em;
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dz-packet-piece[data-active] .dz-packet-name {
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-packet-piece[data-bits="1"] .dz-packet-text {
+    padding-inline: 0;
+  }
+  .dz-packet-piece[data-bits="1"] .dz-packet-name {
+    font-size: 0.7em;
+  }
+  .dz-packet-piece:focus-visible {
+    outline: none;
+  }
+  .dz-packet-piece:focus-visible > .dz-packet-text {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -2px;
+  }
+  .dz-packet-wire {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 10px;
+    pointer-events: none;
+  }
+
+  .dz-packet-about {
+    display: grid;
+    margin-top: 10px;
+  }
+  /* On a phone the field that was pressed and its explanation are then in sight together. */
+  @container (width < 620px) {
+    .dz-packet-about {
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+      margin-top: 0;
+      padding: 10px 0;
+      background: var(--dz-ground);
+    }
+    /* Stays clear of it when the keyboard brings the field into view. */
+    .dz-packet-piece {
+      scroll-margin-bottom: 220px;
+    }
+  }
+  .dz-packet-details {
+    display: grid;
+    grid-area: 1 / 1;
+    gap: 4px;
+    align-content: start;
+    min-width: 0;
+    max-width: 68ch;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .dz-packet-details[data-room] {
+    visibility: hidden;
+  }
+  .dz-packet-details:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 4px;
+  }
+  .dz-packet-details p {
+    margin: 0;
+  }
+  .dz-packet-title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2ch;
+  }
+  .dz-packet-title > strong {
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-packet-title > span {
+    color: var(--dz-quiet);
+  }
+  .dz-packet-now {
+    font-family: var(--dz-font-code);
+    font-variant-numeric: tabular-nums;
+  }
+  .dz-packet-empty {
+    margin: 0;
+    color: var(--dz-quiet);
+  }
+}
