@@ -1,0 +1,252 @@
+@layer dotzy {
+  .dz-fall-body {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    /* Room for the number at the highest bar. */
+    margin-top: 30px;
+    padding-right: 10px;
+    font-size: 0.8125em;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Lying down it follows the page, also one that reads from right to left. */
+  .dz-fall-body[data-across] {
+    direction: inherit;
+    grid-template-columns: fit-content(38%) minmax(0, 1fr);
+    margin-top: 16px;
+    padding-right: 0;
+  }
+  .dz-fall-side {
+    position: relative;
+    display: grid;
+    grid-template-rows: 100%;
+    justify-items: end;
+    align-items: end;
+    min-width: 10px;
+    padding-inline-end: 12px;
+    color: var(--dz-quiet);
+  }
+  .dz-fall-tick {
+    position: relative;
+    grid-area: 1 / 1;
+    height: 0;
+    line-height: 0;
+    white-space: nowrap;
+    transition: bottom var(--dz-move-reflow);
+  }
+  .dz-fall-body[data-across] > .dz-fall-side {
+    grid-template-rows: none;
+    grid-auto-rows: minmax(0, 1fr);
+    justify-items: start;
+    align-items: stretch;
+    min-width: 0;
+    color: var(--dz-ink);
+    font-size: 1.1em;
+  }
+  .dz-fall-name {
+    display: grid;
+    align-items: center;
+    max-width: 100%;
+    min-height: 0;
+  }
+  .dz-fall-name > span {
+    display: -webkit-box;
+    max-height: 100%;
+    overflow: hidden;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .dz-fall-plot {
+    position: relative;
+  }
+  .dz-fall-body[data-across] > :is(.dz-fall-plot, .dz-fall-foot) {
+    margin-inline-end: var(--dz-fall-after);
+  }
+  .dz-fall-rule {
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--dz-line);
+    transition:
+      bottom var(--dz-move-reflow),
+      inset-inline-start var(--dz-move-reflow);
+  }
+  .dz-fall-body[data-across] .dz-fall-rule {
+    inset-block: 0;
+    inset-inline-end: auto;
+    width: 1px;
+    height: auto;
+  }
+  .dz-fall-rule[data-zero] {
+    background: var(--dz-faint);
+  }
+  .dz-fall-wires {
+    position: absolute;
+    pointer-events: none;
+  }
+  .dz-fall-wires > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* The drawing always begins at the left. */
+  .dz-fall-body[data-across]:dir(rtl) .dz-fall-wires {
+    scale: -1 1;
+  }
+
+  .dz-fall-foot {
+    position: relative;
+    grid-column: 2;
+    height: 1.6em;
+    margin-top: 10px;
+    color: var(--dz-quiet);
+  }
+  .dz-fall-foot > span {
+    position: absolute;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    unicode-bidi: plaintext;
+    translate: -50% 0;
+    transition: inset-inline-start var(--dz-move-reflow);
+  }
+  .dz-fall-names {
+    display: grid;
+    grid-column: 2;
+    align-items: start;
+    margin-top: 8px;
+    color: var(--dz-quiet);
+    line-height: 1.3;
+    text-align: center;
+  }
+  /* In the middle of its bar, also when it is wider. */
+  .dz-fall-names > span {
+    grid-row: 1;
+    justify-self: center;
+  }
+  .dz-fall-names > span > span {
+    display: -webkit-box;
+    overflow: hidden;
+    padding-inline: 3px;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .dz-fall-names[data-upright] > span > span {
+    display: block;
+    max-height: 104px;
+    padding: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    text-align: end;
+  }
+
+  .dz-fall-step {
+    position: absolute;
+    inset-block: 0;
+    display: grid;
+    justify-content: center;
+    grid-template-columns: min(64%, 72px);
+    transition:
+      left var(--dz-move-reflow),
+      width var(--dz-move-reflow),
+      top var(--dz-move-reflow),
+      height var(--dz-move-reflow);
+  }
+  .dz-fall-body[data-across] .dz-fall-step {
+    inset-block: auto;
+    inset-inline: 0;
+    justify-content: stretch;
+    align-content: center;
+    grid-template-rows: min(64%, 72px);
+    grid-template-columns: 100%;
+  }
+  .dz-fall-middle {
+    position: relative;
+  }
+  /* A step of nothing is a sliver. A missing one is not there. */
+  .dz-fall-bar {
+    position: absolute;
+    inset-inline: 0;
+    min-height: 2px;
+    background: var(--dz-ground);
+    transition:
+      bottom var(--dz-move-reflow),
+      inset-inline-start var(--dz-move-reflow),
+      width var(--dz-move-reflow),
+      height var(--dz-move-reflow);
+  }
+  .dz-fall-body[data-across] .dz-fall-bar {
+    inset-block: 0;
+    inset-inline-end: auto;
+    min-width: 2px;
+    min-height: 0;
+  }
+  .dz-fall-bar[data-kind="total"] {
+    border: 1.5px solid;
+  }
+  .dz-fall-mark {
+    height: 100%;
+  }
+  .dz-fall-text {
+    position: absolute;
+    left: 50%;
+    margin-bottom: 5px;
+    padding-inline: 2px;
+    background: var(--dz-ground);
+    line-height: 1.2;
+    white-space: nowrap;
+    /* The sign stays in front, also on a page that reads from right to left. */
+    unicode-bidi: plaintext;
+    translate: -50% 0;
+    transition: bottom var(--dz-move-reflow);
+  }
+  .dz-fall-body[data-across] .dz-fall-text {
+    top: 50%;
+    left: auto;
+    margin: 0 5px;
+    translate: 0 -50%;
+    transition: inset-inline-start var(--dz-move-reflow);
+  }
+  .dz-fall-band {
+    position: absolute;
+    background: var(--dz-ink);
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .dz-fall-readout {
+    margin: 6px 10px;
+    font-size: 1.05em;
+  }
+  /* Under the names of the steps. */
+  .dz-fall-readout.dz-fall-under {
+    margin: 48px 0 0;
+  }
+  .dz-fall-body[data-upright] .dz-fall-under {
+    margin-top: 118px;
+  }
+
+  .dz-fall-body[data-across] > .dz-fall-foot > span:dir(rtl) {
+    translate: 50% 0;
+  }
+  .dz-fall-note {
+    margin: 4px 0 0;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+  }
+  @media print {
+    .dz-fall-mark {
+      print-color-adjust: exact;
+    }
+  }
+  @media (forced-colors: active) {
+    .dz-fall-bar,
+    .dz-fall-wires {
+      forced-color-adjust: none;
+    }
+  }
+}
