@@ -4,13 +4,13 @@ import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { Button } from '../button'
 import { Dotzy } from '../look/provider'
-import { Menu, type MenuItem } from '.'
+import { Menu, type MenuEntry } from '.'
 
 const gone = () => waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
 const focused = (name: RegExp) =>
   waitFor(() => expect(screen.getByRole('menuitem', { name })).toBe(document.activeElement))
 
-function setup(items: readonly MenuItem[], props: { open?: boolean } = {}) {
+function setup(items: readonly MenuEntry[], props: { open?: boolean } = {}) {
   render(
     <Dotzy>
       <Menu trigger={<Button>actions</Button>} items={items} {...props} />
@@ -28,7 +28,7 @@ async function openByKeyboard(trigger: HTMLElement | null) {
 function View({ onSort = () => {}, deep = false }: { onSort?: () => void; deep?: boolean }) {
   const [hidden, setHidden] = useState(false)
   const [sort, setSort] = useState<string | null>(null)
-  const items: Exclude<MenuItem, { items: unknown }>[] = [
+  const items: Exclude<MenuEntry, { items: unknown }>[] = [
     { label: 'Refresh', onSelect: () => {} },
     { label: 'Show hidden files', checked: hidden, onCheckedChange: setHidden },
     {

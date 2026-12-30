@@ -24,7 +24,9 @@ const engineTakes = (pattern: string, flags: string) => {
 }
 
 const hex = (code: number) => code.toString(16).padStart(4, '0')
-const codeOf = (code: number) => (code > 0xffff ? `\\u{${code.toString(16)}}` : `\\u${hex(code)}`)
+/** In halves, which mean the same with and without the `u` flag. */
+const codeOf = (code: number) =>
+  [...String.fromCodePoint(code).split('')].map((half) => `\\u${hex(half.charCodeAt(0))}`).join('')
 const SETS = { digit: 'd', notDigit: 'D', word: 'w', notWord: 'W', space: 's', notSpace: 'S' }
 const EDGES = { start: '^', end: '$', wordEdge: '\\b', notWordEdge: '\\B' }
 const HEADS = {
@@ -113,6 +115,23 @@ describe('parseRegex', () => {
     expect(partsOf(String.raw`\u{1F600}\uD83D\uDE00`, 'u')).toEqual([
       { kind: 'text', text: '😀😀' },
     ])
+  })
+
+  it('reads a letter of two halves as one, also without the flag for it', () => {
+    expect(parseRegex('👍|a👎b').ways).toEqual([
+      [{ kind: 'text', text: '👍' }],
+      [{ kind: 'text', text: 'a👎b' }],
+    ])
+    // Here only the second half is repeated, as JavaScript does it.
+    expect(partsOf('👍+')).toHaveLength(2)
+  })
+
+  it('takes the signs that have to be escaped inside of a set with the v flag', () => {
+    for (const sign of '&-!#%,:;<=>@`~') {
+      expect(engineTakes(`[\\${sign}]`, 'v')).toBe(true)
+      expect(parseRegex(`[\\${sign}]`, 'v').problem).toBeUndefined()
+    }
+    expect(parseRegex('\\!', 'v').problem?.kind).toBe('escape is not known')
   })
 
   it('reads old patterns the old way', () => {

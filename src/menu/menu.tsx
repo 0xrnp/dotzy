@@ -57,20 +57,28 @@ export interface MenuChoice {
   items?: never
 }
 
-interface MenuSubmenu {
+interface MenuSubmenu<Item> {
   label: string
-  items: readonly (MenuAction | MenuCheck | MenuChoice | MenuSeparator)[]
+  items: readonly Item[]
   disabled?: boolean | undefined
   separator?: never
 }
 
-export type MenuItem = MenuAction | MenuCheck | MenuChoice | MenuSeparator | MenuSubmenu
+export type MenuItem = MenuAction | MenuSeparator | MenuSubmenu<MenuAction | MenuSeparator>
+
+/** Everything that a menu can hold: a `MenuItem`, or something that people set in it. */
+export type MenuEntry =
+  | MenuAction
+  | MenuCheck
+  | MenuChoice
+  | MenuSeparator
+  | MenuSubmenu<MenuAction | MenuCheck | MenuChoice | MenuSeparator>
 
 export interface MenuProps
   extends Omit<ComponentProps<typeof Base.Popup>, 'className' | 'children'> {
   /** A button that opens the menu. */
   trigger: ReactElement
-  items: readonly MenuItem[]
+  items: readonly MenuEntry[]
   side?: 'top' | 'right' | 'bottom' | 'left' | undefined
   align?: 'start' | 'center' | 'end' | undefined
   open?: boolean | undefined

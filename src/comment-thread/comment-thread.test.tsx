@@ -228,3 +228,21 @@ it('says when there is nothing, and copes with ids that come twice', () => {
   expect(problems).not.toHaveBeenCalled()
   problems.mockRestore()
 })
+
+function Again() {
+  const [signal, setSignal] = useState<'failed' | 'busy'>('failed')
+  return (
+    <View
+      comments={[{ id: 'd', author: 'Asha', text: 'Mine', signal }]}
+      onRetry={() => setSignal('busy')}
+    />
+  )
+}
+
+it('keeps the focus with a comment that is sent again', async () => {
+  render(<Again />)
+  button('Try again').focus()
+  await userEvent.keyboard('{Enter}')
+  expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
+  expect(document.activeElement).toBe(thread())
+})

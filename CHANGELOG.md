@@ -51,7 +51,7 @@ your code, and then the version says what under "Change this".
   `onQueryChange` for a server.
 - [Menu](https://dotzy.0xrnp.in/components/menu) and
   [ContextMenu](https://dotzy.0xrnp.in/components/context-menu): items that are on or off, and a
-  choice of one. The menu stays open while people set them.
+  choice of one. The menu stays open while people set them. A list with these is of `MenuEntry[]`.
 - [VirtualList](https://dotzy.0xrnp.in/components/virtual-list): `onEndReached`, to load more when the
   end comes near. It says that it is loading, or that it failed, with a button to try again.
 

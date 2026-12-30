@@ -70,16 +70,26 @@ export function shortcutOf(event: ShortcutEvent, apple: boolean): string | null 
   return key && write(heldKeys(event, apple), key)
 }
 
-/** The same text for every way to write a shortcut, to compare them by. */
+/** The same text for every way to write a shortcut, to compare them by. Empty with a name that is none. */
 export function plainOf(shortcut: string, apple: boolean): string {
   // A "+" at the end is the plus key itself, as in "Mod++".
   const parts = shortcut.split(/\+(?=.)/)
   const key = parts.pop() ?? ''
+  const names = MODIFIERS.map((one) => one.toLowerCase())
+  // Without the name it would be the bare key, which people press all the time.
+  if (parts.some((part) => !names.includes(part.toLowerCase()))) return ''
   const own = apple ? 'Meta' : 'Ctrl'
   const modifiers = MODIFIERS.filter((one) =>
     parts.some((part) => part.toLowerCase() === one.toLowerCase()),
   ).map((one) => (one === own ? 'Mod' : one))
   return write(new Set(modifiers), key).toLowerCase()
+}
+
+/** Whether keys that were pressed are a shortcut. Many keyboards need Shift to write a sign. */
+export function isSame(pressed: string, shortcut: string, apple: boolean): boolean {
+  const [one, other] = [plainOf(pressed, apple), plainOf(shortcut, apple)]
+  if (one === '' || other === '') return false
+  return one === other || (isSign(other.slice(-1)) && one.replace('shift+', '') === other)
 }
 
 /**
@@ -90,5 +100,5 @@ export function matchesShortcut(event: ShortcutEvent, shortcut: string | null | 
   if (!shortcut) return false
   const apple = isApple()
   const pressed = shortcutOf(event, apple)
-  return pressed !== null && pressed.toLowerCase() === plainOf(shortcut, apple)
+  return pressed !== null && isSame(pressed, shortcut, apple)
 }

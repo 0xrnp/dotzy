@@ -139,7 +139,8 @@ export function ImageCrop({
   const [seen, setSeen] = useState(src)
   if (seen !== src) {
     setSeen(src)
-    setHeld(null)
+    // The first address belongs to the part that was given with it.
+    if (seen) setHeld(null)
     setActive(false)
   }
   const given = clean(held)
@@ -157,9 +158,9 @@ export function ImageCrop({
     if (area) onValueChange?.(area)
   }
   useEffect(() => {
-    if (!news || told.current === news) return
+    if (told.current === news) return
     told.current = news
-    tell.current()
+    if (news) tell.current()
   }, [news])
 
   const place = useRef<HTMLDivElement>(null)
@@ -279,7 +280,7 @@ export function ImageCrop({
             form={form}
             disabled={disabled}
             required={required}
-            value={written}
+            value={required && state !== 'ready' ? '' : written}
             onFocus={() => (frame.current ?? place.current)?.focus()}
           />
         </div>

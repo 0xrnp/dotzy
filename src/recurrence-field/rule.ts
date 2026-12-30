@@ -209,8 +209,9 @@ export function toLocalDate(day: number): Date {
 /**
  * What stands after `RRULE:` in a calendar file, from RFC 5545. Empty for a rule that means nothing.
  *
- * The start is no part of it. Give the first of `nextDates` as `DTSTART`, because calendars count
- * that day as the first time whether the rule fits it or not. The end is written as a day, as for
+ * The start is no part of it. Give the first of `nextDates(value, start)` as `DTSTART`, counted
+ * from the day it starts and not from today: calendars count that day as the first time, whether the
+ * rule fits it or not. The end is written as a day, as for
  * an event without a time. For one with a time, calendars want `UNTIL` as a moment in UTC.
  */
 export function toRRule(value: Recurrence | null | undefined): string {

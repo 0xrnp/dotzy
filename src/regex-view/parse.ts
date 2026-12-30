@@ -107,12 +107,18 @@ interface Open {
 /** Joins characters that follow each other. */
 function join(atoms: readonly Atom[]): RegexPart[] {
   const parts: RegexPart[] = []
-  for (const atom of atoms) {
-    if (atom.kind !== 'char') {
-      parts.push(atom)
+  for (let i = 0; i < atoms.length; i++) {
+    const atom = atoms[i]
+    if (atom?.kind !== 'char') {
+      if (atom) parts.push(atom)
       continue
     }
-    const text = String.fromCodePoint(atom.code)
+    // Without the `u` flag an emoji is two halves, which mean nothing alone.
+    const next = atoms[i + 1]
+    const pair = next?.kind === 'char' ? String.fromCharCode(atom.code, next.code) : ''
+    const isPair = atom.code < 0x10000 && /^[\ud800-\udbff][\udc00-\udfff]$/.test(pair)
+    if (isPair) i++
+    const text = isPair ? pair : String.fromCodePoint(atom.code)
     const last = parts.at(-1)
     if (text !== ' ' && UNSEEN.test(text)) parts.push({ kind: 'code', code: atom.code })
     else if (last?.kind === 'text')
@@ -219,7 +225,8 @@ function read(source: string, sets: boolean, unicode: boolean): RegexWay[] {
     }
     if (
       unicode
-        ? !/[$^\\.*+?()[\]{}|/]/.test(letter) && !(inClass && letter === '-')
+        ? !/[$^\\.*+?()[\]{}|/]/.test(letter) &&
+          !(inClass && (sets ? /[-&!#%,:;<=>@`~]/ : /-/).test(letter))
         : letter === 'k' && groups.named
     )
       refuse('escape is not known', start)

@@ -217,7 +217,7 @@ export function DateTimeField({
       const part = day ? 'time' : 'day'
       return whole ? { part, message: missingMessage(part) } : undefined
     }
-    const at = momentOf({ day, time })
+    const at = momentOf({ day, time }, min)
     if (!at) {
       const message = skippedMessage(clock.time(minutesOf(time)), written.day.format(day))
       return { part: 'time', message }
@@ -248,7 +248,7 @@ export function DateTimeField({
   }, [input])
 
   const change = (next: Parts) => {
-    const at = momentOf(next)
+    const at = momentOf(next, min)
     // With a moment the old draft stays, in case the page does not take it.
     if (!at) setDraft(next)
     if (at?.getTime() === moment?.getTime()) return

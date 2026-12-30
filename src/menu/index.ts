@@ -3,6 +3,7 @@ export {
   type MenuAction,
   type MenuCheck,
   type MenuChoice,
+  type MenuEntry,
   type MenuItem,
   type MenuOption,
   type MenuProps,

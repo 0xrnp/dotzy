@@ -2,12 +2,12 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Dotzy } from '../look/provider'
-import type { MenuItem } from '../menu'
+import type { MenuEntry } from '../menu'
 import { ContextMenu } from '.'
 
 const gone = () => waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
 
-function setup(items: readonly MenuItem[]) {
+function setup(items: readonly MenuEntry[]) {
   render(
     <Dotzy>
       <ContextMenu items={items} aria-label="service">

@@ -16,7 +16,7 @@ import { HeldInput } from '../form/held-input'
 import { useTell } from '../form/tell'
 import { Kbd } from '../kbd'
 import { Wire } from '../wire'
-import { heldKeys, isApple, plainOf, shortcutOf } from './keys'
+import { heldKeys, isApple, isSame, shortcutOf } from './keys'
 import './shortcut-field.css'
 
 export interface ShortcutFieldProps
@@ -118,8 +118,7 @@ export function ShortcutField({
   // The server cannot know the device, so it and the first browser render both take it for another.
   const apple = useSyncExternalStore(never, isApple, () => false)
   const usedBy = (shortcut: string) => {
-    const plain = plainOf(shortcut, apple)
-    return Object.entries(taken).find(([other]) => plainOf(other, apple) === plain)?.[1]
+    return Object.entries(taken).find(([other]) => isSame(shortcut, other, apple))?.[1]
   }
   const user = text ? usedBy(text) : undefined
   const clash = user === undefined ? undefined : takenMessage(user)

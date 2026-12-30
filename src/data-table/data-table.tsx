@@ -13,7 +13,7 @@ import { Field } from '../field'
 import { type Filter, type FilterField, matchesFilter } from '../filter-builder/filter'
 import { Icon } from '../look/icon'
 import { useLocale } from '../look/locale'
-import { Menu, type MenuItem } from '../menu'
+import { Menu, type MenuEntry } from '../menu'
 import { Popover } from '../popover'
 import { Table, type TableColumn, type TableProps, type TableSort } from '../table'
 import { cellContent, sortRows } from '../table/table'
@@ -93,7 +93,7 @@ export interface DataTableProps<Row>
   /** Called for a new page, sort, search or filter. The last two wait until typing pauses. */
   onQueryChange?: ((query: DataTableQuery) => void) | undefined
   /** Items for the menu at the end of a row. */
-  rowActions?: ((row: NoInfer<Row>) => readonly MenuItem[]) | undefined
+  rowActions?: ((row: NoInfer<Row>) => readonly MenuEntry[]) | undefined
   /** Names a row for its checkbox, menu and details. Left out, it is the text of the first column. */
   rowLabel?: ((row: NoInfer<Row>) => string) | undefined
   labels?: Partial<DataTableLabels> | undefined

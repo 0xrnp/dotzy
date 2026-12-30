@@ -15,7 +15,7 @@ import { Icon } from '../look/icon'
 import { useLocale } from '../look/locale'
 import { useLive } from '../look/use-live'
 import type { MentionLabels, MentionSource } from '../mention-field'
-import { Menu, type MenuItem } from '../menu'
+import { Menu, type MenuEntry } from '../menu'
 import type { PromptInputLabels } from '../prompt-input'
 import { Skeleton } from '../skeleton'
 import { namesOf } from '../sortable-list/arrange'
@@ -101,7 +101,7 @@ export interface CommentThreadProps
   /** Adds a button to comments whose `signal` is `failed` or `down`. */
   onRetry?: ((comment: CommentReply) => void) | undefined
   /** The menu of a comment, such as to edit or delete it. No menu for an empty list. */
-  rowActions?: ((comment: CommentReply) => readonly MenuItem[]) | undefined
+  rowActions?: ((comment: CommentReply) => readonly MenuEntry[]) | undefined
   /** Who can be mentioned, as in a `MentionField`. */
   mentionSources?: readonly MentionSource[] | undefined
   /** A resolved thread folds to its name, and can be opened to be read. */
@@ -191,6 +191,8 @@ export function CommentThread({
   /** The comment that has the focus. */
   const place = useRef<string | null>(null)
   const goal = useRef<string | null>(null)
+  /** A comment was just sent again, and its button may go. */
+  const again = useRef(false)
 
   const written = useMemo(() => {
     const format = (options: Intl.DateTimeFormatOptions) =>
@@ -220,6 +222,11 @@ export function CommentThread({
     }
     // A comment that is deleted takes its menu with it, and the focus would be nowhere.
     const lost = !document.activeElement || document.activeElement === document.body
+    // So does one that is sent again with its button.
+    if (again.current) {
+      again.current = false
+      if (lost) root.current?.focus()
+    }
     if (place.current === null || all.some((one) => one.id === place.current)) return
     place.current = null
     if (lost) root.current?.focus()
@@ -297,7 +304,14 @@ export function CommentThread({
             <Wire className="dz-thread-state-wire" signal={signal} options={STATE} />
             <span>{state}</span>
             {failed && onRetry ? (
-              <Button variant="quiet" size="small" onClick={() => onRetry(comment)}>
+              <Button
+                variant="quiet"
+                size="small"
+                onClick={() => {
+                  again.current = true
+                  onRetry(comment)
+                }}
+              >
                 {words.retry}
               </Button>
             ) : null}

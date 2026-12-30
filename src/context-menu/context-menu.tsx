@@ -1,14 +1,14 @@
 import { ContextMenu as Base } from '@base-ui/react/context-menu'
 import { type ComponentProps, type KeyboardEvent, type ReactNode, useRef } from 'react'
 import { useDotzy } from '../look/provider'
-import type { MenuItem } from '../menu'
+import type { MenuEntry } from '../menu'
 import { menuItems } from '../menu/items'
 import '../menu/menu.css'
 import './context-menu.css'
 
 export interface ContextMenuProps
   extends Omit<ComponentProps<typeof Base.Trigger>, 'className' | 'children'> {
-  items: readonly MenuItem[]
+  items: readonly MenuEntry[]
   /**
    * The area the menu belongs to. It takes focus so the keyboard can open the menu; pass
    * `tabIndex={-1}` if something inside takes focus already, and `aria-label` to name it.

@@ -2,13 +2,13 @@ import { Menu as Base } from '@base-ui/react/menu'
 import type { ReactNode } from 'react'
 import { Dots, Mark } from '../look/dots'
 import { Icon } from '../look/icon'
-import type { MenuItem } from './menu'
+import type { MenuEntry } from './menu'
 
-const hasMark = (item: MenuItem) => 'onCheckedChange' in item || 'options' in item
+const hasMark = (item: MenuEntry) => 'onCheckedChange' in item || 'options' in item
 
 /** The rows of a menu. ContextMenu draws them too, because Base UI gives both the same parts. */
 export function menuItems(
-  entries: readonly MenuItem[],
+  entries: readonly MenuEntry[],
   emptyText: ReactNode,
   portal: HTMLElement | null | undefined,
 ): ReactNode {

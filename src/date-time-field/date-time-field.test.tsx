@@ -150,6 +150,16 @@ describe('moments', () => {
       expect(twice?.toISOString()).toBe('2027-10-31T00:30:00.000Z')
     }))
 
+  it('are the second of an hour that comes twice, when the first is too early', () =>
+    inZone('Europe/Amsterdam', () => {
+      const min = new Date('2027-10-31T01:10:00.000Z')
+      expect(firstFrom(min, 15)?.toISOString()).toBe('2027-10-31T01:15:00.000Z')
+      const day = at(31, 0, 0, 9)
+      expect(momentOf({ day, time: '02:30' }, min)?.toISOString()).toBe('2027-10-31T01:30:00.000Z')
+      expect(momentOf({ day, time: '02:05' }, min)?.toISOString()).toBe('2027-10-31T00:05:00.000Z')
+      expect(momentOf({ day, time: '01:30' }, min)?.toISOString()).toBe('2027-10-30T23:30:00.000Z')
+    }))
+
   it('exist on a day without a midnight', () =>
     inZone('Africa/Cairo', () => {
       const first = at(30, 0, 0, 3)

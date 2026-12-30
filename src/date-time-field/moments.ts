@@ -17,15 +17,26 @@ export const partsOf = (moment: Date): Parts => ({
 })
 
 /**
+ * In autumn some times come twice, and `Date` gives the first. This is the second of them, when only
+ * that one is not before `min`.
+ */
+function second(moment: Date, min: Date | undefined): Date {
+  if (!isDate(min) || moment >= min) return moment
+  // Almost everywhere the clocks go back by an hour, and on Lord Howe Island by half of one.
+  const later = [30, 60].map((minutes) => new Date(moment.getTime() + minutes * 60_000))
+  return later.find((one) => one >= min && minutesIn(one) === minutesIn(moment)) ?? moment
+}
+
+/**
  * Nothing while a part is missing, and for a time that the day does not have, because the clocks
  * go forward over it. `Date` would give another time instead of the one that was typed.
  */
-export function momentOf({ day, time }: Parts): Date | null {
+export function momentOf({ day, time }: Parts, min?: Date): Date | null {
   if (!day || !time) return null
   const [hour = 0, minute = 0] = time.split(':').map(Number)
   const moment = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, minute)
   return minutesIn(moment) === hour * 60 + minute && moment.getDate() === day.getDate()
-    ? moment
+    ? second(moment, min)
     : null
 }
 
@@ -47,7 +58,7 @@ const isDate = (date: Date | undefined): date is Date =>
 export function firstFrom(min: Date | undefined, step: number): Date | undefined {
   if (!isDate(min)) return undefined
   const minute = minutesIn(min) + (min.getSeconds() + min.getMilliseconds() > 0 ? 1 : 0)
-  return atMinute(min, Math.ceil(minute / step) * step)
+  return second(atMinute(min, Math.ceil(minute / step) * step), min)
 }
 
 /** The last time that can be chosen and is not after `max`. */

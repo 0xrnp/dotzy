@@ -228,3 +228,26 @@ describe('keyboards', () => {
     }
   })
 })
+
+it('never takes a name that it does not know for the bare key', () => {
+  on('Macintosh')
+  const bare = new KeyboardEvent('keydown', { key: 'k', keyCode: 75 })
+  for (const shortcut of ['Cmd+K', 'Control+K', 'Option+K', '+K'])
+    expect(matchesShortcut(bare, shortcut)).toBe(false)
+  expect(matchesShortcut(bare, 'K')).toBe(true)
+  render(<View taken={{ 'Cmd+K': 'Find' }} defaultValue="K" />)
+  expect(descriptionOf(field())).not.toContain('Used by')
+})
+
+it('finds a sign also where Shift is needed to write it', () => {
+  on('Windows')
+  const plus = { key: '+', keyCode: 187, ctrlKey: true }
+  const event = (more: KeyboardEventInit = {}) => new KeyboardEvent('keydown', { ...plus, ...more })
+  expect(matchesShortcut(event({ shiftKey: true }), 'Mod++')).toBe(true)
+  expect(matchesShortcut(event(), 'Mod++')).toBe(true)
+  expect(matchesShortcut(event(), 'Mod+Shift++')).toBe(false)
+  const letter = { key: 'K', keyCode: 75, ctrlKey: true, shiftKey: true }
+  expect(matchesShortcut(new KeyboardEvent('keydown', letter), 'Mod+K')).toBe(false)
+  render(<View taken={{ 'Mod++': 'Zoom' }} defaultValue="Mod+Shift++" />)
+  expect(descriptionOf(field())).toContain('Used by Zoom')
+})

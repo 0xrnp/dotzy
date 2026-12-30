@@ -162,6 +162,37 @@ describe('ImageCrop', () => {
     expect(screen.getByRole('status').textContent).toBe('No picture yet')
   })
 
+  it('keeps a part that was chosen before the picture had an address', () => {
+    const onValueChange = vi.fn()
+    const { rerender } = render(<View src="" defaultValue={part} onValueChange={onValueChange} />)
+    rerender(<View defaultValue={part} onValueChange={onValueChange} />)
+    load()
+    expect(area().style.left).toBe('20%')
+    expect(onValueChange).not.toHaveBeenCalled()
+  })
+
+  it('tells the page each time that it is emptied', () => {
+    const onValueChange = vi.fn()
+    const { rerender } = render(<View value={null} onValueChange={onValueChange} />)
+    load()
+    const [[whole] = []] = onValueChange.mock.calls
+    rerender(<View value={whole} onValueChange={onValueChange} />)
+    rerender(<View value={null} onValueChange={onValueChange} />)
+    expect(onValueChange.mock.calls).toEqual([[whole], [whole]])
+  })
+
+  it('holds a form back while its picture cannot be shown, also with a part from before', async () => {
+    const send = vi.fn((_: FormData) => undefined)
+    render(
+      <Form onSubmit={send}>
+        <View name="part" required defaultValue={part} />
+      </Form>,
+    )
+    fireEvent.error(image())
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+    expect(send).not.toHaveBeenCalled()
+  })
+
   it('counts in a form', async () => {
     const send = vi.fn((_: FormData) => undefined)
     render(

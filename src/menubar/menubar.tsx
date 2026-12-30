@@ -1,13 +1,13 @@
 import { Menubar as Base } from '@base-ui/react/menubar'
 import { type ComponentProps, type ReactNode, useState } from 'react'
-import { Menu, type MenuItem } from '../menu'
+import { Menu, type MenuEntry } from '../menu'
 import { Wire } from '../wire'
 import './menubar.css'
 
 export interface MenubarMenu {
   /** Also the menu's identity, so keep it unique within the bar. */
   label: string
-  items: readonly MenuItem[]
+  items: readonly MenuEntry[]
   disabled?: boolean | undefined
 }
 
