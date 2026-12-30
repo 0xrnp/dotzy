@@ -57,4 +57,17 @@ describe('ContextMenu', () => {
     fireEvent.touchStart(area, { touches: [{ clientX: 5, clientY: 5 }] })
     await screen.findByRole('menu', {}, { timeout: 2000 })
   })
+
+  it('turns an item on by keyboard and stays open', async () => {
+    const onCheckedChange = vi.fn()
+    const area = setup([{ label: 'Keep logs', checked: false, onCheckedChange }])
+    area.focus()
+    await userEvent.keyboard('{Shift>}{F10}{/Shift}')
+    const item = await screen.findByRole('menuitemcheckbox', { name: 'Keep logs' })
+    await userEvent.keyboard('{ArrowDown}')
+    await waitFor(() => expect(document.activeElement).toBe(item))
+    await userEvent.keyboard('{Enter}')
+    expect(onCheckedChange).toHaveBeenCalledExactlyOnceWith(true)
+    expect(screen.queryByRole('menu')).not.toBeNull()
+  })
 })

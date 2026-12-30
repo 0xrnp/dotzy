@@ -6,6 +6,9 @@ import { Menu } from '.'
 function MenuDemo() {
   const [last, setLast] = useState('nothing yet')
   const pick = (name: string) => () => setLast(name)
+  const [hidden, setHidden] = useState(false)
+  const [sizes, setSizes] = useState(true)
+  const [sort, setSort] = useState('name')
   return (
     <>
       <Menu
@@ -27,8 +30,30 @@ function MenuDemo() {
           { label: 'Delete', onSelect: pick('delete'), danger: true },
         ]}
       />
+      <Menu
+        trigger={<Button>view</Button>}
+        items={[
+          { label: 'Show hidden files', checked: hidden, onCheckedChange: setHidden },
+          { label: 'Show sizes', checked: sizes, onCheckedChange: setSizes },
+          { separator: true },
+          {
+            label: 'Sort by',
+            value: sort,
+            onValueChange: setSort,
+            options: [
+              { value: 'name', label: 'Name' },
+              { value: 'date', label: 'Last change' },
+              { value: 'size', label: 'Size', disabled: !sizes },
+            ],
+          },
+          { separator: true },
+          { label: 'Refresh', onSelect: pick('refresh'), shortcut: 'F5' },
+        ]}
+      />
       <Menu trigger={<Button variant="quiet">empty menu</Button>} items={[]} />
-      <p>picked: {last}</p>
+      <p>
+        picked: {last}, sorted by {sort}, hidden files {hidden ? 'shown' : 'not shown'}
+      </p>
     </>
   )
 }
@@ -36,7 +61,7 @@ function MenuDemo() {
 export default {
   title: 'Menu',
   order: 23,
-  note: 'Actions behind one button, with arrows, typing and one level of submenu.',
+  note: 'Actions behind one button, with arrows, typing and one level of submenu. Things to turn on, and a choice of one, keep it open.',
   code: '<Menu trigger={<Button>actions</Button>} items={[{ label: "Restart", onSelect }]} />',
   Demo: MenuDemo,
 } satisfies Demo

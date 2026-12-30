@@ -1,1 +1,10 @@
-export { Menu, type MenuAction, type MenuItem, type MenuProps, type MenuSeparator } from './menu'
+export {
+  Menu,
+  type MenuAction,
+  type MenuCheck,
+  type MenuChoice,
+  type MenuItem,
+  type MenuOption,
+  type MenuProps,
+  type MenuSeparator,
+} from './menu'

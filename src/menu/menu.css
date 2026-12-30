@@ -31,6 +31,24 @@
     cursor: pointer;
     user-select: none;
   }
+  .dz-menu-item[data-indent] {
+    position: relative;
+    padding-inline-start: 40px;
+  }
+  .dz-menu-mark {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 12px;
+    display: grid;
+    align-items: center;
+  }
+  .dz-menu-label {
+    padding-block: 8px 2px;
+    padding-inline: 40px 12px;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
   .dz-menu-item[data-danger] {
     color: var(--dz-hot);
   }

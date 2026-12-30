@@ -22,14 +22,49 @@ export interface MenuSeparator {
   items?: never
 }
 
+/** Something that is on or off. The menu stays open after a press. */
+export interface MenuCheck {
+  /** Also the item's identity, so keep it unique within its menu. */
+  label: string
+  checked: boolean
+  onCheckedChange: (checked: boolean) => void
+  disabled?: boolean | undefined
+  /** Shown beside the label. The menu does not bind the key. */
+  shortcut?: string | undefined
+  separator?: never
+  items?: never
+}
+
+export interface MenuOption {
+  /** Unique within its choice. */
+  value: string
+  label: string
+  disabled?: boolean | undefined
+  /** Shown beside the label. The menu does not bind the key. */
+  shortcut?: string | undefined
+}
+
+/** One of several. The menu stays open after a press. */
+export interface MenuChoice {
+  /** Shown above the options, and names them. Keep it unique within its menu. */
+  label: string
+  /** `null` while nothing is chosen. */
+  value: string | null
+  onValueChange: (value: string) => void
+  options: readonly MenuOption[]
+  disabled?: boolean | undefined
+  separator?: never
+  items?: never
+}
+
 interface MenuSubmenu {
   label: string
-  items: readonly (MenuAction | MenuSeparator)[]
+  items: readonly (MenuAction | MenuCheck | MenuChoice | MenuSeparator)[]
   disabled?: boolean | undefined
   separator?: never
 }
 
-export type MenuItem = MenuAction | MenuSeparator | MenuSubmenu
+export type MenuItem = MenuAction | MenuCheck | MenuChoice | MenuSeparator | MenuSubmenu
 
 export interface MenuProps
   extends Omit<ComponentProps<typeof Base.Popup>, 'className' | 'children'> {

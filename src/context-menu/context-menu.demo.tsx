@@ -6,6 +6,7 @@ const box = { padding: '28px 20px', border: '1px dashed var(--dz-line)', width: 
 
 function ContextMenuDemo() {
   const [last, setLast] = useState('nothing yet')
+  const [logs, setLogs] = useState(true)
   const choose = (label: string) => ({ label, onSelect: () => setLast(label) })
   return (
     <>
@@ -17,6 +18,8 @@ function ContextMenuDemo() {
           { label: 'Move to', items: [choose('Mumbai'), choose('Frankfurt')] },
           { ...choose('Roll back'), disabled: true },
           { separator: true },
+          { label: 'Keep logs', checked: logs, onCheckedChange: setLogs },
+          { separator: true },
           { ...choose('Delete'), danger: true },
         ]}
       >
@@ -25,7 +28,9 @@ function ContextMenuDemo() {
       <ContextMenu aria-label="empty area" style={box} items={[]}>
         an area with no actions
       </ContextMenu>
-      <p>chose: {last}</p>
+      <p>
+        chose: {last}, logs {logs ? 'kept' : 'not kept'}
+      </p>
     </>
   )
 }
