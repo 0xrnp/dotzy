@@ -1,0 +1,254 @@
+@layer dotzy {
+  .dz-crop {
+    max-width: 640px;
+  }
+  .dz-crop .dz-field-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  /* There is room around the picture, so that a corner at its very edge can still be held. */
+  .dz-crop-place {
+    position: relative;
+    max-height: 456px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+    padding: 18px;
+    overflow: auto;
+    border: 1px solid var(--dz-edge);
+    border-radius: var(--dz-radius);
+  }
+  .dz-crop-place:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 2px;
+  }
+  .dz-crop[data-disabled] .dz-crop-place {
+    border-color: var(--dz-line);
+  }
+  .dz-crop[data-invalid] .dz-crop-place:is([data-state="failed"], [data-state="empty"]) {
+    border-color: var(--dz-hot);
+  }
+  /*
+   * Not larger than the picture is, and as large as there is room for. But a very narrow or a very
+   * small one is at least 64px, or nobody could choose anything in it. Then it scrolls.
+   */
+  .dz-crop-stage {
+    position: relative;
+    width: max(
+      min(100%, 418px * var(--dz-crop-ratio), var(--dz-crop-wide)),
+      64px *
+      max(1, var(--dz-crop-ratio))
+    );
+    aspect-ratio: var(--dz-crop-ratio);
+    margin-inline: auto;
+  }
+  .dz-crop-picture {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .dz-crop-picture > img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+  }
+  /* Before scripts run it is a picture like any other. */
+  .dz-crop-place:not([data-state]) > .dz-crop-stage {
+    width: auto;
+    aspect-ratio: auto;
+  }
+  .dz-crop-place:not([data-state]) .dz-crop-picture {
+    position: static;
+  }
+  .dz-crop-place:not([data-state]) .dz-crop-picture > img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 418px;
+    margin-inline: auto;
+  }
+  .dz-crop-place[data-state="loading"] > .dz-crop-stage {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    max-height: 418px;
+  }
+  .dz-crop-place[data-state="loading"] .dz-crop-picture {
+    visibility: hidden;
+  }
+  .dz-crop-place:is([data-state="failed"], [data-state="empty"]) > .dz-crop-stage {
+    width: 0;
+    height: 0;
+    aspect-ratio: auto;
+  }
+  .dz-crop-wait.dz-skeleton {
+    position: absolute;
+    inset: 0;
+    grid-template-rows: 100%;
+  }
+  .dz-crop-note {
+    color: var(--dz-quiet);
+  }
+  .dz-crop-note:not(:empty) {
+    padding-block: 28px;
+    text-align: center;
+  }
+  .dz-crop-veil {
+    position: absolute;
+    box-shadow: 0 0 0 9999px color-mix(in srgb, var(--dz-ground) 70%, transparent);
+  }
+  .dz-crop-veil[data-round] {
+    border-radius: 50%;
+  }
+  .dz-crop[data-disabled] .dz-crop-picture {
+    opacity: 0.6;
+  }
+
+  .dz-crop-area {
+    position: absolute;
+    /* With its corners in sight, where the picture scrolls. */
+    scroll-margin: 18px;
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .dz-crop-area:has(> :focus-visible) {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 5px;
+  }
+  .dz-crop[data-disabled] .dz-crop-area {
+    pointer-events: none;
+  }
+  .dz-crop-thirds {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity var(--dz-move-snap);
+    pointer-events: none;
+  }
+  .dz-crop-area[data-held] > .dz-crop-thirds {
+    opacity: 1;
+  }
+  .dz-crop-area[data-round] > .dz-crop-thirds {
+    border-radius: 50%;
+  }
+  /* Two colours, so that they are seen on a picture of any colour. */
+  .dz-crop-thirds::before,
+  .dz-crop-thirds::after {
+    position: absolute;
+    outline: 1px dashed var(--dz-ink);
+    border: 0 solid var(--dz-ground);
+    content: "";
+  }
+  .dz-crop-thirds::before {
+    inset: -2px 33.333%;
+    border-width: 0 1px;
+  }
+  .dz-crop-thirds::after {
+    inset: 33.333% -2px;
+    border-width: 1px 0;
+  }
+
+  /* 24px to hold, in the middle of each side. The wire has a ground of its own. */
+  .dz-crop-edge {
+    position: absolute;
+    container-type: size;
+  }
+  .dz-crop-edge[data-x="0"] {
+    left: 0;
+    width: 100%;
+    height: 24px;
+    cursor: ns-resize;
+  }
+  .dz-crop-edge[data-y="0"] {
+    top: 0;
+    width: 24px;
+    height: 100%;
+    cursor: ew-resize;
+  }
+  .dz-crop-edge[data-y="-1"] {
+    top: -12px;
+  }
+  .dz-crop-edge[data-y="1"] {
+    bottom: -12px;
+  }
+  .dz-crop-edge[data-x="-1"] {
+    left: -12px;
+  }
+  .dz-crop-edge[data-x="1"] {
+    right: -12px;
+  }
+  .dz-crop-edge::before {
+    position: absolute;
+    inset: 8px 0;
+    background: var(--dz-ground);
+    content: "";
+  }
+  .dz-crop-edge[data-y="0"]::before {
+    inset: 0 8px;
+  }
+  .dz-crop-wire.dz-wire {
+    position: absolute;
+    top: 7px;
+    left: 0;
+    height: 10px;
+  }
+  /* A wire is drawn left to right, so this one is turned. */
+  .dz-crop-edge[data-y="0"] > .dz-crop-wire.dz-wire {
+    top: 0;
+    left: 17px;
+    width: 100cqh;
+    transform-origin: 0 0;
+    rotate: 90deg;
+  }
+  .dz-crop[data-disabled] .dz-crop-wire {
+    opacity: 0.45;
+  }
+
+  .dz-crop-corner {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    scroll-margin: 8px;
+    cursor: nwse-resize;
+  }
+  .dz-crop-corner:is([data-x="1"][data-y="-1"], [data-x="-1"][data-y="1"]) {
+    cursor: nesw-resize;
+  }
+  .dz-crop-corner[data-x="-1"] {
+    left: -15px;
+  }
+  .dz-crop-corner[data-x="1"] {
+    right: -15px;
+  }
+  .dz-crop-corner[data-y="-1"] {
+    top: -15px;
+  }
+  .dz-crop-corner[data-y="1"] {
+    bottom: -15px;
+  }
+  .dz-crop-corner::before {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--dz-ink);
+    border-radius: min(var(--dz-radius), 4px);
+    background: var(--dz-ground);
+    content: "";
+  }
+  .dz-crop-corner:hover::before {
+    background: var(--dz-ink);
+  }
+  .dz-crop[data-disabled] .dz-crop-corner {
+    display: none;
+  }
+  .dz-crop-corner:has(> :focus-visible)::before {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 2px;
+  }
+}
