@@ -237,6 +237,7 @@ function Points(props: PointsProps) {
         const share = horizontal ? y / box.height : x / box.width
         return Math.min(rows.length - 1, Math.max(0, Math.floor(share * rows.length)))
       }}
+      down={horizontal}
     >
       {index === null ? null : (
         <span aria-hidden="true">

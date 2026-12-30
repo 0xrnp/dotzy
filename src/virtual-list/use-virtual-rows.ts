@@ -115,9 +115,9 @@ export function useVirtualRows<Item>({
       if (!top && still && scrollHeight - clientHeight - scrollTop <= 1) {
         const key = rows.keys[last] ?? ''
         const from = rows.offset(last) - scrollTop
-        anchor.current = below.current?.offsetHeight
-          ? { key, from, after: [], end: true }
-          : { key, align: 'end' }
+        // A last row that is higher than the view has no place for its top there.
+        const beyond = below.current?.offsetHeight || rows.height(last) > clientHeight
+        anchor.current = beyond ? { key, from, after: [], end: true } : { key, align: 'end' }
         return
       }
       const above = scrollTop - shift.current

@@ -311,6 +311,16 @@ describe('VirtualList', () => {
     expect(fireEvent.keyDown(view(), { key: 'End', metaKey: true })).toBe(true)
   })
 
+  it('stays at the end of a last row that is higher than the list', () => {
+    grown.set('9', 900)
+    render(list({ items: lines(0, 10) }))
+    const end = () => view().scrollHeight - VIEW
+    scroll(end())
+    rest()
+    resized()
+    expect(view().scrollTop).toBe(end())
+  })
+
   it('keeps the row with the focus, and its neighbours, when it is scrolled away', async () => {
     render(list())
     const button = screen.getByRole('button', { name: 'line 3' })

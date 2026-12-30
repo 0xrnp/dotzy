@@ -225,13 +225,7 @@ function Points({ id, rows, horizontal, under, tell }: PointsProps) {
         const share = horizontal ? y / box.height : x / box.width
         return Math.min(last, Math.max(0, Math.floor(share * rows.length)))
       }}
-      // The input would go up with the arrow that points down, where the first group is on top.
-      onKey={({ key }) => {
-        const step = horizontal ? { ArrowUp: -1, ArrowDown: 1 }[key] : undefined
-        if (step === undefined) return false
-        setPicked(Math.min(last, Math.max(0, (index ?? 0) + step)))
-        return true
-      }}
+      down={horizontal}
     >
       {row ? (
         <span aria-hidden="true">

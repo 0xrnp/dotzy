@@ -22,6 +22,8 @@ export interface ReaderProps {
   textOf: (index: number) => string
   /** Which of them is at a place, given in pixels from the top left corner. `null` between them. */
   find: (x: number, y: number, box: DOMRect) => number | null
+  /** They stand under each other, with the first on top, so the arrow that points down goes on. */
+  down?: boolean | undefined
   /** Where the keyboard starts. */
   first?: number | undefined
   onPress?: ((index: number) => void) | undefined
@@ -44,6 +46,7 @@ export function Reader({
   onStep,
   textOf,
   find,
+  down = false,
   first = 0,
   onPress,
   onKey,
@@ -62,6 +65,10 @@ export function Reader({
     return box.width > 0 ? find(event.clientX - box.left, event.clientY - box.top, box) : null
   }
   const point = (event: PointerEvent) => onRead(at(event))
+  const goTo = (next: number) => {
+    onRead(next)
+    onStep?.(next)
+  }
   return (
     // A label, because a press anywhere in it is a press on the input.
     <label
@@ -87,8 +94,11 @@ export function Reader({
       onKeyDown={(event) => {
         if (event.altKey || event.ctrlKey || event.metaKey) return
         const enters = event.key === 'Enter' && onPress !== undefined
-        if (onKey?.(event) || enters) event.preventDefault()
+        // The input takes up for more, which is further down here.
+        const step = down ? { ArrowUp: -1, ArrowDown: 1 }[event.key] : undefined
+        if (onKey?.(event) || enters || step) event.preventDefault()
         if (enters) onPress(shown)
+        if (step) goTo(Math.min(count - 1, Math.max(0, shown + step)))
       }}
     >
       <input
@@ -101,11 +111,7 @@ export function Reader({
         value={shown}
         aria-labelledby={labelledBy}
         aria-valuetext={textOf(shown)}
-        onChange={(event) => {
-          const next = event.currentTarget.valueAsNumber
-          onRead(next)
-          onStep?.(next)
-        }}
+        onChange={(event) => goTo(event.currentTarget.valueAsNumber)}
         onFocus={() => {
           if (index === null) onRead(shown)
         }}

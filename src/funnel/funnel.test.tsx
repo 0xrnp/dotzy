@@ -55,6 +55,15 @@ describe('Funnel', () => {
     expect(container.textContent).not.toMatch(/\d{9}/)
   })
 
+  it('goes down the steps with the arrow down', async () => {
+    render(funnel())
+    await userEvent.tab()
+    await userEvent.keyboard('{ArrowDown}')
+    expect(said()).toMatch(/^looked/)
+    await userEvent.keyboard('{ArrowUp}{ArrowUp}')
+    expect(said()).toMatch(/^came/)
+  })
+
   it('has the same in a table', () => {
     render(funnel({ steps: [...steps, { key: 'd', label: 'came back', value: null }] }))
     const rows = within(screen.getByRole('table', { name: 'visitors' })).getAllByRole('row')

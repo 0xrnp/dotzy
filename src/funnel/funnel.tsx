@@ -208,6 +208,7 @@ function Picture({ id, steps, color, runs, flows, words, read, share }: PictureP
             find={(_, y) =>
               Math.min(steps.length - 1, Math.max(0, Math.floor((y + BETWEEN / 2) / row)))
             }
+            down
           />
         ) : null}
       </div>

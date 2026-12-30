@@ -19,6 +19,7 @@
   }
   /* Puts the two wires on one line. */
   .dz-data-table-tools > .dz-button {
+    flex: none;
     margin: 0 0 4px auto;
   }
   .dz-data-table-columns {

@@ -41,6 +41,16 @@ your code, and then the version says what under "Change this".
 - [VirtualList](https://dotzy.0xrnp.in/components/virtual-list): `onEndReached`, to load more when the
   end comes near. It says that it is loading, or that it failed, with a button to try again.
 
+### Fixes
+
+- [BarChart](https://dotzy.0xrnp.in/components/bar-chart) with bars that lie, and
+  [Funnel](https://dotzy.0xrnp.in/components/funnel): the arrow keys up and down go the way they
+  point.
+- [VirtualList](https://dotzy.0xrnp.in/components/virtual-list): a last row that is higher than the
+  list can be read to its end.
+- [DataTable](https://dotzy.0xrnp.in/components/data-table): the button for the columns keeps its
+  width on a phone.
+
 ## 0.1.0 (2026-12-26)
 
 The first version.

@@ -169,6 +169,18 @@ describe('BarChart', () => {
     problems.mockRestore()
   })
 
+  it('goes down with the arrow down when the bars lie, and up with the arrow up', async () => {
+    render(chart({ horizontal: true }))
+    await userEvent.tab()
+    const said = () => screen.getByRole('slider').getAttribute('aria-valuetext')
+    const first = said()
+    await userEvent.keyboard('{ArrowDown}')
+    const second = said()
+    expect(second).not.toBe(first)
+    await userEvent.keyboard('{ArrowUp}{ArrowUp}')
+    expect(said()).toBe(first)
+  })
+
   it('tells empty from loading', () => {
     const { rerender } = render(chart({ data: [], emptyText: 'no orders' }))
     expect(screen.getByText('no orders')).toBeTruthy()
