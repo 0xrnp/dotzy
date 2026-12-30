@@ -1,0 +1,65 @@
+@layer dotzy {
+  .dz-split-button {
+    --dz-split-button-more: 44px;
+    display: inline-flex;
+    gap: 1px;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .dz-split-button[data-size="small"] {
+    --dz-split-button-more: 30px;
+  }
+  .dz-split-button > .dz-split-button-main {
+    min-width: 0;
+  }
+  .dz-split-button-main > .dz-button-label {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .dz-split-button-room {
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+  .dz-split-button-room > * {
+    display: block;
+  }
+  .dz-split-button > .dz-split-button-more {
+    flex: none;
+    width: var(--dz-split-button-more);
+    padding: 0;
+    justify-items: center;
+  }
+  .dz-split-button-more > .dz-button-label {
+    display: grid;
+  }
+  /* The focus of one part is not under the other. */
+  .dz-split-button > :focus-visible {
+    z-index: 1;
+  }
+  /* They wait together, so they look the same. */
+  .dz-split-button[data-busy] > .dz-split-button-more[data-disabled] {
+    background: var(--dz-accent);
+    color: var(--dz-ground);
+    cursor: progress;
+  }
+  .dz-split-button[data-busy][data-variant="quiet"] > .dz-split-button-more[data-disabled] {
+    background: none;
+    color: var(--dz-ink);
+  }
+  /* One wire under both. */
+  .dz-split-button-more > .dz-button-wire {
+    display: none;
+  }
+  .dz-split-button:not([data-alone])
+    > .dz-split-button-main:not([data-size="small"][data-variant="quiet"])
+    > .dz-button-wire {
+    left: auto;
+    inset-inline-start: 0;
+    width: calc(100% + 1px + var(--dz-split-button-more));
+  }
+}
