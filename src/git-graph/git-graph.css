@@ -1,0 +1,199 @@
+@layer dotzy {
+  .dz-git-graph {
+    container-type: inline-size;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    direction: ltr;
+  }
+  .dz-git-graph-row {
+    /* `layout.ts` counts in the same way, so the wires are where the marks are. */
+    --dz-git-graph-lane: clamp(10px, 36cqw / var(--dz-git-graph-lanes), 20px);
+    --dz-git-graph-side: calc(12px + var(--dz-git-graph-lanes) * var(--dz-git-graph-lane));
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: max(100cqw, var(--dz-git-graph-side) + 200px);
+    height: 36px;
+    margin: 0;
+    padding: 0 8px 0 calc(var(--dz-git-graph-side) + 6px);
+    border: 0;
+    background: none;
+    color: var(--dz-ink);
+    font: inherit;
+    font-variation-settings: inherit;
+    text-align: start;
+    white-space: nowrap;
+  }
+  button.dz-git-graph-row {
+    cursor: pointer;
+  }
+  button.dz-git-graph-row:hover,
+  .dz-git-graph-row[aria-current] {
+    background: var(--dz-raised);
+  }
+  .dz-git-graph-row:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -2px;
+  }
+
+  .dz-git-graph-mark {
+    position: absolute;
+    top: 18px;
+    left: calc(6px + (var(--dz-git-graph-at) + 0.5) * var(--dz-git-graph-lane));
+    display: grid;
+    place-items: center;
+    width: 9px;
+    height: 9px;
+    border: 2px solid;
+    border-radius: 50%;
+    background: currentColor;
+    color: var(--dz-git-graph-tone, var(--dz-quiet));
+    translate: -50% -50%;
+    transition:
+      color var(--dz-move-settle),
+      scale var(--dz-move-pop);
+  }
+  /* More than one line comes together here. */
+  .dz-git-graph-mark[data-merge] {
+    background: var(--dz-ground);
+  }
+  .dz-git-graph-row[data-line] > .dz-git-graph-mark {
+    color: var(--dz-git-graph-color, var(--dz-accent));
+  }
+  .dz-git-graph-row[aria-current] > .dz-git-graph-mark {
+    scale: 1.35;
+  }
+
+  .dz-git-graph-message {
+    flex: 1 0 30%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dz-git-graph-row[aria-current] > .dz-git-graph-message {
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-git-graph-facts {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+    color: var(--dz-quiet);
+    font-size: 13px;
+  }
+  .dz-git-graph-facts > :not(.dz-hidden) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dz-git-graph-ref {
+    max-width: 18ch;
+    padding: 1px 6px;
+    border: 1px solid var(--dz-edge);
+    color: var(--dz-ink);
+    line-height: 18px;
+  }
+  .dz-git-graph-id {
+    flex: none;
+    font-family: var(--dz-font-code);
+  }
+  /* When there is too little room, names of people are cut before names of branches. */
+  .dz-git-graph-author {
+    flex-shrink: 20;
+    width: 14ch;
+  }
+  .dz-git-graph-date {
+    flex: none;
+    width: 12ch;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .dz-git-graph-row[data-signal="busy"] .dz-git-graph-word {
+    color: var(--dz-ink);
+  }
+  .dz-git-graph-row:is([data-signal="failed"], [data-signal="down"]) .dz-git-graph-word {
+    color: var(--dz-hot);
+  }
+  .dz-git-graph-row[data-signal="strained"] .dz-git-graph-word {
+    color: var(--dz-strain);
+  }
+  .dz-git-graph-row:is([data-signal="busy"], [data-signal="live"], [data-signal="done"])
+    > .dz-git-graph-mark {
+    color: var(--dz-git-graph-color, var(--dz-done, var(--dz-accent)));
+  }
+  .dz-git-graph-row[data-signal="busy"] > .dz-git-graph-mark {
+    color: var(--dz-git-graph-color, var(--dz-busy, var(--dz-accent)));
+  }
+  .dz-git-graph-row:is([data-signal="failed"], [data-signal="down"]) > .dz-git-graph-mark {
+    width: 15px;
+    height: 15px;
+    border: 0;
+    background: none;
+    color: var(--dz-hot);
+  }
+  .dz-git-graph-mark > .dz-icon {
+    width: 15px;
+    height: 15px;
+    stroke-width: 3.5;
+  }
+
+  .dz-git-graph-older {
+    margin: 8px 0 0;
+    padding-left: 6px;
+    color: var(--dz-quiet);
+    font-size: 13px;
+  }
+
+  /* The message matters most. First the name steps back, for the eye only. */
+  @container (width < 820px) {
+    .dz-git-graph-author {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+  }
+  /* Then the date does too, and the message gets a line of its own. */
+  @container (width < 620px) {
+    .dz-git-graph-row {
+      flex-direction: column;
+      gap: 0;
+      align-items: stretch;
+      height: auto;
+      padding-block: 6px;
+    }
+    .dz-git-graph-message {
+      flex: none;
+      line-height: 24px;
+    }
+    .dz-git-graph-facts {
+      flex-wrap: wrap;
+      gap: 3px 12px;
+      line-height: 18px;
+    }
+    .dz-git-graph-word {
+      width: 100%;
+      line-height: 20px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .dz-git-graph-ref {
+      padding-block: 0;
+      line-height: 16px;
+    }
+    .dz-git-graph-date {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+  }
+  @media (forced-colors: active) {
+    .dz-git-graph-row[aria-current] {
+      outline: 1px solid;
+      outline-offset: -1px;
+    }
+  }
+}
