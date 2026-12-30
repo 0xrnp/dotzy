@@ -1,0 +1,17 @@
+@layer dotzy {
+  /* What holds the value for a form stands in here. */
+  .dz-duration-box {
+    position: relative;
+    font-variant-numeric: tabular-nums;
+  }
+  .dz-duration-box > .dz-field-input {
+    text-align: left;
+  }
+  .dz-duration-box:dir(rtl) > .dz-field-input {
+    text-align: right;
+  }
+  /* The words keep their order in a page that reads the other way. Firefox loses a placeholder so. */
+  .dz-duration-box > .dz-field-input:not(:placeholder-shown) {
+    unicode-bidi: plaintext;
+  }
+}
