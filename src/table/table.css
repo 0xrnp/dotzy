@@ -1,4 +1,8 @@
 @layer dotzy {
+  /* What stays in place covers the rest, so it has the colour of what the table lies on. */
+  :where(.dz-dialog, .dz-drawer, .dz-popover) {
+    --dz-table-under: var(--dz-raised);
+  }
   .dz-table {
     width: 100%;
     min-width: 0;
@@ -186,7 +190,7 @@
   }
   /* A row that is chosen has another colour, and the cells that stay always have that of their row. */
   .dz-table-pins > table > * > tr {
-    background: var(--dz-ground);
+    background: var(--dz-table-under, var(--dz-ground));
   }
   .dz-table-pins > table > * > tr > [data-pinned] {
     position: sticky;

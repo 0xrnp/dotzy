@@ -23,6 +23,17 @@ your code, and then the version says what under "Change this".
 - [QRCode](https://dotzy.0xrnp.in/components/qr-code): a code to scan, made of dots, dark on light in
   every theme.
 
+### Improvements
+
+- [Table](https://dotzy.0xrnp.in/components/table) and
+  [DataTable](https://dotzy.0xrnp.in/components/data-table): rows that open, with `renderDetail`.
+- [Table](https://dotzy.0xrnp.in/components/table) and
+  [DataTable](https://dotzy.0xrnp.in/components/data-table): `pinned` keeps the names, and the
+  checkboxes before them, in place while the table scrolls sideways.
+- [DataTable](https://dotzy.0xrnp.in/components/data-table): `filter` takes the rules of a
+  [FilterBuilder](https://dotzy.0xrnp.in/components/filter-builder), on the page or through
+  `onQueryChange` for a server.
+
 ## 0.1.0 (2026-12-26)
 
 The first version.
