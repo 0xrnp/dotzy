@@ -8,6 +8,10 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [WeekHours](https://dotzy.0xrnp.in/components/week-hours): the opening times of a week, to fill in
+  or to read, with breaks and nights.
+- [TreePicker](https://dotzy.0xrnp.in/components/tree-picker): several things out of a tree with
+  checkboxes, with a search and children that load later.
 - [MetroMap](https://dotzy.0xrnp.in/components/metro-map): lines and stations as wires, with routes
   that find their own changes.
 - [FlameGraph](https://dotzy.0xrnp.in/components/flame-graph): where the time goes in a program,

@@ -41,6 +41,7 @@ export const ON_A_SERVER = [
   'signature-pad/signature',
   'sources/address',
   'theme-picker/saved-theme-script',
+  'week-hours/hours',
 ]
 
 /**
