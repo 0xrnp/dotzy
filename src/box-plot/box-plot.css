@@ -1,0 +1,246 @@
+@layer dotzy {
+  .dz-boxes-body {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    margin-top: 16px;
+    padding-right: 10px;
+    font-size: 0.8125em;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Lying down it follows the page, also one that reads from right to left. */
+  .dz-boxes-body[data-across] {
+    direction: inherit;
+    grid-template-columns: fit-content(38%) minmax(0, 1fr);
+    padding-right: 0;
+  }
+  .dz-boxes-side {
+    position: relative;
+    display: grid;
+    grid-template-rows: 100%;
+    justify-items: end;
+    align-items: end;
+    min-width: 10px;
+    padding-inline-end: 12px;
+    color: var(--dz-quiet);
+  }
+  .dz-boxes-tick {
+    position: relative;
+    grid-area: 1 / 1;
+    height: 0;
+    line-height: 0;
+    white-space: nowrap;
+    transition: bottom var(--dz-move-reflow);
+  }
+  .dz-boxes-body[data-across] > .dz-boxes-side {
+    grid-template-rows: none;
+    grid-auto-rows: minmax(0, 1fr);
+    justify-items: start;
+    align-items: stretch;
+    min-width: 0;
+    color: var(--dz-ink);
+    font-size: 1.1em;
+  }
+  .dz-boxes-name {
+    display: grid;
+    align-items: center;
+    max-width: 100%;
+    min-height: 0;
+  }
+  .dz-boxes-name > span {
+    display: -webkit-box;
+    max-height: 100%;
+    overflow: hidden;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .dz-boxes-plot {
+    position: relative;
+  }
+  .dz-boxes-body[data-across] > :is(.dz-boxes-plot, .dz-boxes-foot) {
+    margin-inline-end: 10px;
+  }
+  .dz-boxes-rule {
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--dz-line);
+    transition:
+      bottom var(--dz-move-reflow),
+      inset-inline-start var(--dz-move-reflow);
+  }
+  .dz-boxes-body[data-across] .dz-boxes-rule {
+    inset-block: 0;
+    inset-inline-end: auto;
+    width: 1px;
+    height: auto;
+  }
+  .dz-boxes-wires {
+    position: absolute;
+    pointer-events: none;
+  }
+  .dz-boxes-wires > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* The drawing always begins at the left. */
+  .dz-boxes-body[data-across]:dir(rtl) :is(.dz-boxes-wires, .dz-boxes-far) {
+    scale: -1 1;
+  }
+
+  .dz-boxes-foot {
+    position: relative;
+    grid-column: 2;
+    height: 1.6em;
+    margin-top: 10px;
+    color: var(--dz-quiet);
+  }
+  .dz-boxes-foot > span {
+    position: absolute;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    translate: -50% 0;
+    transition:
+      left var(--dz-move-reflow),
+      inset-inline-start var(--dz-move-reflow);
+  }
+
+  .dz-boxes-group {
+    position: absolute;
+    inset-block: 0;
+    display: grid;
+    justify-content: center;
+    grid-template-columns: min(60%, 64px);
+    color: var(--dz-boxes-tone, var(--dz-accent));
+    transition:
+      left var(--dz-move-reflow),
+      width var(--dz-move-reflow),
+      top var(--dz-move-reflow),
+      height var(--dz-move-reflow);
+  }
+  .dz-boxes-body[data-across] .dz-boxes-group {
+    inset-block: auto;
+    inset-inline: 0;
+    justify-content: stretch;
+    align-content: center;
+    grid-template-rows: min(60%, 64px);
+    grid-template-columns: 100%;
+  }
+  .dz-boxes-middle {
+    position: relative;
+  }
+  .dz-boxes-middle > span {
+    position: absolute;
+    inset-inline: 0;
+    transition:
+      bottom var(--dz-move-reflow),
+      inset-inline-start var(--dz-move-reflow),
+      width var(--dz-move-reflow),
+      height var(--dz-move-reflow);
+  }
+  .dz-boxes-body[data-across] .dz-boxes-middle > span {
+    inset-block: 0;
+    inset-inline-end: auto;
+  }
+  /* When half of the values are the same the box is a line. */
+  .dz-boxes-box {
+    min-height: 3px;
+    border: 1.5px solid;
+    background: var(--dz-ground);
+  }
+  .dz-boxes-body[data-across] .dz-boxes-box {
+    min-width: 3px;
+    min-height: 0;
+  }
+  .dz-boxes-box > .dz-fill {
+    display: block;
+    height: 100%;
+  }
+  .dz-boxes-end {
+    height: 2px;
+    margin-inline: 25%;
+    margin-bottom: -1px;
+    background: currentColor;
+  }
+  .dz-boxes-body[data-across] .dz-boxes-end {
+    width: 2px;
+    height: auto;
+    margin: 0;
+    margin-block: 6px;
+    margin-inline-start: -1px;
+  }
+  /* A solid bar that is wider than the box, so that it is not taken for one of its edges. */
+  .dz-boxes-middle > .dz-boxes-median {
+    inset-inline: -6px;
+    height: 4px;
+    margin-bottom: -2px;
+    background: var(--dz-ink);
+    box-shadow: 0 0 0 1px var(--dz-ground);
+  }
+  .dz-boxes-body[data-across] .dz-boxes-middle > .dz-boxes-median {
+    inset-block: -5px;
+    inset-inline-end: auto;
+    width: 4px;
+    height: auto;
+    margin: 0;
+    margin-inline-start: -2px;
+  }
+  /* Measured from the middle of the group. */
+  .dz-boxes-far {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 1px;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+  .dz-boxes-body[data-across] .dz-boxes-far {
+    top: 50%;
+    left: 0;
+    width: 100%;
+  }
+  .dz-boxes-band {
+    position: absolute;
+    background: var(--dz-ink);
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .dz-boxes-readout {
+    margin: 6px 10px;
+    font-size: 1.05em;
+  }
+  /* Under the names of the groups. */
+  .dz-boxes-readout.dz-boxes-under {
+    margin: 34px 0 0;
+  }
+
+  .dz-boxes-body[data-across] > .dz-boxes-foot > span:dir(rtl) {
+    translate: 50% 0;
+  }
+  .dz-boxes-note {
+    margin: 4px 0 0;
+    color: var(--dz-quiet);
+    font-size: 0.875em;
+  }
+  @media print {
+    .dz-boxes-box > .dz-fill,
+    .dz-boxes-median {
+      print-color-adjust: exact;
+    }
+  }
+  @media (forced-colors: active) {
+    .dz-boxes-group,
+    .dz-boxes-wires {
+      forced-color-adjust: none;
+    }
+  }
+}
