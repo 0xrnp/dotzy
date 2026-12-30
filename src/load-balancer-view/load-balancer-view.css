@@ -1,0 +1,98 @@
+@layer dotzy {
+  .dz-balancer-client,
+  .dz-balancer-middle,
+  .dz-balancer-server {
+    font-size: 0.875em;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .dz-balancer-client {
+    display: block;
+    max-width: 12ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dz-balancer-middle {
+    display: grid;
+    justify-items: center;
+    padding: 8px 10px;
+    border: 1px solid var(--dz-edge);
+    border-radius: min(var(--dz-radius), 6px);
+  }
+  :is(.dz-balancer-middle, .dz-balancer-server) small {
+    color: var(--dz-quiet);
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Always as wide, so that nothing moves when a number gets longer. */
+  .dz-balancer-server {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 150px;
+  }
+  .dz-balancer-name {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    height: 20px;
+  }
+  .dz-balancer-name > strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dz-balancer-name > small {
+    flex: none;
+  }
+  .dz-balancer-name > .dz-icon {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-right: -4px;
+  }
+  .dz-balancer-dots {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    height: 14px;
+  }
+  .dz-balancer-dots > span {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--dz-accent);
+  }
+  /* The request itself lies here once it has arrived. */
+  .dz-balancer-dots > [data-coming] {
+    visibility: hidden;
+  }
+  .dz-balancer-dots > small {
+    margin-left: auto;
+  }
+  .dz-balancer-server[data-state="dead"] .dz-balancer-name,
+  .dz-balancer-server[data-state="dead"] [data-state],
+  :is(.dz-balancer-middle, .dz-balancer-server) [data-wrong] {
+    color: var(--dz-hot);
+  }
+  .dz-balancer-server[data-state="slow"] [data-state] {
+    color: var(--dz-strain);
+  }
+  .dz-balancer-request {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--dz-accent);
+  }
+  .dz-balancer-request[data-wrong] {
+    background: none;
+    color: var(--dz-hot);
+  }
+  .dz-balancer-request > .dz-icon {
+    display: block;
+    width: 17px;
+    height: 17px;
+    margin: -4px;
+    stroke-width: 3;
+  }
+}
