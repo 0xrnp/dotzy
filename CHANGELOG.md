@@ -8,6 +8,10 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [LoadBalancerView](https://dotzy.0xrnp.in/components/load-balancer-view): who gets the next
+  request, and what a slow or dead server does to the rest.
+- [RateLimiterView](https://dotzy.0xrnp.in/components/rate-limiter-view): why some requests pass and
+  others are refused, with two buckets and two windows.
 - [WeekHours](https://dotzy.0xrnp.in/components/week-hours): the opening times of a week, to fill in
   or to read, with breaks and nights.
 - [TreePicker](https://dotzy.0xrnp.in/components/tree-picker): several things out of a tree with
