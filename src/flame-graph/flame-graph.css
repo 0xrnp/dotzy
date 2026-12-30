@@ -1,0 +1,167 @@
+@layer dotzy {
+  .dz-flame-graph-search {
+    max-width: 420px;
+    margin-top: 12px;
+  }
+  .dz-flame-graph-found {
+    unicode-bidi: plaintext;
+  }
+  .dz-flame-graph-path {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 32px;
+    margin-top: 6px;
+  }
+  .dz-flame-graph-path > ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    margin-inline-start: -4px;
+    padding: 0;
+    list-style: none;
+  }
+  .dz-flame-graph-path li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .dz-flame-graph-path li > :is(button, [aria-current]) {
+    display: block;
+    min-width: 24px;
+    max-width: 24ch;
+    min-height: 32px;
+    padding: 0 4px;
+    overflow: hidden;
+    border: 0;
+    background: none;
+    color: var(--dz-quiet);
+    font: inherit;
+    line-height: 32px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dz-flame-graph-path li > button {
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--dz-faint);
+    text-underline-offset: 4px;
+  }
+  .dz-flame-graph-path li > button:hover {
+    color: var(--dz-ink);
+  }
+  .dz-flame-graph-path li > button:focus-visible {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: -2px;
+  }
+  .dz-flame-graph-path li > [aria-current] {
+    color: var(--dz-ink);
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-flame-graph-join {
+    flex: none;
+    width: 20px;
+    height: 16px;
+    margin-inline: 3px;
+  }
+  /* Longer where frames between the two are left out. */
+  .dz-flame-graph-join[data-far] {
+    width: 56px;
+  }
+  .dz-flame-graph-join > .dz-wire {
+    height: 100%;
+  }
+  .dz-flame-graph-sum {
+    unicode-bidi: plaintext;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .dz-flame-graph-box {
+    margin-top: 8px;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--dz-faint) transparent;
+  }
+  .dz-flame-graph-box:has(:focus-visible) {
+    outline: 2px solid var(--dz-accent);
+    outline-offset: 4px;
+  }
+  .dz-flame-graph-sheet {
+    position: relative;
+    direction: ltr;
+    overflow: hidden;
+    font-size: 0.8125em;
+  }
+  .dz-flame-graph-sheet > .dz-plot-reader > .dz-plot-input:focus-visible {
+    outline: none;
+  }
+  /* As large as the canvas, which has whole pixels for every dot. */
+  .dz-flame-graph-sheet[data-live] {
+    width: round(down, 100%, 4px);
+  }
+  .dz-flame-graph-sheet canvas {
+    position: absolute;
+    left: 0;
+    display: block;
+  }
+  .dz-flame-graph-still {
+    position: absolute;
+    height: 24px;
+    border: 1px solid var(--dz-line);
+  }
+  .dz-flame-graph-name {
+    position: absolute;
+    height: 20px;
+    padding-inline-start: 3px;
+    overflow: hidden;
+    line-height: 20px;
+    text-align: start;
+    text-overflow: ellipsis;
+    unicode-bidi: plaintext;
+    white-space: nowrap;
+    animation: dz-flame-graph-in var(--dz-move-glide) backwards;
+    pointer-events: none;
+  }
+  .dz-flame-graph-now {
+    position: absolute;
+    height: 26px;
+    border: 1px solid var(--dz-ink);
+    pointer-events: none;
+  }
+  .dz-flame-graph-sheet[data-enter] > .dz-plot-reader {
+    cursor: pointer;
+  }
+  .dz-flame-graph-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    align-content: start;
+    min-height: 48px;
+    margin: 8px 0 0;
+    font-variant-numeric: tabular-nums;
+    line-height: 24px;
+  }
+  .dz-flame-graph-facts > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .dz-flame-graph-facts > strong {
+    font-weight: var(--dz-weight-strong);
+  }
+  .dz-flame-graph-facts > span,
+  .dz-flame-graph-skipped {
+    color: var(--dz-quiet);
+  }
+  .dz-flame-graph-skipped {
+    margin: 0;
+  }
+  @keyframes dz-flame-graph-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
