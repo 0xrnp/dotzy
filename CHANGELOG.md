@@ -8,6 +8,10 @@ your code, and then the version says what under "Change this".
 
 ### New components
 
+- [OrgChart](https://dotzy.0xrnp.in/components/org-chart): who works with whom, as a tree that fits
+  the width of the page.
+- [BulletChart](https://dotzy.0xrnp.in/components/bullet-chart): values against their targets, one
+  row each with its own scale.
 - [LoadBalancerView](https://dotzy.0xrnp.in/components/load-balancer-view): who gets the next
   request, and what a slow or dead server does to the rest.
 - [RateLimiterView](https://dotzy.0xrnp.in/components/rate-limiter-view): why some requests pass and
